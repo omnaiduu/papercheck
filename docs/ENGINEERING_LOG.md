@@ -56,7 +56,7 @@ Both the plain baseline prompt and the chosen prompt will run once on the test p
 
 **Weak points.**
 - The companies and papers are invented.
-- The simulated photos are too sharp. Harder ones are being added for the newer tests, and real printed and photographed papers are planned.
+- The simulated photos are too sharp. Harder ones are being added for the newer tests, and real printed and photographed papers were considered but skipped (see the plan review).
 - Ready-made public sets were less useful than hoped. In the synthetic business set, item names on orders and bills are identical, so it cannot test matching.
 
 ## 28 December 2026: running the model on a rented machine
@@ -100,6 +100,8 @@ A separate review of the whole plan found problems before any money was spent.
 - **Three planned checks were missing:** how sure the model is, whether it asks a question when a rule is vague, and a comparison with a simple rule that only compares totals. Small versions are being added.
 - **There is no pass line yet.** It must be written down before any results are seen.
 - **The order stays:** test the model, build the app, then test the whole app on new papers. Building first was considered and rejected, because what the model can and cannot do should shape the app.
+
+**Decided: no printed and photographed sets.** The 50 real receipts are the only real papers in the run, and they test reading only. So the full-check score will be reported as a result on invented papers with simulated photos, not as proof for real phone photos.
 
 ## Results
 
