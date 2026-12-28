@@ -1,0 +1,175 @@
+{
+ "case": "083c273ae0",
+ "image": "images/083c273ae0.png",
+ "pdf": "pdf/083c273ae0.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "fee_receipt",
+ "design": "T1",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the ledger folio in the small print?",
+   "value": "LF/472",
+   "present": true,
+   "boxes": [
+    [
+     120.9,
+     705.0,
+     157.4,
+     718.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Ledger folio"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "How much was charged as examination fee?",
+   "value": "5,950.00",
+   "present": true,
+   "boxes": [
+    [
+     1105.1,
+     394.0,
+     1178.1,
+     414.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Examination fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1105.1,
+     579.9,
+     1178.1,
+     600.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is written by hand in the note space?",
+   "value": "Balance to be paid by 19th",
+   "present": true,
+   "boxes": [
+    [
+     65.6,
+     804.5,
+     383.3,
+     847.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Note"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the student's roll number?",
+   "value": "238",
+   "present": true,
+   "boxes": [
+    [
+     125.0,
+     297.1,
+     156.3,
+     318.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Roll No"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What was the previous balance?",
+   "value": "5,950.00",
+   "present": true,
+   "boxes": [
+    [
+     1105.1,
+     579.9,
+     1178.1,
+     600.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Previous Balance"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1105.1,
+     394.0,
+     1178.1,
+     414.9
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "How much was charged as material charge?",
+   "value": "8,400.00",
+   "present": true,
+   "boxes": [
+    [
+     1105.1,
+     483.0,
+     1178.1,
+     504.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Material charge",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

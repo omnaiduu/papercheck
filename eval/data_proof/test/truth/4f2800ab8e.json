@@ -1,0 +1,159 @@
+{
+ "case": "4f2800ab8e",
+ "image": "images/4f2800ab8e.png",
+ "pdf": "pdf/4f2800ab8e.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "leave_form",
+ "design": "T2",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the casual leave balance?",
+   "value": "17",
+   "present": true,
+   "boxes": [
+    [
+     1152.3,
+     521.8,
+     1173.4,
+     545.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Casual",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the applicant's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     469,
+     836,
+     702,
+     866
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Applicant signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "Which department does the applicant work in?",
+   "value": "Maintenance",
+   "present": true,
+   "boxes": [
+    [
+     181.0,
+     318.7,
+     290.0,
+     342.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Department"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the approver's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     857,
+     841,
+     996,
+     866
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Approved by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the earned leave balance?",
+   "value": "8",
+   "present": true,
+   "boxes": [
+    [
+     1162.9,
+     617.1,
+     1173.4,
+     640.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the last day of leave?",
+   "value": "31 January 2026",
+   "present": true,
+   "boxes": [
+    [
+     159.8,
+     362.5,
+     299.3,
+     385.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Leave To"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  }
+ ]
+}

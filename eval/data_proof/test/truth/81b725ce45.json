@@ -1,0 +1,188 @@
+{
+ "case": "81b725ce45",
+ "image": "images/81b725ce45.png",
+ "pdf": "pdf/81b725ce45.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "leave_form",
+ "design": "T2",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "Who is applying for leave?",
+   "value": "Imran Stavely",
+   "present": true,
+   "boxes": [
+    [
+     164.6,
+     273.4,
+     283.6,
+     296.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Applicant"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the first day of leave?",
+   "value": "26 January 2026",
+   "present": true,
+   "boxes": [
+    [
+     747.2,
+     318.7,
+     886.7,
+     342.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Leave From"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the register slot code in the small print?",
+   "value": "RS-829/3",
+   "present": true,
+   "boxes": [
+    [
+     121.4,
+     716.1,
+     166.3,
+     729.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Register slot"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the applicant's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     469,
+     841,
+     672,
+     873
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Applicant signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "How many days of maternity leave are available?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "maternity"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the casual leave balance?",
+   "value": "17",
+   "present": true,
+   "boxes": [
+    [
+     1152.3,
+     521.8,
+     1173.4,
+     545.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Casual",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     743.7,
+     228.1,
+     764.8,
+     251.4
+    ],
+    [
+     1152.3,
+     568.7,
+     1173.4,
+     592.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "What is the earned leave balance?",
+   "value": "8",
+   "present": true,
+   "boxes": [
+    [
+     1162.9,
+     617.1,
+     1173.4,
+     640.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "case": "51af92e0e8",
+ "image": "images/51af92e0e8.png",
+ "pdf": "pdf/51af92e0e8.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "delivery_note",
+ "design": "T3",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the form issue number in the small print?",
+   "value": "F53.8",
+   "present": true,
+   "boxes": [
+    [
+     411.7,
+     440.7,
+     444.5,
+     454.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Form issue"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the expected payment due date?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "due",
+    "payment"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "How many of Iodised Table Salt 1 kg were ordered?",
+   "value": "53",
+   "present": true,
+   "boxes": [
+    [
+     931.2,
+     264.5,
+     952.0,
+     283.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Iodised Table Salt 1 kg",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1096.6,
+     264.5,
+     1117.5,
+     283.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How many of Iodised Table Salt 1 kg were actually delivered?",
+   "value": "53",
+   "present": true,
+   "boxes": [
+    [
+     1096.6,
+     264.5,
+     1117.5,
+     283.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Iodised Table Salt 1 kg",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     931.2,
+     264.5,
+     952.0,
+     283.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the gross weight?",
+   "value": "3716 kg",
+   "present": true,
+   "boxes": [
+    [
+     619.7,
+     401.2,
+     689.7,
+     421.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Gross Weight"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What quantity of White Sugar S-30 50 kg was ordered?",
+   "value": "88",
+   "present": true,
+   "boxes": [
+    [
+     931.2,
+     352.0,
+     952.0,
+     371.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "White Sugar S-30 50 kg",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1096.6,
+     352.0,
+     1117.5,
+     371.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "case": "d0ad42c959",
+ "image": "images/d0ad42c959.jpg",
+ "pdf": "pdf/d0ad42c959.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "fee_receipt",
+ "design": "T4",
+ "page_to_image": [
+  [
+   1.099510262666652,
+   0.03070575367268938,
+   55.04491443689971
+  ],
+  [
+   0.10282739896267139,
+   1.0806472148185156,
+   38.37920047295357
+  ],
+  [
+   4.91069579746716e-05,
+   2.9542965358215267e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "How much was charged as material charge?",
+   "value": "3,750.00",
+   "present": true,
+   "boxes": [
+    [
+     1203.0,
+     559.3,
+     1279.9,
+     583.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Material charge",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the cashier's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     751.9,
+     969.5,
+     923.6,
+     1025.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Cashier"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the ledger folio in the small print?",
+   "value": "LF/122",
+   "present": true,
+   "boxes": [
+    [
+     231.1,
+     823.2,
+     276.1,
+     839.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Ledger folio"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How much was charged as transport fee?",
+   "value": "850.00",
+   "present": true,
+   "boxes": [
+    [
+     1222.4,
+     521.8,
+     1280.2,
+     545.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Transport fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is written by hand in the note space?",
+   "value": "Receipt copy given to parent",
+   "present": true,
+   "boxes": [
+    [
+     142.0,
+     918.9,
+     483.9,
+     980.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Note"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  }
+ ]
+}

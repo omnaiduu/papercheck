@@ -1,0 +1,141 @@
+{
+ "case": "deb8c44261",
+ "family": "0523e3375e",
+ "size": 10,
+ "version": "photo",
+ "design": "T4",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/d643e884cc.jpg",
+  "images/a1c52171b7.jpg",
+  "images/eb04e6a3a6.jpg",
+  "images/13c2b18469.jpg",
+  "images/c489a6f6fb.jpg",
+  "images/8d8f557761.jpg",
+  "images/2488854f50.jpg",
+  "images/9b32ccb30d.jpg",
+  "images/74301597b4.jpg",
+  "images/a51ef7d4f2.jpg"
+ ],
+ "pdfs": [
+  "pdf/d643e884cc.pdf",
+  "pdf/a1c52171b7.pdf",
+  "pdf/eb04e6a3a6.pdf",
+  "pdf/13c2b18469.pdf",
+  "pdf/c489a6f6fb.pdf",
+  "pdf/8d8f557761.pdf",
+  "pdf/2488854f50.pdf",
+  "pdf/9b32ccb30d.pdf",
+  "pdf/74301597b4.pdf",
+  "pdf/a51ef7d4f2.pdf"
+ ],
+ "image_sizes": [
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ]
+ ],
+ "total_pixels": 26377460,
+ "estimated_image_tokens": 25820,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "350,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per bag applies to Refined Flour (Maida) 10 kg supplied on 21 May 2026?",
+   "answer": "393.00",
+   "present": true,
+   "pages": [
+    6
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-5673?",
+   "answer": "70",
+   "present": true,
+   "pages": [
+    6
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "1,351,932.00",
+   "present": true,
+   "pages": [
+    10
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of Refined Groundnut Oil 15 L over all account sheets?",
+   "answer": "455",
+   "present": true,
+   "pages": [
+    1,
+    6,
+    10
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "problem",
+ "problem_kind": "total_wrong",
+ "verdict_pages": [
+  1,
+  6,
+  10
+ ],
+ "billed": "1,351,932.00",
+ "expected": "1,375,905.00"
+}

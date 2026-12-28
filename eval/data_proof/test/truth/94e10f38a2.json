@@ -1,0 +1,216 @@
+{
+ "case": "94e10f38a2",
+ "image": "images/94e10f38a2.png",
+ "pdf": "pdf/94e10f38a2.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "fee_receipt",
+ "design": "T4",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "Where is the cashier's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     649,
+     769,
+     870,
+     819
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Cashier"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "How much was charged as laboratory fee?",
+   "value": "3,850.00",
+   "present": true,
+   "boxes": [
+    [
+     1105.3,
+     372.3,
+     1184.4,
+     391.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Laboratory fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What was the previous balance?",
+   "value": "7,650.00",
+   "present": true,
+   "boxes": [
+    [
+     1105.3,
+     541.0,
+     1184.4,
+     560.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Previous Balance"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1105.3,
+     333.2,
+     1184.4,
+     352.3
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "When does the term end?",
+   "value": "2026-11-02",
+   "present": true,
+   "boxes": [
+    [
+     739.9,
+     241.0,
+     838.7,
+     260.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Term Ends"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "How much was charged as tuition fee?",
+   "value": "7,650.00",
+   "present": true,
+   "boxes": [
+    [
+     1105.3,
+     333.2,
+     1184.4,
+     352.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Tuition fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1105.3,
+     541.0,
+     1184.4,
+     560.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is written by hand in the note space?",
+   "value": "Concession form 287 attached",
+   "present": true,
+   "boxes": [
+    [
+     59.4,
+     754.5,
+     416.7,
+     797.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Note"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "What is the student's date of birth?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "birth",
+    "DOB"
+   ]
+  },
+  {
+   "qid": "q8",
+   "ask": "How much was charged as library fee?",
+   "value": "8,800.00",
+   "present": true,
+   "boxes": [
+    [
+     1105.3,
+     411.3,
+     1184.4,
+     430.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Library fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

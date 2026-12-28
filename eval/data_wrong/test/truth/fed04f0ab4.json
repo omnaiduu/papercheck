@@ -1,0 +1,233 @@
+{
+ "case": "fed04f0ab4",
+ "category": "mixed_deals",
+ "variant": "order",
+ "version": "photo",
+ "design": "T2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 1,
+ "images": [
+  "images/86937bcc59.jpg",
+  "images/71be181663.jpg",
+  "images/51d85a5de0.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/86937bcc59.jpg",
+   "pdf": "pdf/86937bcc59.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/71be181663.jpg",
+   "pdf": "pdf/71be181663.pdf",
+   "type": "order",
+   "belongs": false,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/51d85a5de0.jpg",
+   "pdf": "pdf/51d85a5de0.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-16506",
+   "image": "images/86937bcc59.jpg",
+   "box": [
+    228.2,
+    391.7,
+    317.3,
+    416.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Marigold Grain Traders",
+   "image": "images/86937bcc59.jpg",
+   "box": [
+    493.1,
+    163.6,
+    906.0,
+    212.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "White Sugar S-30 50 kg",
+   "image": "images/86937bcc59.jpg",
+   "box": [
+    307.2,
+    606.8,
+    515.8,
+    633.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "14",
+   "image": "images/86937bcc59.jpg",
+   "box": [
+    1059.0,
+    595.9,
+    1080.7,
+    619.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-16506",
+   "image": "images/51d85a5de0.jpg",
+   "box": [
+    240.0,
+    403.7,
+    321.6,
+    428.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Marigold Grain Traders",
+   "image": "images/51d85a5de0.jpg",
+   "box": [
+    482.5,
+    173.8,
+    873.3,
+    229.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "White Sugar S-30 50 kg",
+   "image": "images/51d85a5de0.jpg",
+   "box": [
+    259.6,
+    611.0,
+    453.1,
+    637.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "14",
+   "image": "images/51d85a5de0.jpg",
+   "box": [
+    719.9,
+    604.3,
+    740.5,
+    627.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "2,162.00",
+   "image": "images/51d85a5de0.jpg",
+   "box": [
+    952.1,
+    597.6,
+    1025.3,
+    622.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "30,268.00",
+   "image": "images/51d85a5de0.jpg",
+   "box": [
+    1137.1,
+    593.0,
+    1221.9,
+    617.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "30,268.00",
+   "image": "images/51d85a5de0.jpg",
+   "box": [
+    1137.5,
+    656.1,
+    1222.5,
+    680.9
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "order order_no missing",
+  "order supplier missing",
+  "order desc0 missing",
+  "order qty0 missing",
+  "order rate0 missing"
+ ]
+}

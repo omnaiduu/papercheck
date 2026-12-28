@@ -1,0 +1,252 @@
+{
+ "case": "fc52c551da",
+ "category": "good_poor",
+ "variant": "see_through",
+ "version": "clean",
+ "design": "T1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 1,
+ "images": [
+  "images/a3870846d2.png",
+  "images/542b138565.png",
+  "images/e174a278ff.png"
+ ],
+ "papers": [
+  {
+   "image": "images/a3870846d2.png",
+   "pdf": "pdf/a3870846d2.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/542b138565.png",
+   "pdf": "pdf/542b138565.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/e174a278ff.png",
+   "pdf": "pdf/e174a278ff.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": "see_through",
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-67491",
+   "image": "images/542b138565.png",
+   "box": [
+    140.7,
+    229.9,
+    226.1,
+    250.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/542b138565.png",
+   "box": [
+    53.1,
+    300.2,
+    261.6,
+    321.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Armoured Cable Al 4 Core 16 sq mm",
+   "image": "images/542b138565.png",
+   "box": [
+    168.2,
+    423.7,
+    474.6,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "25",
+   "image": "images/542b138565.png",
+   "box": [
+    773.7,
+    423.7,
+    794.5,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "163.00",
+   "image": "images/542b138565.png",
+   "box": [
+    962.9,
+    423.7,
+    1020.3,
+    444.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-67491",
+   "image": "images/a3870846d2.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/a3870846d2.png",
+   "box": [
+    53.1,
+    37.5,
+    445.1,
+    74.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Armoured Cable Al 4 Core 16 sq mm",
+   "image": "images/a3870846d2.png",
+   "box": [
+    204.3,
+    458.0,
+    510.7,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "25",
+   "image": "images/a3870846d2.png",
+   "box": [
+    1029.9,
+    458.0,
+    1050.8,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-67491",
+   "image": "images/e174a278ff.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/e174a278ff.png",
+   "box": [
+    53.1,
+    37.5,
+    445.1,
+    74.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Armoured Cable Al 4 Core 16 sq mm",
+   "image": "images/e174a278ff.png",
+   "box": [
+    168.2,
+    458.0,
+    474.6,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "25",
+   "image": "images/e174a278ff.png",
+   "box": [
+    773.7,
+    458.0,
+    794.5,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "163.00",
+   "image": "images/e174a278ff.png",
+   "box": [
+    962.9,
+    458.0,
+    1020.3,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "4,075.00",
+   "image": "images/e174a278ff.png",
+   "box": [
+    1105.1,
+    458.0,
+    1178.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "4,075.00",
+   "image": "images/e174a278ff.png",
+   "box": [
+    1105.1,
+    517.4,
+    1178.1,
+    538.3
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

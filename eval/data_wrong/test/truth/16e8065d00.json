@@ -1,0 +1,418 @@
+{
+ "case": "16e8065d00",
+ "category": "missing_paper",
+ "variant": "bill",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 3,
+ "images": [
+  "images/36b3c2a520.jpg",
+  "images/5832d74edf.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/36b3c2a520.jpg",
+   "pdf": "pdf/36b3c2a520.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/5832d74edf.jpg",
+   "pdf": "pdf/5832d74edf.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-26632",
+   "image": "images/36b3c2a520.jpg",
+   "box": [
+    200.3,
+    256.2,
+    283.1,
+    281.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ampersley Electricals",
+   "image": "images/36b3c2a520.jpg",
+   "box": [
+    99.3,
+    315.0,
+    315.9,
+    348.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "MCB SP 16A C-Curve",
+   "image": "images/36b3c2a520.jpg",
+   "box": [
+    213.9,
+    442.4,
+    398.0,
+    472.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Armoured Cable Al 4 Core 10 sq mm",
+   "image": "images/36b3c2a520.jpg",
+   "box": [
+    215.3,
+    483.1,
+    550.0,
+    521.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc2",
+   "status": "found",
+   "value": "LED Bulb 9W Cool White B22",
+   "image": "images/36b3c2a520.jpg",
+   "box": [
+    216.8,
+    523.7,
+    481.4,
+    557.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "94",
+   "image": "images/36b3c2a520.jpg",
+   "box": [
+    831.1,
+    477.7,
+    851.1,
+    498.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "159",
+   "image": "images/36b3c2a520.jpg",
+   "box": [
+    822.6,
+    516.7,
+    852.4,
+    537.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty2",
+   "status": "found",
+   "value": "173",
+   "image": "images/36b3c2a520.jpg",
+   "box": [
+    823.9,
+    556.2,
+    853.6,
+    577.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "181.00",
+   "image": "images/36b3c2a520.jpg",
+   "box": [
+    1012.0,
+    488.0,
+    1069.9,
+    510.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "124.00",
+   "image": "images/36b3c2a520.jpg",
+   "box": [
+    1013.2,
+    527.3,
+    1071.1,
+    549.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate2",
+   "status": "found",
+   "value": "81.00",
+   "image": "images/36b3c2a520.jpg",
+   "box": [
+    1024.0,
+    567.0,
+    1072.3,
+    588.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-26632",
+   "image": "images/5832d74edf.jpg",
+   "box": [
+    200.5,
+    318.0,
+    274.1,
+    341.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ampersley Electricals",
+   "image": "images/5832d74edf.jpg",
+   "box": [
+    111.3,
+    146.9,
+    386.7,
+    194.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "MCB SP 16A C-Curve",
+   "image": "images/5832d74edf.jpg",
+   "box": [
+    237.5,
+    489.2,
+    404.7,
+    517.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Armoured Cable Al 4 Core 10 sq mm",
+   "image": "images/5832d74edf.jpg",
+   "box": [
+    237.2,
+    521.3,
+    546.3,
+    556.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc2",
+   "status": "found",
+   "value": "LED Bulb 9W Cool White B22",
+   "image": "images/5832d74edf.jpg",
+   "box": [
+    236.8,
+    566.0,
+    479.5,
+    597.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "94",
+   "image": "images/5832d74edf.jpg",
+   "box": [
+    1064.9,
+    451.8,
+    1085.3,
+    473.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "159",
+   "image": "images/5832d74edf.jpg",
+   "box": [
+    1054.6,
+    493.0,
+    1085.2,
+    514.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty2",
+   "status": "found",
+   "value": "173",
+   "image": "images/5832d74edf.jpg",
+   "box": [
+    1054.5,
+    535.8,
+    1085.0,
+    557.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "bill order_no missing",
+  "bill supplier missing",
+  "bill desc0 missing",
+  "bill desc1 missing",
+  "bill desc2 missing",
+  "bill qty0 missing",
+  "bill qty1 missing",
+  "bill qty2 missing",
+  "bill rate0 missing",
+  "bill rate1 missing",
+  "bill rate2 missing",
+  "bill amt0 missing",
+  "bill amt1 missing",
+  "bill amt2 missing",
+  "bill total missing"
+ ]
+}

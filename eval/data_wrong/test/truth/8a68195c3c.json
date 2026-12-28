@@ -1,0 +1,389 @@
+{
+ "case": "8a68195c3c",
+ "category": "covered",
+ "variant": "bill:fold",
+ "version": "photo",
+ "design": "T2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/7a336d30cb.jpg",
+  "images/b0f60bd989.jpg",
+  "images/299ce79c9b.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/7a336d30cb.jpg",
+   "pdf": "pdf/7a336d30cb.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/b0f60bd989.jpg",
+   "pdf": "pdf/b0f60bd989.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": "fold",
+   "hidden": [
+    "amt0",
+    "amt1",
+    "qty0",
+    "qty1",
+    "rate0",
+    "rate1"
+   ]
+  },
+  {
+   "image": "images/299ce79c9b.jpg",
+   "pdf": "pdf/299ce79c9b.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-22737",
+   "image": "images/7a336d30cb.jpg",
+   "box": [
+    210.2,
+    276.0,
+    293.1,
+    300.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ottersby Provisions",
+   "image": "images/7a336d30cb.jpg",
+   "box": [
+    109.7,
+    360.8,
+    268.5,
+    386.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "CTC Tea Dust 500 g",
+   "image": "images/7a336d30cb.jpg",
+   "box": [
+    241.0,
+    492.6,
+    408.7,
+    517.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Rock Salt 1 kg",
+   "image": "images/7a336d30cb.jpg",
+   "box": [
+    240.7,
+    541.1,
+    360.9,
+    565.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "42",
+   "image": "images/7a336d30cb.jpg",
+   "box": [
+    694.0,
+    488.8,
+    715.1,
+    512.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "171",
+   "image": "images/7a336d30cb.jpg",
+   "box": [
+    683.5,
+    537.4,
+    715.0,
+    561.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "266.00",
+   "image": "images/7a336d30cb.jpg",
+   "box": [
+    940.9,
+    485.2,
+    1000.3,
+    509.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "48.00",
+   "image": "images/7a336d30cb.jpg",
+   "box": [
+    951.8,
+    534.5,
+    1000.3,
+    558.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-22737",
+   "image": "images/299ce79c9b.jpg",
+   "box": [
+    200.9,
+    310.5,
+    285.1,
+    336.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ottersby Provisions",
+   "image": "images/299ce79c9b.jpg",
+   "box": [
+    489.2,
+    95.4,
+    818.2,
+    148.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "CTC Tea Dust 500 g",
+   "image": "images/299ce79c9b.jpg",
+   "box": [
+    292.3,
+    536.4,
+    462.5,
+    566.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Rock Salt 1 kg",
+   "image": "images/299ce79c9b.jpg",
+   "box": [
+    291.8,
+    583.3,
+    413.8,
+    612.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "42",
+   "image": "images/299ce79c9b.jpg",
+   "box": [
+    1000.2,
+    565.1,
+    1021.9,
+    589.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "171",
+   "image": "images/299ce79c9b.jpg",
+   "box": [
+    988.9,
+    612.7,
+    1021.4,
+    638.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-22737",
+   "image": "images/b0f60bd989.jpg",
+   "box": [
+    215.1,
+    308.3,
+    307.5,
+    339.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ottersby Provisions",
+   "image": "images/b0f60bd989.jpg",
+   "box": [
+    521.8,
+    120.5,
+    858.7,
+    195.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "CTC Tea Dust 500 g",
+   "image": "images/b0f60bd989.jpg",
+   "box": [
+    252.6,
+    531.4,
+    437.1,
+    569.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Rock Salt 1 kg",
+   "image": "images/b0f60bd989.jpg",
+   "box": [
+    252.8,
+    578.0,
+    385.7,
+    611.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/b0f60bd989.jpg",
+   "box": [
+    737.3,
+    570.4,
+    759.2,
+    594.8
+   ],
+   "true_value": "42"
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/b0f60bd989.jpg",
+   "box": [
+    727.3,
+    615.1,
+    759.9,
+    640.4
+   ],
+   "true_value": "171"
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/b0f60bd989.jpg",
+   "box": [
+    984.4,
+    590.3,
+    1042.6,
+    617.3
+   ],
+   "true_value": "266.00"
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/b0f60bd989.jpg",
+   "box": [
+    995.9,
+    636.1,
+    1043.5,
+    662.3
+   ],
+   "true_value": "48.00"
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/b0f60bd989.jpg",
+   "box": [
+    1168.1,
+    605.0,
+    1250.3,
+    633.8
+   ],
+   "true_value": "11,172.00"
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/b0f60bd989.jpg",
+   "box": [
+    1178.7,
+    650.5,
+    1251.4,
+    678.4
+   ],
+   "true_value": "8,208.00"
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "19,380.00",
+   "image": "images/b0f60bd989.jpg",
+   "box": [
+    1169.9,
+    712.5,
+    1252.9,
+    740.9
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "bill qty0 unreadable",
+  "bill qty1 unreadable",
+  "bill rate0 unreadable",
+  "bill rate1 unreadable",
+  "bill amt0 unreadable",
+  "bill amt1 unreadable"
+ ]
+}

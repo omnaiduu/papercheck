@@ -1,0 +1,257 @@
+{
+ "case": "0c77f26557",
+ "category": "covered",
+ "variant": "delivery_note:finger",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 1,
+ "images": [
+  "images/5c71f2dfe8.jpg",
+  "images/617526f9aa.jpg",
+  "images/b49bf4e4dc.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/5c71f2dfe8.jpg",
+   "pdf": "pdf/5c71f2dfe8.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/617526f9aa.jpg",
+   "pdf": "pdf/617526f9aa.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "finger",
+   "hidden": [
+    "qty0"
+   ]
+  },
+  {
+   "image": "images/b49bf4e4dc.jpg",
+   "pdf": "pdf/b49bf4e4dc.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-21778",
+   "image": "images/5c71f2dfe8.jpg",
+   "box": [
+    215.2,
+    223.8,
+    293.4,
+    247.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Wrenfield Cable House",
+   "image": "images/5c71f2dfe8.jpg",
+   "box": [
+    117.0,
+    279.0,
+    322.2,
+    311.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Modular Socket 16A 3-pin White",
+   "image": "images/5c71f2dfe8.jpg",
+   "box": [
+    226.2,
+    400.7,
+    519.2,
+    439.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "35",
+   "image": "images/5c71f2dfe8.jpg",
+   "box": [
+    815.7,
+    439.6,
+    835.2,
+    459.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "155.00",
+   "image": "images/5c71f2dfe8.jpg",
+   "box": [
+    1011.4,
+    452.5,
+    1069.6,
+    475.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-21778",
+   "image": "images/617526f9aa.jpg",
+   "box": [
+    229.1,
+    276.4,
+    309.5,
+    300.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Wrenfield Cable House",
+   "image": "images/617526f9aa.jpg",
+   "box": [
+    132.4,
+    104.4,
+    431.8,
+    152.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Modular Socket 16A 3-pin White",
+   "image": "images/617526f9aa.jpg",
+   "box": [
+    274.9,
+    460.5,
+    570.7,
+    494.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/617526f9aa.jpg",
+   "box": [
+    1076.9,
+    500.5,
+    1095.3,
+    520.0
+   ],
+   "true_value": "35"
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-21778",
+   "image": "images/b49bf4e4dc.jpg",
+   "box": [
+    221.2,
+    270.4,
+    300.8,
+    295.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Wrenfield Cable House",
+   "image": "images/b49bf4e4dc.jpg",
+   "box": [
+    117.2,
+    86.7,
+    415.5,
+    137.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Modular Socket 16A 3-pin White",
+   "image": "images/b49bf4e4dc.jpg",
+   "box": [
+    237.6,
+    463.3,
+    530.5,
+    498.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "35",
+   "image": "images/b49bf4e4dc.jpg",
+   "box": [
+    817.6,
+    492.8,
+    836.4,
+    513.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "155.00",
+   "image": "images/b49bf4e4dc.jpg",
+   "box": [
+    1002.7,
+    502.2,
+    1057.2,
+    524.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "5,425.00",
+   "image": "images/b49bf4e4dc.jpg",
+   "box": [
+    1140.9,
+    509.3,
+    1212.4,
+    532.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "5,425.00",
+   "image": "images/b49bf4e4dc.jpg",
+   "box": [
+    1141.3,
+    566.7,
+    1212.8,
+    589.5
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note qty0 unreadable"
+ ]
+}

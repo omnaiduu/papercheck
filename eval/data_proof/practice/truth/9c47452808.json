@@ -1,0 +1,205 @@
+{
+ "case": "9c47452808",
+ "image": "images/9c47452808.png",
+ "pdf": "pdf/9c47452808.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "job_card",
+ "design": "P2",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the unit cost of the drive belt?",
+   "value": "1,000.00",
+   "present": true,
+   "boxes": [
+    [
+     839.7,
+     552.8,
+     916.3,
+     572.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Drive belt",
+     "col": "Cost"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1092.2,
+     552.8,
+     1168.7,
+     572.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the job card number?",
+   "value": "JC-27614",
+   "present": true,
+   "boxes": [
+    [
+     638.2,
+     213.7,
+     718.7,
+     233.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Job Card No"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B3-4527",
+   "present": true,
+   "boxes": [
+    [
+     128.0,
+     807.9,
+     177.8,
+     821.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the technician's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     457,
+     919,
+     644,
+     955
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "When was the item handed back?",
+   "value": "05.10.2026",
+   "present": true,
+   "boxes": [
+    [
+     620.3,
+     279.4,
+     718.7,
+     299.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Date Out"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the value of the carbon brush pair line?",
+   "value": "2,440.00",
+   "present": true,
+   "boxes": [
+    [
+     1092.2,
+     637.2,
+     1168.7,
+     657.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Carbon brush pair",
+     "col": "Value"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "Where did the customer sign?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "signature"
+   ],
+   "empty_label": "Customer signature"
+  },
+  {
+   "qid": "q8",
+   "ask": "What did the technician write by hand?",
+   "value": "Noise gone after bearing change",
+   "present": true,
+   "boxes": [
+    [
+     75.0,
+     906.1,
+     364.1,
+     988.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician notes"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  }
+ ]
+}

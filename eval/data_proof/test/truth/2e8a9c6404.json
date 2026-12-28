@@ -1,0 +1,206 @@
+{
+ "case": "2e8a9c6404",
+ "image": "images/2e8a9c6404.jpg",
+ "pdf": "pdf/2e8a9c6404.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "job_card",
+ "design": "T4",
+ "page_to_image": [
+  [
+   1.080393779626263,
+   0.010298212863605587,
+   26.685247416183834
+  ],
+  [
+   0.004169516897552739,
+   1.0538505144551313,
+   25.471678611493516
+  ],
+  [
+   1.3587208103208438e-05,
+   5.2698974072483905e-06,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the value of the inlet valve line?",
+   "value": "380.00",
+   "present": true,
+   "boxes": [
+    [
+     1225.2,
+     484.7,
+     1287.2,
+     504.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Inlet valve",
+     "col": "Value"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     951.9,
+     485.3,
+     1014.4,
+     505.2
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the technician's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     518.3,
+     774.1,
+     708.3,
+     811.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B8-6920",
+   "present": true,
+   "boxes": [
+    [
+     166.6,
+     659.8,
+     219.7,
+     674.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How many of the thermostat were used?",
+   "value": "2",
+   "present": true,
+   "boxes": [
+    [
+     728.7,
+     404.6,
+     739.3,
+     424.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Thermostat",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     728.9,
+     445.2,
+     739.5,
+     465.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What did the technician write by hand?",
+   "value": "Noise gone after bearing change",
+   "present": true,
+   "boxes": [
+    [
+     97.7,
+     761.3,
+     407.7,
+     850.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician notes"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What advance was paid?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "advance"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "Who is the customer?",
+   "value": "Anita Vellacott",
+   "present": true,
+   "boxes": [
+    [
+     808.7,
+     250.1,
+     965.2,
+     270.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Customer"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  }
+ ]
+}

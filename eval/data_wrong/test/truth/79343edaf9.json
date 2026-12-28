@@ -1,0 +1,224 @@
+{
+ "case": "79343edaf9",
+ "category": "missing_paper",
+ "variant": "order",
+ "version": "clean",
+ "design": "T1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 1,
+ "images": [
+  "images/ebbd259bc1.png",
+  "images/cf9e7ba57c.png"
+ ],
+ "papers": [
+  {
+   "image": "images/ebbd259bc1.png",
+   "pdf": "pdf/ebbd259bc1.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/cf9e7ba57c.png",
+   "pdf": "pdf/cf9e7ba57c.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-14685",
+   "image": "images/cf9e7ba57c.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Pennorth Cement & Steel",
+   "image": "images/cf9e7ba57c.png",
+   "box": [
+    53.1,
+    37.5,
+    446.9,
+    74.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "OPC 53 Grade Cement 50 kg",
+   "image": "images/cf9e7ba57c.png",
+   "box": [
+    224.1,
+    458.0,
+    470.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "13",
+   "image": "images/cf9e7ba57c.png",
+   "box": [
+    1012.1,
+    458.0,
+    1032.9,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-14685",
+   "image": "images/ebbd259bc1.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Pennorth Cement & Steel",
+   "image": "images/ebbd259bc1.png",
+   "box": [
+    53.1,
+    37.5,
+    446.9,
+    74.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "OPC 53 Grade Cement 50 kg",
+   "image": "images/ebbd259bc1.png",
+   "box": [
+    178.9,
+    458.0,
+    424.8,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "13",
+   "image": "images/ebbd259bc1.png",
+   "box": [
+    735.0,
+    458.0,
+    755.9,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "421.00",
+   "image": "images/ebbd259bc1.png",
+   "box": [
+    947.0,
+    458.0,
+    1004.4,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "5,473.00",
+   "image": "images/ebbd259bc1.png",
+   "box": [
+    1105.1,
+    458.0,
+    1178.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "5,473.00",
+   "image": "images/ebbd259bc1.png",
+   "box": [
+    1105.1,
+    517.4,
+    1178.1,
+    538.3
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "order order_no missing",
+  "order supplier missing",
+  "order desc0 missing",
+  "order qty0 missing",
+  "order rate0 missing"
+ ]
+}

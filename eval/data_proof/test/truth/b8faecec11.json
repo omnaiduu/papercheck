@@ -1,0 +1,199 @@
+{
+ "case": "b8faecec11",
+ "image": "images/b8faecec11.png",
+ "pdf": "pdf/b8faecec11.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "fee_receipt",
+ "design": "T3",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the student's name?",
+   "value": "Deepa Kinnard",
+   "present": true,
+   "boxes": [
+    [
+     23.4,
+     340.3,
+     150.8,
+     360.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Student"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "How much was charged as library fee?",
+   "value": "3,000.00",
+   "present": true,
+   "boxes": [
+    [
+     1133.2,
+     170.7,
+     1206.2,
+     189.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Library fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the ledger folio in the small print?",
+   "value": "LF/540",
+   "present": true,
+   "boxes": [
+    [
+     417.5,
+     601.6,
+     457.0,
+     615.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Ledger folio"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How much was paid in total on this receipt?",
+   "value": "27,150.00",
+   "present": true,
+   "boxes": [
+    [
+     1115.6,
+     448.1,
+     1203.1,
+     468.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Total Paid"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is written by hand in the note space?",
+   "value": "Concession form 295 attached",
+   "present": true,
+   "boxes": [
+    [
+     365.6,
+     702.9,
+     722.7,
+     746.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Note"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "How was the fee paid?",
+   "value": "Cheque",
+   "present": true,
+   "boxes": [
+    [
+     479.4,
+     562.2,
+     545.3,
+     582.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Payment Mode"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "How much was charged as tuition fee?",
+   "value": "7,950.00",
+   "present": true,
+   "boxes": [
+    [
+     1133.2,
+     214.5,
+     1206.2,
+     233.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Tuition fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q8",
+   "ask": "What is the student's date of birth?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "birth",
+    "DOB"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,486 @@
+{
+ "case": "ce2e94708b",
+ "category": "good_poor",
+ "variant": "stain_elsewhere+see_through",
+ "version": "clean",
+ "design": "T1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 3,
+ "images": [
+  "images/92a4d3fa6e.png",
+  "images/3d67a59867.png",
+  "images/2d48287728.png"
+ ],
+ "papers": [
+  {
+   "image": "images/92a4d3fa6e.png",
+   "pdf": "pdf/92a4d3fa6e.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/3d67a59867.png",
+   "pdf": "pdf/3d67a59867.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": "stain_elsewhere",
+   "hidden": []
+  },
+  {
+   "image": "images/2d48287728.png",
+   "pdf": "pdf/2d48287728.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "see_through",
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-24240",
+   "image": "images/3d67a59867.png",
+   "box": [
+    140.7,
+    229.9,
+    226.1,
+    250.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Durnwell Materials Co",
+   "image": "images/3d67a59867.png",
+   "box": [
+    53.1,
+    300.2,
+    236.5,
+    321.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "River Sand Fine",
+   "image": "images/3d67a59867.png",
+   "box": [
+    175.5,
+    423.7,
+    309.9,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "MS Binding Wire 20 Gauge",
+   "image": "images/3d67a59867.png",
+   "box": [
+    175.5,
+    469.0,
+    402.7,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc2",
+   "status": "found",
+   "value": "Tile Adhesive Grey 20 kg",
+   "image": "images/3d67a59867.png",
+   "box": [
+    175.5,
+    512.7,
+    383.3,
+    533.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "116",
+   "image": "images/3d67a59867.png",
+   "box": [
+    671.0,
+    423.7,
+    700.9,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "119",
+   "image": "images/3d67a59867.png",
+   "box": [
+    671.0,
+    469.0,
+    700.9,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty2",
+   "status": "found",
+   "value": "71",
+   "image": "images/3d67a59867.png",
+   "box": [
+    680.0,
+    512.7,
+    700.9,
+    533.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "2,354.00",
+   "image": "images/3d67a59867.png",
+   "box": [
+    898.0,
+    423.7,
+    971.0,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "91.00",
+   "image": "images/3d67a59867.png",
+   "box": [
+    924.1,
+    469.0,
+    971.0,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate2",
+   "status": "found",
+   "value": "411.00",
+   "image": "images/3d67a59867.png",
+   "box": [
+    915.1,
+    512.7,
+    971.0,
+    533.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-24240",
+   "image": "images/2d48287728.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Durnwell Materials Co",
+   "image": "images/2d48287728.png",
+   "box": [
+    53.1,
+    37.5,
+    395.9,
+    74.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "River Sand Fine",
+   "image": "images/2d48287728.png",
+   "box": [
+    231.5,
+    458.0,
+    365.9,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "MS Binding Wire 20 Gauge",
+   "image": "images/2d48287728.png",
+   "box": [
+    231.5,
+    501.8,
+    458.7,
+    522.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc2",
+   "status": "found",
+   "value": "Tile Adhesive Grey 20 kg",
+   "image": "images/2d48287728.png",
+   "box": [
+    231.5,
+    547.1,
+    439.2,
+    568.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "116",
+   "image": "images/2d48287728.png",
+   "box": [
+    996.4,
+    458.0,
+    1026.3,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "119",
+   "image": "images/2d48287728.png",
+   "box": [
+    996.4,
+    501.8,
+    1026.3,
+    522.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty2",
+   "status": "found",
+   "value": "71",
+   "image": "images/2d48287728.png",
+   "box": [
+    1005.5,
+    547.1,
+    1026.3,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-24240",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Durnwell Materials Co",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    53.1,
+    37.5,
+    395.9,
+    74.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "River Sand Fine",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    175.5,
+    458.0,
+    309.9,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "MS Binding Wire 20 Gauge",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    175.5,
+    501.8,
+    402.7,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc2",
+   "status": "found",
+   "value": "Tile Adhesive Grey 20 kg",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    175.5,
+    547.1,
+    383.3,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "116",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    671.0,
+    458.0,
+    700.9,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "119",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    671.0,
+    501.8,
+    700.9,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty2",
+   "status": "found",
+   "value": "71",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    680.0,
+    547.1,
+    700.9,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "2,354.00",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    898.0,
+    458.0,
+    971.0,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "91.00",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    924.1,
+    501.8,
+    971.0,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate2",
+   "status": "found",
+   "value": "411.00",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    915.1,
+    547.1,
+    971.0,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "273,064.00",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    1084.3,
+    458.0,
+    1178.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "10,829.00",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    1094.7,
+    501.8,
+    1178.1,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt2",
+   "status": "found",
+   "value": "29,181.00",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    1094.7,
+    547.1,
+    1178.1,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "313,074.00",
+   "image": "images/92a4d3fa6e.png",
+   "box": [
+    1084.3,
+    606.5,
+    1178.1,
+    627.4
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

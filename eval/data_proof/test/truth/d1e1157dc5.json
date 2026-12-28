@@ -1,0 +1,127 @@
+{
+ "case": "d1e1157dc5",
+ "image": "images/d1e1157dc5.jpg",
+ "pdf": "pdf/d1e1157dc5.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "test_report",
+ "design": "T1",
+ "page_to_image": [
+  [
+   0.9468753721561831,
+   -0.013277210343215445,
+   66.55944960794031
+  ],
+  [
+   -0.05702393972216131,
+   0.921797860393629,
+   139.48607724456906
+  ],
+  [
+   -2.773733596674467e-05,
+   -2.1406999195421303e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What strength did Cube 2 reach?",
+   "value": "33.7",
+   "present": true,
+   "boxes": [
+    [
+     990.8,
+     538.8,
+     1027.9,
+     560.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the press calibration reference in the small print?",
+   "value": "CAL-4655",
+   "present": true,
+   "boxes": [
+    [
+     216.7,
+     702.6,
+     268.1,
+     717.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Press calibration ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "Where is the signature of the tester?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     500.8,
+     799.7,
+     633.9,
+     837.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Tested by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What strength did Cube 1 reach?",
+   "value": "35.5",
+   "present": true,
+   "boxes": [
+    [
+     990.4,
+     495.0,
+     1027.5,
+     516.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 1",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

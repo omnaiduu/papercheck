@@ -1,0 +1,369 @@
+{
+ "case": "b315321892",
+ "category": "good_poor",
+ "variant": "finger_margin+dim",
+ "version": "clean",
+ "design": "T3",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/be5414793e.png",
+  "images/16a1e8c356.png",
+  "images/5da9488e12.png"
+ ],
+ "papers": [
+  {
+   "image": "images/be5414793e.png",
+   "pdf": "pdf/be5414793e.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/16a1e8c356.png",
+   "pdf": "pdf/16a1e8c356.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": "finger_margin",
+   "hidden": []
+  },
+  {
+   "image": "images/5da9488e12.png",
+   "pdf": "pdf/5da9488e12.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "dim",
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-13944",
+   "image": "images/16a1e8c356.png",
+   "box": [
+    23.4,
+    230.9,
+    108.7,
+    250.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Wrenfield Cable House",
+   "image": "images/16a1e8c356.png",
+   "box": [
+    340.6,
+    145.0,
+    535.7,
+    165.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Insulation Tape PVC Red",
+   "image": "images/16a1e8c356.png",
+   "box": [
+    432.7,
+    264.5,
+    630.2,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Modular Socket 16A 3-pin White",
+   "image": "images/16a1e8c356.png",
+   "box": [
+    432.7,
+    308.2,
+    696.4,
+    327.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "155",
+   "image": "images/16a1e8c356.png",
+   "box": [
+    857.0,
+    264.5,
+    888.3,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "98",
+   "image": "images/16a1e8c356.png",
+   "box": [
+    867.4,
+    308.2,
+    888.3,
+    327.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "14.00",
+   "image": "images/16a1e8c356.png",
+   "box": [
+    1021.3,
+    264.5,
+    1068.3,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "148.00",
+   "image": "images/16a1e8c356.png",
+   "box": [
+    1010.8,
+    308.2,
+    1068.2,
+    327.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-13944",
+   "image": "images/5da9488e12.png",
+   "box": [
+    23.4,
+    340.3,
+    108.7,
+    360.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Wrenfield Cable House",
+   "image": "images/5da9488e12.png",
+   "box": [
+    23.4,
+    45.4,
+    233.8,
+    102.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Insulation Tape PVC Red",
+   "image": "images/5da9488e12.png",
+   "box": [
+    465.0,
+    264.5,
+    662.5,
+    283.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Modular Socket 16A 3-pin White",
+   "image": "images/5da9488e12.png",
+   "box": [
+    465.0,
+    308.2,
+    728.7,
+    327.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "155",
+   "image": "images/5da9488e12.png",
+   "box": [
+    1065.4,
+    264.5,
+    1096.7,
+    283.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "98",
+   "image": "images/5da9488e12.png",
+   "box": [
+    1075.8,
+    308.2,
+    1096.7,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-13944",
+   "image": "images/be5414793e.png",
+   "box": [
+    23.4,
+    340.3,
+    108.7,
+    360.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Wrenfield Cable House",
+   "image": "images/be5414793e.png",
+   "box": [
+    23.4,
+    45.4,
+    233.8,
+    102.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Insulation Tape PVC Red",
+   "image": "images/be5414793e.png",
+   "box": [
+    432.7,
+    264.5,
+    630.2,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Modular Socket 16A 3-pin White",
+   "image": "images/be5414793e.png",
+   "box": [
+    432.7,
+    308.2,
+    696.4,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "155",
+   "image": "images/be5414793e.png",
+   "box": [
+    857.0,
+    264.5,
+    888.3,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "98",
+   "image": "images/be5414793e.png",
+   "box": [
+    867.4,
+    308.2,
+    888.3,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "14.00",
+   "image": "images/be5414793e.png",
+   "box": [
+    1021.3,
+    264.5,
+    1068.3,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "148.00",
+   "image": "images/be5414793e.png",
+   "box": [
+    1010.8,
+    308.2,
+    1068.2,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "2,170.00",
+   "image": "images/be5414793e.png",
+   "box": [
+    1133.2,
+    264.5,
+    1206.2,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "14,504.00",
+   "image": "images/be5414793e.png",
+   "box": [
+    1122.7,
+    308.2,
+    1206.2,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "16,674.00",
+   "image": "images/be5414793e.png",
+   "box": [
+    1115.6,
+    365.3,
+    1203.1,
+    385.3
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

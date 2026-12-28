@@ -1,0 +1,377 @@
+{
+ "case": "abfa92f4fd",
+ "category": "cut_off",
+ "variant": "delivery_note:cut",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/68b5a65f6f.jpg",
+  "images/c7b4c6cf78.jpg",
+  "images/4c4d5ad2fa.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/68b5a65f6f.jpg",
+   "pdf": "pdf/68b5a65f6f.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/c7b4c6cf78.jpg",
+   "pdf": "pdf/c7b4c6cf78.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/4c4d5ad2fa.jpg",
+   "pdf": "pdf/4c4d5ad2fa.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "cut",
+   "hidden": [
+    "qty0",
+    "qty1"
+   ]
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-24949",
+   "image": "images/68b5a65f6f.jpg",
+   "box": [
+    204.0,
+    249.9,
+    283.6,
+    276.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ledgerfern Office Supply",
+   "image": "images/68b5a65f6f.jpg",
+   "box": [
+    105.2,
+    306.2,
+    343.4,
+    345.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Glue Stick 15 g",
+   "image": "images/68b5a65f6f.jpg",
+   "box": [
+    228.0,
+    435.1,
+    376.2,
+    466.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Ball Pen Blue (box of 20)",
+   "image": "images/68b5a65f6f.jpg",
+   "box": [
+    228.2,
+    475.0,
+    474.9,
+    514.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "54",
+   "image": "images/68b5a65f6f.jpg",
+   "box": [
+    793.0,
+    482.0,
+    813.0,
+    503.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "118",
+   "image": "images/68b5a65f6f.jpg",
+   "box": [
+    782.7,
+    521.0,
+    812.5,
+    542.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "31.00",
+   "image": "images/68b5a65f6f.jpg",
+   "box": [
+    1006.0,
+    499.7,
+    1055.7,
+    523.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "76.00",
+   "image": "images/68b5a65f6f.jpg",
+   "box": [
+    1005.2,
+    539.5,
+    1054.9,
+    563.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-24949",
+   "image": "images/4c4d5ad2fa.jpg",
+   "box": [
+    164.6,
+    333.4,
+    241.4,
+    352.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ledgerfern Office Supply",
+   "image": "images/4c4d5ad2fa.jpg",
+   "box": [
+    61.4,
+    164.0,
+    391.3,
+    195.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Glue Stick 15 g",
+   "image": "images/4c4d5ad2fa.jpg",
+   "box": [
+    236.5,
+    514.2,
+    380.2,
+    535.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Ball Pen Blue (box of 20)",
+   "image": "images/4c4d5ad2fa.jpg",
+   "box": [
+    238.4,
+    553.6,
+    478.3,
+    575.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/4c4d5ad2fa.jpg",
+   "box": [
+    1034.4,
+    521.8,
+    1055.3,
+    542.1
+   ],
+   "true_value": "54"
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/4c4d5ad2fa.jpg",
+   "box": [
+    1024.8,
+    562.8,
+    1055.9,
+    583.2
+   ],
+   "true_value": "118"
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-24949",
+   "image": "images/c7b4c6cf78.jpg",
+   "box": [
+    216.9,
+    313.8,
+    291.6,
+    338.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ledgerfern Office Supply",
+   "image": "images/c7b4c6cf78.jpg",
+   "box": [
+    128.8,
+    146.7,
+    446.7,
+    201.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Glue Stick 15 g",
+   "image": "images/c7b4c6cf78.jpg",
+   "box": [
+    233.7,
+    475.7,
+    374.4,
+    505.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Ball Pen Blue (box of 20)",
+   "image": "images/c7b4c6cf78.jpg",
+   "box": [
+    232.7,
+    505.3,
+    467.8,
+    543.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "54",
+   "image": "images/c7b4c6cf78.jpg",
+   "box": [
+    775.0,
+    440.6,
+    794.4,
+    460.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "118",
+   "image": "images/c7b4c6cf78.jpg",
+   "box": [
+    765.1,
+    478.4,
+    794.1,
+    499.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "31.00",
+   "image": "images/c7b4c6cf78.jpg",
+   "box": [
+    983.6,
+    420.7,
+    1032.2,
+    443.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "76.00",
+   "image": "images/c7b4c6cf78.jpg",
+   "box": [
+    983.4,
+    458.8,
+    1032.1,
+    481.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "1,674.00",
+   "image": "images/c7b4c6cf78.jpg",
+   "box": [
+    1139.9,
+    405.2,
+    1218.5,
+    430.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "8,968.00",
+   "image": "images/c7b4c6cf78.jpg",
+   "box": [
+    1139.9,
+    443.4,
+    1218.6,
+    468.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "10,642.00",
+   "image": "images/c7b4c6cf78.jpg",
+   "box": [
+    1130.2,
+    500.1,
+    1218.8,
+    526.0
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note qty0 unreadable",
+  "delivery_note qty1 unreadable"
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "case": "c232fb6174",
+ "category": "missing_paper",
+ "variant": "order",
+ "version": "photo",
+ "design": "T2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 1,
+ "images": [
+  "images/150ebdb637.jpg",
+  "images/eca3746e9c.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/150ebdb637.jpg",
+   "pdf": "pdf/150ebdb637.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/eca3746e9c.jpg",
+   "pdf": "pdf/eca3746e9c.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-85850",
+   "image": "images/150ebdb637.jpg",
+   "box": [
+    259.5,
+    331.7,
+    346.5,
+    357.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ottersby Provisions",
+   "image": "images/150ebdb637.jpg",
+   "box": [
+    551.9,
+    123.5,
+    869.4,
+    178.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "White Pepper Powder",
+   "image": "images/150ebdb637.jpg",
+   "box": [
+    348.3,
+    556.0,
+    532.1,
+    583.5
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "117",
+   "image": "images/150ebdb637.jpg",
+   "box": [
+    1039.5,
+    572.5,
+    1068.6,
+    595.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-85850",
+   "image": "images/eca3746e9c.jpg",
+   "box": [
+    187.2,
+    353.4,
+    276.4,
+    379.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ottersby Provisions",
+   "image": "images/eca3746e9c.jpg",
+   "box": [
+    484.9,
+    113.6,
+    826.9,
+    168.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "White Pepper Powder",
+   "image": "images/eca3746e9c.jpg",
+   "box": [
+    220.1,
+    569.9,
+    410.8,
+    598.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "117",
+   "image": "images/eca3746e9c.jpg",
+   "box": [
+    690.8,
+    560.5,
+    723.2,
+    584.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "862.00",
+   "image": "images/eca3746e9c.jpg",
+   "box": [
+    944.0,
+    552.0,
+    1005.1,
+    577.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "100,854.00",
+   "image": "images/eca3746e9c.jpg",
+   "box": [
+    1140.9,
+    544.9,
+    1241.1,
+    571.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "100,854.00",
+   "image": "images/eca3746e9c.jpg",
+   "box": [
+    1142.3,
+    609.4,
+    1242.5,
+    635.8
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "order order_no missing",
+  "order supplier missing",
+  "order desc0 missing",
+  "order qty0 missing",
+  "order rate0 missing"
+ ]
+}

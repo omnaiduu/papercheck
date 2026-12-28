@@ -1,0 +1,194 @@
+{
+ "case": "2bd8939963",
+ "image": "images/2bd8939963.jpg",
+ "pdf": "pdf/2bd8939963.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "delivery_note",
+ "design": "T1",
+ "page_to_image": [
+  [
+   1.0576905317815226,
+   -0.03145944680082668,
+   103.7820740608343
+  ],
+  [
+   0.08068006003074543,
+   0.9826891586193711,
+   58.80877795979885
+  ],
+  [
+   5.18825184146337e-05,
+   -2.1398458986664526e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the gross weight?",
+   "value": "1341 kg",
+   "present": true,
+   "boxes": [
+    [
+     867.2,
+     766.2,
+     933.2,
+     789.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Gross Weight"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the receiver's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     553.8,
+     909.8,
+     766.1,
+     956.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Received by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "How many of Tile Adhesive Grey 20 kg were actually delivered?",
+   "value": "58",
+   "present": true,
+   "boxes": [
+    [
+     1150.7,
+     599.6,
+     1170.7,
+     620.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Tile Adhesive Grey 20 kg",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     961.6,
+     590.2,
+     982.2,
+     611.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What quantity of Solid Concrete Block 4 inch was ordered?",
+   "value": "68",
+   "present": true,
+   "boxes": [
+    [
+     960.2,
+     718.5,
+     980.8,
+     739.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Solid Concrete Block 4 inch",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "Where is the signature of the person who dispatched the goods?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     946.3,
+     918.7,
+     1202.8,
+     964.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Dispatched by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "How many of Tile Adhesive Grey 20 kg were ordered?",
+   "value": "58",
+   "present": true,
+   "boxes": [
+    [
+     961.6,
+     590.2,
+     982.2,
+     611.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Tile Adhesive Grey 20 kg",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1150.7,
+     599.6,
+     1170.7,
+     620.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  }
+ ]
+}

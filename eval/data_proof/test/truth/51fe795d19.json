@@ -1,0 +1,251 @@
+{
+ "case": "51fe795d19",
+ "image": "images/51fe795d19.jpg",
+ "pdf": "pdf/51fe795d19.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "job_card",
+ "design": "T1",
+ "page_to_image": [
+  [
+   1.0276801883796916,
+   -0.022317079707572535,
+   72.14588390980961
+  ],
+  [
+   0.05845620803160813,
+   0.9950799384619232,
+   33.807018562496324
+  ],
+  [
+   6.590722733226486e-08,
+   -1.6282476377922387e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What did the technician write by hand?",
+   "value": "Old part returned to customer",
+   "present": true,
+   "boxes": [
+    [
+     119.9,
+     930.9,
+     370.1,
+     1029.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician notes"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B8-4893",
+   "present": true,
+   "boxes": [
+    [
+     169.4,
+     830.1,
+     215.8,
+     846.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "How much is the labour charge?",
+   "value": "650.00",
+   "present": true,
+   "boxes": [
+    [
+     1222.1,
+     806.8,
+     1281.7,
+     831.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Labour"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "When was the item brought in?",
+   "value": "02-Sep-2026",
+   "present": true,
+   "boxes": [
+    [
+     799.4,
+     305.2,
+     911.4,
+     332.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Date In"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     209.2,
+     306.2,
+     321.5,
+     333.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "How many of the capacitor were used?",
+   "value": "2",
+   "present": true,
+   "boxes": [
+    [
+     735.8,
+     500.0,
+     746.8,
+     521.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Capacitor",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     734.9,
+     590.0,
+     745.9,
+     611.9
+    ],
+    [
+     734.4,
+     636.0,
+     745.4,
+     657.9
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "Where did the customer sign?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "signature"
+   ],
+   "empty_label": "Customer signature"
+  },
+  {
+   "qid": "q7",
+   "ask": "When was the item handed back?",
+   "value": "02-Sep-2026",
+   "present": true,
+   "boxes": [
+    [
+     209.2,
+     306.2,
+     321.5,
+     333.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Date Out"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     799.4,
+     305.2,
+     911.4,
+     332.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q8",
+   "ask": "What is the unit cost of the inlet valve?",
+   "value": "2,220.00",
+   "present": true,
+   "boxes": [
+    [
+     938.5,
+     557.3,
+     1014.2,
+     582.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Inlet valve",
+     "col": "Cost"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1206.4,
+     572.5,
+     1282.1,
+     598.0
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  }
+ ]
+}

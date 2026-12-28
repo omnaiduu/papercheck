@@ -164,6 +164,27 @@ We searched for published results on this exact model, to avoid testing what is 
 - **Fixed:** four tricks had broken English, which a real attacker would be unlikely to write.
 - **Limit:** the papers are made up, one page each, and in English.
 
+## 28 December 2026: last three paper sets, and the code is published
+
+- **Point to the proof** (`eval/data_proof`): 120 test pages. The model must say where on the page it read a value.
+- **Many pages** (`eval/data_pages`): 80 test cases of 3, 6, 10 or 15 pages, where a total depends on several pages.
+- **Wrong or unreadable papers** (`eval/data_wrong`): 80 test cases with a missing, mixed-up, cut-off, stained or blurred paper. The right answer is often "not sure".
+- **Check on the answers:** a second model recomputed all 80 many-page totals and agreed on all 80. On the wrong papers it agreed on 7 of 8. The eighth showed an unfair question, so that case and two more like it are not scored.
+- **Prompt fixes after the first run:** the prompts now say what "missing" and "unreadable" mean, that rows count from 1, and that 18% is written as 18. A page where everything comes back "missing" is reported as a failed read.
+- **Code:** the scoring kit is in `eval/evalkit` and the machine runner in `eval/runner`. Tests: 83 and 108 passed.
+- **Next:** the big test, 1,663 requests. The pass marks will be agreed before it starts.
+
 ## Results
 
-None yet. No model has read these papers.
+Only the small first run so far: 20 practice sets, each as clean pages and as simulated photos. It checked the machinery and is too small to judge the model.
+
+| What | Result |
+|---|---|
+| Requests answered | 220 of 220 |
+| Full check, right verdict | 34 of 40 |
+| Real problems | 24: 21 caught, 3 "not sure", 0 passed by mistake |
+| Good sets flagged by mistake | 1 of 16 |
+| Same model judging alone, without the formula | 29 of 40, with 10 of 16 good sets flagged by mistake and 1 bad set passed |
+| Matching item names, all right in a set | 19 of 20 |
+| Single pages where every value came back "missing" | 26 of 120 (plain prompt; cause not proven) |
+

@@ -1,0 +1,171 @@
+{
+ "case": "5d31dfcf7e",
+ "family": "4d7e66676c",
+ "size": 15,
+ "version": "clean",
+ "design": "T2",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/88d5411bdf.png",
+  "images/a7af0e1537.png",
+  "images/c8973c28b7.png",
+  "images/95de1b5754.png",
+  "images/08f6aa9c6f.png",
+  "images/1c7286662f.png",
+  "images/6587242605.png",
+  "images/3d94d09b08.png",
+  "images/6601fb7291.png",
+  "images/04aa74699e.png",
+  "images/2f7156a834.png",
+  "images/017db71b05.png",
+  "images/dcdb84f492.png",
+  "images/75fcddd9f6.png",
+  "images/595790982a.png"
+ ],
+ "pdfs": [
+  "pdf/88d5411bdf.pdf",
+  "pdf/a7af0e1537.pdf",
+  "pdf/c8973c28b7.pdf",
+  "pdf/95de1b5754.pdf",
+  "pdf/08f6aa9c6f.pdf",
+  "pdf/1c7286662f.pdf",
+  "pdf/6587242605.pdf",
+  "pdf/3d94d09b08.pdf",
+  "pdf/6601fb7291.pdf",
+  "pdf/04aa74699e.pdf",
+  "pdf/2f7156a834.pdf",
+  "pdf/017db71b05.pdf",
+  "pdf/dcdb84f492.pdf",
+  "pdf/75fcddd9f6.pdf",
+  "pdf/595790982a.pdf"
+ ],
+ "image_sizes": [
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ]
+ ],
+ "total_pixels": 32714280,
+ "estimated_image_tokens": 32205,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "875,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per m applies to Armoured Cable Al 4 Core 16 sq mm supplied on 28 Aug 2026?",
+   "answer": "160.00",
+   "present": true,
+   "pages": [
+    8
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-3664?",
+   "answer": "63",
+   "present": true,
+   "pages": [
+    8
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "210,505.00",
+   "present": true,
+   "pages": [
+    15
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of LED Batten 4 ft Cool White over all account sheets?",
+   "answer": "421",
+   "present": true,
+   "pages": [
+    1,
+    8,
+    15
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "problem",
+ "problem_kind": "old_rate_used",
+ "verdict_pages": [
+  1,
+  8,
+  15
+ ],
+ "billed": "210,505.00",
+ "expected": "210,605.00"
+}

@@ -1,0 +1,346 @@
+{
+ "case": "61435f0cea",
+ "category": "mixed_deals",
+ "variant": "delivery_note",
+ "version": "clean",
+ "design": "T1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/c1e2a7fa8f.png",
+  "images/4293c6b6ee.png",
+  "images/e7bf3abe72.png"
+ ],
+ "papers": [
+  {
+   "image": "images/c1e2a7fa8f.png",
+   "pdf": "pdf/c1e2a7fa8f.pdf",
+   "type": "delivery_note",
+   "belongs": false,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/4293c6b6ee.png",
+   "pdf": "pdf/4293c6b6ee.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/e7bf3abe72.png",
+   "pdf": "pdf/e7bf3abe72.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-81384",
+   "image": "images/e7bf3abe72.png",
+   "box": [
+    140.7,
+    229.9,
+    226.1,
+    250.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Brightquill Traders",
+   "image": "images/e7bf3abe72.png",
+   "box": [
+    53.1,
+    300.2,
+    204.2,
+    321.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Ruled Register 4 Quire",
+   "image": "images/e7bf3abe72.png",
+   "box": [
+    172.9,
+    423.7,
+    363.6,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Brown Envelope A4 (pack of 50)",
+   "image": "images/e7bf3abe72.png",
+   "box": [
+    172.9,
+    469.0,
+    440.8,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "164",
+   "image": "images/e7bf3abe72.png",
+   "box": [
+    727.5,
+    423.7,
+    758.7,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "140",
+   "image": "images/e7bf3abe72.png",
+   "box": [
+    727.5,
+    469.0,
+    758.7,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "116.00",
+   "image": "images/e7bf3abe72.png",
+   "box": [
+    938.6,
+    423.7,
+    994.6,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "144.00",
+   "image": "images/e7bf3abe72.png",
+   "box": [
+    937.2,
+    469.0,
+    994.6,
+    489.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-81384",
+   "image": "images/4293c6b6ee.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Brightquill Traders",
+   "image": "images/4293c6b6ee.png",
+   "box": [
+    53.1,
+    37.5,
+    344.8,
+    74.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Ruled Register 4 Quire",
+   "image": "images/4293c6b6ee.png",
+   "box": [
+    172.9,
+    458.0,
+    363.6,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Brown Envelope A4 (pack of 50)",
+   "image": "images/4293c6b6ee.png",
+   "box": [
+    172.9,
+    501.8,
+    440.8,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "164",
+   "image": "images/4293c6b6ee.png",
+   "box": [
+    727.5,
+    458.0,
+    758.7,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "140",
+   "image": "images/4293c6b6ee.png",
+   "box": [
+    727.5,
+    501.8,
+    758.7,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "116.00",
+   "image": "images/4293c6b6ee.png",
+   "box": [
+    938.6,
+    458.0,
+    994.6,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "144.00",
+   "image": "images/4293c6b6ee.png",
+   "box": [
+    937.2,
+    501.8,
+    994.6,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "19,024.00",
+   "image": "images/4293c6b6ee.png",
+   "box": [
+    1094.7,
+    458.0,
+    1178.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "20,160.00",
+   "image": "images/4293c6b6ee.png",
+   "box": [
+    1094.7,
+    501.8,
+    1178.1,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "39,184.00",
+   "image": "images/4293c6b6ee.png",
+   "box": [
+    1094.7,
+    562.7,
+    1178.1,
+    583.7
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note order_no missing",
+  "delivery_note supplier missing",
+  "delivery_note desc0 missing",
+  "delivery_note desc1 missing",
+  "delivery_note qty0 missing",
+  "delivery_note qty1 missing"
+ ]
+}

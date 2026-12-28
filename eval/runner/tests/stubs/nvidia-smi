@@ -1,0 +1,3 @@
+#!/bin/sh
+[ -e "$STUB_DIR/NO_GPU" ] && exit 9
+echo "GPU 0: fake L40S"

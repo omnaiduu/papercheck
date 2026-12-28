@@ -1,0 +1,371 @@
+{
+ "case": "c2c9ef8317",
+ "category": "sum_wrong",
+ "variant": "line amount",
+ "version": "photo",
+ "design": "P2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/af89a36e3d.jpg",
+  "images/2260f8ecb3.jpg",
+  "images/cef4fe4297.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/af89a36e3d.jpg",
+   "pdf": "pdf/af89a36e3d.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/2260f8ecb3.jpg",
+   "pdf": "pdf/2260f8ecb3.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/cef4fe4297.jpg",
+   "pdf": "pdf/cef4fe4297.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-37814",
+   "image": "images/cef4fe4297.jpg",
+   "box": [
+    709.3,
+    262.2,
+    791.0,
+    282.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Hollin & Reed Sanitary",
+   "image": "images/cef4fe4297.jpg",
+   "box": [
+    152.3,
+    348.4,
+    354.0,
+    370.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Bib Cock Tap Chrome 15 mm",
+   "image": "images/cef4fe4297.jpg",
+   "box": [
+    269.2,
+    464.4,
+    521.7,
+    485.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Solvent Cement 100 ml",
+   "image": "images/cef4fe4297.jpg",
+   "box": [
+    267.7,
+    504.9,
+    471.1,
+    525.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "94",
+   "image": "images/cef4fe4297.jpg",
+   "box": [
+    788.0,
+    469.7,
+    808.9,
+    488.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "165",
+   "image": "images/cef4fe4297.jpg",
+   "box": [
+    777.6,
+    509.2,
+    809.0,
+    528.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "283.00",
+   "image": "images/cef4fe4297.jpg",
+   "box": [
+    983.4,
+    471.6,
+    1040.0,
+    490.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "65.00",
+   "image": "images/cef4fe4297.jpg",
+   "box": [
+    994.4,
+    511.0,
+    1040.8,
+    530.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-37814",
+   "image": "images/2260f8ecb3.jpg",
+   "box": [
+    673.1,
+    381.8,
+    764.8,
+    404.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Hollin & Reed Sanitary",
+   "image": "images/2260f8ecb3.jpg",
+   "box": [
+    78.4,
+    165.2,
+    432.9,
+    210.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Bib Cock Tap Chrome 15 mm",
+   "image": "images/2260f8ecb3.jpg",
+   "box": [
+    261.3,
+    580.6,
+    522.6,
+    606.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Solvent Cement 100 ml",
+   "image": "images/2260f8ecb3.jpg",
+   "box": [
+    262.5,
+    623.7,
+    471.1,
+    647.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "94",
+   "image": "images/2260f8ecb3.jpg",
+   "box": [
+    1061.1,
+    568.4,
+    1084.7,
+    589.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "165",
+   "image": "images/2260f8ecb3.jpg",
+   "box": [
+    1049.2,
+    611.3,
+    1084.5,
+    632.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-37814",
+   "image": "images/af89a36e3d.jpg",
+   "box": [
+    679.4,
+    409.3,
+    770.7,
+    430.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Hollin & Reed Sanitary",
+   "image": "images/af89a36e3d.jpg",
+   "box": [
+    79.1,
+    179.7,
+    439.4,
+    217.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Bib Cock Tap Chrome 15 mm",
+   "image": "images/af89a36e3d.jpg",
+   "box": [
+    213.0,
+    584.5,
+    479.8,
+    610.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Solvent Cement 100 ml",
+   "image": "images/af89a36e3d.jpg",
+   "box": [
+    213.7,
+    625.5,
+    427.2,
+    649.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "94",
+   "image": "images/af89a36e3d.jpg",
+   "box": [
+    768.7,
+    597.3,
+    791.8,
+    617.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "165",
+   "image": "images/af89a36e3d.jpg",
+   "box": [
+    757.6,
+    638.2,
+    792.2,
+    658.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "283.00",
+   "image": "images/af89a36e3d.jpg",
+   "box": [
+    985.9,
+    602.4,
+    1049.4,
+    623.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "65.00",
+   "image": "images/af89a36e3d.jpg",
+   "box": [
+    997.9,
+    643.8,
+    1049.7,
+    664.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "26,692.00",
+   "image": "images/af89a36e3d.jpg",
+   "box": [
+    1153.6,
+    606.2,
+    1245.8,
+    627.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "10,725.00",
+   "image": "images/af89a36e3d.jpg",
+   "box": [
+    1153.9,
+    647.4,
+    1246.1,
+    669.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "37,417.00",
+   "image": "images/af89a36e3d.jpg",
+   "box": [
+    1154.3,
+    703.8,
+    1246.4,
+    725.4
+   ]
+  }
+ ],
+ "verdict": "problem",
+ "reasons": [
+  "line 1: amount is not qty x rate"
+ ]
+}

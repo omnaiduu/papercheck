@@ -1,0 +1,386 @@
+{
+ "case": "d86ac37191",
+ "category": "cut_off",
+ "variant": "bill:cut",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/d7cd5da3a5.jpg",
+  "images/4c587cbc89.jpg",
+  "images/097f54ded5.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/d7cd5da3a5.jpg",
+   "pdf": "pdf/d7cd5da3a5.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/4c587cbc89.jpg",
+   "pdf": "pdf/4c587cbc89.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": "cut",
+   "hidden": [
+    "amt0",
+    "amt1",
+    "rate0",
+    "rate1",
+    "total"
+   ]
+  },
+  {
+   "image": "images/097f54ded5.jpg",
+   "pdf": "pdf/097f54ded5.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-21221",
+   "image": "images/097f54ded5.jpg",
+   "box": [
+    186.1,
+    280.7,
+    268.7,
+    300.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Saffrony Wholesale Foods",
+   "image": "images/097f54ded5.jpg",
+   "box": [
+    86.2,
+    344.1,
+    332.3,
+    364.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Basmati Rice 5 kg",
+   "image": "images/097f54ded5.jpg",
+   "box": [
+    218.7,
+    461.0,
+    392.4,
+    481.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Iodised Table Salt 1 kg",
+   "image": "images/097f54ded5.jpg",
+   "box": [
+    220.2,
+    500.2,
+    454.7,
+    520.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "19",
+   "image": "images/097f54ded5.jpg",
+   "box": [
+    769.8,
+    459.1,
+    790.4,
+    478.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "178",
+   "image": "images/097f54ded5.jpg",
+   "box": [
+    760.8,
+    498.4,
+    791.6,
+    517.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "502.00",
+   "image": "images/097f54ded5.jpg",
+   "box": [
+    1000.8,
+    457.8,
+    1061.4,
+    477.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "23.00",
+   "image": "images/097f54ded5.jpg",
+   "box": [
+    1011.8,
+    497.0,
+    1062.3,
+    516.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-21221",
+   "image": "images/d7cd5da3a5.jpg",
+   "box": [
+    222.7,
+    332.0,
+    301.3,
+    357.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Saffrony Wholesale Foods",
+   "image": "images/d7cd5da3a5.jpg",
+   "box": [
+    127.8,
+    149.8,
+    464.9,
+    205.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Basmati Rice 5 kg",
+   "image": "images/d7cd5da3a5.jpg",
+   "box": [
+    291.6,
+    504.3,
+    458.3,
+    536.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Iodised Table Salt 1 kg",
+   "image": "images/d7cd5da3a5.jpg",
+   "box": [
+    290.8,
+    540.3,
+    516.3,
+    576.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "19",
+   "image": "images/d7cd5da3a5.jpg",
+   "box": [
+    1074.0,
+    456.9,
+    1094.7,
+    478.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "178",
+   "image": "images/d7cd5da3a5.jpg",
+   "box": [
+    1062.7,
+    497.7,
+    1093.3,
+    519.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-21221",
+   "image": "images/4c587cbc89.jpg",
+   "box": [
+    215.6,
+    258.8,
+    293.0,
+    278.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Saffrony Wholesale Foods",
+   "image": "images/4c587cbc89.jpg",
+   "box": [
+    122.0,
+    102.7,
+    450.0,
+    135.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Basmati Rice 5 kg",
+   "image": "images/4c587cbc89.jpg",
+   "box": [
+    236.9,
+    425.9,
+    402.3,
+    448.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Iodised Table Salt 1 kg",
+   "image": "images/4c587cbc89.jpg",
+   "box": [
+    236.3,
+    462.1,
+    460.3,
+    486.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "19",
+   "image": "images/4c587cbc89.jpg",
+   "box": [
+    762.5,
+    415.9,
+    781.9,
+    434.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "178",
+   "image": "images/4c587cbc89.jpg",
+   "box": [
+    753.4,
+    453.4,
+    782.5,
+    472.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/4c587cbc89.jpg",
+   "box": [
+    982.2,
+    409.2,
+    1039.9,
+    428.9
+   ],
+   "true_value": "502.00"
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/4c587cbc89.jpg",
+   "box": [
+    992.7,
+    446.5,
+    1041.0,
+    466.1
+   ],
+   "true_value": "23.00"
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/4c587cbc89.jpg",
+   "box": [
+    1147.2,
+    404.3,
+    1223.8,
+    424.5
+   ],
+   "true_value": "9,538.00"
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/4c587cbc89.jpg",
+   "box": [
+    1148.5,
+    441.6,
+    1225.3,
+    461.9
+   ],
+   "true_value": "4,094.00"
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/4c587cbc89.jpg",
+   "box": [
+    1141.0,
+    496.9,
+    1227.4,
+    517.6
+   ],
+   "true_value": "13,632.00"
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "bill rate0 unreadable",
+  "bill rate1 unreadable",
+  "bill amt0 unreadable",
+  "bill amt1 unreadable",
+  "bill total unreadable"
+ ]
+}

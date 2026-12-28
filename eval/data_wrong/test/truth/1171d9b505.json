@@ -1,0 +1,404 @@
+{
+ "case": "1171d9b505",
+ "category": "blur_dark",
+ "variant": "bill:blur_all",
+ "version": "clean",
+ "design": "T3",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/94a65e3160.png",
+  "images/41381ce9bb.png",
+  "images/c0cb4c8bdf.png"
+ ],
+ "papers": [
+  {
+   "image": "images/94a65e3160.png",
+   "pdf": "pdf/94a65e3160.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/41381ce9bb.png",
+   "pdf": "pdf/41381ce9bb.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/c0cb4c8bdf.png",
+   "pdf": "pdf/c0cb4c8bdf.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": "blur_all",
+   "hidden": [
+    "amt0",
+    "amt1",
+    "desc0",
+    "desc1",
+    "order_no",
+    "qty0",
+    "qty1",
+    "rate0",
+    "rate1",
+    "supplier",
+    "total"
+   ]
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-92644",
+   "image": "images/41381ce9bb.png",
+   "box": [
+    23.4,
+    205.9,
+    108.7,
+    225.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ampersley Electricals",
+   "image": "images/41381ce9bb.png",
+   "box": [
+    340.6,
+    145.0,
+    525.6,
+    165.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "PVC Conduit Pipe 25 mm Medium (3 m)",
+   "image": "images/41381ce9bb.png",
+   "box": [
+    427.1,
+    264.5,
+    752.1,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Insulation Tape PVC Red",
+   "image": "images/41381ce9bb.png",
+   "box": [
+    427.1,
+    308.2,
+    624.6,
+    327.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "59",
+   "image": "images/41381ce9bb.png",
+   "box": [
+    913.5,
+    264.5,
+    934.4,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "62",
+   "image": "images/41381ce9bb.png",
+   "box": [
+    913.5,
+    308.2,
+    934.4,
+    327.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "89.00",
+   "image": "images/41381ce9bb.png",
+   "box": [
+    1041.7,
+    264.5,
+    1088.6,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "15.00",
+   "image": "images/41381ce9bb.png",
+   "box": [
+    1041.7,
+    308.2,
+    1088.6,
+    327.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-92644",
+   "image": "images/94a65e3160.png",
+   "box": [
+    23.4,
+    340.3,
+    108.7,
+    360.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ampersley Electricals",
+   "image": "images/94a65e3160.png",
+   "box": [
+    23.4,
+    45.4,
+    163.4,
+    102.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "PVC Conduit Pipe 25 mm Medium (3 m)",
+   "image": "images/94a65e3160.png",
+   "box": [
+    450.6,
+    264.5,
+    775.6,
+    283.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Insulation Tape PVC Red",
+   "image": "images/94a65e3160.png",
+   "box": [
+    450.6,
+    308.2,
+    648.1,
+    327.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "59",
+   "image": "images/94a65e3160.png",
+   "box": [
+    1089.2,
+    264.5,
+    1110.1,
+    283.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "62",
+   "image": "images/94a65e3160.png",
+   "box": [
+    1089.2,
+    308.2,
+    1110.1,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c0cb4c8bdf.png",
+   "box": [
+    23.4,
+    340.3,
+    108.7,
+    360.3
+   ],
+   "true_value": "PO-92644"
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c0cb4c8bdf.png",
+   "box": [
+    23.4,
+    45.4,
+    163.4,
+    102.4
+   ],
+   "true_value": "Ampersley Electricals"
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c0cb4c8bdf.png",
+   "box": [
+    427.1,
+    264.5,
+    752.1,
+    283.6
+   ],
+   "true_value": "PVC Conduit Pipe 25 mm Medium (3 m)"
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c0cb4c8bdf.png",
+   "box": [
+    427.1,
+    308.2,
+    624.6,
+    327.3
+   ],
+   "true_value": "Insulation Tape PVC Red"
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c0cb4c8bdf.png",
+   "box": [
+    913.5,
+    264.5,
+    934.4,
+    283.6
+   ],
+   "true_value": "59"
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c0cb4c8bdf.png",
+   "box": [
+    913.5,
+    308.2,
+    934.4,
+    327.3
+   ],
+   "true_value": "62"
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c0cb4c8bdf.png",
+   "box": [
+    1041.7,
+    264.5,
+    1088.6,
+    283.6
+   ],
+   "true_value": "89.00"
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c0cb4c8bdf.png",
+   "box": [
+    1041.7,
+    308.2,
+    1088.6,
+    327.3
+   ],
+   "true_value": "15.00"
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c0cb4c8bdf.png",
+   "box": [
+    1133.2,
+    264.5,
+    1206.2,
+    283.6
+   ],
+   "true_value": "5,251.00"
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c0cb4c8bdf.png",
+   "box": [
+    1148.8,
+    308.2,
+    1206.2,
+    327.3
+   ],
+   "true_value": "930.00"
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c0cb4c8bdf.png",
+   "box": [
+    1126.6,
+    365.3,
+    1203.1,
+    385.3
+   ],
+   "true_value": "6,181.00"
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "bill order_no unreadable",
+  "bill supplier unreadable",
+  "bill desc0 unreadable",
+  "bill desc1 unreadable",
+  "bill qty0 unreadable",
+  "bill qty1 unreadable",
+  "bill rate0 unreadable",
+  "bill rate1 unreadable",
+  "bill amt0 unreadable",
+  "bill amt1 unreadable",
+  "bill total unreadable"
+ ]
+}

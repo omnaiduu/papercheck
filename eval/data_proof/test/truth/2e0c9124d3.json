@@ -1,0 +1,186 @@
+{
+ "case": "2e0c9124d3",
+ "image": "images/2e0c9124d3.jpg",
+ "pdf": "pdf/2e0c9124d3.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "delivery_note",
+ "design": "T3",
+ "page_to_image": [
+  [
+   1.0267767291986951,
+   -0.024292496180996027,
+   93.53616883483542
+  ],
+  [
+   0.09121029185609174,
+   0.9530297088858946,
+   32.19994528188831
+  ],
+  [
+   3.1963510687666606e-05,
+   -2.6351669935627165e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the expected payment due date?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "due",
+    "payment"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the form issue number in the small print?",
+   "value": "F89.1",
+   "present": true,
+   "boxes": [
+    [
+     504.1,
+     531.2,
+     537.4,
+     546.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Form issue"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity of Permanent Marker Black (box of 10) was delivered?",
+   "value": "67",
+   "present": true,
+   "boxes": [
+    [
+     1190.3,
+     415.6,
+     1210.6,
+     435.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Permanent Marker Black (box of 10)",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the signature of the person who dispatched the goods?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     990.2,
+     680.2,
+     1144.0,
+     729.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Dispatched by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "How many of Ruled Register 2 Quire were ordered?",
+   "value": "85",
+   "present": true,
+   "boxes": [
+    [
+     1049.2,
+     363.3,
+     1069.5,
+     382.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Ruled Register 2 Quire",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1190.0,
+     374.6,
+     1210.3,
+     394.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "How many of Ruled Register 2 Quire were actually delivered?",
+   "value": "85",
+   "present": true,
+   "boxes": [
+    [
+     1190.0,
+     374.6,
+     1210.3,
+     394.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Ruled Register 2 Quire",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1049.2,
+     363.3,
+     1069.5,
+     382.9
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  }
+ ]
+}

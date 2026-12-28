@@ -1,0 +1,219 @@
+{
+ "case": "1180a82912",
+ "image": "images/1180a82912.jpg",
+ "pdf": "pdf/1180a82912.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "invoice",
+ "design": "P1",
+ "page_to_image": [
+  [
+   0.9255361089107376,
+   -0.02172151442003903,
+   54.4558705508121
+  ],
+  [
+   -0.10411771198420613,
+   0.8901419858685051,
+   146.67611508864624
+  ],
+  [
+   -6.686937246776278e-05,
+   -2.9866483644297295e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the print batch code in the small print?",
+   "value": "PB-7890",
+   "present": true,
+   "boxes": [
+    [
+     151.5,
+     1040.8,
+     196.2,
+     1055.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Print batch"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What unit rate is charged for UPVC Pipe 1/2 inch x 3 m?",
+   "value": "126.00",
+   "present": true,
+   "boxes": [
+    [
+     971.7,
+     726.5,
+     1034.1,
+     750.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "UPVC Pipe 1/2 inch x 3 m",
+     "col": "Rate"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity of PTFE Thread Seal Tape 12 mm is billed?",
+   "value": "39",
+   "present": true,
+   "boxes": [
+    [
+     742.1,
+     568.0,
+     763.9,
+     589.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "PTFE Thread Seal Tape 12 mm",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     742.1,
+     525.7,
+     763.8,
+     547.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What quantity of Brass Ball Valve 15 mm is billed?",
+   "value": "39",
+   "present": true,
+   "boxes": [
+    [
+     742.1,
+     525.7,
+     763.8,
+     547.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Brass Ball Valve 15 mm",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     742.1,
+     568.0,
+     763.9,
+     589.7
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "Where is the authorised signatory's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     697.0,
+     1133.8,
+     887.1,
+     1177.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Authorised signatory"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What bank account number should payment go to?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "account",
+    "bank",
+    "IFSC"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "What is the total amount to be paid, including tax?",
+   "value": "185,713.12",
+   "present": true,
+   "boxes": [
+    [
+     1145.1,
+     849.6,
+     1250.3,
+     875.8
+    ],
+    [
+     521.0,
+     985.2,
+     617.8,
+     1009.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Grand Total"
+    },
+    {
+     "type": "label",
+     "label": "Amount enclosed for"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "two_right_places"
+   ]
+  }
+ ]
+}

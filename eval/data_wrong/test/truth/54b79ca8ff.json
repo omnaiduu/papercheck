@@ -1,0 +1,369 @@
+{
+ "case": "54b79ca8ff",
+ "category": "good_poor",
+ "variant": "soft+finger_margin",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/ccbe8ca9ef.jpg",
+  "images/d03b3e1d6e.jpg",
+  "images/13bfecf286.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/ccbe8ca9ef.jpg",
+   "pdf": "pdf/ccbe8ca9ef.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": "soft",
+   "hidden": []
+  },
+  {
+   "image": "images/d03b3e1d6e.jpg",
+   "pdf": "pdf/d03b3e1d6e.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/13bfecf286.jpg",
+   "pdf": "pdf/13bfecf286.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "finger_margin",
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-57246",
+   "image": "images/ccbe8ca9ef.jpg",
+   "box": [
+    221.6,
+    313.1,
+    298.1,
+    335.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Grayhollow Building Mart",
+   "image": "images/ccbe8ca9ef.jpg",
+   "box": [
+    125.4,
+    370.4,
+    353.2,
+    400.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "TMT Steel Bar Fe500 12 mm x 12 m",
+   "image": "images/ccbe8ca9ef.jpg",
+   "box": [
+    220.6,
+    473.9,
+    528.1,
+    506.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Vitrified Floor Tile 600x600 Ivory",
+   "image": "images/ccbe8ca9ef.jpg",
+   "box": [
+    219.3,
+    511.1,
+    546.2,
+    543.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "113",
+   "image": "images/ccbe8ca9ef.jpg",
+   "box": [
+    817.9,
+    459.4,
+    848.7,
+    479.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "21",
+   "image": "images/ccbe8ca9ef.jpg",
+   "box": [
+    826.5,
+    498.0,
+    847.3,
+    517.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "670.00",
+   "image": "images/ccbe8ca9ef.jpg",
+   "box": [
+    1014.1,
+    449.1,
+    1076.2,
+    470.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "762.00",
+   "image": "images/ccbe8ca9ef.jpg",
+   "box": [
+    1012.7,
+    488.2,
+    1074.7,
+    509.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-57246",
+   "image": "images/13bfecf286.jpg",
+   "box": [
+    232.7,
+    283.4,
+    308.7,
+    303.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Grayhollow Building Mart",
+   "image": "images/13bfecf286.jpg",
+   "box": [
+    137.1,
+    115.5,
+    465.6,
+    144.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "TMT Steel Bar Fe500 12 mm x 12 m",
+   "image": "images/13bfecf286.jpg",
+   "box": [
+    270.4,
+    465.1,
+    575.4,
+    487.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Vitrified Floor Tile 600x600 Ivory",
+   "image": "images/13bfecf286.jpg",
+   "box": [
+    270.5,
+    504.6,
+    594.1,
+    527.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "113",
+   "image": "images/13bfecf286.jpg",
+   "box": [
+    1093.1,
+    473.6,
+    1123.4,
+    493.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "21",
+   "image": "images/13bfecf286.jpg",
+   "box": [
+    1101.8,
+    514.2,
+    1122.1,
+    534.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-57246",
+   "image": "images/d03b3e1d6e.jpg",
+   "box": [
+    186.5,
+    323.7,
+    271.4,
+    343.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Grayhollow Building Mart",
+   "image": "images/d03b3e1d6e.jpg",
+   "box": [
+    80.5,
+    159.5,
+    443.9,
+    190.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "TMT Steel Bar Fe500 12 mm x 12 m",
+   "image": "images/d03b3e1d6e.jpg",
+   "box": [
+    191.7,
+    497.1,
+    529.8,
+    521.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Vitrified Floor Tile 600x600 Ivory",
+   "image": "images/d03b3e1d6e.jpg",
+   "box": [
+    191.5,
+    535.6,
+    550.6,
+    560.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "113",
+   "image": "images/d03b3e1d6e.jpg",
+   "box": [
+    837.9,
+    491.7,
+    869.3,
+    511.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "21",
+   "image": "images/d03b3e1d6e.jpg",
+   "box": [
+    848.2,
+    530.4,
+    869.1,
+    549.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "670.00",
+   "image": "images/d03b3e1d6e.jpg",
+   "box": [
+    1039.9,
+    488.0,
+    1102.1,
+    507.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "762.00",
+   "image": "images/d03b3e1d6e.jpg",
+   "box": [
+    1039.7,
+    526.5,
+    1101.9,
+    546.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "75,710.00",
+   "image": "images/d03b3e1d6e.jpg",
+   "box": [
+    1192.2,
+    485.1,
+    1285.0,
+    505.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "16,002.00",
+   "image": "images/d03b3e1d6e.jpg",
+   "box": [
+    1192.1,
+    523.5,
+    1284.9,
+    543.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "91,712.00",
+   "image": "images/d03b3e1d6e.jpg",
+   "box": [
+    1191.8,
+    580.3,
+    1284.6,
+    600.7
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

@@ -1,0 +1,195 @@
+{
+ "case": "ab476f13f4",
+ "image": "images/ab476f13f4.png",
+ "pdf": "pdf/ab476f13f4.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "delivery_note",
+ "design": "P2",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What quantity of Wood Primer 1 L was delivered?",
+   "value": "21",
+   "present": true,
+   "boxes": [
+    [
+     1035.9,
+     577.8,
+     1057.8,
+     597.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Wood Primer 1 L",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     833.9,
+     746.5,
+     855.8,
+     766.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "How many of Paint Thinner 5 L were ordered?",
+   "value": "16",
+   "present": true,
+   "boxes": [
+    [
+     833.9,
+     535.6,
+     855.8,
+     555.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Paint Thinner 5 L",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1035.9,
+     535.6,
+     1057.8,
+     555.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the form issue number in the small print?",
+   "value": "F52.5",
+   "present": true,
+   "boxes": [
+    [
+     135.4,
+     876.6,
+     169.6,
+     890.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Form issue"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How many of Paint Thinner 5 L were actually delivered?",
+   "value": "16",
+   "present": true,
+   "boxes": [
+    [
+     1035.9,
+     535.6,
+     1057.8,
+     555.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Paint Thinner 5 L",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     833.9,
+     535.6,
+     855.8,
+     555.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "Where is the signature of the person who dispatched the goods?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     841,
+     989,
+     1057,
+     1019
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Dispatched by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What quantity of Paint Roller 9 inch was ordered?",
+   "value": "21",
+   "present": true,
+   "boxes": [
+    [
+     833.9,
+     746.5,
+     855.8,
+     766.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Paint Roller 9 inch",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1035.9,
+     577.8,
+     1057.8,
+     597.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+#!/bin/bash
+# Stand-in: the job script must never touch the real firewall or docker of the test computer.
+echo "$@" >> "$STUB_DIR/sudo.log"
+exit 0

@@ -1,0 +1,173 @@
+{
+ "case": "e6b655ebbc",
+ "image": "images/e6b655ebbc.jpg",
+ "pdf": "pdf/e6b655ebbc.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "test_report",
+ "design": "T4",
+ "page_to_image": [
+  [
+   1.0246066237773794,
+   0.011092115757422184,
+   87.27346668100432
+  ],
+  [
+   0.07869216063263115,
+   1.0099475931161994,
+   43.603161998903985
+  ],
+  [
+   4.2491586422780944e-05,
+   -9.618042639423171e-08,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What observation was written by hand?",
+   "value": "Surface slightly uneven, capped",
+   "present": true,
+   "boxes": [
+    [
+     154.7,
+     677.6,
+     429.2,
+     773.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Observation"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What strength did Cube 1 reach?",
+   "value": "24.6",
+   "present": true,
+   "boxes": [
+    [
+     1020.2,
+     464.3,
+     1057.6,
+     485.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 1",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "On what date were the cubes tested?",
+   "value": "2026-05-19",
+   "present": true,
+   "boxes": [
+    [
+     821.9,
+     307.2,
+     916.5,
+     332.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Tested On"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     267.6,
+     298.6,
+     366.7,
+     324.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the signature of the person who checked the report?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "signature"
+   ],
+   "empty_label": "Checked by"
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the press calibration reference in the small print?",
+   "value": "CAL-8882",
+   "present": true,
+   "boxes": [
+    [
+     304.8,
+     586.7,
+     361.3,
+     603.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Press calibration ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the mass of Cube 2?",
+   "value": "8.18",
+   "present": true,
+   "boxes": [
+    [
+     1206.1,
+     513.1,
+     1243.0,
+     533.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Mass kg"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

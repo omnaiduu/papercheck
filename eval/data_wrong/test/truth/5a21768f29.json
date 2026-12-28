@@ -1,0 +1,326 @@
+{
+ "case": "5a21768f29",
+ "category": "duplicate",
+ "variant": "delivery_note sent twice, bill absent",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/8a935c42d3.jpg",
+  "images/855f7fe76d.png",
+  "images/77eac748e9.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/8a935c42d3.jpg",
+   "pdf": "pdf/8a935c42d3.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/855f7fe76d.png",
+   "pdf": "pdf/77eac748e9.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/77eac748e9.jpg",
+   "pdf": "pdf/77eac748e9.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-89819",
+   "image": "images/8a935c42d3.jpg",
+   "box": [
+    211.4,
+    274.5,
+    287.2,
+    298.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/8a935c42d3.jpg",
+   "box": [
+    117.0,
+    333.1,
+    334.0,
+    365.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Ceiling Fan 900 mm Brown",
+   "image": "images/8a935c42d3.jpg",
+   "box": [
+    221.3,
+    440.5,
+    450.1,
+    472.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "LED Batten 4 ft Cool White",
+   "image": "images/8a935c42d3.jpg",
+   "box": [
+    220.9,
+    478.3,
+    468.9,
+    510.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "91",
+   "image": "images/8a935c42d3.jpg",
+   "box": [
+    737.2,
+    423.4,
+    757.3,
+    443.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "127",
+   "image": "images/8a935c42d3.jpg",
+   "box": [
+    726.9,
+    462.7,
+    756.8,
+    483.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "1,466.00",
+   "image": "images/8a935c42d3.jpg",
+   "box": [
+    953.3,
+    408.0,
+    1034.6,
+    431.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "356.00",
+   "image": "images/8a935c42d3.jpg",
+   "box": [
+    972.9,
+    447.8,
+    1034.0,
+    470.5
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-89819",
+   "image": "images/855f7fe76d.png",
+   "box": [
+    145.7,
+    212.9,
+    224.7,
+    232.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/855f7fe76d.png",
+   "box": [
+    46.9,
+    50.1,
+    371.4,
+    77.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Ceiling Fan 900 mm Brown",
+   "image": "images/855f7fe76d.png",
+   "box": [
+    208.0,
+    391.0,
+    445.0,
+    410.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "LED Batten 4 ft Cool White",
+   "image": "images/855f7fe76d.png",
+   "box": [
+    208.0,
+    430.1,
+    464.8,
+    449.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "91",
+   "image": "images/855f7fe76d.png",
+   "box": [
+    1012.8,
+    391.0,
+    1032.6,
+    410.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "127",
+   "image": "images/855f7fe76d.png",
+   "box": [
+    1003.0,
+    430.1,
+    1032.6,
+    449.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "bill order_no missing",
+  "bill supplier missing",
+  "bill desc0 missing",
+  "bill desc1 missing",
+  "bill qty0 missing",
+  "bill qty1 missing",
+  "bill rate0 missing",
+  "bill rate1 missing",
+  "bill amt0 missing",
+  "bill amt1 missing",
+  "bill total missing"
+ ]
+}

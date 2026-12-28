@@ -1,0 +1,215 @@
+{
+ "case": "8c070a5df1",
+ "image": "images/8c070a5df1.png",
+ "pdf": "pdf/8c070a5df1.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "fee_receipt",
+ "design": "T1",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "How much was paid in total on this receipt?",
+   "value": "25,550.00",
+   "present": true,
+   "boxes": [
+    [
+     1094.7,
+     675.2,
+     1178.1,
+     696.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Total Paid"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "How much was charged as examination fee?",
+   "value": "7,850.00",
+   "present": true,
+   "boxes": [
+    [
+     1105.1,
+     394.0,
+     1178.1,
+     414.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Examination fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1105.1,
+     712.7,
+     1178.1,
+     733.7
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the ledger folio in the small print?",
+   "value": "LF/275",
+   "present": true,
+   "boxes": [
+    [
+     120.9,
+     837.8,
+     157.4,
+     850.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Ledger folio"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is written by hand in the note space?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "handwritten"
+   ],
+   "empty_label": "Note"
+  },
+  {
+   "qid": "q5",
+   "ask": "How much was charged as laboratory fee?",
+   "value": "800.00",
+   "present": true,
+   "boxes": [
+    [
+     1120.8,
+     483.0,
+     1178.1,
+     504.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Laboratory fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What was the previous balance?",
+   "value": "7,850.00",
+   "present": true,
+   "boxes": [
+    [
+     1105.1,
+     712.7,
+     1178.1,
+     733.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Previous Balance"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1105.1,
+     394.0,
+     1178.1,
+     414.9
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "How much was charged as library fee?",
+   "value": "7,350.00",
+   "present": true,
+   "boxes": [
+    [
+     1105.1,
+     526.8,
+     1178.1,
+     547.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Library fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q8",
+   "ask": "How much was charged as transport fee?",
+   "value": "2,000.00",
+   "present": true,
+   "boxes": [
+    [
+     1105.1,
+     437.7,
+     1178.1,
+     458.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Transport fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

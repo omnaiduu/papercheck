@@ -1,0 +1,171 @@
+{
+ "case": "45a98c6bed",
+ "family": "10f248738f",
+ "size": 15,
+ "version": "clean",
+ "design": "T2",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/4b06ff4e47.png",
+  "images/1b74fd3129.png",
+  "images/76db906f26.png",
+  "images/c73703ca00.png",
+  "images/5d7c882e51.png",
+  "images/45900241df.png",
+  "images/c9f2406c30.png",
+  "images/f17d977b1c.png",
+  "images/6fe5ada598.png",
+  "images/5e486ba4cd.png",
+  "images/17483d51f9.png",
+  "images/a05793cf5e.png",
+  "images/2abfc13cb2.png",
+  "images/f72165bbd9.png",
+  "images/30022f3fa2.png"
+ ],
+ "pdfs": [
+  "pdf/4b06ff4e47.pdf",
+  "pdf/1b74fd3129.pdf",
+  "pdf/76db906f26.pdf",
+  "pdf/c73703ca00.pdf",
+  "pdf/5d7c882e51.pdf",
+  "pdf/45900241df.pdf",
+  "pdf/c9f2406c30.pdf",
+  "pdf/f17d977b1c.pdf",
+  "pdf/6fe5ada598.pdf",
+  "pdf/5e486ba4cd.pdf",
+  "pdf/17483d51f9.pdf",
+  "pdf/a05793cf5e.pdf",
+  "pdf/2abfc13cb2.pdf",
+  "pdf/f72165bbd9.pdf",
+  "pdf/30022f3fa2.pdf"
+ ],
+ "image_sizes": [
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ]
+ ],
+ "total_pixels": 32714280,
+ "estimated_image_tokens": 32205,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "325,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per pkt applies to Staple Pins No.10 supplied on 05 Aug 2026?",
+   "answer": "12.00",
+   "present": true,
+   "pages": [
+    8
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-2187?",
+   "answer": "71",
+   "present": true,
+   "pages": [
+    8
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "55,987.00",
+   "present": true,
+   "pages": [
+    15
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of Brown Envelope A4 (pack of 50) over all account sheets?",
+   "answer": "347",
+   "present": true,
+   "pages": [
+    1,
+    8,
+    15
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "problem",
+ "problem_kind": "old_rate_used",
+ "verdict_pages": [
+  1,
+  8,
+  15
+ ],
+ "billed": "55,987.00",
+ "expected": "56,047.00"
+}

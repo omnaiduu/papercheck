@@ -1,0 +1,160 @@
+{
+ "case": "81d0fd1ef5",
+ "image": "images/81d0fd1ef5.jpg",
+ "pdf": "pdf/81d0fd1ef5.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "delivery_note",
+ "design": "P2",
+ "page_to_image": [
+  [
+   1.0705379077561021,
+   -0.01669676687716309,
+   78.53948622700679
+  ],
+  [
+   0.0931285515225256,
+   0.9579209969374719,
+   46.438632299144444
+  ],
+  [
+   4.248866708437521e-05,
+   -1.759470270495104e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the expected payment due date?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "due",
+    "payment"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the signature of the person who dispatched the goods?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     945.0,
+     972.4,
+     1192.2,
+     1016.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Dispatched by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity of Sandpaper Sheet Grit 120 was ordered?",
+   "value": "39",
+   "present": true,
+   "boxes": [
+    [
+     937.9,
+     740.8,
+     959.9,
+     761.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Sandpaper Sheet Grit 120",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     799.0,
+     783.2,
+     821.2,
+     803.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How many of Exterior Emulsion White 20 L were ordered?",
+   "value": "30",
+   "present": true,
+   "boxes": [
+    [
+     937.9,
+     621.0,
+     959.9,
+     641.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Exterior Emulsion White 20 L",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1139.2,
+     634.0,
+     1160.9,
+     654.2
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the form issue number in the small print?",
+   "value": "F69.4",
+   "present": true,
+   "boxes": [
+    [
+     211.8,
+     824.7,
+     248.5,
+     840.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Form issue"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  }
+ ]
+}

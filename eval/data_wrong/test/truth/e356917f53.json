@@ -1,0 +1,346 @@
+{
+ "case": "e356917f53",
+ "category": "duplicate",
+ "variant": "bill sent twice, delivery_note absent",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/3e95767dc2.jpg",
+  "images/abbb911322.jpg",
+  "images/4eb164c1c0.png"
+ ],
+ "papers": [
+  {
+   "image": "images/3e95767dc2.jpg",
+   "pdf": "pdf/3e95767dc2.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/abbb911322.jpg",
+   "pdf": "pdf/abbb911322.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/4eb164c1c0.png",
+   "pdf": "pdf/3e95767dc2.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-24986",
+   "image": "images/abbb911322.jpg",
+   "box": [
+    180.6,
+    297.8,
+    258.2,
+    321.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Nibwood Stationers",
+   "image": "images/abbb911322.jpg",
+   "box": [
+    86.2,
+    360.2,
+    259.6,
+    388.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Brown Envelope A4 (pack of 50)",
+   "image": "images/abbb911322.jpg",
+   "box": [
+    195.2,
+    464.6,
+    488.7,
+    497.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Toner Cartridge 88A Compatible",
+   "image": "images/abbb911322.jpg",
+   "box": [
+    196.0,
+    504.1,
+    489.5,
+    536.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "146",
+   "image": "images/abbb911322.jpg",
+   "box": [
+    774.5,
+    449.1,
+    805.5,
+    470.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "48",
+   "image": "images/abbb911322.jpg",
+   "box": [
+    785.6,
+    489.2,
+    806.3,
+    509.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "145.00",
+   "image": "images/abbb911322.jpg",
+   "box": [
+    988.3,
+    437.1,
+    1051.2,
+    459.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "971.00",
+   "image": "images/abbb911322.jpg",
+   "box": [
+    989.1,
+    477.7,
+    1052.1,
+    500.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-24986",
+   "image": "images/3e95767dc2.jpg",
+   "box": [
+    220.9,
+    338.7,
+    298.2,
+    360.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Nibwood Stationers",
+   "image": "images/3e95767dc2.jpg",
+   "box": [
+    129.2,
+    182.8,
+    375.5,
+    219.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Brown Envelope A4 (pack of 50)",
+   "image": "images/3e95767dc2.jpg",
+   "box": [
+    226.8,
+    497.4,
+    517.3,
+    529.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Toner Cartridge 88A Compatible",
+   "image": "images/3e95767dc2.jpg",
+   "box": [
+    225.8,
+    534.8,
+    516.8,
+    567.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "146",
+   "image": "images/3e95767dc2.jpg",
+   "box": [
+    791.1,
+    483.0,
+    819.9,
+    502.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "48",
+   "image": "images/3e95767dc2.jpg",
+   "box": [
+    800.6,
+    520.3,
+    819.8,
+    539.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "145.00",
+   "image": "images/3e95767dc2.jpg",
+   "box": [
+    989.9,
+    472.2,
+    1047.3,
+    493.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "971.00",
+   "image": "images/3e95767dc2.jpg",
+   "box": [
+    990.2,
+    509.4,
+    1047.7,
+    530.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "21,170.00",
+   "image": "images/3e95767dc2.jpg",
+   "box": [
+    1140.5,
+    463.7,
+    1226.5,
+    485.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "46,608.00",
+   "image": "images/3e95767dc2.jpg",
+   "box": [
+    1141.0,
+    500.9,
+    1227.1,
+    523.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "67,778.00",
+   "image": "images/3e95767dc2.jpg",
+   "box": [
+    1141.7,
+    556.0,
+    1228.0,
+    578.4
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note order_no missing",
+  "delivery_note supplier missing",
+  "delivery_note desc0 missing",
+  "delivery_note desc1 missing",
+  "delivery_note qty0 missing",
+  "delivery_note qty1 missing"
+ ]
+}

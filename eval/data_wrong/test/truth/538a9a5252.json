@@ -1,0 +1,486 @@
+{
+ "case": "538a9a5252",
+ "category": "good_poor",
+ "variant": "stain_elsewhere",
+ "version": "clean",
+ "design": "T3",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 3,
+ "images": [
+  "images/328beaba73.png",
+  "images/c2baaf1568.png",
+  "images/e05ab8a9e8.png"
+ ],
+ "papers": [
+  {
+   "image": "images/328beaba73.png",
+   "pdf": "pdf/328beaba73.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "stain_elsewhere",
+   "hidden": []
+  },
+  {
+   "image": "images/c2baaf1568.png",
+   "pdf": "pdf/c2baaf1568.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/e05ab8a9e8.png",
+   "pdf": "pdf/e05ab8a9e8.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-17433",
+   "image": "images/c2baaf1568.png",
+   "box": [
+    23.4,
+    205.9,
+    108.7,
+    225.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Brightquill Traders",
+   "image": "images/c2baaf1568.png",
+   "box": [
+    340.6,
+    145.0,
+    497.5,
+    165.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Ball Pen Black (box of 20)",
+   "image": "images/c2baaf1568.png",
+   "box": [
+    431.3,
+    264.5,
+    641.1,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "A4 Copier Paper 80 GSM (500 sh)",
+   "image": "images/c2baaf1568.png",
+   "box": [
+    431.3,
+    308.2,
+    705.2,
+    327.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc2",
+   "status": "found",
+   "value": "Glue Stick 15 g",
+   "image": "images/c2baaf1568.png",
+   "box": [
+    431.3,
+    352.0,
+    555.9,
+    371.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "158",
+   "image": "images/c2baaf1568.png",
+   "box": [
+    862.2,
+    264.5,
+    893.5,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "58",
+   "image": "images/c2baaf1568.png",
+   "box": [
+    872.7,
+    308.2,
+    893.5,
+    327.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty2",
+   "status": "found",
+   "value": "165",
+   "image": "images/c2baaf1568.png",
+   "box": [
+    862.2,
+    352.0,
+    893.5,
+    371.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "84.00",
+   "image": "images/c2baaf1568.png",
+   "box": [
+    1023.6,
+    264.5,
+    1070.5,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "277.00",
+   "image": "images/c2baaf1568.png",
+   "box": [
+    1013.1,
+    308.2,
+    1070.5,
+    327.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate2",
+   "status": "found",
+   "value": "33.00",
+   "image": "images/c2baaf1568.png",
+   "box": [
+    1023.6,
+    352.0,
+    1070.5,
+    371.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-17433",
+   "image": "images/328beaba73.png",
+   "box": [
+    23.4,
+    310.6,
+    108.7,
+    330.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Brightquill Traders",
+   "image": "images/328beaba73.png",
+   "box": [
+    23.4,
+    45.4,
+    270.3,
+    72.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Ball Pen Black (box of 20)",
+   "image": "images/328beaba73.png",
+   "box": [
+    462.3,
+    264.5,
+    672.2,
+    283.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "A4 Copier Paper 80 GSM (500 sh)",
+   "image": "images/328beaba73.png",
+   "box": [
+    462.3,
+    308.2,
+    736.3,
+    327.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc2",
+   "status": "found",
+   "value": "Glue Stick 15 g",
+   "image": "images/328beaba73.png",
+   "box": [
+    462.3,
+    352.0,
+    587.0,
+    371.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "158",
+   "image": "images/328beaba73.png",
+   "box": [
+    1067.9,
+    264.5,
+    1099.2,
+    283.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "58",
+   "image": "images/328beaba73.png",
+   "box": [
+    1078.3,
+    308.2,
+    1099.2,
+    327.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty2",
+   "status": "found",
+   "value": "165",
+   "image": "images/328beaba73.png",
+   "box": [
+    1067.9,
+    352.0,
+    1099.2,
+    371.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-17433",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    23.4,
+    310.6,
+    108.7,
+    330.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Brightquill Traders",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    23.4,
+    45.4,
+    270.3,
+    72.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Ball Pen Black (box of 20)",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    431.3,
+    264.5,
+    641.1,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "A4 Copier Paper 80 GSM (500 sh)",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    431.3,
+    308.2,
+    705.2,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc2",
+   "status": "found",
+   "value": "Glue Stick 15 g",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    431.3,
+    352.0,
+    555.9,
+    371.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "158",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    862.2,
+    264.5,
+    893.5,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "58",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    872.7,
+    308.2,
+    893.5,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty2",
+   "status": "found",
+   "value": "165",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    862.2,
+    352.0,
+    893.5,
+    371.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "84.00",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    1023.6,
+    264.5,
+    1070.5,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "277.00",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    1013.1,
+    308.2,
+    1070.5,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate2",
+   "status": "found",
+   "value": "33.00",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    1023.6,
+    352.0,
+    1070.5,
+    371.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "13,272.00",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    1122.7,
+    264.5,
+    1206.2,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "16,066.00",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    1122.7,
+    308.2,
+    1206.2,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt2",
+   "status": "found",
+   "value": "5,445.00",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    1133.2,
+    352.0,
+    1206.2,
+    371.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "34,783.00",
+   "image": "images/e05ab8a9e8.png",
+   "box": [
+    1115.6,
+    409.0,
+    1203.1,
+    429.1
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

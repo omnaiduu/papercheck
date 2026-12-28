@@ -1,0 +1,124 @@
+{
+ "case": "e49c9440f0",
+ "image": "images/e49c9440f0.png",
+ "pdf": "pdf/e49c9440f0.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "job_card",
+ "design": "T4",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What did the technician write by hand?",
+   "value": "Noise gone after bearing change",
+   "present": true,
+   "boxes": [
+    [
+     59.4,
+     782.6,
+     348.5,
+     865.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician notes"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the unit cost of the thermostat?",
+   "value": "920.00",
+   "present": true,
+   "boxes": [
+    [
+     838.4,
+     400.4,
+     897.6,
+     419.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Thermostat",
+     "col": "Cost"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "Where did the customer sign?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "signature"
+   ],
+   "empty_label": "Customer signature"
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B9-7851",
+   "present": true,
+   "boxes": [
+    [
+     124.5,
+     684.4,
+     173.9,
+     698.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "Where is the technician's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     453,
+     796,
+     713,
+     841
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  }
+ ]
+}

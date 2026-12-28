@@ -1,0 +1,215 @@
+{
+ "case": "570ae45de2",
+ "image": "images/570ae45de2.jpg",
+ "pdf": "pdf/570ae45de2.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "test_report",
+ "design": "T3",
+ "page_to_image": [
+  [
+   0.9524302207813922,
+   0.03902529580803471,
+   48.3568141195287
+  ],
+  [
+   -0.02525948426402688,
+   1.0540082342718518,
+   63.24962374622339
+  ],
+  [
+   -4.750162671849388e-05,
+   3.082333615134074e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What observation was written by hand?",
+   "value": "Samples received in wet sack",
+   "present": true,
+   "boxes": [
+    [
+     415.5,
+     528.3,
+     606.0,
+     616.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Observation"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the press calibration reference in the small print?",
+   "value": "CAL-7777",
+   "present": true,
+   "boxes": [
+    [
+     509.7,
+     421.7,
+     566.1,
+     436.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Press calibration ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "On what date were the cubes tested?",
+   "value": "Nov 11, 2026",
+   "present": true,
+   "boxes": [
+    [
+     85.5,
+     484.7,
+     196.1,
+     505.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Tested On"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     87.9,
+     553.8,
+     198.3,
+     574.5
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the mass of Cube 2?",
+   "value": "8.21",
+   "present": true,
+   "boxes": [
+    [
+     1231.0,
+     272.7,
+     1269.9,
+     294.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Mass kg"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "Where is the signature of the tester?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     679.1,
+     544.9,
+     817.6,
+     586.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Tested by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What strength did Cube 2 reach?",
+   "value": "32.9",
+   "present": true,
+   "boxes": [
+    [
+     1071.8,
+     274.6,
+     1110.3,
+     295.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "What is the date of the report?",
+   "value": "Nov 11, 2026",
+   "present": true,
+   "boxes": [
+    [
+     87.9,
+     553.8,
+     198.3,
+     574.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Report Date"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     85.5,
+     484.7,
+     196.1,
+     505.5
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  }
+ ]
+}

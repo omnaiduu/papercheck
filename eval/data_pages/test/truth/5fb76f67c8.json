@@ -1,0 +1,117 @@
+{
+ "case": "5fb76f67c8",
+ "family": "581daceb9f",
+ "size": 6,
+ "version": "photo",
+ "design": "T3",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/e0f150cc62.jpg",
+  "images/4282fead3e.jpg",
+  "images/d2b9b5d0ef.jpg",
+  "images/28b26b486f.jpg",
+  "images/d7862abb26.jpg",
+  "images/33bc5c630c.jpg"
+ ],
+ "pdfs": [
+  "pdf/e0f150cc62.pdf",
+  "pdf/4282fead3e.pdf",
+  "pdf/d2b9b5d0ef.pdf",
+  "pdf/28b26b486f.pdf",
+  "pdf/d7862abb26.pdf",
+  "pdf/33bc5c630c.pdf"
+ ],
+ "image_sizes": [
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ]
+ ],
+ "total_pixels": 15826476,
+ "estimated_image_tokens": 15492,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "875,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per Nos applies to Distribution Board 8 Way SPN supplied on 30 Apr 2026?",
+   "answer": "915.00",
+   "present": true,
+   "pages": [
+    4
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-5834?",
+   "answer": "84",
+   "present": true,
+   "pages": [
+    4
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "1,927,553.00",
+   "present": true,
+   "pages": [
+    6
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of FR PVC Copper Wire 4 sq mm (90 m) over all account sheets?",
+   "answer": "389",
+   "present": true,
+   "pages": [
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "pass",
+ "problem_kind": null,
+ "verdict_pages": [
+  1,
+  4,
+  6
+ ],
+ "billed": "1,927,553.00",
+ "expected": "1,927,553.00"
+}

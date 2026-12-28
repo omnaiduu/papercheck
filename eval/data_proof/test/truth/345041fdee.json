@@ -1,0 +1,190 @@
+{
+ "case": "345041fdee",
+ "image": "images/345041fdee.png",
+ "pdf": "pdf/345041fdee.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "test_report",
+ "design": "T3",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "On what date were the cubes tested?",
+   "value": "Nov 11, 2026",
+   "present": true,
+   "boxes": [
+    [
+     23.4,
+     430.9,
+     139.0,
+     450.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Tested On"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     23.4,
+     498.1,
+     139.0,
+     518.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the signature of the tester?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     543,
+     467,
+     699,
+     514
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Tested by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "Where is the signature of the person who checked the report?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     899,
+     468,
+     1043,
+     496
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Checked by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the date of the report?",
+   "value": "Nov 11, 2026",
+   "present": true,
+   "boxes": [
+    [
+     23.4,
+     498.1,
+     139.0,
+     518.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Report Date"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     23.4,
+     430.9,
+     139.0,
+     450.9
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the mass of Cube 2?",
+   "value": "8.50",
+   "present": true,
+   "boxes": [
+    [
+     1169.7,
+     214.5,
+     1206.2,
+     233.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Mass kg"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What strength did Cube 1 reach?",
+   "value": "43.7",
+   "present": true,
+   "boxes": [
+    [
+     1018.8,
+     170.7,
+     1055.4,
+     189.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 1",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "What was the slump value of the concrete?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "slump"
+   ]
+  }
+ ]
+}

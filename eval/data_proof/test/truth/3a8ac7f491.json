@@ -1,0 +1,261 @@
+{
+ "case": "3a8ac7f491",
+ "image": "images/3a8ac7f491.png",
+ "pdf": "pdf/3a8ac7f491.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "delivery_note",
+ "design": "T1",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "On what date were the goods received?",
+   "value": "19-Sep-2026",
+   "present": true,
+   "boxes": [
+    [
+     186.5,
+     264.3,
+     295.0,
+     285.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Received Date"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     767.3,
+     229.9,
+     875.7,
+     250.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the signature of the person who dispatched the goods?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     844,
+     784,
+     1015,
+     820
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Dispatched by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "How many of Rock Salt 1 kg were ordered?",
+   "value": "32",
+   "present": true,
+   "boxes": [
+    [
+     806.8,
+     490.8,
+     827.7,
+     511.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Rock Salt 1 kg",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1035.1,
+     490.8,
+     1055.9,
+     511.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What quantity of White Pepper Powder was delivered?",
+   "value": "38",
+   "present": true,
+   "boxes": [
+    [
+     1035.1,
+     536.2,
+     1055.9,
+     557.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "White Pepper Powder",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     806.8,
+     579.9,
+     827.7,
+     600.8
+    ],
+    [
+     1035.1,
+     579.9,
+     1055.9,
+     600.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "On what date were the goods dispatched?",
+   "value": "19-Sep-2026",
+   "present": true,
+   "boxes": [
+    [
+     767.3,
+     229.9,
+     875.7,
+     250.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Dispatch Date"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     186.5,
+     264.3,
+     295.0,
+     285.2
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What quantity of Moong Dal was ordered?",
+   "value": "38",
+   "present": true,
+   "boxes": [
+    [
+     806.8,
+     579.9,
+     827.7,
+     600.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Moong Dal",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1035.1,
+     536.2,
+     1055.9,
+     557.1
+    ],
+    [
+     1035.1,
+     579.9,
+     1055.9,
+     600.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "How many of Rock Salt 1 kg were actually delivered?",
+   "value": "32",
+   "present": true,
+   "boxes": [
+    [
+     1035.1,
+     490.8,
+     1055.9,
+     511.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Rock Salt 1 kg",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     806.8,
+     490.8,
+     827.7,
+     511.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q8",
+   "ask": "What does the handwritten remark say?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "handwritten"
+   ],
+   "empty_label": "Remarks"
+  }
+ ]
+}

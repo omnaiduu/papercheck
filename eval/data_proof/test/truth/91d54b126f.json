@@ -1,0 +1,159 @@
+{
+ "case": "91d54b126f",
+ "image": "images/91d54b126f.jpg",
+ "pdf": "pdf/91d54b126f.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "invoice",
+ "design": "T2",
+ "page_to_image": [
+  [
+   1.0265539248844033,
+   0.011253286255272804,
+   39.33874886095208
+  ],
+  [
+   0.05502606695002472,
+   1.0185888268801897,
+   35.12586511302783
+  ],
+  [
+   1.1188327619748891e-05,
+   -1.0603195314230075e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What does the handwritten office note say?",
+   "value": "Entered in register page 46",
+   "present": true,
+   "boxes": [
+    [
+     137.6,
+     1120.4,
+     470.2,
+     1179.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Office note"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the authorised signatory's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     734.8,
+     1160.9,
+     939.3,
+     1196.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Authorised signatory"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity of Modular Socket 6A 3-pin White is billed?",
+   "value": "23",
+   "present": true,
+   "boxes": [
+    [
+     821.3,
+     673.7,
+     843.2,
+     698.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Modular Socket 6A 3-pin White",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     820.3,
+     624.1,
+     842.2,
+     649.0
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the print batch code in the small print?",
+   "value": "PB-6775",
+   "present": true,
+   "boxes": [
+    [
+     167.9,
+     1010.4,
+     211.2,
+     1025.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Print batch"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the line amount for FR PVC Copper Wire 2.5 sq mm (90 m)?",
+   "value": "81,288.00",
+   "present": true,
+   "boxes": [
+    [
+     1158.2,
+     738.8,
+     1243.7,
+     766.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "FR PVC Copper Wire 2.5 sq mm (90 m)",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

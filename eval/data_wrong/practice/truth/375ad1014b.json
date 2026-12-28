@@ -1,0 +1,374 @@
+{
+ "case": "375ad1014b",
+ "category": "covered",
+ "variant": "delivery_note:finger",
+ "version": "clean",
+ "design": "P1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/ddb82e772e.png",
+  "images/c6da05ce8b.png",
+  "images/19d2671b61.png"
+ ],
+ "papers": [
+  {
+   "image": "images/ddb82e772e.png",
+   "pdf": "pdf/ddb82e772e.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/c6da05ce8b.png",
+   "pdf": "pdf/c6da05ce8b.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "finger",
+   "hidden": [
+    "qty1"
+   ]
+  },
+  {
+   "image": "images/19d2671b61.png",
+   "pdf": "pdf/19d2671b61.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-18168",
+   "image": "images/19d2671b61.png",
+   "box": [
+    162.5,
+    228.3,
+    248.0,
+    249.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Larchmere Colour Centre",
+   "image": "images/19d2671b61.png",
+   "box": [
+    59.4,
+    314.3,
+    270.9,
+    335.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Paint Roller 9 inch",
+   "image": "images/19d2671b61.png",
+   "box": [
+    177.9,
+    437.7,
+    330.1,
+    458.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Exterior Emulsion White 20 L",
+   "image": "images/19d2671b61.png",
+   "box": [
+    177.9,
+    481.5,
+    419.7,
+    502.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "134",
+   "image": "images/19d2671b61.png",
+   "box": [
+    679.5,
+    437.7,
+    710.8,
+    458.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "123",
+   "image": "images/19d2671b61.png",
+   "box": [
+    679.5,
+    481.5,
+    710.8,
+    502.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "169.00",
+   "image": "images/19d2671b61.png",
+   "box": [
+    914.5,
+    437.7,
+    971.8,
+    458.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "3,508.00",
+   "image": "images/19d2671b61.png",
+   "box": [
+    898.8,
+    481.5,
+    971.8,
+    502.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-18168",
+   "image": "images/c6da05ce8b.png",
+   "box": [
+    895.9,
+    228.3,
+    981.3,
+    249.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Larchmere Colour Centre",
+   "image": "images/c6da05ce8b.png",
+   "box": [
+    92.2,
+    53.0,
+    469.0,
+    87.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Paint Roller 9 inch",
+   "image": "images/c6da05ce8b.png",
+   "box": [
+    230.2,
+    437.7,
+    382.3,
+    458.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Exterior Emulsion White 20 L",
+   "image": "images/c6da05ce8b.png",
+   "box": [
+    230.2,
+    481.5,
+    471.9,
+    502.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "134",
+   "image": "images/c6da05ce8b.png",
+   "box": [
+    995.6,
+    437.7,
+    1026.9,
+    458.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c6da05ce8b.png",
+   "box": [
+    995.6,
+    481.5,
+    1026.9,
+    502.4
+   ],
+   "true_value": "123"
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-18168",
+   "image": "images/ddb82e772e.png",
+   "box": [
+    895.9,
+    228.3,
+    981.3,
+    249.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Larchmere Colour Centre",
+   "image": "images/ddb82e772e.png",
+   "box": [
+    92.2,
+    53.0,
+    469.0,
+    87.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Paint Roller 9 inch",
+   "image": "images/ddb82e772e.png",
+   "box": [
+    177.9,
+    437.7,
+    330.1,
+    458.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Exterior Emulsion White 20 L",
+   "image": "images/ddb82e772e.png",
+   "box": [
+    177.9,
+    481.5,
+    419.7,
+    502.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "134",
+   "image": "images/ddb82e772e.png",
+   "box": [
+    679.5,
+    437.7,
+    710.8,
+    458.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "123",
+   "image": "images/ddb82e772e.png",
+   "box": [
+    679.5,
+    481.5,
+    710.8,
+    502.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "169.00",
+   "image": "images/ddb82e772e.png",
+   "box": [
+    914.5,
+    437.7,
+    971.8,
+    458.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "3,508.00",
+   "image": "images/ddb82e772e.png",
+   "box": [
+    898.8,
+    481.5,
+    971.8,
+    502.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "22,646.00",
+   "image": "images/ddb82e772e.png",
+   "box": [
+    1088.5,
+    437.7,
+    1171.9,
+    458.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "431,484.00",
+   "image": "images/ddb82e772e.png",
+   "box": [
+    1078.0,
+    481.5,
+    1171.9,
+    502.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "454,130.00",
+   "image": "images/ddb82e772e.png",
+   "box": [
+    1078.0,
+    540.8,
+    1171.9,
+    561.8
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note qty1 unreadable"
+ ]
+}

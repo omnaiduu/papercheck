@@ -1,0 +1,117 @@
+{
+ "case": "21e5bc07fd",
+ "family": "de771738aa",
+ "size": 6,
+ "version": "photo",
+ "design": "T3",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/fe47c39d19.jpg",
+  "images/386a2ea36d.jpg",
+  "images/babc1fc787.jpg",
+  "images/856f13b9cb.jpg",
+  "images/db4c575f76.jpg",
+  "images/9d47d61f11.jpg"
+ ],
+ "pdfs": [
+  "pdf/fe47c39d19.pdf",
+  "pdf/386a2ea36d.pdf",
+  "pdf/babc1fc787.pdf",
+  "pdf/856f13b9cb.pdf",
+  "pdf/db4c575f76.pdf",
+  "pdf/9d47d61f11.pdf"
+ ],
+ "image_sizes": [
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ]
+ ],
+ "total_pixels": 15826476,
+ "estimated_image_tokens": 15492,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "200,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per Nos applies to Box File Foolscap Blue supplied on 03 Jul 2026?",
+   "answer": "99.00",
+   "present": true,
+   "pages": [
+    4
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-3198?",
+   "answer": "20",
+   "present": true,
+   "pages": [
+    4
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "51,835.00",
+   "present": true,
+   "pages": [
+    6
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of Staple Pins 24/6 over all account sheets?",
+   "answer": "272",
+   "present": true,
+   "pages": [
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "pass",
+ "problem_kind": null,
+ "verdict_pages": [
+  1,
+  4,
+  6
+ ],
+ "billed": "51,835.00",
+ "expected": "51,835.00"
+}

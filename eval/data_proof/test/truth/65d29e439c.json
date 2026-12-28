@@ -1,0 +1,214 @@
+{
+ "case": "65d29e439c",
+ "image": "images/65d29e439c.png",
+ "pdf": "pdf/65d29e439c.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "leave_form",
+ "design": "T3",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the first day of leave?",
+   "value": "May 29, 2026",
+   "present": true,
+   "boxes": [
+    [
+     23.4,
+     540.3,
+     141.0,
+     560.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Leave From"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the earned leave balance?",
+   "value": "6",
+   "present": true,
+   "boxes": [
+    [
+     1195.8,
+     258.2,
+     1206.2,
+     277.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     979.7,
+     170.7,
+     990.1,
+     189.8
+    ],
+    [
+     979.7,
+     214.5,
+     990.1,
+     233.6
+    ],
+    [
+     1195.8,
+     214.5,
+     1206.2,
+     233.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "Where is the applicant's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     632,
+     467,
+     804,
+     510
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Applicant signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the approver's signature?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "signature"
+   ],
+   "empty_label": "Approved by"
+  },
+  {
+   "qid": "q5",
+   "ask": "How many days of sick leave have been used?",
+   "value": "6",
+   "present": true,
+   "boxes": [
+    [
+     979.7,
+     214.5,
+     990.1,
+     233.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Sick",
+     "col": "Used"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     979.7,
+     170.7,
+     990.1,
+     189.8
+    ],
+    [
+     1195.8,
+     214.5,
+     1206.2,
+     233.6
+    ],
+    [
+     1195.8,
+     258.2,
+     1206.2,
+     277.3
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the casual leave balance?",
+   "value": "2",
+   "present": true,
+   "boxes": [
+    [
+     1195.8,
+     170.7,
+     1206.2,
+     189.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Casual",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "What is the register slot code in the small print?",
+   "value": "RS-445/7",
+   "present": true,
+   "boxes": [
+    [
+     421.4,
+     346.9,
+     475.0,
+     360.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Register slot"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  }
+ ]
+}

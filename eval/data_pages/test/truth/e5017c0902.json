@@ -1,0 +1,99 @@
+{
+ "case": "e5017c0902",
+ "family": "b0eb6e9e02",
+ "size": 3,
+ "version": "photo",
+ "design": "T4",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/03758b3af0.jpg",
+  "images/e5b0ef19ce.jpg",
+  "images/d9f36f389c.jpg"
+ ],
+ "pdfs": [
+  "pdf/03758b3af0.pdf",
+  "pdf/e5b0ef19ce.pdf",
+  "pdf/d9f36f389c.pdf"
+ ],
+ "image_sizes": [
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ]
+ ],
+ "total_pixels": 7913238,
+ "estimated_image_tokens": 7746,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "725,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per kg applies to Black Pepper Powder supplied on 02 Apr 2026?",
+   "answer": "697.00",
+   "present": true,
+   "pages": [
+    2
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-5595?",
+   "answer": "58",
+   "present": true,
+   "pages": [
+    2
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "1,383,034.00",
+   "present": true,
+   "pages": [
+    3
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of Refined Sunflower Oil 15 L over all account sheets?",
+   "answer": "524",
+   "present": true,
+   "pages": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "problem",
+ "problem_kind": "total_wrong",
+ "verdict_pages": [
+  1,
+  2,
+  3
+ ],
+ "billed": "1,383,034.00",
+ "expected": "1,289,149.00"
+}

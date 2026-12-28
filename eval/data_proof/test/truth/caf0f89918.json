@@ -1,0 +1,191 @@
+{
+ "case": "caf0f89918",
+ "image": "images/caf0f89918.jpg",
+ "pdf": "pdf/caf0f89918.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "job_card",
+ "design": "T4",
+ "page_to_image": [
+  [
+   1.0080237977318542,
+   0.04532481302005787,
+   31.579405435297886
+  ],
+  [
+   0.032639362083472075,
+   1.0531639990826356,
+   65.51656191287846
+  ],
+  [
+   4.839223084448658e-06,
+   2.293029430762777e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What did the technician write by hand?",
+   "value": "Old part returned to customer",
+   "present": true,
+   "boxes": [
+    [
+     123.0,
+     836.1,
+     361.8,
+     926.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician notes"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the unit cost of the capacitor?",
+   "value": "980.00",
+   "present": true,
+   "boxes": [
+    [
+     883.2,
+     507.8,
+     942.2,
+     529.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Capacitor",
+     "col": "Cost"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1166.8,
+     516.4,
+     1225.7,
+     537.7
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the value of the control board line?",
+   "value": "2,000.00",
+   "present": true,
+   "boxes": [
+    [
+     1148.7,
+     597.4,
+     1227.0,
+     619.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Control board",
+     "col": "Value"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "When was the item handed back?",
+   "value": "2026-07-14",
+   "present": true,
+   "boxes": [
+    [
+     187.1,
+     292.9,
+     286.7,
+     315.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Date Out"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     760.1,
+     281.5,
+     858.9,
+     304.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B2-6414",
+   "present": true,
+   "boxes": [
+    [
+     183.4,
+     736.3,
+     233.0,
+     751.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "Where is the technician's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     511.5,
+     859.7,
+     641.5,
+     892.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  }
+ ]
+}

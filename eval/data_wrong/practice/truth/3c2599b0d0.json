@@ -1,0 +1,434 @@
+{
+ "case": "3c2599b0d0",
+ "category": "missing_paper",
+ "variant": "order",
+ "version": "photo",
+ "design": "P2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 3,
+ "images": [
+  "images/dd9401107a.jpg",
+  "images/337e4e4490.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/dd9401107a.jpg",
+   "pdf": "pdf/dd9401107a.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/337e4e4490.jpg",
+   "pdf": "pdf/337e4e4490.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "desc2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "qty2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "order",
+   "key": "rate2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-70942",
+   "image": "images/dd9401107a.jpg",
+   "box": [
+    687.0,
+    383.3,
+    772.0,
+    407.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Hollin & Reed Sanitary",
+   "image": "images/dd9401107a.jpg",
+   "box": [
+    126.8,
+    176.7,
+    463.9,
+    223.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Solvent Cement 100 ml",
+   "image": "images/dd9401107a.jpg",
+   "box": [
+    288.1,
+    587.0,
+    488.9,
+    616.5
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "CPVC Elbow 25 mm 45 deg",
+   "image": "images/dd9401107a.jpg",
+   "box": [
+    288.4,
+    627.6,
+    524.6,
+    658.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc2",
+   "status": "found",
+   "value": "Pillar Cock Tap Chrome 15 mm",
+   "image": "images/dd9401107a.jpg",
+   "box": [
+    288.7,
+    668.3,
+    556.5,
+    701.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "69",
+   "image": "images/dd9401107a.jpg",
+   "box": [
+    1050.6,
+    559.4,
+    1072.2,
+    580.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "95",
+   "image": "images/dd9401107a.jpg",
+   "box": [
+    1051.1,
+    601.5,
+    1072.7,
+    622.5
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty2",
+   "status": "found",
+   "value": "156",
+   "image": "images/dd9401107a.jpg",
+   "box": [
+    1040.9,
+    643.7,
+    1073.2,
+    665.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-70942",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    742.2,
+    379.5,
+    826.0,
+    402.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Hollin & Reed Sanitary",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    171.2,
+    127.6,
+    523.8,
+    178.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Solvent Cement 100 ml",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    289.1,
+    557.8,
+    496.3,
+    582.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "CPVC Elbow 25 mm 45 deg",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    288.6,
+    600.9,
+    531.5,
+    626.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc2",
+   "status": "found",
+   "value": "Pillar Cock Tap Chrome 15 mm",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    288.0,
+    643.9,
+    562.8,
+    668.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "69",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    829.1,
+    570.8,
+    850.2,
+    591.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "95",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    828.2,
+    612.3,
+    849.4,
+    632.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty2",
+   "status": "found",
+   "value": "156",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    816.9,
+    653.6,
+    848.5,
+    673.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "69.00",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    1027.6,
+    575.6,
+    1073.4,
+    596.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "28.00",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    1026.6,
+    616.5,
+    1072.4,
+    636.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate2",
+   "status": "found",
+   "value": "406.00",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    1015.5,
+    657.2,
+    1071.4,
+    677.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "4,761.00",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    1169.1,
+    579.0,
+    1238.6,
+    599.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "2,660.00",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    1168.0,
+    619.5,
+    1237.5,
+    640.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt2",
+   "status": "found",
+   "value": "63,336.00",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    1157.1,
+    659.7,
+    1236.5,
+    680.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "70,757.00",
+   "image": "images/337e4e4490.jpg",
+   "box": [
+    1155.7,
+    715.1,
+    1235.0,
+    735.2
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "order order_no missing",
+  "order supplier missing",
+  "order desc0 missing",
+  "order desc1 missing",
+  "order desc2 missing",
+  "order qty0 missing",
+  "order qty1 missing",
+  "order qty2 missing",
+  "order rate0 missing",
+  "order rate1 missing",
+  "order rate2 missing"
+ ]
+}

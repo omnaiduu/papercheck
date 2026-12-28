@@ -1,0 +1,369 @@
+{
+ "case": "90402001b3",
+ "category": "good_poor",
+ "variant": "fold_blank",
+ "version": "photo",
+ "design": "T2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/b55d047798.jpg",
+  "images/79d1c1da31.jpg",
+  "images/97d9dae2d0.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/b55d047798.jpg",
+   "pdf": "pdf/b55d047798.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/79d1c1da31.jpg",
+   "pdf": "pdf/79d1c1da31.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": "fold_blank",
+   "hidden": []
+  },
+  {
+   "image": "images/97d9dae2d0.jpg",
+   "pdf": "pdf/97d9dae2d0.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-98511",
+   "image": "images/97d9dae2d0.jpg",
+   "box": [
+    207.2,
+    331.7,
+    294.7,
+    360.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/97d9dae2d0.jpg",
+   "box": [
+    103.8,
+    415.9,
+    316.4,
+    451.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "LED Batten 2 ft Cool White",
+   "image": "images/97d9dae2d0.jpg",
+   "box": [
+    235.6,
+    563.2,
+    474.8,
+    600.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Insulation Tape PVC Red",
+   "image": "images/97d9dae2d0.jpg",
+   "box": [
+    236.8,
+    612.6,
+    452.6,
+    648.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "20",
+   "image": "images/97d9dae2d0.jpg",
+   "box": [
+    778.2,
+    593.9,
+    799.9,
+    619.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "79",
+   "image": "images/97d9dae2d0.jpg",
+   "box": [
+    777.9,
+    643.8,
+    799.5,
+    669.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "204.00",
+   "image": "images/97d9dae2d0.jpg",
+   "box": [
+    1003.1,
+    606.7,
+    1063.4,
+    634.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "15.00",
+   "image": "images/97d9dae2d0.jpg",
+   "box": [
+    1013.0,
+    657.4,
+    1062.3,
+    684.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-98511",
+   "image": "images/b55d047798.jpg",
+   "box": [
+    238.9,
+    306.7,
+    323.1,
+    333.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/b55d047798.jpg",
+   "box": [
+    482.1,
+    116.8,
+    880.5,
+    182.5
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "LED Batten 2 ft Cool White",
+   "image": "images/b55d047798.jpg",
+   "box": [
+    306.4,
+    520.0,
+    540.8,
+    555.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Insulation Tape PVC Red",
+   "image": "images/b55d047798.jpg",
+   "box": [
+    306.5,
+    564.6,
+    519.1,
+    599.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "20",
+   "image": "images/b55d047798.jpg",
+   "box": [
+    1053.3,
+    563.8,
+    1074.3,
+    586.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "79",
+   "image": "images/b55d047798.jpg",
+   "box": [
+    1054.7,
+    607.8,
+    1075.8,
+    631.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-98511",
+   "image": "images/79d1c1da31.jpg",
+   "box": [
+    241.9,
+    384.2,
+    317.7,
+    411.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/79d1c1da31.jpg",
+   "box": [
+    466.7,
+    120.1,
+    858.8,
+    196.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "LED Batten 2 ft Cool White",
+   "image": "images/79d1c1da31.jpg",
+   "box": [
+    261.0,
+    593.7,
+    473.8,
+    626.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Insulation Tape PVC Red",
+   "image": "images/79d1c1da31.jpg",
+   "box": [
+    260.9,
+    640.8,
+    453.1,
+    671.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "20",
+   "image": "images/79d1c1da31.jpg",
+   "box": [
+    753.0,
+    579.7,
+    773.3,
+    604.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "79",
+   "image": "images/79d1c1da31.jpg",
+   "box": [
+    752.7,
+    627.2,
+    773.0,
+    651.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "204.00",
+   "image": "images/79d1c1da31.jpg",
+   "box": [
+    966.5,
+    568.0,
+    1024.5,
+    594.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "15.00",
+   "image": "images/79d1c1da31.jpg",
+   "box": [
+    976.7,
+    616.5,
+    1024.1,
+    642.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "4,080.00",
+   "image": "images/79d1c1da31.jpg",
+   "box": [
+    1125.8,
+    559.7,
+    1201.5,
+    587.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "1,185.00",
+   "image": "images/79d1c1da31.jpg",
+   "box": [
+    1125.3,
+    608.9,
+    1201.1,
+    636.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "5,265.00",
+   "image": "images/79d1c1da31.jpg",
+   "box": [
+    1124.7,
+    678.0,
+    1200.4,
+    705.1
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

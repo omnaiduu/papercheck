@@ -1,0 +1,206 @@
+{
+ "case": "2b64465e3b",
+ "image": "images/2b64465e3b.png",
+ "pdf": "pdf/2b64465e3b.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "leave_form",
+ "design": "T1",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What reason for leave is written by hand?",
+   "value": "Sister's wedding at home town",
+   "present": true,
+   "boxes": [
+    [
+     65.6,
+     743.6,
+     353.8,
+     825.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Reason"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the applicant's home address?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "home address"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "Where is the applicant's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     454,
+     763,
+     617,
+     792
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Applicant signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Who is applying for leave?",
+   "value": "Deepa Kinnard",
+   "present": true,
+   "boxes": [
+    [
+     140.7,
+     264.3,
+     265.8,
+     285.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Applicant"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "How many days of earned leave is the applicant entitled to?",
+   "value": "12",
+   "present": true,
+   "boxes": [
+    [
+     671.0,
+     550.2,
+     691.9,
+     571.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Entitled"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     671.0,
+     504.9,
+     691.9,
+     525.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "How many days of leave are asked for?",
+   "value": "6",
+   "present": true,
+   "boxes": [
+    [
+     748.5,
+     331.5,
+     758.9,
+     352.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Days Asked"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "How many days of sick leave have been used?",
+   "value": "4",
+   "present": true,
+   "boxes": [
+    [
+     883.7,
+     504.9,
+     894.2,
+     525.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Sick",
+     "col": "Used"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q8",
+   "ask": "What is the register slot code in the small print?",
+   "value": "RS-341/7",
+   "present": true,
+   "boxes": [
+    [
+     124.8,
+     642.5,
+     174.3,
+     655.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Register slot"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,488 @@
+{
+ "case": "6bd8d7dde7",
+ "category": "sum_wrong",
+ "variant": "total",
+ "version": "clean",
+ "design": "T3",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 3,
+ "images": [
+  "images/53bda4ad20.png",
+  "images/6e7d5f1bcd.png",
+  "images/4e7b593698.png"
+ ],
+ "papers": [
+  {
+   "image": "images/53bda4ad20.png",
+   "pdf": "pdf/53bda4ad20.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/6e7d5f1bcd.png",
+   "pdf": "pdf/6e7d5f1bcd.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/4e7b593698.png",
+   "pdf": "pdf/4e7b593698.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-18534",
+   "image": "images/53bda4ad20.png",
+   "box": [
+    23.4,
+    205.9,
+    108.7,
+    225.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Marigold Grain Traders",
+   "image": "images/53bda4ad20.png",
+   "box": [
+    340.6,
+    145.0,
+    535.5,
+    165.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Full Cream Milk Powder 1 kg",
+   "image": "images/53bda4ad20.png",
+   "box": [
+    433.6,
+    264.5,
+    664.9,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Brown Sugar 50 kg",
+   "image": "images/53bda4ad20.png",
+   "box": [
+    433.6,
+    308.2,
+    589.6,
+    327.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc2",
+   "status": "found",
+   "value": "Iodised Table Salt 1 kg",
+   "image": "images/53bda4ad20.png",
+   "box": [
+    433.6,
+    352.0,
+    617.6,
+    371.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "53",
+   "image": "images/53bda4ad20.png",
+   "box": [
+    826.2,
+    264.5,
+    847.0,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "55",
+   "image": "images/53bda4ad20.png",
+   "box": [
+    826.2,
+    308.2,
+    847.0,
+    327.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty2",
+   "status": "found",
+   "value": "57",
+   "image": "images/53bda4ad20.png",
+   "box": [
+    826.2,
+    352.0,
+    847.0,
+    371.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "509.00",
+   "image": "images/53bda4ad20.png",
+   "box": [
+    994.2,
+    264.5,
+    1051.6,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "2,810.00",
+   "image": "images/53bda4ad20.png",
+   "box": [
+    978.6,
+    308.2,
+    1051.6,
+    327.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate2",
+   "status": "found",
+   "value": "25.00",
+   "image": "images/53bda4ad20.png",
+   "box": [
+    1004.7,
+    352.0,
+    1051.7,
+    371.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-18534",
+   "image": "images/6e7d5f1bcd.png",
+   "box": [
+    23.4,
+    363.7,
+    108.7,
+    383.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Marigold Grain Traders",
+   "image": "images/6e7d5f1bcd.png",
+   "box": [
+    23.4,
+    45.4,
+    219.3,
+    102.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Full Cream Milk Powder 1 kg",
+   "image": "images/6e7d5f1bcd.png",
+   "box": [
+    474.4,
+    264.5,
+    705.6,
+    283.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Brown Sugar 50 kg",
+   "image": "images/6e7d5f1bcd.png",
+   "box": [
+    474.4,
+    308.2,
+    630.3,
+    327.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc2",
+   "status": "found",
+   "value": "Iodised Table Salt 1 kg",
+   "image": "images/6e7d5f1bcd.png",
+   "box": [
+    474.4,
+    352.0,
+    658.4,
+    371.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "53",
+   "image": "images/6e7d5f1bcd.png",
+   "box": [
+    1067.1,
+    264.5,
+    1088.0,
+    283.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "55",
+   "image": "images/6e7d5f1bcd.png",
+   "box": [
+    1067.1,
+    308.2,
+    1088.0,
+    327.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty2",
+   "status": "found",
+   "value": "57",
+   "image": "images/6e7d5f1bcd.png",
+   "box": [
+    1067.1,
+    352.0,
+    1088.0,
+    371.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-18534",
+   "image": "images/4e7b593698.png",
+   "box": [
+    23.4,
+    363.7,
+    108.7,
+    383.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Marigold Grain Traders",
+   "image": "images/4e7b593698.png",
+   "box": [
+    23.4,
+    45.4,
+    219.3,
+    102.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Full Cream Milk Powder 1 kg",
+   "image": "images/4e7b593698.png",
+   "box": [
+    433.6,
+    264.5,
+    664.9,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Brown Sugar 50 kg",
+   "image": "images/4e7b593698.png",
+   "box": [
+    433.6,
+    308.2,
+    589.6,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc2",
+   "status": "found",
+   "value": "Iodised Table Salt 1 kg",
+   "image": "images/4e7b593698.png",
+   "box": [
+    433.6,
+    352.0,
+    617.6,
+    371.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "53",
+   "image": "images/4e7b593698.png",
+   "box": [
+    826.2,
+    264.5,
+    847.0,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "55",
+   "image": "images/4e7b593698.png",
+   "box": [
+    826.2,
+    308.2,
+    847.0,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty2",
+   "status": "found",
+   "value": "57",
+   "image": "images/4e7b593698.png",
+   "box": [
+    826.2,
+    352.0,
+    847.0,
+    371.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "509.00",
+   "image": "images/4e7b593698.png",
+   "box": [
+    994.2,
+    264.5,
+    1051.6,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "2,810.00",
+   "image": "images/4e7b593698.png",
+   "box": [
+    978.6,
+    308.2,
+    1051.6,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate2",
+   "status": "found",
+   "value": "25.00",
+   "image": "images/4e7b593698.png",
+   "box": [
+    1004.7,
+    352.0,
+    1051.7,
+    371.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "26,977.00",
+   "image": "images/4e7b593698.png",
+   "box": [
+    1122.7,
+    264.5,
+    1206.2,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "154,550.00",
+   "image": "images/4e7b593698.png",
+   "box": [
+    1112.3,
+    308.2,
+    1206.2,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt2",
+   "status": "found",
+   "value": "1,425.00",
+   "image": "images/4e7b593698.png",
+   "box": [
+    1133.2,
+    352.0,
+    1206.2,
+    371.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "183,052.00",
+   "image": "images/4e7b593698.png",
+   "box": [
+    1104.7,
+    409.0,
+    1203.1,
+    429.1
+   ]
+  }
+ ],
+ "verdict": "problem",
+ "reasons": [
+  "total is not the sum of the amounts"
+ ]
+}

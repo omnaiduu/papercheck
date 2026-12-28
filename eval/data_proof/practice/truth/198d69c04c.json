@@ -1,0 +1,204 @@
+{
+ "case": "198d69c04c",
+ "image": "images/198d69c04c.jpg",
+ "pdf": "pdf/198d69c04c.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "leave_form",
+ "design": "P2",
+ "page_to_image": [
+  [
+   0.961247270559577,
+   0.0005016315494712348,
+   32.025609386122895
+  ],
+  [
+   -0.001013100918796666,
+   0.9746672345382205,
+   44.244186204223396
+  ],
+  [
+   -4.442610795224034e-05,
+   -6.645402790814592e-06,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "How many days of sick leave have been used?",
+   "value": "4",
+   "present": true,
+   "boxes": [
+    [
+     915.4,
+     675.2,
+     927.0,
+     696.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Sick",
+     "col": "Used"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1212.6,
+     683.8,
+     1224.5,
+     704.9
+    ],
+    [
+     1213.0,
+     727.6,
+     1224.9,
+     748.7
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What reason for leave is written by hand?",
+   "value": "Fever, doctor advised rest",
+   "present": true,
+   "boxes": [
+    [
+     105.5,
+     878.8,
+     400.3,
+     933.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Reason"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the casual leave balance?",
+   "value": "5",
+   "present": true,
+   "boxes": [
+    [
+     1212.2,
+     640.0,
+     1224.1,
+     661.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Casual",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the approver's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     878.7,
+     923.3,
+     1075.1,
+     967.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Approved by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the earned leave balance?",
+   "value": "4",
+   "present": true,
+   "boxes": [
+    [
+     1213.0,
+     727.6,
+     1224.9,
+     748.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     915.4,
+     675.2,
+     927.0,
+     696.0
+    ],
+    [
+     1212.6,
+     683.8,
+     1224.5,
+     704.9
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the register slot code in the small print?",
+   "value": "RS-977/8",
+   "present": true,
+   "boxes": [
+    [
+     174.5,
+     784.2,
+     228.5,
+     799.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Register slot"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  }
+ ]
+}

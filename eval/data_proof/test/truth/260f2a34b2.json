@@ -1,0 +1,199 @@
+{
+ "case": "260f2a34b2",
+ "image": "images/260f2a34b2.png",
+ "pdf": "pdf/260f2a34b2.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "job_card",
+ "design": "T2",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "How many of the drive belt were used?",
+   "value": "2",
+   "present": true,
+   "boxes": [
+    [
+     652.0,
+     476.5,
+     662.6,
+     499.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Drive belt",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     652.0,
+     668.7,
+     662.6,
+     692.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where did the customer sign?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     857,
+     984,
+     1020,
+     1020
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Customer signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the unit cost of the carbon brush pair?",
+   "value": "860.00",
+   "present": true,
+   "boxes": [
+    [
+     860.0,
+     525.0,
+     918.0,
+     548.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Carbon brush pair",
+     "col": "Cost"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1115.4,
+     525.0,
+     1173.4,
+     548.3
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B8-4762",
+   "present": true,
+   "boxes": [
+    [
+     108.3,
+     866.1,
+     149.3,
+     879.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the job card number?",
+   "value": "JC-25185",
+   "present": true,
+   "boxes": [
+    [
+     188.1,
+     228.1,
+     270.1,
+     251.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Job Card No"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "Where is the technician's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     469,
+     985,
+     671,
+     1021
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "Until what date is the repair under warranty?",
+   "value": "22 May 2027",
+   "present": true,
+   "boxes": [
+    [
+     194.0,
+     362.5,
+     306.5,
+     385.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Warranty Till"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  }
+ ]
+}

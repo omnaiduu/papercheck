@@ -1,0 +1,120 @@
+{
+ "case": "ad61d5bfcb",
+ "image": "images/ad61d5bfcb.png",
+ "pdf": "pdf/ad61d5bfcb.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "delivery_note",
+ "design": "P1",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What quantity of Brass Ball Valve 15 mm was delivered?",
+   "value": "52",
+   "present": true,
+   "boxes": [
+    [
+     1037.8,
+     517.4,
+     1058.6,
+     538.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Brass Ball Valve 15 mm",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the form issue number in the small print?",
+   "value": "F99.8",
+   "present": true,
+   "boxes": [
+    [
+     123.9,
+     687.8,
+     153.8,
+     700.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Form issue"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "Where is the receiver's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     470,
+     805,
+     654,
+     839
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Received by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How many of UPVC Pipe 1/2 inch x 3 m were ordered?",
+   "value": "51",
+   "present": true,
+   "boxes": [
+    [
+     826.2,
+     473.7,
+     847.1,
+     494.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "UPVC Pipe 1/2 inch x 3 m",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1037.8,
+     473.7,
+     1058.6,
+     494.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  }
+ ]
+}

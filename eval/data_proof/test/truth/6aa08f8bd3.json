@@ -1,0 +1,221 @@
+{
+ "case": "6aa08f8bd3",
+ "image": "images/6aa08f8bd3.jpg",
+ "pdf": "pdf/6aa08f8bd3.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "leave_form",
+ "design": "T2",
+ "page_to_image": [
+  [
+   0.9186048619019933,
+   -0.027863458461629027,
+   79.49782534917532
+  ],
+  [
+   -0.05821775534449334,
+   0.9816175343167216,
+   131.39483289479304
+  ],
+  [
+   -7.212957422761732e-05,
+   1.3072806364650412e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "Where is the applicant's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     496.7,
+     946.4,
+     733.1,
+     1000.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Applicant signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the earned leave balance?",
+   "value": "5",
+   "present": true,
+   "boxes": [
+    [
+     1222.2,
+     724.3,
+     1234.7,
+     749.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     928.5,
+     676.1,
+     940.6,
+     700.4
+    ],
+    [
+     1224.5,
+     673.3,
+     1237.0,
+     698.1
+    ],
+    [
+     926.5,
+     726.1,
+     938.6,
+     750.2
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "How many days of maternity leave are available?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "maternity"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How many days of sick leave have been used?",
+   "value": "5",
+   "present": true,
+   "boxes": [
+    [
+     928.5,
+     676.1,
+     940.6,
+     700.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Sick",
+     "col": "Used"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1224.5,
+     673.3,
+     1237.0,
+     698.1
+    ],
+    [
+     926.5,
+     726.1,
+     938.6,
+     750.2
+    ],
+    [
+     1222.2,
+     724.3,
+     1234.7,
+     749.0
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "How many days of earned leave is the applicant entitled to?",
+   "value": "10",
+   "present": true,
+   "boxes": [
+    [
+     714.4,
+     727.3,
+     736.7,
+     751.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Entitled"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     216.9,
+     480.7,
+     237.5,
+     504.1
+    ],
+    [
+     716.3,
+     678.1,
+     738.6,
+     702.0
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the register slot code in the small print?",
+   "value": "RS-465/3",
+   "present": true,
+   "boxes": [
+    [
+     170.6,
+     826.8,
+     212.9,
+     839.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Register slot"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  }
+ ]
+}

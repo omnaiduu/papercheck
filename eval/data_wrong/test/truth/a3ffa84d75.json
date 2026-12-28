@@ -1,0 +1,337 @@
+{
+ "case": "a3ffa84d75",
+ "category": "missing_paper",
+ "variant": "delivery_note",
+ "version": "photo",
+ "design": "T2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/719276dbe1.jpg",
+  "images/38abe746bd.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/719276dbe1.jpg",
+   "pdf": "pdf/719276dbe1.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/38abe746bd.jpg",
+   "pdf": "pdf/38abe746bd.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-11996",
+   "image": "images/719276dbe1.jpg",
+   "box": [
+    238.1,
+    314.2,
+    330.2,
+    343.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Marigold Grain Traders",
+   "image": "images/719276dbe1.jpg",
+   "box": [
+    125.3,
+    398.3,
+    340.4,
+    432.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Refined Flour (Maida) 10 kg",
+   "image": "images/719276dbe1.jpg",
+   "box": [
+    258.0,
+    544.6,
+    514.4,
+    578.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Refined Sunflower Oil 15 L",
+   "image": "images/719276dbe1.jpg",
+   "box": [
+    258.5,
+    594.3,
+    507.3,
+    627.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "108",
+   "image": "images/719276dbe1.jpg",
+   "box": [
+    785.1,
+    565.2,
+    817.1,
+    589.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "32",
+   "image": "images/719276dbe1.jpg",
+   "box": [
+    795.4,
+    613.9,
+    816.8,
+    638.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "353.00",
+   "image": "images/719276dbe1.jpg",
+   "box": [
+    1029.6,
+    574.7,
+    1086.9,
+    599.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "1,848.00",
+   "image": "images/719276dbe1.jpg",
+   "box": [
+    1013.4,
+    621.9,
+    1086.2,
+    647.5
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-11996",
+   "image": "images/38abe746bd.jpg",
+   "box": [
+    239.5,
+    346.2,
+    326.3,
+    370.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Marigold Grain Traders",
+   "image": "images/38abe746bd.jpg",
+   "box": [
+    500.0,
+    148.5,
+    909.4,
+    199.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Refined Flour (Maida) 10 kg",
+   "image": "images/38abe746bd.jpg",
+   "box": [
+    250.1,
+    553.8,
+    497.4,
+    583.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Refined Sunflower Oil 15 L",
+   "image": "images/38abe746bd.jpg",
+   "box": [
+    248.8,
+    597.8,
+    489.4,
+    627.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "108",
+   "image": "images/38abe746bd.jpg",
+   "box": [
+    766.4,
+    569.6,
+    798.9,
+    592.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "32",
+   "image": "images/38abe746bd.jpg",
+   "box": [
+    776.7,
+    614.3,
+    798.5,
+    637.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "353.00",
+   "image": "images/38abe746bd.jpg",
+   "box": [
+    1017.6,
+    577.3,
+    1077.3,
+    601.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "1,848.00",
+   "image": "images/38abe746bd.jpg",
+   "box": [
+    1001.3,
+    621.3,
+    1077.4,
+    646.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "38,124.00",
+   "image": "images/38abe746bd.jpg",
+   "box": [
+    1180.3,
+    582.3,
+    1267.5,
+    607.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "59,136.00",
+   "image": "images/38abe746bd.jpg",
+   "box": [
+    1180.4,
+    626.9,
+    1267.8,
+    652.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "97,260.00",
+   "image": "images/38abe746bd.jpg",
+   "box": [
+    1180.7,
+    689.7,
+    1268.3,
+    714.9
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note order_no missing",
+  "delivery_note supplier missing",
+  "delivery_note desc0 missing",
+  "delivery_note desc1 missing",
+  "delivery_note qty0 missing",
+  "delivery_note qty1 missing"
+ ]
+}

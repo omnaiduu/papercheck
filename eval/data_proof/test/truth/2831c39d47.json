@@ -1,0 +1,192 @@
+{
+ "case": "2831c39d47",
+ "image": "images/2831c39d47.jpg",
+ "pdf": "pdf/2831c39d47.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "delivery_note",
+ "design": "T2",
+ "page_to_image": [
+  [
+   1.060666765823247,
+   -0.012865720698688635,
+   58.17209753637744
+  ],
+  [
+   0.04567585557640816,
+   1.059585167807037,
+   40.96475094282479
+  ],
+  [
+   2.3497670472082715e-05,
+   1.093645438394095e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "On what date were the goods received?",
+   "value": "04 May 2026",
+   "present": true,
+   "boxes": [
+    [
+     269.6,
+     337.4,
+     387.4,
+     366.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Received Date"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     848.6,
+     311.2,
+     963.5,
+     339.5
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What quantity of Ruled Register 2 Quire was ordered?",
+   "value": "54",
+   "present": true,
+   "boxes": [
+    [
+     929.5,
+     879.4,
+     951.3,
+     903.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Ruled Register 2 Quire",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the form issue number in the small print?",
+   "value": "F66.8",
+   "present": true,
+   "boxes": [
+    [
+     165.6,
+     979.9,
+     193.9,
+     993.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Form issue"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the signature of the person who dispatched the goods?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     924.3,
+     1132.8,
+     1076.5,
+     1164.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Dispatched by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "How many of Ball Pen Blue (box of 20) were actually delivered?",
+   "value": "62",
+   "present": true,
+   "boxes": [
+    [
+     1122.8,
+     640.3,
+     1144.5,
+     664.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Ball Pen Blue (box of 20)",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     934.8,
+     634.7,
+     956.7,
+     659.3
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What does the handwritten remark say?",
+   "value": "Gate entry 627 at back gate",
+   "present": true,
+   "boxes": [
+    [
+     130.3,
+     1091.7,
+     419.6,
+     1181.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Remarks"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  }
+ ]
+}

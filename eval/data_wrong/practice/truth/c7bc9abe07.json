@@ -1,0 +1,460 @@
+{
+ "case": "c7bc9abe07",
+ "category": "contradiction",
+ "variant": "bill",
+ "version": "clean",
+ "design": "P1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/0904bb6ef6.png",
+  "images/a43e80493c.png",
+  "images/da8db37332.png",
+  "images/f380fa646a.png"
+ ],
+ "papers": [
+  {
+   "image": "images/0904bb6ef6.png",
+   "pdf": "pdf/0904bb6ef6.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/a43e80493c.png",
+   "pdf": "pdf/a43e80493c.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/da8db37332.png",
+   "pdf": "pdf/da8db37332.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/f380fa646a.png",
+   "pdf": "pdf/f380fa646a.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-32103",
+   "image": "images/f380fa646a.png",
+   "box": [
+    162.5,
+    228.3,
+    248.0,
+    249.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Soapstone Hygiene Supply",
+   "image": "images/f380fa646a.png",
+   "box": [
+    59.4,
+    314.3,
+    285.6,
+    335.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Garbage Bags 19x21 (30 pcs)",
+   "image": "images/f380fa646a.png",
+   "box": [
+    185.0,
+    437.7,
+    435.2,
+    458.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Rubber Gloves Medium",
+   "image": "images/f380fa646a.png",
+   "box": [
+    185.0,
+    481.5,
+    382.0,
+    502.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "118",
+   "image": "images/f380fa646a.png",
+   "box": [
+    739.7,
+    437.7,
+    769.6,
+    458.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "144",
+   "image": "images/f380fa646a.png",
+   "box": [
+    738.3,
+    481.5,
+    769.6,
+    502.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "59.00",
+   "image": "images/f380fa646a.png",
+   "box": [
+    951.3,
+    437.7,
+    998.3,
+    458.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "40.00",
+   "image": "images/f380fa646a.png",
+   "box": [
+    951.3,
+    481.5,
+    998.3,
+    502.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-32103",
+   "image": "images/da8db37332.png",
+   "box": [
+    895.9,
+    228.3,
+    981.3,
+    249.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Soapstone Hygiene Supply",
+   "image": "images/da8db37332.png",
+   "box": [
+    92.2,
+    53.0,
+    495.0,
+    87.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Garbage Bags 19x21 (30 pcs)",
+   "image": "images/da8db37332.png",
+   "box": [
+    227.1,
+    437.7,
+    477.2,
+    458.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Rubber Gloves Medium",
+   "image": "images/da8db37332.png",
+   "box": [
+    227.1,
+    481.5,
+    424.0,
+    502.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "118",
+   "image": "images/da8db37332.png",
+   "box": [
+    999.8,
+    437.7,
+    1029.7,
+    458.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "144",
+   "image": "images/da8db37332.png",
+   "box": [
+    998.4,
+    481.5,
+    1029.7,
+    502.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-32103",
+   "image": "images/0904bb6ef6.png",
+   "box": [
+    895.9,
+    228.3,
+    981.3,
+    249.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Soapstone Hygiene Supply",
+   "image": "images/0904bb6ef6.png",
+   "box": [
+    92.2,
+    53.0,
+    495.0,
+    87.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Garbage Bags 19x21 (30 pcs)",
+   "image": "images/0904bb6ef6.png",
+   "box": [
+    185.0,
+    437.7,
+    435.2,
+    458.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Rubber Gloves Medium",
+   "image": "images/0904bb6ef6.png",
+   "box": [
+    185.0,
+    481.5,
+    382.0,
+    502.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "118",
+   "image": "images/0904bb6ef6.png",
+   "box": [
+    739.7,
+    437.7,
+    769.6,
+    458.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "144",
+   "image": "images/0904bb6ef6.png",
+   "box": [
+    738.3,
+    481.5,
+    769.6,
+    502.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "ambiguous",
+   "value": null,
+   "image": "images/0904bb6ef6.png",
+   "box": [
+    951.3,
+    437.7,
+    998.3,
+    458.7
+   ],
+   "conflicting": [
+    "59.00",
+    "63.00"
+   ],
+   "copies": [
+    {
+     "image": "images/0904bb6ef6.png",
+     "box": [
+      951.3,
+      437.7,
+      998.3,
+      458.7
+     ],
+     "value": "59.00"
+    },
+    {
+     "image": "images/a43e80493c.png",
+     "box": [
+      951.3,
+      437.7,
+      998.3,
+      458.7
+     ],
+     "value": "63.00"
+    }
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "40.00",
+   "image": "images/0904bb6ef6.png",
+   "box": [
+    951.3,
+    481.5,
+    998.3,
+    502.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "ambiguous",
+   "value": null,
+   "image": "images/0904bb6ef6.png",
+   "box": [
+    1098.9,
+    437.7,
+    1171.9,
+    458.7
+   ],
+   "conflicting": [
+    "6,962.00",
+    "7,434.00"
+   ],
+   "copies": [
+    {
+     "image": "images/0904bb6ef6.png",
+     "box": [
+      1098.9,
+      437.7,
+      1171.9,
+      458.7
+     ],
+     "value": "6,962.00"
+    },
+    {
+     "image": "images/a43e80493c.png",
+     "box": [
+      1098.9,
+      437.7,
+      1171.9,
+      458.7
+     ],
+     "value": "7,434.00"
+    }
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "5,760.00",
+   "image": "images/0904bb6ef6.png",
+   "box": [
+    1098.9,
+    481.5,
+    1171.9,
+    502.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "ambiguous",
+   "value": null,
+   "image": "images/0904bb6ef6.png",
+   "box": [
+    1088.5,
+    540.8,
+    1171.9,
+    561.8
+   ],
+   "conflicting": [
+    "12,722.00",
+    "13,194.00"
+   ],
+   "copies": [
+    {
+     "image": "images/0904bb6ef6.png",
+     "box": [
+      1088.5,
+      540.8,
+      1171.9,
+      561.8
+     ],
+     "value": "12,722.00"
+    },
+    {
+     "image": "images/a43e80493c.png",
+     "box": [
+      1088.5,
+      540.8,
+      1171.9,
+      561.8
+     ],
+     "value": "13,194.00"
+    }
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "bill rate0 ambiguous",
+  "bill amt0 ambiguous",
+  "bill total ambiguous"
+ ]
+}

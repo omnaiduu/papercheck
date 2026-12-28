@@ -1,0 +1,167 @@
+{
+ "case": "929502330c",
+ "image": "images/929502330c.png",
+ "pdf": "pdf/929502330c.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "leave_form",
+ "design": "P1",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "Who will cover the work during the leave?",
+   "value": "Nikhil Arvane",
+   "present": true,
+   "boxes": [
+    [
+     888.6,
+     301.8,
+     998.0,
+     322.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Stand In"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the register slot code in the small print?",
+   "value": "RS-531/9",
+   "present": true,
+   "boxes": [
+    [
+     131.0,
+     595.6,
+     180.5,
+     608.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Register slot"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What reason for leave is written by hand?",
+   "value": "Sister's wedding at home town",
+   "present": true,
+   "boxes": [
+    [
+     84.4,
+     698.2,
+     372.5,
+     780.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Reason"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the first day of leave?",
+   "value": "10/04/2026",
+   "present": true,
+   "boxes": [
+    [
+     918.8,
+     264.3,
+     1012.6,
+     285.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Leave From"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the earned leave balance?",
+   "value": "10",
+   "present": true,
+   "boxes": [
+    [
+     1151.0,
+     501.8,
+     1171.9,
+     522.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     670.1,
+     458.0,
+     691.0,
+     479.0
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the casual leave balance?",
+   "value": "3",
+   "present": true,
+   "boxes": [
+    [
+     1161.4,
+     412.7,
+     1171.9,
+     433.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Casual",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

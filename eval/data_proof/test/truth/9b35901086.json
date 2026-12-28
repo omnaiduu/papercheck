@@ -1,0 +1,151 @@
+{
+ "case": "9b35901086",
+ "image": "images/9b35901086.jpg",
+ "pdf": "pdf/9b35901086.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "fee_receipt",
+ "design": "T4",
+ "page_to_image": [
+  [
+   0.9033242609458275,
+   -0.029148805451257514,
+   93.14077642091945
+  ],
+  [
+   -0.07623202216612385,
+   0.9184839951628976,
+   126.35111748918789
+  ],
+  [
+   -5.984174758698487e-05,
+   -2.833455300328003e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "How much was charged as library fee?",
+   "value": "7,100.00",
+   "present": true,
+   "boxes": [
+    [
+     1170.8,
+     490.8,
+     1255.0,
+     514.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Library fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the ledger folio in the small print?",
+   "value": "LF/139",
+   "present": true,
+   "boxes": [
+    [
+     210.1,
+     774.7,
+     250.4,
+     789.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Ledger folio"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is written by hand in the note space?",
+   "value": "Concession form 306 attached",
+   "present": true,
+   "boxes": [
+    [
+     125.8,
+     864.5,
+     468.9,
+     915.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Note"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How much was charged as material charge?",
+   "value": "8,900.00",
+   "present": true,
+   "boxes": [
+    [
+     1170.5,
+     411.5,
+     1254.5,
+     435.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Material charge",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the student's name?",
+   "value": "Sanjay Merriot",
+   "present": true,
+   "boxes": [
+    [
+     212.2,
+     307.9,
+     342.2,
+     334.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Student"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  }
+ ]
+}

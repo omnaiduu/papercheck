@@ -1,0 +1,193 @@
+{
+ "case": "b50d14aba0",
+ "image": "images/b50d14aba0.jpg",
+ "pdf": "pdf/b50d14aba0.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "invoice",
+ "design": "T4",
+ "page_to_image": [
+  [
+   0.967832478634975,
+   -0.015086717885817733,
+   103.22525871525659
+  ],
+  [
+   -0.008966648178260437,
+   0.9524251202214824,
+   125.82992286491616
+  ],
+  [
+   -1.3699783934092798e-06,
+   -1.76460392533964e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What quantity of Commercial Plywood 8x4 ft 18 mm is billed?",
+   "value": "12",
+   "present": true,
+   "boxes": [
+    [
+     809.8,
+     562.2,
+     829.2,
+     580.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Commercial Plywood 8x4 ft 18 mm",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     809.8,
+     522.7,
+     829.2,
+     541.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What does the handwritten office note say?",
+   "value": "Paid part by cheque 419567",
+   "present": true,
+   "boxes": [
+    [
+     149.5,
+     954.1,
+     475.0,
+     999.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Office note"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the line amount for Fly Ash Brick 230x110x75?",
+   "value": "189.00",
+   "present": true,
+   "boxes": [
+    [
+     1197.0,
+     596.5,
+     1255.2,
+     615.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Fly Ash Brick 230x110x75",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What quantity of OPC 53 Grade Cement 50 kg is billed?",
+   "value": "12",
+   "present": true,
+   "boxes": [
+    [
+     809.8,
+     522.7,
+     829.2,
+     541.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "OPC 53 Grade Cement 50 kg",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     809.8,
+     562.2,
+     829.2,
+     580.9
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the invoice number?",
+   "value": "INV/4014-66",
+   "present": true,
+   "boxes": [
+    [
+     261.2,
+     300.5,
+     367.1,
+     319.8
+    ],
+    [
+     265.2,
+     822.0,
+     372.0,
+     841.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Invoice No"
+    },
+    {
+     "type": "label",
+     "label": "Bill number"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field",
+    "two_right_places"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "Where is the authorised signatory's signature?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "signature"
+   ],
+   "empty_label": "Authorised signatory"
+  }
+ ]
+}

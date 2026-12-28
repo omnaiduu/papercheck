@@ -1,0 +1,369 @@
+{
+ "case": "4b4bcc3bec",
+ "category": "good_poor",
+ "variant": "dim+stain_elsewhere",
+ "version": "photo",
+ "design": "T2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/7093bf3bc7.jpg",
+  "images/a37150108f.jpg",
+  "images/6779c27130.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/7093bf3bc7.jpg",
+   "pdf": "pdf/7093bf3bc7.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": "dim",
+   "hidden": []
+  },
+  {
+   "image": "images/a37150108f.jpg",
+   "pdf": "pdf/a37150108f.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/6779c27130.jpg",
+   "pdf": "pdf/6779c27130.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "stain_elsewhere",
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-41996",
+   "image": "images/7093bf3bc7.jpg",
+   "box": [
+    226.5,
+    340.4,
+    307.7,
+    365.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Marigold Grain Traders",
+   "image": "images/7093bf3bc7.jpg",
+   "box": [
+    130.4,
+    424.6,
+    316.2,
+    450.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Basmati Rice 25 kg",
+   "image": "images/7093bf3bc7.jpg",
+   "box": [
+    252.4,
+    557.2,
+    408.6,
+    581.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "White Pepper Powder",
+   "image": "images/7093bf3bc7.jpg",
+   "box": [
+    252.8,
+    604.8,
+    427.4,
+    628.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "104",
+   "image": "images/7093bf3bc7.jpg",
+   "box": [
+    677.5,
+    554.5,
+    709.2,
+    578.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "36",
+   "image": "images/7093bf3bc7.jpg",
+   "box": [
+    688.2,
+    603.4,
+    709.4,
+    627.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "2,326.00",
+   "image": "images/7093bf3bc7.jpg",
+   "box": [
+    932.9,
+    551.8,
+    1010.0,
+    576.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "928.00",
+   "image": "images/7093bf3bc7.jpg",
+   "box": [
+    949.4,
+    601.9,
+    1010.0,
+    626.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-41996",
+   "image": "images/6779c27130.jpg",
+   "box": [
+    195.9,
+    385.4,
+    276.3,
+    411.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Marigold Grain Traders",
+   "image": "images/6779c27130.jpg",
+   "box": [
+    431.9,
+    139.3,
+    832.6,
+    205.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Basmati Rice 25 kg",
+   "image": "images/6779c27130.jpg",
+   "box": [
+    282.8,
+    594.3,
+    439.9,
+    620.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "White Pepper Powder",
+   "image": "images/6779c27130.jpg",
+   "box": [
+    283.3,
+    639.6,
+    459.1,
+    665.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "104",
+   "image": "images/6779c27130.jpg",
+   "box": [
+    986.3,
+    579.6,
+    1020.0,
+    604.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "36",
+   "image": "images/6779c27130.jpg",
+   "box": [
+    998.4,
+    627.4,
+    1021.0,
+    651.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-41996",
+   "image": "images/a37150108f.jpg",
+   "box": [
+    203.3,
+    337.0,
+    290.9,
+    362.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Marigold Grain Traders",
+   "image": "images/a37150108f.jpg",
+   "box": [
+    458.7,
+    93.3,
+    871.0,
+    142.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Basmati Rice 25 kg",
+   "image": "images/a37150108f.jpg",
+   "box": [
+    232.2,
+    574.9,
+    398.4,
+    600.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "White Pepper Powder",
+   "image": "images/a37150108f.jpg",
+   "box": [
+    232.8,
+    624.7,
+    418.2,
+    650.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "104",
+   "image": "images/a37150108f.jpg",
+   "box": [
+    674.9,
+    573.8,
+    706.5,
+    598.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "36",
+   "image": "images/a37150108f.jpg",
+   "box": [
+    685.5,
+    623.7,
+    706.6,
+    648.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "2,326.00",
+   "image": "images/a37150108f.jpg",
+   "box": [
+    926.4,
+    572.8,
+    1000.4,
+    597.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "928.00",
+   "image": "images/a37150108f.jpg",
+   "box": [
+    942.0,
+    622.7,
+    1000.1,
+    647.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "241,904.00",
+   "image": "images/a37150108f.jpg",
+   "box": [
+    1124.7,
+    572.1,
+    1220.0,
+    597.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "33,408.00",
+   "image": "images/a37150108f.jpg",
+   "box": [
+    1134.9,
+    622.0,
+    1219.4,
+    647.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "275,312.00",
+   "image": "images/a37150108f.jpg",
+   "box": [
+    1123.6,
+    691.8,
+    1218.6,
+    716.8
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

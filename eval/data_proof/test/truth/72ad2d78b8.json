@@ -1,0 +1,208 @@
+{
+ "case": "72ad2d78b8",
+ "image": "images/72ad2d78b8.png",
+ "pdf": "pdf/72ad2d78b8.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "test_report",
+ "design": "T3",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What strength did Cube 1 reach?",
+   "value": "37.1",
+   "present": true,
+   "boxes": [
+    [
+     1018.8,
+     170.7,
+     1055.4,
+     189.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 1",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the signature of the person who checked the report?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     900,
+     461,
+     1097,
+     496
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Checked by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "How much was charged for this test?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "charge",
+    "fee",
+    "amount"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What observation was written by hand?",
+   "value": "Samples received in wet sack",
+   "present": true,
+   "boxes": [
+    [
+     365.6,
+     448.2,
+     486.4,
+     571.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Observation"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "On what date were the cubes tested?",
+   "value": "Aug 30, 2026",
+   "present": true,
+   "boxes": [
+    [
+     23.4,
+     430.9,
+     139.0,
+     450.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Tested On"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     23.4,
+     498.1,
+     139.0,
+     518.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "Where is the signature of the tester?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     543,
+     466,
+     709,
+     496
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Tested by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "What strength did Cube 2 reach?",
+   "value": "39.1",
+   "present": true,
+   "boxes": [
+    [
+     1018.8,
+     214.5,
+     1055.4,
+     233.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q8",
+   "ask": "What is the press calibration reference in the small print?",
+   "value": "CAL-7407",
+   "present": true,
+   "boxes": [
+    [
+     464.1,
+     346.9,
+     520.7,
+     360.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Press calibration ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "case": "577ca682fa",
+ "image": "images/577ca682fa.jpg",
+ "pdf": "pdf/577ca682fa.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "test_report",
+ "design": "T1",
+ "page_to_image": [
+  [
+   1.0031104583547692,
+   -0.005878268057239613,
+   92.27511227932337
+  ],
+  [
+   0.04009846369814737,
+   0.9956371836271841,
+   85.93814416445855
+  ],
+  [
+   4.524838339510006e-05,
+   -1.589581390816928e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the press calibration reference in the small print?",
+   "value": "CAL-2379",
+   "present": true,
+   "boxes": [
+    [
+     253.0,
+     701.1,
+     305.3,
+     714.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Press calibration ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What observation was written by hand?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "handwritten"
+   ],
+   "empty_label": "Observation"
+  },
+  {
+   "qid": "q3",
+   "ask": "Where is the signature of the tester?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     538.6,
+     820.6,
+     751.9,
+     846.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Tested by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the date of the report?",
+   "value": "09-Mar-2026",
+   "present": true,
+   "boxes": [
+    [
+     255.0,
+     387.3,
+     360.6,
+     410.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Report Date"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     804.6,
+     367.9,
+     905.1,
+     390.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What strength did Cube 1 reach?",
+   "value": "17.1",
+   "present": true,
+   "boxes": [
+    [
+     1001.4,
+     529.7,
+     1035.3,
+     550.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 1",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the mass of Cube 2?",
+   "value": "8.05",
+   "present": true,
+   "boxes": [
+    [
+     1182.4,
+     576.3,
+     1215.9,
+     596.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Mass kg"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "What is the required strength?",
+   "value": "20.0",
+   "present": true,
+   "boxes": [
+    [
+     305.1,
+     660.6,
+     341.1,
+     682.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Required Strength"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1001.8,
+     573.6,
+     1035.8,
+     594.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q8",
+   "ask": "What strength did Cube 2 reach?",
+   "value": "20.0",
+   "present": true,
+   "boxes": [
+    [
+     1001.8,
+     573.6,
+     1035.8,
+     594.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     305.1,
+     660.6,
+     341.1,
+     682.0
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  }
+ ]
+}

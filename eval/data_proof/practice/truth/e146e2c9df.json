@@ -1,0 +1,173 @@
+{
+ "case": "e146e2c9df",
+ "image": "images/e146e2c9df.jpg",
+ "pdf": "pdf/e146e2c9df.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "job_card",
+ "design": "P1",
+ "page_to_image": [
+  [
+   0.9490956941282939,
+   -0.0329286331914187,
+   70.85768190307694
+  ],
+  [
+   -0.011776622898312128,
+   0.9917401365100822,
+   59.14712010308933
+  ],
+  [
+   -1.561919299227748e-05,
+   -2.513429493594998e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "Where is the technician's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     501.6,
+     970.2,
+     732.1,
+     1012.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the value of the bearing set line?",
+   "value": "1,340.00",
+   "present": true,
+   "boxes": [
+    [
+     1130.5,
+     652.9,
+     1203.6,
+     674.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Bearing set",
+     "col": "Value"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     875.8,
+     653.3,
+     948.4,
+     675.2
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What did the technician write by hand?",
+   "value": "Old part returned to customer",
+   "present": true,
+   "boxes": [
+    [
+     122.6,
+     946.2,
+     358.1,
+     1033.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician notes"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How many of the capacitor were used?",
+   "value": "1",
+   "present": true,
+   "boxes": [
+    [
+     687.8,
+     470.4,
+     698.3,
+     492.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Capacitor",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     636.9,
+     319.3,
+     647.4,
+     340.6
+    ],
+    [
+     684.9,
+     653.7,
+     695.5,
+     675.5
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the final amount the customer has to pay?",
+   "value": "9,720.00",
+   "present": true,
+   "boxes": [
+    [
+     1129.8,
+     791.9,
+     1203.2,
+     813.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "To Pay"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  }
+ ]
+}

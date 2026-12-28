@@ -1,0 +1,158 @@
+{
+ "case": "b657d92d97",
+ "image": "images/b657d92d97.png",
+ "pdf": "pdf/b657d92d97.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "invoice",
+ "design": "T2",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the vehicle number on this bill?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "vehicle"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the print batch code in the small print?",
+   "value": "PB-4012",
+   "present": true,
+   "boxes": [
+    [
+     113.5,
+     1086.4,
+     155.2,
+     1099.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Print batch"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What does the handwritten office note say?",
+   "value": "Paid part by cheque 181620",
+   "present": true,
+   "boxes": [
+    [
+     82.8,
+     1193.6,
+     413.6,
+     1236.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Office note"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the line amount for Rock Salt 1 kg?",
+   "value": "2,107.00",
+   "present": true,
+   "boxes": [
+    [
+     1099.6,
+     778.1,
+     1173.4,
+     801.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Rock Salt 1 kg",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What quantity of Refined Sunflower Oil 15 L is billed?",
+   "value": "44",
+   "present": true,
+   "boxes": [
+    [
+     703.7,
+     587.5,
+     724.8,
+     610.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Refined Sunflower Oil 15 L",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     703.7,
+     539.0,
+     724.8,
+     562.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "Where is the authorised signatory's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     663,
+     1210,
+     865,
+     1261
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Authorised signatory"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  }
+ ]
+}

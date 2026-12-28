@@ -1,0 +1,154 @@
+{
+ "case": "0b88e498d2",
+ "image": "images/0b88e498d2.png",
+ "pdf": "pdf/0b88e498d2.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "delivery_note",
+ "design": "T1",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "Where is the signature of the person who dispatched the goods?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     844,
+     929,
+     981,
+     959
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Dispatched by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "How many of CTC Tea Dust 500 g were ordered?",
+   "value": "32",
+   "present": true,
+   "boxes": [
+    [
+     842.0,
+     490.8,
+     862.8,
+     511.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "CTC Tea Dust 500 g",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1047.3,
+     490.8,
+     1068.2,
+     511.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity of Moong Dal was delivered?",
+   "value": "59",
+   "present": true,
+   "boxes": [
+    [
+     1047.3,
+     536.2,
+     1068.2,
+     557.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Moong Dal",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How many of CTC Tea Dust 500 g were actually delivered?",
+   "value": "32",
+   "present": true,
+   "boxes": [
+    [
+     1047.3,
+     490.8,
+     1068.2,
+     511.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "CTC Tea Dust 500 g",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     842.0,
+     490.8,
+     862.8,
+     511.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "Where is the receiver's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     454,
+     918,
+     683,
+     954
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Received by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  }
+ ]
+}

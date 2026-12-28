@@ -1,0 +1,149 @@
+{
+ "case": "9acbca4578",
+ "image": "images/9acbca4578.jpg",
+ "pdf": "pdf/9acbca4578.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "job_card",
+ "design": "T2",
+ "page_to_image": [
+  [
+   1.0836719372961232,
+   0.01946311667700346,
+   73.69207524853837
+  ],
+  [
+   0.07128066309579742,
+   1.1108848706726009,
+   31.07455986799652
+  ],
+  [
+   3.986936847685978e-05,
+   2.989663344341455e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B5-2611",
+   "present": true,
+   "boxes": [
+    [
+     200.6,
+     871.2,
+     243.2,
+     886.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where did the customer sign?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     960.8,
+     1027.1,
+     1204.3,
+     1080.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Customer signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the unit cost of the bearing set?",
+   "value": "80.00",
+   "present": true,
+   "boxes": [
+    [
+     937.4,
+     642.1,
+     984.9,
+     668.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Bearing set",
+     "col": "Cost"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1229.2,
+     654.9,
+     1275.8,
+     680.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How many of the capacitor were used?",
+   "value": "1",
+   "present": true,
+   "boxes": [
+    [
+     676.7,
+     579.7,
+     687.4,
+     604.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Capacitor",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     321.2,
+     394.0,
+     332.5,
+     419.8
+    ],
+    [
+     676.6,
+     630.7,
+     687.3,
+     655.7
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "case": "db775c86e4",
+ "image": "images/db775c86e4.jpg",
+ "pdf": "pdf/db775c86e4.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "job_card",
+ "design": "T2",
+ "page_to_image": [
+  [
+   1.0064664945143575,
+   0.006354132246040626,
+   105.62200595343276
+  ],
+  [
+   0.011355458513285838,
+   1.0852067415404834,
+   132.1578795912184
+  ],
+  [
+   7.67682227504743e-06,
+   4.219346337642358e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "Where did the customer sign?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "signature"
+   ],
+   "empty_label": "Customer signature"
+  },
+  {
+   "qid": "q2",
+   "ask": "How many of the carbon brush pair were used?",
+   "value": "2",
+   "present": true,
+   "boxes": [
+    [
+     745.6,
+     640.6,
+     756.5,
+     664.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Carbon brush pair",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     744.4,
+     690.5,
+     755.3,
+     714.5
+    ],
+    [
+     742.1,
+     788.1,
+     752.9,
+     811.9
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the unit cost of the inlet valve?",
+   "value": "1,960.00",
+   "present": true,
+   "boxes": [
+    [
+     931.2,
+     691.7,
+     1003.6,
+     716.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Inlet valve",
+     "col": "Cost"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What did the technician write by hand?",
+   "value": "Body has a scratch on left side",
+   "present": true,
+   "boxes": [
+    [
+     187.2,
+     1141.6,
+     443.4,
+     1225.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician notes"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "When was the item handed back?",
+   "value": "03 July 2026",
+   "present": true,
+   "boxes": [
+    [
+     263.1,
+     425.2,
+     371.2,
+     450.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Date Out"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     806.3,
+     382.0,
+     914.2,
+     407.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  }
+ ]
+}

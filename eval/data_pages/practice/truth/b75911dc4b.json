@@ -1,0 +1,99 @@
+{
+ "case": "b75911dc4b",
+ "family": "26703a1f33",
+ "size": 3,
+ "version": "clean",
+ "design": "P1",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/3e36f4dc2c.png",
+  "images/aff79c2f9f.png",
+  "images/4a291afae4.png"
+ ],
+ "pdfs": [
+  "pdf/3e36f4dc2c.pdf",
+  "pdf/aff79c2f9f.pdf",
+  "pdf/4a291afae4.pdf"
+ ],
+ "image_sizes": [
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ]
+ ],
+ "total_pixels": 6542856,
+ "estimated_image_tokens": 6441,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "700,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per pair applies to Rubber Gloves Large supplied on 07 Apr 2026?",
+   "answer": "49.00",
+   "present": true,
+   "pages": [
+    2
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-9623?",
+   "answer": "58",
+   "present": true,
+   "pages": [
+    2
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "58,107.00",
+   "present": true,
+   "pages": [
+    3
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of Garbage Bags 30x37 (30 pcs) over all account sheets?",
+   "answer": "278",
+   "present": true,
+   "pages": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "pass",
+ "problem_kind": null,
+ "verdict_pages": [
+  1,
+  2,
+  3
+ ],
+ "billed": "58,107.00",
+ "expected": "58,107.00"
+}

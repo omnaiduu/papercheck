@@ -1,0 +1,486 @@
+{
+ "case": "6e6e42b246",
+ "category": "good_poor",
+ "variant": "soft",
+ "version": "clean",
+ "design": "T1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 3,
+ "images": [
+  "images/bfb247ead1.png",
+  "images/01c3ec5aa0.png",
+  "images/372a1dc489.png"
+ ],
+ "papers": [
+  {
+   "image": "images/bfb247ead1.png",
+   "pdf": "pdf/bfb247ead1.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/01c3ec5aa0.png",
+   "pdf": "pdf/01c3ec5aa0.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/372a1dc489.png",
+   "pdf": "pdf/372a1dc489.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": "soft",
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-61675",
+   "image": "images/01c3ec5aa0.png",
+   "box": [
+    140.7,
+    229.9,
+    226.1,
+    250.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Brightquill Traders",
+   "image": "images/01c3ec5aa0.png",
+   "box": [
+    53.1,
+    300.2,
+    204.2,
+    321.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Glue Stick 15 g",
+   "image": "images/01c3ec5aa0.png",
+   "box": [
+    168.7,
+    423.7,
+    295.8,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "A4 Copier Paper 75 GSM (500 sh)",
+   "image": "images/01c3ec5aa0.png",
+   "box": [
+    168.7,
+    469.0,
+    455.3,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc2",
+   "status": "found",
+   "value": "Brown Envelope A4 (pack of 50)",
+   "image": "images/01c3ec5aa0.png",
+   "box": [
+    168.7,
+    512.7,
+    436.6,
+    533.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "111",
+   "image": "images/01c3ec5aa0.png",
+   "box": [
+    735.4,
+    423.7,
+    763.9,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "138",
+   "image": "images/01c3ec5aa0.png",
+   "box": [
+    732.6,
+    469.0,
+    763.9,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty2",
+   "status": "found",
+   "value": "75",
+   "image": "images/01c3ec5aa0.png",
+   "box": [
+    743.0,
+    512.7,
+    763.9,
+    533.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "31.00",
+   "image": "images/01c3ec5aa0.png",
+   "box": [
+    954.6,
+    423.7,
+    1001.6,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "234.00",
+   "image": "images/01c3ec5aa0.png",
+   "box": [
+    944.2,
+    469.0,
+    1001.6,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate2",
+   "status": "found",
+   "value": "144.00",
+   "image": "images/01c3ec5aa0.png",
+   "box": [
+    944.2,
+    512.7,
+    1001.6,
+    533.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-61675",
+   "image": "images/bfb247ead1.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Brightquill Traders",
+   "image": "images/bfb247ead1.png",
+   "box": [
+    53.1,
+    37.5,
+    344.8,
+    74.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Glue Stick 15 g",
+   "image": "images/bfb247ead1.png",
+   "box": [
+    208.3,
+    458.0,
+    335.4,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "A4 Copier Paper 75 GSM (500 sh)",
+   "image": "images/bfb247ead1.png",
+   "box": [
+    208.3,
+    501.8,
+    494.9,
+    522.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc2",
+   "status": "found",
+   "value": "Brown Envelope A4 (pack of 50)",
+   "image": "images/bfb247ead1.png",
+   "box": [
+    208.3,
+    547.1,
+    476.1,
+    568.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "111",
+   "image": "images/bfb247ead1.png",
+   "box": [
+    1003.8,
+    458.0,
+    1032.3,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "138",
+   "image": "images/bfb247ead1.png",
+   "box": [
+    1001.0,
+    501.8,
+    1032.3,
+    522.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty2",
+   "status": "found",
+   "value": "75",
+   "image": "images/bfb247ead1.png",
+   "box": [
+    1011.4,
+    547.1,
+    1032.3,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-61675",
+   "image": "images/372a1dc489.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Brightquill Traders",
+   "image": "images/372a1dc489.png",
+   "box": [
+    53.1,
+    37.5,
+    344.8,
+    74.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Glue Stick 15 g",
+   "image": "images/372a1dc489.png",
+   "box": [
+    168.7,
+    458.0,
+    295.8,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "A4 Copier Paper 75 GSM (500 sh)",
+   "image": "images/372a1dc489.png",
+   "box": [
+    168.7,
+    501.8,
+    455.3,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc2",
+   "status": "found",
+   "value": "Brown Envelope A4 (pack of 50)",
+   "image": "images/372a1dc489.png",
+   "box": [
+    168.7,
+    547.1,
+    436.6,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "111",
+   "image": "images/372a1dc489.png",
+   "box": [
+    735.4,
+    458.0,
+    763.9,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "138",
+   "image": "images/372a1dc489.png",
+   "box": [
+    732.6,
+    501.8,
+    763.9,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty2",
+   "status": "found",
+   "value": "75",
+   "image": "images/372a1dc489.png",
+   "box": [
+    743.0,
+    547.1,
+    763.9,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "31.00",
+   "image": "images/372a1dc489.png",
+   "box": [
+    954.6,
+    458.0,
+    1001.6,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "234.00",
+   "image": "images/372a1dc489.png",
+   "box": [
+    944.2,
+    501.8,
+    1001.6,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate2",
+   "status": "found",
+   "value": "144.00",
+   "image": "images/372a1dc489.png",
+   "box": [
+    944.2,
+    547.1,
+    1001.6,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "3,441.00",
+   "image": "images/372a1dc489.png",
+   "box": [
+    1105.1,
+    458.0,
+    1178.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "32,292.00",
+   "image": "images/372a1dc489.png",
+   "box": [
+    1094.7,
+    501.8,
+    1178.1,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt2",
+   "status": "found",
+   "value": "10,800.00",
+   "image": "images/372a1dc489.png",
+   "box": [
+    1094.7,
+    547.1,
+    1178.1,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "46,533.00",
+   "image": "images/372a1dc489.png",
+   "box": [
+    1094.7,
+    606.5,
+    1178.1,
+    627.4
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

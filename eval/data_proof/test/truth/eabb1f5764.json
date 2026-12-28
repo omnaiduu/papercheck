@@ -1,0 +1,142 @@
+{
+ "case": "eabb1f5764",
+ "image": "images/eabb1f5764.jpg",
+ "pdf": "pdf/eabb1f5764.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "leave_form",
+ "design": "T4",
+ "page_to_image": [
+  [
+   0.9408131045612664,
+   0.041590108835408555,
+   37.795229662878405
+  ],
+  [
+   -0.03898078582089928,
+   1.0418912750357658,
+   97.01358819513551
+  ],
+  [
+   -7.685477430189606e-05,
+   4.774218944004569e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What phone number can the applicant be reached on?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "phone",
+    "mobile"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the applicant's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     492.2,
+     775.6,
+     657.6,
+     816.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Applicant signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the register slot code in the small print?",
+   "value": "RS-457/8",
+   "present": true,
+   "boxes": [
+    [
+     201.6,
+     659.3,
+     255.4,
+     673.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Register slot"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What reason for leave is written by hand?",
+   "value": "House shifting to new flat",
+   "present": true,
+   "boxes": [
+    [
+     117.7,
+     754.9,
+     406.6,
+     803.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Reason"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the earned leave balance?",
+   "value": "7",
+   "present": true,
+   "boxes": [
+    [
+     1246.6,
+     579.3,
+     1257.9,
+     600.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

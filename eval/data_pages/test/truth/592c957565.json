@@ -1,0 +1,141 @@
+{
+ "case": "592c957565",
+ "family": "4f1a6155c4",
+ "size": 10,
+ "version": "clean",
+ "design": "T2",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/e45572b486.png",
+  "images/8b8f6bba11.png",
+  "images/7a854acff2.png",
+  "images/1f5cd5b3dd.png",
+  "images/edb49d9eb5.png",
+  "images/a2fb05e8e3.png",
+  "images/ce23e536e0.png",
+  "images/845b36e042.png",
+  "images/c5cb0415e9.png",
+  "images/645fe09fc2.png"
+ ],
+ "pdfs": [
+  "pdf/e45572b486.pdf",
+  "pdf/8b8f6bba11.pdf",
+  "pdf/7a854acff2.pdf",
+  "pdf/1f5cd5b3dd.pdf",
+  "pdf/edb49d9eb5.pdf",
+  "pdf/a2fb05e8e3.pdf",
+  "pdf/ce23e536e0.pdf",
+  "pdf/845b36e042.pdf",
+  "pdf/c5cb0415e9.pdf",
+  "pdf/645fe09fc2.pdf"
+ ],
+ "image_sizes": [
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ]
+ ],
+ "total_pixels": 21809520,
+ "estimated_image_tokens": 21470,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "875,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per Nos applies to LED Bulb 12W Cool White B22 supplied on 07 Jul 2026?",
+   "answer": "118.00",
+   "present": true,
+   "pages": [
+    6
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-4182?",
+   "answer": "35",
+   "present": true,
+   "pages": [
+    6
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "430,752.00",
+   "present": true,
+   "pages": [
+    10
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of Ceiling Fan 1200 mm Brown over all account sheets?",
+   "answer": "228",
+   "present": true,
+   "pages": [
+    1,
+    6,
+    10
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "problem",
+ "problem_kind": "old_rate_used",
+ "verdict_pages": [
+  1,
+  6,
+  10
+ ],
+ "billed": "430,752.00",
+ "expected": "431,256.00"
+}

@@ -1,0 +1,369 @@
+{
+ "case": "33f59c8b3e",
+ "category": "good_poor",
+ "variant": "fold_blank",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/b6f61d8eae.jpg",
+  "images/eac591de55.jpg",
+  "images/6e939ad681.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/b6f61d8eae.jpg",
+   "pdf": "pdf/b6f61d8eae.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "fold_blank",
+   "hidden": []
+  },
+  {
+   "image": "images/eac591de55.jpg",
+   "pdf": "pdf/eac591de55.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/6e939ad681.jpg",
+   "pdf": "pdf/6e939ad681.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-72857",
+   "image": "images/eac591de55.jpg",
+   "box": [
+    228.1,
+    237.6,
+    309.6,
+    256.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Grayhollow Building Mart",
+   "image": "images/eac591de55.jpg",
+   "box": [
+    123.8,
+    298.5,
+    368.7,
+    318.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "MS Binding Wire 18 Gauge",
+   "image": "images/eac591de55.jpg",
+   "box": [
+    245.6,
+    410.7,
+    487.8,
+    432.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "OPC 53 Grade Cement 50 kg",
+   "image": "images/eac591de55.jpg",
+   "box": [
+    244.7,
+    448.9,
+    497.3,
+    471.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "63",
+   "image": "images/eac591de55.jpg",
+   "box": [
+    801.3,
+    407.0,
+    820.4,
+    425.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "25",
+   "image": "images/eac591de55.jpg",
+   "box": [
+    801.3,
+    444.5,
+    820.5,
+    463.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "83.00",
+   "image": "images/eac591de55.jpg",
+   "box": [
+    1018.2,
+    404.3,
+    1064.6,
+    422.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "390.00",
+   "image": "images/eac591de55.jpg",
+   "box": [
+    1009.4,
+    441.2,
+    1065.1,
+    460.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-72857",
+   "image": "images/b6f61d8eae.jpg",
+   "box": [
+    221.9,
+    356.7,
+    307.1,
+    376.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Grayhollow Building Mart",
+   "image": "images/b6f61d8eae.jpg",
+   "box": [
+    112.1,
+    192.3,
+    475.3,
+    221.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "MS Binding Wire 18 Gauge",
+   "image": "images/b6f61d8eae.jpg",
+   "box": [
+    295.3,
+    531.9,
+    545.5,
+    554.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "OPC 53 Grade Cement 50 kg",
+   "image": "images/b6f61d8eae.jpg",
+   "box": [
+    295.8,
+    570.3,
+    556.3,
+    593.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "63",
+   "image": "images/b6f61d8eae.jpg",
+   "box": [
+    1110.5,
+    524.5,
+    1129.9,
+    543.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "25",
+   "image": "images/b6f61d8eae.jpg",
+   "box": [
+    1110.9,
+    561.8,
+    1130.2,
+    580.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-72857",
+   "image": "images/6e939ad681.jpg",
+   "box": [
+    178.5,
+    348.3,
+    253.3,
+    369.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Grayhollow Building Mart",
+   "image": "images/6e939ad681.jpg",
+   "box": [
+    81.4,
+    177.5,
+    403.5,
+    217.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "MS Binding Wire 18 Gauge",
+   "image": "images/6e939ad681.jpg",
+   "box": [
+    203.0,
+    523.8,
+    427.8,
+    546.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "OPC 53 Grade Cement 50 kg",
+   "image": "images/6e939ad681.jpg",
+   "box": [
+    204.1,
+    563.0,
+    438.1,
+    584.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "63",
+   "image": "images/6e939ad681.jpg",
+   "box": [
+    740.0,
+    518.7,
+    760.0,
+    538.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "25",
+   "image": "images/6e939ad681.jpg",
+   "box": [
+    740.3,
+    558.9,
+    760.4,
+    578.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "83.00",
+   "image": "images/6e939ad681.jpg",
+   "box": [
+    972.0,
+    514.6,
+    1023.2,
+    535.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "390.00",
+   "image": "images/6e939ad681.jpg",
+   "box": [
+    962.0,
+    555.5,
+    1023.2,
+    576.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "5,229.00",
+   "image": "images/6e939ad681.jpg",
+   "box": [
+    1134.0,
+    511.6,
+    1218.0,
+    533.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "9,750.00",
+   "image": "images/6e939ad681.jpg",
+   "box": [
+    1133.9,
+    553.0,
+    1217.7,
+    574.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "14,979.00",
+   "image": "images/6e939ad681.jpg",
+   "box": [
+    1123.3,
+    613.9,
+    1217.3,
+    634.7
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

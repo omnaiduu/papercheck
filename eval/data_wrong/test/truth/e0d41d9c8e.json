@@ -1,0 +1,225 @@
+{
+ "case": "e0d41d9c8e",
+ "category": "duplicate",
+ "variant": "delivery_note sent twice, bill absent",
+ "version": "clean",
+ "design": "T1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 1,
+ "images": [
+  "images/b6c3f48234.png",
+  "images/5c507ed159.png",
+  "images/ec844e7c2e.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/b6c3f48234.png",
+   "pdf": "pdf/b6c3f48234.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/5c507ed159.png",
+   "pdf": "pdf/5c507ed159.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/ec844e7c2e.jpg",
+   "pdf": "pdf/b6c3f48234.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-45105",
+   "image": "images/5c507ed159.png",
+   "box": [
+    140.7,
+    229.9,
+    226.1,
+    250.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Saffrony Wholesale Foods",
+   "image": "images/5c507ed159.png",
+   "box": [
+    53.1,
+    300.2,
+    272.7,
+    321.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Basmati Rice 5 kg",
+   "image": "images/5c507ed159.png",
+   "box": [
+    197.9,
+    423.7,
+    349.0,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "74",
+   "image": "images/5c507ed159.png",
+   "box": [
+    642.8,
+    423.7,
+    663.6,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "548.00",
+   "image": "images/5c507ed159.png",
+   "box": [
+    895.6,
+    423.7,
+    952.9,
+    444.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-45105",
+   "image": "images/b6c3f48234.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Saffrony Wholesale Foods",
+   "image": "images/b6c3f48234.png",
+   "box": [
+    53.1,
+    37.5,
+    465.2,
+    74.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Basmati Rice 5 kg",
+   "image": "images/b6c3f48234.png",
+   "box": [
+    269.7,
+    458.0,
+    420.8,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "74",
+   "image": "images/b6c3f48234.png",
+   "box": [
+    971.2,
+    458.0,
+    992.0,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "bill order_no missing",
+  "bill supplier missing",
+  "bill desc0 missing",
+  "bill qty0 missing",
+  "bill rate0 missing",
+  "bill amt0 missing",
+  "bill total missing"
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "case": "40d076427d",
+ "family": "3f465c932d",
+ "size": 6,
+ "version": "clean",
+ "design": "T1",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/90412e8760.png",
+  "images/7878792285.png",
+  "images/a64ac7cffc.png",
+  "images/d6d92b236c.png",
+  "images/e75d775d80.png",
+  "images/3d4a465b73.png"
+ ],
+ "pdfs": [
+  "pdf/90412e8760.pdf",
+  "pdf/7878792285.pdf",
+  "pdf/a64ac7cffc.pdf",
+  "pdf/d6d92b236c.pdf",
+  "pdf/e75d775d80.pdf",
+  "pdf/3d4a465b73.pdf"
+ ],
+ "image_sizes": [
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ]
+ ],
+ "total_pixels": 13085712,
+ "estimated_image_tokens": 12882,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "525,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per Nos applies to Toner Cartridge 88A Compatible supplied on 23 May 2026?",
+   "answer": "1,012.00",
+   "present": true,
+   "pages": [
+    4
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-3865?",
+   "answer": "52",
+   "present": true,
+   "pages": [
+    4
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "421,656.00",
+   "present": true,
+   "pages": [
+    6
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of Glue Stick 15 g over all account sheets?",
+   "answer": "447",
+   "present": true,
+   "pages": [
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "pass",
+ "problem_kind": null,
+ "verdict_pages": [
+  1,
+  4,
+  6
+ ],
+ "billed": "421,656.00",
+ "expected": "421,656.00"
+}

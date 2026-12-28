@@ -1,0 +1,170 @@
+{
+ "case": "442df3066b",
+ "image": "images/442df3066b.png",
+ "pdf": "pdf/442df3066b.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "delivery_note",
+ "design": "T2",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "Where is the receiver's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     469,
+     925,
+     617,
+     969
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Received by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "How many of FR PVC Copper Wire 4 sq mm (90 m) were ordered?",
+   "value": "23",
+   "present": true,
+   "boxes": [
+    [
+     873.2,
+     539.0,
+     894.3,
+     562.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "FR PVC Copper Wire 4 sq mm (90 m)",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1051.6,
+     539.0,
+     1072.7,
+     562.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the form issue number in the small print?",
+   "value": "F21.2",
+   "present": true,
+   "boxes": [
+    [
+     114.2,
+     797.4,
+     141.2,
+     810.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Form issue"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How many of FR PVC Copper Wire 4 sq mm (90 m) were actually delivered?",
+   "value": "23",
+   "present": true,
+   "boxes": [
+    [
+     1051.6,
+     539.0,
+     1072.7,
+     562.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "FR PVC Copper Wire 4 sq mm (90 m)",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     873.2,
+     539.0,
+     894.3,
+     562.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the price of the goods on this note?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "rate",
+    "price",
+    "amount"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What does the handwritten remark say?",
+   "value": "One bundle wet, kept aside",
+   "present": true,
+   "boxes": [
+    [
+     82.8,
+     906.1,
+     388.1,
+     949.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Remarks"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  }
+ ]
+}

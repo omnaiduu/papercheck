@@ -1,0 +1,486 @@
+{
+ "case": "ee224e0354",
+ "category": "good_poor",
+ "variant": "dim+stain_elsewhere",
+ "version": "clean",
+ "design": "P1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 3,
+ "images": [
+  "images/8fc90b8e3b.png",
+  "images/1ed2f7b91c.png",
+  "images/47963d339e.png"
+ ],
+ "papers": [
+  {
+   "image": "images/8fc90b8e3b.png",
+   "pdf": "pdf/8fc90b8e3b.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": "dim",
+   "hidden": []
+  },
+  {
+   "image": "images/1ed2f7b91c.png",
+   "pdf": "pdf/1ed2f7b91c.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/47963d339e.png",
+   "pdf": "pdf/47963d339e.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "stain_elsewhere",
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-87690",
+   "image": "images/8fc90b8e3b.png",
+   "box": [
+    162.5,
+    228.3,
+    248.0,
+    249.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Umberton Paint House",
+   "image": "images/8fc90b8e3b.png",
+   "box": [
+    59.4,
+    314.3,
+    249.1,
+    335.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Interior Emulsion White 20 L",
+   "image": "images/8fc90b8e3b.png",
+   "box": [
+    179.0,
+    437.7,
+    414.5,
+    458.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Red Oxide Metal Primer 1 L",
+   "image": "images/8fc90b8e3b.png",
+   "box": [
+    179.0,
+    481.5,
+    410.4,
+    502.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc2",
+   "status": "found",
+   "value": "Sandpaper Sheet Grit 220",
+   "image": "images/8fc90b8e3b.png",
+   "box": [
+    179.0,
+    525.2,
+    396.9,
+    546.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "46",
+   "image": "images/8fc90b8e3b.png",
+   "box": [
+    685.3,
+    437.7,
+    706.2,
+    458.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "121",
+   "image": "images/8fc90b8e3b.png",
+   "box": [
+    674.9,
+    481.5,
+    706.2,
+    502.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty2",
+   "status": "found",
+   "value": "60",
+   "image": "images/8fc90b8e3b.png",
+   "box": [
+    685.3,
+    525.2,
+    706.2,
+    546.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "2,657.00",
+   "image": "images/8fc90b8e3b.png",
+   "box": [
+    896.8,
+    437.7,
+    969.8,
+    458.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "274.00",
+   "image": "images/8fc90b8e3b.png",
+   "box": [
+    912.5,
+    481.5,
+    969.8,
+    502.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate2",
+   "status": "found",
+   "value": "9.00",
+   "image": "images/8fc90b8e3b.png",
+   "box": [
+    933.3,
+    525.2,
+    969.8,
+    546.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-87690",
+   "image": "images/47963d339e.png",
+   "box": [
+    895.9,
+    228.3,
+    981.3,
+    249.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Umberton Paint House",
+   "image": "images/47963d339e.png",
+   "box": [
+    92.2,
+    53.0,
+    429.0,
+    87.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Interior Emulsion White 20 L",
+   "image": "images/47963d339e.png",
+   "box": [
+    232.5,
+    437.7,
+    468.1,
+    458.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Red Oxide Metal Primer 1 L",
+   "image": "images/47963d339e.png",
+   "box": [
+    232.5,
+    481.5,
+    463.9,
+    502.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc2",
+   "status": "found",
+   "value": "Sandpaper Sheet Grit 220",
+   "image": "images/47963d339e.png",
+   "box": [
+    232.5,
+    525.2,
+    450.4,
+    546.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "46",
+   "image": "images/47963d339e.png",
+   "box": [
+    1003.9,
+    437.7,
+    1024.7,
+    458.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "121",
+   "image": "images/47963d339e.png",
+   "box": [
+    993.4,
+    481.5,
+    1024.7,
+    502.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty2",
+   "status": "found",
+   "value": "60",
+   "image": "images/47963d339e.png",
+   "box": [
+    1003.9,
+    525.2,
+    1024.7,
+    546.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-87690",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    895.9,
+    228.3,
+    981.3,
+    249.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Umberton Paint House",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    92.2,
+    53.0,
+    429.0,
+    87.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Interior Emulsion White 20 L",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    179.0,
+    437.7,
+    414.5,
+    458.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Red Oxide Metal Primer 1 L",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    179.0,
+    481.5,
+    410.4,
+    502.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc2",
+   "status": "found",
+   "value": "Sandpaper Sheet Grit 220",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    179.0,
+    525.2,
+    396.9,
+    546.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "46",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    685.3,
+    437.7,
+    706.2,
+    458.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "121",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    674.9,
+    481.5,
+    706.2,
+    502.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty2",
+   "status": "found",
+   "value": "60",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    685.3,
+    525.2,
+    706.2,
+    546.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "2,657.00",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    896.8,
+    437.7,
+    969.8,
+    458.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "274.00",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    912.5,
+    481.5,
+    969.8,
+    502.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate2",
+   "status": "found",
+   "value": "9.00",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    933.3,
+    525.2,
+    969.8,
+    546.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "122,222.00",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    1078.0,
+    437.7,
+    1171.9,
+    458.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "33,154.00",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    1088.5,
+    481.5,
+    1171.9,
+    502.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt2",
+   "status": "found",
+   "value": "540.00",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    1114.5,
+    525.2,
+    1171.9,
+    546.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "155,916.00",
+   "image": "images/1ed2f7b91c.png",
+   "box": [
+    1078.0,
+    586.2,
+    1171.9,
+    607.1
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

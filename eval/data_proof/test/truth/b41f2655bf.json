@@ -1,0 +1,276 @@
+{
+ "case": "b41f2655bf",
+ "image": "images/b41f2655bf.png",
+ "pdf": "pdf/b41f2655bf.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "leave_form",
+ "design": "T3",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the register slot code in the small print?",
+   "value": "RS-731/7",
+   "present": true,
+   "boxes": [
+    [
+     421.4,
+     346.9,
+     475.0,
+     360.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Register slot"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What reason for leave is written by hand?",
+   "value": "Sister's wedding at home town",
+   "present": true,
+   "boxes": [
+    [
+     365.6,
+     448.2,
+     459.4,
+     610.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Reason"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the earned leave balance?",
+   "value": "4",
+   "present": true,
+   "boxes": [
+    [
+     1195.8,
+     258.2,
+     1206.2,
+     277.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1195.8,
+     170.7,
+     1206.2,
+     189.8
+    ],
+    [
+     1195.8,
+     214.5,
+     1206.2,
+     233.6
+    ],
+    [
+     979.7,
+     258.2,
+     990.1,
+     277.3
+    ],
+    [
+     23.4,
+     673.1,
+     34.4,
+     693.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the applicant's home address?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "home address"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "How many days of leave are asked for?",
+   "value": "4",
+   "present": true,
+   "boxes": [
+    [
+     23.4,
+     673.1,
+     34.4,
+     693.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Days Asked"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1195.8,
+     170.7,
+     1206.2,
+     189.8
+    ],
+    [
+     1195.8,
+     214.5,
+     1206.2,
+     233.6
+    ],
+    [
+     979.7,
+     258.2,
+     990.1,
+     277.3
+    ],
+    [
+     1195.8,
+     258.2,
+     1206.2,
+     277.3
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the casual leave balance?",
+   "value": "4",
+   "present": true,
+   "boxes": [
+    [
+     1195.8,
+     170.7,
+     1206.2,
+     189.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Casual",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1195.8,
+     214.5,
+     1206.2,
+     233.6
+    ],
+    [
+     979.7,
+     258.2,
+     990.1,
+     277.3
+    ],
+    [
+     1195.8,
+     258.2,
+     1206.2,
+     277.3
+    ],
+    [
+     23.4,
+     673.1,
+     34.4,
+     693.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "Where is the applicant's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     543,
+     463,
+     687,
+     504
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Applicant signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q8",
+   "ask": "Where is the approver's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     899,
+     463,
+     1132,
+     509
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Approved by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  }
+ ]
+}

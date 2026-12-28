@@ -1,0 +1,234 @@
+{
+ "case": "b95c38ccc3",
+ "image": "images/b95c38ccc3.jpg",
+ "pdf": "pdf/b95c38ccc3.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "delivery_note",
+ "design": "T4",
+ "page_to_image": [
+  [
+   1.096663098908887,
+   -0.01604371892628769,
+   62.55210744571844
+  ],
+  [
+   0.09629001220073458,
+   1.0576068661338822,
+   24.760349590112625
+  ],
+  [
+   6.475065193062496e-05,
+   4.7959786337931585e-06,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "How many of Red Clay Brick 230x110x75 were actually delivered?",
+   "value": "89",
+   "present": true,
+   "boxes": [
+    [
+     1141.6,
+     532.7,
+     1160.9,
+     552.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Red Clay Brick 230x110x75",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     962.8,
+     521.9,
+     982.5,
+     542.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What does the handwritten remark say?",
+   "value": "Count checked twice, all fine",
+   "present": true,
+   "boxes": [
+    [
+     115.2,
+     747.1,
+     463.4,
+     806.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Remarks"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity of River Sand Fine was delivered?",
+   "value": "46",
+   "present": true,
+   "boxes": [
+    [
+     1140.8,
+     572.8,
+     1160.1,
+     592.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "River Sand Fine",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the receiver's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     530.2,
+     779.0,
+     720.0,
+     822.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Received by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "How many of Red Clay Brick 230x110x75 were ordered?",
+   "value": "89",
+   "present": true,
+   "boxes": [
+    [
+     962.8,
+     521.9,
+     982.5,
+     542.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Red Clay Brick 230x110x75",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1141.6,
+     532.7,
+     1160.9,
+     552.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "On what date were the goods dispatched?",
+   "value": "2026-08-23",
+   "present": true,
+   "boxes": [
+    [
+     869.3,
+     280.8,
+     966.8,
+     307.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Dispatch Date"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     269.1,
+     265.1,
+     373.8,
+     292.5
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "On what date were the goods received?",
+   "value": "2026-08-23",
+   "present": true,
+   "boxes": [
+    [
+     269.1,
+     265.1,
+     373.8,
+     292.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Received Date"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     869.3,
+     280.8,
+     966.8,
+     307.2
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+{
+ "case": "4c81c9dcc4",
+ "category": "other_supplier",
+ "variant": "bill",
+ "version": "clean",
+ "design": "T1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/e54cf1ef63.png",
+  "images/0f30e4a999.png",
+  "images/8ded2f489b.png"
+ ],
+ "papers": [
+  {
+   "image": "images/e54cf1ef63.png",
+   "pdf": "pdf/e54cf1ef63.pdf",
+   "type": "bill",
+   "belongs": false,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/0f30e4a999.png",
+   "pdf": "pdf/0f30e4a999.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/8ded2f489b.png",
+   "pdf": "pdf/8ded2f489b.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-25812",
+   "image": "images/8ded2f489b.png",
+   "box": [
+    140.7,
+    229.9,
+    226.1,
+    250.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Nibwood Stationers",
+   "image": "images/8ded2f489b.png",
+   "box": [
+    53.1,
+    300.2,
+    215.7,
+    321.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Lever Arch File Foolscap Blue",
+   "image": "images/8ded2f489b.png",
+   "box": [
+    176.5,
+    423.7,
+    425.6,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Staple Pins 24/6",
+   "image": "images/8ded2f489b.png",
+   "box": [
+    176.5,
+    469.0,
+    313.1,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "82",
+   "image": "images/8ded2f489b.png",
+   "box": [
+    726.6,
+    423.7,
+    747.5,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "28",
+   "image": "images/8ded2f489b.png",
+   "box": [
+    726.6,
+    469.0,
+    747.5,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "141.00",
+   "image": "images/8ded2f489b.png",
+   "box": [
+    933.7,
+    423.7,
+    991.1,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "19.00",
+   "image": "images/8ded2f489b.png",
+   "box": [
+    944.1,
+    469.0,
+    991.1,
+    489.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-25812",
+   "image": "images/0f30e4a999.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Nibwood Stationers",
+   "image": "images/0f30e4a999.png",
+   "box": [
+    53.1,
+    37.5,
+    361.2,
+    74.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Lever Arch File Foolscap Blue",
+   "image": "images/0f30e4a999.png",
+   "box": [
+    223.0,
+    458.0,
+    472.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Staple Pins 24/6",
+   "image": "images/0f30e4a999.png",
+   "box": [
+    223.0,
+    501.8,
+    359.5,
+    522.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "82",
+   "image": "images/0f30e4a999.png",
+   "box": [
+    1013.1,
+    458.0,
+    1034.0,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "28",
+   "image": "images/0f30e4a999.png",
+   "box": [
+    1013.1,
+    501.8,
+    1034.0,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "bill order_no missing",
+  "bill supplier missing",
+  "bill desc0 missing",
+  "bill desc1 missing",
+  "bill qty0 missing",
+  "bill qty1 missing",
+  "bill rate0 missing",
+  "bill rate1 missing",
+  "bill amt0 missing",
+  "bill amt1 missing",
+  "bill total missing"
+ ]
+}

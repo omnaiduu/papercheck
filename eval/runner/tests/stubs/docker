@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+# Stand-in for docker: `run -d` starts the fake vision server as a plain process.
+import json, os, signal, subprocess, sys
+d = os.environ["STUB_DIR"]
+pidfile = os.path.join(d, "vllm.pid")
+a = sys.argv[1:]
+
+def alive():
+    try:
+        with open(pidfile) as f:
+            pid = int(f.read())
+        with open("/proc/%d/stat" % pid) as f:
+            return pid if f.read().split(")")[-1].split()[0] != "Z" else 0
+    except (OSError, ValueError):
+        return 0
+
+if a[0] == "info":
+    if "-f" in a:
+        print(d)
+elif a[0] == "pull":
+    pass
+elif a[0] == "run":
+    json.dump(a, open(os.path.join(d, "docker_run.json"), "w"))
+    port = a[a.index("-p") + 1].split(":")[1]
+    p = subprocess.Popen([sys.executable, os.path.join(os.path.dirname(__file__), "..", "fake_vllm.py"), port, d],
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         start_new_session=True)
+    open(pidfile, "w").write(str(p.pid))
+elif a[0] == "inspect":
+    print("true" if alive() else "false")
+elif a[0] == "logs":
+    print("fake server log")
+elif a[0] == "rm":
+    if alive():
+        os.kill(alive(), signal.SIGKILL)

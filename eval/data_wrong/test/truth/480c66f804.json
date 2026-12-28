@@ -1,0 +1,252 @@
+{
+ "case": "480c66f804",
+ "category": "good_poor",
+ "variant": "dim+stain_elsewhere",
+ "version": "clean",
+ "design": "T1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 1,
+ "images": [
+  "images/4b2c66c89f.png",
+  "images/f6f6bd1216.png",
+  "images/84dfc40a8a.png"
+ ],
+ "papers": [
+  {
+   "image": "images/4b2c66c89f.png",
+   "pdf": "pdf/4b2c66c89f.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "stain_elsewhere",
+   "hidden": []
+  },
+  {
+   "image": "images/f6f6bd1216.png",
+   "pdf": "pdf/f6f6bd1216.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/84dfc40a8a.png",
+   "pdf": "pdf/84dfc40a8a.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": "dim",
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-23587",
+   "image": "images/84dfc40a8a.png",
+   "box": [
+    140.7,
+    229.9,
+    226.1,
+    250.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Nibwood Stationers",
+   "image": "images/84dfc40a8a.png",
+   "box": [
+    53.1,
+    300.2,
+    215.7,
+    321.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Permanent Marker Black (box of 10)",
+   "image": "images/84dfc40a8a.png",
+   "box": [
+    169.0,
+    423.7,
+    470.2,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "18",
+   "image": "images/84dfc40a8a.png",
+   "box": [
+    770.6,
+    423.7,
+    791.5,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "180.00",
+   "image": "images/84dfc40a8a.png",
+   "box": [
+    961.7,
+    423.7,
+    1019.0,
+    444.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-23587",
+   "image": "images/4b2c66c89f.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Nibwood Stationers",
+   "image": "images/4b2c66c89f.png",
+   "box": [
+    53.1,
+    37.5,
+    361.2,
+    74.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Permanent Marker Black (box of 10)",
+   "image": "images/4b2c66c89f.png",
+   "box": [
+    205.8,
+    458.0,
+    506.9,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "18",
+   "image": "images/4b2c66c89f.png",
+   "box": [
+    1028.5,
+    458.0,
+    1049.4,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-23587",
+   "image": "images/f6f6bd1216.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Nibwood Stationers",
+   "image": "images/f6f6bd1216.png",
+   "box": [
+    53.1,
+    37.5,
+    361.2,
+    74.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Permanent Marker Black (box of 10)",
+   "image": "images/f6f6bd1216.png",
+   "box": [
+    169.0,
+    458.0,
+    470.2,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "18",
+   "image": "images/f6f6bd1216.png",
+   "box": [
+    770.6,
+    458.0,
+    791.5,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "180.00",
+   "image": "images/f6f6bd1216.png",
+   "box": [
+    961.7,
+    458.0,
+    1019.0,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "3,240.00",
+   "image": "images/f6f6bd1216.png",
+   "box": [
+    1105.1,
+    458.0,
+    1178.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "3,240.00",
+   "image": "images/f6f6bd1216.png",
+   "box": [
+    1105.1,
+    517.4,
+    1178.1,
+    538.3
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

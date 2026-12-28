@@ -1,0 +1,406 @@
+{
+ "case": "9a0d02bf89",
+ "category": "contradiction",
+ "variant": "delivery_note",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/139444ea0d.jpg",
+  "images/f7104e2cb2.jpg",
+  "images/d22871cf52.jpg",
+  "images/8ac539a9cf.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/139444ea0d.jpg",
+   "pdf": "pdf/139444ea0d.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/f7104e2cb2.jpg",
+   "pdf": "pdf/f7104e2cb2.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/d22871cf52.jpg",
+   "pdf": "pdf/d22871cf52.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/8ac539a9cf.jpg",
+   "pdf": "pdf/8ac539a9cf.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-48332",
+   "image": "images/f7104e2cb2.jpg",
+   "box": [
+    198.4,
+    332.5,
+    280.5,
+    353.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Saffrony Wholesale Foods",
+   "image": "images/f7104e2cb2.jpg",
+   "box": [
+    97.7,
+    396.6,
+    342.9,
+    419.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Chana Dal",
+   "image": "images/f7104e2cb2.jpg",
+   "box": [
+    219.8,
+    516.3,
+    311.5,
+    537.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Refined Flour (Maida) 10 kg",
+   "image": "images/f7104e2cb2.jpg",
+   "box": [
+    221.0,
+    553.1,
+    492.7,
+    577.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "44",
+   "image": "images/f7104e2cb2.jpg",
+   "box": [
+    787.6,
+    507.8,
+    807.3,
+    527.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "116",
+   "image": "images/f7104e2cb2.jpg",
+   "box": [
+    778.3,
+    547.3,
+    807.6,
+    567.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "97.00",
+   "image": "images/f7104e2cb2.jpg",
+   "box": [
+    999.4,
+    503.7,
+    1047.4,
+    523.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "347.00",
+   "image": "images/f7104e2cb2.jpg",
+   "box": [
+    989.9,
+    542.8,
+    1047.3,
+    563.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-48332",
+   "image": "images/139444ea0d.jpg",
+   "box": [
+    220.1,
+    274.5,
+    302.9,
+    298.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Saffrony Wholesale Foods",
+   "image": "images/139444ea0d.jpg",
+   "box": [
+    117.4,
+    103.2,
+    470.6,
+    151.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Chana Dal",
+   "image": "images/139444ea0d.jpg",
+   "box": [
+    280.4,
+    458.9,
+    373.4,
+    482.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Refined Flour (Maida) 10 kg",
+   "image": "images/139444ea0d.jpg",
+   "box": [
+    280.1,
+    498.8,
+    557.0,
+    530.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "ambiguous",
+   "value": null,
+   "image": "images/139444ea0d.jpg",
+   "box": [
+    1104.6,
+    496.7,
+    1124.0,
+    516.4
+   ],
+   "conflicting": [
+    "42",
+    "44"
+   ],
+   "copies": [
+    {
+     "image": "images/139444ea0d.jpg",
+     "box": [
+      1104.6,
+      496.7,
+      1124.0,
+      516.4
+     ],
+     "value": "42"
+    },
+    {
+     "image": "images/d22871cf52.jpg",
+     "box": [
+      1052.3,
+      472.6,
+      1071.3,
+      492.7
+     ],
+     "value": "44"
+    }
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "116",
+   "image": "images/139444ea0d.jpg",
+   "box": [
+    1095.0,
+    534.9,
+    1124.2,
+    555.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-48332",
+   "image": "images/8ac539a9cf.jpg",
+   "box": [
+    226.8,
+    266.7,
+    307.3,
+    291.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Saffrony Wholesale Foods",
+   "image": "images/8ac539a9cf.jpg",
+   "box": [
+    132.2,
+    94.3,
+    473.2,
+    147.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Chana Dal",
+   "image": "images/8ac539a9cf.jpg",
+   "box": [
+    236.2,
+    449.5,
+    326.9,
+    474.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Refined Flour (Maida) 10 kg",
+   "image": "images/8ac539a9cf.jpg",
+   "box": [
+    234.8,
+    489.6,
+    504.1,
+    525.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "44",
+   "image": "images/8ac539a9cf.jpg",
+   "box": [
+    797.1,
+    484.5,
+    816.7,
+    504.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "116",
+   "image": "images/8ac539a9cf.jpg",
+   "box": [
+    786.5,
+    523.1,
+    815.8,
+    544.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "97.00",
+   "image": "images/8ac539a9cf.jpg",
+   "box": [
+    1006.0,
+    497.5,
+    1053.6,
+    519.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "347.00",
+   "image": "images/8ac539a9cf.jpg",
+   "box": [
+    995.8,
+    535.9,
+    1052.8,
+    558.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "4,268.00",
+   "image": "images/8ac539a9cf.jpg",
+   "box": [
+    1162.8,
+    507.3,
+    1237.7,
+    530.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "40,252.00",
+   "image": "images/8ac539a9cf.jpg",
+   "box": [
+    1152.9,
+    545.4,
+    1237.2,
+    569.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "44,520.00",
+   "image": "images/8ac539a9cf.jpg",
+   "box": [
+    1152.1,
+    602.9,
+    1236.5,
+    626.7
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note qty0 ambiguous"
+ ]
+}

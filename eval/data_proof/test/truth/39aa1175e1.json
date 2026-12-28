@@ -1,0 +1,127 @@
+{
+ "case": "39aa1175e1",
+ "image": "images/39aa1175e1.jpg",
+ "pdf": "pdf/39aa1175e1.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "test_report",
+ "design": "T2",
+ "page_to_image": [
+  [
+   1.0287171801309996,
+   -0.03583141973871118,
+   85.36448586993893
+  ],
+  [
+   0.029976047189467656,
+   1.0202813144418506,
+   67.03571146414498
+  ],
+  [
+   1.2696676084999366e-05,
+   -1.4145898460515334e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the press calibration reference in the small print?",
+   "value": "CAL-8759",
+   "present": true,
+   "boxes": [
+    [
+     222.7,
+     779.7,
+     275.5,
+     794.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Press calibration ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What observation was written by hand?",
+   "value": "Cube 2 had a chipped corner",
+   "present": true,
+   "boxes": [
+    [
+     140.7,
+     889.8,
+     401.1,
+     980.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Observation"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What strength did Cube 1 reach?",
+   "value": "24.9",
+   "present": true,
+   "boxes": [
+    [
+     1031.9,
+     578.4,
+     1069.6,
+     603.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 1",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What strength did Cube 2 reach?",
+   "value": "20.7",
+   "present": true,
+   "boxes": [
+    [
+     1030.8,
+     628.1,
+     1068.6,
+     652.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

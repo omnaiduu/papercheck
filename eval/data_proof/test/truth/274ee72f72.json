@@ -1,0 +1,176 @@
+{
+ "case": "274ee72f72",
+ "image": "images/274ee72f72.jpg",
+ "pdf": "pdf/274ee72f72.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "fee_receipt",
+ "design": "T2",
+ "page_to_image": [
+  [
+   0.9804100398157998,
+   -0.02633000247867954,
+   98.0381222992497
+  ],
+  [
+   0.05474492209769687,
+   0.933889028787806,
+   92.01567515726211
+  ],
+  [
+   3.363335326420602e-05,
+   -2.2785060172803365e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "When does the term end?",
+   "value": "17 October 2026",
+   "present": true,
+   "boxes": [
+    [
+     797.5,
+     422.6,
+     929.9,
+     449.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Term Ends"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "How was the fee paid?",
+   "value": "Cheque",
+   "present": true,
+   "boxes": [
+    [
+     284.8,
+     890.3,
+     348.4,
+     914.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Payment Mode"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "Where is the cashier's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     721.5,
+     1066.6,
+     946.0,
+     1117.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Cashier"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How much was charged as transport fee?",
+   "value": "8,600.00",
+   "present": true,
+   "boxes": [
+    [
+     1133.9,
+     541.7,
+     1201.5,
+     565.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Transport fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "How much was charged as activity fee?",
+   "value": "2,700.00",
+   "present": true,
+   "boxes": [
+    [
+     1133.9,
+     629.7,
+     1201.6,
+     653.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Activity fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "How much was charged as material charge?",
+   "value": "900.00",
+   "present": true,
+   "boxes": [
+    [
+     1148.4,
+     585.4,
+     1201.6,
+     608.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Material charge",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

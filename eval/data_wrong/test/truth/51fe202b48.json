@@ -1,0 +1,377 @@
+{
+ "case": "51fe202b48",
+ "category": "covered",
+ "variant": "bill:stain",
+ "version": "photo",
+ "design": "T2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/033d6d0941.jpg",
+  "images/4ff5eca127.jpg",
+  "images/6931869483.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/033d6d0941.jpg",
+   "pdf": "pdf/033d6d0941.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/4ff5eca127.jpg",
+   "pdf": "pdf/4ff5eca127.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/6931869483.jpg",
+   "pdf": "pdf/6931869483.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": "stain",
+   "hidden": [
+    "rate0"
+   ]
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-74169",
+   "image": "images/033d6d0941.jpg",
+   "box": [
+    225.3,
+    289.5,
+    319.0,
+    316.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/033d6d0941.jpg",
+   "box": [
+    112.2,
+    384.4,
+    339.8,
+    414.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Distribution Board 4 Way SPN",
+   "image": "images/033d6d0941.jpg",
+   "box": [
+    242.1,
+    529.2,
+    517.8,
+    560.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Modular Socket 16A 3-pin White",
+   "image": "images/033d6d0941.jpg",
+   "box": [
+    242.8,
+    580.6,
+    538.8,
+    613.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "57",
+   "image": "images/033d6d0941.jpg",
+   "box": [
+    827.5,
+    521.6,
+    849.2,
+    546.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "123",
+   "image": "images/033d6d0941.jpg",
+   "box": [
+    816.0,
+    572.7,
+    848.2,
+    598.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "478.00",
+   "image": "images/033d6d0941.jpg",
+   "box": [
+    1025.4,
+    516.2,
+    1083.2,
+    541.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "144.00",
+   "image": "images/033d6d0941.jpg",
+   "box": [
+    1023.9,
+    566.7,
+    1081.6,
+    592.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-74169",
+   "image": "images/4ff5eca127.jpg",
+   "box": [
+    250.0,
+    305.6,
+    336.2,
+    336.5
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/4ff5eca127.jpg",
+   "box": [
+    498.1,
+    105.8,
+    907.8,
+    185.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Distribution Board 4 Way SPN",
+   "image": "images/4ff5eca127.jpg",
+   "box": [
+    303.8,
+    532.4,
+    563.7,
+    578.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Modular Socket 16A 3-pin White",
+   "image": "images/4ff5eca127.jpg",
+   "box": [
+    303.9,
+    579.3,
+    584.1,
+    626.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "57",
+   "image": "images/4ff5eca127.jpg",
+   "box": [
+    1091.3,
+    599.9,
+    1112.3,
+    624.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "123",
+   "image": "images/4ff5eca127.jpg",
+   "box": [
+    1081.4,
+    645.8,
+    1112.7,
+    671.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-74169",
+   "image": "images/6931869483.jpg",
+   "box": [
+    193.7,
+    374.1,
+    280.1,
+    402.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/6931869483.jpg",
+   "box": [
+    444.5,
+    113.7,
+    865.6,
+    186.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Distribution Board 4 Way SPN",
+   "image": "images/6931869483.jpg",
+   "box": [
+    205.7,
+    583.5,
+    468.8,
+    622.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Modular Socket 16A 3-pin White",
+   "image": "images/6931869483.jpg",
+   "box": [
+    205.5,
+    629.2,
+    489.5,
+    669.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "57",
+   "image": "images/6931869483.jpg",
+   "box": [
+    777.7,
+    563.9,
+    799.5,
+    588.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "123",
+   "image": "images/6931869483.jpg",
+   "box": [
+    767.2,
+    611.2,
+    799.9,
+    636.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "520.00",
+   "image": "images/6931869483.jpg",
+   "box": [
+    982.7,
+    549.4,
+    1043.2,
+    576.7
+   ],
+   "recoverable_from": [
+    "amt0",
+    "qty0"
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "144.00",
+   "image": "images/6931869483.jpg",
+   "box": [
+    983.2,
+    597.0,
+    1043.8,
+    624.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "29,640.00",
+   "image": "images/6931869483.jpg",
+   "box": [
+    1140.6,
+    538.4,
+    1229.4,
+    567.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "17,712.00",
+   "image": "images/6931869483.jpg",
+   "box": [
+    1141.3,
+    586.2,
+    1230.1,
+    615.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "47,352.00",
+   "image": "images/6931869483.jpg",
+   "box": [
+    1142.2,
+    653.5,
+    1231.1,
+    682.3
+   ]
+  }
+ ],
+ "verdict": "problem",
+ "reasons": [
+  "line 1: billed rate above ordered rate"
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "case": "3b00454ed4",
+ "image": "images/3b00454ed4.jpg",
+ "pdf": "pdf/3b00454ed4.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "fee_receipt",
+ "design": "P1",
+ "page_to_image": [
+  [
+   0.9856053764400469,
+   0.018053736858678116,
+   78.04662093771404
+  ],
+  [
+   -0.004124264920770816,
+   1.017897078260975,
+   126.17792781167708
+  ],
+  [
+   -1.0703491965699089e-05,
+   2.8887081621609936e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is written by hand in the note space?",
+   "value": "Receipt copy given to parent",
+   "present": true,
+   "boxes": [
+    [
+     172.1,
+     940.8,
+     488.0,
+     984.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Note"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "How much was charged as activity fee?",
+   "value": "4,550.00",
+   "present": true,
+   "boxes": [
+    [
+     1167.9,
+     549.5,
+     1241.2,
+     570.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Activity fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "Where is the cashier's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     732.0,
+     957.1,
+     900.4,
+     989.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Cashier"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How much was charged as examination fee?",
+   "value": "6,400.00",
+   "present": true,
+   "boxes": [
+    [
+     1167.2,
+     594.8,
+     1240.4,
+     615.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Examination fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the student's roll number?",
+   "value": "748",
+   "present": true,
+   "boxes": [
+    [
+     587.8,
+     392.3,
+     618.8,
+     413.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Roll No"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the ledger folio in the small print?",
+   "value": "LF/237",
+   "present": true,
+   "boxes": [
+    [
+     212.2,
+     841.3,
+     247.7,
+     854.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Ledger folio"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  }
+ ]
+}

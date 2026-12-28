@@ -1,0 +1,189 @@
+{
+ "case": "1659ecea2f",
+ "image": "images/1659ecea2f.jpg",
+ "pdf": "pdf/1659ecea2f.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "job_card",
+ "design": "T2",
+ "page_to_image": [
+  [
+   0.9917701677211047,
+   0.024954881345112947,
+   46.38174538593536
+  ],
+  [
+   0.012911651880862424,
+   1.0443064528794748,
+   67.76154790694753
+  ],
+  [
+   -6.372886808427402e-06,
+   1.0649614703336068e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "Until what date is the repair under warranty?",
+   "value": "04 August 2026",
+   "present": true,
+   "boxes": [
+    [
+     247.2,
+     447.7,
+     380.1,
+     473.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Warranty Till"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the technician's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     532.2,
+     1101.4,
+     678.3,
+     1148.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What did the technician write by hand?",
+   "value": "Body has a scratch on left side",
+   "present": true,
+   "boxes": [
+    [
+     151.3,
+     1074.6,
+     414.8,
+     1165.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician notes"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the job card number?",
+   "value": "JC-60021",
+   "present": true,
+   "boxes": [
+    [
+     238.3,
+     308.0,
+     320.2,
+     333.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Job Card No"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the value of the inlet valve line?",
+   "value": "3,600.00",
+   "present": true,
+   "boxes": [
+    [
+     1153.5,
+     780.2,
+     1227.5,
+     805.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Inlet valve",
+     "col": "Value"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the unit cost of the capacitor?",
+   "value": "820.00",
+   "present": true,
+   "boxes": [
+    [
+     912.3,
+     627.1,
+     970.5,
+     652.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Capacitor",
+     "col": "Cost"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "Where did the customer sign?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "signature"
+   ],
+   "empty_label": "Customer signature"
+  }
+ ]
+}

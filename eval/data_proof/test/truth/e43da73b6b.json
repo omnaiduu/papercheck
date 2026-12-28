@@ -1,0 +1,179 @@
+{
+ "case": "e43da73b6b",
+ "image": "images/e43da73b6b.jpg",
+ "pdf": "pdf/e43da73b6b.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "invoice",
+ "design": "T4",
+ "page_to_image": [
+  [
+   1.0713833158392447,
+   -0.002912482866036651,
+   63.6876089548666
+  ],
+  [
+   0.05415837834975785,
+   1.0141115893047923,
+   49.90082711588742
+  ],
+  [
+   4.487296153651677e-05,
+   4.115668908099227e-07,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What quantity of Staple Pins 24/6 is billed?",
+   "value": "25",
+   "present": true,
+   "boxes": [
+    [
+     855.3,
+     539.1,
+     875.1,
+     558.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Staple Pins 24/6",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     855.4,
+     499.2,
+     875.2,
+     518.5
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What unit rate is charged for Permanent Marker Black (box of 10)?",
+   "value": "189.00",
+   "present": true,
+   "boxes": [
+    [
+     1035.8,
+     504.8,
+     1094.0,
+     525.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Permanent Marker Black (box of 10)",
+     "col": "Rate"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the invoice number?",
+   "value": "INV/9476-63",
+   "present": true,
+   "boxes": [
+    [
+     238.5,
+     244.4,
+     352.5,
+     268.2
+    ],
+    [
+     247.3,
+     785.5,
+     361.0,
+     806.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Invoice No"
+    },
+    {
+     "type": "label",
+     "label": "Bill number"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field",
+    "two_right_places"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What quantity of Permanent Marker Black (box of 10) is billed?",
+   "value": "25",
+   "present": true,
+   "boxes": [
+    [
+     855.4,
+     499.2,
+     875.2,
+     518.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Permanent Marker Black (box of 10)",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     855.3,
+     539.1,
+     875.1,
+     558.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "Where is the authorised signatory's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     734.7,
+     936.7,
+     964.5,
+     978.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Authorised signatory"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  }
+ ]
+}

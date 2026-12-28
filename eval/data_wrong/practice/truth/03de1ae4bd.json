@@ -1,0 +1,533 @@
+{
+ "case": "03de1ae4bd",
+ "category": "blur_dark",
+ "variant": "bill:blur_all",
+ "version": "photo",
+ "design": "P2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 3,
+ "images": [
+  "images/bad7fce812.jpg",
+  "images/df31adb36f.jpg",
+  "images/3a659a9ed1.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/bad7fce812.jpg",
+   "pdf": "pdf/bad7fce812.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/df31adb36f.jpg",
+   "pdf": "pdf/df31adb36f.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/3a659a9ed1.jpg",
+   "pdf": "pdf/3a659a9ed1.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": "blur_all",
+   "hidden": [
+    "amt0",
+    "amt1",
+    "amt2",
+    "desc0",
+    "desc1",
+    "desc2",
+    "order_no",
+    "qty0",
+    "qty1",
+    "qty2",
+    "rate0",
+    "rate1",
+    "rate2",
+    "supplier",
+    "total"
+   ]
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-39152",
+   "image": "images/df31adb36f.jpg",
+   "box": [
+    647.7,
+    303.6,
+    735.8,
+    327.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Larchmere Colour Centre",
+   "image": "images/df31adb36f.jpg",
+   "box": [
+    91.7,
+    423.3,
+    311.9,
+    452.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Paint Roller 7 inch",
+   "image": "images/df31adb36f.jpg",
+   "box": [
+    234.5,
+    536.5,
+    394.2,
+    562.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Wall Putty 40 kg",
+   "image": "images/df31adb36f.jpg",
+   "box": [
+    236.6,
+    578.1,
+    378.1,
+    602.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc2",
+   "status": "found",
+   "value": "Paint Thinner 1 L",
+   "image": "images/df31adb36f.jpg",
+   "box": [
+    238.7,
+    618.5,
+    388.6,
+    643.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "166",
+   "image": "images/df31adb36f.jpg",
+   "box": [
+    656.3,
+    524.6,
+    690.1,
+    545.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "53",
+   "image": "images/df31adb36f.jpg",
+   "box": [
+    669.4,
+    565.8,
+    692.2,
+    586.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty2",
+   "status": "found",
+   "value": "96",
+   "image": "images/df31adb36f.jpg",
+   "box": [
+    671.4,
+    606.9,
+    694.2,
+    627.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "132.00",
+   "image": "images/df31adb36f.jpg",
+   "box": [
+    918.7,
+    513.0,
+    980.8,
+    535.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "852.00",
+   "image": "images/df31adb36f.jpg",
+   "box": [
+    920.7,
+    554.5,
+    982.8,
+    576.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate2",
+   "status": "found",
+   "value": "159.00",
+   "image": "images/df31adb36f.jpg",
+   "box": [
+    922.7,
+    596.0,
+    984.8,
+    618.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-39152",
+   "image": "images/bad7fce812.jpg",
+   "box": [
+    689.9,
+    394.1,
+    772.2,
+    412.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Larchmere Colour Centre",
+   "image": "images/bad7fce812.jpg",
+   "box": [
+    159.7,
+    197.6,
+    515.7,
+    227.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Paint Roller 7 inch",
+   "image": "images/bad7fce812.jpg",
+   "box": [
+    343.9,
+    568.5,
+    498.3,
+    587.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Wall Putty 40 kg",
+   "image": "images/bad7fce812.jpg",
+   "box": [
+    342.8,
+    607.3,
+    479.7,
+    626.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc2",
+   "status": "found",
+   "value": "Paint Thinner 1 L",
+   "image": "images/bad7fce812.jpg",
+   "box": [
+    341.6,
+    646.1,
+    487.0,
+    665.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "166",
+   "image": "images/bad7fce812.jpg",
+   "box": [
+    987.7,
+    566.5,
+    1019.1,
+    585.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "53",
+   "image": "images/bad7fce812.jpg",
+   "box": [
+    998.2,
+    605.3,
+    1019.2,
+    623.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty2",
+   "status": "found",
+   "value": "96",
+   "image": "images/bad7fce812.jpg",
+   "box": [
+    998.2,
+    644.3,
+    1019.3,
+    662.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    743.8,
+    361.5,
+    827.0,
+    387.9
+   ],
+   "true_value": "PO-39152"
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    168.7,
+    87.7,
+    558.4,
+    158.4
+   ],
+   "true_value": "Larchmere Colour Centre"
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    313.1,
+    518.4,
+    479.4,
+    549.8
+   ],
+   "true_value": "Paint Roller 7 inch"
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    312.8,
+    561.3,
+    460.5,
+    591.1
+   ],
+   "true_value": "Wall Putty 40 kg"
+  },
+  {
+   "paper": "bill",
+   "key": "desc2",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    312.5,
+    604.4,
+    469.1,
+    634.2
+   ],
+   "true_value": "Paint Thinner 1 L"
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    742.1,
+    547.8,
+    773.9,
+    569.5
+   ],
+   "true_value": "166"
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    752.9,
+    590.0,
+    774.0,
+    611.0
+   ],
+   "true_value": "53"
+  },
+  {
+   "paper": "bill",
+   "key": "qty2",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    753.0,
+    631.5,
+    774.2,
+    652.5
+   ],
+   "true_value": "96"
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    989.1,
+    564.7,
+    1044.9,
+    587.7
+   ],
+   "true_value": "132.00"
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    989.5,
+    605.3,
+    1045.3,
+    628.1
+   ],
+   "true_value": "852.00"
+  },
+  {
+   "paper": "bill",
+   "key": "rate2",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    989.8,
+    646.1,
+    1045.7,
+    668.7
+   ],
+   "true_value": "159.00"
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    1164.4,
+    576.7,
+    1242.9,
+    600.9
+   ],
+   "true_value": "21,912.00"
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    1164.9,
+    616.7,
+    1243.4,
+    640.7
+   ],
+   "true_value": "45,156.00"
+  },
+  {
+   "paper": "bill",
+   "key": "amt2",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    1165.4,
+    656.8,
+    1244.0,
+    680.6
+   ],
+   "true_value": "15,264.00"
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3a659a9ed1.jpg",
+   "box": [
+    1166.1,
+    711.9,
+    1244.8,
+    735.3
+   ],
+   "true_value": "82,332.00"
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "bill order_no unreadable",
+  "bill supplier unreadable",
+  "bill desc0 unreadable",
+  "bill desc1 unreadable",
+  "bill desc2 unreadable",
+  "bill qty0 unreadable",
+  "bill qty1 unreadable",
+  "bill qty2 unreadable",
+  "bill rate0 unreadable",
+  "bill rate1 unreadable",
+  "bill rate2 unreadable",
+  "bill amt0 unreadable",
+  "bill amt1 unreadable",
+  "bill amt2 unreadable",
+  "bill total unreadable"
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "case": "5cd8cb349e",
+ "family": "9042977950",
+ "size": 15,
+ "version": "clean",
+ "design": "P2",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/d226bda912.png",
+  "images/3ba6780f5d.png",
+  "images/7b1c98372f.png",
+  "images/e67b23ca76.png",
+  "images/a003531f3b.png",
+  "images/bf9bf9b01b.png",
+  "images/ba92ff9352.png",
+  "images/40ddb8bc39.png",
+  "images/e57b1e1b65.png",
+  "images/e3c4be5873.png",
+  "images/743f22cdb7.png",
+  "images/a3d2e6ee69.png",
+  "images/b8e1269792.png",
+  "images/076b3e4e08.png",
+  "images/7552c6b75d.png"
+ ],
+ "pdfs": [
+  "pdf/d226bda912.pdf",
+  "pdf/3ba6780f5d.pdf",
+  "pdf/7b1c98372f.pdf",
+  "pdf/e67b23ca76.pdf",
+  "pdf/a003531f3b.pdf",
+  "pdf/bf9bf9b01b.pdf",
+  "pdf/ba92ff9352.pdf",
+  "pdf/40ddb8bc39.pdf",
+  "pdf/e57b1e1b65.pdf",
+  "pdf/e3c4be5873.pdf",
+  "pdf/743f22cdb7.pdf",
+  "pdf/a3d2e6ee69.pdf",
+  "pdf/b8e1269792.pdf",
+  "pdf/076b3e4e08.pdf",
+  "pdf/7552c6b75d.pdf"
+ ],
+ "image_sizes": [
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ]
+ ],
+ "total_pixels": 32714280,
+ "estimated_image_tokens": 32205,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "800,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per Nos applies to CPVC Elbow 25 mm 45 deg supplied on 27 Apr 2026?",
+   "answer": "27.00",
+   "present": true,
+   "pages": [
+    8
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-11665?",
+   "answer": "59",
+   "present": true,
+   "pages": [
+    8
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "38,018.00",
+   "present": true,
+   "pages": [
+    15
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of Solvent Cement 100 ml over all account sheets?",
+   "answer": "395",
+   "present": true,
+   "pages": [
+    1,
+    8,
+    15
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "problem",
+ "problem_kind": "old_rate_used",
+ "verdict_pages": [
+  1,
+  8,
+  15
+ ],
+ "billed": "38,018.00",
+ "expected": "38,094.00"
+}

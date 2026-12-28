@@ -1,0 +1,166 @@
+{
+ "case": "e736e85321",
+ "image": "images/e736e85321.png",
+ "pdf": "pdf/e736e85321.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "invoice",
+ "design": "T1",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the print batch code in the small print?",
+   "value": "PB-2754",
+   "present": true,
+   "boxes": [
+    [
+     115.7,
+     906.6,
+     161.3,
+     919.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Print batch"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What unit rate is charged for Vitrified Floor Tile 600x600 Ivory?",
+   "value": "757.00",
+   "present": true,
+   "boxes": [
+    [
+     950.9,
+     490.8,
+     1008.2,
+     511.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Vitrified Floor Tile 600x600 Ivory",
+     "col": "Rate"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What bank account number should payment go to?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "account",
+    "bank",
+    "IFSC"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the authorised signatory's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     649,
+     1025,
+     837,
+     1065
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Authorised signatory"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What quantity of MS Binding Wire 18 Gauge is billed?",
+   "value": "13",
+   "present": true,
+   "boxes": [
+    [
+     743.0,
+     536.2,
+     763.9,
+     557.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "MS Binding Wire 18 Gauge",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     743.0,
+     490.8,
+     763.9,
+     511.8
+    ],
+    [
+     743.0,
+     623.7,
+     763.9,
+     644.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What does the handwritten office note say?",
+   "value": "Paid part by cheque 955730",
+   "present": true,
+   "boxes": [
+    [
+     65.6,
+     1006.1,
+     395.6,
+     1049.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Office note"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  }
+ ]
+}

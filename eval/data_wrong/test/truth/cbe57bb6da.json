@@ -1,0 +1,369 @@
+{
+ "case": "cbe57bb6da",
+ "category": "good_poor",
+ "variant": "dim",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/2509390d4f.jpg",
+  "images/d6b3e3b840.jpg",
+  "images/226b6fa947.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/2509390d4f.jpg",
+   "pdf": "pdf/2509390d4f.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/d6b3e3b840.jpg",
+   "pdf": "pdf/d6b3e3b840.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "dim",
+   "hidden": []
+  },
+  {
+   "image": "images/226b6fa947.jpg",
+   "pdf": "pdf/226b6fa947.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-43821",
+   "image": "images/226b6fa947.jpg",
+   "box": [
+    200.3,
+    313.2,
+    276.7,
+    332.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ledgerfern Office Supply",
+   "image": "images/226b6fa947.jpg",
+   "box": [
+    105.7,
+    371.3,
+    334.6,
+    393.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Whiteboard Marker Black (box of 10)",
+   "image": "images/226b6fa947.jpg",
+   "box": [
+    205.4,
+    483.8,
+    542.5,
+    509.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Sticky Notes 3x3 in Yellow",
+   "image": "images/226b6fa947.jpg",
+   "box": [
+    205.7,
+    521.3,
+    455.6,
+    545.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "173",
+   "image": "images/226b6fa947.jpg",
+   "box": [
+    807.6,
+    496.0,
+    837.6,
+    515.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "149",
+   "image": "images/226b6fa947.jpg",
+   "box": [
+    808.2,
+    534.1,
+    838.2,
+    553.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "217.00",
+   "image": "images/226b6fa947.jpg",
+   "box": [
+    997.1,
+    499.8,
+    1057.2,
+    519.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "36.00",
+   "image": "images/226b6fa947.jpg",
+   "box": [
+    1007.8,
+    538.4,
+    1057.9,
+    558.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-43821",
+   "image": "images/d6b3e3b840.jpg",
+   "box": [
+    211.7,
+    305.3,
+    287.1,
+    327.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ledgerfern Office Supply",
+   "image": "images/d6b3e3b840.jpg",
+   "box": [
+    118.9,
+    144.2,
+    440.9,
+    186.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Whiteboard Marker Black (box of 10)",
+   "image": "images/d6b3e3b840.jpg",
+   "box": [
+    246.5,
+    462.1,
+    582.1,
+    494.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Sticky Notes 3x3 in Yellow",
+   "image": "images/d6b3e3b840.jpg",
+   "box": [
+    246.4,
+    503.5,
+    495.4,
+    532.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "173",
+   "image": "images/d6b3e3b840.jpg",
+   "box": [
+    1080.6,
+    439.6,
+    1111.3,
+    459.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "149",
+   "image": "images/d6b3e3b840.jpg",
+   "box": [
+    1081.7,
+    478.1,
+    1112.4,
+    498.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-43821",
+   "image": "images/2509390d4f.jpg",
+   "box": [
+    179.1,
+    315.9,
+    258.3,
+    337.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ledgerfern Office Supply",
+   "image": "images/2509390d4f.jpg",
+   "box": [
+    77.9,
+    145.7,
+    416.1,
+    184.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Whiteboard Marker Black (box of 10)",
+   "image": "images/2509390d4f.jpg",
+   "box": [
+    186.5,
+    489.5,
+    534.1,
+    518.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Sticky Notes 3x3 in Yellow",
+   "image": "images/2509390d4f.jpg",
+   "box": [
+    187.3,
+    531.8,
+    445.3,
+    557.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "173",
+   "image": "images/2509390d4f.jpg",
+   "box": [
+    806.1,
+    481.3,
+    836.9,
+    501.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "149",
+   "image": "images/2509390d4f.jpg",
+   "box": [
+    807.1,
+    521.6,
+    837.9,
+    542.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "217.00",
+   "image": "images/2509390d4f.jpg",
+   "box": [
+    999.9,
+    475.3,
+    1061.4,
+    496.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "36.00",
+   "image": "images/2509390d4f.jpg",
+   "box": [
+    1011.1,
+    515.7,
+    1062.5,
+    536.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "37,541.00",
+   "image": "images/2509390d4f.jpg",
+   "box": [
+    1147.6,
+    470.5,
+    1240.3,
+    492.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "5,364.00",
+   "image": "images/2509390d4f.jpg",
+   "box": [
+    1158.8,
+    511.0,
+    1241.4,
+    532.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "42,905.00",
+   "image": "images/2509390d4f.jpg",
+   "box": [
+    1150.3,
+    571.0,
+    1243.1,
+    593.1
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

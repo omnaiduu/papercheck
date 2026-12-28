@@ -1,0 +1,289 @@
+{
+ "case": "b51e9b00c7",
+ "category": "contradiction",
+ "variant": "delivery_note",
+ "version": "clean",
+ "design": "T3",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 1,
+ "images": [
+  "images/8099bb6c3e.png",
+  "images/0f5574824b.png",
+  "images/8b9d8a059d.png",
+  "images/b07758b023.png"
+ ],
+ "papers": [
+  {
+   "image": "images/8099bb6c3e.png",
+   "pdf": "pdf/8099bb6c3e.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/0f5574824b.png",
+   "pdf": "pdf/0f5574824b.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/8b9d8a059d.png",
+   "pdf": "pdf/8b9d8a059d.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/b07758b023.png",
+   "pdf": "pdf/b07758b023.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-90141",
+   "image": "images/8b9d8a059d.png",
+   "box": [
+    23.4,
+    205.9,
+    108.7,
+    225.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/8b9d8a059d.png",
+   "box": [
+    340.6,
+    145.0,
+    550.8,
+    165.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Armoured Cable Al 4 Core 10 sq mm",
+   "image": "images/8b9d8a059d.png",
+   "box": [
+    428.9,
+    264.5,
+    729.0,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "23",
+   "image": "images/8b9d8a059d.png",
+   "box": [
+    893.0,
+    264.5,
+    913.8,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "120.00",
+   "image": "images/8b9d8a059d.png",
+   "box": [
+    1028.5,
+    264.5,
+    1085.9,
+    283.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-90141",
+   "image": "images/8099bb6c3e.png",
+   "box": [
+    23.4,
+    340.3,
+    108.7,
+    360.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/8099bb6c3e.png",
+   "box": [
+    23.4,
+    45.4,
+    230.2,
+    102.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Armoured Cable Al 4 Core 10 sq mm",
+   "image": "images/8099bb6c3e.png",
+   "box": [
+    456.0,
+    264.5,
+    756.1,
+    283.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "ambiguous",
+   "value": null,
+   "image": "images/8099bb6c3e.png",
+   "box": [
+    1084.2,
+    264.5,
+    1105.1,
+    283.6
+   ],
+   "conflicting": [
+    "19",
+    "23"
+   ],
+   "copies": [
+    {
+     "image": "images/8099bb6c3e.png",
+     "box": [
+      1084.2,
+      264.5,
+      1105.1,
+      283.6
+     ],
+     "value": "23"
+    },
+    {
+     "image": "images/b07758b023.png",
+     "box": [
+      1084.2,
+      264.5,
+      1105.1,
+      283.6
+     ],
+     "value": "19"
+    }
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-90141",
+   "image": "images/0f5574824b.png",
+   "box": [
+    23.4,
+    340.3,
+    108.7,
+    360.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/0f5574824b.png",
+   "box": [
+    23.4,
+    45.4,
+    230.2,
+    102.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Armoured Cable Al 4 Core 10 sq mm",
+   "image": "images/0f5574824b.png",
+   "box": [
+    428.9,
+    264.5,
+    729.0,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "23",
+   "image": "images/0f5574824b.png",
+   "box": [
+    893.0,
+    264.5,
+    913.8,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "120.00",
+   "image": "images/0f5574824b.png",
+   "box": [
+    1028.5,
+    264.5,
+    1085.9,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "2,760.00",
+   "image": "images/0f5574824b.png",
+   "box": [
+    1133.2,
+    264.5,
+    1206.2,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "2,760.00",
+   "image": "images/0f5574824b.png",
+   "box": [
+    1126.6,
+    321.5,
+    1203.1,
+    341.6
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note qty0 ambiguous"
+ ]
+}

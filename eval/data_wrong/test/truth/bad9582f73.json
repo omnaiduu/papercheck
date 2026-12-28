@@ -1,0 +1,491 @@
+{
+ "case": "bad9582f73",
+ "category": "blur_dark",
+ "variant": "delivery_note:smear",
+ "version": "clean",
+ "design": "T1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 3,
+ "images": [
+  "images/f0ad761e80.png",
+  "images/8a37e61434.png",
+  "images/05f076b35d.png"
+ ],
+ "papers": [
+  {
+   "image": "images/f0ad761e80.png",
+   "pdf": "pdf/f0ad761e80.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "smear",
+   "hidden": [
+    "qty2"
+   ]
+  },
+  {
+   "image": "images/8a37e61434.png",
+   "pdf": "pdf/8a37e61434.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/05f076b35d.png",
+   "pdf": "pdf/05f076b35d.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-49523",
+   "image": "images/05f076b35d.png",
+   "box": [
+    140.7,
+    229.9,
+    226.1,
+    250.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Durnwell Materials Co",
+   "image": "images/05f076b35d.png",
+   "box": [
+    53.1,
+    300.2,
+    236.5,
+    321.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Crushed Stone Aggregate 20 mm",
+   "image": "images/05f076b35d.png",
+   "box": [
+    166.9,
+    423.7,
+    445.2,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Red Clay Brick 230x110x75",
+   "image": "images/05f076b35d.png",
+   "box": [
+    166.9,
+    469.0,
+    396.9,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc2",
+   "status": "found",
+   "value": "Vitrified Floor Tile 600x600 Ivory",
+   "image": "images/05f076b35d.png",
+   "box": [
+    166.9,
+    512.7,
+    434.4,
+    533.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "148",
+   "image": "images/05f076b35d.png",
+   "box": [
+    706.1,
+    423.7,
+    737.4,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "44",
+   "image": "images/05f076b35d.png",
+   "box": [
+    716.6,
+    469.0,
+    737.4,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty2",
+   "status": "found",
+   "value": "145",
+   "image": "images/05f076b35d.png",
+   "box": [
+    706.1,
+    512.7,
+    737.4,
+    533.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "1,294.00",
+   "image": "images/05f076b35d.png",
+   "box": [
+    913.9,
+    423.7,
+    986.9,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "9.00",
+   "image": "images/05f076b35d.png",
+   "box": [
+    950.4,
+    469.0,
+    986.9,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate2",
+   "status": "found",
+   "value": "765.00",
+   "image": "images/05f076b35d.png",
+   "box": [
+    929.5,
+    512.7,
+    986.9,
+    533.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-49523",
+   "image": "images/f0ad761e80.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Durnwell Materials Co",
+   "image": "images/f0ad761e80.png",
+   "box": [
+    53.1,
+    37.5,
+    395.9,
+    74.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Crushed Stone Aggregate 20 mm",
+   "image": "images/f0ad761e80.png",
+   "box": [
+    212.8,
+    458.0,
+    491.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Red Clay Brick 230x110x75",
+   "image": "images/f0ad761e80.png",
+   "box": [
+    212.8,
+    501.8,
+    442.8,
+    522.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc2",
+   "status": "found",
+   "value": "Vitrified Floor Tile 600x600 Ivory",
+   "image": "images/f0ad761e80.png",
+   "box": [
+    212.8,
+    547.1,
+    480.3,
+    568.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "148",
+   "image": "images/f0ad761e80.png",
+   "box": [
+    1011.8,
+    458.0,
+    1043.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "44",
+   "image": "images/f0ad761e80.png",
+   "box": [
+    1022.2,
+    501.8,
+    1043.0,
+    522.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty2",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/f0ad761e80.png",
+   "box": [
+    1011.8,
+    547.1,
+    1043.1,
+    568.0
+   ],
+   "true_value": "145"
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-49523",
+   "image": "images/8a37e61434.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Durnwell Materials Co",
+   "image": "images/8a37e61434.png",
+   "box": [
+    53.1,
+    37.5,
+    395.9,
+    74.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Crushed Stone Aggregate 20 mm",
+   "image": "images/8a37e61434.png",
+   "box": [
+    166.9,
+    458.0,
+    445.2,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Red Clay Brick 230x110x75",
+   "image": "images/8a37e61434.png",
+   "box": [
+    166.9,
+    501.8,
+    396.9,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc2",
+   "status": "found",
+   "value": "Vitrified Floor Tile 600x600 Ivory",
+   "image": "images/8a37e61434.png",
+   "box": [
+    166.9,
+    547.1,
+    434.4,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "148",
+   "image": "images/8a37e61434.png",
+   "box": [
+    706.1,
+    458.0,
+    737.4,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "44",
+   "image": "images/8a37e61434.png",
+   "box": [
+    716.6,
+    501.8,
+    737.4,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty2",
+   "status": "found",
+   "value": "145",
+   "image": "images/8a37e61434.png",
+   "box": [
+    706.1,
+    547.1,
+    737.4,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "1,294.00",
+   "image": "images/8a37e61434.png",
+   "box": [
+    913.9,
+    458.0,
+    986.9,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "9.00",
+   "image": "images/8a37e61434.png",
+   "box": [
+    950.4,
+    501.8,
+    986.9,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate2",
+   "status": "found",
+   "value": "765.00",
+   "image": "images/8a37e61434.png",
+   "box": [
+    929.5,
+    547.1,
+    986.9,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "191,512.00",
+   "image": "images/8a37e61434.png",
+   "box": [
+    1084.3,
+    458.0,
+    1178.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "396.00",
+   "image": "images/8a37e61434.png",
+   "box": [
+    1120.8,
+    501.8,
+    1178.1,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt2",
+   "status": "found",
+   "value": "110,925.00",
+   "image": "images/8a37e61434.png",
+   "box": [
+    1085.7,
+    547.1,
+    1178.1,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "302,833.00",
+   "image": "images/8a37e61434.png",
+   "box": [
+    1084.3,
+    606.5,
+    1178.1,
+    627.4
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note qty2 unreadable"
+ ]
+}

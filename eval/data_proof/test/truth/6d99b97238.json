@@ -1,0 +1,207 @@
+{
+ "case": "6d99b97238",
+ "image": "images/6d99b97238.jpg",
+ "pdf": "pdf/6d99b97238.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "test_report",
+ "design": "T2",
+ "page_to_image": [
+  [
+   1.0486597112384988,
+   0.0008971271011888834,
+   16.07181144198033
+  ],
+  [
+   -0.01741294190714306,
+   1.0555530898468057,
+   52.616103459654425
+  ],
+  [
+   9.997921979271806e-06,
+   1.802286030230952e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the date of the report?",
+   "value": "26 March 2026",
+   "present": true,
+   "boxes": [
+    [
+     207.7,
+     380.2,
+     341.4,
+     407.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Report Date"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     772.6,
+     321.9,
+     905.3,
+     348.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What strength did Cube 2 reach?",
+   "value": "19.5",
+   "present": true,
+   "boxes": [
+    [
+     985.8,
+     578.6,
+     1023.8,
+     603.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What strength did Cube 1 reach?",
+   "value": "19.9",
+   "present": true,
+   "boxes": [
+    [
+     986.6,
+     528.8,
+     1024.6,
+     553.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 1",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the water cement ratio?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "water",
+    "ratio"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "On what date were the cubes tested?",
+   "value": "26 March 2026",
+   "present": true,
+   "boxes": [
+    [
+     772.6,
+     321.9,
+     905.3,
+     348.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Tested On"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     207.7,
+     380.2,
+     341.4,
+     407.3
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "Where is the signature of the tester?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     498.7,
+     875.3,
+     742.1,
+     919.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Tested by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "Where is the signature of the person who checked the report?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     894.3,
+     862.3,
+     1137.1,
+     905.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Checked by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  }
+ ]
+}

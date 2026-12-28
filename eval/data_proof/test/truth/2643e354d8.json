@@ -1,0 +1,167 @@
+{
+ "case": "2643e354d8",
+ "image": "images/2643e354d8.jpg",
+ "pdf": "pdf/2643e354d8.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "leave_form",
+ "design": "T3",
+ "page_to_image": [
+  [
+   0.9172617318498228,
+   0.0035094728581459606,
+   95.74636555921035
+  ],
+  [
+   -0.019750790028591446,
+   0.9801268221835152,
+   60.32530370025193
+  ],
+  [
+   -4.528508313653796e-05,
+   -5.305859099393011e-06,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What reason for leave is written by hand?",
+   "value": "School admission work for child",
+   "present": true,
+   "boxes": [
+    [
+     441.0,
+     501.9,
+     550.2,
+     665.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Reason"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the applicant's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     612.0,
+     522.4,
+     823.3,
+     563.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Applicant signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "How many days of earned leave is the applicant entitled to?",
+   "value": "10",
+   "present": true,
+   "boxes": [
+    [
+     878.7,
+     309.0,
+     899.7,
+     328.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Entitled"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     878.3,
+     264.4,
+     899.3,
+     284.0
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the register slot code in the small print?",
+   "value": "RS-361/9",
+   "present": true,
+   "boxes": [
+    [
+     493.8,
+     400.3,
+     545.5,
+     414.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Register slot"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the earned leave balance?",
+   "value": "8",
+   "present": true,
+   "boxes": [
+    [
+     1263.7,
+     306.7,
+     1274.6,
+     326.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1262.7,
+     215.8,
+     1273.7,
+     235.7
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  }
+ ]
+}

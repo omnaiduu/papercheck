@@ -1,0 +1,205 @@
+{
+ "case": "b89f18ee22",
+ "image": "images/b89f18ee22.jpg",
+ "pdf": "pdf/b89f18ee22.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "leave_form",
+ "design": "T1",
+ "page_to_image": [
+  [
+   1.0855133083662096,
+   -0.023269903851131875,
+   54.28207059316317
+  ],
+  [
+   0.07264784149717018,
+   0.979699348178225,
+   46.76125558461163
+  ],
+  [
+   5.95157747100815e-05,
+   -2.262049648315948e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the form number?",
+   "value": "LV-212",
+   "present": true,
+   "boxes": [
+    [
+     196.1,
+     281.1,
+     258.4,
+     304.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Form No"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "How many days of earned leave is the applicant entitled to?",
+   "value": "12",
+   "present": true,
+   "boxes": [
+    [
+     749.1,
+     617.6,
+     770.4,
+     638.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Entitled"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     749.4,
+     573.8,
+     770.7,
+     594.7
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the register slot code in the small print?",
+   "value": "RS-747/1",
+   "present": true,
+   "boxes": [
+    [
+     175.8,
+     690.2,
+     229.5,
+     704.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Register slot"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the approver's signature?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "signature"
+   ],
+   "empty_label": "Approved by"
+  },
+  {
+   "qid": "q5",
+   "ask": "How many days of sick leave have been used?",
+   "value": "5",
+   "present": true,
+   "boxes": [
+    [
+     962.2,
+     581.7,
+     972.5,
+     602.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Sick",
+     "col": "Used"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     962.2,
+     540.0,
+     972.6,
+     560.3
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "Where is the applicant's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     523.9,
+     811.4,
+     737.8,
+     851.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Applicant signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "What reason for leave is written by hand?",
+   "value": "Sister's wedding at home town",
+   "present": true,
+   "boxes": [
+    [
+     107.9,
+     790.2,
+     419.3,
+     879.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Reason"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  }
+ ]
+}

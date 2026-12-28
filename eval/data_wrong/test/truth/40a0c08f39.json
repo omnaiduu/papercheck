@@ -1,0 +1,371 @@
+{
+ "case": "40a0c08f39",
+ "category": "sum_wrong",
+ "variant": "line amount",
+ "version": "photo",
+ "design": "T2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/7ff05d20e8.jpg",
+  "images/570e577ab7.jpg",
+  "images/5bcf28b6f0.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/7ff05d20e8.jpg",
+   "pdf": "pdf/7ff05d20e8.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/570e577ab7.jpg",
+   "pdf": "pdf/570e577ab7.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/5bcf28b6f0.jpg",
+   "pdf": "pdf/5bcf28b6f0.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-51273",
+   "image": "images/5bcf28b6f0.jpg",
+   "box": [
+    246.4,
+    313.0,
+    326.2,
+    336.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Marigold Grain Traders",
+   "image": "images/5bcf28b6f0.jpg",
+   "box": [
+    150.5,
+    390.6,
+    334.7,
+    417.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Black Pepper Powder",
+   "image": "images/5bcf28b6f0.jpg",
+   "box": [
+    265.9,
+    521.3,
+    435.9,
+    548.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Refined Flour (Maida) 10 kg",
+   "image": "images/5bcf28b6f0.jpg",
+   "box": [
+    266.3,
+    566.9,
+    493.7,
+    596.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "152",
+   "image": "images/5bcf28b6f0.jpg",
+   "box": [
+    756.4,
+    536.2,
+    787.3,
+    559.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "84",
+   "image": "images/5bcf28b6f0.jpg",
+   "box": [
+    767.6,
+    583.0,
+    788.4,
+    606.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "645.00",
+   "image": "images/5bcf28b6f0.jpg",
+   "box": [
+    971.8,
+    542.7,
+    1029.0,
+    567.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "349.00",
+   "image": "images/5bcf28b6f0.jpg",
+   "box": [
+    973.3,
+    589.6,
+    1030.5,
+    614.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-51273",
+   "image": "images/7ff05d20e8.jpg",
+   "box": [
+    226.0,
+    414.1,
+    310.6,
+    437.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Marigold Grain Traders",
+   "image": "images/7ff05d20e8.jpg",
+   "box": [
+    481.1,
+    187.4,
+    894.9,
+    235.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Black Pepper Powder",
+   "image": "images/7ff05d20e8.jpg",
+   "box": [
+    285.3,
+    631.3,
+    464.3,
+    655.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Refined Flour (Maida) 10 kg",
+   "image": "images/7ff05d20e8.jpg",
+   "box": [
+    284.2,
+    676.9,
+    523.3,
+    702.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "152",
+   "image": "images/7ff05d20e8.jpg",
+   "box": [
+    1048.6,
+    638.3,
+    1082.6,
+    662.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "84",
+   "image": "images/7ff05d20e8.jpg",
+   "box": [
+    1057.9,
+    685.7,
+    1080.8,
+    709.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-51273",
+   "image": "images/570e577ab7.jpg",
+   "box": [
+    206.5,
+    385.6,
+    292.4,
+    411.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Marigold Grain Traders",
+   "image": "images/570e577ab7.jpg",
+   "box": [
+    451.8,
+    160.1,
+    852.5,
+    214.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Black Pepper Powder",
+   "image": "images/570e577ab7.jpg",
+   "box": [
+    232.1,
+    614.8,
+    411.3,
+    642.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Refined Flour (Maida) 10 kg",
+   "image": "images/570e577ab7.jpg",
+   "box": [
+    233.4,
+    662.7,
+    471.8,
+    691.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "152",
+   "image": "images/570e577ab7.jpg",
+   "box": [
+    741.3,
+    625.8,
+    772.5,
+    650.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "84",
+   "image": "images/570e577ab7.jpg",
+   "box": [
+    752.4,
+    673.8,
+    773.3,
+    698.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "645.00",
+   "image": "images/570e577ab7.jpg",
+   "box": [
+    958.3,
+    630.5,
+    1014.8,
+    655.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "349.00",
+   "image": "images/570e577ab7.jpg",
+   "box": [
+    958.9,
+    678.2,
+    1015.3,
+    703.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "98,130.00",
+   "image": "images/570e577ab7.jpg",
+   "box": [
+    1115.8,
+    633.9,
+    1197.5,
+    659.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "29,316.00",
+   "image": "images/570e577ab7.jpg",
+   "box": [
+    1116.2,
+    681.5,
+    1197.8,
+    707.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "127,446.00",
+   "image": "images/570e577ab7.jpg",
+   "box": [
+    1106.5,
+    748.0,
+    1198.2,
+    773.5
+   ]
+  }
+ ],
+ "verdict": "problem",
+ "reasons": [
+  "line 1: amount is not qty x rate"
+ ]
+}

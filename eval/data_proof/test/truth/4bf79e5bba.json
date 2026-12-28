@@ -1,0 +1,168 @@
+{
+ "case": "4bf79e5bba",
+ "image": "images/4bf79e5bba.jpg",
+ "pdf": "pdf/4bf79e5bba.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "fee_receipt",
+ "design": "T3",
+ "page_to_image": [
+  [
+   0.944323593423943,
+   0.02107326769664871,
+   62.10067839571514
+  ],
+  [
+   -0.06465767880469832,
+   1.0465528956296284,
+   109.22491288788345
+  ],
+  [
+   -4.47230484980432e-05,
+   2.804491837944153e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the parent's name?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "parent name",
+    "father",
+    "mother"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the student's name?",
+   "value": "Deepa Kinnard",
+   "present": true,
+   "boxes": [
+    [
+     90.6,
+     454.3,
+     211.4,
+     480.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Student"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the ledger folio in the small print?",
+   "value": "LF/369",
+   "present": true,
+   "boxes": [
+    [
+     469.9,
+     711.8,
+     508.2,
+     727.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Ledger folio"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is written by hand in the note space?",
+   "value": "Balance to be paid by 14th",
+   "present": true,
+   "boxes": [
+    [
+     420.7,
+     809.4,
+     730.3,
+     862.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Note"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "How much was charged as material charge?",
+   "value": "450.00",
+   "present": true,
+   "boxes": [
+    [
+     1205.3,
+     316.2,
+     1265.7,
+     340.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Material charge",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "How much was charged as tuition fee?",
+   "value": "1,650.00",
+   "present": true,
+   "boxes": [
+    [
+     1190.2,
+     220.7,
+     1267.0,
+     245.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Tuition fee",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

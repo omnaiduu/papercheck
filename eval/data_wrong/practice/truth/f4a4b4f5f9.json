@@ -1,0 +1,346 @@
+{
+ "case": "f4a4b4f5f9",
+ "category": "duplicate",
+ "variant": "bill sent twice, delivery_note absent",
+ "version": "clean",
+ "design": "P1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/f7db41b94e.jpg",
+  "images/44f792d58a.png",
+  "images/5b7d495a7e.png"
+ ],
+ "papers": [
+  {
+   "image": "images/f7db41b94e.jpg",
+   "pdf": "pdf/44f792d58a.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/44f792d58a.png",
+   "pdf": "pdf/44f792d58a.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/5b7d495a7e.png",
+   "pdf": "pdf/5b7d495a7e.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-14256",
+   "image": "images/5b7d495a7e.png",
+   "box": [
+    162.5,
+    228.3,
+    248.0,
+    249.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Mistral Janitorial Goods",
+   "image": "images/5b7d495a7e.png",
+   "box": [
+    59.4,
+    314.3,
+    255.3,
+    335.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Wet Mop with Handle",
+   "image": "images/5b7d495a7e.png",
+   "box": [
+    196.1,
+    437.7,
+    373.9,
+    458.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Liquid Handwash 5 L",
+   "image": "images/5b7d495a7e.png",
+   "box": [
+    196.1,
+    481.5,
+    371.2,
+    502.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "96",
+   "image": "images/5b7d495a7e.png",
+   "box": [
+    667.4,
+    437.7,
+    688.2,
+    458.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "104",
+   "image": "images/5b7d495a7e.png",
+   "box": [
+    657.0,
+    481.5,
+    688.2,
+    502.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "185.00",
+   "image": "images/5b7d495a7e.png",
+   "box": [
+    902.9,
+    437.7,
+    960.2,
+    458.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "474.00",
+   "image": "images/5b7d495a7e.png",
+   "box": [
+    902.9,
+    481.5,
+    960.2,
+    502.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-14256",
+   "image": "images/f7db41b94e.jpg",
+   "box": [
+    987.8,
+    298.8,
+    1071.3,
+    323.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Mistral Janitorial Goods",
+   "image": "images/f7db41b94e.jpg",
+   "box": [
+    197.0,
+    78.3,
+    556.6,
+    134.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Wet Mop with Handle",
+   "image": "images/f7db41b94e.jpg",
+   "box": [
+    284.8,
+    468.8,
+    465.0,
+    498.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Liquid Handwash 5 L",
+   "image": "images/f7db41b94e.jpg",
+   "box": [
+    282.8,
+    512.7,
+    460.3,
+    542.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "96",
+   "image": "images/f7db41b94e.jpg",
+   "box": [
+    755.6,
+    492.5,
+    777.0,
+    514.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "104",
+   "image": "images/f7db41b94e.jpg",
+   "box": [
+    743.5,
+    535.2,
+    775.1,
+    557.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "185.00",
+   "image": "images/f7db41b94e.jpg",
+   "box": [
+    985.9,
+    504.1,
+    1042.3,
+    527.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "474.00",
+   "image": "images/f7db41b94e.jpg",
+   "box": [
+    984.1,
+    547.0,
+    1040.5,
+    570.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "17,760.00",
+   "image": "images/f7db41b94e.jpg",
+   "box": [
+    1165.1,
+    513.1,
+    1245.9,
+    537.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "49,296.00",
+   "image": "images/f7db41b94e.jpg",
+   "box": [
+    1163.4,
+    555.8,
+    1244.1,
+    580.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "67,056.00",
+   "image": "images/f7db41b94e.jpg",
+   "box": [
+    1161.0,
+    613.7,
+    1241.8,
+    637.9
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note order_no missing",
+  "delivery_note supplier missing",
+  "delivery_note desc0 missing",
+  "delivery_note desc1 missing",
+  "delivery_note qty0 missing",
+  "delivery_note qty1 missing"
+ ]
+}

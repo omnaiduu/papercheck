@@ -1,0 +1,371 @@
+{
+ "case": "772e518bae",
+ "category": "sum_wrong",
+ "variant": "line amount",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/00143bba5f.jpg",
+  "images/515277caac.jpg",
+  "images/1b6737d3dd.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/00143bba5f.jpg",
+   "pdf": "pdf/00143bba5f.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/515277caac.jpg",
+   "pdf": "pdf/515277caac.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/1b6737d3dd.jpg",
+   "pdf": "pdf/1b6737d3dd.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-49728",
+   "image": "images/1b6737d3dd.jpg",
+   "box": [
+    231.1,
+    233.7,
+    312.5,
+    258.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Wrenfield Cable House",
+   "image": "images/1b6737d3dd.jpg",
+   "box": [
+    127.0,
+    288.4,
+    342.2,
+    321.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "LED Bulb 12W Cool White B22",
+   "image": "images/1b6737d3dd.jpg",
+   "box": [
+    233.5,
+    410.7,
+    504.4,
+    444.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "FR PVC Copper Wire 4 sq mm (90 m)",
+   "image": "images/1b6737d3dd.jpg",
+   "box": [
+    233.1,
+    449.7,
+    562.8,
+    486.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "167",
+   "image": "images/1b6737d3dd.jpg",
+   "box": [
+    807.7,
+    443.8,
+    835.5,
+    463.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "16",
+   "image": "images/1b6737d3dd.jpg",
+   "box": [
+    817.2,
+    481.4,
+    835.9,
+    500.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "115.00",
+   "image": "images/1b6737d3dd.jpg",
+   "box": [
+    1009.9,
+    455.5,
+    1063.2,
+    476.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "3,827.00",
+   "image": "images/1b6737d3dd.jpg",
+   "box": [
+    992.6,
+    490.9,
+    1063.9,
+    512.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-49728",
+   "image": "images/00143bba5f.jpg",
+   "box": [
+    186.2,
+    259.1,
+    267.5,
+    280.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Wrenfield Cable House",
+   "image": "images/00143bba5f.jpg",
+   "box": [
+    79.2,
+    85.7,
+    383.2,
+    116.5
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "LED Bulb 12W Cool White B22",
+   "image": "images/00143bba5f.jpg",
+   "box": [
+    234.9,
+    444.9,
+    506.4,
+    467.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "FR PVC Copper Wire 4 sq mm (90 m)",
+   "image": "images/00143bba5f.jpg",
+   "box": [
+    236.2,
+    485.3,
+    567.4,
+    509.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "167",
+   "image": "images/00143bba5f.jpg",
+   "box": [
+    1077.5,
+    438.5,
+    1107.5,
+    458.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "16",
+   "image": "images/00143bba5f.jpg",
+   "box": [
+    1088.3,
+    479.2,
+    1108.4,
+    499.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-49728",
+   "image": "images/515277caac.jpg",
+   "box": [
+    214.1,
+    343.1,
+    292.0,
+    362.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Wrenfield Cable House",
+   "image": "images/515277caac.jpg",
+   "box": [
+    118.5,
+    177.9,
+    411.5,
+    206.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "LED Bulb 12W Cool White B22",
+   "image": "images/515277caac.jpg",
+   "box": [
+    216.3,
+    521.6,
+    479.4,
+    542.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "FR PVC Copper Wire 4 sq mm (90 m)",
+   "image": "images/515277caac.jpg",
+   "box": [
+    216.0,
+    560.6,
+    537.7,
+    581.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "167",
+   "image": "images/515277caac.jpg",
+   "box": [
+    794.8,
+    524.7,
+    825.1,
+    544.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "16",
+   "image": "images/515277caac.jpg",
+   "box": [
+    803.8,
+    564.4,
+    824.2,
+    583.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "115.00",
+   "image": "images/515277caac.jpg",
+   "box": [
+    1018.9,
+    525.9,
+    1080.2,
+    545.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "3,827.00",
+   "image": "images/515277caac.jpg",
+   "box": [
+    997.6,
+    565.6,
+    1079.1,
+    585.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "19,205.00",
+   "image": "images/515277caac.jpg",
+   "box": [
+    1165.8,
+    526.7,
+    1258.2,
+    546.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "68,886.00",
+   "image": "images/515277caac.jpg",
+   "box": [
+    1164.6,
+    566.7,
+    1256.9,
+    586.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "88,091.00",
+   "image": "images/515277caac.jpg",
+   "box": [
+    1162.8,
+    625.7,
+    1255.0,
+    646.0
+   ]
+  }
+ ],
+ "verdict": "problem",
+ "reasons": [
+  "line 2: amount is not qty x rate"
+ ]
+}

@@ -1,0 +1,214 @@
+{
+ "case": "f3548017c2",
+ "image": "images/f3548017c2.png",
+ "pdf": "pdf/f3548017c2.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "test_report",
+ "design": "T3",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "On what date were the cubes tested?",
+   "value": "Apr 23, 2026",
+   "present": true,
+   "boxes": [
+    [
+     23.4,
+     405.9,
+     135.2,
+     425.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Tested On"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     23.4,
+     473.1,
+     135.2,
+     493.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What observation was written by hand?",
+   "value": "Cube 2 had a chipped corner",
+   "present": true,
+   "boxes": [
+    [
+     365.6,
+     448.2,
+     535.9,
+     532.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Observation"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the mass of Cube 2?",
+   "value": "8.28",
+   "present": true,
+   "boxes": [
+    [
+     1169.7,
+     214.5,
+     1206.2,
+     233.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Mass kg"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the signature of the tester?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     632,
+     462,
+     840,
+     499
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Tested by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What load did Cube 3 fail at?",
+   "value": "918",
+   "present": true,
+   "boxes": [
+    [
+     791.9,
+     258.2,
+     823.3,
+     277.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 3",
+     "col": "Load kN"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the press calibration reference in the small print?",
+   "value": "CAL-9772",
+   "present": true,
+   "boxes": [
+    [
+     464.1,
+     346.9,
+     520.7,
+     360.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Press calibration ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "What is the date of the report?",
+   "value": "Apr 23, 2026",
+   "present": true,
+   "boxes": [
+    [
+     23.4,
+     473.1,
+     135.2,
+     493.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Report Date"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     23.4,
+     405.9,
+     135.2,
+     425.9
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q8",
+   "ask": "What was the slump value of the concrete?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "slump"
+   ]
+  }
+ ]
+}

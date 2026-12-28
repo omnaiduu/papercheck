@@ -1,0 +1,460 @@
+{
+ "case": "3d81018196",
+ "category": "contradiction",
+ "variant": "bill",
+ "version": "photo",
+ "design": "T2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/71d33c20b0.jpg",
+  "images/aaa10be1d0.jpg",
+  "images/60f3b667e1.jpg",
+  "images/08d664f206.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/71d33c20b0.jpg",
+   "pdf": "pdf/71d33c20b0.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/aaa10be1d0.jpg",
+   "pdf": "pdf/aaa10be1d0.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/60f3b667e1.jpg",
+   "pdf": "pdf/60f3b667e1.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/08d664f206.jpg",
+   "pdf": "pdf/08d664f206.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-69159",
+   "image": "images/60f3b667e1.jpg",
+   "box": [
+    208.7,
+    293.0,
+    294.3,
+    323.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Durnwell Materials Co",
+   "image": "images/60f3b667e1.jpg",
+   "box": [
+    106.5,
+    372.0,
+    297.9,
+    410.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Solid Concrete Block 4 inch",
+   "image": "images/60f3b667e1.jpg",
+   "box": [
+    227.6,
+    518.6,
+    462.4,
+    560.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "M-Sand for Concrete",
+   "image": "images/60f3b667e1.jpg",
+   "box": [
+    228.4,
+    567.4,
+    404.5,
+    604.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "95",
+   "image": "images/60f3b667e1.jpg",
+   "box": [
+    723.2,
+    556.7,
+    744.2,
+    581.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "142",
+   "image": "images/60f3b667e1.jpg",
+   "box": [
+    713.5,
+    604.7,
+    744.8,
+    630.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "34.00",
+   "image": "images/60f3b667e1.jpg",
+   "box": [
+    961.1,
+    575.0,
+    1008.0,
+    602.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "1,065.00",
+   "image": "images/60f3b667e1.jpg",
+   "box": [
+    935.9,
+    621.8,
+    1008.5,
+    651.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-69159",
+   "image": "images/71d33c20b0.jpg",
+   "box": [
+    217.4,
+    386.8,
+    302.3,
+    414.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Durnwell Materials Co",
+   "image": "images/71d33c20b0.jpg",
+   "box": [
+    473.4,
+    130.5,
+    858.9,
+    194.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Solid Concrete Block 4 inch",
+   "image": "images/71d33c20b0.jpg",
+   "box": [
+    289.4,
+    603.5,
+    522.9,
+    635.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "M-Sand for Concrete",
+   "image": "images/71d33c20b0.jpg",
+   "box": [
+    290.6,
+    653.0,
+    465.3,
+    682.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "95",
+   "image": "images/71d33c20b0.jpg",
+   "box": [
+    1049.4,
+    583.3,
+    1071.0,
+    608.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "142",
+   "image": "images/71d33c20b0.jpg",
+   "box": [
+    1039.1,
+    631.5,
+    1071.2,
+    656.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-69159",
+   "image": "images/aaa10be1d0.jpg",
+   "box": [
+    239.8,
+    380.3,
+    319.6,
+    405.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Durnwell Materials Co",
+   "image": "images/aaa10be1d0.jpg",
+   "box": [
+    484.7,
+    136.6,
+    859.4,
+    200.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Solid Concrete Block 4 inch",
+   "image": "images/aaa10be1d0.jpg",
+   "box": [
+    256.5,
+    587.1,
+    479.4,
+    615.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "M-Sand for Concrete",
+   "image": "images/aaa10be1d0.jpg",
+   "box": [
+    257.1,
+    633.6,
+    423.6,
+    659.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "95",
+   "image": "images/aaa10be1d0.jpg",
+   "box": [
+    736.4,
+    579.6,
+    757.6,
+    603.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "142",
+   "image": "images/aaa10be1d0.jpg",
+   "box": [
+    726.8,
+    625.7,
+    758.3,
+    649.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "ambiguous",
+   "value": null,
+   "image": "images/aaa10be1d0.jpg",
+   "box": [
+    980.1,
+    572.2,
+    1029.3,
+    596.9
+   ],
+   "conflicting": [
+    "34.00",
+    "37.00"
+   ],
+   "copies": [
+    {
+     "image": "images/aaa10be1d0.jpg",
+     "box": [
+      980.1,
+      572.2,
+      1029.3,
+      596.9
+     ],
+     "value": "34.00"
+    },
+    {
+     "image": "images/08d664f206.jpg",
+     "box": [
+      1005.4,
+      564.4,
+      1052.0,
+      587.9
+     ],
+     "value": "37.00"
+    }
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "1,065.00",
+   "image": "images/aaa10be1d0.jpg",
+   "box": [
+    954.1,
+    619.3,
+    1030.1,
+    644.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "ambiguous",
+   "value": null,
+   "image": "images/aaa10be1d0.jpg",
+   "box": [
+    1161.2,
+    566.5,
+    1239.7,
+    592.3
+   ],
+   "conflicting": [
+    "3,230.00",
+    "3,515.00"
+   ],
+   "copies": [
+    {
+     "image": "images/aaa10be1d0.jpg",
+     "box": [
+      1161.2,
+      566.5,
+      1239.7,
+      592.3
+     ],
+     "value": "3,230.00"
+    },
+    {
+     "image": "images/08d664f206.jpg",
+     "box": [
+      1175.4,
+      564.9,
+      1246.5,
+      588.3
+     ],
+     "value": "3,515.00"
+    }
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "151,230.00",
+   "image": "images/aaa10be1d0.jpg",
+   "box": [
+    1139.9,
+    614.3,
+    1240.6,
+    640.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "ambiguous",
+   "value": null,
+   "image": "images/aaa10be1d0.jpg",
+   "box": [
+    1141.1,
+    681.5,
+    1241.8,
+    707.0
+   ],
+   "conflicting": [
+    "154,460.00",
+    "154,745.00"
+   ],
+   "copies": [
+    {
+     "image": "images/aaa10be1d0.jpg",
+     "box": [
+      1141.1,
+      681.5,
+      1241.8,
+      707.0
+     ],
+     "value": "154,460.00"
+    },
+    {
+     "image": "images/08d664f206.jpg",
+     "box": [
+      1155.1,
+      676.8,
+      1246.5,
+      700.2
+     ],
+     "value": "154,745.00"
+    }
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "bill rate0 ambiguous",
+  "bill amt0 ambiguous",
+  "bill total ambiguous"
+ ]
+}

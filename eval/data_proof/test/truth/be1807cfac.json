@@ -1,0 +1,208 @@
+{
+ "case": "be1807cfac",
+ "image": "images/be1807cfac.jpg",
+ "pdf": "pdf/be1807cfac.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "invoice",
+ "design": "T4",
+ "page_to_image": [
+  [
+   1.0625700956559898,
+   -0.015460658680562912,
+   85.02116163919075
+  ],
+  [
+   0.07238860642020474,
+   1.0633387947394595,
+   26.327498903418068
+  ],
+  [
+   3.3199863614157094e-05,
+   1.7961011658346944e-07,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What does the handwritten office note say?",
+   "value": "Paid part by cheque 103156",
+   "present": true,
+   "boxes": [
+    [
+     132.1,
+     1066.6,
+     478.1,
+     1124.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Office note"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What quantity of Toner Cartridge 88A Compatible is billed?",
+   "value": "29",
+   "present": true,
+   "boxes": [
+    [
+     833.2,
+     512.3,
+     853.5,
+     533.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Toner Cartridge 88A Compatible",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     832.6,
+     554.6,
+     852.9,
+     575.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the print batch code in the small print?",
+   "value": "PB-4400",
+   "present": true,
+   "boxes": [
+    [
+     217.5,
+     965.6,
+     269.5,
+     981.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Print batch"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What discount is given on this bill?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "discount"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What unit rate is charged for Glue Stick 15 g?",
+   "value": "30.00",
+   "present": true,
+   "boxes": [
+    [
+     1059.3,
+     687.3,
+     1108.7,
+     709.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Glue Stick 15 g",
+     "col": "Rate"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the total amount to be paid, including tax?",
+   "value": "59,436.60",
+   "present": true,
+   "boxes": [
+    [
+     1193.8,
+     860.6,
+     1281.5,
+     883.8
+    ],
+    [
+     625.9,
+     942.3,
+     716.9,
+     965.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Grand Total"
+    },
+    {
+     "type": "label",
+     "label": "Amount enclosed for"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "two_right_places"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "Where is the authorised signatory's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     742.7,
+     1103.1,
+     976.1,
+     1145.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Authorised signatory"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  }
+ ]
+}

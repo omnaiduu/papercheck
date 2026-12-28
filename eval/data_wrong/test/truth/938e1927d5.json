@@ -1,0 +1,380 @@
+{
+ "case": "938e1927d5",
+ "category": "cut_off",
+ "variant": "order:cut",
+ "version": "clean",
+ "design": "T1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/3040e0f02b.png",
+  "images/21b3d0de22.png",
+  "images/6de11c59e4.png"
+ ],
+ "papers": [
+  {
+   "image": "images/3040e0f02b.png",
+   "pdf": "pdf/3040e0f02b.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": "cut",
+   "hidden": [
+    "amt0",
+    "amt1",
+    "rate0",
+    "rate1",
+    "total"
+   ]
+  },
+  {
+   "image": "images/21b3d0de22.png",
+   "pdf": "pdf/21b3d0de22.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/6de11c59e4.png",
+   "pdf": "pdf/6de11c59e4.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-60281",
+   "image": "images/3040e0f02b.png",
+   "box": [
+    140.7,
+    229.9,
+    226.1,
+    250.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Brightquill Traders",
+   "image": "images/3040e0f02b.png",
+   "box": [
+    53.1,
+    300.2,
+    204.2,
+    321.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Whiteboard Marker Black (box of 10)",
+   "image": "images/3040e0f02b.png",
+   "box": [
+    166.7,
+    423.7,
+    472.1,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Glue Stick 15 g",
+   "image": "images/3040e0f02b.png",
+   "box": [
+    166.7,
+    469.0,
+    293.9,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "122",
+   "image": "images/3040e0f02b.png",
+   "box": [
+    751.0,
+    423.7,
+    782.3,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "26",
+   "image": "images/3040e0f02b.png",
+   "box": [
+    761.4,
+    469.0,
+    782.3,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3040e0f02b.png",
+   "box": [
+    947.5,
+    423.7,
+    1004.9,
+    444.6
+   ],
+   "true_value": "209.00"
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/3040e0f02b.png",
+   "box": [
+    957.9,
+    469.0,
+    1004.9,
+    489.9
+   ],
+   "true_value": "31.00"
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-60281",
+   "image": "images/6de11c59e4.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Brightquill Traders",
+   "image": "images/6de11c59e4.png",
+   "box": [
+    53.1,
+    37.5,
+    344.8,
+    74.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Whiteboard Marker Black (box of 10)",
+   "image": "images/6de11c59e4.png",
+   "box": [
+    204.6,
+    458.0,
+    509.9,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Glue Stick 15 g",
+   "image": "images/6de11c59e4.png",
+   "box": [
+    204.6,
+    501.8,
+    331.7,
+    522.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "122",
+   "image": "images/6de11c59e4.png",
+   "box": [
+    1019.2,
+    458.0,
+    1050.5,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "26",
+   "image": "images/6de11c59e4.png",
+   "box": [
+    1029.6,
+    501.8,
+    1050.5,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-60281",
+   "image": "images/21b3d0de22.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Brightquill Traders",
+   "image": "images/21b3d0de22.png",
+   "box": [
+    53.1,
+    37.5,
+    344.8,
+    74.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Whiteboard Marker Black (box of 10)",
+   "image": "images/21b3d0de22.png",
+   "box": [
+    166.7,
+    458.0,
+    472.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Glue Stick 15 g",
+   "image": "images/21b3d0de22.png",
+   "box": [
+    166.7,
+    501.8,
+    293.9,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "122",
+   "image": "images/21b3d0de22.png",
+   "box": [
+    751.0,
+    458.0,
+    782.3,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "26",
+   "image": "images/21b3d0de22.png",
+   "box": [
+    761.4,
+    501.8,
+    782.3,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "209.00",
+   "image": "images/21b3d0de22.png",
+   "box": [
+    947.5,
+    458.0,
+    1004.9,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "31.00",
+   "image": "images/21b3d0de22.png",
+   "box": [
+    957.9,
+    501.8,
+    1004.9,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "25,498.00",
+   "image": "images/21b3d0de22.png",
+   "box": [
+    1094.7,
+    458.0,
+    1178.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "806.00",
+   "image": "images/21b3d0de22.png",
+   "box": [
+    1120.8,
+    501.8,
+    1178.1,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "26,304.00",
+   "image": "images/21b3d0de22.png",
+   "box": [
+    1094.7,
+    562.7,
+    1178.1,
+    583.7
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "order rate0 unreadable",
+  "order rate1 unreadable"
+ ]
+}

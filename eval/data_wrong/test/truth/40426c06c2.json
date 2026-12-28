@@ -1,0 +1,427 @@
+{
+ "case": "40426c06c2",
+ "category": "mixed_deals",
+ "variant": "bill",
+ "version": "photo",
+ "design": "T2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 3,
+ "images": [
+  "images/5311b714aa.jpg",
+  "images/e30e5d53b4.jpg",
+  "images/422341c75a.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/5311b714aa.jpg",
+   "pdf": "pdf/5311b714aa.pdf",
+   "type": "bill",
+   "belongs": false,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/e30e5d53b4.jpg",
+   "pdf": "pdf/e30e5d53b4.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/422341c75a.jpg",
+   "pdf": "pdf/422341c75a.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-98304",
+   "image": "images/422341c75a.jpg",
+   "box": [
+    216.7,
+    361.7,
+    304.2,
+    389.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Saffrony Wholesale Foods",
+   "image": "images/422341c75a.jpg",
+   "box": [
+    113.0,
+    447.7,
+    337.5,
+    481.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Skimmed Milk Powder 1 kg",
+   "image": "images/422341c75a.jpg",
+   "box": [
+    236.4,
+    578.8,
+    474.7,
+    612.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "White Sugar S-30 50 kg",
+   "image": "images/422341c75a.jpg",
+   "box": [
+    237.3,
+    628.8,
+    440.2,
+    660.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc2",
+   "status": "found",
+   "value": "Basmati Rice 5 kg",
+   "image": "images/422341c75a.jpg",
+   "box": [
+    238.1,
+    677.6,
+    392.2,
+    707.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "42",
+   "image": "images/422341c75a.jpg",
+   "box": [
+    741.3,
+    566.0,
+    762.7,
+    590.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "161",
+   "image": "images/422341c75a.jpg",
+   "box": [
+    730.5,
+    614.7,
+    762.4,
+    639.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty2",
+   "status": "found",
+   "value": "12",
+   "image": "images/422341c75a.jpg",
+   "box": [
+    740.9,
+    661.6,
+    762.1,
+    685.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "409.00",
+   "image": "images/422341c75a.jpg",
+   "box": [
+    974.9,
+    554.0,
+    1033.9,
+    580.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "2,146.00",
+   "image": "images/422341c75a.jpg",
+   "box": [
+    958.2,
+    602.8,
+    1033.0,
+    629.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate2",
+   "status": "found",
+   "value": "513.00",
+   "image": "images/422341c75a.jpg",
+   "box": [
+    973.4,
+    649.9,
+    1032.1,
+    675.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-98304",
+   "image": "images/e30e5d53b4.jpg",
+   "box": [
+    240.1,
+    377.9,
+    327.5,
+    404.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Saffrony Wholesale Foods",
+   "image": "images/e30e5d53b4.jpg",
+   "box": [
+    482.7,
+    169.6,
+    922.9,
+    228.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Skimmed Milk Powder 1 kg",
+   "image": "images/e30e5d53b4.jpg",
+   "box": [
+    309.5,
+    596.4,
+    549.9,
+    628.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "White Sugar S-30 50 kg",
+   "image": "images/e30e5d53b4.jpg",
+   "box": [
+    309.6,
+    641.9,
+    514.7,
+    672.5
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc2",
+   "status": "found",
+   "value": "Basmati Rice 5 kg",
+   "image": "images/e30e5d53b4.jpg",
+   "box": [
+    309.8,
+    689.0,
+    465.8,
+    717.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "42",
+   "image": "images/e30e5d53b4.jpg",
+   "box": [
+    1083.2,
+    626.0,
+    1104.6,
+    649.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "161",
+   "image": "images/e30e5d53b4.jpg",
+   "box": [
+    1072.3,
+    671.2,
+    1104.4,
+    695.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty2",
+   "status": "found",
+   "value": "12",
+   "image": "images/e30e5d53b4.jpg",
+   "box": [
+    1082.8,
+    718.8,
+    1104.2,
+    742.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "bill order_no missing",
+  "bill supplier missing",
+  "bill desc0 missing",
+  "bill desc1 missing",
+  "bill desc2 missing",
+  "bill qty0 missing",
+  "bill qty1 missing",
+  "bill qty2 missing",
+  "bill rate0 missing",
+  "bill rate1 missing",
+  "bill rate2 missing",
+  "bill amt0 missing",
+  "bill amt1 missing",
+  "bill amt2 missing",
+  "bill total missing"
+ ]
+}

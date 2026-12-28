@@ -1,0 +1,497 @@
+{
+ "case": "f21bbf205a",
+ "category": "cut_off",
+ "variant": "delivery_note:cut",
+ "version": "clean",
+ "design": "T1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 3,
+ "images": [
+  "images/86daab0a70.png",
+  "images/8309b4292d.png",
+  "images/6182e1775c.png"
+ ],
+ "papers": [
+  {
+   "image": "images/86daab0a70.png",
+   "pdf": "pdf/86daab0a70.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/8309b4292d.png",
+   "pdf": "pdf/8309b4292d.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/6182e1775c.png",
+   "pdf": "pdf/6182e1775c.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "cut",
+   "hidden": [
+    "qty0",
+    "qty1",
+    "qty2"
+   ]
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-29179",
+   "image": "images/86daab0a70.png",
+   "box": [
+    140.7,
+    229.9,
+    226.1,
+    250.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/86daab0a70.png",
+   "box": [
+    53.1,
+    300.2,
+    261.6,
+    321.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "FR PVC Copper Wire 4 sq mm (90 m)",
+   "image": "images/86daab0a70.png",
+   "box": [
+    161.3,
+    423.7,
+    477.0,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Insulation Tape PVC Black",
+   "image": "images/86daab0a70.png",
+   "box": [
+    161.3,
+    469.0,
+    381.9,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc2",
+   "status": "found",
+   "value": "Ceiling Fan 900 mm Brown",
+   "image": "images/86daab0a70.png",
+   "box": [
+    161.3,
+    512.7,
+    387.5,
+    533.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "117",
+   "image": "images/86daab0a70.png",
+   "box": [
+    730.9,
+    423.7,
+    760.8,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "76",
+   "image": "images/86daab0a70.png",
+   "box": [
+    739.9,
+    469.0,
+    760.8,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty2",
+   "status": "found",
+   "value": "106",
+   "image": "images/86daab0a70.png",
+   "box": [
+    729.5,
+    512.7,
+    760.8,
+    533.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "3,812.00",
+   "image": "images/86daab0a70.png",
+   "box": [
+    924.0,
+    423.7,
+    997.0,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "15.00",
+   "image": "images/86daab0a70.png",
+   "box": [
+    950.1,
+    469.0,
+    997.0,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate2",
+   "status": "found",
+   "value": "1,469.00",
+   "image": "images/86daab0a70.png",
+   "box": [
+    924.0,
+    512.7,
+    997.0,
+    533.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-29179",
+   "image": "images/6182e1775c.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/6182e1775c.png",
+   "box": [
+    53.1,
+    37.5,
+    445.1,
+    74.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "FR PVC Copper Wire 4 sq mm (90 m)",
+   "image": "images/6182e1775c.png",
+   "box": [
+    201.6,
+    458.0,
+    517.3,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Insulation Tape PVC Black",
+   "image": "images/6182e1775c.png",
+   "box": [
+    201.6,
+    501.8,
+    422.3,
+    522.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc2",
+   "status": "found",
+   "value": "Ceiling Fan 900 mm Brown",
+   "image": "images/6182e1775c.png",
+   "box": [
+    201.6,
+    547.1,
+    427.8,
+    568.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/6182e1775c.png",
+   "box": [
+    1023.2,
+    458.0,
+    1053.1,
+    479.0
+   ],
+   "true_value": "117"
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/6182e1775c.png",
+   "box": [
+    1032.3,
+    501.8,
+    1053.1,
+    522.7
+   ],
+   "true_value": "76"
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty2",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/6182e1775c.png",
+   "box": [
+    1021.9,
+    547.1,
+    1053.1,
+    568.0
+   ],
+   "true_value": "106"
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-29179",
+   "image": "images/8309b4292d.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/8309b4292d.png",
+   "box": [
+    53.1,
+    37.5,
+    445.1,
+    74.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "FR PVC Copper Wire 4 sq mm (90 m)",
+   "image": "images/8309b4292d.png",
+   "box": [
+    161.3,
+    458.0,
+    477.0,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Insulation Tape PVC Black",
+   "image": "images/8309b4292d.png",
+   "box": [
+    161.3,
+    501.8,
+    381.9,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc2",
+   "status": "found",
+   "value": "Ceiling Fan 900 mm Brown",
+   "image": "images/8309b4292d.png",
+   "box": [
+    161.3,
+    547.1,
+    387.5,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "117",
+   "image": "images/8309b4292d.png",
+   "box": [
+    730.9,
+    458.0,
+    760.8,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "76",
+   "image": "images/8309b4292d.png",
+   "box": [
+    739.9,
+    501.8,
+    760.8,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty2",
+   "status": "found",
+   "value": "106",
+   "image": "images/8309b4292d.png",
+   "box": [
+    729.5,
+    547.1,
+    760.8,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "3,812.00",
+   "image": "images/8309b4292d.png",
+   "box": [
+    924.0,
+    458.0,
+    997.0,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "15.00",
+   "image": "images/8309b4292d.png",
+   "box": [
+    950.1,
+    501.8,
+    997.0,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate2",
+   "status": "found",
+   "value": "1,469.00",
+   "image": "images/8309b4292d.png",
+   "box": [
+    924.0,
+    547.1,
+    997.0,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "446,004.00",
+   "image": "images/8309b4292d.png",
+   "box": [
+    1084.3,
+    458.0,
+    1178.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "1,140.00",
+   "image": "images/8309b4292d.png",
+   "box": [
+    1105.1,
+    501.8,
+    1178.1,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt2",
+   "status": "found",
+   "value": "155,714.00",
+   "image": "images/8309b4292d.png",
+   "box": [
+    1084.3,
+    547.1,
+    1178.1,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "602,858.00",
+   "image": "images/8309b4292d.png",
+   "box": [
+    1084.3,
+    606.5,
+    1178.1,
+    627.4
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note qty0 unreadable",
+  "delivery_note qty1 unreadable",
+  "delivery_note qty2 unreadable"
+ ]
+}

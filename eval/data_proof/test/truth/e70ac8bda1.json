@@ -1,0 +1,189 @@
+{
+ "case": "e70ac8bda1",
+ "image": "images/e70ac8bda1.png",
+ "pdf": "pdf/e70ac8bda1.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "job_card",
+ "design": "T1",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What did the technician write by hand?",
+   "value": "Noise gone after bearing change",
+   "present": true,
+   "boxes": [
+    [
+     65.6,
+     838.9,
+     354.7,
+     922.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician notes"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where did the customer sign?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     844,
+     853,
+     998,
+     886
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Customer signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B9-1386",
+   "present": true,
+   "boxes": [
+    [
+     109.8,
+     739.4,
+     154.1,
+     752.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "When was the item handed back?",
+   "value": "01-Jul-2026",
+   "present": true,
+   "boxes": [
+    [
+     138.6,
+     264.3,
+     237.6,
+     285.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Date Out"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     710.0,
+     229.9,
+     809.0,
+     250.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the unit cost of the drive belt?",
+   "value": "2,020.00",
+   "present": true,
+   "boxes": [
+    [
+     846.4,
+     472.1,
+     919.4,
+     493.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Drive belt",
+     "col": "Cost"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1105.1,
+     472.1,
+     1178.1,
+     493.0
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the value of the carbon brush pair line?",
+   "value": "840.00",
+   "present": true,
+   "boxes": [
+    [
+     1120.8,
+     561.2,
+     1178.1,
+     582.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Carbon brush pair",
+     "col": "Value"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1120.8,
+     515.8,
+     1178.1,
+     536.8
+    ],
+    [
+     862.1,
+     561.2,
+     919.4,
+     582.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  }
+ ]
+}

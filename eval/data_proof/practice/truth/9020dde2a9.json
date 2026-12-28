@@ -1,0 +1,220 @@
+{
+ "case": "9020dde2a9",
+ "image": "images/9020dde2a9.jpg",
+ "pdf": "pdf/9020dde2a9.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "test_report",
+ "design": "P1",
+ "page_to_image": [
+  [
+   0.9973721051445772,
+   0.010770263167873762,
+   75.2425463122338
+  ],
+  [
+   0.01512971968762347,
+   1.001117760673589,
+   82.83953885950174
+  ],
+  [
+   -2.520325366035416e-06,
+   8.346861003780016e-06,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the date of the report?",
+   "value": "08/04/2026",
+   "present": true,
+   "boxes": [
+    [
+     629.3,
+     355.5,
+     723.1,
+     377.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Report Date"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     248.1,
+     349.4,
+     341.7,
+     371.7
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the signature of the person who checked the report?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "signature"
+   ],
+   "empty_label": "Checked by"
+  },
+  {
+   "qid": "q3",
+   "ask": "What strength did Cube 2 reach?",
+   "value": "35.3",
+   "present": true,
+   "boxes": [
+    [
+     1016.9,
+     554.8,
+     1053.4,
+     576.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the mass of Cube 2?",
+   "value": "8.57",
+   "present": true,
+   "boxes": [
+    [
+     1211.4,
+     558.0,
+     1247.9,
+     579.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Mass kg"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "Where is the signature of the tester?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     548.3,
+     828.6,
+     762.2,
+     864.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Tested by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What observation was written by hand?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "handwritten"
+   ],
+   "empty_label": "Observation"
+  },
+  {
+   "qid": "q7",
+   "ask": "On what date were the cubes tested?",
+   "value": "08/04/2026",
+   "present": true,
+   "boxes": [
+    [
+     248.1,
+     349.4,
+     341.7,
+     371.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Tested On"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     629.3,
+     355.5,
+     723.1,
+     377.9
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q8",
+   "ask": "What strength did Cube 1 reach?",
+   "value": "32.9",
+   "present": true,
+   "boxes": [
+    [
+     1016.8,
+     509.7,
+     1053.3,
+     531.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 1",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

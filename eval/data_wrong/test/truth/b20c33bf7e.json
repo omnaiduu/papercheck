@@ -1,0 +1,369 @@
+{
+ "case": "b20c33bf7e",
+ "category": "good_poor",
+ "variant": "finger_margin",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/1ace40ab8a.jpg",
+  "images/fbc260ef84.jpg",
+  "images/abf93eeccd.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/1ace40ab8a.jpg",
+   "pdf": "pdf/1ace40ab8a.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/fbc260ef84.jpg",
+   "pdf": "pdf/fbc260ef84.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": "finger_margin",
+   "hidden": []
+  },
+  {
+   "image": "images/abf93eeccd.jpg",
+   "pdf": "pdf/abf93eeccd.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-74440",
+   "image": "images/abf93eeccd.jpg",
+   "box": [
+    211.1,
+    296.5,
+    291.0,
+    315.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Wrenfield Cable House",
+   "image": "images/abf93eeccd.jpg",
+   "box": [
+    110.1,
+    355.2,
+    319.5,
+    374.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Insulation Tape PVC Red",
+   "image": "images/abf93eeccd.jpg",
+   "box": [
+    221.1,
+    465.8,
+    450.9,
+    485.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Distribution Board 8 Way SPN",
+   "image": "images/abf93eeccd.jpg",
+   "box": [
+    220.2,
+    503.1,
+    500.1,
+    522.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "15",
+   "image": "images/abf93eeccd.jpg",
+   "box": [
+    797.9,
+    468.9,
+    818.0,
+    487.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "89",
+   "image": "images/abf93eeccd.jpg",
+   "box": [
+    797.5,
+    506.1,
+    817.7,
+    524.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "15.00",
+   "image": "images/abf93eeccd.jpg",
+   "box": [
+    1011.6,
+    470.0,
+    1061.4,
+    488.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "870.00",
+   "image": "images/abf93eeccd.jpg",
+   "box": [
+    1001.6,
+    507.2,
+    1061.2,
+    525.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-74440",
+   "image": "images/1ace40ab8a.jpg",
+   "box": [
+    210.1,
+    347.1,
+    289.0,
+    372.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Wrenfield Cable House",
+   "image": "images/1ace40ab8a.jpg",
+   "box": [
+    113.1,
+    171.5,
+    410.2,
+    225.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Insulation Tape PVC Red",
+   "image": "images/1ace40ab8a.jpg",
+   "box": [
+    263.7,
+    509.9,
+    491.4,
+    546.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Distribution Board 8 Way SPN",
+   "image": "images/1ace40ab8a.jpg",
+   "box": [
+    263.3,
+    545.4,
+    540.7,
+    585.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "15",
+   "image": "images/1ace40ab8a.jpg",
+   "box": [
+    1098.3,
+    460.6,
+    1119.6,
+    481.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "89",
+   "image": "images/1ace40ab8a.jpg",
+   "box": [
+    1097.1,
+    500.8,
+    1118.4,
+    522.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-74440",
+   "image": "images/fbc260ef84.jpg",
+   "box": [
+    229.7,
+    340.3,
+    307.5,
+    363.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Wrenfield Cable House",
+   "image": "images/fbc260ef84.jpg",
+   "box": [
+    137.5,
+    174.6,
+    428.1,
+    217.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Insulation Tape PVC Red",
+   "image": "images/fbc260ef84.jpg",
+   "box": [
+    238.8,
+    506.7,
+    462.5,
+    536.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Distribution Board 8 Way SPN",
+   "image": "images/fbc260ef84.jpg",
+   "box": [
+    237.8,
+    542.8,
+    510.4,
+    574.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "15",
+   "image": "images/fbc260ef84.jpg",
+   "box": [
+    805.1,
+    488.9,
+    825.5,
+    508.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "89",
+   "image": "images/fbc260ef84.jpg",
+   "box": [
+    804.1,
+    527.6,
+    824.5,
+    547.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "15.00",
+   "image": "images/fbc260ef84.jpg",
+   "box": [
+    1019.3,
+    476.9,
+    1069.9,
+    498.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "870.00",
+   "image": "images/fbc260ef84.jpg",
+   "box": [
+    1008.4,
+    515.9,
+    1069.0,
+    537.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "225.00",
+   "image": "images/fbc260ef84.jpg",
+   "box": [
+    1204.0,
+    467.3,
+    1265.2,
+    489.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "77,430.00",
+   "image": "images/fbc260ef84.jpg",
+   "box": [
+    1172.9,
+    506.5,
+    1264.3,
+    529.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "77,655.00",
+   "image": "images/fbc260ef84.jpg",
+   "box": [
+    1171.5,
+    564.3,
+    1262.9,
+    587.7
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

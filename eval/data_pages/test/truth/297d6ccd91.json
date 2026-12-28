@@ -1,0 +1,141 @@
+{
+ "case": "297d6ccd91",
+ "family": "82a7cbe72b",
+ "size": 10,
+ "version": "photo",
+ "design": "T3",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/b6899c0706.jpg",
+  "images/ab6f3d2c8e.jpg",
+  "images/f41d5e0c64.jpg",
+  "images/8ad27098ec.jpg",
+  "images/226130fb1c.jpg",
+  "images/2c325d0a39.jpg",
+  "images/46668d1f3d.jpg",
+  "images/5cf458c214.jpg",
+  "images/c2c92c56ec.jpg",
+  "images/95d38c4e30.jpg"
+ ],
+ "pdfs": [
+  "pdf/b6899c0706.pdf",
+  "pdf/ab6f3d2c8e.pdf",
+  "pdf/f41d5e0c64.pdf",
+  "pdf/8ad27098ec.pdf",
+  "pdf/226130fb1c.pdf",
+  "pdf/2c325d0a39.pdf",
+  "pdf/46668d1f3d.pdf",
+  "pdf/5cf458c214.pdf",
+  "pdf/c2c92c56ec.pdf",
+  "pdf/95d38c4e30.pdf"
+ ],
+ "image_sizes": [
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ],
+  [
+   1366,
+   1931
+  ]
+ ],
+ "total_pixels": 26377460,
+ "estimated_image_tokens": 25820,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "825,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per ream applies to A4 Copier Paper 80 GSM (500 sh) supplied on 16 Apr 2026?",
+   "answer": "308.00",
+   "present": true,
+   "pages": [
+    6
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-1611?",
+   "answer": "58",
+   "present": true,
+   "pages": [
+    6
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "112,922.00",
+   "present": true,
+   "pages": [
+    10
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of Staple Pins No.10 over all account sheets?",
+   "answer": "360",
+   "present": true,
+   "pages": [
+    1,
+    6,
+    10
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "pass",
+ "problem_kind": null,
+ "verdict_pages": [
+  1,
+  6,
+  10
+ ],
+ "billed": "112,922.00",
+ "expected": "112,922.00"
+}

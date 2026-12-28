@@ -1,0 +1,257 @@
+{
+ "case": "2b1e2bbe08",
+ "category": "blur_dark",
+ "variant": "delivery_note:smear",
+ "version": "photo",
+ "design": "T2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 1,
+ "images": [
+  "images/2c560e5fe8.jpg",
+  "images/893b54eeb3.jpg",
+  "images/f41e7a752b.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/2c560e5fe8.jpg",
+   "pdf": "pdf/2c560e5fe8.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/893b54eeb3.jpg",
+   "pdf": "pdf/893b54eeb3.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/f41e7a752b.jpg",
+   "pdf": "pdf/f41e7a752b.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "smear",
+   "hidden": [
+    "qty0"
+   ]
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-47612",
+   "image": "images/2c560e5fe8.jpg",
+   "box": [
+    226.9,
+    318.2,
+    311.3,
+    343.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ledgerfern Office Supply",
+   "image": "images/2c560e5fe8.jpg",
+   "box": [
+    123.7,
+    399.0,
+    335.6,
+    428.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Box File Foolscap Blue",
+   "image": "images/2c560e5fe8.jpg",
+   "box": [
+    255.7,
+    536.5,
+    449.6,
+    565.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "140",
+   "image": "images/2c560e5fe8.jpg",
+   "box": [
+    729.1,
+    550.6,
+    759.4,
+    574.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "98.00",
+   "image": "images/2c560e5fe8.jpg",
+   "box": [
+    955.3,
+    557.4,
+    1000.3,
+    581.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-47612",
+   "image": "images/f41e7a752b.jpg",
+   "box": [
+    201.8,
+    406.1,
+    287.9,
+    433.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ledgerfern Office Supply",
+   "image": "images/f41e7a752b.jpg",
+   "box": [
+    442.0,
+    156.4,
+    868.2,
+    216.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Box File Foolscap Blue",
+   "image": "images/f41e7a752b.jpg",
+   "box": [
+    288.1,
+    626.8,
+    485.4,
+    657.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/f41e7a752b.jpg",
+   "box": [
+    1004.3,
+    608.8,
+    1035.6,
+    633.6
+   ],
+   "true_value": "140"
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-47612",
+   "image": "images/893b54eeb3.jpg",
+   "box": [
+    223.0,
+    333.3,
+    311.0,
+    361.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ledgerfern Office Supply",
+   "image": "images/893b54eeb3.jpg",
+   "box": [
+    463.9,
+    98.5,
+    881.6,
+    160.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Box File Foolscap Blue",
+   "image": "images/893b54eeb3.jpg",
+   "box": [
+    258.8,
+    575.4,
+    458.3,
+    603.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "140",
+   "image": "images/893b54eeb3.jpg",
+   "box": [
+    740.7,
+    583.3,
+    771.4,
+    608.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "98.00",
+   "image": "images/893b54eeb3.jpg",
+   "box": [
+    966.3,
+    587.1,
+    1011.0,
+    612.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "13,720.00",
+   "image": "images/893b54eeb3.jpg",
+   "box": [
+    1125.2,
+    589.7,
+    1203.2,
+    615.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "13,720.00",
+   "image": "images/893b54eeb3.jpg",
+   "box": [
+    1125.6,
+    656.1,
+    1203.5,
+    681.3
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note qty0 unreadable"
+ ]
+}

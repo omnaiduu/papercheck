@@ -1,0 +1,145 @@
+{
+ "case": "981fbb3395",
+ "image": "images/981fbb3395.png",
+ "pdf": "pdf/981fbb3395.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "delivery_note",
+ "design": "T3",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "How many of Commercial Plywood 8x4 ft 12 mm were actually delivered?",
+   "value": "82",
+   "present": true,
+   "boxes": [
+    [
+     1106.1,
+     264.5,
+     1127.0,
+     283.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Commercial Plywood 8x4 ft 12 mm",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     958.3,
+     264.5,
+     979.2,
+     283.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "How many of Commercial Plywood 8x4 ft 12 mm were ordered?",
+   "value": "82",
+   "present": true,
+   "boxes": [
+    [
+     958.3,
+     264.5,
+     979.2,
+     283.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Commercial Plywood 8x4 ft 12 mm",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1106.1,
+     264.5,
+     1127.0,
+     283.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the expected payment due date?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "due",
+    "payment"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the form issue number in the small print?",
+   "value": "F70.3",
+   "present": true,
+   "boxes": [
+    [
+     411.7,
+     529.7,
+     444.5,
+     543.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Form issue"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "Where is the signature of the person who dispatched the goods?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     899,
+     642,
+     1144,
+     677
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Dispatched by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  }
+ ]
+}

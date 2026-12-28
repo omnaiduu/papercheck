@@ -1,0 +1,252 @@
+{
+ "case": "6850bb6c51",
+ "category": "good_poor",
+ "variant": "see_through",
+ "version": "photo",
+ "design": "T2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 1,
+ "images": [
+  "images/87ee386131.jpg",
+  "images/72e51fdb17.jpg",
+  "images/0810ce46a3.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/87ee386131.jpg",
+   "pdf": "pdf/87ee386131.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/72e51fdb17.jpg",
+   "pdf": "pdf/72e51fdb17.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "see_through",
+   "hidden": []
+  },
+  {
+   "image": "images/0810ce46a3.jpg",
+   "pdf": "pdf/0810ce46a3.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-88948",
+   "image": "images/0810ce46a3.jpg",
+   "box": [
+    210.3,
+    291.6,
+    303.7,
+    320.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Durnwell Materials Co",
+   "image": "images/0810ce46a3.jpg",
+   "box": [
+    94.9,
+    379.0,
+    305.6,
+    412.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "OPC 53 Grade Cement 50 kg",
+   "image": "images/0810ce46a3.jpg",
+   "box": [
+    229.0,
+    529.9,
+    491.6,
+    562.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "122",
+   "image": "images/0810ce46a3.jpg",
+   "box": [
+    775.0,
+    547.5,
+    806.9,
+    572.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "417.00",
+   "image": "images/0810ce46a3.jpg",
+   "box": [
+    993.9,
+    554.5,
+    1050.5,
+    579.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-88948",
+   "image": "images/72e51fdb17.jpg",
+   "box": [
+    233.1,
+    335.3,
+    325.2,
+    361.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Durnwell Materials Co",
+   "image": "images/72e51fdb17.jpg",
+   "box": [
+    508.8,
+    125.1,
+    892.7,
+    182.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "OPC 53 Grade Cement 50 kg",
+   "image": "images/72e51fdb17.jpg",
+   "box": [
+    304.6,
+    559.7,
+    563.1,
+    586.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "122",
+   "image": "images/72e51fdb17.jpg",
+   "box": [
+    1072.5,
+    570.4,
+    1103.1,
+    593.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-88948",
+   "image": "images/87ee386131.jpg",
+   "box": [
+    269.5,
+    367.3,
+    357.7,
+    392.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Durnwell Materials Co",
+   "image": "images/87ee386131.jpg",
+   "box": [
+    539.8,
+    151.3,
+    917.6,
+    204.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "OPC 53 Grade Cement 50 kg",
+   "image": "images/87ee386131.jpg",
+   "box": [
+    287.1,
+    589.9,
+    536.5,
+    615.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "122",
+   "image": "images/87ee386131.jpg",
+   "box": [
+    809.7,
+    595.2,
+    840.7,
+    618.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "417.00",
+   "image": "images/87ee386131.jpg",
+   "box": [
+    1023.5,
+    597.3,
+    1079.0,
+    620.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "50,874.00",
+   "image": "images/87ee386131.jpg",
+   "box": [
+    1176.5,
+    598.9,
+    1255.9,
+    622.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "50,874.00",
+   "image": "images/87ee386131.jpg",
+   "box": [
+    1175.7,
+    660.4,
+    1255.1,
+    683.4
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

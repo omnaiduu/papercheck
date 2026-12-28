@@ -1,0 +1,52 @@
+data_proof/practice: 20 truth files; 122 asked values, 12 absent; {'photo': 10, 'clean': 10}
+data_proof/test: 120 truth files; 739 asked values, 74 absent; {'photo': 60, 'clean': 60}
+data_pages/practice: 10 truth files; {'problem': 4, 'pass': 6}
+data_pages/test: 80 truth files; {'pass': 40, 'problem': 40}
+data_wrong/practice: 10 truth files; {'not sure': 8, 'problem': 1, 'pass': 1}
+data_wrong/test: 80 truth files; {'not sure': 47, 'pass': 27, 'problem': 6}
+PASS  set1 page: values, boxes, ink, absences: 140/140
+PASS  set2 case: answers, verdict, fact pages, tokens: 90/90
+PASS  set3 case: statuses from the pixels, values, boxes, verdict: 90/90
+PASS  neutral file names (10 random hex characters): 1/1
+PASS  files on disk match the truth: 6/6
+PASS  images carry no hidden text: 745/745
+PASS  no hint words on pages: 739/739
+PASS  PDF is one page with neutral title: 739/739
+PASS  no two image files identical: 1/1
+PASS  practice and test companies differ: 1/1
+PASS  practice and test numbers differ: 1/1
+PASS  practice and test page designs differ: 1/1
+PASS  set1: 120 test + 20 practice pages: 1/1
+PASS  set1: about 10% of asked values absent: 1/1
+PASS  set1: 4+ designs and 3+ kinds besides bills: 1/1
+PASS  set1: clean and photo pages: 1/1
+PASS  set1: no question asked twice on a page: 1/1
+PASS  set2: 80 test + 10 practice, equal sizes in test: 1/1
+PASS  set2: same questions at every size, pages only added: 23/23
+PASS  set2: half pass, half problem: 1/1
+PASS  set3: 80 test + 10 practice: 1/1
+PASS  set3: 25 poor-looking good cases, all answered pass: 1/1
+PASS  damaged truth is caught: set1 box shifted sideways by its width: 10/10
+PASS  damaged truth is caught: set1 box shifted down one line: 10/10
+PASS  damaged truth is caught: set1 value altered: 10/10
+PASS  damaged truth is caught: set1 present value marked absent: 10/10
+PASS  damaged truth is caught: set1 signature box shifted: 6/6
+PASS  damaged truth is caught: set2 verdict flipped: 6/6
+PASS  damaged truth is caught: set2 sum altered: 6/6
+PASS  damaged truth is caught: set2 fact page altered: 6/6
+PASS  damaged truth is caught: set3 verdict altered (covered): 3/3
+PASS  damaged truth is caught: set3 status altered (covered): 3/3
+PASS  damaged truth is caught: set3 verdict altered (good_poor): 3/3
+PASS  damaged truth is caught: set3 status altered (good_poor): 3/3
+PASS  damaged truth is caught: set3 verdict altered (cut_off): 3/3
+PASS  damaged truth is caught: set3 status altered (cut_off): 3/3
+PASS  damaged truth is caught: set3 verdict altered (blur_dark): 3/3
+PASS  damaged truth is caught: set3 status altered (blur_dark): 3/3
+PASS  damaged truth is caught: set3 verdict altered (sum_wrong): 3/3
+PASS  damaged truth is caught: set3 status altered (sum_wrong): 3/3
+PASS  damaged truth is caught: set3 verdict altered (mixed_deals): 3/3
+PASS  damaged truth is caught: set3 status altered (mixed_deals): 3/3
+PASS  damaged truth is caught: set3 verdict altered (contradiction): 3/3
+PASS  damaged truth is caught: set3 status altered (contradiction): 3/3
+PASS  damaged truth is caught: set3 box shifted: 6/6
+ALL CHECKS PASSED

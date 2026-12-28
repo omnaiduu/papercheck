@@ -1,0 +1,186 @@
+{
+ "case": "825a994019",
+ "image": "images/825a994019.jpg",
+ "pdf": "pdf/825a994019.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "delivery_note",
+ "design": "T2",
+ "page_to_image": [
+  [
+   1.0334483100472065,
+   -0.032687400520653144,
+   81.38536073640242
+  ],
+  [
+   -0.009832001854233854,
+   0.9433290446022607,
+   90.88608454551344
+  ],
+  [
+   3.51596716331996e-05,
+   -4.0181928533415704e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "How many of Brown Sugar 50 kg were ordered?",
+   "value": "63",
+   "present": true,
+   "boxes": [
+    [
+     917.2,
+     586.0,
+     938.3,
+     609.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Brown Sugar 50 kg",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1118.8,
+     579.9,
+     1139.7,
+     602.9
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the signature of the person who dispatched the goods?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     943.2,
+     904.9,
+     1100.6,
+     950.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Dispatched by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "How many of Brown Sugar 50 kg were actually delivered?",
+   "value": "63",
+   "present": true,
+   "boxes": [
+    [
+     1118.8,
+     579.9,
+     1139.7,
+     602.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Brown Sugar 50 kg",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     917.2,
+     586.0,
+     938.3,
+     609.2
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "On what date were the goods dispatched?",
+   "value": "02 July 2026",
+   "present": true,
+   "boxes": [
+    [
+     849.3,
+     291.2,
+     956.5,
+     315.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Dispatch Date"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     284.9,
+     345.7,
+     396.9,
+     370.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What quantity of Refined Groundnut Oil 15 L was ordered?",
+   "value": "72",
+   "present": true,
+   "boxes": [
+    [
+     917.6,
+     679.3,
+     938.8,
+     702.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Refined Groundnut Oil 15 L",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1120.0,
+     672.5,
+     1141.0,
+     695.7
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  }
+ ]
+}

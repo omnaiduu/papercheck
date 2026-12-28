@@ -1,0 +1,237 @@
+{
+ "case": "e517473778",
+ "category": "mixed_deals",
+ "variant": "delivery_note",
+ "version": "photo",
+ "design": "P2",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 1,
+ "images": [
+  "images/61a837c5c4.jpg",
+  "images/168123762d.jpg",
+  "images/70c59a5781.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/61a837c5c4.jpg",
+   "pdf": "pdf/61a837c5c4.pdf",
+   "type": "delivery_note",
+   "belongs": false,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/168123762d.jpg",
+   "pdf": "pdf/168123762d.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/70c59a5781.jpg",
+   "pdf": "pdf/70c59a5781.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-94866",
+   "image": "images/168123762d.jpg",
+   "box": [
+    725.5,
+    322.1,
+    812.5,
+    343.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Umberton Paint House",
+   "image": "images/168123762d.jpg",
+   "box": [
+    130.2,
+    407.1,
+    344.9,
+    432.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Paint Thinner 1 L",
+   "image": "images/168123762d.jpg",
+   "box": [
+    286.0,
+    530.6,
+    447.2,
+    552.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "128",
+   "image": "images/168123762d.jpg",
+   "box": [
+    717.4,
+    537.5,
+    750.8,
+    557.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "160.00",
+   "image": "images/168123762d.jpg",
+   "box": [
+    980.6,
+    541.6,
+    1039.3,
+    561.5
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-94866",
+   "image": "images/70c59a5781.jpg",
+   "box": [
+    628.0,
+    365.1,
+    715.2,
+    390.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Umberton Paint House",
+   "image": "images/70c59a5781.jpg",
+   "box": [
+    80.0,
+    157.9,
+    401.0,
+    212.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Paint Thinner 1 L",
+   "image": "images/70c59a5781.jpg",
+   "box": [
+    221.0,
+    574.1,
+    363.7,
+    599.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "128",
+   "image": "images/70c59a5781.jpg",
+   "box": [
+    618.1,
+    563.2,
+    650.8,
+    584.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "160.00",
+   "image": "images/70c59a5781.jpg",
+   "box": [
+    886.7,
+    551.8,
+    949.3,
+    574.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "20,480.00",
+   "image": "images/70c59a5781.jpg",
+   "box": [
+    1092.3,
+    542.8,
+    1186.5,
+    567.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "20,480.00",
+   "image": "images/70c59a5781.jpg",
+   "box": [
+    1092.1,
+    603.9,
+    1186.1,
+    628.0
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note order_no missing",
+  "delivery_note supplier missing",
+  "delivery_note desc0 missing",
+  "delivery_note qty0 missing"
+ ]
+}

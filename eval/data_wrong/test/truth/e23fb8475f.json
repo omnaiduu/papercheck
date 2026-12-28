@@ -1,0 +1,369 @@
+{
+ "case": "e23fb8475f",
+ "category": "good_poor",
+ "variant": "stain_elsewhere+see_through",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/8ec8fd80c1.jpg",
+  "images/ef07020d4b.jpg",
+  "images/8aace79f65.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/8ec8fd80c1.jpg",
+   "pdf": "pdf/8ec8fd80c1.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/ef07020d4b.jpg",
+   "pdf": "pdf/ef07020d4b.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": "stain_elsewhere",
+   "hidden": []
+  },
+  {
+   "image": "images/8aace79f65.jpg",
+   "pdf": "pdf/8aace79f65.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": "see_through",
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-62342",
+   "image": "images/ef07020d4b.jpg",
+   "box": [
+    203.7,
+    282.3,
+    282.1,
+    305.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/ef07020d4b.jpg",
+   "box": [
+    105.0,
+    341.1,
+    329.5,
+    371.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "MCB SP 32A C-Curve",
+   "image": "images/ef07020d4b.jpg",
+   "box": [
+    211.4,
+    452.1,
+    388.3,
+    479.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Modular Socket 6A 3-pin White",
+   "image": "images/ef07020d4b.jpg",
+   "box": [
+    210.4,
+    485.7,
+    496.4,
+    517.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "36",
+   "image": "images/ef07020d4b.jpg",
+   "box": [
+    794.2,
+    431.6,
+    814.8,
+    451.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "164",
+   "image": "images/ef07020d4b.jpg",
+   "box": [
+    783.6,
+    470.8,
+    814.2,
+    491.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "193.00",
+   "image": "images/ef07020d4b.jpg",
+   "box": [
+    998.8,
+    419.7,
+    1060.6,
+    441.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "98.00",
+   "image": "images/ef07020d4b.jpg",
+   "box": [
+    1008.6,
+    459.2,
+    1060.1,
+    480.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-62342",
+   "image": "images/8aace79f65.jpg",
+   "box": [
+    236.6,
+    327.1,
+    312.9,
+    346.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/8aace79f65.jpg",
+   "box": [
+    140.8,
+    161.7,
+    455.8,
+    190.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "MCB SP 32A C-Curve",
+   "image": "images/8aace79f65.jpg",
+   "box": [
+    287.5,
+    506.1,
+    459.0,
+    525.8
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Modular Socket 6A 3-pin White",
+   "image": "images/8aace79f65.jpg",
+   "box": [
+    287.5,
+    545.1,
+    563.9,
+    565.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "36",
+   "image": "images/8aace79f65.jpg",
+   "box": [
+    1090.6,
+    508.9,
+    1110.5,
+    528.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "164",
+   "image": "images/8aace79f65.jpg",
+   "box": [
+    1080.0,
+    548.5,
+    1109.7,
+    567.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-62342",
+   "image": "images/8ec8fd80c1.jpg",
+   "box": [
+    204.3,
+    280.3,
+    281.5,
+    303.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Lodestar Power Supplies",
+   "image": "images/8ec8fd80c1.jpg",
+   "box": [
+    105.0,
+    104.1,
+    421.8,
+    145.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "MCB SP 32A C-Curve",
+   "image": "images/8ec8fd80c1.jpg",
+   "box": [
+    219.5,
+    461.6,
+    392.2,
+    488.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Modular Socket 6A 3-pin White",
+   "image": "images/8ec8fd80c1.jpg",
+   "box": [
+    220.2,
+    497.7,
+    497.8,
+    529.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "36",
+   "image": "images/8ec8fd80c1.jpg",
+   "box": [
+    779.8,
+    444.2,
+    799.0,
+    464.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "164",
+   "image": "images/8ec8fd80c1.jpg",
+   "box": [
+    770.8,
+    484.7,
+    799.4,
+    505.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "193.00",
+   "image": "images/8ec8fd80c1.jpg",
+   "box": [
+    970.7,
+    434.5,
+    1027.6,
+    456.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "98.00",
+   "image": "images/8ec8fd80c1.jpg",
+   "box": [
+    980.4,
+    474.9,
+    1027.9,
+    496.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "6,948.00",
+   "image": "images/8ec8fd80c1.jpg",
+   "box": [
+    1132.1,
+    426.8,
+    1207.7,
+    449.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "16,072.00",
+   "image": "images/8ec8fd80c1.jpg",
+   "box": [
+    1122.9,
+    467.2,
+    1207.8,
+    490.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "23,020.00",
+   "image": "images/8ec8fd80c1.jpg",
+   "box": [
+    1123.2,
+    526.8,
+    1208.0,
+    550.1
+   ]
+  }
+ ],
+ "verdict": "pass",
+ "reasons": []
+}

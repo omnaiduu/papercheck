@@ -1,0 +1,178 @@
+{
+ "case": "08a6f84925",
+ "image": "images/08a6f84925.jpg",
+ "pdf": "pdf/08a6f84925.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "invoice",
+ "design": "T1",
+ "page_to_image": [
+  [
+   0.9530141783225058,
+   -0.00250310833978257,
+   75.1044537803982
+  ],
+  [
+   0.0019216220981159693,
+   0.9961291759655718,
+   79.41187574134062
+  ],
+  [
+   -2.554941898914854e-05,
+   -5.474207240706146e-06,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the print batch code in the small print?",
+   "value": "PB-7843",
+   "present": true,
+   "boxes": [
+    [
+     184.5,
+     1034.7,
+     228.6,
+     1049.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Print batch"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What quantity of Moong Dal is billed?",
+   "value": "46",
+   "present": true,
+   "boxes": [
+    [
+     740.7,
+     581.3,
+     761.4,
+     603.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Moong Dal",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     740.7,
+     627.7,
+     761.5,
+     649.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the total amount to be paid, including tax?",
+   "value": "258,627.68",
+   "present": true,
+   "boxes": [
+    [
+     1143.1,
+     909.4,
+     1238.7,
+     933.5
+    ],
+    [
+     545.2,
+     1003.9,
+     637.7,
+     1027.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Grand Total"
+    },
+    {
+     "type": "label",
+     "label": "Amount enclosed for"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "two_right_places"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the line amount for Refined Groundnut Oil 15 L?",
+   "value": "27,544.00",
+   "present": true,
+   "boxes": [
+    [
+     1153.2,
+     772.4,
+     1238.1,
+     795.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Refined Groundnut Oil 15 L",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What quantity of Refined Flour (Maida) 10 kg is billed?",
+   "value": "46",
+   "present": true,
+   "boxes": [
+    [
+     740.7,
+     627.7,
+     761.5,
+     649.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Refined Flour (Maida) 10 kg",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     740.7,
+     581.3,
+     761.4,
+     603.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  }
+ ]
+}

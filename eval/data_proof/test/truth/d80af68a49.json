@@ -1,0 +1,136 @@
+{
+ "case": "d80af68a49",
+ "image": "images/d80af68a49.png",
+ "pdf": "pdf/d80af68a49.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "delivery_note",
+ "design": "T1",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the expected payment due date?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "due",
+    "payment"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the form issue number in the small print?",
+   "value": "F12.2",
+   "present": true,
+   "boxes": [
+    [
+     117.6,
+     806.6,
+     147.6,
+     819.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Form issue"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "How many of Whiteboard Marker Black (box of 10) were actually delivered?",
+   "value": "87",
+   "present": true,
+   "boxes": [
+    [
+     1048.6,
+     490.8,
+     1069.4,
+     511.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Whiteboard Marker Black (box of 10)",
+     "col": "Delivered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     866.3,
+     490.8,
+     887.1,
+     511.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What quantity of Brown Envelope A4 (pack of 50) was ordered?",
+   "value": "12",
+   "present": true,
+   "boxes": [
+    [
+     866.3,
+     712.7,
+     887.1,
+     733.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Brown Envelope A4 (pack of 50)",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What does the handwritten remark say?",
+   "value": "Count checked twice, all fine",
+   "present": true,
+   "boxes": [
+    [
+     65.6,
+     906.1,
+     393.8,
+     949.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Remarks"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  }
+ ]
+}

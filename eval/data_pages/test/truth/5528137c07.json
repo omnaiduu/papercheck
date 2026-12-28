@@ -1,0 +1,99 @@
+{
+ "case": "5528137c07",
+ "family": "280d36b252",
+ "size": 3,
+ "version": "clean",
+ "design": "T1",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/91c108f66c.png",
+  "images/29d5405bbb.png",
+  "images/917a2536d0.png"
+ ],
+ "pdfs": [
+  "pdf/91c108f66c.pdf",
+  "pdf/29d5405bbb.pdf",
+  "pdf/917a2536d0.pdf"
+ ],
+ "image_sizes": [
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ]
+ ],
+ "total_pixels": 6542856,
+ "estimated_image_tokens": 6441,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "300,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per pkt applies to Full Cream Milk Powder 1 kg supplied on 19 May 2026?",
+   "answer": "493.00",
+   "present": true,
+   "pages": [
+    2
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-4943?",
+   "answer": "83",
+   "present": true,
+   "pages": [
+    2
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "355,694.00",
+   "present": true,
+   "pages": [
+    3
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of Rock Salt 1 kg over all account sheets?",
+   "answer": "373",
+   "present": true,
+   "pages": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "pass",
+ "problem_kind": null,
+ "verdict_pages": [
+  1,
+  2,
+  3
+ ],
+ "billed": "355,694.00",
+ "expected": "355,694.00"
+}

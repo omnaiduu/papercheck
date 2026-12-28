@@ -1,0 +1,117 @@
+{
+ "case": "ab309abc94",
+ "family": "9ea81fc754",
+ "size": 6,
+ "version": "clean",
+ "design": "T1",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/ab123e10b7.png",
+  "images/39d159ad82.png",
+  "images/b62fb0b07b.png",
+  "images/9859dd1b4f.png",
+  "images/76cca2e62f.png",
+  "images/2754625f53.png"
+ ],
+ "pdfs": [
+  "pdf/ab123e10b7.pdf",
+  "pdf/39d159ad82.pdf",
+  "pdf/b62fb0b07b.pdf",
+  "pdf/9859dd1b4f.pdf",
+  "pdf/76cca2e62f.pdf",
+  "pdf/2754625f53.pdf"
+ ],
+ "image_sizes": [
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ]
+ ],
+ "total_pixels": 13085712,
+ "estimated_image_tokens": 12882,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "500,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per bag applies to Tile Adhesive Grey 20 kg supplied on 25 Sep 2026?",
+   "answer": "442.00",
+   "present": true,
+   "pages": [
+    4
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-6119?",
+   "answer": "54",
+   "present": true,
+   "pages": [
+    4
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "642,594.00",
+   "present": true,
+   "pages": [
+    6
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of TMT Steel Bar Fe500 16 mm x 12 m over all account sheets?",
+   "answer": "363",
+   "present": true,
+   "pages": [
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "pass",
+ "problem_kind": null,
+ "verdict_pages": [
+  1,
+  4,
+  6
+ ],
+ "billed": "642,594.00",
+ "expected": "642,594.00"
+}

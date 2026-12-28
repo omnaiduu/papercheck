@@ -1,0 +1,168 @@
+{
+ "case": "50b1e6340b",
+ "image": "images/50b1e6340b.png",
+ "pdf": "pdf/50b1e6340b.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "delivery_note",
+ "design": "T2",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What does the handwritten remark say?",
+   "value": "One bundle wet, kept aside",
+   "present": true,
+   "boxes": [
+    [
+     82.8,
+     952.9,
+     388.1,
+     996.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Remarks"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What quantity of Insulation Tape PVC Red was ordered?",
+   "value": "57",
+   "present": true,
+   "boxes": [
+    [
+     882.8,
+     731.2,
+     903.9,
+     754.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Insulation Tape PVC Red",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1055.1,
+     731.2,
+     1076.2,
+     754.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "How many of Modular Socket 6A 3-pin White were ordered?",
+   "value": "19",
+   "present": true,
+   "boxes": [
+    [
+     882.8,
+     539.0,
+     903.9,
+     562.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Modular Socket 6A 3-pin White",
+     "col": "Ordered"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1055.1,
+     539.0,
+     1076.2,
+     562.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "ordered_vs_delivered",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the signature of the person who dispatched the goods?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     857,
+     966,
+     1029,
+     1013
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Dispatched by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the form issue number in the small print?",
+   "value": "F75.2",
+   "present": true,
+   "boxes": [
+    [
+     114.2,
+     845.8,
+     141.2,
+     858.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Form issue"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the driver's phone number?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "phone",
+    "mobile"
+   ]
+  }
+ ]
+}

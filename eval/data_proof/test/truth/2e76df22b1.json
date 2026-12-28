@@ -1,0 +1,191 @@
+{
+ "case": "2e76df22b1",
+ "image": "images/2e76df22b1.png",
+ "pdf": "pdf/2e76df22b1.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "leave_form",
+ "design": "T1",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the casual leave balance?",
+   "value": "13",
+   "present": true,
+   "boxes": [
+    [
+     1157.3,
+     461.2,
+     1178.1,
+     482.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Casual",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1157.3,
+     550.2,
+     1178.1,
+     571.2
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the applicant's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     454,
+     757,
+     621,
+     790
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Applicant signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the register slot code in the small print?",
+   "value": "RS-923/4",
+   "present": true,
+   "boxes": [
+    [
+     124.8,
+     642.5,
+     174.3,
+     655.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Register slot"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What phone number can the applicant be reached on?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "phone",
+    "mobile"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the last day of leave?",
+   "value": "04-May-2026",
+   "present": true,
+   "boxes": [
+    [
+     139.3,
+     331.5,
+     249.8,
+     352.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Leave To"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the earned leave balance?",
+   "value": "13",
+   "present": true,
+   "boxes": [
+    [
+     1157.3,
+     550.2,
+     1178.1,
+     571.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Balance"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1157.3,
+     461.2,
+     1178.1,
+     482.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "Where is the approver's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     844,
+     762,
+     1084,
+     792
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Approved by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  }
+ ]
+}

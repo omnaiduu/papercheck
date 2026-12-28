@@ -1,0 +1,194 @@
+{
+ "case": "850f914955",
+ "image": "images/850f914955.png",
+ "pdf": "pdf/850f914955.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "job_card",
+ "design": "T4",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the serial number of the item?",
+   "value": "RM144874",
+   "present": true,
+   "boxes": [
+    [
+     739.9,
+     241.0,
+     818.9,
+     260.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Serial No"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "Where did the customer sign?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     846,
+     756,
+     1037,
+     789
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Customer signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "Where is the technician's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     452,
+     763,
+     678,
+     790
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the value of the capacitor line?",
+   "value": "3,120.00",
+   "present": true,
+   "boxes": [
+    [
+     1105.3,
+     480.1,
+     1184.4,
+     499.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Capacitor",
+     "col": "Value"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What advance was paid?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "advance"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B6-1724",
+   "present": true,
+   "boxes": [
+    [
+     124.5,
+     643.8,
+     173.9,
+     657.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "How many of the carbon brush pair were used?",
+   "value": "1",
+   "present": true,
+   "boxes": [
+    [
+     653.6,
+     361.3,
+     663.5,
+     380.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Carbon brush pair",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     214.8,
+     241.0,
+     224.7,
+     260.1
+    ],
+    [
+     653.6,
+     400.4,
+     663.5,
+     419.5
+    ],
+    [
+     653.6,
+     439.5,
+     663.5,
+     458.6
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  }
+ ]
+}

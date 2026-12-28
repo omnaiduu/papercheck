@@ -1,0 +1,158 @@
+{
+ "case": "640f3348f2",
+ "image": "images/640f3348f2.png",
+ "pdf": "pdf/640f3348f2.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "job_card",
+ "design": "T1",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "Where did the customer sign?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     844,
+     853,
+     1020,
+     886
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Customer signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the unit cost of the drive belt?",
+   "value": "660.00",
+   "present": true,
+   "boxes": [
+    [
+     836.3,
+     472.1,
+     893.6,
+     493.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Drive belt",
+     "col": "Cost"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1120.8,
+     472.1,
+     1178.1,
+     493.0
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What advance was paid?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "advance"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B6-9777",
+   "present": true,
+   "boxes": [
+    [
+     109.8,
+     739.4,
+     154.1,
+     752.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What did the technician write by hand?",
+   "value": "Call customer again on 27th",
+   "present": true,
+   "boxes": [
+    [
+     65.6,
+     838.9,
+     397.1,
+     882.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician notes"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the value of the control board line?",
+   "value": "4,500.00",
+   "present": true,
+   "boxes": [
+    [
+     1105.1,
+     561.2,
+     1178.1,
+     582.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Control board",
+     "col": "Value"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

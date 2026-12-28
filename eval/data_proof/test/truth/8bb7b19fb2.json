@@ -1,0 +1,159 @@
+{
+ "case": "8bb7b19fb2",
+ "image": "images/8bb7b19fb2.jpg",
+ "pdf": "pdf/8bb7b19fb2.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "leave_form",
+ "design": "T2",
+ "page_to_image": [
+  [
+   0.9809949205443003,
+   0.011859719441641025,
+   65.24134308736362
+  ],
+  [
+   0.04414514393010542,
+   0.9817895199089614,
+   57.114758157400594
+  ],
+  [
+   1.2934000721520288e-05,
+   -1.3935477566157003e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "How many days of earned leave is the applicant entitled to?",
+   "value": "12",
+   "present": true,
+   "boxes": [
+    [
+     738.5,
+     692.8,
+     759.5,
+     716.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Earned",
+     "col": "Entitled"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     797.9,
+     400.9,
+     818.8,
+     424.7
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the register slot code in the small print?",
+   "value": "RS-210/4",
+   "present": true,
+   "boxes": [
+    [
+     194.5,
+     772.0,
+     238.9,
+     786.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Register slot"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What reason for leave is written by hand?",
+   "value": "House shifting to new flat",
+   "present": true,
+   "boxes": [
+    [
+     157.9,
+     879.7,
+     458.3,
+     933.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Reason"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "How many days of sick leave have been used?",
+   "value": "2",
+   "present": true,
+   "boxes": [
+    [
+     937.4,
+     652.2,
+     948.2,
+     675.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Sick",
+     "col": "Used"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "Where is the applicant's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     538.3,
+     907.6,
+     745.3,
+     950.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Applicant signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  }
+ ]
+}

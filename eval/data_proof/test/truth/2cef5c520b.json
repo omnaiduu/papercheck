@@ -1,0 +1,206 @@
+{
+ "case": "2cef5c520b",
+ "image": "images/2cef5c520b.png",
+ "pdf": "pdf/2cef5c520b.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "job_card",
+ "design": "T3",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the value of the capacitor line?",
+   "value": "6,540.00",
+   "present": true,
+   "boxes": [
+    [
+     1133.2,
+     347.3,
+     1206.2,
+     366.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Capacitor",
+     "col": "Value"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "How many of the carbon brush pair were used?",
+   "value": "3",
+   "present": true,
+   "boxes": [
+    [
+     804.3,
+     170.7,
+     814.7,
+     189.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Carbon brush pair",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     804.3,
+     347.3,
+     814.7,
+     366.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What did the technician write by hand?",
+   "value": "Call customer again on 26th",
+   "present": true,
+   "boxes": [
+    [
+     365.6,
+     618.6,
+     533.3,
+     700.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician notes"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B5-1691",
+   "present": true,
+   "boxes": [
+    [
+     404.1,
+     517.2,
+     453.6,
+     530.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "Who is the customer?",
+   "value": "Imran Stavely",
+   "present": true,
+   "boxes": [
+    [
+     23.4,
+     405.9,
+     143.1,
+     425.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Customer"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the job card number?",
+   "value": "JC-18938",
+   "present": true,
+   "boxes": [
+    [
+     23.4,
+     205.9,
+     101.4,
+     225.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Job Card No"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "What is the unit cost of the inlet valve?",
+   "value": "120.00",
+   "present": true,
+   "boxes": [
+    [
+     953.1,
+     214.5,
+     1010.5,
+     233.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Inlet valve",
+     "col": "Cost"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q8",
+   "ask": "Where did the customer sign?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "signature"
+   ],
+   "empty_label": "Customer signature"
+  }
+ ]
+}

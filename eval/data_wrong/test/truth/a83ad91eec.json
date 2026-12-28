@@ -1,0 +1,455 @@
+{
+ "case": "a83ad91eec",
+ "category": "mixed_deals",
+ "variant": "delivery_note",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 3,
+ "images": [
+  "images/e815ff0ad6.jpg",
+  "images/831f77abd7.jpg",
+  "images/fcb49b86fc.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/e815ff0ad6.jpg",
+   "pdf": "pdf/e815ff0ad6.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/831f77abd7.jpg",
+   "pdf": "pdf/831f77abd7.pdf",
+   "type": "delivery_note",
+   "belongs": false,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/fcb49b86fc.jpg",
+   "pdf": "pdf/fcb49b86fc.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-66304",
+   "image": "images/fcb49b86fc.jpg",
+   "box": [
+    211.0,
+    235.7,
+    297.4,
+    262.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ottersby Provisions",
+   "image": "images/fcb49b86fc.jpg",
+   "box": [
+    103.4,
+    293.0,
+    309.1,
+    329.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Rock Salt 1 kg",
+   "image": "images/fcb49b86fc.jpg",
+   "box": [
+    235.1,
+    424.1,
+    384.5,
+    454.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "White Sugar S-30 50 kg",
+   "image": "images/fcb49b86fc.jpg",
+   "box": [
+    235.9,
+    464.9,
+    468.8,
+    500.4
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc2",
+   "status": "found",
+   "value": "Whole Wheat Flour 10 kg",
+   "image": "images/fcb49b86fc.jpg",
+   "box": [
+    236.6,
+    505.4,
+    479.7,
+    541.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "69",
+   "image": "images/fcb49b86fc.jpg",
+   "box": [
+    770.9,
+    462.1,
+    791.1,
+    482.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "39",
+   "image": "images/fcb49b86fc.jpg",
+   "box": [
+    771.0,
+    501.5,
+    791.2,
+    522.1
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty2",
+   "status": "found",
+   "value": "63",
+   "image": "images/fcb49b86fc.jpg",
+   "box": [
+    771.2,
+    540.7,
+    791.4,
+    561.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "49.00",
+   "image": "images/fcb49b86fc.jpg",
+   "box": [
+    1032.1,
+    480.6,
+    1080.7,
+    502.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "2,032.00",
+   "image": "images/fcb49b86fc.jpg",
+   "box": [
+    1002.7,
+    517.4,
+    1080.6,
+    541.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate2",
+   "status": "found",
+   "value": "368.00",
+   "image": "images/fcb49b86fc.jpg",
+   "box": [
+    1022.2,
+    557.3,
+    1080.3,
+    579.9
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-66304",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    218.8,
+    268.7,
+    297.9,
+    289.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ottersby Provisions",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    118.3,
+    97.3,
+    386.1,
+    126.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Rock Salt 1 kg",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    239.8,
+    455.9,
+    378.2,
+    476.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "White Sugar S-30 50 kg",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    240.3,
+    496.9,
+    457.6,
+    517.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc2",
+   "status": "found",
+   "value": "Whole Wheat Flour 10 kg",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    240.8,
+    539.6,
+    468.0,
+    560.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "69",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    748.2,
+    454.6,
+    768.2,
+    474.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "39",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    748.7,
+    495.8,
+    768.8,
+    515.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty2",
+   "status": "found",
+   "value": "63",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    749.3,
+    538.5,
+    769.3,
+    558.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "49.00",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    1008.4,
+    453.6,
+    1058.0,
+    473.9
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "2,032.00",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    979.4,
+    494.7,
+    1058.6,
+    515.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate2",
+   "status": "found",
+   "value": "368.00",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    999.7,
+    537.5,
+    1059.1,
+    557.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "3,381.00",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    1178.6,
+    452.9,
+    1257.8,
+    473.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "79,248.00",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    1169.5,
+    494.0,
+    1258.4,
+    514.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt2",
+   "status": "found",
+   "value": "23,184.00",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    1170.1,
+    536.8,
+    1259.1,
+    557.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "105,813.00",
+   "image": "images/e815ff0ad6.jpg",
+   "box": [
+    1161.1,
+    596.1,
+    1260.0,
+    616.6
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note order_no missing",
+  "delivery_note supplier missing",
+  "delivery_note desc0 missing",
+  "delivery_note desc1 missing",
+  "delivery_note desc2 missing",
+  "delivery_note qty0 missing",
+  "delivery_note qty1 missing",
+  "delivery_note qty2 missing"
+ ]
+}

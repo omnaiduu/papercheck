@@ -1,0 +1,183 @@
+{
+ "case": "d6686beb48",
+ "image": "images/d6686beb48.jpg",
+ "pdf": "pdf/d6686beb48.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "job_card",
+ "design": "T3",
+ "page_to_image": [
+  [
+   0.9134489042456572,
+   0.008885322808586822,
+   47.952245798165904
+  ],
+  [
+   -0.09648472417269212,
+   0.9540026215063879,
+   150.08915388378466
+  ],
+  [
+   -6.892239549276617e-05,
+   -1.1949973891744732e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "How many of the drive belt were used?",
+   "value": "2",
+   "present": true,
+   "boxes": [
+    [
+     790.2,
+     252.2,
+     801.2,
+     272.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Drive belt",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     791.9,
+     341.0,
+     802.9,
+     361.2
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the customer's email address?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "email",
+    "@"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the value of the bearing set line?",
+   "value": "700.00",
+   "present": true,
+   "boxes": [
+    [
+     1200.4,
+     399.9,
+     1263.6,
+     424.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Bearing set",
+     "col": "Value"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     969.3,
+     416.0,
+     1030.4,
+     439.8
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B4-2965",
+   "present": true,
+   "boxes": [
+    [
+     436.5,
+     623.1,
+     485.3,
+     639.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What did the technician write by hand?",
+   "value": "Noise gone after bearing change",
+   "present": true,
+   "boxes": [
+    [
+     400.8,
+     748.0,
+     522.5,
+     913.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician notes"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "Where did the customer sign?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     941.2,
+     711.3,
+     1083.1,
+     745.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Customer signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  }
+ ]
+}

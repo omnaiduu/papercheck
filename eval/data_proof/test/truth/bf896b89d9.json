@@ -1,0 +1,240 @@
+{
+ "case": "bf896b89d9",
+ "image": "images/bf896b89d9.jpg",
+ "pdf": "pdf/bf896b89d9.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "invoice",
+ "design": "T3",
+ "page_to_image": [
+  [
+   0.9498678427679946,
+   -0.03894111107268709,
+   92.09357538596637
+  ],
+  [
+   0.03332767013189293,
+   0.9263036975613369,
+   26.643593658693348
+  ],
+  [
+   -2.434900585869814e-05,
+   -4.413384253186521e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the print batch code in the small print?",
+   "value": "PB-8862",
+   "present": true,
+   "boxes": [
+    [
+     475.3,
+     726.1,
+     524.9,
+     742.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Print batch"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What quantity of Staple Pins 24/6 is billed?",
+   "value": "31",
+   "present": true,
+   "boxes": [
+    [
+     941.7,
+     311.0,
+     962.8,
+     330.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Staple Pins 24/6",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     941.9,
+     353.5,
+     962.9,
+     373.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the total amount to be paid, including tax?",
+   "value": "30,671.74",
+   "present": true,
+   "boxes": [
+    [
+     1191.9,
+     621.4,
+     1282.8,
+     646.0
+    ],
+    [
+     856.1,
+     708.0,
+     945.7,
+     732.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Grand Total"
+    },
+    {
+     "type": "label",
+     "label": "Amount enclosed for"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "two_right_places"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "On what date was the invoice issued?",
+   "value": "Jul 21, 2026",
+   "present": true,
+   "boxes": [
+    [
+     104.3,
+     284.0,
+     204.4,
+     307.3
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Invoice Date"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "Where is the authorised signatory's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     878.7,
+     863.4,
+     1117.1,
+     907.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Authorised signatory"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the line amount for Brown Envelope A5 (pack of 50)?",
+   "value": "5,900.00",
+   "present": true,
+   "boxes": [
+    [
+     1208.2,
+     496.3,
+     1283.7,
+     518.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Brown Envelope A5 (pack of 50)",
+     "col": "Amount"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "What quantity of Ball Pen Black (box of 20) is billed?",
+   "value": "31",
+   "present": true,
+   "boxes": [
+    [
+     941.9,
+     353.5,
+     962.9,
+     373.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Ball Pen Black (box of 20)",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     941.7,
+     311.0,
+     962.8,
+     330.4
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q8",
+   "ask": "What does the handwritten office note say?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "handwritten"
+   ],
+   "empty_label": "Office note"
+  }
+ ]
+}

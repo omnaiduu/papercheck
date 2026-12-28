@@ -1,0 +1,117 @@
+{
+ "case": "b225dc36c9",
+ "family": "687d274962",
+ "size": 6,
+ "version": "clean",
+ "design": "T1",
+ "rule": "This is one supply account. Check that the total billed on the last account sheet equals the sum, over every row on every account sheet, of quantity times the rate that applied on that row's date. The rate on account sheet 1 applies until the effective date of a rate amendment; from that date the newest amendment counts. Quotations and other papers do not change the rate. Answer pass if the billed total is right, problem if it is not. Pages are numbered from 1 in the order the images are given; 'account sheet 1, 2, 3' means the number printed on the sheet, not the page number.",
+ "images": [
+  "images/096cc6ddd2.png",
+  "images/11e0afe513.png",
+  "images/d94f589329.png",
+  "images/e13872df6b.png",
+  "images/9830b80188.png",
+  "images/e05ac847c0.png"
+ ],
+ "pdfs": [
+  "pdf/096cc6ddd2.pdf",
+  "pdf/11e0afe513.pdf",
+  "pdf/d94f589329.pdf",
+  "pdf/e13872df6b.pdf",
+  "pdf/9830b80188.pdf",
+  "pdf/e05ac847c0.pdf"
+ ],
+ "image_sizes": [
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ],
+  [
+   1242,
+   1756
+  ]
+ ],
+ "total_pixels": 13085712,
+ "estimated_image_tokens": 12882,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the credit limit agreed for this account?",
+   "answer": "325,000.00",
+   "present": true,
+   "pages": [
+    1
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What rate per pkt applies to Brown Envelope A4 (pack of 50) supplied on 30 Apr 2026?",
+   "answer": "156.00",
+   "present": true,
+   "pages": [
+    4
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity is entered against slip DS-5033?",
+   "answer": "60",
+   "present": true,
+   "pages": [
+    4
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What total is billed for the account?",
+   "answer": "95,965.00",
+   "present": true,
+   "pages": [
+    6
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the total quantity of Ball Pen Blue (box of 20) over all account sheets?",
+   "answer": "266",
+   "present": true,
+   "pages": [
+    1,
+    4,
+    6
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What late payment penalty rate is agreed?",
+   "answer": null,
+   "present": false,
+   "pages": []
+  }
+ ],
+ "verdict": "pass",
+ "problem_kind": null,
+ "verdict_pages": [
+  1,
+  4,
+  6
+ ],
+ "billed": "95,965.00",
+ "expected": "95,965.00"
+}

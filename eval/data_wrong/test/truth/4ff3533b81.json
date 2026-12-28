@@ -1,0 +1,382 @@
+{
+ "case": "4ff3533b81",
+ "category": "covered",
+ "variant": "order:finger",
+ "version": "photo",
+ "design": "T4",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/c5a41573ca.jpg",
+  "images/e3424836d1.jpg",
+  "images/57cdbd6cf5.jpg"
+ ],
+ "papers": [
+  {
+   "image": "images/c5a41573ca.jpg",
+   "pdf": "pdf/c5a41573ca.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": "finger",
+   "hidden": [
+    "amt0",
+    "amt1",
+    "qty0",
+    "rate0",
+    "rate1"
+   ]
+  },
+  {
+   "image": "images/e3424836d1.jpg",
+   "pdf": "pdf/e3424836d1.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/57cdbd6cf5.jpg",
+   "pdf": "pdf/57cdbd6cf5.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-77404",
+   "image": "images/c5a41573ca.jpg",
+   "box": [
+    179.1,
+    282.7,
+    258.9,
+    302.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ottersby Provisions",
+   "image": "images/c5a41573ca.jpg",
+   "box": [
+    79.0,
+    344.6,
+    268.1,
+    365.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "White Pepper Powder",
+   "image": "images/c5a41573ca.jpg",
+   "box": [
+    189.7,
+    461.2,
+    379.3,
+    481.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Refined Sunflower Oil 15 L",
+   "image": "images/c5a41573ca.jpg",
+   "box": [
+    189.2,
+    500.4,
+    449.0,
+    521.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c5a41573ca.jpg",
+   "box": [
+    724.9,
+    465.5,
+    745.2,
+    485.0
+   ],
+   "true_value": "58"
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "57",
+   "image": "images/c5a41573ca.jpg",
+   "box": [
+    724.5,
+    505.0,
+    744.9,
+    524.5
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c5a41573ca.jpg",
+   "box": [
+    963.7,
+    467.5,
+    1024.7,
+    487.3
+   ],
+   "true_value": "902.00"
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/c5a41573ca.jpg",
+   "box": [
+    943.1,
+    506.9,
+    1024.4,
+    526.9
+   ],
+   "true_value": "1,801.00"
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-77404",
+   "image": "images/57cdbd6cf5.jpg",
+   "box": [
+    201.5,
+    346.6,
+    284.7,
+    369.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ottersby Provisions",
+   "image": "images/57cdbd6cf5.jpg",
+   "box": [
+    92.8,
+    174.3,
+    375.6,
+    213.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "White Pepper Powder",
+   "image": "images/57cdbd6cf5.jpg",
+   "box": [
+    271.2,
+    521.6,
+    466.5,
+    549.6
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Refined Sunflower Oil 15 L",
+   "image": "images/57cdbd6cf5.jpg",
+   "box": [
+    272.2,
+    558.2,
+    538.7,
+    589.4
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "58",
+   "image": "images/57cdbd6cf5.jpg",
+   "box": [
+    1099.5,
+    492.9,
+    1119.7,
+    513.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "57",
+   "image": "images/57cdbd6cf5.jpg",
+   "box": [
+    1099.6,
+    532.3,
+    1119.7,
+    552.5
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-77404",
+   "image": "images/e3424836d1.jpg",
+   "box": [
+    208.0,
+    288.0,
+    284.1,
+    311.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ottersby Provisions",
+   "image": "images/e3424836d1.jpg",
+   "box": [
+    118.0,
+    121.9,
+    374.3,
+    163.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "White Pepper Powder",
+   "image": "images/e3424836d1.jpg",
+   "box": [
+    215.3,
+    459.9,
+    396.4,
+    488.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Refined Sunflower Oil 15 L",
+   "image": "images/e3424836d1.jpg",
+   "box": [
+    214.2,
+    495.7,
+    462.3,
+    528.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "58",
+   "image": "images/e3424836d1.jpg",
+   "box": [
+    725.2,
+    441.5,
+    744.7,
+    461.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "57",
+   "image": "images/e3424836d1.jpg",
+   "box": [
+    724.7,
+    480.9,
+    744.2,
+    501.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "902.00",
+   "image": "images/e3424836d1.jpg",
+   "box": [
+    952.2,
+    427.4,
+    1010.2,
+    449.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "1,801.00",
+   "image": "images/e3424836d1.jpg",
+   "box": [
+    932.7,
+    467.0,
+    1010.0,
+    490.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "52,316.00",
+   "image": "images/e3424836d1.jpg",
+   "box": [
+    1124.0,
+    416.8,
+    1211.0,
+    440.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "102,657.00",
+   "image": "images/e3424836d1.jpg",
+   "box": [
+    1114.3,
+    456.4,
+    1211.0,
+    480.8
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "154,973.00",
+   "image": "images/e3424836d1.jpg",
+   "box": [
+    1114.1,
+    515.1,
+    1211.0,
+    539.5
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "order qty0 unreadable",
+  "order rate0 unreadable",
+  "order rate1 unreadable"
+ ]
+}

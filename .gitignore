@@ -15,3 +15,9 @@ eval/data_general/*/photo/
 eval/data_tricks/build/
 eval/data_tricks/*/png/
 eval/data_tricks/*/photo/
+.pytest_cache/
+eval/data_proof/*/images/
+eval/data_pages/*/images/
+eval/data_wrong/*/images/
+eval/evalkit/out/
+eval/runner/state/

@@ -1,0 +1,173 @@
+{
+ "case": "6c2fd13fe4",
+ "image": "images/6c2fd13fe4.jpg",
+ "pdf": "pdf/6c2fd13fe4.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "job_card",
+ "design": "T4",
+ "page_to_image": [
+  [
+   0.9639823742584663,
+   -0.013745593812859752,
+   80.27867667912926
+  ],
+  [
+   -0.042532247631974024,
+   0.9242310240444132,
+   144.7927618513863
+  ],
+  [
+   5.74913381263876e-06,
+   -4.0426661898131305e-05,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "Where did the customer sign?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent",
+    "signature"
+   ],
+   "empty_label": "Customer signature"
+  },
+  {
+   "qid": "q2",
+   "ask": "Where is the technician's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     521.1,
+     839.2,
+     719.2,
+     884.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B6-5850",
+   "present": true,
+   "boxes": [
+    [
+     196.3,
+     751.2,
+     245.2,
+     767.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What did the technician write by hand?",
+   "value": "Old part returned to customer",
+   "present": true,
+   "boxes": [
+    [
+     130.5,
+     843.3,
+     367.6,
+     936.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician notes"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What is the unit cost of the bearing set?",
+   "value": "1,640.00",
+   "present": true,
+   "boxes": [
+    [
+     873.9,
+     482.0,
+     951.0,
+     503.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Bearing set",
+     "col": "Cost"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the value of the thermostat line?",
+   "value": "2,140.00",
+   "present": true,
+   "boxes": [
+    [
+     1154.2,
+     545.0,
+     1231.6,
+     567.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Thermostat",
+     "col": "Value"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     875.7,
+     558.3,
+     953.0,
+     580.3
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  }
+ ]
+}

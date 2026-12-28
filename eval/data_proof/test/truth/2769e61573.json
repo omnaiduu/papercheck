@@ -1,0 +1,134 @@
+{
+ "case": "2769e61573",
+ "image": "images/2769e61573.png",
+ "pdf": "pdf/2769e61573.pdf",
+ "width": 1242,
+ "height": 1756,
+ "version": "clean",
+ "kind": "test_report",
+ "design": "T1",
+ "page_to_image": null,
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What was the slump value of the concrete?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "slump"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What observation was written by hand?",
+   "value": "Cube 2 had a chipped corner",
+   "present": true,
+   "boxes": [
+    [
+     65.6,
+     709.2,
+     399.2,
+     752.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Observation"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What is the mass of Cube 2?",
+   "value": "8.58",
+   "present": true,
+   "boxes": [
+    [
+     1141.6,
+     472.1,
+     1178.1,
+     493.0
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 2",
+     "col": "Mass kg"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "On what date were the cubes tested?",
+   "value": "21-Mar-2026",
+   "present": true,
+   "boxes": [
+    [
+     735.0,
+     264.3,
+     842.3,
+     285.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Tested On"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     164.7,
+     297.1,
+     272.0,
+     318.0
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "field"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "What strength did Cube 1 reach?",
+   "value": "38.4",
+   "present": true,
+   "boxes": [
+    [
+     944.7,
+     426.8,
+     981.2,
+     447.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 1",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

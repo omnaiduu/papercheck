@@ -1,0 +1,144 @@
+{
+ "case": "92d0b0edfe",
+ "image": "images/92d0b0edfe.jpg",
+ "pdf": "pdf/92d0b0edfe.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "invoice",
+ "design": "P2",
+ "page_to_image": [
+  [
+   1.0262621966942145,
+   0.004520175122294282,
+   14.627116458581916
+  ],
+  [
+   0.002506348796742964,
+   1.016480751458496,
+   100.92881541568674
+  ],
+  [
+   1.511216735633452e-05,
+   4.4833687228172665e-06,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What unit rate is charged for Brass Ball Valve 20 mm?",
+   "value": "210.00",
+   "present": true,
+   "boxes": [
+    [
+     940.4,
+     721.0,
+     1000.3,
+     741.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Brass Ball Valve 20 mm",
+     "col": "Rate"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What quantity of UPVC Pipe 1/2 inch x 3 m is billed?",
+   "value": "29",
+   "present": true,
+   "boxes": [
+    [
+     720.7,
+     638.7,
+     742.7,
+     658.9
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "UPVC Pipe 1/2 inch x 3 m",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     720.7,
+     680.9,
+     742.7,
+     701.1
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "What quantity of Solvent Cement 100 ml is billed?",
+   "value": "29",
+   "present": true,
+   "boxes": [
+    [
+     720.7,
+     680.9,
+     742.7,
+     701.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Solvent Cement 100 ml",
+     "col": "Qty"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     720.7,
+     638.7,
+     742.7,
+     658.9
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What is the amount before tax?",
+   "value": "136,455.00",
+   "present": true,
+   "boxes": [
+    [
+     1095.0,
+     860.5,
+     1192.3,
+     881.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Subtotal"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  }
+ ]
+}

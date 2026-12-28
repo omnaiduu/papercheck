@@ -1,0 +1,126 @@
+{
+ "case": "90c50a5548",
+ "image": "images/90c50a5548.jpg",
+ "pdf": "pdf/90c50a5548.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "test_report",
+ "design": "T2",
+ "page_to_image": [
+  [
+   0.9758830439728288,
+   -0.0401975557242757,
+   89.67149738419295
+  ],
+  [
+   -0.0004392052733194141,
+   0.9656013398108056,
+   106.99422564588741
+  ],
+  [
+   -2.0064032132175003e-05,
+   -2.3439635022174802e-06,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What observation was written by hand?",
+   "value": "Cube 2 had a chipped corner",
+   "present": true,
+   "boxes": [
+    [
+     135.7,
+     877.8,
+     384.9,
+     962.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Observation"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "handwritten"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the press calibration reference in the small print?",
+   "value": "CAL-8477",
+   "present": true,
+   "boxes": [
+    [
+     215.0,
+     774.9,
+     265.5,
+     788.4
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Press calibration ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "Where is the signature of the tester?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     519.2,
+     900.1,
+     755.2,
+     939.7
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Tested by"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "What strength did Cube 1 reach?",
+   "value": "28.4",
+   "present": true,
+   "boxes": [
+    [
+     1009.5,
+     578.3,
+     1048.0,
+     601.8
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Cube 1",
+     "col": "Strength MPa"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "table_cell"
+   ]
+  }
+ ]
+}

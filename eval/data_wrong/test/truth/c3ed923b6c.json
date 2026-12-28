@@ -1,0 +1,379 @@
+{
+ "case": "c3ed923b6c",
+ "category": "blur_dark",
+ "variant": "order:smear",
+ "version": "clean",
+ "design": "T1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/90aa2ce1fb.png",
+  "images/20fed7c9b5.png",
+  "images/a45e60c063.png"
+ ],
+ "papers": [
+  {
+   "image": "images/90aa2ce1fb.png",
+   "pdf": "pdf/90aa2ce1fb.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/20fed7c9b5.png",
+   "pdf": "pdf/20fed7c9b5.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": "smear",
+   "hidden": [
+    "amt0",
+    "amt1",
+    "rate0",
+    "rate1"
+   ]
+  },
+  {
+   "image": "images/a45e60c063.png",
+   "pdf": "pdf/a45e60c063.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-89094",
+   "image": "images/20fed7c9b5.png",
+   "box": [
+    140.7,
+    229.9,
+    226.1,
+    250.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Pennorth Cement & Steel",
+   "image": "images/20fed7c9b5.png",
+   "box": [
+    53.1,
+    300.2,
+    265.7,
+    321.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "MS Binding Wire 20 Gauge",
+   "image": "images/20fed7c9b5.png",
+   "box": [
+    167.1,
+    423.7,
+    394.3,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Crushed Stone Aggregate 20 mm",
+   "image": "images/20fed7c9b5.png",
+   "box": [
+    167.1,
+    469.0,
+    445.4,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "116",
+   "image": "images/20fed7c9b5.png",
+   "box": [
+    708.9,
+    423.7,
+    738.8,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "84",
+   "image": "images/20fed7c9b5.png",
+   "box": [
+    718.0,
+    469.0,
+    738.8,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/20fed7c9b5.png",
+   "box": [
+    941.9,
+    423.7,
+    988.9,
+    444.6
+   ],
+   "true_value": "90.00"
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "unreadable",
+   "value": null,
+   "image": "images/20fed7c9b5.png",
+   "box": [
+    915.9,
+    469.0,
+    988.9,
+    489.9
+   ],
+   "true_value": "1,337.00"
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-89094",
+   "image": "images/90aa2ce1fb.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Pennorth Cement & Steel",
+   "image": "images/90aa2ce1fb.png",
+   "box": [
+    53.1,
+    37.5,
+    446.9,
+    74.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "MS Binding Wire 20 Gauge",
+   "image": "images/90aa2ce1fb.png",
+   "box": [
+    212.9,
+    458.0,
+    440.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Crushed Stone Aggregate 20 mm",
+   "image": "images/90aa2ce1fb.png",
+   "box": [
+    212.9,
+    501.8,
+    491.2,
+    522.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "116",
+   "image": "images/90aa2ce1fb.png",
+   "box": [
+    1013.2,
+    458.0,
+    1043.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "84",
+   "image": "images/90aa2ce1fb.png",
+   "box": [
+    1022.2,
+    501.8,
+    1043.0,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-89094",
+   "image": "images/a45e60c063.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Pennorth Cement & Steel",
+   "image": "images/a45e60c063.png",
+   "box": [
+    53.1,
+    37.5,
+    446.9,
+    74.1
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "MS Binding Wire 20 Gauge",
+   "image": "images/a45e60c063.png",
+   "box": [
+    167.1,
+    458.0,
+    394.3,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "Crushed Stone Aggregate 20 mm",
+   "image": "images/a45e60c063.png",
+   "box": [
+    167.1,
+    501.8,
+    445.4,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "116",
+   "image": "images/a45e60c063.png",
+   "box": [
+    708.9,
+    458.0,
+    738.8,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "84",
+   "image": "images/a45e60c063.png",
+   "box": [
+    718.0,
+    501.8,
+    738.8,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "90.00",
+   "image": "images/a45e60c063.png",
+   "box": [
+    941.9,
+    458.0,
+    988.9,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "1,337.00",
+   "image": "images/a45e60c063.png",
+   "box": [
+    915.9,
+    501.8,
+    988.9,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "10,440.00",
+   "image": "images/a45e60c063.png",
+   "box": [
+    1094.7,
+    458.0,
+    1178.1,
+    479.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "112,308.00",
+   "image": "images/a45e60c063.png",
+   "box": [
+    1085.7,
+    501.8,
+    1178.1,
+    522.7
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "122,748.00",
+   "image": "images/a45e60c063.png",
+   "box": [
+    1084.3,
+    562.7,
+    1178.1,
+    583.7
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "order rate0 unreadable",
+  "order rate1 unreadable"
+ ]
+}

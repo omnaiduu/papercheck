@@ -1,0 +1,337 @@
+{
+ "case": "29105a12de",
+ "category": "missing_paper",
+ "variant": "delivery_note",
+ "version": "clean",
+ "design": "T3",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 2,
+ "images": [
+  "images/6139a8291b.png",
+  "images/7a1b072023.png"
+ ],
+ "papers": [
+  {
+   "image": "images/6139a8291b.png",
+   "pdf": "pdf/6139a8291b.pdf",
+   "type": "bill",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/7a1b072023.png",
+   "pdf": "pdf/7a1b072023.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-89584",
+   "image": "images/7a1b072023.png",
+   "box": [
+    23.4,
+    205.9,
+    108.7,
+    225.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ampersley Electricals",
+   "image": "images/7a1b072023.png",
+   "box": [
+    340.6,
+    145.0,
+    525.6,
+    165.0
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Modular Socket 16A 3-pin White",
+   "image": "images/7a1b072023.png",
+   "box": [
+    432.7,
+    264.5,
+    696.4,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "LED Bulb 12W Cool White B22",
+   "image": "images/7a1b072023.png",
+   "box": [
+    432.7,
+    308.2,
+    680.6,
+    327.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "169",
+   "image": "images/7a1b072023.png",
+   "box": [
+    857.0,
+    264.5,
+    888.3,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "111",
+   "image": "images/7a1b072023.png",
+   "box": [
+    857.0,
+    308.2,
+    888.3,
+    327.3
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "141.00",
+   "image": "images/7a1b072023.png",
+   "box": [
+    1010.8,
+    264.5,
+    1068.2,
+    283.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "106.00",
+   "image": "images/7a1b072023.png",
+   "box": [
+    1010.8,
+    308.2,
+    1068.2,
+    327.3
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-89584",
+   "image": "images/6139a8291b.png",
+   "box": [
+    23.4,
+    340.3,
+    108.7,
+    360.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ampersley Electricals",
+   "image": "images/6139a8291b.png",
+   "box": [
+    23.4,
+    45.4,
+    163.4,
+    102.4
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "found",
+   "value": "Modular Socket 16A 3-pin White",
+   "image": "images/6139a8291b.png",
+   "box": [
+    432.7,
+    264.5,
+    696.4,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "found",
+   "value": "LED Bulb 12W Cool White B22",
+   "image": "images/6139a8291b.png",
+   "box": [
+    432.7,
+    308.2,
+    680.6,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "found",
+   "value": "169",
+   "image": "images/6139a8291b.png",
+   "box": [
+    857.0,
+    264.5,
+    888.3,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "found",
+   "value": "111",
+   "image": "images/6139a8291b.png",
+   "box": [
+    857.0,
+    308.2,
+    888.3,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "found",
+   "value": "141.00",
+   "image": "images/6139a8291b.png",
+   "box": [
+    1010.8,
+    264.5,
+    1068.2,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "found",
+   "value": "106.00",
+   "image": "images/6139a8291b.png",
+   "box": [
+    1010.8,
+    308.2,
+    1068.2,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "found",
+   "value": "23,829.00",
+   "image": "images/6139a8291b.png",
+   "box": [
+    1122.7,
+    264.5,
+    1206.2,
+    283.6
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "found",
+   "value": "11,766.00",
+   "image": "images/6139a8291b.png",
+   "box": [
+    1122.7,
+    308.2,
+    1206.2,
+    327.3
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "found",
+   "value": "35,595.00",
+   "image": "images/6139a8291b.png",
+   "box": [
+    1115.6,
+    365.3,
+    1203.1,
+    385.3
+   ]
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "delivery_note order_no missing",
+  "delivery_note supplier missing",
+  "delivery_note desc0 missing",
+  "delivery_note desc1 missing",
+  "delivery_note qty0 missing",
+  "delivery_note qty1 missing"
+ ]
+}

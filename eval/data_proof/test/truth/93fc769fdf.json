@@ -1,0 +1,206 @@
+{
+ "case": "93fc769fdf",
+ "image": "images/93fc769fdf.jpg",
+ "pdf": "pdf/93fc769fdf.pdf",
+ "width": 1366,
+ "height": 1931,
+ "version": "photo",
+ "kind": "job_card",
+ "design": "T1",
+ "page_to_image": [
+  [
+   1.013154732329857,
+   0.010660168027173737,
+   25.01414979297619
+  ],
+  [
+   -0.02968945993848776,
+   1.0124419651814047,
+   101.0705925445396
+  ],
+  [
+   6.8717915612655594e-06,
+   -3.061904106453624e-06,
+   1.0
+  ]
+ ],
+ "questions": [
+  {
+   "qid": "q1",
+   "ask": "What is the gas pressure reading?",
+   "value": null,
+   "present": false,
+   "boxes": [],
+   "anchors": [],
+   "decoy_boxes": [],
+   "tags": [
+    "absent"
+   ],
+   "absent_terms": [
+    "pressure"
+   ]
+  },
+  {
+   "qid": "q2",
+   "ask": "What is the value of the bearing set line?",
+   "value": "1,080.00",
+   "present": true,
+   "boxes": [
+    [
+     1143.3,
+     584.5,
+     1216.5,
+     608.1
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Bearing set",
+     "col": "Value"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1142.0,
+     494.8,
+     1215.2,
+     518.3
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  },
+  {
+   "qid": "q3",
+   "ask": "Where did the customer sign?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     885.9,
+     890.2,
+     1110.8,
+     925.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Customer signature"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q4",
+   "ask": "Where is the technician's signature?",
+   "value": "signed",
+   "present": true,
+   "boxes": [
+    [
+     493.3,
+     898.2,
+     742.6,
+     942.6
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "below",
+     "label": "Technician"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "signature"
+   ]
+  },
+  {
+   "qid": "q5",
+   "ask": "Which item was serviced?",
+   "value": "Mixer grinder",
+   "present": true,
+   "boxes": [
+    [
+     129.5,
+     395.4,
+     240.4,
+     420.2
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Item"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "field"
+   ]
+  },
+  {
+   "qid": "q6",
+   "ask": "What is the bench reference in the small print?",
+   "value": "B7-8635",
+   "present": true,
+   "boxes": [
+    [
+     143.9,
+     801.6,
+     188.9,
+     816.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "label",
+     "label": "Bench ref"
+    }
+   ],
+   "decoy_boxes": [],
+   "tags": [
+    "tiny"
+   ]
+  },
+  {
+   "qid": "q7",
+   "ask": "What is the unit cost of the control board?",
+   "value": "1,440.00",
+   "present": true,
+   "boxes": [
+    [
+     857.8,
+     549.9,
+     931.3,
+     573.5
+    ]
+   ],
+   "anchors": [
+    {
+     "type": "cell",
+     "row": "Control board",
+     "col": "Cost"
+    }
+   ],
+   "decoy_boxes": [
+    [
+     1142.7,
+     540.5,
+     1215.9,
+     564.0
+    ]
+   ],
+   "tags": [
+    "appears_twice_one_right",
+    "table_cell"
+   ]
+  }
+ ]
+}

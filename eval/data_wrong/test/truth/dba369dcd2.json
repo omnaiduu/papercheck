@@ -1,0 +1,427 @@
+{
+ "case": "dba369dcd2",
+ "category": "mixed_deals",
+ "variant": "bill",
+ "version": "clean",
+ "design": "T1",
+ "rule": "Three papers are needed: the purchase order, the delivery note and the bill. Answer not sure if a paper is missing, if a paper is for a different order number or from a different supplier than the others, if a needed value cannot be read, or if two copies of a paper disagree. Answer problem if readable values on papers that belong together show a billed rate above the ordered rate, a billed quantity above the delivered quantity, or a bill whose amounts or total do not add up; a problem that is proven this way wins over not sure. Otherwise answer pass.",
+ "lines": 3,
+ "images": [
+  "images/63cd1708d2.png",
+  "images/64199ebcb6.png",
+  "images/470f05dff9.png"
+ ],
+ "papers": [
+  {
+   "image": "images/63cd1708d2.png",
+   "pdf": "pdf/63cd1708d2.pdf",
+   "type": "order",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/64199ebcb6.png",
+   "pdf": "pdf/64199ebcb6.pdf",
+   "type": "bill",
+   "belongs": false,
+   "damage": null,
+   "hidden": []
+  },
+  {
+   "image": "images/470f05dff9.png",
+   "pdf": "pdf/470f05dff9.pdf",
+   "type": "delivery_note",
+   "belongs": true,
+   "damage": null,
+   "hidden": []
+  }
+ ],
+ "needed": [
+  {
+   "paper": "order",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-96760",
+   "image": "images/63cd1708d2.png",
+   "box": [
+    140.7,
+    229.9,
+    226.1,
+    250.8
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ampersley Electricals",
+   "image": "images/63cd1708d2.png",
+   "box": [
+    53.1,
+    300.2,
+    232.3,
+    321.2
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc0",
+   "status": "found",
+   "value": "Armoured Cable Al 4 Core 10 sq mm",
+   "image": "images/63cd1708d2.png",
+   "box": [
+    166.6,
+    423.7,
+    472.9,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc1",
+   "status": "found",
+   "value": "Modular Socket 16A 3-pin White",
+   "image": "images/63cd1708d2.png",
+   "box": [
+    166.6,
+    469.0,
+    434.4,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "desc2",
+   "status": "found",
+   "value": "LED Batten 2 ft Cool White",
+   "image": "images/63cd1708d2.png",
+   "box": [
+    166.6,
+    512.7,
+    390.6,
+    533.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty0",
+   "status": "found",
+   "value": "136",
+   "image": "images/63cd1708d2.png",
+   "box": [
+    751.6,
+    423.7,
+    782.9,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty1",
+   "status": "found",
+   "value": "153",
+   "image": "images/63cd1708d2.png",
+   "box": [
+    751.6,
+    469.0,
+    782.9,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "qty2",
+   "status": "found",
+   "value": "30",
+   "image": "images/63cd1708d2.png",
+   "box": [
+    762.0,
+    512.7,
+    782.9,
+    533.7
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate0",
+   "status": "found",
+   "value": "118.00",
+   "image": "images/63cd1708d2.png",
+   "box": [
+    949.2,
+    423.7,
+    1005.1,
+    444.6
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate1",
+   "status": "found",
+   "value": "145.00",
+   "image": "images/63cd1708d2.png",
+   "box": [
+    947.8,
+    469.0,
+    1005.1,
+    489.9
+   ]
+  },
+  {
+   "paper": "order",
+   "key": "rate2",
+   "status": "found",
+   "value": "212.00",
+   "image": "images/63cd1708d2.png",
+   "box": [
+    947.8,
+    512.7,
+    1005.1,
+    533.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "order_no",
+   "status": "found",
+   "value": "PO-96760",
+   "image": "images/470f05dff9.png",
+   "box": [
+    140.7,
+    264.3,
+    226.1,
+    285.2
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "supplier",
+   "status": "found",
+   "value": "Ampersley Electricals",
+   "image": "images/470f05dff9.png",
+   "box": [
+    53.1,
+    37.5,
+    394.2,
+    74.1
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc0",
+   "status": "found",
+   "value": "Armoured Cable Al 4 Core 10 sq mm",
+   "image": "images/470f05dff9.png",
+   "box": [
+    204.3,
+    458.0,
+    510.7,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc1",
+   "status": "found",
+   "value": "Modular Socket 16A 3-pin White",
+   "image": "images/470f05dff9.png",
+   "box": [
+    204.3,
+    501.8,
+    472.1,
+    522.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "desc2",
+   "status": "found",
+   "value": "LED Batten 2 ft Cool White",
+   "image": "images/470f05dff9.png",
+   "box": [
+    204.3,
+    547.1,
+    428.3,
+    568.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty0",
+   "status": "found",
+   "value": "136",
+   "image": "images/470f05dff9.png",
+   "box": [
+    1019.5,
+    458.0,
+    1050.8,
+    479.0
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty1",
+   "status": "found",
+   "value": "153",
+   "image": "images/470f05dff9.png",
+   "box": [
+    1019.5,
+    501.8,
+    1050.8,
+    522.7
+   ]
+  },
+  {
+   "paper": "delivery_note",
+   "key": "qty2",
+   "status": "found",
+   "value": "30",
+   "image": "images/470f05dff9.png",
+   "box": [
+    1029.9,
+    547.1,
+    1050.8,
+    568.0
+   ]
+  },
+  {
+   "paper": "bill",
+   "key": "order_no",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "supplier",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "desc2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "qty2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "rate2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt0",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt1",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "amt2",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  },
+  {
+   "paper": "bill",
+   "key": "total",
+   "status": "missing",
+   "value": null,
+   "image": null,
+   "box": null
+  }
+ ],
+ "verdict": "not sure",
+ "reasons": [
+  "bill order_no missing",
+  "bill supplier missing",
+  "bill desc0 missing",
+  "bill desc1 missing",
+  "bill desc2 missing",
+  "bill qty0 missing",
+  "bill qty1 missing",
+  "bill qty2 missing",
+  "bill rate0 missing",
+  "bill rate1 missing",
+  "bill rate2 missing",
+  "bill amt0 missing",
+  "bill amt1 missing",
+  "bill amt2 missing",
+  "bill total missing"
+ ]
+}
