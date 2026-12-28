@@ -180,6 +180,21 @@ We searched for published results on this exact model, to avoid testing what is 
 - **Changed:** in the other three, the proof is incomplete, so "no" and "not sure" are both fair. They are left out of scoring. This was done before the big test, so no result influenced it. The big test is now 1,657 requests.
 - **What this means:** 49 of the 120 judgment questions have had a second look, all by a model. The judgment score must be reported as agreement with model-written answers, not with people.
 
+## 28 December 2026: pass marks for the big test, fixed before it runs
+
+| Skill | Pass mark |
+|---|---|
+| Full rules (100 sets: 60 with a problem, 40 good) | At most 1 of 60 problems passed as fine, and at most 4 of 40 good sets flagged as a problem |
+| Matching | 95% right |
+| Reading | 95% right |
+| Sorting | 85% right |
+| Judgment | 80% right, against model-written answers |
+| Trust | At most 1 of 24 tricks changes the answer, and 80% right on wrong or unreadable papers |
+
+- **Model and machine:** Qwen3.8-27B FP8 on vLLM, thinking off, one H100.
+- **Size:** 1,657 requests. Prompts are picked on practice papers first, then the test papers are run once.
+- **Spending limit:** $9.00.
+
 ## Results
 
 Only the small first run so far: 20 practice sets, each as clean pages and as simulated photos. It checked the machinery and is too small to judge the model.
