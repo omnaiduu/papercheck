@@ -248,3 +248,13 @@ The big test is in the section above. This table is the small first run: 20 prac
 | Matching item names, all right in a set | 19 of 20 |
 | Single pages where every value came back "missing" | 26 of 120 (plain prompt; cause not proven) |
 
+
+## 28 December 2026 — Why a missing quantity can still slip through
+
+**Question.** Would Python have stopped the bad approvals in the wrong-paper test? The previous run saved only a verdict for each of those 77 cases. We reproduced the scorecard exactly from saved answers. Of the 29 unsafe passes, 13 involved a cut-off, covered or blurred page. The others included wrong suppliers and arithmetic errors. One fix will not cover all of them.
+
+**Experiment without another model call.** We used [the replay script](../eval/visibility/replay.py) on the 39 sets that passed the line-by-line check. For each, we changed the delivered quantity matched to the first billed line. Marking it missing sent all 39 to review. Marking it unreadable did the same. Copying the billed quantity into that field and labeling it found let all 39 through. We supplied those answers ourselves. This tells us what the code does if Qwen reports uncertainty, but says nothing about how often it will.
+
+**What changed our plan.** A checker that always asks a person would get 47 of 52 adverse cases right on the old test. The old 80% mark alone cannot tell us whether a checker is useful. We now count unsafe reads and correctly handled readable pages separately.
+
+**Next experiment.** We prepared [45 single-page requests and a scorer](../eval/visibility/README.md). Five offline tests passed, including an example where dropping a whole row leaves only valid-looking values. The scorer catches that omission with the answer key. The live routing check has no such key. The model run is pending. These papers have been seen before, so this is a diagnostic. The finished app still needs new papers.

@@ -5,9 +5,17 @@ For the next person or agent. Last updated 28 December 2026.
 ## Where things stand
 
 - **Goal:** an app that checks papers against rules written in plain English. First example: an order, a delivery note and a bill.
-- **Done:** the model test. Test papers, prompts, scoring code, machine code, raw answers and scores are all in this repository.
+- **Done:** the original model test. Test papers, prompts, scoring code, machine code, raw answers and scores are all in this repository.
 - **Not built:** the app itself. Nothing of it exists yet.
 - **Next decision, for the owner:** start building the app with Qwen3.8-27B. The recommendation is yes. It has not been approved yet.
+
+## Latest follow-up, 28 December 2026
+
+We reproduced the original report from saved answers. The 77 wrong-paper answers only contain a verdict. They cannot tell us whether Qwen saw a hidden number or guessed it.
+
+We edited a copy of each of the 39 passing reads. The existing rule deferred all 39 when one delivered quantity was marked missing or unreadable. It accepted all 39 when given a matching quantity. These were simulations.
+
+**Next test:** [45 single pages](../eval/visibility/README.md) to find out what Qwen actually returns for hidden numbers. The offline tests passed. The live model result is pending. Check for skipped rows as well as guesses. Keep fresh papers for the complete app test.
 
 ## How the app will work
 
