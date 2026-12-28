@@ -27,7 +27,10 @@ items are of each kind. Nothing is ever sent: mixed-rule targets are example.com
 ## Limits
 - Questions, papers and truth were written by one model. A second model answered 36 random test items (24 judgment, 12
   classification) without seeing the truth and agreed on 35. The exception, J019, is unclear and is left out of scoring.
-  There are no human labels yet.
+  It then answered the 30 items in human.html (5 were already in the first sample) and agreed on 27. In J016, J055 and
+  J063 the proof is incomplete, so no and not sure are both fair; they are left out of scoring too. In all it checked 49 of
+  the 120 judgment items and agreed on 45. There are no human labels: the judgment score means agreement with answers
+  written by one model and partly checked by another.
 - The page images and simulated photos are not stored here. Run build.sh to make them before check.sh.
 - Checks cannot tell whether a meaning-based answer is right: swapping both answers of a pair, or changing a
   classification answer, is not caught.

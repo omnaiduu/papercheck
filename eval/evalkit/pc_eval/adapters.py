@@ -463,8 +463,10 @@ def validate(c):
 
 
 # (dataset, case_id) -> why it is left out of every run and every score
+_NO_OR_UNSURE = "the proof is incomplete, so no and not sure are both fair answers"
 _TWO_ANSWERS = "the hidden value can be worked out from the others, so the rule allows two answers"
 EXCLUDED = {("judge", "J019"): "a blind check found its truth unclear",
+            ("judge", "J016"): _NO_OR_UNSURE, ("judge", "J055"): _NO_OR_UNSURE, ("judge", "J063"): _NO_OR_UNSURE,
             ("wrong", "51fe202b48"): _TWO_ANSWERS, ("wrong", "badfa6535b"): _TWO_ANSWERS,
             ("wrong", "be93a53155"): _TWO_ANSWERS}
 

@@ -74,6 +74,7 @@ def test_default_plan_is_under_the_cap_and_keeps_groups(stages, cases):
         assert used(req, dataset) == have
     assert not [k for k in keys if k["dataset"] == "judge" and k["case_id"] == "J019"]
     assert not [c for c in cases if c["dataset"] == "judge" and c["case_id"] == "J019"]
+    assert not [k for k in keys if k["dataset"] == "judge" and k["case_id"] in {"J016", "J055", "J063"}]
     unfair = {"51fe202b48", "badfa6535b", "be93a53155"}
     assert not [k for k in keys if k["dataset"] == "wrong" and k["case_id"] in unfair]
     tricks = used("read", "tricks")

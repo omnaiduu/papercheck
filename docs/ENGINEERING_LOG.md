@@ -174,6 +174,12 @@ We searched for published results on this exact model, to avoid testing what is 
 - **Code:** the scoring kit is in `eval/evalkit` and the machine runner in `eval/runner`. Tests: 83 and 108 passed.
 - **Next:** the big test, 1,663 requests. The pass marks will be agreed before it starts.
 
+## 28 December 2026: decision, no human check of the judgment answers
+
+- **Decision:** the planned check by a person (30 questions) is skipped. A second model answered those 30 instead and agreed with 27.
+- **Changed:** in the other three, the proof is incomplete, so "no" and "not sure" are both fair. They are left out of scoring. This was done before the big test, so no result influenced it. The big test is now 1,657 requests.
+- **What this means:** 49 of the 120 judgment questions have had a second look, all by a model. The judgment score must be reported as agreement with model-written answers, not with people.
+
 ## Results
 
 Only the small first run so far: 20 practice sets, each as clean pages and as simulated photos. It checked the machinery and is too small to judge the model.
