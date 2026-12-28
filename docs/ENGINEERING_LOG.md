@@ -36,6 +36,8 @@ Sources for the GPU choice: [measured speeds](https://www.spheron.network/tools/
 | Other kinds of papers | 150 cases | Does it work beyond bills? | In progress |
 | Tricks on the paper | 120 cases, 60 of them twins without the trick | Can text on a page steer the checker? | In progress |
 | Judgment | 150 questions, plus 30 rules to split between code and model | Can the model decide what a fixed rule cannot, and are the right parts sent to it? | In progress |
+| Sorting papers into classes | 60 papers | Can it use classes a person describes, such as "for teams" or "for contractors"? | In progress |
+| Mixed rules with an action | 60 cases | Do judgment, maths and paper order together fire the right email or webhook? Nothing is really sent | In progress |
 | Pointing to the proof | 120 pages | Can it show where a value was found? | In progress |
 | Many pages at once | 80 cases with 3, 6, 10 or 15 pages | Does accuracy drop with more pages? | In progress |
 | Wrong or unreadable papers | 80 cases | Does it say "not sure" when it should? | In progress |
@@ -74,6 +76,8 @@ Both the plain baseline prompt and the chosen prompt will run once on the test p
 **Why the answers are public.** Anyone can check the scores. The cost is that a future model may have seen them, so a later comparison should use newly generated papers.
 
 **Added: a judgment test.** Earlier tests covered values, sums, matching and simple visible checks such as a signature. They did not cover rules that need judgment. The new set asks yes/no questions with pairs of cases where one small fact flips the answer. Some answers are honestly "not sure". Truth here is an opinion, so a person will answer a sample as well.
+
+**Added: classes and mixed rules.** Many real rules are not only maths. An example: "if the first paper is for teams and its hours add up to 20, and the next paper is for contractors, email this person". The model decides the class, code does the sum and picks the action. The worst error is firing the wrong action, so it is counted separately from doing nothing.
 
 ## Results
 
