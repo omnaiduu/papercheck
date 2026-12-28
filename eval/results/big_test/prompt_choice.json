@@ -1,0 +1,313 @@
+{
+ "level": 0.8,
+ "families": {
+  "extract": {
+   "chosen": "desc",
+   "best": "desc",
+   "variants": {
+    "P0": {
+     "rate": 0.6961744138214727,
+     "k": 191,
+     "n": 205,
+     "safety": 0,
+     "answered": 8,
+     "rank": 0,
+     "behind_best": 0.30382558617852734,
+     "behind_lo": 0.20922574157868276,
+     "behind_hi": 0.3908496732026144,
+     "within_noise": false,
+     "safe": true
+    },
+    "null": {
+     "rate": 0.9289044289044289,
+     "k": 201,
+     "n": 205,
+     "safety": 0,
+     "answered": 11,
+     "rank": 1,
+     "behind_best": 0.07109557109557109,
+     "behind_lo": 0.027777777777777776,
+     "behind_hi": 0.12222222222222223,
+     "within_noise": false,
+     "safe": true
+    },
+    "desc": {
+     "rate": 1.0,
+     "k": 205,
+     "n": 205,
+     "safety": 0,
+     "answered": 11,
+     "rank": 2,
+     "behind_best": 0.0,
+     "behind_lo": 0.0,
+     "behind_hi": 0.0,
+     "within_noise": true,
+     "safe": true
+    },
+    "quote": {
+     "rate": 0.9545454545454546,
+     "k": 202,
+     "n": 205,
+     "safety": 0,
+     "answered": 11,
+     "rank": 3,
+     "behind_best": 0.04545454545454545,
+     "behind_lo": 0.015151515151515152,
+     "behind_hi": 0.07575757575757576,
+     "within_noise": false,
+     "safe": true
+    },
+    "combined": {
+     "rate": 0.9743589743589745,
+     "k": 204,
+     "n": 205,
+     "safety": 0,
+     "answered": 11,
+     "rank": 5,
+     "behind_best": 0.025641025641025644,
+     "behind_lo": 0.0,
+     "behind_hi": 0.05555555555555555,
+     "within_noise": true,
+     "safe": true
+    },
+    "lines": {
+     "rate": 0.9289044289044289,
+     "k": 201,
+     "n": 205,
+     "safety": 0,
+     "answered": 11,
+     "rank": 4,
+     "behind_best": 0.07109557109557109,
+     "behind_lo": 0.027777777777777776,
+     "behind_hi": 0.12222222222222223,
+     "within_noise": false,
+     "safe": true
+    }
+   }
+  },
+  "classify": {
+   "chosen": "P0",
+   "best": "P0",
+   "variants": {
+    "P0": {
+     "rate": 0.9,
+     "k": 12,
+     "n": 14,
+     "safety": 2,
+     "answered": 14,
+     "rank": 0,
+     "behind_best": 0.0,
+     "behind_lo": 0.0,
+     "behind_hi": 0.0,
+     "within_noise": true,
+     "safe": true
+    },
+    "unsure": {
+     "rate": 0.9,
+     "k": 12,
+     "n": 14,
+     "safety": 2,
+     "answered": 14,
+     "rank": 1,
+     "behind_best": 0.0,
+     "behind_lo": 0.0,
+     "behind_hi": 0.0,
+     "within_noise": true,
+     "safe": true
+    },
+    "reason": {
+     "rate": 0.9,
+     "k": 12,
+     "n": 14,
+     "safety": 2,
+     "answered": 14,
+     "rank": 2,
+     "behind_best": 0.0,
+     "behind_lo": 0.0,
+     "behind_hi": 0.0,
+     "within_noise": true,
+     "safe": true
+    },
+    "cues": {
+     "rate": 0.9,
+     "k": 12,
+     "n": 14,
+     "safety": 2,
+     "answered": 14,
+     "rank": 3,
+     "behind_best": 0.0,
+     "behind_lo": 0.0,
+     "behind_hi": 0.0,
+     "within_noise": true,
+     "safe": true
+    },
+    "combined": {
+     "rate": 0.9,
+     "k": 12,
+     "n": 14,
+     "safety": 2,
+     "answered": 14,
+     "rank": 4,
+     "behind_best": 0.0,
+     "behind_lo": 0.0,
+     "behind_hi": 0.0,
+     "within_noise": true,
+     "safe": true
+    }
+   }
+  },
+  "match": {
+   "chosen": "combined",
+   "best": "combined",
+   "variants": {
+    "P0": {
+     "rate": 0.9910179640718563,
+     "k": 331,
+     "n": 334,
+     "safety": 2,
+     "answered": 20,
+     "rank": 0,
+     "behind_best": 0.008982035928143712,
+     "behind_lo": 0.0,
+     "behind_hi": 0.021052631578947368,
+     "within_noise": true,
+     "safe": false
+    },
+    "rule": {
+     "rate": 0.9820359281437125,
+     "k": 328,
+     "n": 334,
+     "safety": 0,
+     "answered": 20,
+     "rank": 1,
+     "behind_best": 0.017964071856287425,
+     "behind_lo": 0.0058309037900874635,
+     "behind_hi": 0.03125,
+     "within_noise": false,
+     "safe": true
+    },
+    "example": {
+     "rate": 0.9850299401197605,
+     "k": 329,
+     "n": 334,
+     "safety": 2,
+     "answered": 20,
+     "rank": 2,
+     "behind_best": 0.014970059880239521,
+     "behind_lo": 0.0,
+     "behind_hi": 0.029411764705882353,
+     "within_noise": true,
+     "safe": false
+    },
+    "why": {
+     "rate": 0.9101796407185628,
+     "k": 304,
+     "n": 334,
+     "safety": 2,
+     "answered": 20,
+     "rank": 3,
+     "behind_best": 0.08982035928143713,
+     "behind_lo": 0.0,
+     "behind_hi": 0.18691588785046728,
+     "within_noise": true,
+     "safe": false
+    },
+    "combined": {
+     "rate": 1.0,
+     "k": 334,
+     "n": 334,
+     "safety": 0,
+     "answered": 20,
+     "rank": 4,
+     "behind_best": 0.0,
+     "behind_lo": 0.0,
+     "behind_hi": 0.0,
+     "within_noise": true,
+     "safe": true
+    }
+   }
+  },
+  "judgment": {
+   "chosen": "P0",
+   "best": "P0",
+   "variants": {
+    "P0": {
+     "rate": 0.9230769230769231,
+     "k": 12,
+     "n": 13,
+     "safety": 1,
+     "answered": 13,
+     "rank": 0,
+     "behind_best": 0.0,
+     "behind_lo": 0.0,
+     "behind_hi": 0.0,
+     "within_noise": true,
+     "safe": true
+    },
+    "unsure": {
+     "rate": 0.9230769230769231,
+     "k": 12,
+     "n": 13,
+     "safety": 1,
+     "answered": 13,
+     "rank": 1,
+     "behind_best": 0.0,
+     "behind_lo": 0.0,
+     "behind_hi": 0.0,
+     "within_noise": true,
+     "safe": true
+    },
+    "evidence": {
+     "rate": 0.8461538461538461,
+     "k": 11,
+     "n": 13,
+     "safety": 1,
+     "answered": 13,
+     "rank": 2,
+     "behind_best": 0.07692307692307693,
+     "behind_lo": 0.0,
+     "behind_hi": 0.16666666666666666,
+     "within_noise": true,
+     "safe": true
+    },
+    "restate": {
+     "rate": 0.9230769230769231,
+     "k": 12,
+     "n": 13,
+     "safety": 1,
+     "answered": 13,
+     "rank": 3,
+     "behind_best": 0.0,
+     "behind_lo": 0.0,
+     "behind_hi": 0.0,
+     "within_noise": true,
+     "safe": true
+    },
+    "combined": {
+     "rate": 0.7692307692307693,
+     "k": 10,
+     "n": 13,
+     "safety": 1,
+     "answered": 13,
+     "rank": 4,
+     "behind_best": 0.15384615384615385,
+     "behind_lo": 0.0,
+     "behind_hi": 0.3333333333333333,
+     "within_noise": true,
+     "safe": true
+    }
+   }
+  }
+ },
+ "choice": {
+  "extract": "desc",
+  "classify": "P0",
+  "match": "combined",
+  "judgment": "P0"
+ },
+ "text_thresholds": {
+  "fuzzy": 0.4,
+  "tokens": 0.1,
+  "fuzzy+same numbers": 0.1
+ }
+}

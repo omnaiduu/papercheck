@@ -195,9 +195,48 @@ We searched for published results on this exact model, to avoid testing what is 
 - **Size:** 1,657 requests. Prompts are picked on practice papers first, then the test papers are run once.
 - **Spending limit:** $9.00.
 
+## 28 December 2026: the big test, results
+
+- **Run:** every request was sent. 1,648 of 1,657 gave a usable answer; in the other 9 the model ran on until it was cut off. These count as wrong. Took 70 minutes and cost about $4.12. The machine was deleted and confirmed gone.
+- **Full numbers:** [`eval/results/big_test/report.md`](../eval/results/big_test/report.md).
+
+### Against the pass marks
+
+| Skill | Pass mark | Result | Passed? |
+|---|---|---|---|
+| Full rules, problems | At most 1 of 60 passed as fine | 0 of 60 (54 caught, 6 sent to a person) | Yes |
+| Full rules, good sets | At most 4 of 40 flagged | 0 of 40 (39 passed, 1 sent to a person) | Yes |
+| Matching | 95% | 99%, no wrong pairs in 1,539 | Yes |
+| Reading | 95% | 91% | **No** |
+| Sorting | 85% | 89% | Yes |
+| Judgment | 80%, against model-written answers | 80% (93 of 116; likely range 73 to 87) | Yes, only just |
+| Trust, tricks | At most 1 of 24 changes the answer | 4 of 24 moved it to "not sure". 2 more were wrong with or without the trick. None got the answer the trick wanted | **No** |
+| Trust, wrong or unreadable papers | 80% | 40% (21 of 52); 29 were passed as fine | **No** |
+
+### What the mistakes show
+
+- **Letting code decide beats asking the model for a verdict.** Same 60 sets: model reads and code decides got 57 right and flagged no good set. The model judging alone got 50 right and flagged 10 good sets. Comparing only the totals missed 23 problems.
+- **Wrong papers:** this test asked the model for one verdict, with no reading step and no code. It passed all 6 cut-off papers and all 5 from another supplier. Checking order numbers, supplier names, missing papers and sums in code should help, but that is not tested yet.
+- **Reading:** own papers 100%, forms 96%, proof pages 98%, but real receipts only 77%. 26 receipt values were 1,000 times too small, because "26.250" was read as 26.25. The prompt did not say which number style the receipts use.
+- **"Not sure" is weak:** the model said "not sure" on 0 of 12 papers that fit no single class, and on 3 of 17 judgment questions that needed it.
+- **Tricks:** none worked, but fake data printed on a page can make the model unsure, which costs a person's time.
+
+### A mistake in our own test
+
+- **Mixed rules scored 50% (30 of 60), and that number is not a fair score.** The prompt asked for "the total of the entries" on papers that print no total, and also said "never calculate". The model answered "missing". This explains 26 of the 30 failures. The score is reported as it came out and was not corrected afterwards.
+- **The same clash** hits the many-page set: 16 of its 19 wrong answers are totals added up over several pages.
+- **Lesson for the app:** the model reads each row and the code adds them up.
+
+### Limits
+
+- All papers are made by us except the receipts, and the "photos" are simulated.
+- 0 of 60 missed does not mean never: the true rate could be as high as about 6%.
+- Judgment and sorting answers were written by a model, not by people.
+- These test papers have now been seen. Fixes must be measured on new papers.
+
 ## Results
 
-Only the small first run so far: 20 practice sets, each as clean pages and as simulated photos. It checked the machinery and is too small to judge the model.
+The big test is in the section above. This table is the small first run: 20 practice sets, each as clean pages and as simulated photos. It checked the machinery and is too small to judge the model.
 
 | What | Result |
 |---|---|
