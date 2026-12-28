@@ -79,6 +79,19 @@ Both the plain baseline prompt and the chosen prompt will run once on the test p
 
 **Added: classes and mixed rules.** Many real rules are not only maths. An example: "if the first paper is for teams and its hours add up to 20, and the next paper is for contractors, email this person". The model decides the class, code does the sum and picks the action. The worst error is firing the wrong action, so it is counted separately from doing nothing.
 
+**Changed: six broad skills instead of many small tests.** The test plan above had become a long list. The papers stay, but results are grouped by what the model can do, with one main score each:
+
+| Skill | Question |
+| --- | --- |
+| Extraction | Does it read values correctly from any kind of paper, and leave missing ones empty? |
+| Classification | Does it put a paper in the right group, using groups a person describes? |
+| Matching | Does it know when two names mean the same item? |
+| Judgment | Does it answer well when no formula can decide? |
+| Full rules | Is the final answer or action right? |
+| Trust | Does it resist tricks, admit when it is not sure, and give the same answer each time? |
+
+Smaller breakdowns, such as photo quality or page count, only help explain a score. They are not separate claims.
+
 ## Results
 
 None yet. No model has read these papers.
