@@ -20,7 +20,7 @@ Newest entry last. Each entry says what was done, why, and what is still unknown
 | Three answers, including "not sure" | A checker that guesses cannot be trusted | Some papers need a person |
 | Qwen3.8-27B, thinking off | Strong published results on short documents, open weights, hosted by several providers | It must prove itself in our own tests |
 | Every page is sent as an image | One path for photos, scans and PDFs, and the visible page is what counts | Text inside digital PDFs is not used by default; that is being compared |
-| Evaluation on a rented H100 instead of an L40S | Published tests of this exact FP8 model show 1,831 tokens/s on an H100 SXM and 181 to 338 on an L40S. The hourly price is about three times higher, so the total should be similar and the run much shorter (estimate) | Startup time costs more |
+| Evaluation on a rented H100 instead of an L40S | Published tests of this exact FP8 model show 575 tokens/s on an H100 SXM and 181 on an L40S, both at 8 requests at once. The H100 went on to 1,831 at 32 requests, a level the L40S was not measured at in that test. The hourly price is about three times higher, so the total should be similar and the run much shorter (estimate) | Startup time costs more |
 | Prompts are chosen on practice papers only | Choosing on the test papers would make the score meaningless | Small differences between prompts cannot be seen with few practice papers |
 
 Sources for the GPU choice: [measured speeds](https://www.spheron.network/tools/llm-benchmarks/models/qwen3-8-27b/), [second set of measurements](https://lucas.rangeltech.net/articles/model-by-gpu-what-fits-runs-fails/), [why the L40S is slow for this format](https://github.com/vllm-project/vllm/issues/58241).
@@ -102,6 +102,14 @@ A separate review of the whole plan found problems before any money was spent.
 - **The order stays:** test the model, build the app, then test the whole app on new papers. Building first was considered and rejected, because what the model can and cannot do should shape the app.
 
 **Decided: no printed and photographed sets.** The 50 real receipts are the only real papers in the run, and they test reading only. So the full-check score will be reported as a result on invented papers with simulated photos, not as proof for real phone photos.
+
+## 28 December 2026: getting ready for the first real run
+
+- **Corrected:** the GPU comparison above first set the H100 at 32 requests against the L40S at 8. At the same load the H100 is about three times faster, not five to ten.
+- **Machine code:** the machine now holds no personal key. It serves the model behind a random key made for one run, and only a small gateway can be reached from outside. 104 tests pass against a fake provider, run twice independently.
+- **Decided: a small run first.** One paper set, then the 20 practice sets, then delete the machine. It checks the unknowns that a fake cannot: a real start, the web address, the real speed and a real deletion.
+- **Backup machine:** the H100 is not always offered. The second choice is an RTX PRO 6000, which is also on the model's published hardware list.
+- **Being checked:** whether published benchmarks already answer some of our tests, so those can be cut.
 
 ## Results
 
