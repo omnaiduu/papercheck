@@ -92,6 +92,15 @@ Both the plain baseline prompt and the chosen prompt will run once on the test p
 
 Smaller breakdowns, such as photo quality or page count, only help explain a score. They are not separate claims.
 
+## 28 December 2026: reviewing our own plan
+
+A separate review of the whole plan found problems before any money was spent.
+
+- **The run had grown too large.** The request lists reached 5,061 requests with 8,211 page images. They are being cut to about 1,800 requests and 2,500 images, with the most important tests first.
+- **Three planned checks were missing:** how sure the model is, whether it asks a question when a rule is vague, and a comparison with a simple rule that only compares totals. Small versions are being added.
+- **There is no pass line yet.** It must be written down before any results are seen.
+- **The order stays:** test the model, build the app, then test the whole app on new papers. Building first was considered and rejected, because what the model can and cannot do should shape the app.
+
 ## Results
 
 None yet. No model has read these papers.
