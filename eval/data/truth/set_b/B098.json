@@ -1,0 +1,293 @@
+{
+ "set_id": "B098",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B3",
+  "invoice": "B3"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "PO-CD04028",
+  "date": "2026-10-27",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "delivery_date": "2026-11-09",
+  "payment_terms": "30 days from bill date",
+  "quote_ref": null,
+  "buyer_tax_no": "57-NK-409157-2",
+  "supplier_tax_no": "65-XP-807393-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": "CD-12097",
+    "description": "LED Batten 4 ft Cool White",
+    "qty": 102,
+    "unit": "Nos",
+    "unit_price": 324,
+    "amount": 33048
+   },
+   {
+    "line": 2,
+    "product": "wire/4",
+    "spec": "(?<![\\d.])4\\s?sq",
+    "item_code": "CD-58247",
+    "description": "FR PVC Copper Wire 4 sq mm (90 m)",
+    "qty": 19,
+    "unit": "coil",
+    "unit_price": 3537,
+    "amount": 67203
+   },
+   {
+    "line": 3,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": "CD-36947",
+    "description": "LED Bulb 12W Cool White B22",
+    "qty": 18,
+    "unit": "Nos",
+    "unit_price": 120,
+    "amount": 2160
+   },
+   {
+    "line": 4,
+    "product": "dbox/4way",
+    "spec": "\\b4[- ]?way",
+    "item_code": "CD-66089",
+    "description": "Distribution Board 4 Way SPN",
+    "qty": 166,
+    "unit": "Nos",
+    "unit_price": 532,
+    "amount": 88312
+   },
+   {
+    "line": 5,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "CD-13107",
+    "description": "MCB SP 32A C-Curve",
+    "qty": 102,
+    "unit": "Nos",
+    "unit_price": 205,
+    "amount": 20910
+   }
+  ],
+  "subtotal": 211633,
+  "tax_rate": 18,
+  "tax_amount": 38093.94,
+  "total": 249726.94
+ },
+ "delivery_note": {
+  "dn_number": "AE-DC-8128",
+  "date": "2026-11-04",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "po_ref": null,
+  "vehicle_no": null,
+  "supplier_tax_no": "65-XP-807393-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al16",
+    "spec": "(?<!\\d)16\\s?sq",
+    "item_code": null,
+    "description": "Armoured Cable Al 4 Core 16 sq mm",
+    "qty": 70,
+    "unit": "m"
+   },
+   {
+    "line": 2,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": null,
+    "description": "LED Batten 4 ft Cool White",
+    "qty": 102,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "wire/4",
+    "spec": "(?<![\\d.])4\\s?sq",
+    "item_code": null,
+    "description": "FR PVC Copper Wire 4 sq mm (90 m)",
+    "qty": 19,
+    "unit": "coil"
+   },
+   {
+    "line": 4,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": null,
+    "description": "LED Bulb 12W Cool White B22",
+    "qty": 18,
+    "unit": "Nos"
+   },
+   {
+    "line": 5,
+    "product": "dbox/4way",
+    "spec": "\\b4[- ]?way",
+    "item_code": null,
+    "description": "Distribution Board 4 Way SPN",
+    "qty": 166,
+    "unit": "Nos"
+   },
+   {
+    "line": 6,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": null,
+    "description": "MCB SP 32A C-Curve",
+    "qty": 102,
+    "unit": "Nos"
+   }
+  ],
+  "signed": false,
+  "remark": "2 packs damp outside, accepted"
+ },
+ "invoice": {
+  "invoice_number": "AE/26/11328",
+  "date": "2026-11-08",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "po_ref": "PO-CD04028",
+  "dn_ref": "AE-DC-8128",
+  "due_date": null,
+  "supplier_tax_no": "65-XP-807393-9",
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al16",
+    "spec": "(?<!\\d)16\\s?sq",
+    "item_code": null,
+    "description": "Armoured Cable Al 4 Core 16 sq mm",
+    "qty": 70,
+    "unit": "m",
+    "unit_price": 162,
+    "amount": 11340
+   },
+   {
+    "line": 2,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": null,
+    "description": "LED Batten 4 ft Cool White",
+    "qty": 102,
+    "unit": "Nos",
+    "unit_price": 324,
+    "amount": 33048
+   },
+   {
+    "line": 3,
+    "product": "wire/4",
+    "spec": "(?<![\\d.])4\\s?sq",
+    "item_code": null,
+    "description": "FR PVC Copper Wire 4 sq mm (90 m)",
+    "qty": 19,
+    "unit": "coil",
+    "unit_price": 3537,
+    "amount": 67203
+   },
+   {
+    "line": 4,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": null,
+    "description": "LED Bulb 12W Cool White B22",
+    "qty": 18,
+    "unit": "Nos",
+    "unit_price": 120,
+    "amount": 2160
+   },
+   {
+    "line": 5,
+    "product": "dbox/4way",
+    "spec": "\\b4[- ]?way",
+    "item_code": null,
+    "description": "Distribution Board 4 Way SPN",
+    "qty": 166,
+    "unit": "Nos",
+    "unit_price": 532,
+    "amount": 88312
+   },
+   {
+    "line": 6,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": null,
+    "description": "MCB SP 32A C-Curve",
+    "qty": 102,
+    "unit": "Nos",
+    "unit_price": 205,
+    "amount": 20910
+   }
+  ],
+  "subtotal": 222973,
+  "tax_rate": 18,
+  "tax_amount": 40135.14,
+  "total": 263108.14
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 2,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 3,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": 4,
+   "delivery_note": 5,
+   "invoice": 5
+  },
+  {
+   "order": 5,
+   "delivery_note": 6,
+   "invoice": 6
+  },
+  {
+   "order": null,
+   "delivery_note": 1,
+   "invoice": 1
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_not_ordered",
+ "problems": [
+  {
+   "type": "billed_not_ordered",
+   "line": 1,
+   "description": "Armoured Cable Al 4 Core 16 sq mm",
+   "billed_qty": 70,
+   "billed_price": 162,
+   "ordered_qty": null,
+   "ordered_price": null,
+   "delivered_qty": 70
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "plain2"
+ }
+}

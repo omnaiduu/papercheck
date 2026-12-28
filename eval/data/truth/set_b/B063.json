@@ -1,0 +1,243 @@
+{
+ "set_id": "B063",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B3",
+  "invoice": "B3"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "PO-HFP03329",
+  "date": "2026-11-18",
+  "buyer_name": "Halvora Facility Partners",
+  "buyer_address": "57 Cinder Street, Port Ellery",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "delivery_date": "2026-12-02",
+  "payment_terms": "Cash on delivery",
+  "quote_ref": null,
+  "buyer_tax_no": "87-LN-354062-5",
+  "supplier_tax_no": "13-FX-853060-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tea/250g",
+    "spec": "250\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 250 g",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 127,
+    "amount": 3810
+   },
+   {
+    "line": 2,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 500 g",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 266,
+    "amount": 7980
+   },
+   {
+    "line": 3,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "Black Pepper Powder",
+    "qty": 70,
+    "unit": "kg",
+    "unit_price": 659,
+    "amount": 46130
+   },
+   {
+    "line": 4,
+    "product": "sugar/white",
+    "spec": "white|S-30",
+    "item_code": null,
+    "description": "White Sugar S-30 50 kg",
+    "qty": 145,
+    "unit": "bag",
+    "unit_price": 2116,
+    "amount": 306820
+   }
+  ],
+  "subtotal": 364740,
+  "tax_rate": 5,
+  "tax_amount": 18237,
+  "total": 382977
+ },
+ "delivery_note": {
+  "dn_number": "SWF-DC-7429",
+  "date": "2026-11-22",
+  "buyer_name": "Halvora Facility Partners",
+  "buyer_address": "57 Cinder Street, Port Ellery",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": null,
+  "vehicle_no": "ZT 14 VL 3682",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 500 g",
+    "qty": 30,
+    "unit": "pkt"
+   },
+   {
+    "line": 2,
+    "product": "tea/250g",
+    "spec": "250\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 250 g",
+    "qty": 30,
+    "unit": "pkt"
+   },
+   {
+    "line": 3,
+    "product": "sugar/white",
+    "spec": "white|S-30",
+    "item_code": null,
+    "description": "White Sugar S-30 50 kg",
+    "qty": 145,
+    "unit": "bag"
+   },
+   {
+    "line": 4,
+    "product": "pepper/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "White Pepper Powder",
+    "qty": 70,
+    "unit": "kg"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "SWF/26/10629",
+  "date": "2026-11-23",
+  "buyer_name": "Halvora Facility Partners",
+  "buyer_address": "57 Cinder Street, Port Ellery",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": "PO-HFP03329",
+  "dn_ref": "SWF-DC-7429",
+  "due_date": null,
+  "supplier_tax_no": "13-FX-853060-4",
+  "buyer_tax_no": "87-LN-354062-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "Black Pepper Powder",
+    "qty": 70,
+    "unit": "kg",
+    "unit_price": 659,
+    "amount": 46130
+   },
+   {
+    "line": 2,
+    "product": "tea/250g",
+    "spec": "250\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 250 g",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 127,
+    "amount": 3810
+   },
+   {
+    "line": 3,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 500 g",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 266,
+    "amount": 7980
+   },
+   {
+    "line": 4,
+    "product": "sugar/white",
+    "spec": "white|S-30",
+    "item_code": null,
+    "description": "White Sugar S-30 50 kg",
+    "qty": 145,
+    "unit": "bag",
+    "unit_price": 2116,
+    "amount": 306820
+   }
+  ],
+  "subtotal": 364740,
+  "tax_rate": 5,
+  "tax_amount": 18237,
+  "total": 382977
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 2,
+   "delivery_note": 1,
+   "invoice": 3
+  },
+  {
+   "order": 3,
+   "delivery_note": null,
+   "invoice": 1
+  },
+  {
+   "order": 4,
+   "delivery_note": 3,
+   "invoice": 4
+  },
+  {
+   "order": null,
+   "delivery_note": 4,
+   "invoice": null
+  }
+ ],
+ "variant_of": [
+  {
+   "paper": "delivery_note",
+   "line": 4,
+   "order_line": 3
+  }
+ ],
+ "problem_type": "wrong_variant",
+ "problems": [
+  {
+   "type": "wrong_variant",
+   "paper": "delivery_note",
+   "line": 4,
+   "description": "White Pepper Powder",
+   "ordered": "Black Pepper Powder",
+   "ordered_product": "pepper/black",
+   "got_product": "pepper/white"
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain"
+ }
+}

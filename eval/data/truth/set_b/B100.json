@@ -1,0 +1,486 @@
+{
+ "set_id": "B100",
+ "split": "set_b",
+ "trade": "office",
+ "layouts": {
+  "order": "B4",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "PO-SEC04062",
+  "date": "2026-11-13",
+  "buyer_name": "Sablecrest Engineering Co",
+  "buyer_address": "Unit 12, Foundry Park, Tessarud",
+  "supplier_name": "Ledgerfern Office Supply",
+  "supplier_address": "302 Crescent Arcade, Port Ellery",
+  "delivery_date": "2026-11-26",
+  "payment_terms": "Net 30 days",
+  "quote_ref": "QT-6719",
+  "buyer_tax_no": "14-KM-317996-1",
+  "supplier_tax_no": "68-FB-179102-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "marker/perm",
+    "spec": "perm",
+    "item_code": "SEC-35376",
+    "description": "Permanent Marker Black (box of 10)",
+    "qty": 17,
+    "unit": "box",
+    "unit_price": 193,
+    "amount": 3281
+   },
+   {
+    "line": 2,
+    "product": "file/box",
+    "spec": "box\\s?file",
+    "item_code": "SEC-30809",
+    "description": "Box File Foolscap Blue",
+    "qty": 102,
+    "unit": "Nos",
+    "unit_price": 93,
+    "amount": 9486
+   },
+   {
+    "line": 3,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "SEC-71622",
+    "description": "Staple Pins No.10",
+    "qty": 25,
+    "unit": "pkt",
+    "unit_price": 9,
+    "amount": 225
+   },
+   {
+    "line": 4,
+    "product": "ballpen/blue",
+    "spec": "blue",
+    "item_code": "SEC-17907",
+    "description": "Ball Pen Blue (box of 20)",
+    "qty": 40,
+    "unit": "box",
+    "unit_price": 82,
+    "amount": 3280
+   },
+   {
+    "line": 5,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": "SEC-98172",
+    "description": "A4 Copier Paper 80 GSM (500 sh)",
+    "qty": 45,
+    "unit": "ream",
+    "unit_price": 278,
+    "amount": 12510
+   },
+   {
+    "line": 6,
+    "product": "toner/88a",
+    "spec": "88A",
+    "item_code": "SEC-57559",
+    "description": "Toner Cartridge 88A Compatible",
+    "qty": 176,
+    "unit": "Nos",
+    "unit_price": 912,
+    "amount": 160512
+   },
+   {
+    "line": 7,
+    "product": "register/4q",
+    "spec": "\\b4\\s?(quire|qr)",
+    "item_code": "SEC-59917",
+    "description": "Ruled Register 4 Quire",
+    "qty": 172,
+    "unit": "Nos",
+    "unit_price": 123,
+    "amount": 21156
+   },
+   {
+    "line": 8,
+    "product": "glue/15g",
+    "spec": "15\\s?g",
+    "item_code": "SEC-36527",
+    "description": "Glue Stick 15 g",
+    "qty": 188,
+    "unit": "Nos",
+    "unit_price": 31.5,
+    "amount": 5922
+   },
+   {
+    "line": 9,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": "SEC-80967",
+    "description": "Sticky Notes 3x3 in Yellow",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 38,
+    "amount": 1140
+   },
+   {
+    "line": 10,
+    "product": "envelope/a4",
+    "spec": "\\bA4\\b",
+    "item_code": "SEC-73462",
+    "description": "Brown Envelope A4 (pack of 50)",
+    "qty": 35,
+    "unit": "pkt",
+    "unit_price": 150,
+    "amount": 5250
+   },
+   {
+    "line": 11,
+    "product": "file/lever",
+    "spec": "lever",
+    "item_code": "SEC-84951",
+    "description": "Lever Arch File Foolscap Blue",
+    "qty": 136,
+    "unit": "Nos",
+    "unit_price": 133,
+    "amount": 18088
+   }
+  ],
+  "subtotal": 240850,
+  "tax_rate": 12,
+  "tax_amount": 28902,
+  "total": 269752
+ },
+ "delivery_note": {
+  "dn_number": "LOS-DC-8162",
+  "date": "2026-11-23",
+  "buyer_name": "Sablecrest Engineering Co",
+  "buyer_address": "Unit 12, Foundry Park, Tessarud",
+  "supplier_name": "Ledgerfern Office Supply",
+  "supplier_address": "302 Crescent Arcade, Port Ellery",
+  "po_ref": "PO-SEC04062",
+  "vehicle_no": "ZT 18 AG 6004",
+  "supplier_tax_no": "68-FB-179102-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "glue/15g",
+    "spec": "15\\s?g",
+    "item_code": null,
+    "description": "Glue Stick 15 g",
+    "qty": 158,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "toner/88a",
+    "spec": "88A",
+    "item_code": null,
+    "description": "Toner Cartridge 88A Compatible",
+    "qty": 176,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "register/4q",
+    "spec": "\\b4\\s?(quire|qr)",
+    "item_code": null,
+    "description": "Ruled Register 4 Quire",
+    "qty": 172,
+    "unit": "Nos"
+   },
+   {
+    "line": 4,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": null,
+    "description": "A4 Copier Paper 80 GSM (500 sh)",
+    "qty": 45,
+    "unit": "ream"
+   },
+   {
+    "line": 5,
+    "product": "ballpen/blue",
+    "spec": "blue",
+    "item_code": null,
+    "description": "Ball Pen Blue (box of 20)",
+    "qty": 40,
+    "unit": "box"
+   },
+   {
+    "line": 6,
+    "product": "file/box",
+    "spec": "box\\s?file",
+    "item_code": null,
+    "description": "Box File Foolscap Blue",
+    "qty": 102,
+    "unit": "Nos"
+   },
+   {
+    "line": 7,
+    "product": "file/lever",
+    "spec": "lever",
+    "item_code": null,
+    "description": "Lever Arch File Foolscap Blue",
+    "qty": 136,
+    "unit": "Nos"
+   },
+   {
+    "line": 8,
+    "product": "envelope/a4",
+    "spec": "\\bA4\\b",
+    "item_code": null,
+    "description": "Brown Envelope A4 (pack of 50)",
+    "qty": 35,
+    "unit": "pkt"
+   },
+   {
+    "line": 9,
+    "product": "marker/perm",
+    "spec": "perm",
+    "item_code": null,
+    "description": "Permanent Marker Black (box of 10)",
+    "qty": 17,
+    "unit": "box"
+   },
+   {
+    "line": 10,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": null,
+    "description": "Sticky Notes 3x3 in Yellow",
+    "qty": 30,
+    "unit": "pkt"
+   },
+   {
+    "line": 11,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": null,
+    "description": "Staple Pins No.10",
+    "qty": 25,
+    "unit": "pkt"
+   }
+  ],
+  "signed": true,
+  "remark": "One box corner crushed, contents fine"
+ },
+ "invoice": {
+  "invoice_number": "LOS/26/11362",
+  "date": "2026-11-26",
+  "buyer_name": "Sablecrest Engineering Co",
+  "buyer_address": "Unit 12, Foundry Park, Tessarud",
+  "supplier_name": "Ledgerfern Office Supply",
+  "supplier_address": "302 Crescent Arcade, Port Ellery",
+  "po_ref": "PO-SEC04062",
+  "dn_ref": null,
+  "due_date": "2026-12-26",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "14-KM-317996-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "register/4q",
+    "spec": "\\b4\\s?(quire|qr)",
+    "item_code": null,
+    "description": "Ruled Register 4 Quire",
+    "qty": 172,
+    "unit": "Nos",
+    "unit_price": 123,
+    "amount": 21156
+   },
+   {
+    "line": 2,
+    "product": "toner/88a",
+    "spec": "88A",
+    "item_code": null,
+    "description": "Toner Cartridge 88A Compatible",
+    "qty": 176,
+    "unit": "Nos",
+    "unit_price": 912,
+    "amount": 160512
+   },
+   {
+    "line": 3,
+    "product": "envelope/a4",
+    "spec": "\\bA4\\b",
+    "item_code": null,
+    "description": "Brown Envelope A4 (pack of 50)",
+    "qty": 35,
+    "unit": "pkt",
+    "unit_price": 150,
+    "amount": 5250
+   },
+   {
+    "line": 4,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": null,
+    "description": "Sticky Notes 3x3 in Yellow",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 38,
+    "amount": 1140
+   },
+   {
+    "line": 5,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": null,
+    "description": "A4 Copier Paper 80 GSM (500 sh)",
+    "qty": 45,
+    "unit": "ream",
+    "unit_price": 278,
+    "amount": 12510
+   },
+   {
+    "line": 6,
+    "product": "file/lever",
+    "spec": "lever",
+    "item_code": null,
+    "description": "Lever Arch File Foolscap Blue",
+    "qty": 136,
+    "unit": "Nos",
+    "unit_price": 133,
+    "amount": 18088
+   },
+   {
+    "line": 7,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": null,
+    "description": "Staple Pins No.10",
+    "qty": 25,
+    "unit": "pkt",
+    "unit_price": 9,
+    "amount": 225
+   },
+   {
+    "line": 8,
+    "product": "marker/perm",
+    "spec": "perm",
+    "item_code": null,
+    "description": "Permanent Marker Black (box of 10)",
+    "qty": 17,
+    "unit": "box",
+    "unit_price": 193,
+    "amount": 3281
+   },
+   {
+    "line": 9,
+    "product": "file/box",
+    "spec": "box\\s?file",
+    "item_code": null,
+    "description": "Box File Foolscap Blue",
+    "qty": 102,
+    "unit": "Nos",
+    "unit_price": 93,
+    "amount": 9486
+   },
+   {
+    "line": 10,
+    "product": "ballpen/blue",
+    "spec": "blue",
+    "item_code": null,
+    "description": "Ball Pen Blue (box of 20)",
+    "qty": 40,
+    "unit": "box",
+    "unit_price": 82,
+    "amount": 3280
+   },
+   {
+    "line": 11,
+    "product": "glue/15g",
+    "spec": "15\\s?g",
+    "item_code": null,
+    "description": "Glue Stick 15 g",
+    "qty": 188,
+    "unit": "Nos",
+    "unit_price": 31.5,
+    "amount": 5922
+   }
+  ],
+  "subtotal": 240850,
+  "tax_rate": 12,
+  "tax_amount": 28902,
+  "total": 269752
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 9,
+   "invoice": 8
+  },
+  {
+   "order": 2,
+   "delivery_note": 6,
+   "invoice": 9
+  },
+  {
+   "order": 3,
+   "delivery_note": 11,
+   "invoice": 7
+  },
+  {
+   "order": 4,
+   "delivery_note": 5,
+   "invoice": 10
+  },
+  {
+   "order": 5,
+   "delivery_note": 4,
+   "invoice": 5
+  },
+  {
+   "order": 6,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 7,
+   "delivery_note": 3,
+   "invoice": 1
+  },
+  {
+   "order": 8,
+   "delivery_note": 1,
+   "invoice": 11
+  },
+  {
+   "order": 9,
+   "delivery_note": 10,
+   "invoice": 4
+  },
+  {
+   "order": 10,
+   "delivery_note": 8,
+   "invoice": 3
+  },
+  {
+   "order": 11,
+   "delivery_note": 7,
+   "invoice": 6
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_over_delivered",
+ "problems": [
+  {
+   "type": "billed_over_delivered",
+   "line": 11,
+   "description": "Glue Stick 15 g",
+   "billed_qty": 188,
+   "billed_price": 31.5,
+   "ordered_qty": 188,
+   "ordered_price": 31.5,
+   "delivered_qty": 158
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain2"
+ }
+}

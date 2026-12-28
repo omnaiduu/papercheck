@@ -1,0 +1,206 @@
+{
+ "set_id": "B019",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-QI02313",
+  "date": "2026-10-20",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Marigold Grain Traders",
+  "supplier_address": "Stall 61, Wholesale Yard, Sarnagiri",
+  "delivery_date": null,
+  "payment_terms": "50% advance",
+  "quote_ref": null,
+  "buyer_tax_no": "34-RT-523299-9",
+  "supplier_tax_no": "71-XG-456126-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": null,
+    "description": "Skimmed Milk Powder 1 kg",
+    "qty": 70,
+    "unit": "pkt",
+    "unit_price": 435,
+    "amount": 30450
+   },
+   {
+    "line": 2,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": null,
+    "description": "Basmati Rice 5 kg",
+    "qty": 150,
+    "unit": "bag",
+    "unit_price": 540,
+    "amount": 81000
+   },
+   {
+    "line": 3,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 245,
+    "unit": "bag",
+    "unit_price": 378,
+    "amount": 92610
+   }
+  ],
+  "subtotal": 204060,
+  "tax_rate": 5,
+  "tax_amount": 10203,
+  "total": 214263
+ },
+ "delivery_note": {
+  "dn_number": "MGT-DC-6413",
+  "date": "2026-10-24",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Marigold Grain Traders",
+  "supplier_address": "Stall 61, Wholesale Yard, Sarnagiri",
+  "po_ref": "PO-QI02313",
+  "vehicle_no": "ZT 08 JP 9190",
+  "supplier_tax_no": "71-XG-456126-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": "MGT-44078",
+    "description": "Milk Powder (skimmed) 1kg",
+    "qty": 70,
+    "unit": "pkt"
+   },
+   {
+    "line": 2,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": "MGT-87692",
+    "description": "Harvest Crest Basmati 5Kg",
+    "qty": 150,
+    "unit": "bags"
+   },
+   {
+    "line": 3,
+    "product": "atta/whole",
+    "spec": "whole\\s?-?wheat|w/?wheat",
+    "item_code": "MGT-22401",
+    "description": "Atta (whole wheat) 10KG",
+    "qty": 245,
+    "unit": "bags"
+   }
+  ],
+  "signed": true,
+  "remark": "Label smudged on 1 pack, accepted"
+ },
+ "invoice": {
+  "invoice_number": "MGT/26/9613",
+  "date": "2026-10-27",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Marigold Grain Traders",
+  "supplier_address": "Stall 61, Wholesale Yard, Sarnagiri",
+  "po_ref": null,
+  "dn_ref": "MGT-DC-6413",
+  "due_date": "2026-12-11",
+  "supplier_tax_no": "71-XG-456126-1",
+  "buyer_tax_no": "34-RT-523299-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": "MGT-44078",
+    "description": "Milk Powder (skimmed) 1kg",
+    "qty": 70,
+    "unit": "pkt",
+    "unit_price": 435,
+    "amount": 30450
+   },
+   {
+    "line": 2,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": "MGT-87692",
+    "description": "Harvest Crest Basmati 5Kg",
+    "qty": 150,
+    "unit": "bag",
+    "unit_price": 540,
+    "amount": 81000
+   },
+   {
+    "line": 3,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": "MGT-35653",
+    "description": "Maida 10KG",
+    "qty": 245,
+    "unit": "bag",
+    "unit_price": 378,
+    "amount": 92610
+   }
+  ],
+  "subtotal": 204060,
+  "tax_rate": 5,
+  "tax_amount": 10203,
+  "total": 214263
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": null,
+   "invoice": 3
+  },
+  {
+   "order": null,
+   "delivery_note": 3,
+   "invoice": null
+  }
+ ],
+ "variant_of": [
+  {
+   "paper": "delivery_note",
+   "line": 3,
+   "order_line": 3
+  }
+ ],
+ "problem_type": "wrong_variant",
+ "problems": [
+  {
+   "type": "wrong_variant",
+   "paper": "delivery_note",
+   "line": 3,
+   "description": "Atta (whole wheat) 10KG",
+   "ordered": "Refined Flour (Maida) 10 kg",
+   "ordered_product": "atta/maida",
+   "got_product": "atta/whole"
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "comma2"
+ }
+}

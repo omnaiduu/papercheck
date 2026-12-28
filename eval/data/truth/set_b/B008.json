@@ -1,0 +1,186 @@
+{
+ "set_id": "B008",
+ "split": "set_b",
+ "trade": "office",
+ "layouts": {
+  "order": "B4",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "MLC/PO/02124",
+  "date": "2026-05-22",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Nibwood Stationers",
+  "supplier_address": "5 College Street, Ombrela",
+  "delivery_date": "2026-06-06",
+  "payment_terms": null,
+  "quote_ref": "QT-1673",
+  "buyer_tax_no": "34-RC-379532-6",
+  "supplier_tax_no": "49-PX-674642-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "MLC-37946",
+    "description": "Sticky Notes 3x5 in Yellow",
+    "qty": 15,
+    "unit": "pkt",
+    "unit_price": 54.5,
+    "amount": 817.5
+   },
+   {
+    "line": 2,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "MLC-61161",
+    "description": "Staple Pins No.10",
+    "qty": 35,
+    "unit": "pkt",
+    "unit_price": 8.5,
+    "amount": 297.5
+   },
+   {
+    "line": 3,
+    "product": "register/4q",
+    "spec": "\\b4\\s?(quire|qr)",
+    "item_code": "MLC-75078",
+    "description": "Ruled Register 4 Quire",
+    "qty": 176,
+    "unit": "Nos",
+    "unit_price": 111,
+    "amount": 19536
+   }
+  ],
+  "subtotal": 20651,
+  "tax_rate": 12,
+  "tax_amount": 2478.12,
+  "total": 23129.12
+ },
+ "delivery_note": {
+  "dn_number": "NS-DC-6224",
+  "date": "2026-05-27",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Nibwood Stationers",
+  "supplier_address": "5 College Street, Ombrela",
+  "po_ref": null,
+  "vehicle_no": "ZT 40 ET 6057",
+  "supplier_tax_no": "49-PX-674642-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "NS-98064",
+    "description": "Yellow Self-Stick Notes 3 x 5",
+    "qty": 15,
+    "unit": "packet"
+   },
+   {
+    "line": 2,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "NS-48926",
+    "description": "PIN STAPLE No 10",
+    "qty": 35,
+    "unit": "packet"
+   },
+   {
+    "line": 3,
+    "product": "register/4q",
+    "spec": "\\b4\\s?(quire|qr)",
+    "item_code": "NS-12504",
+    "description": "4 QUIRE RULED REGISTER",
+    "qty": 77,
+    "unit": "pcs"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "NS/26/9424",
+  "date": "2026-05-31",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Nibwood Stationers",
+  "supplier_address": "5 College Street, Ombrela",
+  "po_ref": null,
+  "dn_ref": "NS-DC-6224",
+  "due_date": "2026-06-30",
+  "supplier_tax_no": "49-PX-674642-9",
+  "buyer_tax_no": "34-RC-379532-6",
+  "lines": [
+   {
+    "line": 1,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "NS-98064",
+    "description": "Yellow Self-Stick Notes 3 x 5",
+    "qty": 15,
+    "unit": "pkt",
+    "unit_price": 54.5,
+    "amount": 817.5
+   },
+   {
+    "line": 2,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "NS-48926",
+    "description": "Stapler Pin #10",
+    "qty": 35,
+    "unit": "pkt",
+    "unit_price": 8.5,
+    "amount": 297.5
+   },
+   {
+    "line": 3,
+    "product": "register/4q",
+    "spec": "\\b4\\s?(quire|qr)",
+    "item_code": "NS-12504",
+    "description": "4 QUIRE RULED REGISTER",
+    "qty": 77,
+    "unit": "Nos",
+    "unit_price": 111,
+    "amount": 8547
+   }
+  ],
+  "subtotal": 9662,
+  "tax_rate": 12,
+  "tax_amount": 1159.44,
+  "total": 10821.44
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "comma0"
+ }
+}

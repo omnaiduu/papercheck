@@ -1,0 +1,403 @@
+{
+ "set_id": "B061",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-CD03280",
+  "date": "2026-07-21",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "delivery_date": "2026-08-04",
+  "payment_terms": "Cash on delivery",
+  "quote_ref": null,
+  "buyer_tax_no": "57-NK-409157-2",
+  "supplier_tax_no": "10-RT-778566-7",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tmt/16mm",
+    "spec": "16\\s?mm",
+    "item_code": null,
+    "description": "TMT Steel Bar Fe500 16 mm x 12 m",
+    "qty": 78,
+    "unit": "Nos",
+    "unit_price": 1264,
+    "amount": 98592
+   },
+   {
+    "line": 2,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "Solid Concrete Block 6 inch",
+    "qty": 12,
+    "unit": "Nos",
+    "unit_price": 43.5,
+    "amount": 522
+   },
+   {
+    "line": 3,
+    "product": "bindwire/20g",
+    "spec": "20\\s?(g|swg|gauge)",
+    "item_code": null,
+    "description": "MS Binding Wire 20 Gauge",
+    "qty": 40,
+    "unit": "kg",
+    "unit_price": 87.5,
+    "amount": 3500
+   },
+   {
+    "line": 4,
+    "product": "tmt/10mm",
+    "spec": "10\\s?mm",
+    "item_code": null,
+    "description": "TMT Steel Bar Fe500 10 mm x 12 m",
+    "qty": 160,
+    "unit": "Nos",
+    "unit_price": 483,
+    "amount": 77280
+   },
+   {
+    "line": 5,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": null,
+    "description": "Tile Adhesive Grey 20 kg",
+    "qty": 170,
+    "unit": "bag",
+    "unit_price": 407,
+    "amount": 69190
+   },
+   {
+    "line": 6,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "Commercial Plywood 8x4 ft 12 mm",
+    "qty": 58,
+    "unit": "Nos",
+    "unit_price": 1542,
+    "amount": 89436
+   },
+   {
+    "line": 7,
+    "product": "aggregate/20mm",
+    "spec": "20\\s?mm",
+    "item_code": null,
+    "description": "Crushed Stone Aggregate 20 mm",
+    "qty": 6,
+    "unit": "ton",
+    "unit_price": 1350,
+    "amount": 8100
+   },
+   {
+    "line": 8,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": null,
+    "description": "OPC 53 Grade Cement 50 kg",
+    "qty": 75,
+    "unit": "bag",
+    "unit_price": 420,
+    "amount": 31500
+   }
+  ],
+  "subtotal": 378120,
+  "tax_rate": 18,
+  "tax_amount": 68061.6,
+  "total": 446181.6
+ },
+ "delivery_note": {
+  "dn_number": "DMC-DC-7380",
+  "date": "2026-08-02",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "po_ref": null,
+  "vehicle_no": "ZT 25 CT 6569",
+  "supplier_tax_no": "10-RT-778566-7",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tmt/16mm",
+    "spec": "16\\s?mm",
+    "item_code": null,
+    "description": "Rebar TMT 16 mm Fe-500, 12 m len",
+    "qty": 78,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "6in Concrete Solid Block",
+    "qty": 12,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "bindwire/20g",
+    "spec": "20\\s?(g|swg|gauge)",
+    "item_code": null,
+    "description": "20G Annealed Binding Wire",
+    "qty": 35,
+    "unit": "kgs"
+   },
+   {
+    "line": 4,
+    "product": "tmt/10mm",
+    "spec": "10\\s?mm",
+    "item_code": null,
+    "description": "Rebar TMT 10 mm Fe-500, 12 m len",
+    "qty": 160,
+    "unit": "Nos"
+   },
+   {
+    "line": 5,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": null,
+    "description": "Grey Tile Fixing Adhesive (20Kg)",
+    "qty": 170,
+    "unit": "bags"
+   },
+   {
+    "line": 6,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "Ply Comm. 8 x 4 x 12MM",
+    "qty": 58,
+    "unit": "Nos"
+   },
+   {
+    "line": 7,
+    "product": "floortile/800x800",
+    "spec": "800\\s?[xX]\\s?800",
+    "item_code": null,
+    "description": "Lumaro Vitrified 800X800 IVORY",
+    "qty": 45,
+    "unit": "Box"
+   },
+   {
+    "line": 8,
+    "product": "aggregate/20mm",
+    "spec": "20\\s?mm",
+    "item_code": null,
+    "description": "Stone Chips 20 MM",
+    "qty": 2,
+    "unit": "ton"
+   },
+   {
+    "line": 9,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": null,
+    "description": "50kg Cement, Gr.53 OPC",
+    "qty": 75,
+    "unit": "bags"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "DMC/26/10580",
+  "date": "2026-08-02",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "po_ref": "PO-CD03280",
+  "dn_ref": "DMC-DC-7380",
+  "due_date": "2026-08-17",
+  "supplier_tax_no": "10-RT-778566-7",
+  "buyer_tax_no": "57-NK-409157-2",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tmt/16mm",
+    "spec": "16\\s?mm",
+    "item_code": null,
+    "description": "Rebar TMT 16 mm Fe-500, 12 m len",
+    "qty": 78,
+    "unit": "pcs",
+    "unit_price": 1264,
+    "amount": 98592
+   },
+   {
+    "line": 2,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "6in Concrete Solid Block",
+    "qty": 12,
+    "unit": "pcs",
+    "unit_price": 43.5,
+    "amount": 522
+   },
+   {
+    "line": 3,
+    "product": "bindwire/20g",
+    "spec": "20\\s?(g|swg|gauge)",
+    "item_code": null,
+    "description": "Binding Wire (MS) 20 SWG",
+    "qty": 35,
+    "unit": "kg",
+    "unit_price": 87.5,
+    "amount": 3062.5
+   },
+   {
+    "line": 4,
+    "product": "tmt/10mm",
+    "spec": "10\\s?mm",
+    "item_code": null,
+    "description": "Rebar TMT 10 mm Fe-500, 12 m len",
+    "qty": 160,
+    "unit": "pcs",
+    "unit_price": 483,
+    "amount": 77280
+   },
+   {
+    "line": 5,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": null,
+    "description": "Grey Tile Fixing Adhesive (20Kg)",
+    "qty": 170,
+    "unit": "Bag",
+    "unit_price": 407,
+    "amount": 69190
+   },
+   {
+    "line": 6,
+    "product": "floortile/800x800",
+    "spec": "800\\s?[xX]\\s?800",
+    "item_code": null,
+    "description": "Lumaro Vitrified 800X800 IVORY",
+    "qty": 45,
+    "unit": "bx",
+    "unit_price": 1240,
+    "amount": 55800
+   },
+   {
+    "line": 7,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "Ply Comm. 8 x 4 x 12MM",
+    "qty": 58,
+    "unit": "pcs",
+    "unit_price": 1542,
+    "amount": 89436
+   },
+   {
+    "line": 8,
+    "product": "aggregate/20mm",
+    "spec": "20\\s?mm",
+    "item_code": null,
+    "description": "Agg. 20mm blue metal",
+    "qty": 2,
+    "unit": "ton",
+    "unit_price": 1350,
+    "amount": 2700
+   },
+   {
+    "line": 9,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": null,
+    "description": "50kg Cement, Gr.53 OPC",
+    "qty": 75,
+    "unit": "Bag",
+    "unit_price": 420,
+    "amount": 31500
+   }
+  ],
+  "subtotal": 428082.5,
+  "tax_rate": 18,
+  "tax_amount": 77054.85,
+  "total": 505137.35
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": 5,
+   "delivery_note": 5,
+   "invoice": 5
+  },
+  {
+   "order": 6,
+   "delivery_note": 6,
+   "invoice": 7
+  },
+  {
+   "order": 7,
+   "delivery_note": 8,
+   "invoice": 8
+  },
+  {
+   "order": 8,
+   "delivery_note": 9,
+   "invoice": 9
+  },
+  {
+   "order": null,
+   "delivery_note": 7,
+   "invoice": 6
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_not_ordered",
+ "problems": [
+  {
+   "type": "billed_not_ordered",
+   "line": 6,
+   "description": "Lumaro Vitrified 800X800 IVORY",
+   "billed_qty": 45,
+   "billed_price": 1240,
+   "ordered_qty": null,
+   "ordered_price": null,
+   "delivered_qty": 45
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "similar_items",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "plain"
+ }
+}

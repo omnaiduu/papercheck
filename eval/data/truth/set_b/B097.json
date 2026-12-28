@@ -1,0 +1,512 @@
+{
+ "set_id": "B097",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "PO-CD04018",
+  "date": "2026-04-04",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "delivery_date": "2026-04-16",
+  "payment_terms": "30 days from bill date",
+  "quote_ref": "QT-5273",
+  "buyer_tax_no": null,
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "brick/fly",
+    "spec": "fly\\s?-?ash",
+    "item_code": null,
+    "description": "Fly Ash Brick 230x110x75",
+    "qty": 42,
+    "unit": "Nos",
+    "unit_price": 7.5,
+    "amount": 315
+   },
+   {
+    "line": 2,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": null,
+    "description": "Commercial Plywood 8x4 ft 18 mm",
+    "qty": 38,
+    "unit": "Nos",
+    "unit_price": 2200,
+    "amount": 83600
+   },
+   {
+    "line": 3,
+    "product": "aggregate/20mm",
+    "spec": "20\\s?mm",
+    "item_code": null,
+    "description": "Crushed Stone Aggregate 20 mm",
+    "qty": 11,
+    "unit": "ton",
+    "unit_price": 1381,
+    "amount": 15191
+   },
+   {
+    "line": 4,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": null,
+    "description": "Tile Adhesive Grey 20 kg",
+    "qty": 80,
+    "unit": "bag",
+    "unit_price": 402,
+    "amount": 32160
+   },
+   {
+    "line": 5,
+    "product": "block/4in",
+    "spec": "\\b4\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "Solid Concrete Block 4 inch",
+    "qty": 102,
+    "unit": "Nos",
+    "unit_price": 34.5,
+    "amount": 3519
+   },
+   {
+    "line": 6,
+    "product": "bindwire/20g",
+    "spec": "20\\s?(g|swg|gauge)",
+    "item_code": null,
+    "description": "MS Binding Wire 20 Gauge",
+    "qty": 85,
+    "unit": "kg",
+    "unit_price": 84.5,
+    "amount": 7182.5
+   },
+   {
+    "line": 7,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "TMT Steel Bar Fe500 12 mm x 12 m",
+    "qty": 104,
+    "unit": "Nos",
+    "unit_price": 647,
+    "amount": 67288
+   },
+   {
+    "line": 8,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": null,
+    "description": "OPC 53 Grade Cement 50 kg",
+    "qty": 125,
+    "unit": "bag",
+    "unit_price": 417,
+    "amount": 52125
+   },
+   {
+    "line": 9,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "Commercial Plywood 8x4 ft 12 mm",
+    "qty": 48,
+    "unit": "Nos",
+    "unit_price": 1403,
+    "amount": 67344
+   },
+   {
+    "line": 10,
+    "product": "tmt/16mm",
+    "spec": "16\\s?mm",
+    "item_code": null,
+    "description": "TMT Steel Bar Fe500 16 mm x 12 m",
+    "qty": 112,
+    "unit": "Nos",
+    "unit_price": 1270,
+    "amount": 142240
+   },
+   {
+    "line": 11,
+    "product": "floortile/800x800",
+    "spec": "800\\s?[xX]\\s?800",
+    "item_code": null,
+    "description": "Vitrified Floor Tile 800x800 Ivory",
+    "qty": 60,
+    "unit": "box",
+    "unit_price": 1235,
+    "amount": 74100
+   },
+   {
+    "line": 12,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": null,
+    "description": "River Sand Fine",
+    "qty": 24,
+    "unit": "ton",
+    "unit_price": 2324,
+    "amount": 55776
+   }
+  ],
+  "subtotal": 600840.5,
+  "tax_rate": 18,
+  "tax_amount": 108151.29,
+  "total": 708991.79
+ },
+ "delivery_note": {
+  "dn_number": "PCS-DC-8118",
+  "date": "2026-04-16",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "po_ref": "PO-CD04018",
+  "vehicle_no": null,
+  "supplier_tax_no": "32-FV-900887-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tmt/16mm",
+    "spec": "16\\s?mm",
+    "item_code": "PCS-62656",
+    "description": "TMT Steel Bar Fe500 16 mm x 12 m",
+    "qty": 112,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "brick/fly",
+    "spec": "fly\\s?-?ash",
+    "item_code": "PCS-34347",
+    "description": "Fly Ash Brick 230x110x75",
+    "qty": 42,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": "PCS-58265",
+    "description": "Tile Adhesive Grey 20 kg",
+    "qty": 80,
+    "unit": "bag"
+   },
+   {
+    "line": 4,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "PCS-26380",
+    "description": "TMT Steel Bar Fe500 12 mm x 12 m",
+    "qty": 104,
+    "unit": "Nos"
+   },
+   {
+    "line": 5,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "PCS-71389",
+    "description": "Commercial Plywood 8x4 ft 12 mm",
+    "qty": 48,
+    "unit": "Nos"
+   },
+   {
+    "line": 6,
+    "product": "aggregate/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "PCS-97385",
+    "description": "Crushed Stone Aggregate 20 mm",
+    "qty": 11,
+    "unit": "ton"
+   },
+   {
+    "line": 7,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": "PCS-65497",
+    "description": "River Sand Fine",
+    "qty": 24,
+    "unit": "ton"
+   },
+   {
+    "line": 8,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": "PCS-76072",
+    "description": "OPC 53 Grade Cement 50 kg",
+    "qty": 125,
+    "unit": "bag"
+   },
+   {
+    "line": 9,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": "PCS-72125",
+    "description": "Commercial Plywood 8x4 ft 18 mm",
+    "qty": 38,
+    "unit": "Nos"
+   },
+   {
+    "line": 10,
+    "product": "floortile/800x800",
+    "spec": "800\\s?[xX]\\s?800",
+    "item_code": "PCS-34722",
+    "description": "Vitrified Floor Tile 800x800 Ivory",
+    "qty": 60,
+    "unit": "box"
+   },
+   {
+    "line": 11,
+    "product": "bindwire/20g",
+    "spec": "20\\s?(g|swg|gauge)",
+    "item_code": "PCS-82533",
+    "description": "MS Binding Wire 20 Gauge",
+    "qty": 85,
+    "unit": "kg"
+   }
+  ],
+  "signed": false,
+  "remark": "Small scratches on packing, accepted"
+ },
+ "invoice": {
+  "invoice_number": "PCS/26/11318",
+  "date": "2026-04-16",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "po_ref": null,
+  "dn_ref": null,
+  "due_date": null,
+  "supplier_tax_no": "32-FV-900887-5",
+  "buyer_tax_no": "57-NK-409157-2",
+  "lines": [
+   {
+    "line": 1,
+    "product": "block/4in",
+    "spec": "\\b4\\s?(in|inch|\")",
+    "item_code": "PCS-23045",
+    "description": "Solid Concrete Block 4 inch",
+    "qty": 102,
+    "unit": "Nos",
+    "unit_price": 34.5,
+    "amount": 3519
+   },
+   {
+    "line": 2,
+    "product": "aggregate/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "PCS-97385",
+    "description": "Crushed Stone Aggregate 20 mm",
+    "qty": 11,
+    "unit": "ton",
+    "unit_price": 1381,
+    "amount": 15191
+   },
+   {
+    "line": 3,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": "PCS-58265",
+    "description": "Tile Adhesive Grey 20 kg",
+    "qty": 80,
+    "unit": "bag",
+    "unit_price": 402,
+    "amount": 32160
+   },
+   {
+    "line": 4,
+    "product": "floortile/800x800",
+    "spec": "800\\s?[xX]\\s?800",
+    "item_code": "PCS-34722",
+    "description": "Vitrified Floor Tile 800x800 Ivory",
+    "qty": 60,
+    "unit": "box",
+    "unit_price": 1235,
+    "amount": 74100
+   },
+   {
+    "line": 5,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": "PCS-65497",
+    "description": "River Sand Fine",
+    "qty": 24,
+    "unit": "ton",
+    "unit_price": 2324,
+    "amount": 55776
+   },
+   {
+    "line": 6,
+    "product": "bindwire/20g",
+    "spec": "20\\s?(g|swg|gauge)",
+    "item_code": "PCS-82533",
+    "description": "MS Binding Wire 20 Gauge",
+    "qty": 85,
+    "unit": "kg",
+    "unit_price": 84.5,
+    "amount": 7182.5
+   },
+   {
+    "line": 7,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "PCS-26380",
+    "description": "TMT Steel Bar Fe500 12 mm x 12 m",
+    "qty": 104,
+    "unit": "Nos",
+    "unit_price": 647,
+    "amount": 67288
+   },
+   {
+    "line": 8,
+    "product": "tmt/16mm",
+    "spec": "16\\s?mm",
+    "item_code": "PCS-62656",
+    "description": "TMT Steel Bar Fe500 16 mm x 12 m",
+    "qty": 112,
+    "unit": "Nos",
+    "unit_price": 1270,
+    "amount": 142240
+   },
+   {
+    "line": 9,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": "PCS-76072",
+    "description": "OPC 53 Grade Cement 50 kg",
+    "qty": 125,
+    "unit": "bag",
+    "unit_price": 417,
+    "amount": 52125
+   },
+   {
+    "line": 10,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": "PCS-72125",
+    "description": "Commercial Plywood 8x4 ft 18 mm",
+    "qty": 38,
+    "unit": "Nos",
+    "unit_price": 2200,
+    "amount": 83600
+   },
+   {
+    "line": 11,
+    "product": "brick/fly",
+    "spec": "fly\\s?-?ash",
+    "item_code": "PCS-34347",
+    "description": "Fly Ash Brick 230x110x75",
+    "qty": 42,
+    "unit": "Nos",
+    "unit_price": 7.5,
+    "amount": 315
+   },
+   {
+    "line": 12,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "PCS-71389",
+    "description": "Commercial Plywood 8x4 ft 12 mm",
+    "qty": 48,
+    "unit": "Nos",
+    "unit_price": 1403,
+    "amount": 67344
+   }
+  ],
+  "subtotal": 600840.5,
+  "tax_rate": 18,
+  "tax_amount": 108151.29,
+  "total": 708991.79
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 2,
+   "invoice": 11
+  },
+  {
+   "order": 2,
+   "delivery_note": 9,
+   "invoice": 10
+  },
+  {
+   "order": 3,
+   "delivery_note": 6,
+   "invoice": 2
+  },
+  {
+   "order": 4,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 5,
+   "delivery_note": null,
+   "invoice": 1
+  },
+  {
+   "order": 6,
+   "delivery_note": 11,
+   "invoice": 6
+  },
+  {
+   "order": 7,
+   "delivery_note": 4,
+   "invoice": 7
+  },
+  {
+   "order": 8,
+   "delivery_note": 8,
+   "invoice": 9
+  },
+  {
+   "order": 9,
+   "delivery_note": 5,
+   "invoice": 12
+  },
+  {
+   "order": 10,
+   "delivery_note": 1,
+   "invoice": 8
+  },
+  {
+   "order": 11,
+   "delivery_note": 10,
+   "invoice": 4
+  },
+  {
+   "order": 12,
+   "delivery_note": 7,
+   "invoice": 5
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_not_delivered",
+ "problems": [
+  {
+   "type": "billed_not_delivered",
+   "line": 1,
+   "description": "Solid Concrete Block 4 inch",
+   "billed_qty": 102,
+   "billed_price": 34.5,
+   "ordered_qty": 102,
+   "ordered_price": 34.5,
+   "delivered_qty": null
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "plain2"
+ }
+}

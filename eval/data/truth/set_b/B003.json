@@ -1,0 +1,223 @@
+{
+ "set_id": "B003",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "MLC/PO/02051",
+  "date": "2026-02-24",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "delivery_date": "2026-03-04",
+  "payment_terms": "Net 15 days",
+  "quote_ref": "QT-9534",
+  "buyer_tax_no": null,
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 500 g",
+    "qty": 10,
+    "unit": "pkt",
+    "unit_price": 262,
+    "amount": 2620
+   },
+   {
+    "line": 2,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": null,
+    "description": "Basmati Rice 5 kg",
+    "qty": 265,
+    "unit": "bag",
+    "unit_price": 506,
+    "amount": 134090
+   },
+   {
+    "line": 3,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": null,
+    "description": "Refined Sunflower Oil 15 L",
+    "qty": 16,
+    "unit": "tin",
+    "unit_price": 1781,
+    "amount": 28496
+   },
+   {
+    "line": 4,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": null,
+    "description": "Iodised Table Salt 1 kg",
+    "qty": 65,
+    "unit": "pkt",
+    "unit_price": 23,
+    "amount": 1495
+   }
+  ],
+  "subtotal": 166701,
+  "tax_rate": 5,
+  "tax_amount": 8335.05,
+  "total": 175036.05
+ },
+ "delivery_note": {
+  "dn_number": "OP-DC-6151",
+  "date": "2026-03-05",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": "MLC/PO/02051",
+  "vehicle_no": null,
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": "OP-23301",
+    "description": "Refined Sunflower Oil 15 L",
+    "qty": 16,
+    "unit": "tin"
+   },
+   {
+    "line": 2,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": "OP-27795",
+    "description": "Basmati Rice 5 kg",
+    "qty": 265,
+    "unit": "bag"
+   },
+   {
+    "line": 3,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": "OP-86021",
+    "description": "CTC Tea Dust 500 g",
+    "qty": 7,
+    "unit": "pkt"
+   },
+   {
+    "line": 4,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": "OP-48276",
+    "description": "Iodised Table Salt 1 kg",
+    "qty": 65,
+    "unit": "pkt"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "OP/26/9351",
+  "date": "2026-03-08",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": "MLC/PO/02051",
+  "dn_ref": "OP-DC-6151",
+  "due_date": null,
+  "supplier_tax_no": null,
+  "buyer_tax_no": "34-RC-379532-6",
+  "lines": [
+   {
+    "line": 1,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": "OP-48276",
+    "description": "Iodised Table Salt 1 kg",
+    "qty": 65,
+    "unit": "pkt",
+    "unit_price": 23,
+    "amount": 1495
+   },
+   {
+    "line": 2,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": "OP-23301",
+    "description": "Refined Sunflower Oil 15 L",
+    "qty": 16,
+    "unit": "tin",
+    "unit_price": 1781,
+    "amount": 28496
+   },
+   {
+    "line": 3,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": "OP-27795",
+    "description": "Basmati Rice 5 kg",
+    "qty": 265,
+    "unit": "bag",
+    "unit_price": 506,
+    "amount": 134090
+   },
+   {
+    "line": 4,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": "OP-86021",
+    "description": "CTC Tea Dust 500 g",
+    "qty": 7,
+    "unit": "pkt",
+    "unit_price": 262,
+    "amount": 1834
+   }
+  ],
+  "subtotal": 165915,
+  "tax_rate": 5,
+  "tax_amount": 8295.75,
+  "total": 174210.75
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 3,
+   "invoice": 4
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 3
+  },
+  {
+   "order": 3,
+   "delivery_note": 1,
+   "invoice": 2
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 1
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "plain2"
+ }
+}

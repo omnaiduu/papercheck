@@ -1,0 +1,186 @@
+{
+ "set_id": "B065",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-OHS03345",
+  "date": "2026-07-26",
+  "buyer_name": "Oakfen Hospitality Services",
+  "buyer_address": "221 Mill Lane, Dravenport",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "delivery_date": "2026-07-31",
+  "payment_terms": null,
+  "quote_ref": "QT-3589",
+  "buyer_tax_no": "36-WT-934002-6",
+  "supplier_tax_no": "10-RT-778566-7",
+  "lines": [
+   {
+    "line": 1,
+    "product": "bindwire/18g",
+    "spec": "18\\s?(g|swg|gauge)",
+    "item_code": null,
+    "description": "MS Binding Wire 18 Gauge",
+    "qty": 35,
+    "unit": "kg",
+    "unit_price": 83,
+    "amount": 2905
+   },
+   {
+    "line": 2,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": null,
+    "description": "Commercial Plywood 8x4 ft 18 mm",
+    "qty": 50,
+    "unit": "Nos",
+    "unit_price": 2291,
+    "amount": 114550
+   },
+   {
+    "line": 3,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "Commercial Plywood 8x4 ft 12 mm",
+    "qty": 6,
+    "unit": "Nos",
+    "unit_price": 1482,
+    "amount": 8892
+   }
+  ],
+  "subtotal": 126347,
+  "tax_rate": 18,
+  "tax_amount": 22742.46,
+  "total": 149089.46
+ },
+ "delivery_note": {
+  "dn_number": "DMC-DC-7445",
+  "date": "2026-08-09",
+  "buyer_name": "Oakfen Hospitality Services",
+  "buyer_address": "221 Mill Lane, Dravenport",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "po_ref": "PO-OHS03345",
+  "vehicle_no": "ZT 06 FE 4007",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "bindwire/18g",
+    "spec": "18\\s?(g|swg|gauge)",
+    "item_code": "DMC-83553",
+    "description": "18G Annealed Binding Wire",
+    "qty": 35,
+    "unit": "Kg"
+   },
+   {
+    "line": 2,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": "DMC-28574",
+    "description": "Ply Comm. 8 x 4 x 18MM",
+    "qty": 50,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "DMC-20881",
+    "description": "Ply Comm. 8 x 4 x 12MM",
+    "qty": 6,
+    "unit": "Nos"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "DMC/26/10645",
+  "date": "2026-08-11",
+  "buyer_name": "Oakfen Hospitality Services",
+  "buyer_address": "221 Mill Lane, Dravenport",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "po_ref": "PO-OHS03345",
+  "dn_ref": null,
+  "due_date": "2026-08-26",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "36-WT-934002-6",
+  "lines": [
+   {
+    "line": 1,
+    "product": "bindwire/18g",
+    "spec": "18\\s?(g|swg|gauge)",
+    "item_code": "DMC-83553",
+    "description": "18G Annealed Binding Wire",
+    "qty": 35,
+    "unit": "kgs",
+    "unit_price": 83,
+    "amount": 2905
+   },
+   {
+    "line": 2,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": "DMC-28574",
+    "description": "Ply Comm. 8 x 4 x 18MM",
+    "qty": 50,
+    "unit": "EA",
+    "unit_price": 2291,
+    "amount": 114550
+   },
+   {
+    "line": 3,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "DMC-20881",
+    "description": "Ply Comm. 8 x 4 x 12MM",
+    "qty": 6,
+    "unit": "EA",
+    "unit_price": 1482,
+    "amount": 8892
+   }
+  ],
+  "subtotal": 126347,
+  "tax_rate": 18,
+  "tax_amount": 22742.46,
+  "total": 149089.46
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "similar_items",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "plain"
+ }
+}

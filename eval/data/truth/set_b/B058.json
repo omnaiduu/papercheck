@@ -1,0 +1,378 @@
+{
+ "set_id": "B058",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "MLC/PO/03212",
+  "date": "2026-10-07",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "delivery_date": "2026-10-20",
+  "payment_terms": "50% advance",
+  "quote_ref": null,
+  "buyer_tax_no": "34-RC-379532-6",
+  "supplier_tax_no": "11-NH-402054-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": "MLC-32919",
+    "description": "Insulation Tape PVC Red",
+    "qty": 85,
+    "unit": "roll",
+    "unit_price": 13.5,
+    "amount": 1147.5
+   },
+   {
+    "line": 2,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": "MLC-12936",
+    "description": "Distribution Board 8 Way SPN",
+    "qty": 66,
+    "unit": "Nos",
+    "unit_price": 919,
+    "amount": 60654
+   },
+   {
+    "line": 3,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": "MLC-68709",
+    "description": "LED Batten 4 ft Cool White",
+    "qty": 184,
+    "unit": "Nos",
+    "unit_price": 344,
+    "amount": 63296
+   },
+   {
+    "line": 4,
+    "product": "conduit/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "MLC-23582",
+    "description": "PVC Conduit Pipe 20 mm Medium (3 m)",
+    "qty": 154,
+    "unit": "Nos",
+    "unit_price": 65.5,
+    "amount": 10087
+   },
+   {
+    "line": 5,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "MLC-25364",
+    "description": "MCB SP 32A C-Curve",
+    "qty": 42,
+    "unit": "Nos",
+    "unit_price": 215,
+    "amount": 9030
+   },
+   {
+    "line": 6,
+    "product": "wire/4",
+    "spec": "(?<![\\d.])4\\s?sq",
+    "item_code": "MLC-21631",
+    "description": "FR PVC Copper Wire 4 sq mm (90 m)",
+    "qty": 4,
+    "unit": "coil",
+    "unit_price": 3552,
+    "amount": 14208
+   },
+   {
+    "line": 7,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": "MLC-25753",
+    "description": "Armoured Cable Al 4 Core 10 sq mm",
+    "qty": 460,
+    "unit": "m",
+    "unit_price": 126,
+    "amount": 57960
+   },
+   {
+    "line": 8,
+    "product": "mcb/16a",
+    "spec": "16\\s?A",
+    "item_code": "MLC-26081",
+    "description": "MCB SP 16A C-Curve",
+    "qty": 162,
+    "unit": "Nos",
+    "unit_price": 184,
+    "amount": 29808
+   }
+  ],
+  "subtotal": 246190.5,
+  "tax_rate": 18,
+  "tax_amount": 44314.29,
+  "total": 290504.79
+ },
+ "delivery_note": {
+  "dn_number": "LPS-DC-7312",
+  "date": "2026-10-19",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "po_ref": "MLC/PO/03212",
+  "vehicle_no": "ZT 14 ND 7702",
+  "supplier_tax_no": "11-NH-402054-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "mcb/16a",
+    "spec": "16\\s?A",
+    "item_code": null,
+    "description": "Copperline MCB C16A 1P",
+    "qty": 162,
+    "unit": "EA"
+   },
+   {
+    "line": 2,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": null,
+    "description": "32A Single Pole MCB, C curve",
+    "qty": 42,
+    "unit": "EA"
+   },
+   {
+    "line": 3,
+    "product": "conduit/20mm",
+    "spec": "20\\s?mm",
+    "item_code": null,
+    "description": "20mm Rigid Conduit, Med. 3m",
+    "qty": 154,
+    "unit": "EA"
+   },
+   {
+    "line": 4,
+    "product": "wire/4",
+    "spec": "(?<![\\d.])4\\s?sq",
+    "item_code": null,
+    "description": "4 SQMM Cu Wire FR, 90m coil",
+    "qty": 4,
+    "unit": "coils"
+   },
+   {
+    "line": 5,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": null,
+    "description": "Arm. Cable 4Cx10sqmm (Al)",
+    "qty": 460,
+    "unit": "m"
+   },
+   {
+    "line": 6,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": null,
+    "description": "Copperline DB SPN 8WAY",
+    "qty": 66,
+    "unit": "EA"
+   },
+   {
+    "line": 7,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": null,
+    "description": "Nimbra Batten 4FT (cool white)",
+    "qty": 184,
+    "unit": "EA"
+   },
+   {
+    "line": 8,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": null,
+    "description": "PVC Elec. Tape - Red",
+    "qty": 53,
+    "unit": "roll"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "LPS/26/10512",
+  "date": "2026-10-20",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "po_ref": "MLC/PO/03212",
+  "dn_ref": "LPS-DC-7312",
+  "due_date": "2026-11-19",
+  "supplier_tax_no": "11-NH-402054-1",
+  "buyer_tax_no": "34-RC-379532-6",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": null,
+    "description": "PVC Elec. Tape - Red",
+    "qty": 85,
+    "unit": "Roll",
+    "unit_price": 13.5,
+    "amount": 1147.5
+   },
+   {
+    "line": 2,
+    "product": "conduit/20mm",
+    "spec": "20\\s?mm",
+    "item_code": null,
+    "description": "20mm Rigid Conduit, Med. 3m",
+    "qty": 154,
+    "unit": "Nos",
+    "unit_price": 65.5,
+    "amount": 10087
+   },
+   {
+    "line": 3,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": null,
+    "description": "32A Single Pole MCB, C curve",
+    "qty": 42,
+    "unit": "Nos",
+    "unit_price": 215,
+    "amount": 9030
+   },
+   {
+    "line": 4,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": null,
+    "description": "4ft LED Tube Batten CW",
+    "qty": 184,
+    "unit": "Nos",
+    "unit_price": 344,
+    "amount": 63296
+   },
+   {
+    "line": 5,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": null,
+    "description": "8-Way SPN DB Box",
+    "qty": 66,
+    "unit": "Nos",
+    "unit_price": 919,
+    "amount": 60654
+   },
+   {
+    "line": 6,
+    "product": "mcb/16a",
+    "spec": "16\\s?A",
+    "item_code": null,
+    "description": "Copperline MCB C16A 1P",
+    "qty": 162,
+    "unit": "Nos",
+    "unit_price": 184,
+    "amount": 29808
+   },
+   {
+    "line": 7,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": null,
+    "description": "Arm. Cable 4Cx10sqmm (Al)",
+    "qty": 460,
+    "unit": "mtr",
+    "unit_price": 126,
+    "amount": 57960
+   },
+   {
+    "line": 8,
+    "product": "wire/4",
+    "spec": "(?<![\\d.])4\\s?sq",
+    "item_code": null,
+    "description": "Copper Wire FR 90 m - 4 sq.mm",
+    "qty": 4,
+    "unit": "Coil",
+    "unit_price": 3552,
+    "amount": 14208
+   }
+  ],
+  "subtotal": 246190.5,
+  "tax_rate": 18,
+  "tax_amount": 44314.29,
+  "total": 290504.79
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 8,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 6,
+   "invoice": 5
+  },
+  {
+   "order": 3,
+   "delivery_note": 7,
+   "invoice": 4
+  },
+  {
+   "order": 4,
+   "delivery_note": 3,
+   "invoice": 2
+  },
+  {
+   "order": 5,
+   "delivery_note": 2,
+   "invoice": 3
+  },
+  {
+   "order": 6,
+   "delivery_note": 4,
+   "invoice": 8
+  },
+  {
+   "order": 7,
+   "delivery_note": 5,
+   "invoice": 7
+  },
+  {
+   "order": 8,
+   "delivery_note": 1,
+   "invoice": 6
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_over_delivered",
+ "problems": [
+  {
+   "type": "billed_over_delivered",
+   "line": 1,
+   "description": "PVC Elec. Tape - Red",
+   "billed_qty": 85,
+   "billed_price": 13.5,
+   "ordered_qty": 85,
+   "ordered_price": 13.5,
+   "delivered_qty": 53
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "plain"
+ }
+}

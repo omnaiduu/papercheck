@@ -1,0 +1,307 @@
+{
+ "set_id": "B050",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B3",
+  "invoice": "B3"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "MLC/PO/03100",
+  "date": "2026-05-27",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "delivery_date": "2026-06-03",
+  "payment_terms": "Cash on delivery",
+  "quote_ref": "QT-3476",
+  "buyer_tax_no": "34-RC-379532-6",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": "MLC-12936",
+    "description": "Distribution Board 8 Way SPN",
+    "qty": 200,
+    "unit": "Nos",
+    "unit_price": 910,
+    "amount": 182000
+   },
+   {
+    "line": 2,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": "MLC-32919",
+    "description": "Insulation Tape PVC Red",
+    "qty": 75,
+    "unit": "roll",
+    "unit_price": 14.5,
+    "amount": 1087.5
+   },
+   {
+    "line": 3,
+    "product": "fan/1200",
+    "spec": "1200",
+    "item_code": "MLC-18611",
+    "description": "Ceiling Fan 1200 mm Brown",
+    "qty": 194,
+    "unit": "Nos",
+    "unit_price": 1702,
+    "amount": 330188
+   },
+   {
+    "line": 4,
+    "product": "mcb/16a",
+    "spec": "16\\s?A",
+    "item_code": "MLC-26081",
+    "description": "MCB SP 16A C-Curve",
+    "qty": 40,
+    "unit": "Nos",
+    "unit_price": 197,
+    "amount": 7880
+   },
+   {
+    "line": 5,
+    "product": "socket/6a",
+    "spec": "(?<!\\d)6\\s?A",
+    "item_code": "MLC-70021",
+    "description": "Modular Socket 6A 3-pin White",
+    "qty": 14,
+    "unit": "Nos",
+    "unit_price": 96.5,
+    "amount": 1351
+   },
+   {
+    "line": 6,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "MLC-25364",
+    "description": "MCB SP 32A C-Curve",
+    "qty": 134,
+    "unit": "Nos",
+    "unit_price": 213,
+    "amount": 28542
+   }
+  ],
+  "subtotal": 551048.5,
+  "tax_rate": 18,
+  "tax_amount": 99188.73,
+  "total": 650237.23
+ },
+ "delivery_note": {
+  "dn_number": "LPS-DC-7200",
+  "date": "2026-06-03",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "po_ref": "MLC/PO/03100",
+  "vehicle_no": null,
+  "supplier_tax_no": "11-NH-402054-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "socket/6a",
+    "spec": "(?<!\\d)6\\s?A",
+    "item_code": null,
+    "description": "6A 3 Pin Socket (modular, white)",
+    "qty": 14,
+    "unit": "EA"
+   },
+   {
+    "line": 2,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": null,
+    "description": "Copperline MCB C32A 1P",
+    "qty": 134,
+    "unit": "EA"
+   },
+   {
+    "line": 3,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": null,
+    "description": "Copperline DB SPN 8WAY",
+    "qty": 200,
+    "unit": "EA"
+   },
+   {
+    "line": 4,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": null,
+    "description": "PVC Elec. Tape - Red",
+    "qty": 75,
+    "unit": "rolls"
+   },
+   {
+    "line": 5,
+    "product": "fan/1200",
+    "spec": "1200",
+    "item_code": null,
+    "description": "1200mm Sweep Ceiling Fan - Brown",
+    "qty": 166,
+    "unit": "EA"
+   },
+   {
+    "line": 6,
+    "product": "mcb/16a",
+    "spec": "16\\s?A",
+    "item_code": null,
+    "description": "16A Single Pole MCB, C curve",
+    "qty": 40,
+    "unit": "EA"
+   }
+  ],
+  "signed": true,
+  "remark": "Recd only 166 EA of S.No 5"
+ },
+ "invoice": {
+  "invoice_number": "LPS/26/10400",
+  "date": "2026-06-05",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "po_ref": "MLC/PO/03100",
+  "dn_ref": "LPS-DC-7200",
+  "due_date": "2026-07-20",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "34-RC-379532-6",
+  "lines": [
+   {
+    "line": 1,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": null,
+    "description": "Copperline MCB C32A 1P",
+    "qty": 134,
+    "unit": "Nos",
+    "unit_price": 213,
+    "amount": 28542
+   },
+   {
+    "line": 2,
+    "product": "mcb/16a",
+    "spec": "16\\s?A",
+    "item_code": null,
+    "description": "16A Single Pole MCB, C curve",
+    "qty": 40,
+    "unit": "Nos",
+    "unit_price": 197,
+    "amount": 7880
+   },
+   {
+    "line": 3,
+    "product": "socket/6a",
+    "spec": "(?<!\\d)6\\s?A",
+    "item_code": null,
+    "description": "Copperline Socket 6A Mod. WH",
+    "qty": 14,
+    "unit": "Nos",
+    "unit_price": 96.5,
+    "amount": 1351
+   },
+   {
+    "line": 4,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": null,
+    "description": "PVC Elec. Tape - Red",
+    "qty": 75,
+    "unit": "Roll",
+    "unit_price": 14.5,
+    "amount": 1087.5
+   },
+   {
+    "line": 5,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": null,
+    "description": "8-Way SPN DB Box",
+    "qty": 200,
+    "unit": "Nos",
+    "unit_price": 1028.5,
+    "amount": 205700
+   },
+   {
+    "line": 6,
+    "product": "fan/1200",
+    "spec": "1200",
+    "item_code": null,
+    "description": "1200mm Sweep Ceiling Fan - Brown",
+    "qty": 166,
+    "unit": "Nos",
+    "unit_price": 1702,
+    "amount": 282532
+   }
+  ],
+  "subtotal": 527092.5,
+  "tax_rate": 18,
+  "tax_amount": 94876.65,
+  "total": 621969.15
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 3,
+   "invoice": 5
+  },
+  {
+   "order": 2,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": 3,
+   "delivery_note": 5,
+   "invoice": 6
+  },
+  {
+   "order": 4,
+   "delivery_note": 6,
+   "invoice": 2
+  },
+  {
+   "order": 5,
+   "delivery_note": 1,
+   "invoice": 3
+  },
+  {
+   "order": 6,
+   "delivery_note": 2,
+   "invoice": 1
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "price_raised",
+ "problems": [
+  {
+   "type": "price_raised",
+   "line": 5,
+   "description": "8-Way SPN DB Box",
+   "billed_qty": 200,
+   "billed_price": 1028.5,
+   "ordered_qty": 200,
+   "ordered_price": 910,
+   "delivered_qty": 200
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "comma2"
+ }
+}

@@ -1,0 +1,455 @@
+{
+ "set_id": "B096",
+ "split": "set_b",
+ "trade": "office",
+ "layouts": {
+  "order": "B4",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "IMC/PO/04003",
+  "date": "2026-05-08",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Nibwood Stationers",
+  "supplier_address": "5 College Street, Ombrela",
+  "delivery_date": "2026-05-18",
+  "payment_terms": null,
+  "quote_ref": "QT-6150",
+  "buyer_tax_no": "35-CM-150500-8",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "IMC-49607",
+    "description": "Sticky Notes 3x5 in Yellow",
+    "qty": 35,
+    "unit": "pkt",
+    "unit_price": 58,
+    "amount": 2030
+   },
+   {
+    "line": 2,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "IMC-94649",
+    "description": "Staple Pins No.10",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 9,
+    "amount": 270
+   },
+   {
+    "line": 3,
+    "product": "toner/88a",
+    "spec": "88A",
+    "item_code": "IMC-46965",
+    "description": "Toner Cartridge 88A Compatible",
+    "qty": 114,
+    "unit": "Nos",
+    "unit_price": 1028,
+    "amount": 117192
+   },
+   {
+    "line": 4,
+    "product": "glue/15g",
+    "spec": "15\\s?g",
+    "item_code": "IMC-30955",
+    "description": "Glue Stick 15 g",
+    "qty": 86,
+    "unit": "Nos",
+    "unit_price": 32.5,
+    "amount": 2795
+   },
+   {
+    "line": 5,
+    "product": "marker/wb",
+    "spec": "white\\s?board|\\bWB\\b",
+    "item_code": "IMC-10528",
+    "description": "Whiteboard Marker Black (box of 10)",
+    "qty": 42,
+    "unit": "box",
+    "unit_price": 199,
+    "amount": 8358
+   },
+   {
+    "line": 6,
+    "product": "file/box",
+    "spec": "box\\s?file",
+    "item_code": "IMC-48458",
+    "description": "Box File Foolscap Blue",
+    "qty": 168,
+    "unit": "Nos",
+    "unit_price": 93,
+    "amount": 15624
+   },
+   {
+    "line": 7,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": "IMC-85058",
+    "description": "A4 Copier Paper 80 GSM (500 sh)",
+    "qty": 35,
+    "unit": "ream",
+    "unit_price": 293,
+    "amount": 10255
+   },
+   {
+    "line": 8,
+    "product": "toner/12a",
+    "spec": "12A",
+    "item_code": "IMC-57778",
+    "description": "Toner Cartridge 12A Compatible",
+    "qty": 180,
+    "unit": "Nos",
+    "unit_price": 1136,
+    "amount": 204480
+   },
+   {
+    "line": 9,
+    "product": "ballpen/black",
+    "spec": "black|blk",
+    "item_code": "IMC-31111",
+    "description": "Ball Pen Black (box of 20)",
+    "qty": 22,
+    "unit": "box",
+    "unit_price": 80,
+    "amount": 1760
+   },
+   {
+    "line": 10,
+    "product": "register/2q",
+    "spec": "\\b2\\s?(quire|qr)",
+    "item_code": "IMC-16513",
+    "description": "Ruled Register 2 Quire",
+    "qty": 54,
+    "unit": "Nos",
+    "unit_price": 63,
+    "amount": 3402
+   },
+   {
+    "line": 11,
+    "product": "envelope/a4",
+    "spec": "\\bA4\\b",
+    "item_code": "IMC-37196",
+    "description": "Brown Envelope A4 (pack of 50)",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 141,
+    "amount": 4230
+   }
+  ],
+  "subtotal": 370396,
+  "tax_rate": 12,
+  "tax_amount": 44447.52,
+  "total": 414843.52
+ },
+ "delivery_note": {
+  "dn_number": "NS-DC-8103",
+  "date": "2026-05-18",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Nibwood Stationers",
+  "supplier_address": "5 College Street, Ombrela",
+  "po_ref": "IMC/PO/04003",
+  "vehicle_no": null,
+  "supplier_tax_no": "49-PX-674642-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "NS-98064",
+    "description": "Inkwell Notes 3X5 YLW",
+    "qty": 35,
+    "unit": "pkt"
+   },
+   {
+    "line": 2,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "NS-48926",
+    "description": "PIN STAPLE No 10",
+    "qty": 30,
+    "unit": "pkt"
+   },
+   {
+    "line": 3,
+    "product": "toner/88a",
+    "spec": "88A",
+    "item_code": "NS-19051",
+    "description": "Printmate 88A Toner (comp.)",
+    "qty": 114,
+    "unit": "No."
+   },
+   {
+    "line": 4,
+    "product": "marker/wb",
+    "spec": "white\\s?board|\\bWB\\b",
+    "item_code": "NS-42190",
+    "description": "Inkwell Black White Board Markers x10",
+    "qty": 42,
+    "unit": "box"
+   },
+   {
+    "line": 5,
+    "product": "file/box",
+    "spec": "box\\s?file",
+    "item_code": "NS-45687",
+    "description": "FC Box File - Blue",
+    "qty": 168,
+    "unit": "No."
+   },
+   {
+    "line": 6,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": "NS-79341",
+    "description": "80 GSM A4 Xerox Paper",
+    "qty": 35,
+    "unit": "Ream"
+   },
+   {
+    "line": 7,
+    "product": "toner/12a",
+    "spec": "12A",
+    "item_code": "NS-99986",
+    "description": "Compatible Laser Toner - 12A",
+    "qty": 180,
+    "unit": "No."
+   },
+   {
+    "line": 8,
+    "product": "ballpen/black",
+    "spec": "black|blk",
+    "item_code": "NS-91097",
+    "description": "Black Ballpoint Pens, 20/box",
+    "qty": 22,
+    "unit": "box"
+   },
+   {
+    "line": 9,
+    "product": "register/2q",
+    "spec": "\\b2\\s?(quire|qr)",
+    "item_code": "NS-16518",
+    "description": "Register, Ruled - 2 Qr",
+    "qty": 54,
+    "unit": "No."
+   },
+   {
+    "line": 10,
+    "product": "envelope/a4",
+    "spec": "\\bA4\\b",
+    "item_code": "NS-70421",
+    "description": "A4 Kraft Envelopes, 50s",
+    "qty": 30,
+    "unit": "pkt"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "NS/26/11303",
+  "date": "2026-05-21",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Nibwood Stationers",
+  "supplier_address": "5 College Street, Ombrela",
+  "po_ref": "IMC/PO/04003",
+  "dn_ref": null,
+  "due_date": "2026-06-20",
+  "supplier_tax_no": "49-PX-674642-9",
+  "buyer_tax_no": "35-CM-150500-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "NS-98064",
+    "description": "Inkwell Notes 3X5 YLW",
+    "qty": 35,
+    "unit": "packet",
+    "unit_price": 58,
+    "amount": 2030
+   },
+   {
+    "line": 2,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "NS-48926",
+    "description": "Stapler Pin #10",
+    "qty": 30,
+    "unit": "packet",
+    "unit_price": 9,
+    "amount": 270
+   },
+   {
+    "line": 3,
+    "product": "toner/88a",
+    "spec": "88A",
+    "item_code": "NS-19051",
+    "description": "Printmate 88A Toner (comp.)",
+    "qty": 114,
+    "unit": "No.",
+    "unit_price": 1028,
+    "amount": 117192
+   },
+   {
+    "line": 4,
+    "product": "marker/wb",
+    "spec": "white\\s?board|\\bWB\\b",
+    "item_code": "NS-42190",
+    "description": "Inkwell Black White Board Markers x10",
+    "qty": 42,
+    "unit": "bx",
+    "unit_price": 199,
+    "amount": 8358
+   },
+   {
+    "line": 5,
+    "product": "file/box",
+    "spec": "box\\s?file",
+    "item_code": "NS-45687",
+    "description": "FC Box File - Blue",
+    "qty": 168,
+    "unit": "No.",
+    "unit_price": 93,
+    "amount": 15624
+   },
+   {
+    "line": 6,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": "NS-79341",
+    "description": "Copy Paper A4 80gsm - ream of 500",
+    "qty": 35,
+    "unit": "ream",
+    "unit_price": 293,
+    "amount": 10255
+   },
+   {
+    "line": 7,
+    "product": "toner/12a",
+    "spec": "12A",
+    "item_code": "NS-99986",
+    "description": "Compatible Laser Toner - 12A",
+    "qty": 180,
+    "unit": "No.",
+    "unit_price": 1136,
+    "amount": 204480
+   },
+   {
+    "line": 8,
+    "product": "ballpen/black",
+    "spec": "black|blk",
+    "item_code": "NS-91097",
+    "description": "Black Ballpoint Pens, 20/box",
+    "qty": 22,
+    "unit": "bx",
+    "unit_price": 80,
+    "amount": 1760
+   },
+   {
+    "line": 9,
+    "product": "register/2q",
+    "spec": "\\b2\\s?(quire|qr)",
+    "item_code": "NS-16518",
+    "description": "Register, Ruled - 2 Qr",
+    "qty": 54,
+    "unit": "No.",
+    "unit_price": 63,
+    "amount": 3402
+   },
+   {
+    "line": 10,
+    "product": "envelope/a4",
+    "spec": "\\bA4\\b",
+    "item_code": "NS-70421",
+    "description": "A4 Kraft Envelopes, 50s",
+    "qty": 30,
+    "unit": "packet",
+    "unit_price": 141,
+    "amount": 4230
+   }
+  ],
+  "subtotal": 367601,
+  "tax_rate": 12,
+  "tax_amount": 44112.12,
+  "total": 411713.12
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": null,
+   "invoice": null
+  },
+  {
+   "order": 5,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": 6,
+   "delivery_note": 5,
+   "invoice": 5
+  },
+  {
+   "order": 7,
+   "delivery_note": 6,
+   "invoice": 6
+  },
+  {
+   "order": 8,
+   "delivery_note": 7,
+   "invoice": 7
+  },
+  {
+   "order": 9,
+   "delivery_note": 8,
+   "invoice": 8
+  },
+  {
+   "order": 10,
+   "delivery_note": 9,
+   "invoice": 9
+  },
+  {
+   "order": 11,
+   "delivery_note": 10,
+   "invoice": 10
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "similar_items",
+  "price_format",
+  "undelivered_line_not_billed"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "comma2"
+ }
+}

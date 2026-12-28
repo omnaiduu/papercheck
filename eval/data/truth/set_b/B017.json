@@ -1,0 +1,438 @@
+{
+ "set_id": "B017",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "FDC/PO/02293",
+  "date": "2026-01-27",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Grayhollow Building Mart",
+  "supplier_address": "45 Depot Road, Venmora",
+  "delivery_date": "2026-02-05",
+  "payment_terms": null,
+  "quote_ref": null,
+  "buyer_tax_no": "24-FN-945561-8",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "tileadh/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "Tile Adhesive White 20 kg",
+    "qty": 250,
+    "unit": "bag",
+    "unit_price": 526,
+    "amount": 131500
+   },
+   {
+    "line": 2,
+    "product": "aggregate/20mm",
+    "spec": "20\\s?mm",
+    "item_code": null,
+    "description": "Crushed Stone Aggregate 20 mm",
+    "qty": 12,
+    "unit": "ton",
+    "unit_price": 1373,
+    "amount": 16476
+   },
+   {
+    "line": 3,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "Commercial Plywood 8x4 ft 12 mm",
+    "qty": 198,
+    "unit": "Nos",
+    "unit_price": 1583,
+    "amount": 313434
+   },
+   {
+    "line": 4,
+    "product": "bindwire/20g",
+    "spec": "20\\s?(g|swg|gauge)",
+    "item_code": null,
+    "description": "MS Binding Wire 20 Gauge",
+    "qty": 100,
+    "unit": "kg",
+    "unit_price": 88,
+    "amount": 8800
+   },
+   {
+    "line": 5,
+    "product": "block/4in",
+    "spec": "\\b4\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "Solid Concrete Block 4 inch",
+    "qty": 100,
+    "unit": "Nos",
+    "unit_price": 34,
+    "amount": 3400
+   },
+   {
+    "line": 6,
+    "product": "sand/msand",
+    "spec": "m[- ]?sand|manufactured",
+    "item_code": null,
+    "description": "M-Sand for Concrete",
+    "qty": 21,
+    "unit": "ton",
+    "unit_price": 1068,
+    "amount": 22428
+   },
+   {
+    "line": 7,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": null,
+    "description": "OPC 53 Grade Cement 50 kg",
+    "qty": 35,
+    "unit": "bag",
+    "unit_price": 428,
+    "amount": 14980
+   },
+   {
+    "line": 8,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": null,
+    "description": "Red Clay Brick 230x110x75",
+    "qty": 60,
+    "unit": "Nos",
+    "unit_price": 9,
+    "amount": 540
+   },
+   {
+    "line": 9,
+    "product": "tmt/16mm",
+    "spec": "16\\s?mm",
+    "item_code": null,
+    "description": "TMT Steel Bar Fe500 16 mm x 12 m",
+    "qty": 20,
+    "unit": "Nos",
+    "unit_price": 1164,
+    "amount": 23280
+   }
+  ],
+  "subtotal": 534838,
+  "tax_rate": 18,
+  "tax_amount": 96270.84,
+  "total": 631108.84
+ },
+ "delivery_note": {
+  "dn_number": "GBM-DC-6393",
+  "date": "2026-02-06",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Grayhollow Building Mart",
+  "supplier_address": "45 Depot Road, Venmora",
+  "po_ref": "FDC/PO/02293",
+  "vehicle_no": null,
+  "supplier_tax_no": "15-VP-134575-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "aggregate/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "GBM-66375",
+    "description": "Agg. 20mm blue metal",
+    "qty": 12,
+    "unit": "ton"
+   },
+   {
+    "line": 2,
+    "product": "block/4in",
+    "spec": "\\b4\\s?(in|inch|\")",
+    "item_code": "GBM-12120",
+    "description": "CONC. BLOCK SOLID 4 INCH",
+    "qty": 100,
+    "unit": "pcs"
+   },
+   {
+    "line": 3,
+    "product": "floortile/600x600",
+    "spec": "600\\s?[xX]\\s?600",
+    "item_code": "GBM-25656",
+    "description": "Ivory Vit. Tile 600 x 600",
+    "qty": 15,
+    "unit": "box"
+   },
+   {
+    "line": 4,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": "GBM-71858",
+    "description": "CLAY BRICK RED (230X110X75)",
+    "qty": 60,
+    "unit": "pcs"
+   },
+   {
+    "line": 5,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "GBM-44884",
+    "description": "Ply Comm. 8 x 4 x 12MM",
+    "qty": 198,
+    "unit": "pcs"
+   },
+   {
+    "line": 6,
+    "product": "tileadh/white",
+    "spec": "white|wht",
+    "item_code": "GBM-50798",
+    "description": "White Tile Fixing Adhesive (20Kg)",
+    "qty": 250,
+    "unit": "Bag"
+   },
+   {
+    "line": 7,
+    "product": "tmt/16mm",
+    "spec": "16\\s?mm",
+    "item_code": "GBM-41284",
+    "description": "16mm TMT Rebar Fe500 (12m)",
+    "qty": 20,
+    "unit": "pcs"
+   },
+   {
+    "line": 8,
+    "product": "bindwire/20g",
+    "spec": "20\\s?(g|swg|gauge)",
+    "item_code": "GBM-88581",
+    "description": "20G Annealed Binding Wire",
+    "qty": 100,
+    "unit": "kg"
+   },
+   {
+    "line": 9,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": "GBM-44547",
+    "description": "Stonebridge OPC53 Cement (50 Kg)",
+    "qty": 35,
+    "unit": "Bag"
+   },
+   {
+    "line": 10,
+    "product": "sand/msand",
+    "spec": "m[- ]?sand|manufactured",
+    "item_code": "GBM-94597",
+    "description": "Manufactured Sand (concrete grade)",
+    "qty": 21,
+    "unit": "ton"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "GBM/26/9593",
+  "date": "2026-02-07",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Grayhollow Building Mart",
+  "supplier_address": "45 Depot Road, Venmora",
+  "po_ref": "FDC/PO/02293",
+  "dn_ref": "GBM-DC-6393",
+  "due_date": null,
+  "supplier_tax_no": "15-VP-134575-1",
+  "buyer_tax_no": "24-FN-945561-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tmt/16mm",
+    "spec": "16\\s?mm",
+    "item_code": "GBM-41284",
+    "description": "16mm TMT Rebar Fe500 (12m)",
+    "qty": 20,
+    "unit": "No.",
+    "unit_price": 1164,
+    "amount": 23280
+   },
+   {
+    "line": 2,
+    "product": "sand/msand",
+    "spec": "m[- ]?sand|manufactured",
+    "item_code": "GBM-94597",
+    "description": "Manufactured Sand (concrete grade)",
+    "qty": 21,
+    "unit": "ton",
+    "unit_price": 1068,
+    "amount": 22428
+   },
+   {
+    "line": 3,
+    "product": "aggregate/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "GBM-66375",
+    "description": "Agg. 20mm blue metal",
+    "qty": 12,
+    "unit": "ton",
+    "unit_price": 1373,
+    "amount": 16476
+   },
+   {
+    "line": 4,
+    "product": "floortile/600x600",
+    "spec": "600\\s?[xX]\\s?600",
+    "item_code": "GBM-25656",
+    "description": "Lumaro Vitrified 600X600 IVORY",
+    "qty": 15,
+    "unit": "box",
+    "unit_price": 780,
+    "amount": 11700
+   },
+   {
+    "line": 5,
+    "product": "tileadh/white",
+    "spec": "white|wht",
+    "item_code": "GBM-50798",
+    "description": "Fixmor Tile Adhv. 20KG WHITE",
+    "qty": 250,
+    "unit": "bag",
+    "unit_price": 526,
+    "amount": 131500
+   },
+   {
+    "line": 6,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": "GBM-44547",
+    "description": "Cement OPC 53 Gr - 50kg bag",
+    "qty": 35,
+    "unit": "bag",
+    "unit_price": 428,
+    "amount": 14980
+   },
+   {
+    "line": 7,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": "GBM-71858",
+    "description": "CLAY BRICK RED (230X110X75)",
+    "qty": 60,
+    "unit": "No.",
+    "unit_price": 9,
+    "amount": 540
+   },
+   {
+    "line": 8,
+    "product": "block/4in",
+    "spec": "\\b4\\s?(in|inch|\")",
+    "item_code": "GBM-12120",
+    "description": "CONC. BLOCK SOLID 4 INCH",
+    "qty": 100,
+    "unit": "No.",
+    "unit_price": 34,
+    "amount": 3400
+   },
+   {
+    "line": 9,
+    "product": "bindwire/20g",
+    "spec": "20\\s?(g|swg|gauge)",
+    "item_code": "GBM-88581",
+    "description": "20G Annealed Binding Wire",
+    "qty": 100,
+    "unit": "kg",
+    "unit_price": 88,
+    "amount": 8800
+   },
+   {
+    "line": 10,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "GBM-44884",
+    "description": "12mm Plywood Sheet 8'x4' Commercial",
+    "qty": 198,
+    "unit": "No.",
+    "unit_price": 1583,
+    "amount": 313434
+   }
+  ],
+  "subtotal": 546538,
+  "tax_rate": 18,
+  "tax_amount": 98376.84,
+  "total": 644914.84
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 6,
+   "invoice": 5
+  },
+  {
+   "order": 2,
+   "delivery_note": 1,
+   "invoice": 3
+  },
+  {
+   "order": 3,
+   "delivery_note": 5,
+   "invoice": 10
+  },
+  {
+   "order": 4,
+   "delivery_note": 8,
+   "invoice": 9
+  },
+  {
+   "order": 5,
+   "delivery_note": 2,
+   "invoice": 8
+  },
+  {
+   "order": 6,
+   "delivery_note": 10,
+   "invoice": 2
+  },
+  {
+   "order": 7,
+   "delivery_note": 9,
+   "invoice": 6
+  },
+  {
+   "order": 8,
+   "delivery_note": 4,
+   "invoice": 7
+  },
+  {
+   "order": 9,
+   "delivery_note": 7,
+   "invoice": 1
+  },
+  {
+   "order": null,
+   "delivery_note": 3,
+   "invoice": 4
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_not_ordered",
+ "problems": [
+  {
+   "type": "billed_not_ordered",
+   "line": 4,
+   "description": "Lumaro Vitrified 600X600 IVORY",
+   "billed_qty": 15,
+   "billed_price": 780,
+   "ordered_qty": null,
+   "ordered_price": null,
+   "delivered_qty": 15
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain2"
+ }
+}

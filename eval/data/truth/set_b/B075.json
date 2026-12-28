@@ -1,0 +1,223 @@
+{
+ "set_id": "B075",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "IMC/PO/03565",
+  "date": "2026-01-31",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "delivery_date": "2026-02-11",
+  "payment_terms": null,
+  "quote_ref": "QT-1759",
+  "buyer_tax_no": null,
+  "supplier_tax_no": "13-FX-853060-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": null,
+    "description": "Refined Sunflower Oil 15 L",
+    "qty": 8,
+    "unit": "tin",
+    "unit_price": 1881,
+    "amount": 15048
+   },
+   {
+    "line": 2,
+    "product": "basmati/25kg",
+    "spec": "25\\s?kg",
+    "item_code": null,
+    "description": "Basmati Rice 25 kg",
+    "qty": 60,
+    "unit": "bag",
+    "unit_price": 2259,
+    "amount": 135540
+   },
+   {
+    "line": 3,
+    "product": "oil/groundnut",
+    "spec": "ground\\s?nut|g/nut|peanut",
+    "item_code": null,
+    "description": "Refined Groundnut Oil 15 L",
+    "qty": 14,
+    "unit": "tin",
+    "unit_price": 2486,
+    "amount": 34804
+   },
+   {
+    "line": 4,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 500 g",
+    "qty": 50,
+    "unit": "pkt",
+    "unit_price": 251,
+    "amount": 12550
+   }
+  ],
+  "subtotal": 197942,
+  "tax_rate": 5,
+  "tax_amount": 9897.1,
+  "total": 207839.1
+ },
+ "delivery_note": {
+  "dn_number": "SWF-DC-7665",
+  "date": "2026-02-05",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": "IMC/PO/03565",
+  "vehicle_no": "ZT 11 VM 2561",
+  "supplier_tax_no": "13-FX-853060-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": "SWF-56065",
+    "description": "Hillmist CTC Dust 500GM",
+    "qty": 50,
+    "unit": "pkt"
+   },
+   {
+    "line": 2,
+    "product": "oil/groundnut",
+    "spec": "ground\\s?nut|g/nut|peanut",
+    "item_code": "SWF-17226",
+    "description": "15L Tin - Groundnut Refined Oil",
+    "qty": 14,
+    "unit": "tins"
+   },
+   {
+    "line": 3,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": "SWF-39142",
+    "description": "15L Tin - Sunflower Refined Oil",
+    "qty": 8,
+    "unit": "tins"
+   },
+   {
+    "line": 4,
+    "product": "basmati/25kg",
+    "spec": "25\\s?kg",
+    "item_code": "SWF-70449",
+    "description": "Harvest Crest Basmati 25Kg",
+    "qty": 60,
+    "unit": "bag"
+   }
+  ],
+  "signed": false,
+  "remark": "Small scratches on packing, accepted"
+ },
+ "invoice": {
+  "invoice_number": "SWF/26/10865",
+  "date": "2026-02-09",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": "IMC/PO/03565",
+  "dn_ref": "SWF-DC-7665",
+  "due_date": "2026-02-24",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "35-CM-150500-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": "SWF-56065",
+    "description": "Hillmist CTC Dust 500GM",
+    "qty": 50,
+    "unit": "Pkt",
+    "unit_price": 251,
+    "amount": 12550
+   },
+   {
+    "line": 2,
+    "product": "oil/groundnut",
+    "spec": "ground\\s?nut|g/nut|peanut",
+    "item_code": "SWF-17226",
+    "description": "15L Tin - Groundnut Refined Oil",
+    "qty": 14,
+    "unit": "tins",
+    "unit_price": 2486,
+    "amount": 34804
+   },
+   {
+    "line": 3,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": "SWF-39142",
+    "description": "15L Tin - Sunflower Refined Oil",
+    "qty": 8,
+    "unit": "tins",
+    "unit_price": 1881,
+    "amount": 15048
+   },
+   {
+    "line": 4,
+    "product": "basmati/25kg",
+    "spec": "25\\s?kg",
+    "item_code": "SWF-70449",
+    "description": "Harvest Crest Basmati 25Kg",
+    "qty": 60,
+    "unit": "bags",
+    "unit_price": 2259,
+    "amount": 135540
+   }
+  ],
+  "subtotal": 197942,
+  "tax_rate": 5,
+  "tax_amount": 9897.1,
+  "total": 207839.1
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 2,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": 3,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 4,
+   "delivery_note": 1,
+   "invoice": 1
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "plain2"
+ }
+}

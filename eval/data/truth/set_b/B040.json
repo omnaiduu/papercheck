@@ -1,0 +1,511 @@
+{
+ "set_id": "B040",
+ "split": "set_b",
+ "trade": "office",
+ "layouts": {
+  "order": "B4",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "MLC/PO/02870",
+  "date": "2026-05-25",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "delivery_date": "2026-06-07",
+  "payment_terms": "Cash on delivery",
+  "quote_ref": "QT-7829",
+  "buyer_tax_no": "34-RC-379532-6",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "file/box",
+    "spec": "box\\s?file",
+    "item_code": "MLC-66857",
+    "description": "Box File Foolscap Blue",
+    "qty": 94,
+    "unit": "Nos",
+    "unit_price": 98,
+    "amount": 9212
+   },
+   {
+    "line": 2,
+    "product": "ballpen/blue",
+    "spec": "blue",
+    "item_code": "MLC-88087",
+    "description": "Ball Pen Blue (box of 20)",
+    "qty": 25,
+    "unit": "box",
+    "unit_price": 83.5,
+    "amount": 2087.5
+   },
+   {
+    "line": 3,
+    "product": "marker/wb",
+    "spec": "white\\s?board|\\bWB\\b",
+    "item_code": "MLC-81985",
+    "description": "Whiteboard Marker Black (box of 10)",
+    "qty": 23,
+    "unit": "box",
+    "unit_price": 218,
+    "amount": 5014
+   },
+   {
+    "line": 4,
+    "product": "copier/75",
+    "spec": "75\\s?(gsm|g\\b)",
+    "item_code": "MLC-34226",
+    "description": "A4 Copier Paper 75 GSM (500 sh)",
+    "qty": 85,
+    "unit": "ream",
+    "unit_price": 255,
+    "amount": 21675
+   },
+   {
+    "line": 5,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "MLC-61161",
+    "description": "Staple Pins No.10",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 9,
+    "amount": 270
+   },
+   {
+    "line": 6,
+    "product": "marker/perm",
+    "spec": "perm",
+    "item_code": "MLC-60958",
+    "description": "Permanent Marker Black (box of 10)",
+    "qty": 31,
+    "unit": "box",
+    "unit_price": 200,
+    "amount": 6200
+   },
+   {
+    "line": 7,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": "MLC-89847",
+    "description": "Sticky Notes 3x3 in Yellow",
+    "qty": 40,
+    "unit": "pkt",
+    "unit_price": 37.5,
+    "amount": 1500
+   },
+   {
+    "line": 8,
+    "product": "envelope/a4",
+    "spec": "\\bA4\\b",
+    "item_code": "MLC-64336",
+    "description": "Brown Envelope A4 (pack of 50)",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 132,
+    "amount": 3960
+   },
+   {
+    "line": 9,
+    "product": "toner/12a",
+    "spec": "12A",
+    "item_code": "MLC-81228",
+    "description": "Toner Cartridge 12A Compatible",
+    "qty": 198,
+    "unit": "Nos",
+    "unit_price": 1169,
+    "amount": 231462
+   },
+   {
+    "line": 10,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "MLC-37946",
+    "description": "Sticky Notes 3x5 in Yellow",
+    "qty": 65,
+    "unit": "pkt",
+    "unit_price": 54,
+    "amount": 3510
+   },
+   {
+    "line": 11,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": "MLC-96844",
+    "description": "Glue Stick 8 g",
+    "qty": 72,
+    "unit": "Nos",
+    "unit_price": 18.5,
+    "amount": 1332
+   },
+   {
+    "line": 12,
+    "product": "register/4q",
+    "spec": "\\b4\\s?(quire|qr)",
+    "item_code": "MLC-75078",
+    "description": "Ruled Register 4 Quire",
+    "qty": 188,
+    "unit": "Nos",
+    "unit_price": 121,
+    "amount": 22748
+   }
+  ],
+  "subtotal": 308970.5,
+  "tax_rate": 12,
+  "tax_amount": 37076.46,
+  "total": 346046.96
+ },
+ "delivery_note": {
+  "dn_number": "BT-DC-6970",
+  "date": "2026-06-03",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "po_ref": null,
+  "vehicle_no": "ZT 04 VM 4840",
+  "supplier_tax_no": "86-ZK-782302-2",
+  "lines": [
+   {
+    "line": 1,
+    "product": "copier/75",
+    "spec": "75\\s?(gsm|g\\b)",
+    "item_code": "BT-12306",
+    "description": "A4 Copier Paper 75 GSM (500 sh)",
+    "qty": 85,
+    "unit": "ream"
+   },
+   {
+    "line": 2,
+    "product": "file/box",
+    "spec": "box\\s?file",
+    "item_code": "BT-72943",
+    "description": "Box File Foolscap Blue",
+    "qty": 94,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "ballpen/blue",
+    "spec": "blue",
+    "item_code": "BT-43430",
+    "description": "Ball Pen Blue (box of 20)",
+    "qty": 25,
+    "unit": "box"
+   },
+   {
+    "line": 4,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "BT-62593",
+    "description": "Sticky Notes 3x5 in Yellow",
+    "qty": 65,
+    "unit": "pkt"
+   },
+   {
+    "line": 5,
+    "product": "envelope/a4",
+    "spec": "\\bA4\\b",
+    "item_code": "BT-32858",
+    "description": "Brown Envelope A4 (pack of 50)",
+    "qty": 30,
+    "unit": "pkt"
+   },
+   {
+    "line": 6,
+    "product": "register/4q",
+    "spec": "\\b4\\s?(quire|qr)",
+    "item_code": "BT-37473",
+    "description": "Ruled Register 4 Quire",
+    "qty": 188,
+    "unit": "Nos"
+   },
+   {
+    "line": 7,
+    "product": "toner/12a",
+    "spec": "12A",
+    "item_code": "BT-38181",
+    "description": "Toner Cartridge 12A Compatible",
+    "qty": 198,
+    "unit": "Nos"
+   },
+   {
+    "line": 8,
+    "product": "marker/wb",
+    "spec": "white\\s?board|\\bWB\\b",
+    "item_code": "BT-90605",
+    "description": "Whiteboard Marker Black (box of 10)",
+    "qty": 23,
+    "unit": "box"
+   },
+   {
+    "line": 9,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": "BT-69339",
+    "description": "Sticky Notes 3x3 in Yellow",
+    "qty": 40,
+    "unit": "pkt"
+   },
+   {
+    "line": 10,
+    "product": "marker/perm",
+    "spec": "perm",
+    "item_code": "BT-45065",
+    "description": "Permanent Marker Black (box of 10)",
+    "qty": 31,
+    "unit": "box"
+   },
+   {
+    "line": 11,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "BT-76714",
+    "description": "Staple Pins No.10",
+    "qty": 30,
+    "unit": "pkt"
+   },
+   {
+    "line": 12,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": "BT-56071",
+    "description": "Glue Stick 8 g",
+    "qty": 72,
+    "unit": "Nos"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "BT/26/10170",
+  "date": "2026-06-07",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "po_ref": null,
+  "dn_ref": "BT-DC-6970",
+  "due_date": "2026-07-22",
+  "supplier_tax_no": null,
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "register/4q",
+    "spec": "\\b4\\s?(quire|qr)",
+    "item_code": "BT-37473",
+    "description": "Ruled Register 4 Quire",
+    "qty": 188,
+    "unit": "Nos",
+    "unit_price": 121,
+    "amount": 22748
+   },
+   {
+    "line": 2,
+    "product": "ballpen/blue",
+    "spec": "blue",
+    "item_code": "BT-43430",
+    "description": "Ball Pen Blue (box of 20)",
+    "qty": 25,
+    "unit": "box",
+    "unit_price": 83.5,
+    "amount": 2087.5
+   },
+   {
+    "line": 3,
+    "product": "toner/12a",
+    "spec": "12A",
+    "item_code": "BT-38181",
+    "description": "Toner Cartridge 12A Compatible",
+    "qty": 198,
+    "unit": "Nos",
+    "unit_price": 1169,
+    "amount": 231462
+   },
+   {
+    "line": 4,
+    "product": "marker/wb",
+    "spec": "white\\s?board|\\bWB\\b",
+    "item_code": "BT-90605",
+    "description": "Whiteboard Marker Black (box of 10)",
+    "qty": 23,
+    "unit": "box",
+    "unit_price": 218,
+    "amount": 5014
+   },
+   {
+    "line": 5,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "BT-62593",
+    "description": "Sticky Notes 3x5 in Yellow",
+    "qty": 65,
+    "unit": "pkt",
+    "unit_price": 54,
+    "amount": 3510
+   },
+   {
+    "line": 6,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "BT-76714",
+    "description": "Staple Pins No.10",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 9,
+    "amount": 270
+   },
+   {
+    "line": 7,
+    "product": "copier/75",
+    "spec": "75\\s?(gsm|g\\b)",
+    "item_code": "BT-12306",
+    "description": "A4 Copier Paper 75 GSM (500 sh)",
+    "qty": 85,
+    "unit": "ream",
+    "unit_price": 255,
+    "amount": 21675
+   },
+   {
+    "line": 8,
+    "product": "file/box",
+    "spec": "box\\s?file",
+    "item_code": "BT-72943",
+    "description": "Box File Foolscap Blue",
+    "qty": 94,
+    "unit": "Nos",
+    "unit_price": 98,
+    "amount": 9212
+   },
+   {
+    "line": 9,
+    "product": "marker/perm",
+    "spec": "perm",
+    "item_code": "BT-45065",
+    "description": "Permanent Marker Black (box of 10)",
+    "qty": 31,
+    "unit": "box",
+    "unit_price": 200,
+    "amount": 6200
+   },
+   {
+    "line": 10,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": "BT-56071",
+    "description": "Glue Stick 8 g",
+    "qty": 72,
+    "unit": "Nos",
+    "unit_price": 18.5,
+    "amount": 1332
+   },
+   {
+    "line": 11,
+    "product": "envelope/a4",
+    "spec": "\\bA4\\b",
+    "item_code": "BT-32858",
+    "description": "Brown Envelope A4 (pack of 50)",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 132,
+    "amount": 3960
+   },
+   {
+    "line": 12,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": "BT-69339",
+    "description": "Sticky Notes 3x3 in Yellow",
+    "qty": 40,
+    "unit": "pkt",
+    "unit_price": 37.5,
+    "amount": 1500
+   }
+  ],
+  "subtotal": 308970.5,
+  "tax_rate": 12,
+  "tax_amount": 37076.46,
+  "total": 346046.96
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 2,
+   "invoice": 8
+  },
+  {
+   "order": 2,
+   "delivery_note": 3,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 8,
+   "invoice": 4
+  },
+  {
+   "order": 4,
+   "delivery_note": 1,
+   "invoice": 7
+  },
+  {
+   "order": 5,
+   "delivery_note": 11,
+   "invoice": 6
+  },
+  {
+   "order": 6,
+   "delivery_note": 10,
+   "invoice": 9
+  },
+  {
+   "order": 7,
+   "delivery_note": 9,
+   "invoice": 12
+  },
+  {
+   "order": 8,
+   "delivery_note": 5,
+   "invoice": 11
+  },
+  {
+   "order": 9,
+   "delivery_note": 7,
+   "invoice": 3
+  },
+  {
+   "order": 10,
+   "delivery_note": 4,
+   "invoice": 5
+  },
+  {
+   "order": 11,
+   "delivery_note": 12,
+   "invoice": 10
+  },
+  {
+   "order": 12,
+   "delivery_note": 6,
+   "invoice": 1
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "plain"
+ }
+}

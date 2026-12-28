@@ -1,0 +1,219 @@
+{
+ "set_id": "B080",
+ "split": "set_b",
+ "trade": "office",
+ "layouts": {
+  "order": "B4",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "IMC/PO/03690",
+  "date": "2026-01-27",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "delivery_date": "2026-02-11",
+  "payment_terms": null,
+  "quote_ref": "QT-4715",
+  "buyer_tax_no": null,
+  "supplier_tax_no": "86-ZK-782302-2",
+  "lines": [
+   {
+    "line": 1,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": "IMC-85058",
+    "description": "A4 Copier Paper 80 GSM (500 sh)",
+    "qty": 40,
+    "unit": "ream",
+    "unit_price": 293,
+    "amount": 11720
+   },
+   {
+    "line": 2,
+    "product": "ballpen/black",
+    "spec": "black|blk",
+    "item_code": "IMC-31111",
+    "description": "Ball Pen Black (box of 20)",
+    "qty": 57,
+    "unit": "box",
+    "unit_price": 80,
+    "amount": 4560
+   },
+   {
+    "line": 3,
+    "product": "register/4q",
+    "spec": "\\b4\\s?(quire|qr)",
+    "item_code": "IMC-44770",
+    "description": "Ruled Register 4 Quire",
+    "qty": 126,
+    "unit": "Nos",
+    "unit_price": 111,
+    "amount": 13986
+   }
+  ],
+  "subtotal": 30266,
+  "tax_rate": 12,
+  "tax_amount": 3631.92,
+  "total": 33897.92
+ },
+ "delivery_note": {
+  "dn_number": "BT-DC-7790",
+  "date": "2026-02-10",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "po_ref": "IMC/PO/03690",
+  "vehicle_no": "ZT 34 NM 1677",
+  "supplier_tax_no": "86-ZK-782302-2",
+  "lines": [
+   {
+    "line": 1,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": "BT-73014",
+    "description": "A4 Copier Paper 80 GSM (500 sh)",
+    "qty": 40,
+    "unit": "ream"
+   },
+   {
+    "line": 2,
+    "product": "marker/wb",
+    "spec": "white\\s?board|\\bWB\\b",
+    "item_code": "BT-90605",
+    "description": "Whiteboard Marker Black (box of 10)",
+    "qty": 12,
+    "unit": "box"
+   },
+   {
+    "line": 3,
+    "product": "ballpen/black",
+    "spec": "black|blk",
+    "item_code": "BT-73127",
+    "description": "Ball Pen Black (box of 20)",
+    "qty": 57,
+    "unit": "box"
+   },
+   {
+    "line": 4,
+    "product": "register/4q",
+    "spec": "\\b4\\s?(quire|qr)",
+    "item_code": "BT-37473",
+    "description": "Ruled Register 4 Quire",
+    "qty": 126,
+    "unit": "Nos"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "BT/26/10990",
+  "date": "2026-02-14",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "po_ref": "IMC/PO/03690",
+  "dn_ref": "BT-DC-7790",
+  "due_date": "2026-03-16",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "35-CM-150500-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "marker/wb",
+    "spec": "white\\s?board|\\bWB\\b",
+    "item_code": "BT-90605",
+    "description": "Whiteboard Marker Black (box of 10)",
+    "qty": 12,
+    "unit": "box",
+    "unit_price": 210,
+    "amount": 2520
+   },
+   {
+    "line": 2,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": "BT-73014",
+    "description": "A4 Copier Paper 80 GSM (500 sh)",
+    "qty": 40,
+    "unit": "ream",
+    "unit_price": 293,
+    "amount": 11720
+   },
+   {
+    "line": 3,
+    "product": "ballpen/black",
+    "spec": "black|blk",
+    "item_code": "BT-73127",
+    "description": "Ball Pen Black (box of 20)",
+    "qty": 57,
+    "unit": "box",
+    "unit_price": 80,
+    "amount": 4560
+   },
+   {
+    "line": 4,
+    "product": "register/4q",
+    "spec": "\\b4\\s?(quire|qr)",
+    "item_code": "BT-37473",
+    "description": "Ruled Register 4 Quire",
+    "qty": 126,
+    "unit": "Nos",
+    "unit_price": 111,
+    "amount": 13986
+   }
+  ],
+  "subtotal": 32786,
+  "tax_rate": 12,
+  "tax_amount": 3934.32,
+  "total": 36720.32
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 2
+  },
+  {
+   "order": 2,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 3,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": null,
+   "delivery_note": 2,
+   "invoice": 1
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_not_ordered",
+ "problems": [
+  {
+   "type": "billed_not_ordered",
+   "line": 1,
+   "description": "Whiteboard Marker Black (box of 10)",
+   "billed_qty": 12,
+   "billed_price": 210,
+   "ordered_qty": null,
+   "ordered_price": null,
+   "delivered_qty": 12
+  }
+ ],
+ "verdict": "problem",
+ "tags": [],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "plain"
+ }
+}

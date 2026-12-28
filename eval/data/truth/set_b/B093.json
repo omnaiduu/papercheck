@@ -1,0 +1,189 @@
+{
+ "set_id": "B093",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "IMC/PO/03949",
+  "date": "2026-07-26",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Grayhollow Building Mart",
+  "supplier_address": "45 Depot Road, Venmora",
+  "delivery_date": "2026-08-07",
+  "payment_terms": "Cash on delivery",
+  "quote_ref": null,
+  "buyer_tax_no": "35-CM-150500-8",
+  "supplier_tax_no": "15-VP-134575-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tileadh/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "Tile Adhesive White 20 kg",
+    "qty": 255,
+    "unit": "bag",
+    "unit_price": 593,
+    "amount": 151215
+   },
+   {
+    "line": 2,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": null,
+    "description": "Tile Adhesive Grey 20 kg",
+    "qty": 195,
+    "unit": "bag",
+    "unit_price": 418,
+    "amount": 81510
+   },
+   {
+    "line": 3,
+    "product": "aggregate/40mm",
+    "spec": "40\\s?mm",
+    "item_code": null,
+    "description": "Crushed Stone Aggregate 40 mm",
+    "qty": 22,
+    "unit": "ton",
+    "unit_price": 1170,
+    "amount": 25740
+   }
+  ],
+  "subtotal": 258465,
+  "tax_rate": 18,
+  "tax_amount": 46523.7,
+  "total": 304988.7
+ },
+ "delivery_note": {
+  "dn_number": "GBM-DC-8049",
+  "date": "2026-07-31",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Grayhollow Building Mart",
+  "supplier_address": "45 Depot Road, Venmora",
+  "po_ref": "IMC/PO/03949",
+  "vehicle_no": null,
+  "supplier_tax_no": "15-VP-134575-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": null,
+    "description": "Tile Adhesive Grey 20 kg",
+    "qty": 195,
+    "unit": "bag"
+   },
+   {
+    "line": 2,
+    "product": "tileadh/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "Tile Adhesive White 20 kg",
+    "qty": 255,
+    "unit": "bag"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "GBM/26/11249",
+  "date": "2026-08-02",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Grayhollow Building Mart",
+  "supplier_address": "45 Depot Road, Venmora",
+  "po_ref": "IMC/PO/03949",
+  "dn_ref": "GBM-DC-8049",
+  "due_date": "2026-09-16",
+  "supplier_tax_no": "15-VP-134575-1",
+  "buyer_tax_no": "35-CM-150500-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": null,
+    "description": "Tile Adhesive Grey 20 kg",
+    "qty": 195,
+    "unit": "bag",
+    "unit_price": 418,
+    "amount": 81510
+   },
+   {
+    "line": 2,
+    "product": "aggregate/40mm",
+    "spec": "40\\s?mm",
+    "item_code": null,
+    "description": "Crushed Stone Aggregate 40 mm",
+    "qty": 22,
+    "unit": "ton",
+    "unit_price": 1170,
+    "amount": 25740
+   },
+   {
+    "line": 3,
+    "product": "tileadh/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "Tile Adhesive White 20 kg",
+    "qty": 255,
+    "unit": "bag",
+    "unit_price": 593,
+    "amount": 151215
+   }
+  ],
+  "subtotal": 258465,
+  "tax_rate": 18,
+  "tax_amount": 46523.7,
+  "total": 304988.7
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 2,
+   "invoice": 3
+  },
+  {
+   "order": 2,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 3,
+   "delivery_note": null,
+   "invoice": 2
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_not_delivered",
+ "problems": [
+  {
+   "type": "billed_not_delivered",
+   "line": 2,
+   "description": "Crushed Stone Aggregate 40 mm",
+   "billed_qty": 22,
+   "billed_price": 1170,
+   "ordered_qty": 22,
+   "ordered_price": 1170,
+   "delivered_qty": null
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "comma2"
+ }
+}

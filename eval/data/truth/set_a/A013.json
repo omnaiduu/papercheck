@@ -1,0 +1,224 @@
+{
+ "set_id": "A013",
+ "split": "set_a",
+ "trade": "plumbing",
+ "layouts": {
+  "order": "A1",
+  "delivery_note": "A2",
+  "invoice": "A2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "CGH/PO/00331",
+  "date": "2026-10-12",
+  "buyer_name": "Calderoy Guest Houses",
+  "buyer_address": "44 Lake Bund Road, Pinnacove",
+  "supplier_name": "Hollin & Reed Sanitary",
+  "supplier_address": "8 Potters Row, Pinnacove",
+  "delivery_date": "2026-10-25",
+  "payment_terms": "Net 15 days",
+  "quote_ref": null,
+  "buyer_tax_no": null,
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "ptfe/12",
+    "spec": "12\\s?mm",
+    "item_code": "CGH-35088",
+    "description": "PTFE Thread Seal Tape 12 mm",
+    "qty": 70,
+    "unit": "roll",
+    "unit_price": 10.5,
+    "amount": 735
+   },
+   {
+    "line": 2,
+    "product": "tap/pillar",
+    "spec": "pillar",
+    "item_code": "CGH-29693",
+    "description": "Pillar Cock Tap Chrome 15 mm",
+    "qty": 136,
+    "unit": "Nos",
+    "unit_price": 422,
+    "amount": 57392
+   },
+   {
+    "line": 3,
+    "product": "elbow/90",
+    "spec": "90\\s?(deg|\u00b0)",
+    "item_code": "CGH-28530",
+    "description": "CPVC Elbow 25 mm 90 deg",
+    "qty": 96,
+    "unit": "Nos",
+    "unit_price": 22,
+    "amount": 2112
+   },
+   {
+    "line": 4,
+    "product": "tank/1000",
+    "spec": "1000\\s?(L|lit)",
+    "item_code": "CGH-28157",
+    "description": "Water Tank 1000 L Triple Layer",
+    "qty": 104,
+    "unit": "Nos",
+    "unit_price": 5618,
+    "amount": 584272
+   }
+  ],
+  "subtotal": 644511,
+  "tax_rate": 18,
+  "tax_amount": 116011.98,
+  "total": 760522.98
+ },
+ "delivery_note": {
+  "dn_number": "HRS-DC-4431",
+  "date": "2026-10-21",
+  "buyer_name": "Calderoy Guest Houses",
+  "buyer_address": "44 Lake Bund Road, Pinnacove",
+  "supplier_name": "Hollin & Reed Sanitary",
+  "supplier_address": "8 Potters Row, Pinnacove",
+  "po_ref": "CGH/PO/00331",
+  "vehicle_no": "ZT 25 GP 9797",
+  "supplier_tax_no": "67-SF-631776-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "ptfe/12",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "12mm Teflon Tape",
+    "qty": 70,
+    "unit": "roll"
+   },
+   {
+    "line": 2,
+    "product": "tank/1000",
+    "spec": "1000\\s?(L|lit)",
+    "item_code": null,
+    "description": "1000 Litre Tank, 3-layer",
+    "qty": 104,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "elbow/90",
+    "spec": "90\\s?(deg|\u00b0)",
+    "item_code": null,
+    "description": "90 deg CPVC Bend Elbow - 25mm",
+    "qty": 96,
+    "unit": "Nos"
+   }
+  ],
+  "signed": false,
+  "remark": "Packing loose on arrival, accepted"
+ },
+ "invoice": {
+  "invoice_number": "HRS/26/7631",
+  "date": "2026-10-23",
+  "buyer_name": "Calderoy Guest Houses",
+  "buyer_address": "44 Lake Bund Road, Pinnacove",
+  "supplier_name": "Hollin & Reed Sanitary",
+  "supplier_address": "8 Potters Row, Pinnacove",
+  "po_ref": "CGH/PO/00331",
+  "dn_ref": "HRS-DC-4431",
+  "due_date": "2026-11-07",
+  "supplier_tax_no": "67-SF-631776-5",
+  "buyer_tax_no": "27-PQ-337312-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tap/pillar",
+    "spec": "pillar",
+    "item_code": null,
+    "description": "TAP PILLAR CP 15MM",
+    "qty": 136,
+    "unit": "pcs",
+    "unit_price": 422,
+    "amount": 57392
+   },
+   {
+    "line": 2,
+    "product": "elbow/90",
+    "spec": "90\\s?(deg|\u00b0)",
+    "item_code": null,
+    "description": "90 deg CPVC Bend Elbow - 25mm",
+    "qty": 96,
+    "unit": "pcs",
+    "unit_price": 22,
+    "amount": 2112
+   },
+   {
+    "line": 3,
+    "product": "ptfe/12",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "12mm Teflon Tape",
+    "qty": 70,
+    "unit": "roll",
+    "unit_price": 10.5,
+    "amount": 735
+   },
+   {
+    "line": 4,
+    "product": "tank/1000",
+    "spec": "1000\\s?(L|lit)",
+    "item_code": null,
+    "description": "1000 Litre Tank, 3-layer",
+    "qty": 104,
+    "unit": "pcs",
+    "unit_price": 5618,
+    "amount": 584272
+   }
+  ],
+  "subtotal": 644511,
+  "tax_rate": 18,
+  "tax_amount": 116011.98,
+  "total": 760522.98
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 3
+  },
+  {
+   "order": 2,
+   "delivery_note": null,
+   "invoice": 1
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 2
+  },
+  {
+   "order": 4,
+   "delivery_note": 2,
+   "invoice": 4
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_not_delivered",
+ "problems": [
+  {
+   "type": "billed_not_delivered",
+   "line": 1,
+   "description": "TAP PILLAR CP 15MM",
+   "billed_qty": 136,
+   "billed_price": 422,
+   "ordered_qty": 136,
+   "ordered_price": 422,
+   "delivered_qty": null
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "plain"
+ }
+}

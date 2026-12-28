@@ -1,0 +1,167 @@
+{
+ "set_id": "B071",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "PO-QI03486",
+  "date": "2026-09-24",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "delivery_date": null,
+  "payment_terms": null,
+  "quote_ref": null,
+  "buyer_tax_no": "34-RT-523299-9",
+  "supplier_tax_no": "13-FX-853060-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 500 g",
+    "qty": 55,
+    "unit": "pkt",
+    "unit_price": 264,
+    "amount": 14520
+   },
+   {
+    "line": 2,
+    "product": "pepper/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "White Pepper Powder",
+    "qty": 95,
+    "unit": "kg",
+    "unit_price": 930,
+    "amount": 88350
+   },
+   {
+    "line": 3,
+    "product": "sugar/white",
+    "spec": "white|S-30",
+    "item_code": null,
+    "description": "White Sugar S-30 50 kg",
+    "qty": 45,
+    "unit": "bag",
+    "unit_price": 2134,
+    "amount": 96030
+   }
+  ],
+  "subtotal": 198900,
+  "tax_rate": 5,
+  "tax_amount": 9945,
+  "total": 208845
+ },
+ "delivery_note": {
+  "dn_number": "SWF-DC-7586",
+  "date": "2026-10-01",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": "PO-QI03486",
+  "vehicle_no": null,
+  "supplier_tax_no": "13-FX-853060-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 500 g",
+    "qty": 47,
+    "unit": "pkt"
+   },
+   {
+    "line": 2,
+    "product": "sugar/white",
+    "spec": "white|S-30",
+    "item_code": null,
+    "description": "White Sugar S-30 50 kg",
+    "qty": 22,
+    "unit": "bag"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "SWF/26/10786",
+  "date": "2026-10-05",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": "PO-QI03486",
+  "dn_ref": null,
+  "due_date": "2026-10-20",
+  "supplier_tax_no": null,
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 500 g",
+    "qty": 47,
+    "unit": "pkt",
+    "unit_price": 264,
+    "amount": 12408
+   },
+   {
+    "line": 2,
+    "product": "sugar/white",
+    "spec": "white|S-30",
+    "item_code": null,
+    "description": "White Sugar S-30 50 kg",
+    "qty": 22,
+    "unit": "bag",
+    "unit_price": 2134,
+    "amount": 46948
+   }
+  ],
+  "subtotal": 59356,
+  "tax_rate": 5,
+  "tax_amount": 2967.8,
+  "total": 62323.8
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": null,
+   "invoice": null
+  },
+  {
+   "order": 3,
+   "delivery_note": 2,
+   "invoice": 2
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "price_format",
+  "undelivered_line_not_billed"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "comma0"
+ }
+}

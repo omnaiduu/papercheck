@@ -1,0 +1,114 @@
+{
+ "set_id": "B053",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B3",
+  "invoice": "B3"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "PO-OHS03154",
+  "date": "2026-08-15",
+  "buyer_name": "Oakfen Hospitality Services",
+  "buyer_address": "221 Mill Lane, Dravenport",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "delivery_date": null,
+  "payment_terms": "50% advance",
+  "quote_ref": "QT-1935",
+  "buyer_tax_no": "36-WT-934002-6",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "floortile/800x800",
+    "spec": "800\\s?[xX]\\s?800",
+    "item_code": null,
+    "description": "Vitrified Floor Tile 800x800 Ivory",
+    "qty": 22,
+    "unit": "box",
+    "unit_price": 1241,
+    "amount": 27302
+   }
+  ],
+  "subtotal": 27302,
+  "tax_rate": 18,
+  "tax_amount": 4914.36,
+  "total": 32216.36
+ },
+ "delivery_note": {
+  "dn_number": "DMC-DC-7254",
+  "date": "2026-08-27",
+  "buyer_name": "Oakfen Hospitality Services",
+  "buyer_address": "221 Mill Lane, Dravenport",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "po_ref": "PO-OHS03154",
+  "vehicle_no": "ZT 32 UB 3328",
+  "supplier_tax_no": "10-RT-778566-7",
+  "lines": [
+   {
+    "line": 1,
+    "product": "floortile/800x800",
+    "spec": "800\\s?[xX]\\s?800",
+    "item_code": null,
+    "description": "Vitrified Floor Tile 800x800 Ivory",
+    "qty": 11,
+    "unit": "box"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "DMC/26/10454",
+  "date": "2026-08-27",
+  "buyer_name": "Oakfen Hospitality Services",
+  "buyer_address": "221 Mill Lane, Dravenport",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "po_ref": "PO-OHS03154",
+  "dn_ref": null,
+  "due_date": "2026-09-26",
+  "supplier_tax_no": "10-RT-778566-7",
+  "buyer_tax_no": "36-WT-934002-6",
+  "lines": [
+   {
+    "line": 1,
+    "product": "floortile/800x800",
+    "spec": "800\\s?[xX]\\s?800",
+    "item_code": null,
+    "description": "Vitrified Floor Tile 800x800 Ivory",
+    "qty": 11,
+    "unit": "box",
+    "unit_price": 1241,
+    "amount": 13651
+   }
+  ],
+  "subtotal": 13651,
+  "tax_rate": 18,
+  "tax_amount": 2457.18,
+  "total": 16108.18
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "comma2"
+ }
+}

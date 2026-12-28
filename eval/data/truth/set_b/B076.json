@@ -1,0 +1,197 @@
+{
+ "set_id": "B076",
+ "split": "set_b",
+ "trade": "office",
+ "layouts": {
+  "order": "B4",
+  "delivery_note": "B3",
+  "invoice": "B3"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "BRT/PO/03584",
+  "date": "2026-03-21",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Nibwood Stationers",
+  "supplier_address": "5 College Street, Ombrela",
+  "delivery_date": "2026-04-05",
+  "payment_terms": null,
+  "quote_ref": "QT-8232",
+  "buyer_tax_no": null,
+  "supplier_tax_no": "49-PX-674642-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "BRT-93079",
+    "description": "Sticky Notes 3x5 in Yellow",
+    "qty": 90,
+    "unit": "pkt",
+    "unit_price": 58.5,
+    "amount": 5265
+   },
+   {
+    "line": 2,
+    "product": "marker/perm",
+    "spec": "perm",
+    "item_code": "BRT-96139",
+    "description": "Permanent Marker Black (box of 10)",
+    "qty": 41,
+    "unit": "box",
+    "unit_price": 187,
+    "amount": 7667
+   },
+   {
+    "line": 3,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": "BRT-62209",
+    "description": "Sticky Notes 3x3 in Yellow",
+    "qty": 45,
+    "unit": "pkt",
+    "unit_price": 38,
+    "amount": 1710
+   }
+  ],
+  "subtotal": 14642,
+  "tax_rate": 12,
+  "tax_amount": 1757.04,
+  "total": 16399.04
+ },
+ "delivery_note": {
+  "dn_number": "NS-DC-7684",
+  "date": "2026-04-02",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Nibwood Stationers",
+  "supplier_address": "5 College Street, Ombrela",
+  "po_ref": "BRT/PO/03584",
+  "vehicle_no": null,
+  "supplier_tax_no": "49-PX-674642-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": null,
+    "description": "Inkwell Notes 3X5 YLW",
+    "qty": 90,
+    "unit": "packet"
+   },
+   {
+    "line": 2,
+    "product": "marker/perm",
+    "spec": "perm",
+    "item_code": null,
+    "description": "Perm. Marker - Black, 10/box",
+    "qty": 41,
+    "unit": "box"
+   },
+   {
+    "line": 3,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": null,
+    "description": "Yellow Self-Stick Notes 3 x 3",
+    "qty": 45,
+    "unit": "packet"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "NS/26/10884",
+  "date": "2026-04-04",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Nibwood Stationers",
+  "supplier_address": "5 College Street, Ombrela",
+  "po_ref": "BRT/PO/03584",
+  "dn_ref": "NS-DC-7684",
+  "due_date": "2026-05-04",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "74-ZJ-109123-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": null,
+    "description": "Inkwell Notes 3X5 YLW",
+    "qty": 90,
+    "unit": "pkt",
+    "unit_price": 67,
+    "amount": 6030
+   },
+   {
+    "line": 2,
+    "product": "marker/perm",
+    "spec": "perm",
+    "item_code": null,
+    "description": "Perm. Marker - Black, 10/box",
+    "qty": 41,
+    "unit": "box",
+    "unit_price": 187,
+    "amount": 7667
+   },
+   {
+    "line": 3,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": null,
+    "description": "Yellow Self-Stick Notes 3 x 3",
+    "qty": 45,
+    "unit": "pkt",
+    "unit_price": 38,
+    "amount": 1710
+   }
+  ],
+  "subtotal": 15407,
+  "tax_rate": 12,
+  "tax_amount": 1848.84,
+  "total": 17255.84
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "price_raised",
+ "problems": [
+  {
+   "type": "price_raised",
+   "line": 1,
+   "description": "Inkwell Notes 3X5 YLW",
+   "billed_qty": 90,
+   "billed_price": 67,
+   "ordered_qty": 90,
+   "ordered_price": 58.5,
+   "delivered_qty": 90
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "plain"
+ }
+}

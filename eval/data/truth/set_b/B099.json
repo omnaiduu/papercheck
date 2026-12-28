@@ -1,0 +1,306 @@
+{
+ "set_id": "B099",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "IMC/PO/04051",
+  "date": "2026-11-07",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Marigold Grain Traders",
+  "supplier_address": "Stall 61, Wholesale Yard, Sarnagiri",
+  "delivery_date": null,
+  "payment_terms": "50% advance",
+  "quote_ref": "QT-9537",
+  "buyer_tax_no": null,
+  "supplier_tax_no": "71-XG-456126-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": null,
+    "description": "Refined Sunflower Oil 15 L",
+    "qty": 7,
+    "unit": "tin",
+    "unit_price": 1776,
+    "amount": 12432
+   },
+   {
+    "line": 2,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 230,
+    "unit": "bag",
+    "unit_price": 370,
+    "amount": 85100
+   },
+   {
+    "line": 3,
+    "product": "salt/rock",
+    "spec": "rock",
+    "item_code": null,
+    "description": "Rock Salt 1 kg",
+    "qty": 35,
+    "unit": "pkt",
+    "unit_price": 45,
+    "amount": 1575
+   },
+   {
+    "line": 4,
+    "product": "dal/chana",
+    "spec": "chana|bengal",
+    "item_code": null,
+    "description": "Chana Dal",
+    "qty": 20,
+    "unit": "kg",
+    "unit_price": 96.5,
+    "amount": 1930
+   },
+   {
+    "line": 5,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 500 g",
+    "qty": 65,
+    "unit": "pkt",
+    "unit_price": 246,
+    "amount": 15990
+   },
+   {
+    "line": 6,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": null,
+    "description": "Basmati Rice 5 kg",
+    "qty": 70,
+    "unit": "bag",
+    "unit_price": 489,
+    "amount": 34230
+   }
+  ],
+  "subtotal": 151257,
+  "tax_rate": 5,
+  "tax_amount": 7562.85,
+  "total": 158819.85
+ },
+ "delivery_note": {
+  "dn_number": "MGT-DC-8151",
+  "date": "2026-11-12",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Marigold Grain Traders",
+  "supplier_address": "Stall 61, Wholesale Yard, Sarnagiri",
+  "po_ref": null,
+  "vehicle_no": null,
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": "MGT-35653",
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 230,
+    "unit": "bag"
+   },
+   {
+    "line": 2,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": "MGT-75724",
+    "description": "CTC Tea Dust 500 g",
+    "qty": 65,
+    "unit": "pkt"
+   },
+   {
+    "line": 3,
+    "product": "dal/chana",
+    "spec": "chana|bengal",
+    "item_code": "MGT-69459",
+    "description": "Chana Dal",
+    "qty": 20,
+    "unit": "kg"
+   },
+   {
+    "line": 4,
+    "product": "salt/rock",
+    "spec": "rock",
+    "item_code": "MGT-58054",
+    "description": "Rock Salt 1 kg",
+    "qty": 24,
+    "unit": "pkt"
+   },
+   {
+    "line": 5,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": "MGT-65193",
+    "description": "Refined Sunflower Oil 15 L",
+    "qty": 3,
+    "unit": "tin"
+   },
+   {
+    "line": 6,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": "MGT-87692",
+    "description": "Basmati Rice 5 kg",
+    "qty": 70,
+    "unit": "bag"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "MGT/26/11351",
+  "date": "2026-11-16",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Marigold Grain Traders",
+  "supplier_address": "Stall 61, Wholesale Yard, Sarnagiri",
+  "po_ref": "IMC/PO/04051",
+  "dn_ref": "MGT-DC-8151",
+  "due_date": "2026-12-16",
+  "supplier_tax_no": "71-XG-456126-1",
+  "buyer_tax_no": "35-CM-150500-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "salt/rock",
+    "spec": "rock",
+    "item_code": "MGT-58054",
+    "description": "Rock Salt 1 kg",
+    "qty": 24,
+    "unit": "pkt",
+    "unit_price": 45,
+    "amount": 1080
+   },
+   {
+    "line": 2,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": "MGT-87692",
+    "description": "Basmati Rice 5 kg",
+    "qty": 70,
+    "unit": "bag",
+    "unit_price": 520,
+    "amount": 36400
+   },
+   {
+    "line": 3,
+    "product": "dal/chana",
+    "spec": "chana|bengal",
+    "item_code": "MGT-69459",
+    "description": "Chana Dal",
+    "qty": 20,
+    "unit": "kg",
+    "unit_price": 96.5,
+    "amount": 1930
+   },
+   {
+    "line": 4,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": "MGT-65193",
+    "description": "Refined Sunflower Oil 15 L",
+    "qty": 3,
+    "unit": "tin",
+    "unit_price": 1776,
+    "amount": 5328
+   },
+   {
+    "line": 5,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": "MGT-35653",
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 230,
+    "unit": "bag",
+    "unit_price": 370,
+    "amount": 85100
+   },
+   {
+    "line": 6,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": "MGT-75724",
+    "description": "CTC Tea Dust 500 g",
+    "qty": 65,
+    "unit": "pkt",
+    "unit_price": 246,
+    "amount": 15990
+   }
+  ],
+  "subtotal": 145828,
+  "tax_rate": 5,
+  "tax_amount": 7291.4,
+  "total": 153119.4
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 5,
+   "invoice": 4
+  },
+  {
+   "order": 2,
+   "delivery_note": 1,
+   "invoice": 5
+  },
+  {
+   "order": 3,
+   "delivery_note": 4,
+   "invoice": 1
+  },
+  {
+   "order": 4,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 5,
+   "delivery_note": 2,
+   "invoice": 6
+  },
+  {
+   "order": 6,
+   "delivery_note": 6,
+   "invoice": 2
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "price_raised",
+ "problems": [
+  {
+   "type": "price_raised",
+   "line": 2,
+   "description": "Basmati Rice 5 kg",
+   "billed_qty": 70,
+   "billed_price": 520,
+   "ordered_qty": 70,
+   "ordered_price": 489,
+   "delivered_qty": 70
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "plain"
+ }
+}

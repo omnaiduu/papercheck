@@ -1,0 +1,194 @@
+{
+ "set_id": "B077",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "IMC/PO/03599",
+  "date": "2026-03-07",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Grayhollow Building Mart",
+  "supplier_address": "45 Depot Road, Venmora",
+  "delivery_date": "2026-03-22",
+  "payment_terms": null,
+  "quote_ref": "QT-1614",
+  "buyer_tax_no": "35-CM-150500-8",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": null,
+    "description": "Red Clay Brick 230x110x75",
+    "qty": 14,
+    "unit": "Nos",
+    "unit_price": 9.5,
+    "amount": 133
+   },
+   {
+    "line": 2,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "Solid Concrete Block 6 inch",
+    "qty": 52,
+    "unit": "Nos",
+    "unit_price": 47,
+    "amount": 2444
+   },
+   {
+    "line": 3,
+    "product": "floortile/600x600",
+    "spec": "600\\s?[xX]\\s?600",
+    "item_code": null,
+    "description": "Vitrified Floor Tile 600x600 Ivory",
+    "qty": 26,
+    "unit": "box",
+    "unit_price": 828,
+    "amount": 21528
+   }
+  ],
+  "subtotal": 24105,
+  "tax_rate": 18,
+  "tax_amount": 4338.9,
+  "total": 28443.9
+ },
+ "delivery_note": {
+  "dn_number": "GBM-DC-7699",
+  "date": "2026-03-18",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Grayhollow Building Mart",
+  "supplier_address": "45 Depot Road, Venmora",
+  "po_ref": null,
+  "vehicle_no": "ZT 31 GV 1687",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": null,
+    "description": "Brick, Clay Red 230 x 110 x 75",
+    "qty": 14,
+    "unit": "pcs"
+   },
+   {
+    "line": 2,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "CONC. BLOCK SOLID 6 INCH",
+    "qty": 52,
+    "unit": "pcs"
+   },
+   {
+    "line": 3,
+    "product": "floortile/600x600",
+    "spec": "600\\s?[xX]\\s?600",
+    "item_code": null,
+    "description": "Ivory Vit. Tile 600 x 600",
+    "qty": 26,
+    "unit": "Box"
+   }
+  ],
+  "signed": false,
+  "remark": "Label smudged on 1 pack, accepted"
+ },
+ "invoice": {
+  "invoice_number": "GBM/26/10899",
+  "date": "2026-03-20",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Grayhollow Building Mart",
+  "supplier_address": "45 Depot Road, Venmora",
+  "po_ref": "IMC/PO/03599",
+  "dn_ref": "GBM-DC-7699",
+  "due_date": null,
+  "supplier_tax_no": "15-VP-134575-1",
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": null,
+    "description": "Brick, Clay Red 230 x 110 x 75",
+    "qty": 14,
+    "unit": "pcs",
+    "unit_price": 9.5,
+    "amount": 133
+   },
+   {
+    "line": 2,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "CONC. BLOCK SOLID 6 INCH",
+    "qty": 52,
+    "unit": "pcs",
+    "unit_price": 54,
+    "amount": 2808
+   },
+   {
+    "line": 3,
+    "product": "floortile/600x600",
+    "spec": "600\\s?[xX]\\s?600",
+    "item_code": null,
+    "description": "Ivory Vit. Tile 600 x 600",
+    "qty": 26,
+    "unit": "Box",
+    "unit_price": 828,
+    "amount": 21528
+   }
+  ],
+  "subtotal": 24469,
+  "tax_rate": 18,
+  "tax_amount": 4404.42,
+  "total": 28873.42
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "price_raised",
+ "problems": [
+  {
+   "type": "price_raised",
+   "line": 2,
+   "description": "CONC. BLOCK SOLID 6 INCH",
+   "billed_qty": 52,
+   "billed_price": 54,
+   "ordered_qty": 52,
+   "ordered_price": 47,
+   "delivered_qty": 52
+  }
+ ],
+ "verdict": "problem",
+ "tags": [],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain"
+ }
+}

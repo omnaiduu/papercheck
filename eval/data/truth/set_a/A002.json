@@ -1,0 +1,186 @@
+{
+ "set_id": "A002",
+ "split": "set_a",
+ "trade": "paint",
+ "layouts": {
+  "order": "A2",
+  "delivery_note": "A1",
+  "invoice": "A1"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "VCS/PO/00136",
+  "date": "2026-08-19",
+  "buyer_name": "Vireo Community School",
+  "buyer_address": "71 Orchard Path, Delmaran",
+  "supplier_name": "Umberton Paint House",
+  "supplier_address": "33 Dyer Lane, Morrowadi",
+  "delivery_date": null,
+  "payment_terms": "30 days from bill date",
+  "quote_ref": "QT-5720",
+  "buyer_tax_no": "84-TP-928593-1",
+  "supplier_tax_no": "24-RM-981866-3",
+  "lines": [
+   {
+    "line": 1,
+    "product": "emulsion/int",
+    "spec": "\\bint",
+    "item_code": null,
+    "description": "Interior Emulsion White 20 L",
+    "qty": 13,
+    "unit": "pail",
+    "unit_price": 2684,
+    "amount": 34892
+   },
+   {
+    "line": 2,
+    "product": "emulsion/ext",
+    "spec": "\\bext",
+    "item_code": null,
+    "description": "Exterior Emulsion White 20 L",
+    "qty": 2,
+    "unit": "pail",
+    "unit_price": 3397,
+    "amount": 6794
+   },
+   {
+    "line": 3,
+    "product": "brush/2",
+    "spec": "(?<!\\d)2\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "Paint Brush 2 inch",
+    "qty": 152,
+    "unit": "Nos",
+    "unit_price": 42,
+    "amount": 6384
+   }
+  ],
+  "subtotal": 48070,
+  "tax_rate": 18,
+  "tax_amount": 8652.6,
+  "total": 56722.6
+ },
+ "delivery_note": {
+  "dn_number": "UPH-DC-4236",
+  "date": "2026-09-01",
+  "buyer_name": "Vireo Community School",
+  "buyer_address": "71 Orchard Path, Delmaran",
+  "supplier_name": "Umberton Paint House",
+  "supplier_address": "33 Dyer Lane, Morrowadi",
+  "po_ref": null,
+  "vehicle_no": null,
+  "supplier_tax_no": "24-RM-981866-3",
+  "lines": [
+   {
+    "line": 1,
+    "product": "emulsion/int",
+    "spec": "\\bint",
+    "item_code": "UPH-81206",
+    "description": "Colorvane Interior White 20L",
+    "qty": 13,
+    "unit": "pails"
+   },
+   {
+    "line": 2,
+    "product": "emulsion/ext",
+    "spec": "\\bext",
+    "item_code": "UPH-20395",
+    "description": "Ext. Emulsion Paint - White 20Ltr",
+    "qty": 2,
+    "unit": "pails"
+   },
+   {
+    "line": 3,
+    "product": "brush/2",
+    "spec": "(?<!\\d)2\\s?(in|inch|\")",
+    "item_code": "UPH-75327",
+    "description": "2in Flat Paint Brush",
+    "qty": 152,
+    "unit": "Nos"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "UPH/26/7436",
+  "date": "2026-09-04",
+  "buyer_name": "Vireo Community School",
+  "buyer_address": "71 Orchard Path, Delmaran",
+  "supplier_name": "Umberton Paint House",
+  "supplier_address": "33 Dyer Lane, Morrowadi",
+  "po_ref": "VCS/PO/00136",
+  "dn_ref": "UPH-DC-4236",
+  "due_date": null,
+  "supplier_tax_no": "24-RM-981866-3",
+  "buyer_tax_no": "84-TP-928593-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "emulsion/int",
+    "spec": "\\bint",
+    "item_code": "UPH-81206",
+    "description": "Colorvane Interior White 20L",
+    "qty": 13,
+    "unit": "Pail",
+    "unit_price": 2684,
+    "amount": 34892
+   },
+   {
+    "line": 2,
+    "product": "emulsion/ext",
+    "spec": "\\bext",
+    "item_code": "UPH-20395",
+    "description": "Ext. Emulsion Paint - White 20Ltr",
+    "qty": 2,
+    "unit": "Pail",
+    "unit_price": 3397,
+    "amount": 6794
+   },
+   {
+    "line": 3,
+    "product": "brush/2",
+    "spec": "(?<!\\d)2\\s?(in|inch|\")",
+    "item_code": "UPH-75327",
+    "description": "2in Flat Paint Brush",
+    "qty": 152,
+    "unit": "EA",
+    "unit_price": 42,
+    "amount": 6384
+   }
+  ],
+  "subtotal": 48070,
+  "tax_rate": 18,
+  "tax_amount": 8652.6,
+  "total": 56722.6
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "similar_items",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "comma2"
+ }
+}

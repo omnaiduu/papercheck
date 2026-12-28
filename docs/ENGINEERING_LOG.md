@@ -16,6 +16,7 @@ Newest entry last. Each entry says what was done, why, and what is still unknown
 | --- | --- | --- |
 | The model reads, code decides | Arithmetic must be exact and repeatable, and a wrong answer must be traceable | Rules must fit the fixed operations |
 | A JSON formula instead of generated code | Safe to run, easy to show to a person and to test | Less flexible |
+| What a formula cannot decide goes to the model as one clear yes/no question | Some rules need judgment, such as whether a reason fits a policy. A narrow question can be tested | The answer has no formula behind it, so it is checked with paired cases and human answers |
 | Three answers, including "not sure" | A checker that guesses cannot be trusted | Some papers need a person |
 | Qwen3.8-27B, thinking off | Strong published results on short documents, open weights, hosted by several providers | It must prove itself in our own tests |
 | Every page is sent as an image | One path for photos, scans and PDFs, and the visible page is what counts | Text inside digital PDFs is not used by default; that is being compared |
@@ -34,6 +35,7 @@ Sources for the GPU choice: [measured speeds](https://www.spheron.network/tools/
 | Full check | 20 practice sets, 100 test sets (60 bad, 40 good) | Are bad sets caught without blaming good ones? | Ready |
 | Other kinds of papers | 150 cases | Does it work beyond bills? | In progress |
 | Tricks on the paper | 120 cases, 60 of them twins without the trick | Can text on a page steer the checker? | In progress |
+| Judgment | 150 questions, plus 30 rules to split between code and model | Can the model decide what a fixed rule cannot, and are the right parts sent to it? | In progress |
 | Pointing to the proof | 120 pages | Can it show where a value was found? | In progress |
 | Many pages at once | 80 cases with 3, 6, 10 or 15 pages | Does accuracy drop with more pages? | In progress |
 | Wrong or unreadable papers | 80 cases | Does it say "not sure" when it should? | In progress |
@@ -64,6 +66,14 @@ Both the plain baseline prompt and the chosen prompt will run once on the test p
 **Changed.** The first version passed results through a storage service, which needed a personal key on the machine. It is being replaced: the machine only serves the model behind a random one-time key, and the papers and results stay with the controller.
 
 **Not tested yet.** No real machine has been started, so the startup script, the model on real hardware and real deletion are all unproven.
+
+## 28 December 2026: papers published, judgment test added
+
+**Published.** The own papers, their answers and the scripts are in [`eval/data`](../eval/data). A fresh copy was tested: its checks pass, and the two public sets were fetched again and came back identical. Those two sets are not stored here, because one holds photos of real receipts and both can be fetched from their sources.
+
+**Why the answers are public.** Anyone can check the scores. The cost is that a future model may have seen them, so a later comparison should use newly generated papers.
+
+**Added: a judgment test.** Earlier tests covered values, sums, matching and simple visible checks such as a signature. They did not cover rules that need judgment. The new set asks yes/no questions with pairs of cases where one small fact flips the answer. Some answers are honestly "not sure". Truth here is an opinion, so a person will answer a sample as well.
 
 ## Results
 

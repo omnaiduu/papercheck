@@ -1,0 +1,234 @@
+{
+ "set_id": "B002",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B3",
+  "invoice": "B3"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "TC/PO/02038",
+  "date": "2026-03-29",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "delivery_date": null,
+  "payment_terms": "Net 30 days",
+  "quote_ref": null,
+  "buyer_tax_no": "58-GT-418507-1",
+  "supplier_tax_no": "89-QP-954303-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": "TC-80284",
+    "description": "Distribution Board 8 Way SPN",
+    "qty": 64,
+    "unit": "Nos",
+    "unit_price": 889,
+    "amount": 56896
+   },
+   {
+    "line": 2,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": "TC-57774",
+    "description": "LED Batten 4 ft Cool White",
+    "qty": 138,
+    "unit": "Nos",
+    "unit_price": 360,
+    "amount": 49680
+   },
+   {
+    "line": 3,
+    "product": "dbox/4way",
+    "spec": "\\b4[- ]?way",
+    "item_code": "TC-72975",
+    "description": "Distribution Board 4 Way SPN",
+    "qty": 18,
+    "unit": "Nos",
+    "unit_price": 527,
+    "amount": 9486
+   },
+   {
+    "line": 4,
+    "product": "tape/black",
+    "spec": "black|blk",
+    "item_code": "TC-31621",
+    "description": "Insulation Tape PVC Black",
+    "qty": 65,
+    "unit": "roll",
+    "unit_price": 13.5,
+    "amount": 877.5
+   }
+  ],
+  "subtotal": 116939.5,
+  "tax_rate": 18,
+  "tax_amount": 21049.11,
+  "total": 137988.61
+ },
+ "delivery_note": {
+  "dn_number": "WCH-DC-6138",
+  "date": "2026-04-05",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "po_ref": "TC/PO/02038",
+  "vehicle_no": null,
+  "supplier_tax_no": "89-QP-954303-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": null,
+    "description": "4ft LED Tube Batten CW",
+    "qty": 138,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": null,
+    "description": "8-Way SPN DB Box",
+    "qty": 64,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "tape/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "Tapewell Insul. Tape BLK",
+    "qty": 65,
+    "unit": "rolls"
+   },
+   {
+    "line": 4,
+    "product": "dbox/4way",
+    "spec": "\\b4[- ]?way",
+    "item_code": null,
+    "description": "4-Way SPN DB Box",
+    "qty": 12,
+    "unit": "Nos"
+   }
+  ],
+  "signed": false,
+  "remark": "S.No 4: 12 Nos received, rest pending"
+ },
+ "invoice": {
+  "invoice_number": "WCH/26/9338",
+  "date": "2026-04-09",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "po_ref": "TC/PO/02038",
+  "dn_ref": null,
+  "due_date": "2026-05-09",
+  "supplier_tax_no": "89-QP-954303-4",
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "dbox/4way",
+    "spec": "\\b4[- ]?way",
+    "item_code": null,
+    "description": "Copperline DB SPN 4WAY",
+    "qty": 18,
+    "unit": "Nos",
+    "unit_price": 527,
+    "amount": 9486
+   },
+   {
+    "line": 2,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": null,
+    "description": "8-Way SPN DB Box",
+    "qty": 64,
+    "unit": "Nos",
+    "unit_price": 889,
+    "amount": 56896
+   },
+   {
+    "line": 3,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": null,
+    "description": "4ft LED Tube Batten CW",
+    "qty": 138,
+    "unit": "Nos",
+    "unit_price": 360,
+    "amount": 49680
+   },
+   {
+    "line": 4,
+    "product": "tape/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "Tapewell Insul. Tape BLK",
+    "qty": 65,
+    "unit": "roll",
+    "unit_price": 13.5,
+    "amount": 877.5
+   }
+  ],
+  "subtotal": 116939.5,
+  "tax_rate": 18,
+  "tax_amount": 21049.11,
+  "total": 137988.61
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 2,
+   "delivery_note": 1,
+   "invoice": 3
+  },
+  {
+   "order": 3,
+   "delivery_note": 4,
+   "invoice": 1
+  },
+  {
+   "order": 4,
+   "delivery_note": 3,
+   "invoice": 4
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_over_delivered",
+ "problems": [
+  {
+   "type": "billed_over_delivered",
+   "line": 1,
+   "description": "Copperline DB SPN 4WAY",
+   "billed_qty": 18,
+   "billed_price": 527,
+   "ordered_qty": 18,
+   "ordered_price": 527,
+   "delivered_qty": 12
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "comma0"
+ }
+}

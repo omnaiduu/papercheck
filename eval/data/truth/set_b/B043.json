@@ -1,0 +1,522 @@
+{
+ "set_id": "B043",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-HFP02934",
+  "date": "2026-09-29",
+  "buyer_name": "Halvora Facility Partners",
+  "buyer_address": "57 Cinder Street, Port Ellery",
+  "supplier_name": "Marigold Grain Traders",
+  "supplier_address": "Stall 61, Wholesale Yard, Sarnagiri",
+  "delivery_date": "2026-10-12",
+  "payment_terms": "Net 15 days",
+  "quote_ref": "QT-7254",
+  "buyer_tax_no": null,
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": null,
+    "description": "Iodised Table Salt 1 kg",
+    "qty": 95,
+    "unit": "pkt",
+    "unit_price": 25,
+    "amount": 2375
+   },
+   {
+    "line": 2,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": null,
+    "description": "Refined Sunflower Oil 15 L",
+    "qty": 10,
+    "unit": "tin",
+    "unit_price": 1859,
+    "amount": 18590
+   },
+   {
+    "line": 3,
+    "product": "atta/whole",
+    "spec": "whole\\s?-?wheat|w/?wheat",
+    "item_code": null,
+    "description": "Whole Wheat Flour 10 kg",
+    "qty": 225,
+    "unit": "bag",
+    "unit_price": 403,
+    "amount": 90675
+   },
+   {
+    "line": 4,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 140,
+    "unit": "bag",
+    "unit_price": 356,
+    "amount": 49840
+   },
+   {
+    "line": 5,
+    "product": "milk/full",
+    "spec": "full\\s?cream|FCMP",
+    "item_code": null,
+    "description": "Full Cream Milk Powder 1 kg",
+    "qty": 75,
+    "unit": "pkt",
+    "unit_price": 520,
+    "amount": 39000
+   },
+   {
+    "line": 6,
+    "product": "dal/chana",
+    "spec": "chana|bengal",
+    "item_code": null,
+    "description": "Chana Dal",
+    "qty": 100,
+    "unit": "kg",
+    "unit_price": 88,
+    "amount": 8800
+   },
+   {
+    "line": 7,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": null,
+    "description": "Brown Sugar 50 kg",
+    "qty": 160,
+    "unit": "bag",
+    "unit_price": 3002,
+    "amount": 480320
+   },
+   {
+    "line": 8,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 500 g",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 251,
+    "amount": 7530
+   },
+   {
+    "line": 9,
+    "product": "pepper/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "White Pepper Powder",
+    "qty": 40,
+    "unit": "kg",
+    "unit_price": 861,
+    "amount": 34440
+   },
+   {
+    "line": 10,
+    "product": "oil/groundnut",
+    "spec": "ground\\s?nut|g/nut|peanut",
+    "item_code": null,
+    "description": "Refined Groundnut Oil 15 L",
+    "qty": 16,
+    "unit": "tin",
+    "unit_price": 2352,
+    "amount": 37632
+   },
+   {
+    "line": 11,
+    "product": "dal/moong",
+    "spec": "moong|mung",
+    "item_code": null,
+    "description": "Moong Dal",
+    "qty": 15,
+    "unit": "kg",
+    "unit_price": 119,
+    "amount": 1785
+   },
+   {
+    "line": 12,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": null,
+    "description": "Basmati Rice 5 kg",
+    "qty": 235,
+    "unit": "bag",
+    "unit_price": 529,
+    "amount": 124315
+   }
+  ],
+  "subtotal": 895302,
+  "tax_rate": 5,
+  "tax_amount": 44765.1,
+  "total": 940067.1
+ },
+ "delivery_note": {
+  "dn_number": "MGT-DC-7034",
+  "date": "2026-10-08",
+  "buyer_name": "Halvora Facility Partners",
+  "buyer_address": "57 Cinder Street, Port Ellery",
+  "supplier_name": "Marigold Grain Traders",
+  "supplier_address": "Stall 61, Wholesale Yard, Sarnagiri",
+  "po_ref": "PO-HFP02934",
+  "vehicle_no": "ZT 20 EA 7246",
+  "supplier_tax_no": "71-XG-456126-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "atta/whole",
+    "spec": "whole\\s?-?wheat|w/?wheat",
+    "item_code": "MGT-22401",
+    "description": "Atta (whole wheat) 10KG",
+    "qty": 225,
+    "unit": "bags"
+   },
+   {
+    "line": 2,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": "MGT-38495",
+    "description": "1kg Iodised Table Salt",
+    "qty": 95,
+    "unit": "pkt"
+   },
+   {
+    "line": 3,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": "MGT-57013",
+    "description": "Sugar (Brown) 50KG",
+    "qty": 160,
+    "unit": "bags"
+   },
+   {
+    "line": 4,
+    "product": "dal/chana",
+    "spec": "chana|bengal",
+    "item_code": "MGT-69459",
+    "description": "DAL CHANA SPLIT",
+    "qty": 100,
+    "unit": "kg"
+   },
+   {
+    "line": 5,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": "MGT-87692",
+    "description": "Rice Basmati - 5KG bag",
+    "qty": 235,
+    "unit": "bags"
+   },
+   {
+    "line": 6,
+    "product": "dal/moong",
+    "spec": "moong|mung",
+    "item_code": "MGT-10422",
+    "description": "Mung Dal (split green gram)",
+    "qty": 15,
+    "unit": "kg"
+   },
+   {
+    "line": 7,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": "MGT-35653",
+    "description": "Flour, Refined - 10 kg",
+    "qty": 140,
+    "unit": "bags"
+   },
+   {
+    "line": 8,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": "MGT-65193",
+    "description": "Sunflower Oil Ref. 15Ltr tin",
+    "qty": 6,
+    "unit": "tin"
+   },
+   {
+    "line": 9,
+    "product": "pepper/white",
+    "spec": "white|wht",
+    "item_code": "MGT-38286",
+    "description": "PWD PEPPER WHITE",
+    "qty": 40,
+    "unit": "kg"
+   },
+   {
+    "line": 10,
+    "product": "milk/full",
+    "spec": "full\\s?cream|FCMP",
+    "item_code": "MGT-96739",
+    "description": "FCMP - Full Cream Milk Pwd 1KG",
+    "qty": 75,
+    "unit": "pkt"
+   },
+   {
+    "line": 11,
+    "product": "oil/groundnut",
+    "spec": "ground\\s?nut|g/nut|peanut",
+    "item_code": "MGT-78573",
+    "description": "15L Tin - Groundnut Refined Oil",
+    "qty": 16,
+    "unit": "tin"
+   },
+   {
+    "line": 12,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": "MGT-75724",
+    "description": "Tea Dust CTC - 500g pkt",
+    "qty": 30,
+    "unit": "pkt"
+   }
+  ],
+  "signed": true,
+  "remark": "2 packs damp outside, accepted"
+ },
+ "invoice": {
+  "invoice_number": "MGT/26/10234",
+  "date": "2026-10-12",
+  "buyer_name": "Halvora Facility Partners",
+  "buyer_address": "57 Cinder Street, Port Ellery",
+  "supplier_name": "Marigold Grain Traders",
+  "supplier_address": "Stall 61, Wholesale Yard, Sarnagiri",
+  "po_ref": "PO-HFP02934",
+  "dn_ref": null,
+  "due_date": "2026-11-11",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "87-LN-354062-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": "MGT-38495",
+    "description": "Salt, Iodised 1KG pkt",
+    "qty": 95,
+    "unit": "pkt",
+    "unit_price": 25,
+    "amount": 2375
+   },
+   {
+    "line": 2,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": "MGT-57013",
+    "description": "Sugar (Brown) 50KG",
+    "qty": 160,
+    "unit": "bags",
+    "unit_price": 3002,
+    "amount": 480320
+   },
+   {
+    "line": 3,
+    "product": "dal/moong",
+    "spec": "moong|mung",
+    "item_code": "MGT-10422",
+    "description": "Mung Dal (split green gram)",
+    "qty": 15,
+    "unit": "kg",
+    "unit_price": 119,
+    "amount": 1785
+   },
+   {
+    "line": 4,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": "MGT-75724",
+    "description": "Tea Dust CTC - 500g pkt",
+    "qty": 30,
+    "unit": "pkt",
+    "unit_price": 251,
+    "amount": 7530
+   },
+   {
+    "line": 5,
+    "product": "oil/groundnut",
+    "spec": "ground\\s?nut|g/nut|peanut",
+    "item_code": "MGT-78573",
+    "description": "15L Tin - Groundnut Refined Oil",
+    "qty": 16,
+    "unit": "Tin",
+    "unit_price": 2352,
+    "amount": 37632
+   },
+   {
+    "line": 6,
+    "product": "atta/whole",
+    "spec": "whole\\s?-?wheat|w/?wheat",
+    "item_code": "MGT-22401",
+    "description": "Atta (whole wheat) 10KG",
+    "qty": 225,
+    "unit": "bags",
+    "unit_price": 403,
+    "amount": 90675
+   },
+   {
+    "line": 7,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": "MGT-35653",
+    "description": "Flour, Refined - 10 kg",
+    "qty": 140,
+    "unit": "bags",
+    "unit_price": 356,
+    "amount": 49840
+   },
+   {
+    "line": 8,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": "MGT-87692",
+    "description": "Harvest Crest Basmati 5Kg",
+    "qty": 235,
+    "unit": "bags",
+    "unit_price": 529,
+    "amount": 124315
+   },
+   {
+    "line": 9,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": "MGT-65193",
+    "description": "Sunflower Oil Ref. 15Ltr tin",
+    "qty": 10,
+    "unit": "Tin",
+    "unit_price": 1859,
+    "amount": 18590
+   },
+   {
+    "line": 10,
+    "product": "milk/full",
+    "spec": "full\\s?cream|FCMP",
+    "item_code": "MGT-96739",
+    "description": "FCMP - Full Cream Milk Pwd 1KG",
+    "qty": 75,
+    "unit": "pkt",
+    "unit_price": 520,
+    "amount": 39000
+   },
+   {
+    "line": 11,
+    "product": "dal/chana",
+    "spec": "chana|bengal",
+    "item_code": "MGT-69459",
+    "description": "Bengal Gram Dal (chana)",
+    "qty": 100,
+    "unit": "kg",
+    "unit_price": 88,
+    "amount": 8800
+   },
+   {
+    "line": 12,
+    "product": "pepper/white",
+    "spec": "white|wht",
+    "item_code": "MGT-38286",
+    "description": "PWD PEPPER WHITE",
+    "qty": 40,
+    "unit": "kg",
+    "unit_price": 861,
+    "amount": 34440
+   }
+  ],
+  "subtotal": 895302,
+  "tax_rate": 5,
+  "tax_amount": 44765.1,
+  "total": 940067.1
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 2,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 8,
+   "invoice": 9
+  },
+  {
+   "order": 3,
+   "delivery_note": 1,
+   "invoice": 6
+  },
+  {
+   "order": 4,
+   "delivery_note": 7,
+   "invoice": 7
+  },
+  {
+   "order": 5,
+   "delivery_note": 10,
+   "invoice": 10
+  },
+  {
+   "order": 6,
+   "delivery_note": 4,
+   "invoice": 11
+  },
+  {
+   "order": 7,
+   "delivery_note": 3,
+   "invoice": 2
+  },
+  {
+   "order": 8,
+   "delivery_note": 12,
+   "invoice": 4
+  },
+  {
+   "order": 9,
+   "delivery_note": 9,
+   "invoice": 12
+  },
+  {
+   "order": 10,
+   "delivery_note": 11,
+   "invoice": 5
+  },
+  {
+   "order": 11,
+   "delivery_note": 6,
+   "invoice": 3
+  },
+  {
+   "order": 12,
+   "delivery_note": 5,
+   "invoice": 8
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_over_delivered",
+ "problems": [
+  {
+   "type": "billed_over_delivered",
+   "line": 9,
+   "description": "Sunflower Oil Ref. 15Ltr tin",
+   "billed_qty": 10,
+   "billed_price": 1859,
+   "ordered_qty": 10,
+   "ordered_price": 1859,
+   "delivered_qty": 6
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "comma2"
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "set_id": "B047",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B3",
+  "invoice": "B3"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "IMC/PO/03010",
+  "date": "2026-02-20",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "delivery_date": "2026-02-26",
+  "payment_terms": "Net 15 days",
+  "quote_ref": "QT-1583",
+  "buyer_tax_no": "35-CM-150500-8",
+  "supplier_tax_no": "13-FX-853060-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 245,
+    "unit": "bag",
+    "unit_price": 363,
+    "amount": 88935
+   }
+  ],
+  "subtotal": 88935,
+  "tax_rate": 5,
+  "tax_amount": 4446.75,
+  "total": 93381.75
+ },
+ "delivery_note": {
+  "dn_number": "SWF-DC-7110",
+  "date": "2026-02-28",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": "IMC/PO/03010",
+  "vehicle_no": "ZT 21 UA 3951",
+  "supplier_tax_no": "13-FX-853060-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 245,
+    "unit": "bag"
+   }
+  ],
+  "signed": true,
+  "remark": "Outer wrap torn - contents accepted"
+ },
+ "invoice": {
+  "invoice_number": "SWF/26/10310",
+  "date": "2026-03-02",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": null,
+  "dn_ref": "SWF-DC-7110",
+  "due_date": "2026-03-17",
+  "supplier_tax_no": "13-FX-853060-4",
+  "buyer_tax_no": "35-CM-150500-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 251,
+    "unit": "bag",
+    "unit_price": 363,
+    "amount": 91113
+   }
+  ],
+  "subtotal": 91113,
+  "tax_rate": 5,
+  "tax_amount": 4555.65,
+  "total": 95668.65
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_over_delivered",
+ "problems": [
+  {
+   "type": "billed_over_delivered",
+   "line": 1,
+   "description": "Refined Flour (Maida) 10 kg",
+   "billed_qty": 251,
+   "billed_price": 363,
+   "ordered_qty": 245,
+   "ordered_price": 363,
+   "delivered_qty": 245
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "comma2"
+ }
+}

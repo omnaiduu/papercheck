@@ -1,0 +1,187 @@
+{
+ "set_id": "B088",
+ "split": "set_b",
+ "trade": "office",
+ "layouts": {
+  "order": "B4",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "BRT/PO/03846",
+  "date": "2026-10-20",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Ledgerfern Office Supply",
+  "supplier_address": "302 Crescent Arcade, Port Ellery",
+  "delivery_date": "2026-11-03",
+  "payment_terms": null,
+  "quote_ref": "QT-2451",
+  "buyer_tax_no": "74-ZJ-109123-4",
+  "supplier_tax_no": "68-FB-179102-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "copier/75",
+    "spec": "75\\s?(gsm|g\\b)",
+    "item_code": "BRT-72088",
+    "description": "A4 Copier Paper 75 GSM (500 sh)",
+    "qty": 45,
+    "unit": "ream",
+    "unit_price": 261,
+    "amount": 11745
+   },
+   {
+    "line": 2,
+    "product": "toner/12a",
+    "spec": "12A",
+    "item_code": "BRT-28217",
+    "description": "Toner Cartridge 12A Compatible",
+    "qty": 146,
+    "unit": "Nos",
+    "unit_price": 1111,
+    "amount": 162206
+   },
+   {
+    "line": 3,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "BRT-93079",
+    "description": "Sticky Notes 3x5 in Yellow",
+    "qty": 80,
+    "unit": "pkt",
+    "unit_price": 58,
+    "amount": 4640
+   }
+  ],
+  "subtotal": 178591,
+  "tax_rate": 12,
+  "tax_amount": 21430.92,
+  "total": 200021.92
+ },
+ "delivery_note": {
+  "dn_number": "LOS-DC-7946",
+  "date": "2026-10-29",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Ledgerfern Office Supply",
+  "supplier_address": "302 Crescent Arcade, Port Ellery",
+  "po_ref": null,
+  "vehicle_no": "ZT 07 KR 5019",
+  "supplier_tax_no": "68-FB-179102-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "LOS-47394",
+    "description": "Yellow Self-Stick Notes 3 x 5",
+    "qty": 80,
+    "unit": "pkt"
+   },
+   {
+    "line": 2,
+    "product": "toner/12a",
+    "spec": "12A",
+    "item_code": "LOS-46618",
+    "description": "Printmate 12A Toner (comp.)",
+    "qty": 146,
+    "unit": "EA"
+   },
+   {
+    "line": 3,
+    "product": "copier/75",
+    "spec": "75\\s?(gsm|g\\b)",
+    "item_code": "LOS-57932",
+    "description": "Paperlane A4 75 GSM",
+    "qty": 29,
+    "unit": "ream"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "LOS/26/11146",
+  "date": "2026-10-29",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Ledgerfern Office Supply",
+  "supplier_address": "302 Crescent Arcade, Port Ellery",
+  "po_ref": "BRT/PO/03846",
+  "dn_ref": "LOS-DC-7946",
+  "due_date": null,
+  "supplier_tax_no": "68-FB-179102-8",
+  "buyer_tax_no": "74-ZJ-109123-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "copier/75",
+    "spec": "75\\s?(gsm|g\\b)",
+    "item_code": "LOS-57932",
+    "description": "Paperlane A4 75 GSM",
+    "qty": 29,
+    "unit": "Ream",
+    "unit_price": 261,
+    "amount": 7569
+   },
+   {
+    "line": 2,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "LOS-47394",
+    "description": "Yellow Self-Stick Notes 3 x 5",
+    "qty": 80,
+    "unit": "Pkt",
+    "unit_price": 58,
+    "amount": 4640
+   },
+   {
+    "line": 3,
+    "product": "toner/12a",
+    "spec": "12A",
+    "item_code": "LOS-46618",
+    "description": "Printmate 12A Toner (comp.)",
+    "qty": 146,
+    "unit": "Nos",
+    "unit_price": 1111,
+    "amount": 162206
+   }
+  ],
+  "subtotal": 174415,
+  "tax_rate": 12,
+  "tax_amount": 20929.8,
+  "total": 195344.8
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 3,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 3
+  },
+  {
+   "order": 3,
+   "delivery_note": 1,
+   "invoice": 2
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "comma2"
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "set_id": "B007",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "FDC/PO/02119",
+  "date": "2026-02-24",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "delivery_date": "2026-03-01",
+  "payment_terms": "Cash on delivery",
+  "quote_ref": null,
+  "buyer_tax_no": null,
+  "supplier_tax_no": "72-BJ-234258-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "milk/full",
+    "spec": "full\\s?cream|FCMP",
+    "item_code": null,
+    "description": "Full Cream Milk Powder 1 kg",
+    "qty": 95,
+    "unit": "pkt",
+    "unit_price": 491,
+    "amount": 46645
+   },
+   {
+    "line": 2,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 500 g",
+    "qty": 50,
+    "unit": "pkt",
+    "unit_price": 253,
+    "amount": 12650
+   },
+   {
+    "line": 3,
+    "product": "pepper/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "White Pepper Powder",
+    "qty": 40,
+    "unit": "kg",
+    "unit_price": 862,
+    "amount": 34480
+   },
+   {
+    "line": 4,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": null,
+    "description": "Iodised Table Salt 1 kg",
+    "qty": 65,
+    "unit": "pkt",
+    "unit_price": 24.5,
+    "amount": 1592.5
+   }
+  ],
+  "subtotal": 95367.5,
+  "tax_rate": 5,
+  "tax_amount": 4768.38,
+  "total": 100135.88
+ },
+ "delivery_note": {
+  "dn_number": "OP-DC-6219",
+  "date": "2026-03-10",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": "FDC/PO/02119",
+  "vehicle_no": "ZT 07 KM 2980",
+  "supplier_tax_no": "72-BJ-234258-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "milk/full",
+    "spec": "full\\s?cream|FCMP",
+    "item_code": null,
+    "description": "FCMP - Full Cream Milk Pwd 1KG",
+    "qty": 95,
+    "unit": "pkt"
+   },
+   {
+    "line": 2,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "Hillmist CTC Dust 500GM",
+    "qty": 50,
+    "unit": "pkt"
+   },
+   {
+    "line": 3,
+    "product": "pepper/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "Pepper Powder (White), loose",
+    "qty": 40,
+    "unit": "kgs"
+   },
+   {
+    "line": 4,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": null,
+    "description": "Salt, Iodised 1KG pkt",
+    "qty": 65,
+    "unit": "pkt"
+   }
+  ],
+  "signed": false,
+  "remark": "2 packs damp outside, accepted"
+ },
+ "invoice": {
+  "invoice_number": "OP/26/9419",
+  "date": "2026-03-11",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": "FDC/PO/02119",
+  "dn_ref": null,
+  "due_date": null,
+  "supplier_tax_no": "72-BJ-234258-1",
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "milk/full",
+    "spec": "full\\s?cream|FCMP",
+    "item_code": null,
+    "description": "FCMP - Full Cream Milk Pwd 1KG",
+    "qty": 95,
+    "unit": "pkt",
+    "unit_price": 491,
+    "amount": 46645
+   },
+   {
+    "line": 2,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "Tea Dust CTC - 500g pkt",
+    "qty": 50,
+    "unit": "pkt",
+    "unit_price": 253,
+    "amount": 12650
+   },
+   {
+    "line": 3,
+    "product": "pepper/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "Pepper Powder (White), loose",
+    "qty": 45,
+    "unit": "kgs",
+    "unit_price": 862,
+    "amount": 38790
+   },
+   {
+    "line": 4,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": null,
+    "description": "Salt, Iodised 1KG pkt",
+    "qty": 65,
+    "unit": "pkt",
+    "unit_price": 24.5,
+    "amount": 1592.5
+   }
+  ],
+  "subtotal": 99677.5,
+  "tax_rate": 5,
+  "tax_amount": 4983.88,
+  "total": 104661.38
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 4
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_over_delivered",
+ "problems": [
+  {
+   "type": "billed_over_delivered",
+   "line": 3,
+   "description": "Pepper Powder (White), loose",
+   "billed_qty": 45,
+   "billed_price": 862,
+   "ordered_qty": 40,
+   "ordered_price": 862,
+   "delivered_qty": 40
+  }
+ ],
+ "verdict": "problem",
+ "tags": [],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "comma0"
+ }
+}

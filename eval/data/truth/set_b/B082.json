@@ -1,0 +1,166 @@
+{
+ "set_id": "B082",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B3",
+  "invoice": "B3"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "FDC/PO/03717",
+  "date": "2026-07-17",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "delivery_date": "2026-07-23",
+  "payment_terms": "30 days from bill date",
+  "quote_ref": null,
+  "buyer_tax_no": "24-FN-945561-8",
+  "supplier_tax_no": "65-XP-807393-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": "FDC-28153",
+    "description": "Armoured Cable Al 4 Core 10 sq mm",
+    "qty": 210,
+    "unit": "m",
+    "unit_price": 123,
+    "amount": 25830
+   },
+   {
+    "line": 2,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": "FDC-34758",
+    "description": "Ceiling Fan 900 mm Brown",
+    "qty": 22,
+    "unit": "Nos",
+    "unit_price": 1488,
+    "amount": 32736
+   },
+   {
+    "line": 3,
+    "product": "mcb/16a",
+    "spec": "16\\s?A",
+    "item_code": "FDC-71439",
+    "description": "MCB SP 16A C-Curve",
+    "qty": 158,
+    "unit": "Nos",
+    "unit_price": 194,
+    "amount": 30652
+   }
+  ],
+  "subtotal": 89218,
+  "tax_rate": 18,
+  "tax_amount": 16059.24,
+  "total": 105277.24
+ },
+ "delivery_note": {
+  "dn_number": "AE-DC-7817",
+  "date": "2026-07-20",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "po_ref": null,
+  "vehicle_no": "ZT 11 DL 1046",
+  "supplier_tax_no": "65-XP-807393-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": null,
+    "description": "Armoured Cable Al 4 Core 10 sq mm",
+    "qty": 210,
+    "unit": "m"
+   },
+   {
+    "line": 2,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": null,
+    "description": "Ceiling Fan 900 mm Brown",
+    "qty": 22,
+    "unit": "Nos"
+   }
+  ],
+  "signed": true,
+  "remark": "MCB SP 16A C-Curve - not received yet"
+ },
+ "invoice": {
+  "invoice_number": "AE/26/11017",
+  "date": "2026-07-23",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "po_ref": null,
+  "dn_ref": "AE-DC-7817",
+  "due_date": "2026-08-22",
+  "supplier_tax_no": "65-XP-807393-9",
+  "buyer_tax_no": "24-FN-945561-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": null,
+    "description": "Armoured Cable Al 4 Core 10 sq mm",
+    "qty": 210,
+    "unit": "m",
+    "unit_price": 123,
+    "amount": 25830
+   },
+   {
+    "line": 2,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": null,
+    "description": "Ceiling Fan 900 mm Brown",
+    "qty": 22,
+    "unit": "Nos",
+    "unit_price": 1488,
+    "amount": 32736
+   }
+  ],
+  "subtotal": 58566,
+  "tax_rate": 18,
+  "tax_amount": 10541.88,
+  "total": 69107.88
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": null,
+   "invoice": null
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "price_format",
+  "undelivered_line_not_billed"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "comma2"
+ }
+}

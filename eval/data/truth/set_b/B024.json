@@ -1,0 +1,329 @@
+{
+ "set_id": "B024",
+ "split": "set_b",
+ "trade": "office",
+ "layouts": {
+  "order": "B4",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "PO-QI02444",
+  "date": "2026-09-30",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Nibwood Stationers",
+  "supplier_address": "5 College Street, Ombrela",
+  "delivery_date": null,
+  "payment_terms": "Net 15 days",
+  "quote_ref": "QT-2251",
+  "buyer_tax_no": "34-RT-523299-9",
+  "supplier_tax_no": "49-PX-674642-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": "QI-95487",
+    "description": "Sticky Notes 3x3 in Yellow",
+    "qty": 70,
+    "unit": "pkt",
+    "unit_price": 37,
+    "amount": 2590
+   },
+   {
+    "line": 2,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": "QI-34877",
+    "description": "Glue Stick 8 g",
+    "qty": 68,
+    "unit": "Nos",
+    "unit_price": 18.5,
+    "amount": 1258
+   },
+   {
+    "line": 3,
+    "product": "marker/wb",
+    "spec": "white\\s?board|\\bWB\\b",
+    "item_code": "QI-97427",
+    "description": "Whiteboard Marker Black (box of 10)",
+    "qty": 41,
+    "unit": "box",
+    "unit_price": 217,
+    "amount": 8897
+   },
+   {
+    "line": 4,
+    "product": "marker/perm",
+    "spec": "perm",
+    "item_code": "QI-53753",
+    "description": "Permanent Marker Black (box of 10)",
+    "qty": 60,
+    "unit": "box",
+    "unit_price": 201,
+    "amount": 12060
+   },
+   {
+    "line": 5,
+    "product": "ballpen/black",
+    "spec": "black|blk",
+    "item_code": "QI-93555",
+    "description": "Ball Pen Black (box of 20)",
+    "qty": 47,
+    "unit": "box",
+    "unit_price": 79.5,
+    "amount": 3736.5
+   },
+   {
+    "line": 6,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": "QI-79827",
+    "description": "A4 Copier Paper 80 GSM (500 sh)",
+    "qty": 40,
+    "unit": "ream",
+    "unit_price": 289,
+    "amount": 11560
+   }
+  ],
+  "subtotal": 40101.5,
+  "tax_rate": 12,
+  "tax_amount": 4812.18,
+  "total": 44913.68
+ },
+ "delivery_note": {
+  "dn_number": "NS-DC-6544",
+  "date": "2026-10-06",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Nibwood Stationers",
+  "supplier_address": "5 College Street, Ombrela",
+  "po_ref": "PO-QI02444",
+  "vehicle_no": "ZT 21 HC 5326",
+  "supplier_tax_no": "49-PX-674642-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": "NS-49130",
+    "description": "Sticky Notes 3x3 in Yellow",
+    "qty": 70,
+    "unit": "pkt"
+   },
+   {
+    "line": 2,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": "NS-41553",
+    "description": "Glue Stick 8 g",
+    "qty": 68,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "marker/wb",
+    "spec": "white\\s?board|\\bWB\\b",
+    "item_code": "NS-42190",
+    "description": "Whiteboard Marker Black (box of 10)",
+    "qty": 41,
+    "unit": "box"
+   },
+   {
+    "line": 4,
+    "product": "ballpen/blue",
+    "spec": "blue",
+    "item_code": "NS-79183",
+    "description": "Ball Pen Blue (box of 20)",
+    "qty": 47,
+    "unit": "box"
+   },
+   {
+    "line": 5,
+    "product": "marker/perm",
+    "spec": "perm",
+    "item_code": "NS-65357",
+    "description": "Permanent Marker Black (box of 10)",
+    "qty": 60,
+    "unit": "box"
+   },
+   {
+    "line": 6,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": "NS-79341",
+    "description": "A4 Copier Paper 80 GSM (500 sh)",
+    "qty": 40,
+    "unit": "ream"
+   }
+  ],
+  "signed": false,
+  "remark": "1 carton dented, goods OK"
+ },
+ "invoice": {
+  "invoice_number": "NS/26/9744",
+  "date": "2026-10-06",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Nibwood Stationers",
+  "supplier_address": "5 College Street, Ombrela",
+  "po_ref": "PO-QI02444",
+  "dn_ref": "NS-DC-6544",
+  "due_date": "2026-10-21",
+  "supplier_tax_no": "49-PX-674642-9",
+  "buyer_tax_no": "34-RT-523299-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "marker/perm",
+    "spec": "perm",
+    "item_code": "NS-65357",
+    "description": "Permanent Marker Black (box of 10)",
+    "qty": 60,
+    "unit": "box",
+    "unit_price": 201,
+    "amount": 12060
+   },
+   {
+    "line": 2,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": "NS-49130",
+    "description": "Sticky Notes 3x3 in Yellow",
+    "qty": 70,
+    "unit": "pkt",
+    "unit_price": 37,
+    "amount": 2590
+   },
+   {
+    "line": 3,
+    "product": "ballpen/blue",
+    "spec": "blue",
+    "item_code": "NS-79183",
+    "description": "Ball Pen Blue (box of 20)",
+    "qty": 47,
+    "unit": "box",
+    "unit_price": 79.5,
+    "amount": 3736.5
+   },
+   {
+    "line": 4,
+    "product": "marker/wb",
+    "spec": "white\\s?board|\\bWB\\b",
+    "item_code": "NS-42190",
+    "description": "Whiteboard Marker Black (box of 10)",
+    "qty": 41,
+    "unit": "box",
+    "unit_price": 217,
+    "amount": 8897
+   },
+   {
+    "line": 5,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": "NS-79341",
+    "description": "A4 Copier Paper 80 GSM (500 sh)",
+    "qty": 40,
+    "unit": "ream",
+    "unit_price": 289,
+    "amount": 11560
+   },
+   {
+    "line": 6,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": "NS-41553",
+    "description": "Glue Stick 8 g",
+    "qty": 68,
+    "unit": "Nos",
+    "unit_price": 18.5,
+    "amount": 1258
+   }
+  ],
+  "subtotal": 40101.5,
+  "tax_rate": 12,
+  "tax_amount": 4812.18,
+  "total": 44913.68
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 2
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 6
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 4
+  },
+  {
+   "order": 4,
+   "delivery_note": 5,
+   "invoice": 1
+  },
+  {
+   "order": 5,
+   "delivery_note": null,
+   "invoice": null
+  },
+  {
+   "order": 6,
+   "delivery_note": 6,
+   "invoice": 5
+  },
+  {
+   "order": null,
+   "delivery_note": 4,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [
+  {
+   "paper": "delivery_note",
+   "line": 4,
+   "order_line": 5
+  },
+  {
+   "paper": "invoice",
+   "line": 3,
+   "order_line": 5
+  }
+ ],
+ "problem_type": "wrong_variant",
+ "problems": [
+  {
+   "type": "wrong_variant",
+   "paper": "delivery_note",
+   "line": 4,
+   "description": "Ball Pen Blue (box of 20)",
+   "ordered": "Ball Pen Black (box of 20)",
+   "ordered_product": "ballpen/black",
+   "got_product": "ballpen/blue"
+  },
+  {
+   "type": "wrong_variant",
+   "paper": "invoice",
+   "line": 3,
+   "description": "Ball Pen Blue (box of 20)",
+   "ordered": "Ball Pen Black (box of 20)",
+   "ordered_product": "ballpen/black",
+   "got_product": "ballpen/blue"
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered"
+ ],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "comma0"
+ }
+}

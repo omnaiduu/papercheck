@@ -1,0 +1,171 @@
+{
+ "set_id": "B091",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "TC/PO/03889",
+  "date": "2026-04-13",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "delivery_date": "2026-04-22",
+  "payment_terms": null,
+  "quote_ref": "QT-8653",
+  "buyer_tax_no": "58-GT-418507-1",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": null,
+    "description": "Skimmed Milk Powder 1 kg",
+    "qty": 45,
+    "unit": "pkt",
+    "unit_price": 433,
+    "amount": 19485
+   },
+   {
+    "line": 2,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": null,
+    "description": "Refined Sunflower Oil 15 L",
+    "qty": 21,
+    "unit": "tin",
+    "unit_price": 1800,
+    "amount": 37800
+   }
+  ],
+  "subtotal": 57285,
+  "tax_rate": 5,
+  "tax_amount": 2864.25,
+  "total": 60149.25
+ },
+ "delivery_note": {
+  "dn_number": "OP-DC-7989",
+  "date": "2026-04-24",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": "TC/PO/03889",
+  "vehicle_no": "ZT 21 JL 1600",
+  "supplier_tax_no": "72-BJ-234258-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": "OP-14383",
+    "description": "Skimmed Milk Powder 1 kg",
+    "qty": 45,
+    "unit": "pkt"
+   },
+   {
+    "line": 2,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": "OP-23301",
+    "description": "Refined Sunflower Oil 15 L",
+    "qty": 14,
+    "unit": "tin"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "OP/26/11189",
+  "date": "2026-04-27",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": "TC/PO/03889",
+  "dn_ref": "OP-DC-7989",
+  "due_date": null,
+  "supplier_tax_no": null,
+  "buyer_tax_no": "58-GT-418507-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "milk/full",
+    "spec": "full\\s?cream|FCMP",
+    "item_code": "OP-35827",
+    "description": "Full Cream Milk Powder 1 kg",
+    "qty": 45,
+    "unit": "pkt",
+    "unit_price": 433,
+    "amount": 19485
+   },
+   {
+    "line": 2,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": "OP-23301",
+    "description": "Refined Sunflower Oil 15 L",
+    "qty": 14,
+    "unit": "tin",
+    "unit_price": 1800,
+    "amount": 25200
+   }
+  ],
+  "subtotal": 44685,
+  "tax_rate": 5,
+  "tax_amount": 2234.25,
+  "total": 46919.25
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": null
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": null,
+   "delivery_note": null,
+   "invoice": 1
+  }
+ ],
+ "variant_of": [
+  {
+   "paper": "invoice",
+   "line": 1,
+   "order_line": 1
+  }
+ ],
+ "problem_type": "wrong_variant",
+ "problems": [
+  {
+   "type": "wrong_variant",
+   "paper": "invoice",
+   "line": 1,
+   "description": "Full Cream Milk Powder 1 kg",
+   "ordered": "Skimmed Milk Powder 1 kg",
+   "ordered_product": "milk/skim",
+   "got_product": "milk/full"
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "plain"
+ }
+}

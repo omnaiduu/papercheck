@@ -1,0 +1,197 @@
+{
+ "set_id": "B011",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "MLC/PO/02148",
+  "date": "2026-09-20",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "delivery_date": "2026-09-30",
+  "payment_terms": "Cash on delivery",
+  "quote_ref": "QT-7390",
+  "buyer_tax_no": "34-RC-379532-6",
+  "supplier_tax_no": "13-FX-853060-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 500 g",
+    "qty": 15,
+    "unit": "pkt",
+    "unit_price": 246,
+    "amount": 3690
+   },
+   {
+    "line": 2,
+    "product": "basmati/25kg",
+    "spec": "25\\s?kg",
+    "item_code": null,
+    "description": "Basmati Rice 25 kg",
+    "qty": 115,
+    "unit": "bag",
+    "unit_price": 2249,
+    "amount": 258635
+   },
+   {
+    "line": 3,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "Black Pepper Powder",
+    "qty": 20,
+    "unit": "kg",
+    "unit_price": 606,
+    "amount": 12120
+   }
+  ],
+  "subtotal": 274445,
+  "tax_rate": 5,
+  "tax_amount": 13722.25,
+  "total": 288167.25
+ },
+ "delivery_note": {
+  "dn_number": "SWF-DC-6248",
+  "date": "2026-10-04",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": "MLC/PO/02148",
+  "vehicle_no": "ZT 31 PA 6868",
+  "supplier_tax_no": "13-FX-853060-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "basmati/25kg",
+    "spec": "25\\s?kg",
+    "item_code": "SWF-70449",
+    "description": "Harvest Crest Basmati 25Kg",
+    "qty": 69,
+    "unit": "bags"
+   },
+   {
+    "line": 2,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": "SWF-56065",
+    "description": "Hillmist CTC Dust 500GM",
+    "qty": 15,
+    "unit": "pkt"
+   },
+   {
+    "line": 3,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": "SWF-71214",
+    "description": "Pepper Powder (Black), loose",
+    "qty": 20,
+    "unit": "Kg"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "SWF/26/9448",
+  "date": "2026-10-08",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": null,
+  "dn_ref": null,
+  "due_date": "2026-11-07",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "34-RC-379532-6",
+  "lines": [
+   {
+    "line": 1,
+    "product": "basmati/25kg",
+    "spec": "25\\s?kg",
+    "item_code": "SWF-70449",
+    "description": "Harvest Crest Basmati 25Kg",
+    "qty": 69,
+    "unit": "bag",
+    "unit_price": 2249,
+    "amount": 155181
+   },
+   {
+    "line": 2,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": "SWF-56065",
+    "description": "Hillmist CTC Dust 500GM",
+    "qty": 15,
+    "unit": "packet",
+    "unit_price": 263.5,
+    "amount": 3952.5
+   },
+   {
+    "line": 3,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": "SWF-71214",
+    "description": "Pepper Powder (Black), loose",
+    "qty": 20,
+    "unit": "kg",
+    "unit_price": 606,
+    "amount": 12120
+   }
+  ],
+  "subtotal": 171253.5,
+  "tax_rate": 5,
+  "tax_amount": 8562.68,
+  "total": 179816.18
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 2,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "price_raised",
+ "problems": [
+  {
+   "type": "price_raised",
+   "line": 2,
+   "description": "Hillmist CTC Dust 500GM",
+   "billed_qty": 15,
+   "billed_price": 263.5,
+   "ordered_qty": 15,
+   "ordered_price": 246,
+   "delivered_qty": 15
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "reordered"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain"
+ }
+}

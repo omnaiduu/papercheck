@@ -1,0 +1,401 @@
+{
+ "set_id": "B038",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-QI02808",
+  "date": "2026-07-10",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "delivery_date": "2026-07-25",
+  "payment_terms": "Net 15 days",
+  "quote_ref": "QT-1461",
+  "buyer_tax_no": "34-RT-523299-9",
+  "supplier_tax_no": "89-QP-954303-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al16",
+    "spec": "(?<!\\d)16\\s?sq",
+    "item_code": "QI-64448",
+    "description": "Armoured Cable Al 4 Core 16 sq mm",
+    "qty": 160,
+    "unit": "m",
+    "unit_price": 155,
+    "amount": 24800
+   },
+   {
+    "line": 2,
+    "product": "wire/2.5",
+    "spec": "2\\.5",
+    "item_code": "QI-96546",
+    "description": "FR PVC Copper Wire 2.5 sq mm (90 m)",
+    "qty": 17,
+    "unit": "coil",
+    "unit_price": 2273,
+    "amount": 38641
+   },
+   {
+    "line": 3,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "QI-26075",
+    "description": "MCB SP 32A C-Curve",
+    "qty": 126,
+    "unit": "Nos",
+    "unit_price": 198,
+    "amount": 24948
+   },
+   {
+    "line": 4,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": "QI-43316",
+    "description": "LED Batten 4 ft Cool White",
+    "qty": 190,
+    "unit": "Nos",
+    "unit_price": 360,
+    "amount": 68400
+   },
+   {
+    "line": 5,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": "QI-71508",
+    "description": "LED Bulb 12W Cool White B22",
+    "qty": 146,
+    "unit": "Nos",
+    "unit_price": 118,
+    "amount": 17228
+   },
+   {
+    "line": 6,
+    "product": "fan/1200",
+    "spec": "1200",
+    "item_code": "QI-90556",
+    "description": "Ceiling Fan 1200 mm Brown",
+    "qty": 136,
+    "unit": "Nos",
+    "unit_price": 1692,
+    "amount": 230112
+   },
+   {
+    "line": 7,
+    "product": "conduit/25mm",
+    "spec": "25\\s?mm",
+    "item_code": "QI-31378",
+    "description": "PVC Conduit Pipe 25 mm Medium (3 m)",
+    "qty": 98,
+    "unit": "Nos",
+    "unit_price": 84,
+    "amount": 8232
+   },
+   {
+    "line": 8,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": "QI-71594",
+    "description": "Insulation Tape PVC Red",
+    "qty": 15,
+    "unit": "roll",
+    "unit_price": 14.5,
+    "amount": 217.5
+   },
+   {
+    "line": 9,
+    "product": "socket/6a",
+    "spec": "(?<!\\d)6\\s?A",
+    "item_code": "QI-64988",
+    "description": "Modular Socket 6A 3-pin White",
+    "qty": 124,
+    "unit": "Nos",
+    "unit_price": 101.5,
+    "amount": 12586
+   }
+  ],
+  "subtotal": 425164.5,
+  "tax_rate": 18,
+  "tax_amount": 76529.61,
+  "total": 501694.11
+ },
+ "delivery_note": {
+  "dn_number": "WCH-DC-6908",
+  "date": "2026-07-21",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "po_ref": "PO-QI02808",
+  "vehicle_no": "ZT 05 EV 8549",
+  "supplier_tax_no": "89-QP-954303-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al16",
+    "spec": "(?<!\\d)16\\s?sq",
+    "item_code": "WCH-33181",
+    "description": "Arm. Cable 4Cx16sqmm (Al)",
+    "qty": 160,
+    "unit": "m"
+   },
+   {
+    "line": 2,
+    "product": "wire/2.5",
+    "spec": "2\\.5",
+    "item_code": "WCH-86645",
+    "description": "Copper Wire FR 90 m - 2.5 sq.mm",
+    "qty": 17,
+    "unit": "coil"
+   },
+   {
+    "line": 3,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "WCH-40551",
+    "description": "32A Single Pole MCB, C curve",
+    "qty": 126,
+    "unit": "pcs"
+   },
+   {
+    "line": 4,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": "WCH-31336",
+    "description": "4ft LED Tube Batten CW",
+    "qty": 190,
+    "unit": "pcs"
+   },
+   {
+    "line": 5,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": "WCH-37027",
+    "description": "12W LED Lamp B22 CW",
+    "qty": 146,
+    "unit": "pcs"
+   },
+   {
+    "line": 6,
+    "product": "fan/1200",
+    "spec": "1200",
+    "item_code": "WCH-66614",
+    "description": "1200mm Sweep Ceiling Fan - Brown",
+    "qty": 71,
+    "unit": "pcs"
+   },
+   {
+    "line": 7,
+    "product": "conduit/25mm",
+    "spec": "25\\s?mm",
+    "item_code": "WCH-89560",
+    "description": "25mm Rigid Conduit, Med. 3m",
+    "qty": 98,
+    "unit": "pcs"
+   },
+   {
+    "line": 8,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": "WCH-38006",
+    "description": "Tapewell Insul. Tape RED",
+    "qty": 15,
+    "unit": "roll"
+   },
+   {
+    "line": 9,
+    "product": "socket/6a",
+    "spec": "(?<!\\d)6\\s?A",
+    "item_code": "WCH-95657",
+    "description": "6A 3 Pin Socket (modular, white)",
+    "qty": 124,
+    "unit": "pcs"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "WCH/26/10108",
+  "date": "2026-07-24",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "po_ref": null,
+  "dn_ref": "WCH-DC-6908",
+  "due_date": "2026-08-08",
+  "supplier_tax_no": "89-QP-954303-4",
+  "buyer_tax_no": "34-RT-523299-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al16",
+    "spec": "(?<!\\d)16\\s?sq",
+    "item_code": "WCH-33181",
+    "description": "Arm. Cable 4Cx16sqmm (Al)",
+    "qty": 160,
+    "unit": "m",
+    "unit_price": 155,
+    "amount": 24800
+   },
+   {
+    "line": 2,
+    "product": "wire/2.5",
+    "spec": "2\\.5",
+    "item_code": "WCH-86645",
+    "description": "Copper Wire FR 90 m - 2.5 sq.mm",
+    "qty": 17,
+    "unit": "coil",
+    "unit_price": 2273,
+    "amount": 38641
+   },
+   {
+    "line": 3,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "WCH-40551",
+    "description": "Copperline MCB C32A 1P",
+    "qty": 126,
+    "unit": "Nos",
+    "unit_price": 198,
+    "amount": 24948
+   },
+   {
+    "line": 4,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": "WCH-31336",
+    "description": "4ft LED Tube Batten CW",
+    "qty": 190,
+    "unit": "Nos",
+    "unit_price": 360,
+    "amount": 68400
+   },
+   {
+    "line": 5,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": "WCH-37027",
+    "description": "12W LED Lamp B22 CW",
+    "qty": 146,
+    "unit": "Nos",
+    "unit_price": 118,
+    "amount": 17228
+   },
+   {
+    "line": 6,
+    "product": "fan/1200",
+    "spec": "1200",
+    "item_code": "WCH-66614",
+    "description": "1200mm Sweep Ceiling Fan - Brown",
+    "qty": 71,
+    "unit": "Nos",
+    "unit_price": 1692,
+    "amount": 120132
+   },
+   {
+    "line": 7,
+    "product": "conduit/25mm",
+    "spec": "25\\s?mm",
+    "item_code": "WCH-89560",
+    "description": "25mm Rigid Conduit, Med. 3m",
+    "qty": 98,
+    "unit": "Nos",
+    "unit_price": 84,
+    "amount": 8232
+   },
+   {
+    "line": 8,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": "WCH-38006",
+    "description": "Tapewell Insul. Tape RED",
+    "qty": 15,
+    "unit": "roll",
+    "unit_price": 14.5,
+    "amount": 217.5
+   },
+   {
+    "line": 9,
+    "product": "socket/6a",
+    "spec": "(?<!\\d)6\\s?A",
+    "item_code": "WCH-95657",
+    "description": "Copperline Socket 6A Mod. WH",
+    "qty": 124,
+    "unit": "Nos",
+    "unit_price": 101.5,
+    "amount": 12586
+   }
+  ],
+  "subtotal": 315184.5,
+  "tax_rate": 18,
+  "tax_amount": 56733.21,
+  "total": 371917.71
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": 5,
+   "delivery_note": 5,
+   "invoice": 5
+  },
+  {
+   "order": 6,
+   "delivery_note": 6,
+   "invoice": 6
+  },
+  {
+   "order": 7,
+   "delivery_note": 7,
+   "invoice": 7
+  },
+  {
+   "order": 8,
+   "delivery_note": 8,
+   "invoice": 8
+  },
+  {
+   "order": 9,
+   "delivery_note": 9,
+   "invoice": 9
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "short_delivery_billed_correctly"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain"
+ }
+}

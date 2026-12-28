@@ -1,0 +1,185 @@
+{
+ "set_id": "B022",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-OHS02387",
+  "date": "2026-04-02",
+  "buyer_name": "Oakfen Hospitality Services",
+  "buyer_address": "221 Mill Lane, Dravenport",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "delivery_date": "2026-04-11",
+  "payment_terms": null,
+  "quote_ref": null,
+  "buyer_tax_no": "36-WT-934002-6",
+  "supplier_tax_no": "89-QP-954303-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "batten/2ft",
+    "spec": "\\b2\\s?(ft|feet|')",
+    "item_code": "OHS-70486",
+    "description": "LED Batten 2 ft Cool White",
+    "qty": 80,
+    "unit": "Nos",
+    "unit_price": 214,
+    "amount": 17120
+   },
+   {
+    "line": 2,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "OHS-27096",
+    "description": "MCB SP 32A C-Curve",
+    "qty": 190,
+    "unit": "Nos",
+    "unit_price": 197,
+    "amount": 37430
+   }
+  ],
+  "subtotal": 54550,
+  "tax_rate": 18,
+  "tax_amount": 9819,
+  "total": 64369
+ },
+ "delivery_note": {
+  "dn_number": "WCH-DC-6487",
+  "date": "2026-04-15",
+  "buyer_name": "Oakfen Hospitality Services",
+  "buyer_address": "221 Mill Lane, Dravenport",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "po_ref": "PO-OHS02387",
+  "vehicle_no": "ZT 22 SR 6180",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "batten/2ft",
+    "spec": "\\b2\\s?(ft|feet|')",
+    "item_code": "WCH-25088",
+    "description": "2ft LED Tube Batten CW",
+    "qty": 80,
+    "unit": "pcs"
+   },
+   {
+    "line": 2,
+    "product": "armcable/al16",
+    "spec": "(?<!\\d)16\\s?sq",
+    "item_code": "WCH-33181",
+    "description": "4C x 16 SQMM Alu Armd Cable",
+    "qty": 490,
+    "unit": "Mtr"
+   },
+   {
+    "line": 3,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "WCH-40551",
+    "description": "32A Single Pole MCB, C curve",
+    "qty": 131,
+    "unit": "pcs"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "WCH/26/9687",
+  "date": "2026-04-16",
+  "buyer_name": "Oakfen Hospitality Services",
+  "buyer_address": "221 Mill Lane, Dravenport",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "po_ref": "PO-OHS02387",
+  "dn_ref": null,
+  "due_date": "2026-05-31",
+  "supplier_tax_no": "89-QP-954303-4",
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al16",
+    "spec": "(?<!\\d)16\\s?sq",
+    "item_code": "WCH-33181",
+    "description": "4C x 16 SQMM Alu Armd Cable",
+    "qty": 490,
+    "unit": "mtr",
+    "unit_price": 162,
+    "amount": 79380
+   },
+   {
+    "line": 2,
+    "product": "batten/2ft",
+    "spec": "\\b2\\s?(ft|feet|')",
+    "item_code": "WCH-25088",
+    "description": "Nimbra Batten 2FT (cool white)",
+    "qty": 80,
+    "unit": "pcs",
+    "unit_price": 214,
+    "amount": 17120
+   },
+   {
+    "line": 3,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "WCH-40551",
+    "description": "32A Single Pole MCB, C curve",
+    "qty": 131,
+    "unit": "pcs",
+    "unit_price": 197,
+    "amount": 25807
+   }
+  ],
+  "subtotal": 122307,
+  "tax_rate": 18,
+  "tax_amount": 22015.26,
+  "total": 144322.26
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 2
+  },
+  {
+   "order": 2,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": null,
+   "delivery_note": 2,
+   "invoice": 1
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_not_ordered",
+ "problems": [
+  {
+   "type": "billed_not_ordered",
+   "line": 1,
+   "description": "4C x 16 SQMM Alu Armd Cable",
+   "billed_qty": 490,
+   "billed_price": 162,
+   "ordered_qty": null,
+   "ordered_price": null,
+   "delivered_qty": 490
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "short_delivery_billed_correctly"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "comma0"
+ }
+}

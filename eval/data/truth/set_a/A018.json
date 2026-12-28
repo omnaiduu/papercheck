@@ -1,0 +1,203 @@
+{
+ "set_id": "A018",
+ "split": "set_a",
+ "trade": "cleaning",
+ "layouts": {
+  "order": "A2",
+  "delivery_note": "A1",
+  "invoice": "A1"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "CGH/PO/00475",
+  "date": "2026-04-01",
+  "buyer_name": "Calderoy Guest Houses",
+  "buyer_address": "44 Lake Bund Road, Pinnacove",
+  "supplier_name": "Mistral Janitorial Goods",
+  "supplier_address": "64 North Parade, Delmaran",
+  "delivery_date": "2026-04-16",
+  "payment_terms": "Cash on delivery",
+  "quote_ref": null,
+  "buyer_tax_no": null,
+  "supplier_tax_no": "18-CL-245896-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tissue/mfold",
+    "spec": "m[- ]?fold",
+    "item_code": null,
+    "description": "M-Fold Hand Towels (150 pcs)",
+    "qty": 65,
+    "unit": "pkt",
+    "unit_price": 80.5,
+    "amount": 5232.5
+   },
+   {
+    "line": 2,
+    "product": "handwash/5",
+    "spec": "(?<!\\d)5\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "Liquid Handwash 5 L",
+    "qty": 22,
+    "unit": "can",
+    "unit_price": 495,
+    "amount": 10890
+   },
+   {
+    "line": 3,
+    "product": "mop/wet",
+    "spec": "\\bwet",
+    "item_code": null,
+    "description": "Wet Mop with Handle",
+    "qty": 30,
+    "unit": "Nos",
+    "unit_price": 187,
+    "amount": 5610
+   },
+   {
+    "line": 4,
+    "product": "garbag/large",
+    "spec": "30\\s?[xX]\\s?37",
+    "item_code": null,
+    "description": "Garbage Bags 30x37 (30 pcs)",
+    "qty": 50,
+    "unit": "pkt",
+    "unit_price": 136,
+    "amount": 6800
+   }
+  ],
+  "subtotal": 28532.5,
+  "tax_rate": 12,
+  "tax_amount": 3423.9,
+  "total": 31956.4
+ },
+ "delivery_note": {
+  "dn_number": "MJG-DC-4575",
+  "date": "2026-04-09",
+  "buyer_name": "Calderoy Guest Houses",
+  "buyer_address": "44 Lake Bund Road, Pinnacove",
+  "supplier_name": "Mistral Janitorial Goods",
+  "supplier_address": "64 North Parade, Delmaran",
+  "po_ref": "CGH/PO/00475",
+  "vehicle_no": "ZT 07 GB 6281",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "handwash/5",
+    "spec": "(?<!\\d)5\\s?(L\\b|Ltr)",
+    "item_code": "MJG-34697",
+    "description": "Liquid Handwash 5 L",
+    "qty": 10,
+    "unit": "can"
+   },
+   {
+    "line": 2,
+    "product": "mop/wet",
+    "spec": "\\bwet",
+    "item_code": "MJG-28769",
+    "description": "Wet Mop with Handle",
+    "qty": 30,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "garbag/large",
+    "spec": "30\\s?[xX]\\s?37",
+    "item_code": "MJG-75942",
+    "description": "Garbage Bags 30x37 (30 pcs)",
+    "qty": 50,
+    "unit": "pkt"
+   }
+  ],
+  "signed": false,
+  "remark": "Recd only 10 can of S.No 1"
+ },
+ "invoice": {
+  "invoice_number": "MJG/26/7775",
+  "date": "2026-04-10",
+  "buyer_name": "Calderoy Guest Houses",
+  "buyer_address": "44 Lake Bund Road, Pinnacove",
+  "supplier_name": "Mistral Janitorial Goods",
+  "supplier_address": "64 North Parade, Delmaran",
+  "po_ref": "CGH/PO/00475",
+  "dn_ref": "MJG-DC-4575",
+  "due_date": "2026-05-25",
+  "supplier_tax_no": "18-CL-245896-1",
+  "buyer_tax_no": "27-PQ-337312-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "handwash/5",
+    "spec": "(?<!\\d)5\\s?(L\\b|Ltr)",
+    "item_code": "MJG-34697",
+    "description": "Liquid Handwash 5 L",
+    "qty": 10,
+    "unit": "can",
+    "unit_price": 495,
+    "amount": 4950
+   },
+   {
+    "line": 2,
+    "product": "mop/wet",
+    "spec": "\\bwet",
+    "item_code": "MJG-28769",
+    "description": "Wet Mop with Handle",
+    "qty": 30,
+    "unit": "Nos",
+    "unit_price": 187,
+    "amount": 5610
+   },
+   {
+    "line": 3,
+    "product": "garbag/large",
+    "spec": "30\\s?[xX]\\s?37",
+    "item_code": "MJG-75942",
+    "description": "Garbage Bags 30x37 (30 pcs)",
+    "qty": 50,
+    "unit": "pkt",
+    "unit_price": 136,
+    "amount": 6800
+   }
+  ],
+  "subtotal": 17360,
+  "tax_rate": 12,
+  "tax_amount": 2083.2,
+  "total": 19443.2
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": null,
+   "invoice": null
+  },
+  {
+   "order": 2,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 3,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 4,
+   "delivery_note": 3,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "price_format",
+  "undelivered_line_not_billed"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "plain"
+ }
+}

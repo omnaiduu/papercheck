@@ -1,0 +1,269 @@
+{
+ "set_id": "B046",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "MLC/PO/02982",
+  "date": "2026-10-04",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "delivery_date": "2026-10-18",
+  "payment_terms": "Cash on delivery",
+  "quote_ref": "QT-1491",
+  "buyer_tax_no": "34-RC-379532-6",
+  "supplier_tax_no": "89-QP-954303-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "bulb/9w",
+    "spec": "(?<!\\d)9\\s?W",
+    "item_code": "MLC-72549",
+    "description": "LED Bulb 9W Cool White B22",
+    "qty": 164,
+    "unit": "Nos",
+    "unit_price": 74,
+    "amount": 12136
+   },
+   {
+    "line": 2,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": "MLC-32919",
+    "description": "Insulation Tape PVC Red",
+    "qty": 20,
+    "unit": "roll",
+    "unit_price": 14,
+    "amount": 280
+   },
+   {
+    "line": 3,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "MLC-25364",
+    "description": "MCB SP 32A C-Curve",
+    "qty": 192,
+    "unit": "Nos",
+    "unit_price": 199,
+    "amount": 38208
+   },
+   {
+    "line": 4,
+    "product": "batten/2ft",
+    "spec": "\\b2\\s?(ft|feet|')",
+    "item_code": "MLC-89165",
+    "description": "LED Batten 2 ft Cool White",
+    "qty": 88,
+    "unit": "Nos",
+    "unit_price": 203,
+    "amount": 17864
+   },
+   {
+    "line": 5,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": "MLC-68709",
+    "description": "LED Batten 4 ft Cool White",
+    "qty": 128,
+    "unit": "Nos",
+    "unit_price": 348,
+    "amount": 44544
+   }
+  ],
+  "subtotal": 113032,
+  "tax_rate": 18,
+  "tax_amount": 20345.76,
+  "total": 133377.76
+ },
+ "delivery_note": {
+  "dn_number": "WCH-DC-7082",
+  "date": "2026-10-10",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "po_ref": null,
+  "vehicle_no": "ZT 35 UK 3841",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": "WCH-38006",
+    "description": "Insulation Tape PVC Red",
+    "qty": 20,
+    "unit": "roll"
+   },
+   {
+    "line": 2,
+    "product": "bulb/9w",
+    "spec": "(?<!\\d)9\\s?W",
+    "item_code": "WCH-68506",
+    "description": "LED Bulb 9W Cool White B22",
+    "qty": 164,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "WCH-40551",
+    "description": "MCB SP 32A C-Curve",
+    "qty": 192,
+    "unit": "Nos"
+   },
+   {
+    "line": 4,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": "WCH-31336",
+    "description": "LED Batten 4 ft Cool White",
+    "qty": 81,
+    "unit": "Nos"
+   },
+   {
+    "line": 5,
+    "product": "batten/2ft",
+    "spec": "\\b2\\s?(ft|feet|')",
+    "item_code": "WCH-25088",
+    "description": "LED Batten 2 ft Cool White",
+    "qty": 88,
+    "unit": "Nos"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "WCH/26/10282",
+  "date": "2026-10-11",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "po_ref": null,
+  "dn_ref": null,
+  "due_date": "2026-11-10",
+  "supplier_tax_no": "89-QP-954303-4",
+  "buyer_tax_no": "34-RC-379532-6",
+  "lines": [
+   {
+    "line": 1,
+    "product": "bulb/9w",
+    "spec": "(?<!\\d)9\\s?W",
+    "item_code": "WCH-68506",
+    "description": "LED Bulb 9W Cool White B22",
+    "qty": 164,
+    "unit": "Nos",
+    "unit_price": 74,
+    "amount": 12136
+   },
+   {
+    "line": 2,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "WCH-40551",
+    "description": "MCB SP 32A C-Curve",
+    "qty": 192,
+    "unit": "Nos",
+    "unit_price": 199,
+    "amount": 38208
+   },
+   {
+    "line": 3,
+    "product": "batten/2ft",
+    "spec": "\\b2\\s?(ft|feet|')",
+    "item_code": "WCH-25088",
+    "description": "LED Batten 2 ft Cool White",
+    "qty": 88,
+    "unit": "Nos",
+    "unit_price": 203,
+    "amount": 17864
+   },
+   {
+    "line": 4,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": "WCH-38006",
+    "description": "Insulation Tape PVC Red",
+    "qty": 20,
+    "unit": "roll",
+    "unit_price": 14,
+    "amount": 280
+   },
+   {
+    "line": 5,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": "WCH-31336",
+    "description": "LED Batten 4 ft Cool White",
+    "qty": 128,
+    "unit": "Nos",
+    "unit_price": 348,
+    "amount": 44544
+   }
+  ],
+  "subtotal": 113032,
+  "tax_rate": 18,
+  "tax_amount": 20345.76,
+  "total": 133377.76
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 2,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 1,
+   "invoice": 4
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 2
+  },
+  {
+   "order": 4,
+   "delivery_note": 5,
+   "invoice": 3
+  },
+  {
+   "order": 5,
+   "delivery_note": 4,
+   "invoice": 5
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_over_delivered",
+ "problems": [
+  {
+   "type": "billed_over_delivered",
+   "line": 5,
+   "description": "LED Batten 4 ft Cool White",
+   "billed_qty": 128,
+   "billed_price": 348,
+   "ordered_qty": 128,
+   "ordered_price": 348,
+   "delivered_qty": 81
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "plain2"
+ }
+}

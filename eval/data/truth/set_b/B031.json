@@ -1,0 +1,234 @@
+{
+ "set_id": "B031",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B3",
+  "invoice": "B3"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "MLC/PO/02629",
+  "date": "2026-11-05",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "delivery_date": "2026-11-10",
+  "payment_terms": null,
+  "quote_ref": "QT-8312",
+  "buyer_tax_no": "34-RC-379532-6",
+  "supplier_tax_no": "72-BJ-234258-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "Black Pepper Powder",
+    "qty": 20,
+    "unit": "kg",
+    "unit_price": 642,
+    "amount": 12840
+   },
+   {
+    "line": 2,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": null,
+    "description": "Brown Sugar 50 kg",
+    "qty": 125,
+    "unit": "bag",
+    "unit_price": 3063,
+    "amount": 382875
+   },
+   {
+    "line": 3,
+    "product": "sugar/white",
+    "spec": "white|S-30",
+    "item_code": null,
+    "description": "White Sugar S-30 50 kg",
+    "qty": 240,
+    "unit": "bag",
+    "unit_price": 2078,
+    "amount": 498720
+   },
+   {
+    "line": 4,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 135,
+    "unit": "bag",
+    "unit_price": 383,
+    "amount": 51705
+   }
+  ],
+  "subtotal": 946140,
+  "tax_rate": 5,
+  "tax_amount": 47307,
+  "total": 993447
+ },
+ "delivery_note": {
+  "dn_number": "OP-DC-6729",
+  "date": "2026-11-10",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": "MLC/PO/02629",
+  "vehicle_no": "ZT 03 FM 6976",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": null,
+    "description": "50kg Sugar, Brown",
+    "qty": 125,
+    "unit": "bags"
+   },
+   {
+    "line": 2,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Maida 10KG",
+    "qty": 135,
+    "unit": "bags"
+   },
+   {
+    "line": 3,
+    "product": "sugar/white",
+    "spec": "white|S-30",
+    "item_code": null,
+    "description": "50kg Sugar, White S-30",
+    "qty": 240,
+    "unit": "bags"
+   },
+   {
+    "line": 4,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "PWD PEPPER BLACK",
+    "qty": 20,
+    "unit": "kg"
+   }
+  ],
+  "signed": false,
+  "remark": "Small scratches on packing, accepted"
+ },
+ "invoice": {
+  "invoice_number": "OP/26/9929",
+  "date": "2026-11-14",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": "MLC/PO/02629",
+  "dn_ref": "OP-DC-6729",
+  "due_date": "2026-12-14",
+  "supplier_tax_no": "72-BJ-234258-1",
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "PWD PEPPER BLACK",
+    "qty": 21,
+    "unit": "Kg",
+    "unit_price": 642,
+    "amount": 13482
+   },
+   {
+    "line": 2,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Flour, Refined - 10 kg",
+    "qty": 135,
+    "unit": "bag",
+    "unit_price": 383,
+    "amount": 51705
+   },
+   {
+    "line": 3,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": null,
+    "description": "Sugar (Brown) 50KG",
+    "qty": 125,
+    "unit": "bag",
+    "unit_price": 3063,
+    "amount": 382875
+   },
+   {
+    "line": 4,
+    "product": "sugar/white",
+    "spec": "white|S-30",
+    "item_code": null,
+    "description": "Sugar S-30 (White) 50KG",
+    "qty": 240,
+    "unit": "bag",
+    "unit_price": 2078,
+    "amount": 498720
+   }
+  ],
+  "subtotal": 946782,
+  "tax_rate": 5,
+  "tax_amount": 47339.1,
+  "total": 994121.1
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 4,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 1,
+   "invoice": 3
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 4
+  },
+  {
+   "order": 4,
+   "delivery_note": 2,
+   "invoice": 2
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_over_delivered",
+ "problems": [
+  {
+   "type": "billed_over_delivered",
+   "line": 1,
+   "description": "PWD PEPPER BLACK",
+   "billed_qty": 21,
+   "billed_price": 642,
+   "ordered_qty": 20,
+   "ordered_price": 642,
+   "delivered_qty": 20
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "comma0"
+ }
+}

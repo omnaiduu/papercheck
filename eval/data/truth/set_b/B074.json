@@ -1,0 +1,422 @@
+{
+ "set_id": "B074",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-CD03542",
+  "date": "2026-01-09",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "delivery_date": null,
+  "payment_terms": "30 days from bill date",
+  "quote_ref": null,
+  "buyer_tax_no": "57-NK-409157-2",
+  "supplier_tax_no": "89-QP-954303-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": "CD-38178",
+    "description": "Armoured Cable Al 4 Core 10 sq mm",
+    "qty": 150,
+    "unit": "m",
+    "unit_price": 112,
+    "amount": 16800
+   },
+   {
+    "line": 2,
+    "product": "wire/1.5",
+    "spec": "1\\.5",
+    "item_code": "CD-85364",
+    "description": "FR PVC Copper Wire 1.5 sq mm (90 m)",
+    "qty": 3,
+    "unit": "coil",
+    "unit_price": 1482,
+    "amount": 4446
+   },
+   {
+    "line": 3,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": "CD-60808",
+    "description": "Ceiling Fan 900 mm Brown",
+    "qty": 166,
+    "unit": "Nos",
+    "unit_price": 1343,
+    "amount": 222938
+   },
+   {
+    "line": 4,
+    "product": "conduit/25mm",
+    "spec": "25\\s?mm",
+    "item_code": "CD-88811",
+    "description": "PVC Conduit Pipe 25 mm Medium (3 m)",
+    "qty": 128,
+    "unit": "Nos",
+    "unit_price": 82.5,
+    "amount": 10560
+   },
+   {
+    "line": 5,
+    "product": "tape/black",
+    "spec": "black|blk",
+    "item_code": "CD-84436",
+    "description": "Insulation Tape PVC Black",
+    "qty": 25,
+    "unit": "roll",
+    "unit_price": 15,
+    "amount": 375
+   },
+   {
+    "line": 6,
+    "product": "socket/16a",
+    "spec": "16\\s?A",
+    "item_code": "CD-79765",
+    "description": "Modular Socket 16A 3-pin White",
+    "qty": 136,
+    "unit": "Nos",
+    "unit_price": 155,
+    "amount": 21080
+   },
+   {
+    "line": 7,
+    "product": "dbox/4way",
+    "spec": "\\b4[- ]?way",
+    "item_code": "CD-66089",
+    "description": "Distribution Board 4 Way SPN",
+    "qty": 94,
+    "unit": "Nos",
+    "unit_price": 534,
+    "amount": 50196
+   },
+   {
+    "line": 8,
+    "product": "mcb/16a",
+    "spec": "16\\s?A",
+    "item_code": "CD-63739",
+    "description": "MCB SP 16A C-Curve",
+    "qty": 60,
+    "unit": "Nos",
+    "unit_price": 195,
+    "amount": 11700
+   },
+   {
+    "line": 9,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": "CD-36947",
+    "description": "LED Bulb 12W Cool White B22",
+    "qty": 98,
+    "unit": "Nos",
+    "unit_price": 115,
+    "amount": 11270
+   }
+  ],
+  "subtotal": 349365,
+  "tax_rate": 18,
+  "tax_amount": 62885.7,
+  "total": 412250.7
+ },
+ "delivery_note": {
+  "dn_number": "WCH-DC-7642",
+  "date": "2026-01-13",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "po_ref": "PO-CD03542",
+  "vehicle_no": "ZT 10 SR 8139",
+  "supplier_tax_no": "89-QP-954303-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": null,
+    "description": "Arm. Cable 4Cx10sqmm (Al)",
+    "qty": 150,
+    "unit": "Mtr"
+   },
+   {
+    "line": 2,
+    "product": "wire/1.5",
+    "spec": "1\\.5",
+    "item_code": null,
+    "description": "1.5 SQMM Cu Wire FR, 90m coil",
+    "qty": 3,
+    "unit": "coil"
+   },
+   {
+    "line": 3,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": null,
+    "description": "Aerostar Fan 900MM BRN",
+    "qty": 166,
+    "unit": "EA"
+   },
+   {
+    "line": 4,
+    "product": "conduit/25mm",
+    "spec": "25\\s?mm",
+    "item_code": null,
+    "description": "Conduit PVC MMS 25MM x 3MTR",
+    "qty": 128,
+    "unit": "EA"
+   },
+   {
+    "line": 5,
+    "product": "tape/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "PVC Elec. Tape - Black",
+    "qty": 25,
+    "unit": "Roll"
+   },
+   {
+    "line": 6,
+    "product": "socket/16a",
+    "spec": "16\\s?A",
+    "item_code": null,
+    "description": "16A 3 Pin Socket (modular, white)",
+    "qty": 136,
+    "unit": "EA"
+   },
+   {
+    "line": 7,
+    "product": "dbox/4way",
+    "spec": "\\b4[- ]?way",
+    "item_code": null,
+    "description": "4-Way SPN DB Box",
+    "qty": 94,
+    "unit": "EA"
+   },
+   {
+    "line": 8,
+    "product": "mcb/16a",
+    "spec": "16\\s?A",
+    "item_code": null,
+    "description": "Copperline MCB C16A 1P",
+    "qty": 60,
+    "unit": "EA"
+   },
+   {
+    "line": 9,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": null,
+    "description": "Nimbra B22 LED 12W (cool white)",
+    "qty": 98,
+    "unit": "EA"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "WCH/26/10842",
+  "date": "2026-01-16",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Wrenfield Cable House",
+  "supplier_address": "9 Station Approach, Korravale",
+  "po_ref": "PO-CD03542",
+  "dn_ref": null,
+  "due_date": "2026-03-02",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "57-NK-409157-2",
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": null,
+    "description": "Arm. Cable 4Cx10sqmm (Al)",
+    "qty": 150,
+    "unit": "mtr",
+    "unit_price": 112,
+    "amount": 16800
+   },
+   {
+    "line": 2,
+    "product": "wire/1.5",
+    "spec": "1\\.5",
+    "item_code": null,
+    "description": "1.5 SQMM Cu Wire FR, 90m coil",
+    "qty": 3,
+    "unit": "coils",
+    "unit_price": 1482,
+    "amount": 4446
+   },
+   {
+    "line": 3,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": null,
+    "description": "Aerostar Fan 900MM BRN",
+    "qty": 166,
+    "unit": "pcs",
+    "unit_price": 1343,
+    "amount": 222938
+   },
+   {
+    "line": 4,
+    "product": "conduit/25mm",
+    "spec": "25\\s?mm",
+    "item_code": null,
+    "description": "Conduit PVC MMS 25MM x 3MTR",
+    "qty": 128,
+    "unit": "pcs",
+    "unit_price": 82.5,
+    "amount": 10560
+   },
+   {
+    "line": 5,
+    "product": "tape/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "PVC Elec. Tape - Black",
+    "qty": 25,
+    "unit": "Roll",
+    "unit_price": 15,
+    "amount": 375
+   },
+   {
+    "line": 6,
+    "product": "socket/16a",
+    "spec": "16\\s?A",
+    "item_code": null,
+    "description": "16A 3 Pin Socket (modular, white)",
+    "qty": 136,
+    "unit": "pcs",
+    "unit_price": 155,
+    "amount": 21080
+   },
+   {
+    "line": 7,
+    "product": "dbox/4way",
+    "spec": "\\b4[- ]?way",
+    "item_code": null,
+    "description": "Copperline DB SPN 4WAY",
+    "qty": 94,
+    "unit": "pcs",
+    "unit_price": 534,
+    "amount": 50196
+   },
+   {
+    "line": 8,
+    "product": "mcb/16a",
+    "spec": "16\\s?A",
+    "item_code": null,
+    "description": "Copperline MCB C16A 1P",
+    "qty": 60,
+    "unit": "pcs",
+    "unit_price": 195,
+    "amount": 11700
+   },
+   {
+    "line": 9,
+    "product": "bulb/9w",
+    "spec": "(?<!\\d)9\\s?W",
+    "item_code": null,
+    "description": "9W LED Lamp B22 CW",
+    "qty": 98,
+    "unit": "pcs",
+    "unit_price": 115,
+    "amount": 11270
+   }
+  ],
+  "subtotal": 349365,
+  "tax_rate": 18,
+  "tax_amount": 62885.7,
+  "total": 412250.7
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": 5,
+   "delivery_note": 5,
+   "invoice": 5
+  },
+  {
+   "order": 6,
+   "delivery_note": 6,
+   "invoice": 6
+  },
+  {
+   "order": 7,
+   "delivery_note": 7,
+   "invoice": 7
+  },
+  {
+   "order": 8,
+   "delivery_note": 8,
+   "invoice": 8
+  },
+  {
+   "order": 9,
+   "delivery_note": 9,
+   "invoice": null
+  },
+  {
+   "order": null,
+   "delivery_note": null,
+   "invoice": 9
+  }
+ ],
+ "variant_of": [
+  {
+   "paper": "invoice",
+   "line": 9,
+   "order_line": 9
+  }
+ ],
+ "problem_type": "wrong_variant",
+ "problems": [
+  {
+   "type": "wrong_variant",
+   "paper": "invoice",
+   "line": 9,
+   "description": "9W LED Lamp B22 CW",
+   "ordered": "LED Bulb 12W Cool White B22",
+   "ordered_product": "bulb/12w",
+   "got_product": "bulb/9w"
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "comma0"
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "set_id": "B013",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "TC/PO/02208",
+  "date": "2026-05-31",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Grayhollow Building Mart",
+  "supplier_address": "45 Depot Road, Venmora",
+  "delivery_date": null,
+  "payment_terms": "Net 30 days",
+  "quote_ref": "QT-9493",
+  "buyer_tax_no": "58-GT-418507-1",
+  "supplier_tax_no": "15-VP-134575-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "Commercial Plywood 8x4 ft 12 mm",
+    "qty": 146,
+    "unit": "Nos",
+    "unit_price": 1496,
+    "amount": 218416
+   },
+   {
+    "line": 2,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": null,
+    "description": "Red Clay Brick 230x110x75",
+    "qty": 178,
+    "unit": "Nos",
+    "unit_price": 9.5,
+    "amount": 1691
+   },
+   {
+    "line": 3,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": null,
+    "description": "Commercial Plywood 8x4 ft 18 mm",
+    "qty": 56,
+    "unit": "Nos",
+    "unit_price": 2025,
+    "amount": 113400
+   }
+  ],
+  "subtotal": 333507,
+  "tax_rate": 18,
+  "tax_amount": 60031.26,
+  "total": 393538.26
+ },
+ "delivery_note": {
+  "dn_number": "GBM-DC-6308",
+  "date": "2026-06-09",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Grayhollow Building Mart",
+  "supplier_address": "45 Depot Road, Venmora",
+  "po_ref": "TC/PO/02208",
+  "vehicle_no": "ZT 31 UL 6221",
+  "supplier_tax_no": "15-VP-134575-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "12mm Plywood Sheet 8'x4' Commercial",
+    "qty": 146,
+    "unit": "pcs"
+   },
+   {
+    "line": 2,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": null,
+    "description": "CLAY BRICK RED (230X110X75)",
+    "qty": 178,
+    "unit": "pcs"
+   },
+   {
+    "line": 3,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": null,
+    "description": "18mm Plywood Sheet 8'x4' Commercial",
+    "qty": 56,
+    "unit": "pcs"
+   }
+  ],
+  "signed": true,
+  "remark": "Packing loose on arrival, accepted"
+ },
+ "invoice": {
+  "invoice_number": "GBM/26/9508",
+  "date": "2026-06-12",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Grayhollow Building Mart",
+  "supplier_address": "45 Depot Road, Venmora",
+  "po_ref": null,
+  "dn_ref": "GBM-DC-6308",
+  "due_date": "2026-07-27",
+  "supplier_tax_no": "15-VP-134575-1",
+  "buyer_tax_no": "58-GT-418507-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "12mm Plywood Sheet 8'x4' Commercial",
+    "qty": 146,
+    "unit": "No.",
+    "unit_price": 1496,
+    "amount": 218416
+   },
+   {
+    "line": 2,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": null,
+    "description": "CLAY BRICK RED (230X110X75)",
+    "qty": 178,
+    "unit": "No.",
+    "unit_price": 9.5,
+    "amount": 1691
+   },
+   {
+    "line": 3,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": null,
+    "description": "18mm Plywood Sheet 8'x4' Commercial",
+    "qty": 56,
+    "unit": "No.",
+    "unit_price": 2025,
+    "amount": 113400
+   }
+  ],
+  "subtotal": 333507,
+  "tax_rate": 18,
+  "tax_amount": 60031.26,
+  "total": 393538.26
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "similar_items",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "comma0"
+ }
+}

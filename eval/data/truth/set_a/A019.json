@@ -1,0 +1,197 @@
+{
+ "set_id": "A019",
+ "split": "set_a",
+ "trade": "plumbing",
+ "layouts": {
+  "order": "A1",
+  "delivery_note": "A1",
+  "invoice": "A1"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "PO-RAA00492",
+  "date": "2026-09-06",
+  "buyer_name": "Rookmere Apartments Association",
+  "buyer_address": "2 Willow Drive, Asterhalli",
+  "supplier_name": "Hollin & Reed Sanitary",
+  "supplier_address": "8 Potters Row, Pinnacove",
+  "delivery_date": null,
+  "payment_terms": "50% advance",
+  "quote_ref": "QT-2419",
+  "buyer_tax_no": "42-TH-374742-9",
+  "supplier_tax_no": "67-SF-631776-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "upvcpipe/half",
+    "spec": "(?<![\\d/])1/2\\s?(in|inch|\")",
+    "item_code": "RAA-49724",
+    "description": "UPVC Pipe 1/2 inch x 3 m",
+    "qty": 20,
+    "unit": "Nos",
+    "unit_price": 131,
+    "amount": 2620
+   },
+   {
+    "line": 2,
+    "product": "tap/bib",
+    "spec": "\\bbib",
+    "item_code": "RAA-53479",
+    "description": "Bib Cock Tap Chrome 15 mm",
+    "qty": 74,
+    "unit": "Nos",
+    "unit_price": 308,
+    "amount": 22792
+   },
+   {
+    "line": 3,
+    "product": "solvent/250",
+    "spec": "250\\s?ml",
+    "item_code": "RAA-56451",
+    "description": "Solvent Cement 250 ml",
+    "qty": 28,
+    "unit": "tin",
+    "unit_price": 150,
+    "amount": 4200
+   }
+  ],
+  "subtotal": 29612,
+  "tax_rate": 18,
+  "tax_amount": 5330.16,
+  "total": 34942.16
+ },
+ "delivery_note": {
+  "dn_number": "HRS-DC-4592",
+  "date": "2026-09-14",
+  "buyer_name": "Rookmere Apartments Association",
+  "buyer_address": "2 Willow Drive, Asterhalli",
+  "supplier_name": "Hollin & Reed Sanitary",
+  "supplier_address": "8 Potters Row, Pinnacove",
+  "po_ref": "PO-RAA00492",
+  "vehicle_no": "ZT 17 CL 1486",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "upvcpipe/half",
+    "spec": "(?<![\\d/])1/2\\s?(in|inch|\")",
+    "item_code": "HRS-33673",
+    "description": "UPVC Pipe 1/2 inch x 3 m",
+    "qty": 20,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "solvent/250",
+    "spec": "250\\s?ml",
+    "item_code": "HRS-34433",
+    "description": "Solvent Cement 250 ml",
+    "qty": 28,
+    "unit": "tin"
+   },
+   {
+    "line": 3,
+    "product": "tap/bib",
+    "spec": "\\bbib",
+    "item_code": "HRS-37256",
+    "description": "Bib Cock Tap Chrome 15 mm",
+    "qty": 66,
+    "unit": "Nos"
+   }
+  ],
+  "signed": false,
+  "remark": "Recd only 66 Nos of S.No 3"
+ },
+ "invoice": {
+  "invoice_number": "HRS/26/7792",
+  "date": "2026-09-14",
+  "buyer_name": "Rookmere Apartments Association",
+  "buyer_address": "2 Willow Drive, Asterhalli",
+  "supplier_name": "Hollin & Reed Sanitary",
+  "supplier_address": "8 Potters Row, Pinnacove",
+  "po_ref": null,
+  "dn_ref": null,
+  "due_date": "2026-10-14",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "42-TH-374742-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "upvcpipe/half",
+    "spec": "(?<![\\d/])1/2\\s?(in|inch|\")",
+    "item_code": "HRS-33673",
+    "description": "UPVC Pipe 1/2 inch x 3 m",
+    "qty": 20,
+    "unit": "Nos",
+    "unit_price": 131,
+    "amount": 2620
+   },
+   {
+    "line": 2,
+    "product": "solvent/250",
+    "spec": "250\\s?ml",
+    "item_code": "HRS-34433",
+    "description": "Solvent Cement 250 ml",
+    "qty": 28,
+    "unit": "tin",
+    "unit_price": 150,
+    "amount": 4200
+   },
+   {
+    "line": 3,
+    "product": "tap/bib",
+    "spec": "\\bbib",
+    "item_code": "HRS-37256",
+    "description": "Bib Cock Tap Chrome 15 mm",
+    "qty": 74,
+    "unit": "Nos",
+    "unit_price": 308,
+    "amount": 22792
+   }
+  ],
+  "subtotal": 29612,
+  "tax_rate": 18,
+  "tax_amount": 5330.16,
+  "total": 34942.16
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 3,
+   "delivery_note": 2,
+   "invoice": 2
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_over_delivered",
+ "problems": [
+  {
+   "type": "billed_over_delivered",
+   "line": 3,
+   "description": "Bib Cock Tap Chrome 15 mm",
+   "billed_qty": 74,
+   "billed_price": 308,
+   "ordered_qty": 74,
+   "ordered_price": 308,
+   "delivered_qty": 66
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "plain2"
+ }
+}

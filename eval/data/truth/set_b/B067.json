@@ -1,0 +1,257 @@
+{
+ "set_id": "B067",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-HFP03401",
+  "date": "2026-07-12",
+  "buyer_name": "Halvora Facility Partners",
+  "buyer_address": "57 Cinder Street, Port Ellery",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "delivery_date": "2026-07-26",
+  "payment_terms": "30 days from bill date",
+  "quote_ref": "QT-5815",
+  "buyer_tax_no": null,
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "Black Pepper Powder",
+    "qty": 85,
+    "unit": "kg",
+    "unit_price": 601,
+    "amount": 51085
+   },
+   {
+    "line": 2,
+    "product": "dal/moong",
+    "spec": "moong|mung",
+    "item_code": null,
+    "description": "Moong Dal",
+    "qty": 35,
+    "unit": "kg",
+    "unit_price": 121,
+    "amount": 4235
+   },
+   {
+    "line": 3,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": null,
+    "description": "Iodised Table Salt 1 kg",
+    "qty": 95,
+    "unit": "pkt",
+    "unit_price": 22.5,
+    "amount": 2137.5
+   },
+   {
+    "line": 4,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 130,
+    "unit": "bag",
+    "unit_price": 367,
+    "amount": 47710
+   },
+   {
+    "line": 5,
+    "product": "basmati/25kg",
+    "spec": "25\\s?kg",
+    "item_code": null,
+    "description": "Basmati Rice 25 kg",
+    "qty": 40,
+    "unit": "bag",
+    "unit_price": 2216,
+    "amount": 88640
+   }
+  ],
+  "subtotal": 193807.5,
+  "tax_rate": 5,
+  "tax_amount": 9690.38,
+  "total": 203497.88
+ },
+ "delivery_note": {
+  "dn_number": "OP-DC-7501",
+  "date": "2026-07-16",
+  "buyer_name": "Halvora Facility Partners",
+  "buyer_address": "57 Cinder Street, Port Ellery",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": "PO-HFP03401",
+  "vehicle_no": null,
+  "supplier_tax_no": "72-BJ-234258-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": "OP-82420",
+    "description": "Pepper Powder (Black), loose",
+    "qty": 85,
+    "unit": "Kg"
+   },
+   {
+    "line": 2,
+    "product": "dal/moong",
+    "spec": "moong|mung",
+    "item_code": "OP-84060",
+    "description": "DAL MOONG SPLIT",
+    "qty": 35,
+    "unit": "Kg"
+   },
+   {
+    "line": 3,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": "OP-48276",
+    "description": "Salt, Iodised 1KG pkt",
+    "qty": 95,
+    "unit": "packet"
+   },
+   {
+    "line": 4,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": "OP-87758",
+    "description": "Flour, Refined - 10 kg",
+    "qty": 130,
+    "unit": "bag"
+   },
+   {
+    "line": 5,
+    "product": "basmati/25kg",
+    "spec": "25\\s?kg",
+    "item_code": "OP-85537",
+    "description": "Harvest Crest Basmati 25Kg",
+    "qty": 40,
+    "unit": "bag"
+   }
+  ],
+  "signed": false,
+  "remark": "Label smudged on 1 pack, accepted"
+ },
+ "invoice": {
+  "invoice_number": "OP/26/10701",
+  "date": "2026-07-20",
+  "buyer_name": "Halvora Facility Partners",
+  "buyer_address": "57 Cinder Street, Port Ellery",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": null,
+  "dn_ref": "OP-DC-7501",
+  "due_date": "2026-08-04",
+  "supplier_tax_no": "72-BJ-234258-1",
+  "buyer_tax_no": "87-LN-354062-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": "OP-82420",
+    "description": "Pepper Powder (Black), loose",
+    "qty": 85,
+    "unit": "kg",
+    "unit_price": 601,
+    "amount": 51085
+   },
+   {
+    "line": 2,
+    "product": "dal/moong",
+    "spec": "moong|mung",
+    "item_code": "OP-84060",
+    "description": "Mung Dal (split green gram)",
+    "qty": 35,
+    "unit": "kg",
+    "unit_price": 121,
+    "amount": 4235
+   },
+   {
+    "line": 3,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": "OP-48276",
+    "description": "Salt, Iodised 1KG pkt",
+    "qty": 95,
+    "unit": "packet",
+    "unit_price": 22.5,
+    "amount": 2137.5
+   },
+   {
+    "line": 4,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": "OP-87758",
+    "description": "Flour, Refined - 10 kg",
+    "qty": 130,
+    "unit": "Bag",
+    "unit_price": 367,
+    "amount": 47710
+   },
+   {
+    "line": 5,
+    "product": "basmati/25kg",
+    "spec": "25\\s?kg",
+    "item_code": "OP-85537",
+    "description": "Harvest Crest Basmati 25Kg",
+    "qty": 40,
+    "unit": "Bag",
+    "unit_price": 2216,
+    "amount": 88640
+   }
+  ],
+  "subtotal": 193807.5,
+  "tax_rate": 5,
+  "tax_amount": 9690.38,
+  "total": 203497.88
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": 5,
+   "delivery_note": 5,
+   "invoice": 5
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "plain"
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "set_id": "B084",
+ "split": "set_b",
+ "trade": "office",
+ "layouts": {
+  "order": "B4",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "MLC/PO/03779",
+  "date": "2026-07-22",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "delivery_date": "2026-07-28",
+  "payment_terms": "30 days from bill date",
+  "quote_ref": "QT-9227",
+  "buyer_tax_no": "34-RC-379532-6",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": "MLC-92446",
+    "description": "A4 Copier Paper 80 GSM (500 sh)",
+    "qty": 70,
+    "unit": "ream",
+    "unit_price": 305,
+    "amount": 21350
+   },
+   {
+    "line": 2,
+    "product": "copier/75",
+    "spec": "75\\s?(gsm|g\\b)",
+    "item_code": "MLC-34226",
+    "description": "A4 Copier Paper 75 GSM (500 sh)",
+    "qty": 35,
+    "unit": "ream",
+    "unit_price": 260,
+    "amount": 9100
+   },
+   {
+    "line": 3,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": "MLC-96844",
+    "description": "Glue Stick 8 g",
+    "qty": 36,
+    "unit": "Nos",
+    "unit_price": 19,
+    "amount": 684
+   }
+  ],
+  "subtotal": 31134,
+  "tax_rate": 12,
+  "tax_amount": 3736.08,
+  "total": 34870.08
+ },
+ "delivery_note": {
+  "dn_number": "BT-DC-7879",
+  "date": "2026-08-02",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "po_ref": "MLC/PO/03779",
+  "vehicle_no": "ZT 35 EV 4428",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": null,
+    "description": "Paperlane A4 80 GSM",
+    "qty": 70,
+    "unit": "reams"
+   },
+   {
+    "line": 2,
+    "product": "copier/75",
+    "spec": "75\\s?(gsm|g\\b)",
+    "item_code": null,
+    "description": "Paperlane A4 75 GSM",
+    "qty": 35,
+    "unit": "reams"
+   },
+   {
+    "line": 3,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": null,
+    "description": "Stikwell Glue Stick 8G",
+    "qty": 36,
+    "unit": "No."
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "BT/26/11079",
+  "date": "2026-08-02",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "po_ref": "MLC/PO/03779",
+  "dn_ref": "BT-DC-7879",
+  "due_date": "2026-09-01",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "34-RC-379532-6",
+  "lines": [
+   {
+    "line": 1,
+    "product": "copier/80",
+    "spec": "80\\s?(gsm|g\\b)",
+    "item_code": null,
+    "description": "Copy Paper A4 80gsm - ream of 500",
+    "qty": 70,
+    "unit": "reams",
+    "unit_price": 305,
+    "amount": 21350
+   },
+   {
+    "line": 2,
+    "product": "copier/75",
+    "spec": "75\\s?(gsm|g\\b)",
+    "item_code": null,
+    "description": "Copy Paper A4 75gsm - ream of 500",
+    "qty": 35,
+    "unit": "reams",
+    "unit_price": 260,
+    "amount": 9100
+   },
+   {
+    "line": 3,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": null,
+    "description": "8gm Glue Stick",
+    "qty": 36,
+    "unit": "EA",
+    "unit_price": 19,
+    "amount": 684
+   }
+  ],
+  "subtotal": 31134,
+  "tax_rate": 12,
+  "tax_amount": 3736.08,
+  "total": 34870.08
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "similar_items",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "comma0"
+ }
+}

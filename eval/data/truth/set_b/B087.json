@@ -1,0 +1,230 @@
+{
+ "set_id": "B087",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "PO-CD03839",
+  "date": "2026-02-16",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "delivery_date": "2026-02-26",
+  "payment_terms": "30 days from bill date",
+  "quote_ref": "QT-3583",
+  "buyer_tax_no": "57-NK-409157-2",
+  "supplier_tax_no": "72-BJ-234258-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 120,
+    "unit": "bag",
+    "unit_price": 354,
+    "amount": 42480
+   },
+   {
+    "line": 2,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": null,
+    "description": "Skimmed Milk Powder 1 kg",
+    "qty": 95,
+    "unit": "pkt",
+    "unit_price": 390,
+    "amount": 37050
+   },
+   {
+    "line": 3,
+    "product": "dal/moong",
+    "spec": "moong|mung",
+    "item_code": null,
+    "description": "Moong Dal",
+    "qty": 75,
+    "unit": "kg",
+    "unit_price": 116,
+    "amount": 8700
+   },
+   {
+    "line": 4,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": null,
+    "description": "Brown Sugar 50 kg",
+    "qty": 25,
+    "unit": "bag",
+    "unit_price": 2975,
+    "amount": 74375
+   }
+  ],
+  "subtotal": 162605,
+  "tax_rate": 5,
+  "tax_amount": 8130.25,
+  "total": 170735.25
+ },
+ "delivery_note": {
+  "dn_number": "OP-DC-7939",
+  "date": "2026-03-02",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": null,
+  "vehicle_no": "ZT 09 UF 8837",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 99,
+    "unit": "bag"
+   },
+   {
+    "line": 2,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": null,
+    "description": "Skimmed Milk Powder 1 kg",
+    "qty": 95,
+    "unit": "pkt"
+   },
+   {
+    "line": 3,
+    "product": "dal/moong",
+    "spec": "moong|mung",
+    "item_code": null,
+    "description": "Moong Dal",
+    "qty": 75,
+    "unit": "kg"
+   },
+   {
+    "line": 4,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": null,
+    "description": "Brown Sugar 50 kg",
+    "qty": 25,
+    "unit": "bag"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "OP/26/11139",
+  "date": "2026-03-06",
+  "buyer_name": "Cardamine Developers",
+  "buyer_address": "6th Cross, Juniper Nagar, Velloor East",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": "PO-CD03839",
+  "dn_ref": "OP-DC-7939",
+  "due_date": null,
+  "supplier_tax_no": "72-BJ-234258-1",
+  "buyer_tax_no": "57-NK-409157-2",
+  "lines": [
+   {
+    "line": 1,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 120,
+    "unit": "bag",
+    "unit_price": 354,
+    "amount": 42480
+   },
+   {
+    "line": 2,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": null,
+    "description": "Skimmed Milk Powder 1 kg",
+    "qty": 95,
+    "unit": "pkt",
+    "unit_price": 390,
+    "amount": 37050
+   },
+   {
+    "line": 3,
+    "product": "dal/moong",
+    "spec": "moong|mung",
+    "item_code": null,
+    "description": "Moong Dal",
+    "qty": 75,
+    "unit": "kg",
+    "unit_price": 116,
+    "amount": 8700
+   },
+   {
+    "line": 4,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": null,
+    "description": "Brown Sugar 50 kg",
+    "qty": 25,
+    "unit": "bag",
+    "unit_price": 2975,
+    "amount": 74375
+   }
+  ],
+  "subtotal": 162605,
+  "tax_rate": 5,
+  "tax_amount": 8130.25,
+  "total": 170735.25
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 4
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_over_delivered",
+ "problems": [
+  {
+   "type": "billed_over_delivered",
+   "line": 1,
+   "description": "Refined Flour (Maida) 10 kg",
+   "billed_qty": 120,
+   "billed_price": 354,
+   "ordered_qty": 120,
+   "ordered_price": 354,
+   "delivered_qty": 99
+  }
+ ],
+ "verdict": "problem",
+ "tags": [],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain"
+ }
+}

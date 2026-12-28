@@ -1,0 +1,304 @@
+{
+ "set_id": "B090",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "FDC/PO/03867",
+  "date": "2026-06-30",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "delivery_date": "2026-07-15",
+  "payment_terms": null,
+  "quote_ref": "QT-6271",
+  "buyer_tax_no": "24-FN-945561-8",
+  "supplier_tax_no": "65-XP-807393-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": "FDC-96499",
+    "description": "LED Bulb 12W Cool White B22",
+    "qty": 48,
+    "unit": "Nos",
+    "unit_price": 119,
+    "amount": 5712
+   },
+   {
+    "line": 2,
+    "product": "mcb/16a",
+    "spec": "16\\s?A",
+    "item_code": "FDC-71439",
+    "description": "MCB SP 16A C-Curve",
+    "qty": 24,
+    "unit": "Nos",
+    "unit_price": 179,
+    "amount": 4296
+   },
+   {
+    "line": 3,
+    "product": "conduit/25mm",
+    "spec": "25\\s?mm",
+    "item_code": "FDC-78158",
+    "description": "PVC Conduit Pipe 25 mm Medium (3 m)",
+    "qty": 178,
+    "unit": "Nos",
+    "unit_price": 83.5,
+    "amount": 14863
+   },
+   {
+    "line": 4,
+    "product": "armcable/al16",
+    "spec": "(?<!\\d)16\\s?sq",
+    "item_code": "FDC-48477",
+    "description": "Armoured Cable Al 4 Core 16 sq mm",
+    "qty": 180,
+    "unit": "m",
+    "unit_price": 156,
+    "amount": 28080
+   },
+   {
+    "line": 5,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": "FDC-92236",
+    "description": "Distribution Board 8 Way SPN",
+    "qty": 154,
+    "unit": "Nos",
+    "unit_price": 920,
+    "amount": 141680
+   },
+   {
+    "line": 6,
+    "product": "tape/black",
+    "spec": "black|blk",
+    "item_code": "FDC-17531",
+    "description": "Insulation Tape PVC Black",
+    "qty": 35,
+    "unit": "roll",
+    "unit_price": 14.5,
+    "amount": 507.5
+   }
+  ],
+  "subtotal": 195138.5,
+  "tax_rate": 18,
+  "tax_amount": 35124.93,
+  "total": 230263.43
+ },
+ "delivery_note": {
+  "dn_number": "AE-DC-7967",
+  "date": "2026-07-09",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "po_ref": null,
+  "vehicle_no": "ZT 36 HJ 3395",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": null,
+    "description": "LED Bulb 12W Cool White B22",
+    "qty": 23,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "mcb/16a",
+    "spec": "16\\s?A",
+    "item_code": null,
+    "description": "MCB SP 16A C-Curve",
+    "qty": 24,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "conduit/25mm",
+    "spec": "25\\s?mm",
+    "item_code": null,
+    "description": "PVC Conduit Pipe 25 mm Medium (3 m)",
+    "qty": 178,
+    "unit": "Nos"
+   },
+   {
+    "line": 4,
+    "product": "armcable/al16",
+    "spec": "(?<!\\d)16\\s?sq",
+    "item_code": null,
+    "description": "Armoured Cable Al 4 Core 16 sq mm",
+    "qty": 180,
+    "unit": "m"
+   },
+   {
+    "line": 5,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": null,
+    "description": "Distribution Board 8 Way SPN",
+    "qty": 154,
+    "unit": "Nos"
+   },
+   {
+    "line": 6,
+    "product": "tape/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "Insulation Tape PVC Black",
+    "qty": 35,
+    "unit": "roll"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "AE/26/11167",
+  "date": "2026-07-11",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "po_ref": "FDC/PO/03867",
+  "dn_ref": "AE-DC-7967",
+  "due_date": null,
+  "supplier_tax_no": null,
+  "buyer_tax_no": "24-FN-945561-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": null,
+    "description": "LED Bulb 12W Cool White B22",
+    "qty": 23,
+    "unit": "Nos",
+    "unit_price": 119,
+    "amount": 2737
+   },
+   {
+    "line": 2,
+    "product": "mcb/16a",
+    "spec": "16\\s?A",
+    "item_code": null,
+    "description": "MCB SP 16A C-Curve",
+    "qty": 24,
+    "unit": "Nos",
+    "unit_price": 179,
+    "amount": 4296
+   },
+   {
+    "line": 3,
+    "product": "conduit/25mm",
+    "spec": "25\\s?mm",
+    "item_code": null,
+    "description": "PVC Conduit Pipe 25 mm Medium (3 m)",
+    "qty": 178,
+    "unit": "Nos",
+    "unit_price": 85.5,
+    "amount": 15219
+   },
+   {
+    "line": 4,
+    "product": "armcable/al16",
+    "spec": "(?<!\\d)16\\s?sq",
+    "item_code": null,
+    "description": "Armoured Cable Al 4 Core 16 sq mm",
+    "qty": 180,
+    "unit": "m",
+    "unit_price": 156,
+    "amount": 28080
+   },
+   {
+    "line": 5,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": null,
+    "description": "Distribution Board 8 Way SPN",
+    "qty": 154,
+    "unit": "Nos",
+    "unit_price": 920,
+    "amount": 141680
+   },
+   {
+    "line": 6,
+    "product": "tape/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "Insulation Tape PVC Black",
+    "qty": 35,
+    "unit": "roll",
+    "unit_price": 14.5,
+    "amount": 507.5
+   }
+  ],
+  "subtotal": 192519.5,
+  "tax_rate": 18,
+  "tax_amount": 34653.51,
+  "total": 227173.01
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": 5,
+   "delivery_note": 5,
+   "invoice": 5
+  },
+  {
+   "order": 6,
+   "delivery_note": 6,
+   "invoice": 6
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "price_raised",
+ "problems": [
+  {
+   "type": "price_raised",
+   "line": 3,
+   "description": "PVC Conduit Pipe 25 mm Medium (3 m)",
+   "billed_qty": 178,
+   "billed_price": 85.5,
+   "ordered_qty": 178,
+   "ordered_price": 83.5,
+   "delivered_qty": 178
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "short_delivery_billed_correctly"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "plain2"
+ }
+}

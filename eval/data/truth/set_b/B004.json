@@ -1,0 +1,202 @@
+{
+ "set_id": "B004",
+ "split": "set_b",
+ "trade": "office",
+ "layouts": {
+  "order": "B4",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "TC/PO/02071",
+  "date": "2026-01-18",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "delivery_date": "2026-01-23",
+  "payment_terms": "30 days from bill date",
+  "quote_ref": "QT-8591",
+  "buyer_tax_no": "58-GT-418507-1",
+  "supplier_tax_no": "86-ZK-782302-2",
+  "lines": [
+   {
+    "line": 1,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": "TC-27152",
+    "description": "Glue Stick 8 g",
+    "qty": 122,
+    "unit": "Nos",
+    "unit_price": 19,
+    "amount": 2318
+   },
+   {
+    "line": 2,
+    "product": "copier/75",
+    "spec": "75\\s?(gsm|g\\b)",
+    "item_code": "TC-39117",
+    "description": "A4 Copier Paper 75 GSM (500 sh)",
+    "qty": 10,
+    "unit": "ream",
+    "unit_price": 233,
+    "amount": 2330
+   },
+   {
+    "line": 3,
+    "product": "register/2q",
+    "spec": "\\b2\\s?(quire|qr)",
+    "item_code": "TC-20087",
+    "description": "Ruled Register 2 Quire",
+    "qty": 110,
+    "unit": "Nos",
+    "unit_price": 64.5,
+    "amount": 7095
+   },
+   {
+    "line": 4,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "TC-11093",
+    "description": "Staple Pins No.10",
+    "qty": 90,
+    "unit": "pkt",
+    "unit_price": 9,
+    "amount": 810
+   }
+  ],
+  "subtotal": 12553,
+  "tax_rate": 12,
+  "tax_amount": 1506.36,
+  "total": 14059.36
+ },
+ "delivery_note": {
+  "dn_number": "BT-DC-6171",
+  "date": "2026-01-31",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "po_ref": "TC/PO/02071",
+  "vehicle_no": null,
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": null,
+    "description": "Glue Stick 8 g",
+    "qty": 48,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "copier/75",
+    "spec": "75\\s?(gsm|g\\b)",
+    "item_code": null,
+    "description": "A4 Copier Paper 75 GSM (500 sh)",
+    "qty": 10,
+    "unit": "ream"
+   },
+   {
+    "line": 3,
+    "product": "register/2q",
+    "spec": "\\b2\\s?(quire|qr)",
+    "item_code": null,
+    "description": "Ruled Register 2 Quire",
+    "qty": 67,
+    "unit": "Nos"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "BT/26/9371",
+  "date": "2026-02-02",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "po_ref": null,
+  "dn_ref": null,
+  "due_date": null,
+  "supplier_tax_no": "86-ZK-782302-2",
+  "buyer_tax_no": "58-GT-418507-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": null,
+    "description": "Glue Stick 8 g",
+    "qty": 48,
+    "unit": "Nos",
+    "unit_price": 19,
+    "amount": 912
+   },
+   {
+    "line": 2,
+    "product": "copier/75",
+    "spec": "75\\s?(gsm|g\\b)",
+    "item_code": null,
+    "description": "A4 Copier Paper 75 GSM (500 sh)",
+    "qty": 10,
+    "unit": "ream",
+    "unit_price": 233,
+    "amount": 2330
+   },
+   {
+    "line": 3,
+    "product": "register/2q",
+    "spec": "\\b2\\s?(quire|qr)",
+    "item_code": null,
+    "description": "Ruled Register 2 Quire",
+    "qty": 67,
+    "unit": "Nos",
+    "unit_price": 64.5,
+    "amount": 4321.5
+   }
+  ],
+  "subtotal": 7563.5,
+  "tax_rate": 12,
+  "tax_amount": 907.62,
+  "total": 8471.12
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": null,
+   "invoice": null
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "undelivered_line_not_billed"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "plain2"
+ }
+}

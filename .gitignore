@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+eval/data/build/
+eval/data/downloads/
+eval/data/ready/

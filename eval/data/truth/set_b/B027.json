@@ -1,0 +1,197 @@
+{
+ "set_id": "B027",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-QI02524",
+  "date": "2026-06-07",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "delivery_date": "2026-06-15",
+  "payment_terms": "Net 30 days",
+  "quote_ref": "QT-2286",
+  "buyer_tax_no": null,
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": null,
+    "description": "Skimmed Milk Powder 1 kg",
+    "qty": 85,
+    "unit": "pkt",
+    "unit_price": 385,
+    "amount": 32725
+   },
+   {
+    "line": 2,
+    "product": "dal/toor",
+    "spec": "toor|tur\\b|pigeon",
+    "item_code": null,
+    "description": "Toor Dal",
+    "qty": 25,
+    "unit": "kg",
+    "unit_price": 137,
+    "amount": 3425
+   },
+   {
+    "line": 3,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": null,
+    "description": "Refined Sunflower Oil 15 L",
+    "qty": 29,
+    "unit": "tin",
+    "unit_price": 1816,
+    "amount": 52664
+   }
+  ],
+  "subtotal": 88814,
+  "tax_rate": 5,
+  "tax_amount": 4440.7,
+  "total": 93254.7
+ },
+ "delivery_note": {
+  "dn_number": "SWF-DC-6624",
+  "date": "2026-06-14",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": "PO-QI02524",
+  "vehicle_no": "ZT 19 PU 9878",
+  "supplier_tax_no": "13-FX-853060-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "dal/toor",
+    "spec": "toor|tur\\b|pigeon",
+    "item_code": "SWF-88188",
+    "description": "DAL TOOR SPLIT",
+    "qty": 25,
+    "unit": "kgs"
+   },
+   {
+    "line": 2,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": "SWF-39142",
+    "description": "15L Tin - Sunflower Refined Oil",
+    "qty": 20,
+    "unit": "Tin"
+   },
+   {
+    "line": 3,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": "SWF-64982",
+    "description": "Milk Powder (skimmed) 1kg",
+    "qty": 85,
+    "unit": "pkt"
+   }
+  ],
+  "signed": true,
+  "remark": "Recd only 20 Tin of S.No 2"
+ },
+ "invoice": {
+  "invoice_number": "SWF/26/9824",
+  "date": "2026-06-15",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": "PO-QI02524",
+  "dn_ref": "SWF-DC-6624",
+  "due_date": "2026-07-15",
+  "supplier_tax_no": "13-FX-853060-4",
+  "buyer_tax_no": "34-RT-523299-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": "SWF-64982",
+    "description": "Milk Powder (skimmed) 1kg",
+    "qty": 85,
+    "unit": "pkt",
+    "unit_price": 385,
+    "amount": 32725
+   },
+   {
+    "line": 2,
+    "product": "oil/sunflower",
+    "spec": "sun(flower)?\\b|s/flower",
+    "item_code": "SWF-39142",
+    "description": "Sunflower Oil Ref. 15Ltr tin",
+    "qty": 29,
+    "unit": "tins",
+    "unit_price": 1816,
+    "amount": 52664
+   },
+   {
+    "line": 3,
+    "product": "dal/toor",
+    "spec": "toor|tur\\b|pigeon",
+    "item_code": "SWF-88188",
+    "description": "DAL TOOR SPLIT",
+    "qty": 25,
+    "unit": "kg",
+    "unit_price": 137,
+    "amount": 3425
+   }
+  ],
+  "subtotal": 88814,
+  "tax_rate": 5,
+  "tax_amount": 4440.7,
+  "total": 93254.7
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 3,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 1,
+   "invoice": 3
+  },
+  {
+   "order": 3,
+   "delivery_note": 2,
+   "invoice": 2
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_over_delivered",
+ "problems": [
+  {
+   "type": "billed_over_delivered",
+   "line": 2,
+   "description": "Sunflower Oil Ref. 15Ltr tin",
+   "billed_qty": 29,
+   "billed_price": 1816,
+   "ordered_qty": 29,
+   "ordered_price": 1816,
+   "delivered_qty": 20
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "comma2"
+ }
+}

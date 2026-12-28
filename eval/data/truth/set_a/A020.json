@@ -1,0 +1,512 @@
+{
+ "set_id": "A020",
+ "split": "set_a",
+ "trade": "paint",
+ "layouts": {
+  "order": "A2",
+  "delivery_note": "A2",
+  "invoice": "A2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-RAA00514",
+  "date": "2026-08-12",
+  "buyer_name": "Rookmere Apartments Association",
+  "buyer_address": "2 Willow Drive, Asterhalli",
+  "supplier_name": "Larchmere Colour Centre",
+  "supplier_address": "5 Arch Road, Delmaran",
+  "delivery_date": "2026-08-22",
+  "payment_terms": "Cash on delivery",
+  "quote_ref": "QT-1443",
+  "buyer_tax_no": "42-TH-374742-9",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "primer/metal",
+    "spec": "metal|red\\s?oxide",
+    "item_code": null,
+    "description": "Red Oxide Metal Primer 1 L",
+    "qty": 6,
+    "unit": "tin",
+    "unit_price": 272,
+    "amount": 1632
+   },
+   {
+    "line": 2,
+    "product": "roller/9",
+    "spec": "(?<!\\d)9\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "Paint Roller 9 inch",
+    "qty": 198,
+    "unit": "Nos",
+    "unit_price": 172,
+    "amount": 34056
+   },
+   {
+    "line": 3,
+    "product": "sandpaper/120",
+    "spec": "120",
+    "item_code": null,
+    "description": "Sandpaper Sheet Grit 120",
+    "qty": 68,
+    "unit": "Nos",
+    "unit_price": 7.5,
+    "amount": 510
+   },
+   {
+    "line": 4,
+    "product": "roller/7",
+    "spec": "(?<!\\d)7\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "Paint Roller 7 inch",
+    "qty": 60,
+    "unit": "Nos",
+    "unit_price": 138,
+    "amount": 8280
+   },
+   {
+    "line": 5,
+    "product": "brush/4",
+    "spec": "(?<!\\d)4\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "Paint Brush 4 inch",
+    "qty": 128,
+    "unit": "Nos",
+    "unit_price": 82,
+    "amount": 10496
+   },
+   {
+    "line": 6,
+    "product": "sandpaper/220",
+    "spec": "220",
+    "item_code": null,
+    "description": "Sandpaper Sheet Grit 220",
+    "qty": 182,
+    "unit": "Nos",
+    "unit_price": 9,
+    "amount": 1638
+   },
+   {
+    "line": 7,
+    "product": "emulsion/ext",
+    "spec": "\\bext",
+    "item_code": null,
+    "description": "Exterior Emulsion White 20 L",
+    "qty": 5,
+    "unit": "pail",
+    "unit_price": 3348,
+    "amount": 16740
+   },
+   {
+    "line": 8,
+    "product": "primer/wood",
+    "spec": "wood",
+    "item_code": null,
+    "description": "Wood Primer 1 L",
+    "qty": 6,
+    "unit": "tin",
+    "unit_price": 305,
+    "amount": 1830
+   },
+   {
+    "line": 9,
+    "product": "thinner/1",
+    "spec": "(?<!\\d)1\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "Paint Thinner 1 L",
+    "qty": 5,
+    "unit": "can",
+    "unit_price": 149,
+    "amount": 745
+   },
+   {
+    "line": 10,
+    "product": "thinner/5",
+    "spec": "(?<!\\d)5\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "Paint Thinner 5 L",
+    "qty": 30,
+    "unit": "can",
+    "unit_price": 711,
+    "amount": 21330
+   },
+   {
+    "line": 11,
+    "product": "emulsion/int",
+    "spec": "\\bint",
+    "item_code": null,
+    "description": "Interior Emulsion White 20 L",
+    "qty": 14,
+    "unit": "pail",
+    "unit_price": 2604,
+    "amount": 36456
+   },
+   {
+    "line": 12,
+    "product": "putty/20",
+    "spec": "20\\s?kg",
+    "item_code": null,
+    "description": "Wall Putty 20 kg",
+    "qty": 145,
+    "unit": "bag",
+    "unit_price": 496,
+    "amount": 71920
+   }
+  ],
+  "subtotal": 205633,
+  "tax_rate": 18,
+  "tax_amount": 37013.94,
+  "total": 242646.94
+ },
+ "delivery_note": {
+  "dn_number": "LCC-DC-4614",
+  "date": "2026-08-24",
+  "buyer_name": "Rookmere Apartments Association",
+  "buyer_address": "2 Willow Drive, Asterhalli",
+  "supplier_name": "Larchmere Colour Centre",
+  "supplier_address": "5 Arch Road, Delmaran",
+  "po_ref": "PO-RAA00514",
+  "vehicle_no": "ZT 15 JK 2561",
+  "supplier_tax_no": "27-BT-955420-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "primer/metal",
+    "spec": "metal|red\\s?oxide",
+    "item_code": null,
+    "description": "Colorvane Metal Primer 1L",
+    "qty": 6,
+    "unit": "Tin"
+   },
+   {
+    "line": 2,
+    "product": "sandpaper/220",
+    "spec": "220",
+    "item_code": null,
+    "description": "ABRASIVE SHEET P220",
+    "qty": 182,
+    "unit": "EA"
+   },
+   {
+    "line": 3,
+    "product": "roller/7",
+    "spec": "(?<!\\d)7\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "7in Roller with Handle",
+    "qty": 60,
+    "unit": "EA"
+   },
+   {
+    "line": 4,
+    "product": "roller/9",
+    "spec": "(?<!\\d)9\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "ROLLER 9\" W/HANDLE",
+    "qty": 198,
+    "unit": "EA"
+   },
+   {
+    "line": 5,
+    "product": "thinner/5",
+    "spec": "(?<!\\d)5\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "THINNER NC 5 L",
+    "qty": 30,
+    "unit": "can"
+   },
+   {
+    "line": 6,
+    "product": "thinner/1",
+    "spec": "(?<!\\d)1\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "THINNER NC 1 L",
+    "qty": 5,
+    "unit": "can"
+   },
+   {
+    "line": 7,
+    "product": "emulsion/int",
+    "spec": "\\bint",
+    "item_code": null,
+    "description": "Colorvane Interior White 20L",
+    "qty": 14,
+    "unit": "pail"
+   },
+   {
+    "line": 8,
+    "product": "sandpaper/120",
+    "spec": "120",
+    "item_code": null,
+    "description": "Emery Paper, 120 grit",
+    "qty": 68,
+    "unit": "EA"
+   },
+   {
+    "line": 9,
+    "product": "putty/20",
+    "spec": "20\\s?kg",
+    "item_code": null,
+    "description": "20kg Acrylic Wall Putty",
+    "qty": 63,
+    "unit": "bag"
+   },
+   {
+    "line": 10,
+    "product": "primer/wood",
+    "spec": "wood",
+    "item_code": null,
+    "description": "Primer for Wood - 1Ltr",
+    "qty": 6,
+    "unit": "Tin"
+   },
+   {
+    "line": 11,
+    "product": "emulsion/ext",
+    "spec": "\\bext",
+    "item_code": null,
+    "description": "Ext. Emulsion Paint - White 20Ltr",
+    "qty": 5,
+    "unit": "pail"
+   },
+   {
+    "line": 12,
+    "product": "brush/4",
+    "spec": "(?<!\\d)4\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "BRUSH FLAT 4\"",
+    "qty": 128,
+    "unit": "EA"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "LCC/26/7814",
+  "date": "2026-08-28",
+  "buyer_name": "Rookmere Apartments Association",
+  "buyer_address": "2 Willow Drive, Asterhalli",
+  "supplier_name": "Larchmere Colour Centre",
+  "supplier_address": "5 Arch Road, Delmaran",
+  "po_ref": "PO-RAA00514",
+  "dn_ref": "LCC-DC-4614",
+  "due_date": null,
+  "supplier_tax_no": null,
+  "buyer_tax_no": "42-TH-374742-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "emulsion/ext",
+    "spec": "\\bext",
+    "item_code": null,
+    "description": "Ext. Emulsion Paint - White 20Ltr",
+    "qty": 5,
+    "unit": "Pail",
+    "unit_price": 3348,
+    "amount": 16740
+   },
+   {
+    "line": 2,
+    "product": "sandpaper/220",
+    "spec": "220",
+    "item_code": null,
+    "description": "ABRASIVE SHEET P220",
+    "qty": 182,
+    "unit": "EA",
+    "unit_price": 9,
+    "amount": 1638
+   },
+   {
+    "line": 3,
+    "product": "brush/4",
+    "spec": "(?<!\\d)4\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "BRUSH FLAT 4\"",
+    "qty": 128,
+    "unit": "EA",
+    "unit_price": 82,
+    "amount": 10496
+   },
+   {
+    "line": 4,
+    "product": "primer/wood",
+    "spec": "wood",
+    "item_code": null,
+    "description": "Primer for Wood - 1Ltr",
+    "qty": 6,
+    "unit": "Tin",
+    "unit_price": 305,
+    "amount": 1830
+   },
+   {
+    "line": 5,
+    "product": "emulsion/int",
+    "spec": "\\bint",
+    "item_code": null,
+    "description": "Colorvane Interior White 20L",
+    "qty": 14,
+    "unit": "Pail",
+    "unit_price": 2604,
+    "amount": 36456
+   },
+   {
+    "line": 6,
+    "product": "roller/9",
+    "spec": "(?<!\\d)9\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "ROLLER 9\" W/HANDLE",
+    "qty": 198,
+    "unit": "EA",
+    "unit_price": 172,
+    "amount": 34056
+   },
+   {
+    "line": 7,
+    "product": "thinner/1",
+    "spec": "(?<!\\d)1\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "THINNER NC 1 L",
+    "qty": 5,
+    "unit": "cans",
+    "unit_price": 149,
+    "amount": 745
+   },
+   {
+    "line": 8,
+    "product": "roller/7",
+    "spec": "(?<!\\d)7\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "7in Roller with Handle",
+    "qty": 60,
+    "unit": "EA",
+    "unit_price": 138,
+    "amount": 8280
+   },
+   {
+    "line": 9,
+    "product": "sandpaper/120",
+    "spec": "120",
+    "item_code": null,
+    "description": "Emery Paper, 120 grit",
+    "qty": 68,
+    "unit": "EA",
+    "unit_price": 7.5,
+    "amount": 510
+   },
+   {
+    "line": 10,
+    "product": "putty/20",
+    "spec": "20\\s?kg",
+    "item_code": null,
+    "description": "20kg Acrylic Wall Putty",
+    "qty": 63,
+    "unit": "Bag",
+    "unit_price": 496,
+    "amount": 31248
+   },
+   {
+    "line": 11,
+    "product": "thinner/5",
+    "spec": "(?<!\\d)5\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "THINNER NC 5 L",
+    "qty": 30,
+    "unit": "cans",
+    "unit_price": 711,
+    "amount": 21330
+   },
+   {
+    "line": 12,
+    "product": "primer/metal",
+    "spec": "metal|red\\s?oxide",
+    "item_code": null,
+    "description": "Colorvane Metal Primer 1L",
+    "qty": 6,
+    "unit": "Tin",
+    "unit_price": 272,
+    "amount": 1632
+   }
+  ],
+  "subtotal": 164961,
+  "tax_rate": 18,
+  "tax_amount": 29692.98,
+  "total": 194653.98
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 12
+  },
+  {
+   "order": 2,
+   "delivery_note": 4,
+   "invoice": 6
+  },
+  {
+   "order": 3,
+   "delivery_note": 8,
+   "invoice": 9
+  },
+  {
+   "order": 4,
+   "delivery_note": 3,
+   "invoice": 8
+  },
+  {
+   "order": 5,
+   "delivery_note": 12,
+   "invoice": 3
+  },
+  {
+   "order": 6,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 7,
+   "delivery_note": 11,
+   "invoice": 1
+  },
+  {
+   "order": 8,
+   "delivery_note": 10,
+   "invoice": 4
+  },
+  {
+   "order": 9,
+   "delivery_note": 6,
+   "invoice": 7
+  },
+  {
+   "order": 10,
+   "delivery_note": 5,
+   "invoice": 11
+  },
+  {
+   "order": 11,
+   "delivery_note": 7,
+   "invoice": 5
+  },
+  {
+   "order": 12,
+   "delivery_note": 9,
+   "invoice": 10
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain2"
+ }
+}

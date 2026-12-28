@@ -1,0 +1,184 @@
+{
+ "set_id": "B030",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "IMC/PO/02601",
+  "date": "2026-05-10",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "delivery_date": null,
+  "payment_terms": null,
+  "quote_ref": "QT-9833",
+  "buyer_tax_no": null,
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "bulb/9w",
+    "spec": "(?<!\\d)9\\s?W",
+    "item_code": "IMC-96451",
+    "description": "LED Bulb 9W Cool White B22",
+    "qty": 68,
+    "unit": "Nos",
+    "unit_price": 74,
+    "amount": 5032
+   },
+   {
+    "line": 2,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": "IMC-70869",
+    "description": "Ceiling Fan 900 mm Brown",
+    "qty": 116,
+    "unit": "Nos",
+    "unit_price": 1510,
+    "amount": 175160
+   }
+  ],
+  "subtotal": 180192,
+  "tax_rate": 18,
+  "tax_amount": 32434.56,
+  "total": 212626.56
+ },
+ "delivery_note": {
+  "dn_number": "AE-DC-6701",
+  "date": "2026-05-17",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "po_ref": "IMC/PO/02601",
+  "vehicle_no": null,
+  "supplier_tax_no": "65-XP-807393-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": "AE-28768",
+    "description": "Aerostar Fan 900MM BRN",
+    "qty": 116,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": "AE-54745",
+    "description": "12W LED Lamp B22 CW",
+    "qty": 68,
+    "unit": "Nos"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "AE/26/9901",
+  "date": "2026-05-18",
+  "buyer_name": "Ivellan Medical Centre",
+  "buyer_address": "4 Banyan Circle, Korravale",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "po_ref": "IMC/PO/02601",
+  "dn_ref": null,
+  "due_date": "2026-06-02",
+  "supplier_tax_no": "65-XP-807393-9",
+  "buyer_tax_no": "35-CM-150500-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": "AE-28768",
+    "description": "Aerostar Fan 900MM BRN",
+    "qty": 116,
+    "unit": "pcs",
+    "unit_price": 1510,
+    "amount": 175160
+   },
+   {
+    "line": 2,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": "AE-54745",
+    "description": "12W LED Lamp B22 CW",
+    "qty": 68,
+    "unit": "pcs",
+    "unit_price": 74,
+    "amount": 5032
+   }
+  ],
+  "subtotal": 180192,
+  "tax_rate": 18,
+  "tax_amount": 32434.56,
+  "total": 212626.56
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": null,
+   "invoice": null
+  },
+  {
+   "order": 2,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": null,
+   "delivery_note": 2,
+   "invoice": 2
+  }
+ ],
+ "variant_of": [
+  {
+   "paper": "delivery_note",
+   "line": 2,
+   "order_line": 1
+  },
+  {
+   "paper": "invoice",
+   "line": 2,
+   "order_line": 1
+  }
+ ],
+ "problem_type": "wrong_variant",
+ "problems": [
+  {
+   "type": "wrong_variant",
+   "paper": "delivery_note",
+   "line": 2,
+   "description": "12W LED Lamp B22 CW",
+   "ordered": "LED Bulb 9W Cool White B22",
+   "ordered_product": "bulb/9w",
+   "got_product": "bulb/12w"
+  },
+  {
+   "type": "wrong_variant",
+   "paper": "invoice",
+   "line": 2,
+   "description": "12W LED Lamp B22 CW",
+   "ordered": "LED Bulb 9W Cool White B22",
+   "ordered_product": "bulb/9w",
+   "got_product": "bulb/12w"
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "plain"
+ }
+}

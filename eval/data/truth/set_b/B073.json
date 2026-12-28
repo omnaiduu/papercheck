@@ -1,0 +1,204 @@
+{
+ "set_id": "B073",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "FDC/PO/03531",
+  "date": "2026-08-09",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "delivery_date": "2026-08-20",
+  "payment_terms": "Net 30 days",
+  "quote_ref": "QT-7687",
+  "buyer_tax_no": "24-FN-945561-8",
+  "supplier_tax_no": "32-FV-900887-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "sand/msand",
+    "spec": "m[- ]?sand|manufactured",
+    "item_code": null,
+    "description": "M-Sand for Concrete",
+    "qty": 12,
+    "unit": "ton",
+    "unit_price": 1140,
+    "amount": 13680
+   },
+   {
+    "line": 2,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": null,
+    "description": "River Sand Fine",
+    "qty": 5,
+    "unit": "ton",
+    "unit_price": 2234,
+    "amount": 11170
+   },
+   {
+    "line": 3,
+    "product": "aggregate/20mm",
+    "spec": "20\\s?mm",
+    "item_code": null,
+    "description": "Crushed Stone Aggregate 20 mm",
+    "qty": 6,
+    "unit": "ton",
+    "unit_price": 1438,
+    "amount": 8628
+   },
+   {
+    "line": 4,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "Solid Concrete Block 6 inch",
+    "qty": 6,
+    "unit": "Nos",
+    "unit_price": 43.5,
+    "amount": 261
+   }
+  ],
+  "subtotal": 33739,
+  "tax_rate": 18,
+  "tax_amount": 6073.02,
+  "total": 39812.02
+ },
+ "delivery_note": {
+  "dn_number": "PCS-DC-7631",
+  "date": "2026-08-16",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "po_ref": "FDC/PO/03531",
+  "vehicle_no": "ZT 11 BG 8373",
+  "supplier_tax_no": "32-FV-900887-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "sand/msand",
+    "spec": "m[- ]?sand|manufactured",
+    "item_code": "PCS-40112",
+    "description": "M-Sand for Concrete",
+    "qty": 12,
+    "unit": "ton"
+   },
+   {
+    "line": 2,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": "PCS-65497",
+    "description": "River Sand Fine",
+    "qty": 5,
+    "unit": "ton"
+   },
+   {
+    "line": 3,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": "PCS-43637",
+    "description": "Solid Concrete Block 6 inch",
+    "qty": 3,
+    "unit": "Nos"
+   }
+  ],
+  "signed": true,
+  "remark": "Recd only 3 Nos of S.No 3"
+ },
+ "invoice": {
+  "invoice_number": "PCS/26/10831",
+  "date": "2026-08-19",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "po_ref": "FDC/PO/03531",
+  "dn_ref": "PCS-DC-7631",
+  "due_date": "2026-09-03",
+  "supplier_tax_no": "32-FV-900887-5",
+  "buyer_tax_no": "24-FN-945561-8",
+  "lines": [
+   {
+    "line": 1,
+    "product": "sand/msand",
+    "spec": "m[- ]?sand|manufactured",
+    "item_code": "PCS-40112",
+    "description": "M-Sand for Concrete",
+    "qty": 12,
+    "unit": "ton",
+    "unit_price": 1140,
+    "amount": 13680
+   },
+   {
+    "line": 2,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": "PCS-65497",
+    "description": "River Sand Fine",
+    "qty": 5,
+    "unit": "ton",
+    "unit_price": 2234,
+    "amount": 11170
+   },
+   {
+    "line": 3,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": "PCS-43637",
+    "description": "Solid Concrete Block 6 inch",
+    "qty": 3,
+    "unit": "Nos",
+    "unit_price": 43.5,
+    "amount": 130.5
+   }
+  ],
+  "subtotal": 24980.5,
+  "tax_rate": 18,
+  "tax_amount": 4496.49,
+  "total": 29476.99
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": null,
+   "invoice": null
+  },
+  {
+   "order": 4,
+   "delivery_note": 3,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "similar_items",
+  "price_format",
+  "undelivered_line_not_billed"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain2"
+ }
+}

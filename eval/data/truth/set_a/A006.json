@@ -1,0 +1,160 @@
+{
+ "set_id": "A006",
+ "split": "set_a",
+ "trade": "cleaning",
+ "layouts": {
+  "order": "A2",
+  "delivery_note": "A1",
+  "invoice": "A1"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "CGH/PO/00176",
+  "date": "2026-03-14",
+  "buyer_name": "Calderoy Guest Houses",
+  "buyer_address": "44 Lake Bund Road, Pinnacove",
+  "supplier_name": "Mistral Janitorial Goods",
+  "supplier_address": "64 North Parade, Delmaran",
+  "delivery_date": "2026-03-25",
+  "payment_terms": null,
+  "quote_ref": "QT-1042",
+  "buyer_tax_no": "27-PQ-337312-8",
+  "supplier_tax_no": "18-CL-245896-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "handwash/5",
+    "spec": "(?<!\\d)5\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "Liquid Handwash 5 L",
+    "qty": 28,
+    "unit": "can",
+    "unit_price": 439,
+    "amount": 12292
+   },
+   {
+    "line": 2,
+    "product": "tissue/mfold",
+    "spec": "m[- ]?fold",
+    "item_code": null,
+    "description": "M-Fold Hand Towels (150 pcs)",
+    "qty": 25,
+    "unit": "pkt",
+    "unit_price": 79.5,
+    "amount": 1987.5
+   }
+  ],
+  "subtotal": 14279.5,
+  "tax_rate": 12,
+  "tax_amount": 1713.54,
+  "total": 15993.04
+ },
+ "delivery_note": {
+  "dn_number": "MJG-DC-4276",
+  "date": "2026-03-26",
+  "buyer_name": "Calderoy Guest Houses",
+  "buyer_address": "44 Lake Bund Road, Pinnacove",
+  "supplier_name": "Mistral Janitorial Goods",
+  "supplier_address": "64 North Parade, Delmaran",
+  "po_ref": "CGH/PO/00176",
+  "vehicle_no": null,
+  "supplier_tax_no": "18-CL-245896-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "handwash/5",
+    "spec": "(?<!\\d)5\\s?(L\\b|Ltr)",
+    "item_code": "MJG-34697",
+    "description": "Brisk Handwash 5L",
+    "qty": 28,
+    "unit": "can"
+   },
+   {
+    "line": 2,
+    "product": "tissue/mfold",
+    "spec": "m[- ]?fold",
+    "item_code": "MJG-77385",
+    "description": "TOWEL M-FOLD PK150",
+    "qty": 10,
+    "unit": "Pkt"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "MJG/26/7476",
+  "date": "2026-03-29",
+  "buyer_name": "Calderoy Guest Houses",
+  "buyer_address": "44 Lake Bund Road, Pinnacove",
+  "supplier_name": "Mistral Janitorial Goods",
+  "supplier_address": "64 North Parade, Delmaran",
+  "po_ref": null,
+  "dn_ref": null,
+  "due_date": null,
+  "supplier_tax_no": "18-CL-245896-1",
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "handwash/5",
+    "spec": "(?<!\\d)5\\s?(L\\b|Ltr)",
+    "item_code": "MJG-34697",
+    "description": "Hand Wash Liquid - 5Ltr",
+    "qty": 28,
+    "unit": "Can",
+    "unit_price": 488,
+    "amount": 13664
+   },
+   {
+    "line": 2,
+    "product": "tissue/mfold",
+    "spec": "m[- ]?fold",
+    "item_code": "MJG-77385",
+    "description": "Hand Towel M Fold 150s",
+    "qty": 10,
+    "unit": "pkt",
+    "unit_price": 79.5,
+    "amount": 795
+   }
+  ],
+  "subtotal": 14459,
+  "tax_rate": 12,
+  "tax_amount": 1735.08,
+  "total": 16194.08
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "price_raised",
+ "problems": [
+  {
+   "type": "price_raised",
+   "line": 1,
+   "description": "Hand Wash Liquid - 5Ltr",
+   "billed_qty": 28,
+   "billed_price": 488,
+   "ordered_qty": 28,
+   "ordered_price": 439,
+   "delivered_qty": 28
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "short_delivery_billed_correctly"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "comma2"
+ }
+}

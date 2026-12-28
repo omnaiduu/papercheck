@@ -1,0 +1,279 @@
+{
+ "set_id": "B049",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "TC/PO/03067",
+  "date": "2026-10-31",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "delivery_date": null,
+  "payment_terms": "Net 30 days",
+  "quote_ref": null,
+  "buyer_tax_no": null,
+  "supplier_tax_no": "32-FV-900887-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": null,
+    "description": "OPC 53 Grade Cement 50 kg",
+    "qty": 150,
+    "unit": "bag",
+    "unit_price": 407,
+    "amount": 61050
+   },
+   {
+    "line": 2,
+    "product": "cement/opc43",
+    "spec": "43",
+    "item_code": null,
+    "description": "OPC 43 Grade Cement 50 kg",
+    "qty": 25,
+    "unit": "bag",
+    "unit_price": 358,
+    "amount": 8950
+   },
+   {
+    "line": 3,
+    "product": "floortile/600x600",
+    "spec": "600\\s?[xX]\\s?600",
+    "item_code": null,
+    "description": "Vitrified Floor Tile 600x600 Ivory",
+    "qty": 32,
+    "unit": "box",
+    "unit_price": 811,
+    "amount": 25952
+   },
+   {
+    "line": 4,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": null,
+    "description": "Red Clay Brick 230x110x75",
+    "qty": 184,
+    "unit": "Nos",
+    "unit_price": 10,
+    "amount": 1840
+   },
+   {
+    "line": 5,
+    "product": "sand/msand",
+    "spec": "m[- ]?sand|manufactured",
+    "item_code": null,
+    "description": "M-Sand for Concrete",
+    "qty": 21,
+    "unit": "ton",
+    "unit_price": 1046,
+    "amount": 21966
+   }
+  ],
+  "subtotal": 119758,
+  "tax_rate": 18,
+  "tax_amount": 21556.44,
+  "total": 141314.44
+ },
+ "delivery_note": {
+  "dn_number": "PCS-DC-7167",
+  "date": "2026-11-12",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "po_ref": "TC/PO/03067",
+  "vehicle_no": "ZT 06 GD 9158",
+  "supplier_tax_no": "32-FV-900887-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": "PCS-76072",
+    "description": "OPC 53 Grade Cement 50 kg",
+    "qty": 150,
+    "unit": "bag"
+   },
+   {
+    "line": 2,
+    "product": "cement/opc43",
+    "spec": "43",
+    "item_code": "PCS-72942",
+    "description": "OPC 43 Grade Cement 50 kg",
+    "qty": 25,
+    "unit": "bag"
+   },
+   {
+    "line": 3,
+    "product": "floortile/600x600",
+    "spec": "600\\s?[xX]\\s?600",
+    "item_code": "PCS-89706",
+    "description": "Vitrified Floor Tile 600x600 Ivory",
+    "qty": 32,
+    "unit": "box"
+   },
+   {
+    "line": 4,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": "PCS-95687",
+    "description": "Red Clay Brick 230x110x75",
+    "qty": 184,
+    "unit": "Nos"
+   },
+   {
+    "line": 5,
+    "product": "sand/msand",
+    "spec": "m[- ]?sand|manufactured",
+    "item_code": "PCS-40112",
+    "description": "M-Sand for Concrete",
+    "qty": 21,
+    "unit": "ton"
+   }
+  ],
+  "signed": false,
+  "remark": "Label smudged on 1 pack, accepted"
+ },
+ "invoice": {
+  "invoice_number": "PCS/26/10367",
+  "date": "2026-11-12",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "po_ref": "TC/PO/03067",
+  "dn_ref": null,
+  "due_date": null,
+  "supplier_tax_no": "32-FV-900887-5",
+  "buyer_tax_no": "58-GT-418507-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": "PCS-76072",
+    "description": "OPC 53 Grade Cement 50 kg",
+    "qty": 150,
+    "unit": "bag",
+    "unit_price": 407,
+    "amount": 61050
+   },
+   {
+    "line": 2,
+    "product": "cement/opc43",
+    "spec": "43",
+    "item_code": "PCS-72942",
+    "description": "OPC 43 Grade Cement 50 kg",
+    "qty": 25,
+    "unit": "bag",
+    "unit_price": 358,
+    "amount": 8950
+   },
+   {
+    "line": 3,
+    "product": "floortile/600x600",
+    "spec": "600\\s?[xX]\\s?600",
+    "item_code": "PCS-89706",
+    "description": "Vitrified Floor Tile 600x600 Ivory",
+    "qty": 32,
+    "unit": "box",
+    "unit_price": 811,
+    "amount": 25952
+   },
+   {
+    "line": 4,
+    "product": "brick/fly",
+    "spec": "fly\\s?-?ash",
+    "item_code": "PCS-34347",
+    "description": "Fly Ash Brick 230x110x75",
+    "qty": 184,
+    "unit": "Nos",
+    "unit_price": 10,
+    "amount": 1840
+   },
+   {
+    "line": 5,
+    "product": "sand/msand",
+    "spec": "m[- ]?sand|manufactured",
+    "item_code": "PCS-40112",
+    "description": "M-Sand for Concrete",
+    "qty": 21,
+    "unit": "ton",
+    "unit_price": 1046,
+    "amount": 21966
+   }
+  ],
+  "subtotal": 119758,
+  "tax_rate": 18,
+  "tax_amount": 21556.44,
+  "total": 141314.44
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": null
+  },
+  {
+   "order": 5,
+   "delivery_note": 5,
+   "invoice": 5
+  },
+  {
+   "order": null,
+   "delivery_note": null,
+   "invoice": 4
+  }
+ ],
+ "variant_of": [
+  {
+   "paper": "invoice",
+   "line": 4,
+   "order_line": 4
+  }
+ ],
+ "problem_type": "wrong_variant",
+ "problems": [
+  {
+   "type": "wrong_variant",
+   "paper": "invoice",
+   "line": 4,
+   "description": "Fly Ash Brick 230x110x75",
+   "ordered": "Red Clay Brick 230x110x75",
+   "ordered_product": "brick/clay",
+   "got_product": "brick/fly"
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "plain"
+ }
+}

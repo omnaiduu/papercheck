@@ -1,0 +1,363 @@
+{
+ "set_id": "B041",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "BRT/PO/02897",
+  "date": "2026-09-24",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "delivery_date": "2026-09-30",
+  "payment_terms": "30 days from bill date",
+  "quote_ref": "QT-2043",
+  "buyer_tax_no": null,
+  "supplier_tax_no": "10-RT-778566-7",
+  "lines": [
+   {
+    "line": 1,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": null,
+    "description": "OPC 53 Grade Cement 50 kg",
+    "qty": 285,
+    "unit": "bag",
+    "unit_price": 438,
+    "amount": 124830
+   },
+   {
+    "line": 2,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": null,
+    "description": "Commercial Plywood 8x4 ft 18 mm",
+    "qty": 50,
+    "unit": "Nos",
+    "unit_price": 2297,
+    "amount": 114850
+   },
+   {
+    "line": 3,
+    "product": "tileadh/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "Tile Adhesive White 20 kg",
+    "qty": 70,
+    "unit": "bag",
+    "unit_price": 547,
+    "amount": 38290
+   },
+   {
+    "line": 4,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "TMT Steel Bar Fe500 12 mm x 12 m",
+    "qty": 134,
+    "unit": "Nos",
+    "unit_price": 669,
+    "amount": 89646
+   },
+   {
+    "line": 5,
+    "product": "sand/msand",
+    "spec": "m[- ]?sand|manufactured",
+    "item_code": null,
+    "description": "M-Sand for Concrete",
+    "qty": 9,
+    "unit": "ton",
+    "unit_price": 1132,
+    "amount": 10188
+   },
+   {
+    "line": 6,
+    "product": "aggregate/40mm",
+    "spec": "40\\s?mm",
+    "item_code": null,
+    "description": "Crushed Stone Aggregate 40 mm",
+    "qty": 11,
+    "unit": "ton",
+    "unit_price": 1276,
+    "amount": 14036
+   },
+   {
+    "line": 7,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "Solid Concrete Block 6 inch",
+    "qty": 54,
+    "unit": "Nos",
+    "unit_price": 48.5,
+    "amount": 2619
+   }
+  ],
+  "subtotal": 394459,
+  "tax_rate": 18,
+  "tax_amount": 71002.62,
+  "total": 465461.62
+ },
+ "delivery_note": {
+  "dn_number": "DMC-DC-6997",
+  "date": "2026-10-04",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "po_ref": "BRT/PO/02897",
+  "vehicle_no": "ZT 04 JC 5346",
+  "supplier_tax_no": "10-RT-778566-7",
+  "lines": [
+   {
+    "line": 1,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": "DMC-34118",
+    "description": "Red Clay Brick 230x110x75",
+    "qty": 134,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": "DMC-23253",
+    "description": "OPC 53 Grade Cement 50 kg",
+    "qty": 285,
+    "unit": "bag"
+   },
+   {
+    "line": 3,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": "DMC-28574",
+    "description": "Commercial Plywood 8x4 ft 18 mm",
+    "qty": 50,
+    "unit": "Nos"
+   },
+   {
+    "line": 4,
+    "product": "tileadh/white",
+    "spec": "white|wht",
+    "item_code": "DMC-39931",
+    "description": "Tile Adhesive White 20 kg",
+    "qty": 70,
+    "unit": "bag"
+   },
+   {
+    "line": 5,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "DMC-40216",
+    "description": "TMT Steel Bar Fe500 12 mm x 12 m",
+    "qty": 134,
+    "unit": "Nos"
+   },
+   {
+    "line": 6,
+    "product": "sand/msand",
+    "spec": "m[- ]?sand|manufactured",
+    "item_code": "DMC-25177",
+    "description": "M-Sand for Concrete",
+    "qty": 9,
+    "unit": "ton"
+   },
+   {
+    "line": 7,
+    "product": "aggregate/40mm",
+    "spec": "40\\s?mm",
+    "item_code": "DMC-64925",
+    "description": "Crushed Stone Aggregate 40 mm",
+    "qty": 11,
+    "unit": "ton"
+   },
+   {
+    "line": 8,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": "DMC-47188",
+    "description": "Solid Concrete Block 6 inch",
+    "qty": 54,
+    "unit": "Nos"
+   }
+  ],
+  "signed": false,
+  "remark": "One box corner crushed, contents fine"
+ },
+ "invoice": {
+  "invoice_number": "DMC/26/10197",
+  "date": "2026-10-05",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "po_ref": "BRT/PO/02897",
+  "dn_ref": "DMC-DC-6997",
+  "due_date": null,
+  "supplier_tax_no": "10-RT-778566-7",
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": "DMC-23253",
+    "description": "OPC 53 Grade Cement 50 kg",
+    "qty": 285,
+    "unit": "bag",
+    "unit_price": 438,
+    "amount": 124830
+   },
+   {
+    "line": 2,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": "DMC-28574",
+    "description": "Commercial Plywood 8x4 ft 18 mm",
+    "qty": 50,
+    "unit": "Nos",
+    "unit_price": 2297,
+    "amount": 114850
+   },
+   {
+    "line": 3,
+    "product": "tileadh/white",
+    "spec": "white|wht",
+    "item_code": "DMC-39931",
+    "description": "Tile Adhesive White 20 kg",
+    "qty": 70,
+    "unit": "bag",
+    "unit_price": 547,
+    "amount": 38290
+   },
+   {
+    "line": 4,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "DMC-40216",
+    "description": "TMT Steel Bar Fe500 12 mm x 12 m",
+    "qty": 134,
+    "unit": "Nos",
+    "unit_price": 669,
+    "amount": 89646
+   },
+   {
+    "line": 5,
+    "product": "sand/msand",
+    "spec": "m[- ]?sand|manufactured",
+    "item_code": "DMC-25177",
+    "description": "M-Sand for Concrete",
+    "qty": 9,
+    "unit": "ton",
+    "unit_price": 1132,
+    "amount": 10188
+   },
+   {
+    "line": 6,
+    "product": "aggregate/40mm",
+    "spec": "40\\s?mm",
+    "item_code": "DMC-64925",
+    "description": "Crushed Stone Aggregate 40 mm",
+    "qty": 11,
+    "unit": "ton",
+    "unit_price": 1276,
+    "amount": 14036
+   },
+   {
+    "line": 7,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": "DMC-47188",
+    "description": "Solid Concrete Block 6 inch",
+    "qty": 54,
+    "unit": "Nos",
+    "unit_price": 48.5,
+    "amount": 2619
+   },
+   {
+    "line": 8,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": "DMC-34118",
+    "description": "Red Clay Brick 230x110x75",
+    "qty": 134,
+    "unit": "Nos",
+    "unit_price": 9.5,
+    "amount": 1273
+   }
+  ],
+  "subtotal": 395732,
+  "tax_rate": 18,
+  "tax_amount": 71231.76,
+  "total": 466963.76
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 2,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 3,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 4,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 5,
+   "invoice": 4
+  },
+  {
+   "order": 5,
+   "delivery_note": 6,
+   "invoice": 5
+  },
+  {
+   "order": 6,
+   "delivery_note": 7,
+   "invoice": 6
+  },
+  {
+   "order": 7,
+   "delivery_note": 8,
+   "invoice": 7
+  },
+  {
+   "order": null,
+   "delivery_note": 1,
+   "invoice": 8
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_not_ordered",
+ "problems": [
+  {
+   "type": "billed_not_ordered",
+   "line": 8,
+   "description": "Red Clay Brick 230x110x75",
+   "billed_qty": 134,
+   "billed_price": 9.5,
+   "ordered_qty": null,
+   "ordered_price": null,
+   "delivered_qty": 134
+  }
+ ],
+ "verdict": "problem",
+ "tags": [],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain"
+ }
+}

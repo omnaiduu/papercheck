@@ -1,0 +1,522 @@
+{
+ "set_id": "B029",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "MLC/PO/02568",
+  "date": "2026-06-27",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "delivery_date": null,
+  "payment_terms": null,
+  "quote_ref": "QT-2525",
+  "buyer_tax_no": "34-RC-379532-6",
+  "supplier_tax_no": "32-FV-900887-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": null,
+    "description": "Red Clay Brick 230x110x75",
+    "qty": 78,
+    "unit": "Nos",
+    "unit_price": 9,
+    "amount": 702
+   },
+   {
+    "line": 2,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "Commercial Plywood 8x4 ft 12 mm",
+    "qty": 98,
+    "unit": "Nos",
+    "unit_price": 1463,
+    "amount": 143374
+   },
+   {
+    "line": 3,
+    "product": "floortile/800x800",
+    "spec": "800\\s?[xX]\\s?800",
+    "item_code": null,
+    "description": "Vitrified Floor Tile 800x800 Ivory",
+    "qty": 15,
+    "unit": "box",
+    "unit_price": 1187,
+    "amount": 17805
+   },
+   {
+    "line": 4,
+    "product": "cement/opc43",
+    "spec": "43",
+    "item_code": null,
+    "description": "OPC 43 Grade Cement 50 kg",
+    "qty": 195,
+    "unit": "bag",
+    "unit_price": 391,
+    "amount": 76245
+   },
+   {
+    "line": 5,
+    "product": "tileadh/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "Tile Adhesive White 20 kg",
+    "qty": 120,
+    "unit": "bag",
+    "unit_price": 594,
+    "amount": 71280
+   },
+   {
+    "line": 6,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": null,
+    "description": "River Sand Fine",
+    "qty": 11,
+    "unit": "ton",
+    "unit_price": 2430,
+    "amount": 26730
+   },
+   {
+    "line": 7,
+    "product": "bindwire/18g",
+    "spec": "18\\s?(g|swg|gauge)",
+    "item_code": null,
+    "description": "MS Binding Wire 18 Gauge",
+    "qty": 80,
+    "unit": "kg",
+    "unit_price": 78,
+    "amount": 6240
+   },
+   {
+    "line": 8,
+    "product": "tmt/10mm",
+    "spec": "10\\s?mm",
+    "item_code": null,
+    "description": "TMT Steel Bar Fe500 10 mm x 12 m",
+    "qty": 162,
+    "unit": "Nos",
+    "unit_price": 493,
+    "amount": 79866
+   },
+   {
+    "line": 9,
+    "product": "block/4in",
+    "spec": "\\b4\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "Solid Concrete Block 4 inch",
+    "qty": 74,
+    "unit": "Nos",
+    "unit_price": 35.5,
+    "amount": 2627
+   },
+   {
+    "line": 10,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": null,
+    "description": "Tile Adhesive Grey 20 kg",
+    "qty": 155,
+    "unit": "bag",
+    "unit_price": 411,
+    "amount": 63705
+   },
+   {
+    "line": 11,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": null,
+    "description": "Commercial Plywood 8x4 ft 18 mm",
+    "qty": 68,
+    "unit": "Nos",
+    "unit_price": 2192,
+    "amount": 149056
+   },
+   {
+    "line": 12,
+    "product": "aggregate/40mm",
+    "spec": "40\\s?mm",
+    "item_code": null,
+    "description": "Crushed Stone Aggregate 40 mm",
+    "qty": 21,
+    "unit": "ton",
+    "unit_price": 1215,
+    "amount": 25515
+   }
+  ],
+  "subtotal": 663145,
+  "tax_rate": 18,
+  "tax_amount": 119366.1,
+  "total": 782511.1
+ },
+ "delivery_note": {
+  "dn_number": "PCS-DC-6668",
+  "date": "2026-07-01",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "po_ref": "MLC/PO/02568",
+  "vehicle_no": "ZT 17 PA 9232",
+  "supplier_tax_no": "32-FV-900887-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": null,
+    "description": "Brick, Clay Red 230 x 110 x 75",
+    "qty": 78,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "12mm Plywood Sheet 8'x4' Commercial",
+    "qty": 98,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "floortile/800x800",
+    "spec": "800\\s?[xX]\\s?800",
+    "item_code": null,
+    "description": "Ivory Vit. Tile 800 x 800",
+    "qty": 15,
+    "unit": "Box"
+   },
+   {
+    "line": 4,
+    "product": "cement/opc43",
+    "spec": "43",
+    "item_code": null,
+    "description": "Cement OPC 43 Gr - 50kg bag",
+    "qty": 195,
+    "unit": "bag"
+   },
+   {
+    "line": 5,
+    "product": "tileadh/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "Fixmor Tile Adhv. 20KG WHITE",
+    "qty": 120,
+    "unit": "bag"
+   },
+   {
+    "line": 6,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": null,
+    "description": "SAND RIVER FINE",
+    "qty": 11,
+    "unit": "tonne"
+   },
+   {
+    "line": 7,
+    "product": "bindwire/18g",
+    "spec": "18\\s?(g|swg|gauge)",
+    "item_code": null,
+    "description": "Binding Wire (MS) 18 SWG",
+    "qty": 80,
+    "unit": "kgs"
+   },
+   {
+    "line": 8,
+    "product": "tmt/10mm",
+    "spec": "10\\s?mm",
+    "item_code": null,
+    "description": "Rebar TMT 10 mm Fe-500, 12 m len",
+    "qty": 162,
+    "unit": "Nos"
+   },
+   {
+    "line": 9,
+    "product": "block/4in",
+    "spec": "\\b4\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "CONC. BLOCK SOLID 4 INCH",
+    "qty": 74,
+    "unit": "Nos"
+   },
+   {
+    "line": 10,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": null,
+    "description": "Grey Tile Fixing Adhesive (20Kg)",
+    "qty": 155,
+    "unit": "bag"
+   },
+   {
+    "line": 11,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": null,
+    "description": "Ply Comm. 8 x 4 x 18MM",
+    "qty": 59,
+    "unit": "Nos"
+   },
+   {
+    "line": 12,
+    "product": "aggregate/40mm",
+    "spec": "40\\s?mm",
+    "item_code": null,
+    "description": "Stone Chips 40 MM",
+    "qty": 21,
+    "unit": "tonne"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "PCS/26/9868",
+  "date": "2026-07-01",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "po_ref": "MLC/PO/02568",
+  "dn_ref": null,
+  "due_date": "2026-07-31",
+  "supplier_tax_no": "32-FV-900887-5",
+  "buyer_tax_no": "34-RC-379532-6",
+  "lines": [
+   {
+    "line": 1,
+    "product": "brick/clay",
+    "spec": "clay",
+    "item_code": null,
+    "description": "Brick, Clay Red 230 x 110 x 75",
+    "qty": 78,
+    "unit": "No.",
+    "unit_price": 9,
+    "amount": 702
+   },
+   {
+    "line": 2,
+    "product": "plywood/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "12mm Plywood Sheet 8'x4' Commercial",
+    "qty": 98,
+    "unit": "No.",
+    "unit_price": 1575,
+    "amount": 154350
+   },
+   {
+    "line": 3,
+    "product": "floortile/800x800",
+    "spec": "800\\s?[xX]\\s?800",
+    "item_code": null,
+    "description": "Ivory Vit. Tile 800 x 800",
+    "qty": 15,
+    "unit": "Box",
+    "unit_price": 1187,
+    "amount": 17805
+   },
+   {
+    "line": 4,
+    "product": "cement/opc43",
+    "spec": "43",
+    "item_code": null,
+    "description": "Cement OPC 43 Gr - 50kg bag",
+    "qty": 195,
+    "unit": "bags",
+    "unit_price": 391,
+    "amount": 76245
+   },
+   {
+    "line": 5,
+    "product": "tileadh/white",
+    "spec": "white|wht",
+    "item_code": null,
+    "description": "White Tile Fixing Adhesive (20Kg)",
+    "qty": 120,
+    "unit": "bags",
+    "unit_price": 594,
+    "amount": 71280
+   },
+   {
+    "line": 6,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": null,
+    "description": "Fine Sand - River",
+    "qty": 11,
+    "unit": "tonne",
+    "unit_price": 2430,
+    "amount": 26730
+   },
+   {
+    "line": 7,
+    "product": "bindwire/18g",
+    "spec": "18\\s?(g|swg|gauge)",
+    "item_code": null,
+    "description": "Binding Wire (MS) 18 SWG",
+    "qty": 80,
+    "unit": "kg",
+    "unit_price": 78,
+    "amount": 6240
+   },
+   {
+    "line": 8,
+    "product": "tmt/10mm",
+    "spec": "10\\s?mm",
+    "item_code": null,
+    "description": "Rebar TMT 10 mm Fe-500, 12 m len",
+    "qty": 162,
+    "unit": "No.",
+    "unit_price": 493,
+    "amount": 79866
+   },
+   {
+    "line": 9,
+    "product": "block/4in",
+    "spec": "\\b4\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "CONC. BLOCK SOLID 4 INCH",
+    "qty": 74,
+    "unit": "No.",
+    "unit_price": 35.5,
+    "amount": 2627
+   },
+   {
+    "line": 10,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": null,
+    "description": "Grey Tile Fixing Adhesive (20Kg)",
+    "qty": 155,
+    "unit": "bags",
+    "unit_price": 411,
+    "amount": 63705
+   },
+   {
+    "line": 11,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": null,
+    "description": "18mm Plywood Sheet 8'x4' Commercial",
+    "qty": 59,
+    "unit": "No.",
+    "unit_price": 2192,
+    "amount": 129328
+   },
+   {
+    "line": 12,
+    "product": "aggregate/40mm",
+    "spec": "40\\s?mm",
+    "item_code": null,
+    "description": "Stone Chips 40 MM",
+    "qty": 21,
+    "unit": "tonne",
+    "unit_price": 1215,
+    "amount": 25515
+   }
+  ],
+  "subtotal": 654393,
+  "tax_rate": 18,
+  "tax_amount": 117790.74,
+  "total": 772183.74
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": 5,
+   "delivery_note": 5,
+   "invoice": 5
+  },
+  {
+   "order": 6,
+   "delivery_note": 6,
+   "invoice": 6
+  },
+  {
+   "order": 7,
+   "delivery_note": 7,
+   "invoice": 7
+  },
+  {
+   "order": 8,
+   "delivery_note": 8,
+   "invoice": 8
+  },
+  {
+   "order": 9,
+   "delivery_note": 9,
+   "invoice": 9
+  },
+  {
+   "order": 10,
+   "delivery_note": 10,
+   "invoice": 10
+  },
+  {
+   "order": 11,
+   "delivery_note": 11,
+   "invoice": 11
+  },
+  {
+   "order": 12,
+   "delivery_note": 12,
+   "invoice": 12
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "price_raised",
+ "problems": [
+  {
+   "type": "price_raised",
+   "line": 2,
+   "description": "12mm Plywood Sheet 8'x4' Commercial",
+   "billed_qty": 98,
+   "billed_price": 1575,
+   "ordered_qty": 98,
+   "ordered_price": 1463,
+   "delivered_qty": 98
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "similar_items",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain2"
+ }
+}

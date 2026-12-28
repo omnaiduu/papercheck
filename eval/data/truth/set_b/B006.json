@@ -1,0 +1,275 @@
+{
+ "set_id": "B006",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "TC/PO/02099",
+  "date": "2026-01-20",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "delivery_date": "2026-01-26",
+  "payment_terms": "30 days from bill date",
+  "quote_ref": "QT-3972",
+  "buyer_tax_no": "58-GT-418507-1",
+  "supplier_tax_no": "11-NH-402054-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": "TC-25785",
+    "description": "Ceiling Fan 900 mm Brown",
+    "qty": 140,
+    "unit": "Nos",
+    "unit_price": 1374,
+    "amount": 192360
+   },
+   {
+    "line": 2,
+    "product": "batten/2ft",
+    "spec": "\\b2\\s?(ft|feet|')",
+    "item_code": "TC-96782",
+    "description": "LED Batten 2 ft Cool White",
+    "qty": 100,
+    "unit": "Nos",
+    "unit_price": 220,
+    "amount": 22000
+   },
+   {
+    "line": 3,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "TC-55298",
+    "description": "MCB SP 32A C-Curve",
+    "qty": 78,
+    "unit": "Nos",
+    "unit_price": 194,
+    "amount": 15132
+   },
+   {
+    "line": 4,
+    "product": "wire/2.5",
+    "spec": "2\\.5",
+    "item_code": "TC-11211",
+    "description": "FR PVC Copper Wire 2.5 sq mm (90 m)",
+    "qty": 11,
+    "unit": "coil",
+    "unit_price": 2366,
+    "amount": 26026
+   },
+   {
+    "line": 5,
+    "product": "bulb/9w",
+    "spec": "(?<!\\d)9\\s?W",
+    "item_code": "TC-46699",
+    "description": "LED Bulb 9W Cool White B22",
+    "qty": 50,
+    "unit": "Nos",
+    "unit_price": 77,
+    "amount": 3850
+   },
+   {
+    "line": 6,
+    "product": "conduit/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "TC-32393",
+    "description": "PVC Conduit Pipe 20 mm Medium (3 m)",
+    "qty": 106,
+    "unit": "Nos",
+    "unit_price": 65,
+    "amount": 6890
+   }
+  ],
+  "subtotal": 266258,
+  "tax_rate": 18,
+  "tax_amount": 47926.44,
+  "total": 314184.44
+ },
+ "delivery_note": {
+  "dn_number": "LPS-DC-6199",
+  "date": "2026-01-25",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "po_ref": "TC/PO/02099",
+  "vehicle_no": "ZT 25 AL 3736",
+  "supplier_tax_no": "11-NH-402054-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "conduit/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "LPS-39421",
+    "description": "PVC Conduit Pipe 20 mm Medium (3 m)",
+    "qty": 106,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "wire/2.5",
+    "spec": "2\\.5",
+    "item_code": "LPS-20478",
+    "description": "FR PVC Copper Wire 2.5 sq mm (90 m)",
+    "qty": 11,
+    "unit": "coil"
+   },
+   {
+    "line": 3,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": "LPS-96221",
+    "description": "Ceiling Fan 900 mm Brown",
+    "qty": 140,
+    "unit": "Nos"
+   },
+   {
+    "line": 4,
+    "product": "bulb/9w",
+    "spec": "(?<!\\d)9\\s?W",
+    "item_code": "LPS-86592",
+    "description": "LED Bulb 9W Cool White B22",
+    "qty": 50,
+    "unit": "Nos"
+   },
+   {
+    "line": 5,
+    "product": "batten/2ft",
+    "spec": "\\b2\\s?(ft|feet|')",
+    "item_code": "LPS-67342",
+    "description": "LED Batten 2 ft Cool White",
+    "qty": 100,
+    "unit": "Nos"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "LPS/26/9399",
+  "date": "2026-01-29",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "po_ref": "TC/PO/02099",
+  "dn_ref": "LPS-DC-6199",
+  "due_date": "2026-02-13",
+  "supplier_tax_no": "11-NH-402054-1",
+  "buyer_tax_no": "58-GT-418507-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": "LPS-96221",
+    "description": "Ceiling Fan 900 mm Brown",
+    "qty": 140,
+    "unit": "Nos",
+    "unit_price": 1374,
+    "amount": 192360
+   },
+   {
+    "line": 2,
+    "product": "wire/2.5",
+    "spec": "2\\.5",
+    "item_code": "LPS-20478",
+    "description": "FR PVC Copper Wire 2.5 sq mm (90 m)",
+    "qty": 11,
+    "unit": "coil",
+    "unit_price": 2366,
+    "amount": 26026
+   },
+   {
+    "line": 3,
+    "product": "conduit/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "LPS-39421",
+    "description": "PVC Conduit Pipe 20 mm Medium (3 m)",
+    "qty": 106,
+    "unit": "Nos",
+    "unit_price": 65,
+    "amount": 6890
+   },
+   {
+    "line": 4,
+    "product": "batten/2ft",
+    "spec": "\\b2\\s?(ft|feet|')",
+    "item_code": "LPS-67342",
+    "description": "LED Batten 2 ft Cool White",
+    "qty": 100,
+    "unit": "Nos",
+    "unit_price": 220,
+    "amount": 22000
+   },
+   {
+    "line": 5,
+    "product": "bulb/9w",
+    "spec": "(?<!\\d)9\\s?W",
+    "item_code": "LPS-86592",
+    "description": "LED Bulb 9W Cool White B22",
+    "qty": 50,
+    "unit": "Nos",
+    "unit_price": 77,
+    "amount": 3850
+   }
+  ],
+  "subtotal": 251126,
+  "tax_rate": 18,
+  "tax_amount": 45202.68,
+  "total": 296328.68
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 3,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 5,
+   "invoice": 4
+  },
+  {
+   "order": 3,
+   "delivery_note": null,
+   "invoice": null
+  },
+  {
+   "order": 4,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 5,
+   "delivery_note": 4,
+   "invoice": 5
+  },
+  {
+   "order": 6,
+   "delivery_note": 1,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "reordered",
+  "price_format",
+  "undelivered_line_not_billed"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "comma2"
+ }
+}

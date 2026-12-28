@@ -1,0 +1,293 @@
+{
+ "set_id": "A010",
+ "split": "set_a",
+ "trade": "plumbing",
+ "layouts": {
+  "order": "A2",
+  "delivery_note": "A1",
+  "invoice": "A1"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-TW00266",
+  "date": "2026-01-08",
+  "buyer_name": "Thistlebank Workshops",
+  "buyer_address": "Gate 5, Industrial Strip, Morrowadi",
+  "supplier_name": "Kingfisher Pipe Depot",
+  "supplier_address": "16 Canal Street, Asterhalli",
+  "delivery_date": "2026-01-20",
+  "payment_terms": null,
+  "quote_ref": "QT-1513",
+  "buyer_tax_no": "80-VN-313910-4",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "upvcpipe/threeq",
+    "spec": "3/4\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "UPVC Pipe 3/4 inch x 3 m",
+    "qty": 16,
+    "unit": "Nos",
+    "unit_price": 188,
+    "amount": 3008
+   },
+   {
+    "line": 2,
+    "product": "ptfe/19",
+    "spec": "19\\s?mm",
+    "item_code": null,
+    "description": "PTFE Thread Seal Tape 19 mm",
+    "qty": 85,
+    "unit": "roll",
+    "unit_price": 18.5,
+    "amount": 1572.5
+   },
+   {
+    "line": 3,
+    "product": "valve/15",
+    "spec": "15\\s?mm",
+    "item_code": null,
+    "description": "Brass Ball Valve 15 mm",
+    "qty": 130,
+    "unit": "Nos",
+    "unit_price": 151,
+    "amount": 19630
+   },
+   {
+    "line": 4,
+    "product": "tank/1000",
+    "spec": "1000\\s?(L|lit)",
+    "item_code": null,
+    "description": "Water Tank 1000 L Triple Layer",
+    "qty": 30,
+    "unit": "Nos",
+    "unit_price": 6039,
+    "amount": 181170
+   },
+   {
+    "line": 5,
+    "product": "solvent/250",
+    "spec": "250\\s?ml",
+    "item_code": null,
+    "description": "Solvent Cement 250 ml",
+    "qty": 8,
+    "unit": "tin",
+    "unit_price": 137,
+    "amount": 1096
+   },
+   {
+    "line": 6,
+    "product": "elbow/90",
+    "spec": "90\\s?(deg|\u00b0)",
+    "item_code": null,
+    "description": "CPVC Elbow 25 mm 90 deg",
+    "qty": 112,
+    "unit": "Nos",
+    "unit_price": 22,
+    "amount": 2464
+   }
+  ],
+  "subtotal": 208940.5,
+  "tax_rate": 18,
+  "tax_amount": 37609.29,
+  "total": 246549.79
+ },
+ "delivery_note": {
+  "dn_number": "KPD-DC-4366",
+  "date": "2026-01-17",
+  "buyer_name": "Thistlebank Workshops",
+  "buyer_address": "Gate 5, Industrial Strip, Morrowadi",
+  "supplier_name": "Kingfisher Pipe Depot",
+  "supplier_address": "16 Canal Street, Asterhalli",
+  "po_ref": "PO-TW00266",
+  "vehicle_no": "ZT 12 RE 9128",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "upvcpipe/threeq",
+    "spec": "3/4\\s?(in|inch|\")",
+    "item_code": "KPD-42981",
+    "description": "3/4in UPVC Water Pipe 3m",
+    "qty": 16,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "ptfe/19",
+    "spec": "19\\s?mm",
+    "item_code": "KPD-56354",
+    "description": "19mm Teflon Tape",
+    "qty": 85,
+    "unit": "rolls"
+   },
+   {
+    "line": 3,
+    "product": "valve/15",
+    "spec": "15\\s?mm",
+    "item_code": "KPD-64454",
+    "description": "VALVE BALL BRASS 15MM",
+    "qty": 130,
+    "unit": "Nos"
+   },
+   {
+    "line": 4,
+    "product": "tank/1000",
+    "spec": "1000\\s?(L|lit)",
+    "item_code": "KPD-79153",
+    "description": "1000 Litre Tank, 3-layer",
+    "qty": 30,
+    "unit": "Nos"
+   },
+   {
+    "line": 5,
+    "product": "solvent/250",
+    "spec": "250\\s?ml",
+    "item_code": "KPD-71177",
+    "description": "250ml Pipe Solvent",
+    "qty": 8,
+    "unit": "tins"
+   },
+   {
+    "line": 6,
+    "product": "elbow/90",
+    "spec": "90\\s?(deg|\u00b0)",
+    "item_code": "KPD-77148",
+    "description": "ELBOW CPVC 90\u00b0 25MM",
+    "qty": 112,
+    "unit": "Nos"
+   }
+  ],
+  "signed": false,
+  "remark": "1 carton dented, goods OK"
+ },
+ "invoice": {
+  "invoice_number": "KPD/26/7566",
+  "date": "2026-01-18",
+  "buyer_name": "Thistlebank Workshops",
+  "buyer_address": "Gate 5, Industrial Strip, Morrowadi",
+  "supplier_name": "Kingfisher Pipe Depot",
+  "supplier_address": "16 Canal Street, Asterhalli",
+  "po_ref": null,
+  "dn_ref": "KPD-DC-4366",
+  "due_date": "2026-02-17",
+  "supplier_tax_no": "81-RH-951580-4",
+  "buyer_tax_no": "80-VN-313910-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "upvcpipe/threeq",
+    "spec": "3/4\\s?(in|inch|\")",
+    "item_code": "KPD-42981",
+    "description": "Aquaduct UPVC 3/4\" (3 MTR)",
+    "qty": 16,
+    "unit": "pcs",
+    "unit_price": 188,
+    "amount": 3008
+   },
+   {
+    "line": 2,
+    "product": "ptfe/19",
+    "spec": "19\\s?mm",
+    "item_code": "KPD-56354",
+    "description": "19mm Teflon Tape",
+    "qty": 85,
+    "unit": "roll",
+    "unit_price": 18.5,
+    "amount": 1572.5
+   },
+   {
+    "line": 3,
+    "product": "valve/15",
+    "spec": "15\\s?mm",
+    "item_code": "KPD-64454",
+    "description": "VALVE BALL BRASS 15MM",
+    "qty": 130,
+    "unit": "pcs",
+    "unit_price": 151,
+    "amount": 19630
+   },
+   {
+    "line": 4,
+    "product": "tank/1000",
+    "spec": "1000\\s?(L|lit)",
+    "item_code": "KPD-79153",
+    "description": "1000 Litre Tank, 3-layer",
+    "qty": 30,
+    "unit": "pcs",
+    "unit_price": 6039,
+    "amount": 181170
+   },
+   {
+    "line": 5,
+    "product": "solvent/250",
+    "spec": "250\\s?ml",
+    "item_code": "KPD-71177",
+    "description": "250ml Pipe Solvent",
+    "qty": 8,
+    "unit": "Tin",
+    "unit_price": 137,
+    "amount": 1096
+   },
+   {
+    "line": 6,
+    "product": "elbow/90",
+    "spec": "90\\s?(deg|\u00b0)",
+    "item_code": "KPD-77148",
+    "description": "ELBOW CPVC 90\u00b0 25MM",
+    "qty": 112,
+    "unit": "pcs",
+    "unit_price": 22,
+    "amount": 2464
+   }
+  ],
+  "subtotal": 208940.5,
+  "tax_rate": 18,
+  "tax_amount": 37609.29,
+  "total": 246549.79
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": 5,
+   "delivery_note": 5,
+   "invoice": 5
+  },
+  {
+   "order": 6,
+   "delivery_note": 6,
+   "invoice": 6
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "plain"
+ }
+}

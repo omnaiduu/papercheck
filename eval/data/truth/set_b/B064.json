@@ -1,0 +1,223 @@
+{
+ "set_id": "B064",
+ "split": "set_b",
+ "trade": "office",
+ "layouts": {
+  "order": "B4",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "FDC/PO/03334",
+  "date": "2026-03-11",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "delivery_date": "2026-03-18",
+  "payment_terms": null,
+  "quote_ref": null,
+  "buyer_tax_no": "24-FN-945561-8",
+  "supplier_tax_no": "86-ZK-782302-2",
+  "lines": [
+   {
+    "line": 1,
+    "product": "envelope/a5",
+    "spec": "\\bA5\\b",
+    "item_code": "FDC-65967",
+    "description": "Brown Envelope A5 (pack of 50)",
+    "qty": 10,
+    "unit": "pkt",
+    "unit_price": 97,
+    "amount": 970
+   },
+   {
+    "line": 2,
+    "product": "glue/15g",
+    "spec": "15\\s?g",
+    "item_code": "FDC-35771",
+    "description": "Glue Stick 15 g",
+    "qty": 130,
+    "unit": "Nos",
+    "unit_price": 34,
+    "amount": 4420
+   },
+   {
+    "line": 3,
+    "product": "envelope/a4",
+    "spec": "\\bA4\\b",
+    "item_code": "FDC-17122",
+    "description": "Brown Envelope A4 (pack of 50)",
+    "qty": 35,
+    "unit": "pkt",
+    "unit_price": 140,
+    "amount": 4900
+   },
+   {
+    "line": 4,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "FDC-15420",
+    "description": "Staple Pins No.10",
+    "qty": 45,
+    "unit": "pkt",
+    "unit_price": 8.5,
+    "amount": 382.5
+   }
+  ],
+  "subtotal": 10672.5,
+  "tax_rate": 12,
+  "tax_amount": 1280.7,
+  "total": 11953.2
+ },
+ "delivery_note": {
+  "dn_number": "BT-DC-7434",
+  "date": "2026-03-21",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "po_ref": "FDC/PO/03334",
+  "vehicle_no": null,
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "envelope/a5",
+    "spec": "\\bA5\\b",
+    "item_code": "BT-81659",
+    "description": "ENV. BROWN A5 x50",
+    "qty": 10,
+    "unit": "pkt"
+   },
+   {
+    "line": 2,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "BT-76714",
+    "description": "Stapler Pin #10",
+    "qty": 45,
+    "unit": "pkt"
+   },
+   {
+    "line": 3,
+    "product": "glue/15g",
+    "spec": "15\\s?g",
+    "item_code": "BT-99597",
+    "description": "15gm Glue Stick",
+    "qty": 130,
+    "unit": "EA"
+   },
+   {
+    "line": 4,
+    "product": "envelope/a4",
+    "spec": "\\bA4\\b",
+    "item_code": "BT-32858",
+    "description": "A4 Kraft Envelopes, 50s",
+    "qty": 35,
+    "unit": "pkt"
+   }
+  ],
+  "signed": true,
+  "remark": "1 carton dented, goods OK"
+ },
+ "invoice": {
+  "invoice_number": "BT/26/10634",
+  "date": "2026-03-25",
+  "buyer_name": "Fennick & Daughters Catering",
+  "buyer_address": "90 Quay Side, Marlowport",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "po_ref": "FDC/PO/03334",
+  "dn_ref": "BT-DC-7434",
+  "due_date": "2026-04-24",
+  "supplier_tax_no": null,
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "glue/15g",
+    "spec": "15\\s?g",
+    "item_code": "BT-99597",
+    "description": "15gm Glue Stick",
+    "qty": 130,
+    "unit": "Nos",
+    "unit_price": 34,
+    "amount": 4420
+   },
+   {
+    "line": 2,
+    "product": "envelope/a4",
+    "spec": "\\bA4\\b",
+    "item_code": "BT-32858",
+    "description": "A4 Kraft Envelopes, 50s",
+    "qty": 35,
+    "unit": "pkt",
+    "unit_price": 140,
+    "amount": 4900
+   },
+   {
+    "line": 3,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "BT-76714",
+    "description": "Stapler Pin #10",
+    "qty": 45,
+    "unit": "pkt",
+    "unit_price": 8.5,
+    "amount": 382.5
+   },
+   {
+    "line": 4,
+    "product": "envelope/a5",
+    "spec": "\\bA5\\b",
+    "item_code": "BT-81659",
+    "description": "ENV. BROWN A5 x50",
+    "qty": 10,
+    "unit": "pkt",
+    "unit_price": 97,
+    "amount": 970
+   }
+  ],
+  "subtotal": 10672.5,
+  "tax_rate": 12,
+  "tax_amount": 1280.7,
+  "total": 11953.2
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 4
+  },
+  {
+   "order": 2,
+   "delivery_note": 3,
+   "invoice": 1
+  },
+  {
+   "order": 3,
+   "delivery_note": 4,
+   "invoice": 2
+  },
+  {
+   "order": 4,
+   "delivery_note": 2,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "plain2"
+ }
+}

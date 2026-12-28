@@ -1,0 +1,305 @@
+{
+ "set_id": "B083",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "TC/PO/03752",
+  "date": "2026-06-03",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "delivery_date": "2026-06-17",
+  "payment_terms": "Cash on delivery",
+  "quote_ref": "QT-3749",
+  "buyer_tax_no": null,
+  "supplier_tax_no": "13-FX-853060-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": null,
+    "description": "Brown Sugar 50 kg",
+    "qty": 25,
+    "unit": "bag",
+    "unit_price": 2946,
+    "amount": 73650
+   },
+   {
+    "line": 2,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": null,
+    "description": "Iodised Table Salt 1 kg",
+    "qty": 15,
+    "unit": "pkt",
+    "unit_price": 23,
+    "amount": 345
+   },
+   {
+    "line": 3,
+    "product": "oil/groundnut",
+    "spec": "ground\\s?nut|g/nut|peanut",
+    "item_code": null,
+    "description": "Refined Groundnut Oil 15 L",
+    "qty": 13,
+    "unit": "tin",
+    "unit_price": 2361,
+    "amount": 30693
+   },
+   {
+    "line": 4,
+    "product": "dal/chana",
+    "spec": "chana|bengal",
+    "item_code": null,
+    "description": "Chana Dal",
+    "qty": 115,
+    "unit": "kg",
+    "unit_price": 94,
+    "amount": 10810
+   },
+   {
+    "line": 5,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": null,
+    "description": "Skimmed Milk Powder 1 kg",
+    "qty": 60,
+    "unit": "pkt",
+    "unit_price": 394,
+    "amount": 23640
+   },
+   {
+    "line": 6,
+    "product": "atta/whole",
+    "spec": "whole\\s?-?wheat|w/?wheat",
+    "item_code": null,
+    "description": "Whole Wheat Flour 10 kg",
+    "qty": 25,
+    "unit": "bag",
+    "unit_price": 358,
+    "amount": 8950
+   }
+  ],
+  "subtotal": 148088,
+  "tax_rate": 5,
+  "tax_amount": 7404.4,
+  "total": 155492.4
+ },
+ "delivery_note": {
+  "dn_number": "SWF-DC-7852",
+  "date": "2026-06-13",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": "TC/PO/03752",
+  "vehicle_no": "ZT 29 BN 5060",
+  "supplier_tax_no": "13-FX-853060-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": "SWF-93825",
+    "description": "Iodised Table Salt 1 kg",
+    "qty": 15,
+    "unit": "pkt"
+   },
+   {
+    "line": 2,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": "SWF-21516",
+    "description": "Brown Sugar 50 kg",
+    "qty": 21,
+    "unit": "bag"
+   },
+   {
+    "line": 3,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": "SWF-64982",
+    "description": "Skimmed Milk Powder 1 kg",
+    "qty": 60,
+    "unit": "pkt"
+   },
+   {
+    "line": 4,
+    "product": "dal/chana",
+    "spec": "chana|bengal",
+    "item_code": "SWF-60731",
+    "description": "Chana Dal",
+    "qty": 115,
+    "unit": "kg"
+   },
+   {
+    "line": 5,
+    "product": "oil/groundnut",
+    "spec": "ground\\s?nut|g/nut|peanut",
+    "item_code": "SWF-17226",
+    "description": "Refined Groundnut Oil 15 L",
+    "qty": 13,
+    "unit": "tin"
+   },
+   {
+    "line": 6,
+    "product": "atta/whole",
+    "spec": "whole\\s?-?wheat|w/?wheat",
+    "item_code": "SWF-43257",
+    "description": "Whole Wheat Flour 10 kg",
+    "qty": 25,
+    "unit": "bag"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "SWF/26/11052",
+  "date": "2026-06-17",
+  "buyer_name": "Tavrin Constructions",
+  "buyer_address": "Plot 8, Orchid Layout, Kelsabad",
+  "supplier_name": "Saffrony Wholesale Foods",
+  "supplier_address": "77 Market Road, Velloor East",
+  "po_ref": "TC/PO/03752",
+  "dn_ref": "SWF-DC-7852",
+  "due_date": "2026-07-17",
+  "supplier_tax_no": "13-FX-853060-4",
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": "SWF-21516",
+    "description": "Brown Sugar 50 kg",
+    "qty": 25,
+    "unit": "bag",
+    "unit_price": 2946,
+    "amount": 73650
+   },
+   {
+    "line": 2,
+    "product": "dal/chana",
+    "spec": "chana|bengal",
+    "item_code": "SWF-60731",
+    "description": "Chana Dal",
+    "qty": 115,
+    "unit": "kg",
+    "unit_price": 94,
+    "amount": 10810
+   },
+   {
+    "line": 3,
+    "product": "salt/iodised",
+    "spec": "iodi[sz]ed",
+    "item_code": "SWF-93825",
+    "description": "Iodised Table Salt 1 kg",
+    "qty": 15,
+    "unit": "pkt",
+    "unit_price": 23,
+    "amount": 345
+   },
+   {
+    "line": 4,
+    "product": "oil/groundnut",
+    "spec": "ground\\s?nut|g/nut|peanut",
+    "item_code": "SWF-17226",
+    "description": "Refined Groundnut Oil 15 L",
+    "qty": 13,
+    "unit": "tin",
+    "unit_price": 2361,
+    "amount": 30693
+   },
+   {
+    "line": 5,
+    "product": "atta/whole",
+    "spec": "whole\\s?-?wheat|w/?wheat",
+    "item_code": "SWF-43257",
+    "description": "Whole Wheat Flour 10 kg",
+    "qty": 25,
+    "unit": "bag",
+    "unit_price": 358,
+    "amount": 8950
+   },
+   {
+    "line": 6,
+    "product": "milk/skim",
+    "spec": "skim",
+    "item_code": "SWF-64982",
+    "description": "Skimmed Milk Powder 1 kg",
+    "qty": 60,
+    "unit": "pkt",
+    "unit_price": 394,
+    "amount": 23640
+   }
+  ],
+  "subtotal": 148088,
+  "tax_rate": 5,
+  "tax_amount": 7404.4,
+  "total": 155492.4
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 2,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 1,
+   "invoice": 3
+  },
+  {
+   "order": 3,
+   "delivery_note": 5,
+   "invoice": 4
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 2
+  },
+  {
+   "order": 5,
+   "delivery_note": 3,
+   "invoice": 6
+  },
+  {
+   "order": 6,
+   "delivery_note": 6,
+   "invoice": 5
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_over_delivered",
+ "problems": [
+  {
+   "type": "billed_over_delivered",
+   "line": 1,
+   "description": "Brown Sugar 50 kg",
+   "billed_qty": 25,
+   "billed_price": 2946,
+   "ordered_qty": 25,
+   "ordered_price": 2946,
+   "delivered_qty": 21
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain2"
+ }
+}

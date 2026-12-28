@@ -1,0 +1,446 @@
+{
+ "set_id": "B033",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "MLC/PO/02698",
+  "date": "2026-08-07",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "delivery_date": null,
+  "payment_terms": "Cash on delivery",
+  "quote_ref": "QT-8684",
+  "buyer_tax_no": "34-RC-379532-6",
+  "supplier_tax_no": "10-RT-778566-7",
+  "lines": [
+   {
+    "line": 1,
+    "product": "floortile/600x600",
+    "spec": "600\\s?[xX]\\s?600",
+    "item_code": null,
+    "description": "Vitrified Floor Tile 600x600 Ivory",
+    "qty": 11,
+    "unit": "box",
+    "unit_price": 808,
+    "amount": 8888
+   },
+   {
+    "line": 2,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": null,
+    "description": "OPC 53 Grade Cement 50 kg",
+    "qty": 160,
+    "unit": "bag",
+    "unit_price": 397,
+    "amount": 63520
+   },
+   {
+    "line": 3,
+    "product": "brick/fly",
+    "spec": "fly\\s?-?ash",
+    "item_code": null,
+    "description": "Fly Ash Brick 230x110x75",
+    "qty": 106,
+    "unit": "Nos",
+    "unit_price": 7,
+    "amount": 742
+   },
+   {
+    "line": 4,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": null,
+    "description": "River Sand Fine",
+    "qty": 21,
+    "unit": "ton",
+    "unit_price": 2440,
+    "amount": 51240
+   },
+   {
+    "line": 5,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": null,
+    "description": "Tile Adhesive Grey 20 kg",
+    "qty": 180,
+    "unit": "bag",
+    "unit_price": 415,
+    "amount": 74700
+   },
+   {
+    "line": 6,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "Solid Concrete Block 6 inch",
+    "qty": 186,
+    "unit": "Nos",
+    "unit_price": 49,
+    "amount": 9114
+   },
+   {
+    "line": 7,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "TMT Steel Bar Fe500 12 mm x 12 m",
+    "qty": 12,
+    "unit": "Nos",
+    "unit_price": 687,
+    "amount": 8244
+   },
+   {
+    "line": 8,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": null,
+    "description": "Commercial Plywood 8x4 ft 18 mm",
+    "qty": 134,
+    "unit": "Nos",
+    "unit_price": 2090,
+    "amount": 280060
+   },
+   {
+    "line": 9,
+    "product": "bindwire/18g",
+    "spec": "18\\s?(g|swg|gauge)",
+    "item_code": null,
+    "description": "MS Binding Wire 18 Gauge",
+    "qty": 35,
+    "unit": "kg",
+    "unit_price": 83,
+    "amount": 2905
+   },
+   {
+    "line": 10,
+    "product": "aggregate/40mm",
+    "spec": "40\\s?mm",
+    "item_code": null,
+    "description": "Crushed Stone Aggregate 40 mm",
+    "qty": 8,
+    "unit": "ton",
+    "unit_price": 1242,
+    "amount": 9936
+   }
+  ],
+  "subtotal": 509349,
+  "tax_rate": 18,
+  "tax_amount": 91682.82,
+  "total": 601031.82
+ },
+ "delivery_note": {
+  "dn_number": "DMC-DC-6798",
+  "date": "2026-08-12",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "po_ref": "MLC/PO/02698",
+  "vehicle_no": "ZT 34 RS 4721",
+  "supplier_tax_no": "10-RT-778566-7",
+  "lines": [
+   {
+    "line": 1,
+    "product": "floortile/600x600",
+    "spec": "600\\s?[xX]\\s?600",
+    "item_code": "DMC-92265",
+    "description": "Ivory Vit. Tile 600 x 600",
+    "qty": 11,
+    "unit": "bx"
+   },
+   {
+    "line": 2,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": "DMC-23253",
+    "description": "Cement OPC 53 Gr - 50kg bag",
+    "qty": 160,
+    "unit": "bag"
+   },
+   {
+    "line": 3,
+    "product": "brick/fly",
+    "spec": "fly\\s?-?ash",
+    "item_code": "DMC-31277",
+    "description": "Brick, Flyash 230 x 110 x 75",
+    "qty": 106,
+    "unit": "Nos"
+   },
+   {
+    "line": 4,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": "DMC-68479",
+    "description": "SAND RIVER FINE",
+    "qty": 21,
+    "unit": "MT"
+   },
+   {
+    "line": 5,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": "DMC-99907",
+    "description": "Fixmor Tile Adhv. 20KG GREY",
+    "qty": 180,
+    "unit": "bag"
+   },
+   {
+    "line": 6,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": "DMC-47188",
+    "description": "CONC. BLOCK SOLID 6 INCH",
+    "qty": 186,
+    "unit": "Nos"
+   },
+   {
+    "line": 7,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "DMC-40216",
+    "description": "Rebar TMT 12 mm Fe-500, 12 m len",
+    "qty": 12,
+    "unit": "Nos"
+   },
+   {
+    "line": 8,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": "DMC-28574",
+    "description": "18mm Plywood Sheet 8'x4' Commercial",
+    "qty": 134,
+    "unit": "Nos"
+   },
+   {
+    "line": 9,
+    "product": "bindwire/18g",
+    "spec": "18\\s?(g|swg|gauge)",
+    "item_code": "DMC-83553",
+    "description": "Binding Wire (MS) 18 SWG",
+    "qty": 35,
+    "unit": "Kg"
+   },
+   {
+    "line": 10,
+    "product": "aggregate/40mm",
+    "spec": "40\\s?mm",
+    "item_code": "DMC-64925",
+    "description": "40mm Coarse Aggregate (crushed)",
+    "qty": 8,
+    "unit": "MT"
+   }
+  ],
+  "signed": false,
+  "remark": "One box corner crushed, contents fine"
+ },
+ "invoice": {
+  "invoice_number": "DMC/26/9998",
+  "date": "2026-08-16",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "po_ref": "MLC/PO/02698",
+  "dn_ref": "DMC-DC-6798",
+  "due_date": "2026-08-31",
+  "supplier_tax_no": "10-RT-778566-7",
+  "buyer_tax_no": "34-RC-379532-6",
+  "lines": [
+   {
+    "line": 1,
+    "product": "floortile/600x600",
+    "spec": "600\\s?[xX]\\s?600",
+    "item_code": "DMC-92265",
+    "description": "Lumaro Vitrified 600X600 IVORY",
+    "qty": 11,
+    "unit": "bx",
+    "unit_price": 808,
+    "amount": 8888
+   },
+   {
+    "line": 2,
+    "product": "cement/opc53",
+    "spec": "53",
+    "item_code": "DMC-23253",
+    "description": "50kg Cement, Gr.53 OPC",
+    "qty": 160,
+    "unit": "Bag",
+    "unit_price": 397,
+    "amount": 63520
+   },
+   {
+    "line": 3,
+    "product": "brick/fly",
+    "spec": "fly\\s?-?ash",
+    "item_code": "DMC-31277",
+    "description": "Brick, Flyash 230 x 110 x 75",
+    "qty": 106,
+    "unit": "Nos",
+    "unit_price": 7,
+    "amount": 742
+   },
+   {
+    "line": 4,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": "DMC-68479",
+    "description": "Fine Sand - River",
+    "qty": 21,
+    "unit": "tonne",
+    "unit_price": 2440,
+    "amount": 51240
+   },
+   {
+    "line": 5,
+    "product": "tileadh/grey",
+    "spec": "gr[ea]y",
+    "item_code": "DMC-99907",
+    "description": "Fixmor Tile Adhv. 20KG GREY",
+    "qty": 180,
+    "unit": "Bag",
+    "unit_price": 415,
+    "amount": 74700
+   },
+   {
+    "line": 6,
+    "product": "block/6in",
+    "spec": "\\b6\\s?(in|inch|\")",
+    "item_code": "DMC-47188",
+    "description": "6in Concrete Solid Block",
+    "qty": 186,
+    "unit": "Nos",
+    "unit_price": 49,
+    "amount": 9114
+   },
+   {
+    "line": 7,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "DMC-40216",
+    "description": "Rebar TMT 12 mm Fe-500, 12 m len",
+    "qty": 12,
+    "unit": "Nos",
+    "unit_price": 687,
+    "amount": 8244
+   },
+   {
+    "line": 8,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": "DMC-28574",
+    "description": "18mm Plywood Sheet 8'x4' Commercial",
+    "qty": 134,
+    "unit": "Nos",
+    "unit_price": 2090,
+    "amount": 280060
+   },
+   {
+    "line": 9,
+    "product": "bindwire/18g",
+    "spec": "18\\s?(g|swg|gauge)",
+    "item_code": "DMC-83553",
+    "description": "Binding Wire (MS) 18 SWG",
+    "qty": 37,
+    "unit": "kgs",
+    "unit_price": 83,
+    "amount": 3071
+   },
+   {
+    "line": 10,
+    "product": "aggregate/40mm",
+    "spec": "40\\s?mm",
+    "item_code": "DMC-64925",
+    "description": "40mm Coarse Aggregate (crushed)",
+    "qty": 8,
+    "unit": "tonne",
+    "unit_price": 1242,
+    "amount": 9936
+   }
+  ],
+  "subtotal": 509515,
+  "tax_rate": 18,
+  "tax_amount": 91712.7,
+  "total": 601227.7
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": 5,
+   "delivery_note": 5,
+   "invoice": 5
+  },
+  {
+   "order": 6,
+   "delivery_note": 6,
+   "invoice": 6
+  },
+  {
+   "order": 7,
+   "delivery_note": 7,
+   "invoice": 7
+  },
+  {
+   "order": 8,
+   "delivery_note": 8,
+   "invoice": 8
+  },
+  {
+   "order": 9,
+   "delivery_note": 9,
+   "invoice": 9
+  },
+  {
+   "order": 10,
+   "delivery_note": 10,
+   "invoice": 10
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_over_delivered",
+ "problems": [
+  {
+   "type": "billed_over_delivered",
+   "line": 9,
+   "description": "Binding Wire (MS) 18 SWG",
+   "billed_qty": 37,
+   "billed_price": 83,
+   "ordered_qty": 35,
+   "ordered_price": 83,
+   "delivered_qty": 35
+  }
+ ],
+ "verdict": "problem",
+ "tags": [],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain"
+ }
+}

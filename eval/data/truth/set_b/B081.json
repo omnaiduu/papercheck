@@ -1,0 +1,223 @@
+{
+ "set_id": "B081",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "BRT/PO/03704",
+  "date": "2026-09-18",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "delivery_date": "2026-09-30",
+  "payment_terms": "Net 30 days",
+  "quote_ref": "QT-6643",
+  "buyer_tax_no": null,
+  "supplier_tax_no": "32-FV-900887-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "aggregate/20mm",
+    "spec": "20\\s?mm",
+    "item_code": null,
+    "description": "Crushed Stone Aggregate 20 mm",
+    "qty": 6,
+    "unit": "ton",
+    "unit_price": 1416,
+    "amount": 8496
+   },
+   {
+    "line": 2,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "TMT Steel Bar Fe500 12 mm x 12 m",
+    "qty": 196,
+    "unit": "Nos",
+    "unit_price": 719,
+    "amount": 140924
+   },
+   {
+    "line": 3,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": null,
+    "description": "Commercial Plywood 8x4 ft 18 mm",
+    "qty": 22,
+    "unit": "Nos",
+    "unit_price": 2217,
+    "amount": 48774
+   },
+   {
+    "line": 4,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": null,
+    "description": "River Sand Fine",
+    "qty": 3,
+    "unit": "ton",
+    "unit_price": 2506,
+    "amount": 7518
+   }
+  ],
+  "subtotal": 205712,
+  "tax_rate": 18,
+  "tax_amount": 37028.16,
+  "total": 242740.16
+ },
+ "delivery_note": {
+  "dn_number": "PCS-DC-7804",
+  "date": "2026-10-01",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "po_ref": "BRT/PO/03704",
+  "vehicle_no": "ZT 29 HS 1894",
+  "supplier_tax_no": "32-FV-900887-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": "PCS-65497",
+    "description": "Fine Sand - River",
+    "qty": 3,
+    "unit": "tonne"
+   },
+   {
+    "line": 2,
+    "product": "aggregate/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "PCS-97385",
+    "description": "20mm Coarse Aggregate (crushed)",
+    "qty": 3,
+    "unit": "tonne"
+   },
+   {
+    "line": 3,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": "PCS-72125",
+    "description": "Ply Comm. 8 x 4 x 18MM",
+    "qty": 22,
+    "unit": "EA"
+   },
+   {
+    "line": 4,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "PCS-26380",
+    "description": "12mm TMT Rebar Fe500 (12m)",
+    "qty": 132,
+    "unit": "EA"
+   }
+  ],
+  "signed": true,
+  "remark": "2 packs damp outside, accepted"
+ },
+ "invoice": {
+  "invoice_number": "PCS/26/11004",
+  "date": "2026-10-02",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Pennorth Cement & Steel",
+  "supplier_address": "Shed 3, Rail Goods Yard, Kelsabad",
+  "po_ref": "BRT/PO/03704",
+  "dn_ref": "PCS-DC-7804",
+  "due_date": "2026-10-17",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "74-ZJ-109123-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "aggregate/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "PCS-97385",
+    "description": "Stone Chips 20 MM",
+    "qty": 3,
+    "unit": "MT",
+    "unit_price": 1416,
+    "amount": 4248
+   },
+   {
+    "line": 2,
+    "product": "sand/river",
+    "spec": "river",
+    "item_code": "PCS-65497",
+    "description": "Fine Sand - River",
+    "qty": 3,
+    "unit": "MT",
+    "unit_price": 2506,
+    "amount": 7518
+   },
+   {
+    "line": 3,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "PCS-26380",
+    "description": "12mm TMT Rebar Fe500 (12m)",
+    "qty": 132,
+    "unit": "Nos",
+    "unit_price": 719,
+    "amount": 94908
+   },
+   {
+    "line": 4,
+    "product": "plywood/18mm",
+    "spec": "18\\s?mm",
+    "item_code": "PCS-72125",
+    "description": "Ply Comm. 8 x 4 x 18MM",
+    "qty": 22,
+    "unit": "Nos",
+    "unit_price": 2217,
+    "amount": 48774
+   }
+  ],
+  "subtotal": 155448,
+  "tax_rate": 18,
+  "tax_amount": 27980.64,
+  "total": 183428.64
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 2,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 4,
+   "invoice": 3
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 4
+  },
+  {
+   "order": 4,
+   "delivery_note": 1,
+   "invoice": 2
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "comma2"
+ }
+}

@@ -1,0 +1,486 @@
+{
+ "set_id": "B018",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B3",
+  "invoice": "B3"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "BRT/PO/02297",
+  "date": "2026-01-12",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "delivery_date": "2026-01-20",
+  "payment_terms": null,
+  "quote_ref": "QT-9748",
+  "buyer_tax_no": null,
+  "supplier_tax_no": "65-XP-807393-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "wire/1.5",
+    "spec": "1\\.5",
+    "item_code": "BRT-22097",
+    "description": "FR PVC Copper Wire 1.5 sq mm (90 m)",
+    "qty": 12,
+    "unit": "coil",
+    "unit_price": 1462,
+    "amount": 17544
+   },
+   {
+    "line": 2,
+    "product": "dbox/4way",
+    "spec": "\\b4[- ]?way",
+    "item_code": "BRT-43036",
+    "description": "Distribution Board 4 Way SPN",
+    "qty": 70,
+    "unit": "Nos",
+    "unit_price": 511,
+    "amount": 35770
+   },
+   {
+    "line": 3,
+    "product": "bulb/9w",
+    "spec": "(?<!\\d)9\\s?W",
+    "item_code": "BRT-29498",
+    "description": "LED Bulb 9W Cool White B22",
+    "qty": 76,
+    "unit": "Nos",
+    "unit_price": 79,
+    "amount": 6004
+   },
+   {
+    "line": 4,
+    "product": "fan/1200",
+    "spec": "1200",
+    "item_code": "BRT-66225",
+    "description": "Ceiling Fan 1200 mm Brown",
+    "qty": 90,
+    "unit": "Nos",
+    "unit_price": 1593,
+    "amount": 143370
+   },
+   {
+    "line": 5,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": "BRT-29923",
+    "description": "LED Bulb 12W Cool White B22",
+    "qty": 178,
+    "unit": "Nos",
+    "unit_price": 118,
+    "amount": 21004
+   },
+   {
+    "line": 6,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": "BRT-89389",
+    "description": "Insulation Tape PVC Red",
+    "qty": 55,
+    "unit": "roll",
+    "unit_price": 13.5,
+    "amount": 742.5
+   },
+   {
+    "line": 7,
+    "product": "socket/16a",
+    "spec": "16\\s?A",
+    "item_code": "BRT-73317",
+    "description": "Modular Socket 16A 3-pin White",
+    "qty": 112,
+    "unit": "Nos",
+    "unit_price": 140,
+    "amount": 15680
+   },
+   {
+    "line": 8,
+    "product": "batten/2ft",
+    "spec": "\\b2\\s?(ft|feet|')",
+    "item_code": "BRT-49734",
+    "description": "LED Batten 2 ft Cool White",
+    "qty": 138,
+    "unit": "Nos",
+    "unit_price": 222,
+    "amount": 30636
+   },
+   {
+    "line": 9,
+    "product": "conduit/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "BRT-11549",
+    "description": "PVC Conduit Pipe 20 mm Medium (3 m)",
+    "qty": 200,
+    "unit": "Nos",
+    "unit_price": 63.5,
+    "amount": 12700
+   },
+   {
+    "line": 10,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": "BRT-64623",
+    "description": "MCB SP 32A C-Curve",
+    "qty": 148,
+    "unit": "Nos",
+    "unit_price": 192,
+    "amount": 28416
+   },
+   {
+    "line": 11,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": "BRT-82281",
+    "description": "Armoured Cable Al 4 Core 10 sq mm",
+    "qty": 260,
+    "unit": "m",
+    "unit_price": 112,
+    "amount": 29120
+   }
+  ],
+  "subtotal": 340986.5,
+  "tax_rate": 18,
+  "tax_amount": 61377.57,
+  "total": 402364.07
+ },
+ "delivery_note": {
+  "dn_number": "AE-DC-6397",
+  "date": "2026-01-18",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "po_ref": "BRT/PO/02297",
+  "vehicle_no": null,
+  "supplier_tax_no": "65-XP-807393-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "socket/16a",
+    "spec": "16\\s?A",
+    "item_code": null,
+    "description": "Modular Socket 16A 3-pin White",
+    "qty": 112,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": null,
+    "description": "Insulation Tape PVC Red",
+    "qty": 55,
+    "unit": "roll"
+   },
+   {
+    "line": 3,
+    "product": "wire/1.5",
+    "spec": "1\\.5",
+    "item_code": null,
+    "description": "FR PVC Copper Wire 1.5 sq mm (90 m)",
+    "qty": 12,
+    "unit": "coil"
+   },
+   {
+    "line": 4,
+    "product": "dbox/4way",
+    "spec": "\\b4[- ]?way",
+    "item_code": null,
+    "description": "Distribution Board 4 Way SPN",
+    "qty": 70,
+    "unit": "Nos"
+   },
+   {
+    "line": 5,
+    "product": "conduit/20mm",
+    "spec": "20\\s?mm",
+    "item_code": null,
+    "description": "PVC Conduit Pipe 20 mm Medium (3 m)",
+    "qty": 200,
+    "unit": "Nos"
+   },
+   {
+    "line": 6,
+    "product": "bulb/9w",
+    "spec": "(?<!\\d)9\\s?W",
+    "item_code": null,
+    "description": "LED Bulb 9W Cool White B22",
+    "qty": 76,
+    "unit": "Nos"
+   },
+   {
+    "line": 7,
+    "product": "fan/1200",
+    "spec": "1200",
+    "item_code": null,
+    "description": "Ceiling Fan 1200 mm Brown",
+    "qty": 90,
+    "unit": "Nos"
+   },
+   {
+    "line": 8,
+    "product": "batten/2ft",
+    "spec": "\\b2\\s?(ft|feet|')",
+    "item_code": null,
+    "description": "LED Batten 2 ft Cool White",
+    "qty": 138,
+    "unit": "Nos"
+   },
+   {
+    "line": 9,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": null,
+    "description": "MCB SP 32A C-Curve",
+    "qty": 148,
+    "unit": "Nos"
+   },
+   {
+    "line": 10,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": null,
+    "description": "LED Bulb 12W Cool White B22",
+    "qty": 178,
+    "unit": "Nos"
+   },
+   {
+    "line": 11,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": null,
+    "description": "Armoured Cable Al 4 Core 10 sq mm",
+    "qty": 260,
+    "unit": "m"
+   }
+  ],
+  "signed": false,
+  "remark": "Label smudged on 1 pack, accepted"
+ },
+ "invoice": {
+  "invoice_number": "AE/26/9597",
+  "date": "2026-01-20",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Ampersley Electricals",
+  "supplier_address": "27 Copper Bazaar, Dravenport",
+  "po_ref": "BRT/PO/02297",
+  "dn_ref": "AE-DC-6397",
+  "due_date": "2026-03-06",
+  "supplier_tax_no": "65-XP-807393-9",
+  "buyer_tax_no": "74-ZJ-109123-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "wire/1.5",
+    "spec": "1\\.5",
+    "item_code": null,
+    "description": "FR PVC Copper Wire 1.5 sq mm (90 m)",
+    "qty": 12,
+    "unit": "coil",
+    "unit_price": 1462,
+    "amount": 17544
+   },
+   {
+    "line": 2,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": null,
+    "description": "Armoured Cable Al 4 Core 10 sq mm",
+    "qty": 260,
+    "unit": "m",
+    "unit_price": 112,
+    "amount": 29120
+   },
+   {
+    "line": 3,
+    "product": "socket/16a",
+    "spec": "16\\s?A",
+    "item_code": null,
+    "description": "Modular Socket 16A 3-pin White",
+    "qty": 112,
+    "unit": "Nos",
+    "unit_price": 140,
+    "amount": 15680
+   },
+   {
+    "line": 4,
+    "product": "fan/1200",
+    "spec": "1200",
+    "item_code": null,
+    "description": "Ceiling Fan 1200 mm Brown",
+    "qty": 90,
+    "unit": "Nos",
+    "unit_price": 1593,
+    "amount": 143370
+   },
+   {
+    "line": 5,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": null,
+    "description": "LED Bulb 12W Cool White B22",
+    "qty": 178,
+    "unit": "Nos",
+    "unit_price": 118,
+    "amount": 21004
+   },
+   {
+    "line": 6,
+    "product": "tape/red",
+    "spec": "\\bred\\b",
+    "item_code": null,
+    "description": "Insulation Tape PVC Red",
+    "qty": 55,
+    "unit": "roll",
+    "unit_price": 13.5,
+    "amount": 742.5
+   },
+   {
+    "line": 7,
+    "product": "conduit/20mm",
+    "spec": "20\\s?mm",
+    "item_code": null,
+    "description": "PVC Conduit Pipe 20 mm Medium (3 m)",
+    "qty": 200,
+    "unit": "Nos",
+    "unit_price": 70,
+    "amount": 14000
+   },
+   {
+    "line": 8,
+    "product": "mcb/32a",
+    "spec": "32\\s?A",
+    "item_code": null,
+    "description": "MCB SP 32A C-Curve",
+    "qty": 148,
+    "unit": "Nos",
+    "unit_price": 192,
+    "amount": 28416
+   },
+   {
+    "line": 9,
+    "product": "bulb/9w",
+    "spec": "(?<!\\d)9\\s?W",
+    "item_code": null,
+    "description": "LED Bulb 9W Cool White B22",
+    "qty": 76,
+    "unit": "Nos",
+    "unit_price": 79,
+    "amount": 6004
+   },
+   {
+    "line": 10,
+    "product": "dbox/4way",
+    "spec": "\\b4[- ]?way",
+    "item_code": null,
+    "description": "Distribution Board 4 Way SPN",
+    "qty": 70,
+    "unit": "Nos",
+    "unit_price": 511,
+    "amount": 35770
+   },
+   {
+    "line": 11,
+    "product": "batten/2ft",
+    "spec": "\\b2\\s?(ft|feet|')",
+    "item_code": null,
+    "description": "LED Batten 2 ft Cool White",
+    "qty": 138,
+    "unit": "Nos",
+    "unit_price": 222,
+    "amount": 30636
+   }
+  ],
+  "subtotal": 342286.5,
+  "tax_rate": 18,
+  "tax_amount": 61611.57,
+  "total": 403898.07
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 3,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 4,
+   "invoice": 10
+  },
+  {
+   "order": 3,
+   "delivery_note": 6,
+   "invoice": 9
+  },
+  {
+   "order": 4,
+   "delivery_note": 7,
+   "invoice": 4
+  },
+  {
+   "order": 5,
+   "delivery_note": 10,
+   "invoice": 5
+  },
+  {
+   "order": 6,
+   "delivery_note": 2,
+   "invoice": 6
+  },
+  {
+   "order": 7,
+   "delivery_note": 1,
+   "invoice": 3
+  },
+  {
+   "order": 8,
+   "delivery_note": 8,
+   "invoice": 11
+  },
+  {
+   "order": 9,
+   "delivery_note": 5,
+   "invoice": 7
+  },
+  {
+   "order": 10,
+   "delivery_note": 9,
+   "invoice": 8
+  },
+  {
+   "order": 11,
+   "delivery_note": 11,
+   "invoice": 2
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "price_raised",
+ "problems": [
+  {
+   "type": "price_raised",
+   "line": 7,
+   "description": "PVC Conduit Pipe 20 mm Medium (3 m)",
+   "billed_qty": 200,
+   "billed_price": 70,
+   "ordered_qty": 200,
+   "ordered_price": 63.5,
+   "delivered_qty": 200
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "plain2"
+ }
+}

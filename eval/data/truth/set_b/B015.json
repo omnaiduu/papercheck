@@ -1,0 +1,449 @@
+{
+ "set_id": "B015",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B3",
+  "invoice": "B3"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-QI02222",
+  "date": "2026-04-07",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Marigold Grain Traders",
+  "supplier_address": "Stall 61, Wholesale Yard, Sarnagiri",
+  "delivery_date": null,
+  "payment_terms": "Cash on delivery",
+  "quote_ref": null,
+  "buyer_tax_no": null,
+  "supplier_tax_no": "71-XG-456126-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "milk/full",
+    "spec": "full\\s?cream|FCMP",
+    "item_code": null,
+    "description": "Full Cream Milk Powder 1 kg",
+    "qty": 95,
+    "unit": "pkt",
+    "unit_price": 494,
+    "amount": 46930
+   },
+   {
+    "line": 2,
+    "product": "sugar/white",
+    "spec": "white|S-30",
+    "item_code": null,
+    "description": "White Sugar S-30 50 kg",
+    "qty": 100,
+    "unit": "bag",
+    "unit_price": 2166,
+    "amount": 216600
+   },
+   {
+    "line": 3,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 500 g",
+    "qty": 80,
+    "unit": "pkt",
+    "unit_price": 263,
+    "amount": 21040
+   },
+   {
+    "line": 4,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": null,
+    "description": "Brown Sugar 50 kg",
+    "qty": 295,
+    "unit": "bag",
+    "unit_price": 2861,
+    "amount": 843995
+   },
+   {
+    "line": 5,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": null,
+    "description": "Basmati Rice 5 kg",
+    "qty": 220,
+    "unit": "bag",
+    "unit_price": 544,
+    "amount": 119680
+   },
+   {
+    "line": 6,
+    "product": "dal/moong",
+    "spec": "moong|mung",
+    "item_code": null,
+    "description": "Moong Dal",
+    "qty": 20,
+    "unit": "kg",
+    "unit_price": 125,
+    "amount": 2500
+   },
+   {
+    "line": 7,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Refined Flour (Maida) 10 kg",
+    "qty": 200,
+    "unit": "bag",
+    "unit_price": 344,
+    "amount": 68800
+   },
+   {
+    "line": 8,
+    "product": "oil/groundnut",
+    "spec": "ground\\s?nut|g/nut|peanut",
+    "item_code": null,
+    "description": "Refined Groundnut Oil 15 L",
+    "qty": 5,
+    "unit": "tin",
+    "unit_price": 2532,
+    "amount": 12660
+   },
+   {
+    "line": 9,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "Black Pepper Powder",
+    "qty": 60,
+    "unit": "kg",
+    "unit_price": 582,
+    "amount": 34920
+   },
+   {
+    "line": 10,
+    "product": "salt/rock",
+    "spec": "rock",
+    "item_code": null,
+    "description": "Rock Salt 1 kg",
+    "qty": 80,
+    "unit": "pkt",
+    "unit_price": 43.5,
+    "amount": 3480
+   }
+  ],
+  "subtotal": 1370605,
+  "tax_rate": 5,
+  "tax_amount": 68530.25,
+  "total": 1439135.25
+ },
+ "delivery_note": {
+  "dn_number": "MGT-DC-6322",
+  "date": "2026-04-17",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Marigold Grain Traders",
+  "supplier_address": "Stall 61, Wholesale Yard, Sarnagiri",
+  "po_ref": null,
+  "vehicle_no": "ZT 25 MF 7904",
+  "supplier_tax_no": "71-XG-456126-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Flour, Refined - 10 kg",
+    "qty": 200,
+    "unit": "Bag"
+   },
+   {
+    "line": 2,
+    "product": "salt/rock",
+    "spec": "rock",
+    "item_code": null,
+    "description": "1kg Rock Salt",
+    "qty": 80,
+    "unit": "pkt"
+   },
+   {
+    "line": 3,
+    "product": "oil/groundnut",
+    "spec": "ground\\s?nut|g/nut|peanut",
+    "item_code": null,
+    "description": "15L Tin - Groundnut Refined Oil",
+    "qty": 5,
+    "unit": "Tin"
+   },
+   {
+    "line": 4,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": null,
+    "description": "Harvest Crest Basmati 5Kg",
+    "qty": 220,
+    "unit": "Bag"
+   },
+   {
+    "line": 5,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "Pepper Powder (Black), loose",
+    "qty": 60,
+    "unit": "kgs"
+   },
+   {
+    "line": 6,
+    "product": "sugar/white",
+    "spec": "white|S-30",
+    "item_code": null,
+    "description": "50kg Sugar, White S-30",
+    "qty": 100,
+    "unit": "Bag"
+   },
+   {
+    "line": 7,
+    "product": "dal/moong",
+    "spec": "moong|mung",
+    "item_code": null,
+    "description": "Mung Dal (split green gram)",
+    "qty": 20,
+    "unit": "kgs"
+   },
+   {
+    "line": 8,
+    "product": "milk/full",
+    "spec": "full\\s?cream|FCMP",
+    "item_code": null,
+    "description": "FCMP - Full Cream Milk Pwd 1KG",
+    "qty": 95,
+    "unit": "pkt"
+   },
+   {
+    "line": 9,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "Hillmist CTC Dust 500GM",
+    "qty": 80,
+    "unit": "pkt"
+   },
+   {
+    "line": 10,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": null,
+    "description": "50kg Sugar, Brown",
+    "qty": 295,
+    "unit": "Bag"
+   }
+  ],
+  "signed": true,
+  "remark": "Label smudged on 1 pack, accepted"
+ },
+ "invoice": {
+  "invoice_number": "MGT/26/9522",
+  "date": "2026-04-18",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Marigold Grain Traders",
+  "supplier_address": "Stall 61, Wholesale Yard, Sarnagiri",
+  "po_ref": "PO-QI02222",
+  "dn_ref": null,
+  "due_date": "2026-05-18",
+  "supplier_tax_no": "71-XG-456126-1",
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": null,
+    "description": "Harvest Crest Basmati 5Kg",
+    "qty": 220,
+    "unit": "bags",
+    "unit_price": 544,
+    "amount": 119680
+   },
+   {
+    "line": 2,
+    "product": "tea/500g",
+    "spec": "500\\s?g",
+    "item_code": null,
+    "description": "Tea Dust CTC - 500g pkt",
+    "qty": 80,
+    "unit": "packet",
+    "unit_price": 291.5,
+    "amount": 23320
+   },
+   {
+    "line": 3,
+    "product": "oil/groundnut",
+    "spec": "ground\\s?nut|g/nut|peanut",
+    "item_code": null,
+    "description": "15L Tin - Groundnut Refined Oil",
+    "qty": 5,
+    "unit": "Tin",
+    "unit_price": 2532,
+    "amount": 12660
+   },
+   {
+    "line": 4,
+    "product": "milk/full",
+    "spec": "full\\s?cream|FCMP",
+    "item_code": null,
+    "description": "Milk Powder (full cream) 1kg",
+    "qty": 95,
+    "unit": "packet",
+    "unit_price": 494,
+    "amount": 46930
+   },
+   {
+    "line": 5,
+    "product": "dal/moong",
+    "spec": "moong|mung",
+    "item_code": null,
+    "description": "Mung Dal (split green gram)",
+    "qty": 20,
+    "unit": "kg",
+    "unit_price": 125,
+    "amount": 2500
+   },
+   {
+    "line": 6,
+    "product": "pepper/black",
+    "spec": "black|blk",
+    "item_code": null,
+    "description": "Pepper Powder (Black), loose",
+    "qty": 60,
+    "unit": "kg",
+    "unit_price": 582,
+    "amount": 34920
+   },
+   {
+    "line": 7,
+    "product": "sugar/white",
+    "spec": "white|S-30",
+    "item_code": null,
+    "description": "50kg Sugar, White S-30",
+    "qty": 100,
+    "unit": "bags",
+    "unit_price": 2166,
+    "amount": 216600
+   },
+   {
+    "line": 8,
+    "product": "salt/rock",
+    "spec": "rock",
+    "item_code": null,
+    "description": "1kg Rock Salt",
+    "qty": 80,
+    "unit": "packet",
+    "unit_price": 43.5,
+    "amount": 3480
+   },
+   {
+    "line": 9,
+    "product": "sugar/brown",
+    "spec": "brown",
+    "item_code": null,
+    "description": "50kg Sugar, Brown",
+    "qty": 295,
+    "unit": "bags",
+    "unit_price": 2861,
+    "amount": 843995
+   },
+   {
+    "line": 10,
+    "product": "atta/maida",
+    "spec": "maida|refined",
+    "item_code": null,
+    "description": "Flour, Refined - 10 kg",
+    "qty": 200,
+    "unit": "bags",
+    "unit_price": 344,
+    "amount": 68800
+   }
+  ],
+  "subtotal": 1372885,
+  "tax_rate": 5,
+  "tax_amount": 68644.25,
+  "total": 1441529.25
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 8,
+   "invoice": 4
+  },
+  {
+   "order": 2,
+   "delivery_note": 6,
+   "invoice": 7
+  },
+  {
+   "order": 3,
+   "delivery_note": 9,
+   "invoice": 2
+  },
+  {
+   "order": 4,
+   "delivery_note": 10,
+   "invoice": 9
+  },
+  {
+   "order": 5,
+   "delivery_note": 4,
+   "invoice": 1
+  },
+  {
+   "order": 6,
+   "delivery_note": 7,
+   "invoice": 5
+  },
+  {
+   "order": 7,
+   "delivery_note": 1,
+   "invoice": 10
+  },
+  {
+   "order": 8,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 9,
+   "delivery_note": 5,
+   "invoice": 6
+  },
+  {
+   "order": 10,
+   "delivery_note": 2,
+   "invoice": 8
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "price_raised",
+ "problems": [
+  {
+   "type": "price_raised",
+   "line": 2,
+   "description": "Tea Dust CTC - 500g pkt",
+   "billed_qty": 80,
+   "billed_price": 291.5,
+   "ordered_qty": 80,
+   "ordered_price": 263,
+   "delivered_qty": 80
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "plain"
+ }
+}

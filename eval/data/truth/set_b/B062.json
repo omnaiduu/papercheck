@@ -1,0 +1,304 @@
+{
+ "set_id": "B062",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B2",
+  "invoice": "B2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-SEC03308",
+  "date": "2026-07-06",
+  "buyer_name": "Sablecrest Engineering Co",
+  "buyer_address": "Unit 12, Foundry Park, Tessarud",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "delivery_date": "2026-07-16",
+  "payment_terms": null,
+  "quote_ref": "QT-5709",
+  "buyer_tax_no": "14-KM-317996-1",
+  "supplier_tax_no": "11-NH-402054-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": "SEC-40386",
+    "description": "Armoured Cable Al 4 Core 10 sq mm",
+    "qty": 420,
+    "unit": "m",
+    "unit_price": 125,
+    "amount": 52500
+   },
+   {
+    "line": 2,
+    "product": "socket/16a",
+    "spec": "16\\s?A",
+    "item_code": "SEC-76209",
+    "description": "Modular Socket 16A 3-pin White",
+    "qty": 88,
+    "unit": "Nos",
+    "unit_price": 156,
+    "amount": 13728
+   },
+   {
+    "line": 3,
+    "product": "conduit/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "SEC-83055",
+    "description": "PVC Conduit Pipe 20 mm Medium (3 m)",
+    "qty": 90,
+    "unit": "Nos",
+    "unit_price": 58,
+    "amount": 5220
+   },
+   {
+    "line": 4,
+    "product": "tape/black",
+    "spec": "black|blk",
+    "item_code": "SEC-90337",
+    "description": "Insulation Tape PVC Black",
+    "qty": 20,
+    "unit": "roll",
+    "unit_price": 13.5,
+    "amount": 270
+   },
+   {
+    "line": 5,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": "SEC-91135",
+    "description": "Distribution Board 8 Way SPN",
+    "qty": 144,
+    "unit": "Nos",
+    "unit_price": 868,
+    "amount": 124992
+   },
+   {
+    "line": 6,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": "SEC-21113",
+    "description": "Ceiling Fan 900 mm Brown",
+    "qty": 16,
+    "unit": "Nos",
+    "unit_price": 1504,
+    "amount": 24064
+   }
+  ],
+  "subtotal": 220774,
+  "tax_rate": 18,
+  "tax_amount": 39739.32,
+  "total": 260513.32
+ },
+ "delivery_note": {
+  "dn_number": "LPS-DC-7408",
+  "date": "2026-07-20",
+  "buyer_name": "Sablecrest Engineering Co",
+  "buyer_address": "Unit 12, Foundry Park, Tessarud",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "po_ref": "PO-SEC03308",
+  "vehicle_no": "ZT 18 JC 3420",
+  "supplier_tax_no": "11-NH-402054-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": "LPS-93007",
+    "description": "4C x 10 SQMM Alu Armd Cable",
+    "qty": 420,
+    "unit": "m"
+   },
+   {
+    "line": 2,
+    "product": "socket/16a",
+    "spec": "16\\s?A",
+    "item_code": "LPS-82703",
+    "description": "Copperline Socket 16A Mod. WH",
+    "qty": 88,
+    "unit": "EA"
+   },
+   {
+    "line": 3,
+    "product": "conduit/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "LPS-39421",
+    "description": "Conduit PVC MMS 20MM x 3MTR",
+    "qty": 90,
+    "unit": "EA"
+   },
+   {
+    "line": 4,
+    "product": "tape/black",
+    "spec": "black|blk",
+    "item_code": "LPS-53930",
+    "description": "Tapewell Insul. Tape BLK",
+    "qty": 20,
+    "unit": "Roll"
+   },
+   {
+    "line": 5,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": "LPS-85231",
+    "description": "Copperline DB SPN 8WAY",
+    "qty": 144,
+    "unit": "EA"
+   },
+   {
+    "line": 6,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": "LPS-96221",
+    "description": "Aerostar Fan 900MM BRN",
+    "qty": 16,
+    "unit": "EA"
+   }
+  ],
+  "signed": false,
+  "remark": "1 carton dented, goods OK"
+ },
+ "invoice": {
+  "invoice_number": "LPS/26/10608",
+  "date": "2026-07-21",
+  "buyer_name": "Sablecrest Engineering Co",
+  "buyer_address": "Unit 12, Foundry Park, Tessarud",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "po_ref": "PO-SEC03308",
+  "dn_ref": "LPS-DC-7408",
+  "due_date": "2026-08-20",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "14-KM-317996-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "armcable/al10",
+    "spec": "(?<!\\d)10\\s?sq",
+    "item_code": "LPS-93007",
+    "description": "Arm. Cable 4Cx10sqmm (Al)",
+    "qty": 420,
+    "unit": "Mtr",
+    "unit_price": 125,
+    "amount": 52500
+   },
+   {
+    "line": 2,
+    "product": "socket/16a",
+    "spec": "16\\s?A",
+    "item_code": "LPS-82703",
+    "description": "Copperline Socket 16A Mod. WH",
+    "qty": 88,
+    "unit": "EA",
+    "unit_price": 156,
+    "amount": 13728
+   },
+   {
+    "line": 3,
+    "product": "conduit/20mm",
+    "spec": "20\\s?mm",
+    "item_code": "LPS-39421",
+    "description": "Conduit PVC MMS 20MM x 3MTR",
+    "qty": 90,
+    "unit": "EA",
+    "unit_price": 58,
+    "amount": 5220
+   },
+   {
+    "line": 4,
+    "product": "tape/black",
+    "spec": "black|blk",
+    "item_code": "LPS-53930",
+    "description": "Tapewell Insul. Tape BLK",
+    "qty": 20,
+    "unit": "roll",
+    "unit_price": 13.5,
+    "amount": 270
+   },
+   {
+    "line": 5,
+    "product": "dbox/8way",
+    "spec": "\\b8[- ]?way",
+    "item_code": "LPS-85231",
+    "description": "Copperline DB SPN 8WAY",
+    "qty": 144,
+    "unit": "EA",
+    "unit_price": 868,
+    "amount": 124992
+   },
+   {
+    "line": 6,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": "LPS-96221",
+    "description": "Aerostar Fan 900MM BRN",
+    "qty": 16,
+    "unit": "EA",
+    "unit_price": 1640.5,
+    "amount": 26248
+   }
+  ],
+  "subtotal": 222958,
+  "tax_rate": 18,
+  "tax_amount": 40132.44,
+  "total": 263090.44
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": 5,
+   "delivery_note": 5,
+   "invoice": 5
+  },
+  {
+   "order": 6,
+   "delivery_note": 6,
+   "invoice": 6
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "price_raised",
+ "problems": [
+  {
+   "type": "price_raised",
+   "line": 6,
+   "description": "Aerostar Fan 900MM BRN",
+   "billed_qty": 16,
+   "billed_price": 1640.5,
+   "ordered_qty": 16,
+   "ordered_price": 1504,
+   "delivered_qty": 16
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "plain"
+ }
+}

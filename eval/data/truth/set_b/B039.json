@@ -1,0 +1,188 @@
+{
+ "set_id": "B039",
+ "split": "set_b",
+ "trade": "food",
+ "layouts": {
+  "order": "B3",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "MLC/PO/02835",
+  "date": "2026-10-15",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "delivery_date": "2026-10-21",
+  "payment_terms": null,
+  "quote_ref": "QT-9250",
+  "buyer_tax_no": "34-RC-379532-6",
+  "supplier_tax_no": "72-BJ-234258-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "basmati/25kg",
+    "spec": "25\\s?kg",
+    "item_code": null,
+    "description": "Basmati Rice 25 kg",
+    "qty": 20,
+    "unit": "bag",
+    "unit_price": 2333,
+    "amount": 46660
+   },
+   {
+    "line": 2,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": null,
+    "description": "Basmati Rice 5 kg",
+    "qty": 190,
+    "unit": "bag",
+    "unit_price": 484,
+    "amount": 91960
+   },
+   {
+    "line": 3,
+    "product": "tea/250g",
+    "spec": "250\\s?g",
+    "item_code": null,
+    "description": "CTC Tea Dust 250 g",
+    "qty": 45,
+    "unit": "pkt",
+    "unit_price": 129,
+    "amount": 5805
+   }
+  ],
+  "subtotal": 144425,
+  "tax_rate": 5,
+  "tax_amount": 7221.25,
+  "total": 151646.25
+ },
+ "delivery_note": {
+  "dn_number": "OP-DC-6935",
+  "date": "2026-10-29",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": null,
+  "vehicle_no": "ZT 01 NU 2314",
+  "supplier_tax_no": "72-BJ-234258-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "basmati/25kg",
+    "spec": "25\\s?kg",
+    "item_code": null,
+    "description": "Harvest Crest Basmati 25Kg",
+    "qty": 8,
+    "unit": "Bag"
+   },
+   {
+    "line": 2,
+    "product": "tea/250g",
+    "spec": "250\\s?g",
+    "item_code": null,
+    "description": "Hillmist CTC Dust 250GM",
+    "qty": 39,
+    "unit": "pkt"
+   },
+   {
+    "line": 3,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": null,
+    "description": "Rice Basmati - 5KG bag",
+    "qty": 190,
+    "unit": "Bag"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "OP/26/10135",
+  "date": "2026-11-01",
+  "buyer_name": "Merrowgate Learning Campus",
+  "buyer_address": "Survey 19, Hill Road, Ombrela",
+  "supplier_name": "Ottersby Provisions",
+  "supplier_address": "12 Spice Lane, Marlowport",
+  "po_ref": "MLC/PO/02835",
+  "dn_ref": null,
+  "due_date": "2026-11-16",
+  "supplier_tax_no": "72-BJ-234258-1",
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "tea/250g",
+    "spec": "250\\s?g",
+    "item_code": null,
+    "description": "Hillmist CTC Dust 250GM",
+    "qty": 39,
+    "unit": "pkt",
+    "unit_price": 129,
+    "amount": 5031
+   },
+   {
+    "line": 2,
+    "product": "basmati/5kg",
+    "spec": "\\b5\\s?kg",
+    "item_code": null,
+    "description": "5 kg pack, Basmati Rice",
+    "qty": 190,
+    "unit": "Bag",
+    "unit_price": 484,
+    "amount": 91960
+   },
+   {
+    "line": 3,
+    "product": "basmati/25kg",
+    "spec": "25\\s?kg",
+    "item_code": null,
+    "description": "Harvest Crest Basmati 25Kg",
+    "qty": 8,
+    "unit": "Bag",
+    "unit_price": 2333,
+    "amount": 18664
+   }
+  ],
+  "subtotal": 115655,
+  "tax_rate": 5,
+  "tax_amount": 5782.75,
+  "total": 121437.75
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 3
+  },
+  {
+   "order": 2,
+   "delivery_note": 3,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 2,
+   "invoice": 1
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "plain"
+ }
+}

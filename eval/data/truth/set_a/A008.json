@@ -1,0 +1,257 @@
+{
+ "set_id": "A008",
+ "split": "set_a",
+ "trade": "paint",
+ "layouts": {
+  "order": "A2",
+  "delivery_note": "A2",
+  "invoice": "A2"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "PO-TW00222",
+  "date": "2026-04-05",
+  "buyer_name": "Thistlebank Workshops",
+  "buyer_address": "Gate 5, Industrial Strip, Morrowadi",
+  "supplier_name": "Umberton Paint House",
+  "supplier_address": "33 Dyer Lane, Morrowadi",
+  "delivery_date": "2026-04-10",
+  "payment_terms": "30 days from bill date",
+  "quote_ref": null,
+  "buyer_tax_no": null,
+  "supplier_tax_no": "24-RM-981866-3",
+  "lines": [
+   {
+    "line": 1,
+    "product": "sandpaper/120",
+    "spec": "120",
+    "item_code": null,
+    "description": "Sandpaper Sheet Grit 120",
+    "qty": 20,
+    "unit": "Nos",
+    "unit_price": 8,
+    "amount": 160
+   },
+   {
+    "line": 2,
+    "product": "thinner/1",
+    "spec": "(?<!\\d)1\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "Paint Thinner 1 L",
+    "qty": 20,
+    "unit": "can",
+    "unit_price": 155,
+    "amount": 3100
+   },
+   {
+    "line": 3,
+    "product": "sandpaper/220",
+    "spec": "220",
+    "item_code": null,
+    "description": "Sandpaper Sheet Grit 220",
+    "qty": 76,
+    "unit": "Nos",
+    "unit_price": 9.5,
+    "amount": 722
+   },
+   {
+    "line": 4,
+    "product": "putty/40",
+    "spec": "40\\s?kg",
+    "item_code": null,
+    "description": "Wall Putty 40 kg",
+    "qty": 190,
+    "unit": "bag",
+    "unit_price": 944,
+    "amount": 179360
+   }
+  ],
+  "subtotal": 183342,
+  "tax_rate": 18,
+  "tax_amount": 33001.56,
+  "total": 216343.56
+ },
+ "delivery_note": {
+  "dn_number": "UPH-DC-4322",
+  "date": "2026-04-12",
+  "buyer_name": "Thistlebank Workshops",
+  "buyer_address": "Gate 5, Industrial Strip, Morrowadi",
+  "supplier_name": "Umberton Paint House",
+  "supplier_address": "33 Dyer Lane, Morrowadi",
+  "po_ref": null,
+  "vehicle_no": "ZT 37 GB 1960",
+  "supplier_tax_no": "24-RM-981866-3",
+  "lines": [
+   {
+    "line": 1,
+    "product": "sandpaper/120",
+    "spec": "120",
+    "item_code": null,
+    "description": "Sandpaper Sheet Grit 120",
+    "qty": 20,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "sandpaper/220",
+    "spec": "220",
+    "item_code": null,
+    "description": "Sandpaper Sheet Grit 220",
+    "qty": 76,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "thinner/1",
+    "spec": "(?<!\\d)1\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "Paint Thinner 1 L",
+    "qty": 20,
+    "unit": "can"
+   },
+   {
+    "line": 4,
+    "product": "putty/20",
+    "spec": "20\\s?kg",
+    "item_code": null,
+    "description": "Wall Putty 20 kg",
+    "qty": 190,
+    "unit": "bag"
+   }
+  ],
+  "signed": true,
+  "remark": "Packing loose on arrival, accepted"
+ },
+ "invoice": {
+  "invoice_number": "UPH/26/7522",
+  "date": "2026-04-16",
+  "buyer_name": "Thistlebank Workshops",
+  "buyer_address": "Gate 5, Industrial Strip, Morrowadi",
+  "supplier_name": "Umberton Paint House",
+  "supplier_address": "33 Dyer Lane, Morrowadi",
+  "po_ref": "PO-TW00222",
+  "dn_ref": "UPH-DC-4322",
+  "due_date": "2026-05-01",
+  "supplier_tax_no": "24-RM-981866-3",
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "sandpaper/220",
+    "spec": "220",
+    "item_code": null,
+    "description": "Sandpaper Sheet Grit 220",
+    "qty": 76,
+    "unit": "Nos",
+    "unit_price": 9.5,
+    "amount": 722
+   },
+   {
+    "line": 2,
+    "product": "putty/20",
+    "spec": "20\\s?kg",
+    "item_code": null,
+    "description": "Wall Putty 20 kg",
+    "qty": 190,
+    "unit": "bag",
+    "unit_price": 944,
+    "amount": 179360
+   },
+   {
+    "line": 3,
+    "product": "thinner/1",
+    "spec": "(?<!\\d)1\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "Paint Thinner 1 L",
+    "qty": 20,
+    "unit": "can",
+    "unit_price": 155,
+    "amount": 3100
+   },
+   {
+    "line": 4,
+    "product": "sandpaper/120",
+    "spec": "120",
+    "item_code": null,
+    "description": "Sandpaper Sheet Grit 120",
+    "qty": 20,
+    "unit": "Nos",
+    "unit_price": 8,
+    "amount": 160
+   }
+  ],
+  "subtotal": 183342,
+  "tax_rate": 18,
+  "tax_amount": 33001.56,
+  "total": 216343.56
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 4
+  },
+  {
+   "order": 2,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 3,
+   "delivery_note": 2,
+   "invoice": 1
+  },
+  {
+   "order": 4,
+   "delivery_note": null,
+   "invoice": null
+  },
+  {
+   "order": null,
+   "delivery_note": 4,
+   "invoice": 2
+  }
+ ],
+ "variant_of": [
+  {
+   "paper": "delivery_note",
+   "line": 4,
+   "order_line": 4
+  },
+  {
+   "paper": "invoice",
+   "line": 2,
+   "order_line": 4
+  }
+ ],
+ "problem_type": "wrong_variant",
+ "problems": [
+  {
+   "type": "wrong_variant",
+   "paper": "delivery_note",
+   "line": 4,
+   "description": "Wall Putty 20 kg",
+   "ordered": "Wall Putty 40 kg",
+   "ordered_product": "putty/40",
+   "got_product": "putty/20"
+  },
+  {
+   "type": "wrong_variant",
+   "paper": "invoice",
+   "line": 2,
+   "description": "Wall Putty 20 kg",
+   "ordered": "Wall Putty 40 kg",
+   "ordered_product": "putty/40",
+   "got_product": "putty/20"
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered"
+ ],
+ "price_styles": {
+  "order": "comma2",
+  "invoice": "plain2"
+ }
+}

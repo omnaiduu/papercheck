@@ -1,0 +1,257 @@
+{
+ "set_id": "B048",
+ "split": "set_b",
+ "trade": "office",
+ "layouts": {
+  "order": "B4",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-QI03048",
+  "date": "2026-01-08",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "delivery_date": "2026-01-17",
+  "payment_terms": null,
+  "quote_ref": "QT-6745",
+  "buyer_tax_no": "34-RT-523299-9",
+  "supplier_tax_no": "86-ZK-782302-2",
+  "lines": [
+   {
+    "line": 1,
+    "product": "stapler/246",
+    "spec": "24\\s?/\\s?6",
+    "item_code": "QI-10638",
+    "description": "Staple Pins 24/6",
+    "qty": 50,
+    "unit": "pkt",
+    "unit_price": 19,
+    "amount": 950
+   },
+   {
+    "line": 2,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "QI-66726",
+    "description": "Sticky Notes 3x5 in Yellow",
+    "qty": 15,
+    "unit": "pkt",
+    "unit_price": 53,
+    "amount": 795
+   },
+   {
+    "line": 3,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": "QI-34877",
+    "description": "Glue Stick 8 g",
+    "qty": 154,
+    "unit": "Nos",
+    "unit_price": 19,
+    "amount": 2926
+   },
+   {
+    "line": 4,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": "QI-95487",
+    "description": "Sticky Notes 3x3 in Yellow",
+    "qty": 70,
+    "unit": "pkt",
+    "unit_price": 38.5,
+    "amount": 2695
+   }
+  ],
+  "subtotal": 7366,
+  "tax_rate": 12,
+  "tax_amount": 883.92,
+  "total": 8249.92
+ },
+ "delivery_note": {
+  "dn_number": "BT-DC-7148",
+  "date": "2026-01-18",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "po_ref": null,
+  "vehicle_no": "ZT 26 AH 7679",
+  "supplier_tax_no": "86-ZK-782302-2",
+  "lines": [
+   {
+    "line": 1,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "BT-76714",
+    "description": "PIN STAPLE No 10",
+    "qty": 40,
+    "unit": "packet"
+   },
+   {
+    "line": 2,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "BT-62593",
+    "description": "Yellow Self-Stick Notes 3 x 5",
+    "qty": 15,
+    "unit": "packet"
+   },
+   {
+    "line": 3,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": "BT-56071",
+    "description": "Stikwell Glue Stick 8G",
+    "qty": 154,
+    "unit": "Nos"
+   },
+   {
+    "line": 4,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": "BT-69339",
+    "description": "Inkwell Notes 3X3 YLW",
+    "qty": 70,
+    "unit": "packet"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "BT/26/10348",
+  "date": "2026-01-21",
+  "buyer_name": "Quillmont Infraworks",
+  "buyer_address": "14 Larkspur Road, Venmora",
+  "supplier_name": "Brightquill Traders",
+  "supplier_address": "18 Old Post Road, Venmora",
+  "po_ref": null,
+  "dn_ref": "BT-DC-7148",
+  "due_date": "2026-02-20",
+  "supplier_tax_no": "86-ZK-782302-2",
+  "buyer_tax_no": "34-RT-523299-9",
+  "lines": [
+   {
+    "line": 1,
+    "product": "stapler/10",
+    "spec": "no\\.?\\s?10\\b|#10\\b",
+    "item_code": "BT-76714",
+    "description": "PIN STAPLE No 10",
+    "qty": 40,
+    "unit": "packet",
+    "unit_price": 19,
+    "amount": 760
+   },
+   {
+    "line": 2,
+    "product": "notes/3x5",
+    "spec": "3\\s?[xX]\\s?5",
+    "item_code": "BT-62593",
+    "description": "Yellow Self-Stick Notes 3 x 5",
+    "qty": 15,
+    "unit": "packet",
+    "unit_price": 53,
+    "amount": 795
+   },
+   {
+    "line": 3,
+    "product": "glue/8g",
+    "spec": "(?<!\\d)8\\s?g",
+    "item_code": "BT-56071",
+    "description": "Stikwell Glue Stick 8G",
+    "qty": 154,
+    "unit": "Nos",
+    "unit_price": 19,
+    "amount": 2926
+   },
+   {
+    "line": 4,
+    "product": "notes/3x3",
+    "spec": "3\\s?[xX]\\s?3",
+    "item_code": "BT-69339",
+    "description": "Yellow Self-Stick Notes 3 x 3",
+    "qty": 70,
+    "unit": "packet",
+    "unit_price": 38.5,
+    "amount": 2695
+   }
+  ],
+  "subtotal": 7176,
+  "tax_rate": 12,
+  "tax_amount": 861.12,
+  "total": 8037.12
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": null,
+   "invoice": null
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 4,
+   "delivery_note": 4,
+   "invoice": 4
+  },
+  {
+   "order": null,
+   "delivery_note": 1,
+   "invoice": 1
+  }
+ ],
+ "variant_of": [
+  {
+   "paper": "delivery_note",
+   "line": 1,
+   "order_line": 1
+  },
+  {
+   "paper": "invoice",
+   "line": 1,
+   "order_line": 1
+  }
+ ],
+ "problem_type": "wrong_variant",
+ "problems": [
+  {
+   "type": "wrong_variant",
+   "paper": "delivery_note",
+   "line": 1,
+   "description": "PIN STAPLE No 10",
+   "ordered": "Staple Pins 24/6",
+   "ordered_product": "stapler/246",
+   "got_product": "stapler/10"
+  },
+  {
+   "type": "wrong_variant",
+   "paper": "invoice",
+   "line": 1,
+   "description": "PIN STAPLE No 10",
+   "ordered": "Staple Pins 24/6",
+   "ordered_product": "stapler/246",
+   "got_product": "stapler/10"
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "plain"
+ }
+}

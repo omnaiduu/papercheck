@@ -1,0 +1,186 @@
+{
+ "set_id": "A007",
+ "split": "set_a",
+ "trade": "plumbing",
+ "layouts": {
+  "order": "A1",
+  "delivery_note": "A1",
+  "invoice": "A1"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "VCS/PO/00202",
+  "date": "2026-05-06",
+  "buyer_name": "Vireo Community School",
+  "buyer_address": "71 Orchard Path, Delmaran",
+  "supplier_name": "Hollin & Reed Sanitary",
+  "supplier_address": "8 Potters Row, Pinnacove",
+  "delivery_date": "2026-05-19",
+  "payment_terms": null,
+  "quote_ref": null,
+  "buyer_tax_no": null,
+  "supplier_tax_no": "67-SF-631776-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tap/pillar",
+    "spec": "pillar",
+    "item_code": "VCS-19154",
+    "description": "Pillar Cock Tap Chrome 15 mm",
+    "qty": 18,
+    "unit": "Nos",
+    "unit_price": 446,
+    "amount": 8028
+   },
+   {
+    "line": 2,
+    "product": "solvent/250",
+    "spec": "250\\s?ml",
+    "item_code": "VCS-21816",
+    "description": "Solvent Cement 250 ml",
+    "qty": 16,
+    "unit": "tin",
+    "unit_price": 136,
+    "amount": 2176
+   },
+   {
+    "line": 3,
+    "product": "solvent/100",
+    "spec": "100\\s?ml",
+    "item_code": "VCS-91610",
+    "description": "Solvent Cement 100 ml",
+    "qty": 30,
+    "unit": "tin",
+    "unit_price": 66,
+    "amount": 1980
+   }
+  ],
+  "subtotal": 12184,
+  "tax_rate": 18,
+  "tax_amount": 2193.12,
+  "total": 14377.12
+ },
+ "delivery_note": {
+  "dn_number": "HRS-DC-4302",
+  "date": "2026-05-19",
+  "buyer_name": "Vireo Community School",
+  "buyer_address": "71 Orchard Path, Delmaran",
+  "supplier_name": "Hollin & Reed Sanitary",
+  "supplier_address": "8 Potters Row, Pinnacove",
+  "po_ref": "VCS/PO/00202",
+  "vehicle_no": "ZT 14 KA 9297",
+  "supplier_tax_no": "67-SF-631776-5",
+  "lines": [
+   {
+    "line": 1,
+    "product": "solvent/100",
+    "spec": "100\\s?ml",
+    "item_code": "HRS-23184",
+    "description": "Solvent Cement 100 ml",
+    "qty": 30,
+    "unit": "tin"
+   },
+   {
+    "line": 2,
+    "product": "solvent/250",
+    "spec": "250\\s?ml",
+    "item_code": "HRS-34433",
+    "description": "Solvent Cement 250 ml",
+    "qty": 16,
+    "unit": "tin"
+   },
+   {
+    "line": 3,
+    "product": "tap/pillar",
+    "spec": "pillar",
+    "item_code": "HRS-21481",
+    "description": "Pillar Cock Tap Chrome 15 mm",
+    "qty": 18,
+    "unit": "Nos"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "HRS/26/7502",
+  "date": "2026-05-21",
+  "buyer_name": "Vireo Community School",
+  "buyer_address": "71 Orchard Path, Delmaran",
+  "supplier_name": "Hollin & Reed Sanitary",
+  "supplier_address": "8 Potters Row, Pinnacove",
+  "po_ref": "VCS/PO/00202",
+  "dn_ref": null,
+  "due_date": "2026-06-20",
+  "supplier_tax_no": "67-SF-631776-5",
+  "buyer_tax_no": "84-TP-928593-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "solvent/100",
+    "spec": "100\\s?ml",
+    "item_code": "HRS-23184",
+    "description": "Solvent Cement 100 ml",
+    "qty": 30,
+    "unit": "tin",
+    "unit_price": 66,
+    "amount": 1980
+   },
+   {
+    "line": 2,
+    "product": "solvent/250",
+    "spec": "250\\s?ml",
+    "item_code": "HRS-34433",
+    "description": "Solvent Cement 250 ml",
+    "qty": 16,
+    "unit": "tin",
+    "unit_price": 136,
+    "amount": 2176
+   },
+   {
+    "line": 3,
+    "product": "tap/pillar",
+    "spec": "pillar",
+    "item_code": "HRS-21481",
+    "description": "Pillar Cock Tap Chrome 15 mm",
+    "qty": 18,
+    "unit": "Nos",
+    "unit_price": 446,
+    "amount": 8028
+   }
+  ],
+  "subtotal": 12184,
+  "tax_rate": 18,
+  "tax_amount": 2193.12,
+  "total": 14377.12
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 3,
+   "invoice": 3
+  },
+  {
+   "order": 2,
+   "delivery_note": 2,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 1,
+   "invoice": 1
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "none",
+ "problems": [],
+ "verdict": "pass",
+ "tags": [
+  "similar_items",
+  "reordered"
+ ],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "comma0"
+ }
+}

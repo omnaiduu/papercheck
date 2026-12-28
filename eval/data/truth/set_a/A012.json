@@ -1,0 +1,459 @@
+{
+ "set_id": "A012",
+ "split": "set_a",
+ "trade": "cleaning",
+ "layouts": {
+  "order": "A2",
+  "delivery_note": "A2",
+  "invoice": "A2"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-TW00327",
+  "date": "2026-07-27",
+  "buyer_name": "Thistlebank Workshops",
+  "buyer_address": "Gate 5, Industrial Strip, Morrowadi",
+  "supplier_name": "Mistral Janitorial Goods",
+  "supplier_address": "64 North Parade, Delmaran",
+  "delivery_date": "2026-08-11",
+  "payment_terms": "Net 30 days",
+  "quote_ref": "QT-6666",
+  "buyer_tax_no": "80-VN-313910-4",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "tissue/napkin",
+    "spec": "napkin",
+    "item_code": null,
+    "description": "Paper Napkins (100 pcs)",
+    "qty": 95,
+    "unit": "pkt",
+    "unit_price": 34.5,
+    "amount": 3277.5
+   },
+   {
+    "line": 2,
+    "product": "mop/wet",
+    "spec": "\\bwet",
+    "item_code": null,
+    "description": "Wet Mop with Handle",
+    "qty": 188,
+    "unit": "Nos",
+    "unit_price": 190,
+    "amount": 35720
+   },
+   {
+    "line": 3,
+    "product": "handwash/1",
+    "spec": "(?<!\\d)1\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "Liquid Handwash 1 L",
+    "qty": 14,
+    "unit": "can",
+    "unit_price": 122,
+    "amount": 1708
+   },
+   {
+    "line": 4,
+    "product": "garbag/large",
+    "spec": "30\\s?[xX]\\s?37",
+    "item_code": null,
+    "description": "Garbage Bags 30x37 (30 pcs)",
+    "qty": 75,
+    "unit": "pkt",
+    "unit_price": 136,
+    "amount": 10200
+   },
+   {
+    "line": 5,
+    "product": "mop/dry",
+    "spec": "\\bdry",
+    "item_code": null,
+    "description": "Dry Mop with Handle",
+    "qty": 48,
+    "unit": "Nos",
+    "unit_price": 268,
+    "amount": 12864
+   },
+   {
+    "line": 6,
+    "product": "handwash/5",
+    "spec": "(?<!\\d)5\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "Liquid Handwash 5 L",
+    "qty": 27,
+    "unit": "can",
+    "unit_price": 501,
+    "amount": 13527
+   },
+   {
+    "line": 7,
+    "product": "floorclean/pine",
+    "spec": "pine",
+    "item_code": null,
+    "description": "Floor Cleaner Pine 5 L",
+    "qty": 11,
+    "unit": "can",
+    "unit_price": 328,
+    "amount": 3608
+   },
+   {
+    "line": 8,
+    "product": "garbag/med",
+    "spec": "19\\s?[xX]\\s?21",
+    "item_code": null,
+    "description": "Garbage Bags 19x21 (30 pcs)",
+    "qty": 60,
+    "unit": "pkt",
+    "unit_price": 65.5,
+    "amount": 3930
+   },
+   {
+    "line": 9,
+    "product": "glove/l",
+    "spec": "(\\blarge|size L\\b|\\(L\\))",
+    "item_code": null,
+    "description": "Rubber Gloves Large",
+    "qty": 60,
+    "unit": "pair",
+    "unit_price": 43.5,
+    "amount": 2610
+   },
+   {
+    "line": 10,
+    "product": "floorclean/lemon",
+    "spec": "lemon",
+    "item_code": null,
+    "description": "Floor Cleaner Lemon 5 L",
+    "qty": 16,
+    "unit": "can",
+    "unit_price": 333,
+    "amount": 5328
+   }
+  ],
+  "subtotal": 92772.5,
+  "tax_rate": 12,
+  "tax_amount": 11132.7,
+  "total": 103905.2
+ },
+ "delivery_note": {
+  "dn_number": "MJG-DC-4427",
+  "date": "2026-08-06",
+  "buyer_name": "Thistlebank Workshops",
+  "buyer_address": "Gate 5, Industrial Strip, Morrowadi",
+  "supplier_name": "Mistral Janitorial Goods",
+  "supplier_address": "64 North Parade, Delmaran",
+  "po_ref": null,
+  "vehicle_no": "ZT 18 UH 2820",
+  "supplier_tax_no": "18-CL-245896-1",
+  "lines": [
+   {
+    "line": 1,
+    "product": "floorclean/pine",
+    "spec": "pine",
+    "item_code": null,
+    "description": "Pine Floor Cleaning Liquid 5Ltr",
+    "qty": 11,
+    "unit": "Can"
+   },
+   {
+    "line": 2,
+    "product": "tissue/napkin",
+    "spec": "napkin",
+    "item_code": null,
+    "description": "TISSUE NAPKIN PK100",
+    "qty": 95,
+    "unit": "pkt"
+   },
+   {
+    "line": 3,
+    "product": "garbag/large",
+    "spec": "30\\s?[xX]\\s?37",
+    "item_code": null,
+    "description": "Bin Liners 30 x 37 in, 30s",
+    "qty": 75,
+    "unit": "pkt"
+   },
+   {
+    "line": 4,
+    "product": "garbag/med",
+    "spec": "19\\s?[xX]\\s?21",
+    "item_code": null,
+    "description": "Bin Liners 19 x 21 in, 30s",
+    "qty": 60,
+    "unit": "pkt"
+   },
+   {
+    "line": 5,
+    "product": "handwash/5",
+    "spec": "(?<!\\d)5\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "Brisk Handwash 5L",
+    "qty": 27,
+    "unit": "Can"
+   },
+   {
+    "line": 6,
+    "product": "glove/l",
+    "spec": "(\\blarge|size L\\b|\\(L\\))",
+    "item_code": null,
+    "description": "Household Gloves (L) rubber",
+    "qty": 60,
+    "unit": "pair"
+   },
+   {
+    "line": 7,
+    "product": "mop/wet",
+    "spec": "\\bwet",
+    "item_code": null,
+    "description": "MOP WET W/ROD",
+    "qty": 188,
+    "unit": "pcs"
+   },
+   {
+    "line": 8,
+    "product": "floorclean/lemon",
+    "spec": "lemon",
+    "item_code": null,
+    "description": "Lemon Floor Cleaning Liquid 5Ltr",
+    "qty": 16,
+    "unit": "Can"
+   },
+   {
+    "line": 9,
+    "product": "mop/dry",
+    "spec": "\\bdry",
+    "item_code": null,
+    "description": "Mop, Dry type (with stick)",
+    "qty": 48,
+    "unit": "pcs"
+   },
+   {
+    "line": 10,
+    "product": "handwash/1",
+    "spec": "(?<!\\d)1\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "Hand Wash Liquid - 1Ltr",
+    "qty": 14,
+    "unit": "Can"
+   }
+  ],
+  "signed": false,
+  "remark": "Outer wrap torn - contents accepted"
+ },
+ "invoice": {
+  "invoice_number": "MJG/26/7627",
+  "date": "2026-08-07",
+  "buyer_name": "Thistlebank Workshops",
+  "buyer_address": "Gate 5, Industrial Strip, Morrowadi",
+  "supplier_name": "Mistral Janitorial Goods",
+  "supplier_address": "64 North Parade, Delmaran",
+  "po_ref": "PO-TW00327",
+  "dn_ref": "MJG-DC-4427",
+  "due_date": "2026-09-21",
+  "supplier_tax_no": "18-CL-245896-1",
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "garbag/large",
+    "spec": "30\\s?[xX]\\s?37",
+    "item_code": null,
+    "description": "Bin Liners 30 x 37 in, 30s",
+    "qty": 75,
+    "unit": "Pkt",
+    "unit_price": 136,
+    "amount": 10200
+   },
+   {
+    "line": 2,
+    "product": "mop/wet",
+    "spec": "\\bwet",
+    "item_code": null,
+    "description": "MOP WET W/ROD",
+    "qty": 188,
+    "unit": "Nos",
+    "unit_price": 190,
+    "amount": 35720
+   },
+   {
+    "line": 3,
+    "product": "handwash/5",
+    "spec": "(?<!\\d)5\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "Hand Wash Liquid - 5Ltr",
+    "qty": 27,
+    "unit": "can",
+    "unit_price": 501,
+    "amount": 13527
+   },
+   {
+    "line": 4,
+    "product": "glove/l",
+    "spec": "(\\blarge|size L\\b|\\(L\\))",
+    "item_code": null,
+    "description": "Household Gloves (L) rubber",
+    "qty": 60,
+    "unit": "Pair",
+    "unit_price": 43.5,
+    "amount": 2610
+   },
+   {
+    "line": 5,
+    "product": "tissue/mfold",
+    "spec": "m[- ]?fold",
+    "item_code": null,
+    "description": "TOWEL M-FOLD PK150",
+    "qty": 95,
+    "unit": "Pkt",
+    "unit_price": 34.5,
+    "amount": 3277.5
+   },
+   {
+    "line": 6,
+    "product": "floorclean/pine",
+    "spec": "pine",
+    "item_code": null,
+    "description": "Pine Floor Cleaning Liquid 5Ltr",
+    "qty": 11,
+    "unit": "can",
+    "unit_price": 328,
+    "amount": 3608
+   },
+   {
+    "line": 7,
+    "product": "floorclean/lemon",
+    "spec": "lemon",
+    "item_code": null,
+    "description": "Lemon Floor Cleaning Liquid 5Ltr",
+    "qty": 16,
+    "unit": "can",
+    "unit_price": 333,
+    "amount": 5328
+   },
+   {
+    "line": 8,
+    "product": "mop/dry",
+    "spec": "\\bdry",
+    "item_code": null,
+    "description": "Mop, Dry type (with stick)",
+    "qty": 48,
+    "unit": "Nos",
+    "unit_price": 268,
+    "amount": 12864
+   },
+   {
+    "line": 9,
+    "product": "garbag/med",
+    "spec": "19\\s?[xX]\\s?21",
+    "item_code": null,
+    "description": "Bin Liners 19 x 21 in, 30s",
+    "qty": 60,
+    "unit": "Pkt",
+    "unit_price": 65.5,
+    "amount": 3930
+   },
+   {
+    "line": 10,
+    "product": "handwash/1",
+    "spec": "(?<!\\d)1\\s?(L\\b|Ltr)",
+    "item_code": null,
+    "description": "Hand Wash Liquid - 1Ltr",
+    "qty": 14,
+    "unit": "can",
+    "unit_price": 122,
+    "amount": 1708
+   }
+  ],
+  "subtotal": 92772.5,
+  "tax_rate": 12,
+  "tax_amount": 11132.7,
+  "total": 103905.2
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 2,
+   "invoice": null
+  },
+  {
+   "order": 2,
+   "delivery_note": 7,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 10,
+   "invoice": 10
+  },
+  {
+   "order": 4,
+   "delivery_note": 3,
+   "invoice": 1
+  },
+  {
+   "order": 5,
+   "delivery_note": 9,
+   "invoice": 8
+  },
+  {
+   "order": 6,
+   "delivery_note": 5,
+   "invoice": 3
+  },
+  {
+   "order": 7,
+   "delivery_note": 1,
+   "invoice": 6
+  },
+  {
+   "order": 8,
+   "delivery_note": 4,
+   "invoice": 9
+  },
+  {
+   "order": 9,
+   "delivery_note": 6,
+   "invoice": 4
+  },
+  {
+   "order": 10,
+   "delivery_note": 8,
+   "invoice": 7
+  },
+  {
+   "order": null,
+   "delivery_note": null,
+   "invoice": 5
+  }
+ ],
+ "variant_of": [
+  {
+   "paper": "invoice",
+   "line": 5,
+   "order_line": 1
+  }
+ ],
+ "problem_type": "wrong_variant",
+ "problems": [
+  {
+   "type": "wrong_variant",
+   "paper": "invoice",
+   "line": 5,
+   "description": "TOWEL M-FOLD PK150",
+   "ordered": "Paper Napkins (100 pcs)",
+   "ordered_product": "tissue/napkin",
+   "got_product": "tissue/mfold"
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items",
+  "reordered"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "plain2"
+ }
+}

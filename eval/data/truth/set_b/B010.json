@@ -1,0 +1,223 @@
+{
+ "set_id": "B010",
+ "split": "set_b",
+ "trade": "electrical",
+ "layouts": {
+  "order": "B2",
+  "delivery_note": "B1",
+  "invoice": "B1"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "BRT/PO/02145",
+  "date": "2026-05-06",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "delivery_date": "2026-05-20",
+  "payment_terms": "Net 15 days",
+  "quote_ref": "QT-5437",
+  "buyer_tax_no": "74-ZJ-109123-4",
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": "BRT-88288",
+    "description": "Ceiling Fan 900 mm Brown",
+    "qty": 166,
+    "unit": "Nos",
+    "unit_price": 1344,
+    "amount": 223104
+   },
+   {
+    "line": 2,
+    "product": "fan/1200",
+    "spec": "1200",
+    "item_code": "BRT-66225",
+    "description": "Ceiling Fan 1200 mm Brown",
+    "qty": 170,
+    "unit": "Nos",
+    "unit_price": 1756,
+    "amount": 298520
+   },
+   {
+    "line": 3,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": "BRT-83318",
+    "description": "LED Batten 4 ft Cool White",
+    "qty": 190,
+    "unit": "Nos",
+    "unit_price": 334,
+    "amount": 63460
+   }
+  ],
+  "subtotal": 585084,
+  "tax_rate": 18,
+  "tax_amount": 105315.12,
+  "total": 690399.12
+ },
+ "delivery_note": {
+  "dn_number": "LPS-DC-6245",
+  "date": "2026-05-13",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "po_ref": "BRT/PO/02145",
+  "vehicle_no": null,
+  "supplier_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": null,
+    "description": "900mm Sweep Ceiling Fan - Brown",
+    "qty": 166,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": null,
+    "description": "12W LED Lamp B22 CW",
+    "qty": 146,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "fan/1200",
+    "spec": "1200",
+    "item_code": null,
+    "description": "1200mm Sweep Ceiling Fan - Brown",
+    "qty": 122,
+    "unit": "Nos"
+   },
+   {
+    "line": 4,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": null,
+    "description": "Nimbra Batten 4FT (cool white)",
+    "qty": 107,
+    "unit": "Nos"
+   }
+  ],
+  "signed": false,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "LPS/26/9445",
+  "date": "2026-05-14",
+  "buyer_name": "Brindlewick Residency Trust",
+  "buyer_address": "3 Temple View, Sarnagiri",
+  "supplier_name": "Lodestar Power Supplies",
+  "supplier_address": "B-14 Trade Centre, Tessarud",
+  "po_ref": null,
+  "dn_ref": null,
+  "due_date": "2026-06-13",
+  "supplier_tax_no": null,
+  "buyer_tax_no": "74-ZJ-109123-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "fan/900",
+    "spec": "(?<!\\d)900",
+    "item_code": null,
+    "description": "900mm Sweep Ceiling Fan - Brown",
+    "qty": 166,
+    "unit": "EA",
+    "unit_price": 1344,
+    "amount": 223104
+   },
+   {
+    "line": 2,
+    "product": "fan/1200",
+    "spec": "1200",
+    "item_code": null,
+    "description": "1200mm Sweep Ceiling Fan - Brown",
+    "qty": 122,
+    "unit": "EA",
+    "unit_price": 1756,
+    "amount": 214232
+   },
+   {
+    "line": 3,
+    "product": "batten/4ft",
+    "spec": "\\b4\\s?(ft|feet|')",
+    "item_code": null,
+    "description": "Nimbra Batten 4FT (cool white)",
+    "qty": 107,
+    "unit": "EA",
+    "unit_price": 334,
+    "amount": 35738
+   },
+   {
+    "line": 4,
+    "product": "bulb/12w",
+    "spec": "12\\s?W",
+    "item_code": null,
+    "description": "12W LED Lamp B22 CW",
+    "qty": 146,
+    "unit": "EA",
+    "unit_price": 112,
+    "amount": 16352
+   }
+  ],
+  "subtotal": 489426,
+  "tax_rate": 18,
+  "tax_amount": 88096.68,
+  "total": 577522.68
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 3,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 4,
+   "invoice": 3
+  },
+  {
+   "order": null,
+   "delivery_note": 2,
+   "invoice": 4
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_not_ordered",
+ "problems": [
+  {
+   "type": "billed_not_ordered",
+   "line": 4,
+   "description": "12W LED Lamp B22 CW",
+   "billed_qty": 146,
+   "billed_price": 112,
+   "ordered_qty": null,
+   "ordered_price": null,
+   "delivered_qty": 146
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "similar_items",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "comma0",
+  "invoice": "plain"
+ }
+}

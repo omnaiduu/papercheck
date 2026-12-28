@@ -1,0 +1,332 @@
+{
+ "set_id": "A004",
+ "split": "set_a",
+ "trade": "plumbing",
+ "layouts": {
+  "order": "A2",
+  "delivery_note": "A2",
+  "invoice": "A2"
+ },
+ "wording_varies": false,
+ "order": {
+  "po_number": "VCS/PO/00161",
+  "date": "2026-07-04",
+  "buyer_name": "Vireo Community School",
+  "buyer_address": "71 Orchard Path, Delmaran",
+  "supplier_name": "Kingfisher Pipe Depot",
+  "supplier_address": "16 Canal Street, Asterhalli",
+  "delivery_date": null,
+  "payment_terms": null,
+  "quote_ref": "QT-3255",
+  "buyer_tax_no": null,
+  "supplier_tax_no": "81-RH-951580-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "valve/15",
+    "spec": "15\\s?mm",
+    "item_code": null,
+    "description": "Brass Ball Valve 15 mm",
+    "qty": 168,
+    "unit": "Nos",
+    "unit_price": 152,
+    "amount": 25536
+   },
+   {
+    "line": 2,
+    "product": "tank/500",
+    "spec": "(?<!\\d)500\\s?(L|lit)",
+    "item_code": null,
+    "description": "Water Tank 500 L Triple Layer",
+    "qty": 22,
+    "unit": "Nos",
+    "unit_price": 3231,
+    "amount": 71082
+   },
+   {
+    "line": 3,
+    "product": "tap/bib",
+    "spec": "\\bbib",
+    "item_code": null,
+    "description": "Bib Cock Tap Chrome 15 mm",
+    "qty": 184,
+    "unit": "Nos",
+    "unit_price": 278,
+    "amount": 51152
+   },
+   {
+    "line": 4,
+    "product": "upvcpipe/half",
+    "spec": "(?<![\\d/])1/2\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "UPVC Pipe 1/2 inch x 3 m",
+    "qty": 168,
+    "unit": "Nos",
+    "unit_price": 139,
+    "amount": 23352
+   },
+   {
+    "line": 5,
+    "product": "tap/pillar",
+    "spec": "pillar",
+    "item_code": null,
+    "description": "Pillar Cock Tap Chrome 15 mm",
+    "qty": 200,
+    "unit": "Nos",
+    "unit_price": 432,
+    "amount": 86400
+   },
+   {
+    "line": 6,
+    "product": "elbow/90",
+    "spec": "90\\s?(deg|\u00b0)",
+    "item_code": null,
+    "description": "CPVC Elbow 25 mm 90 deg",
+    "qty": 30,
+    "unit": "Nos",
+    "unit_price": 21,
+    "amount": 630
+   }
+  ],
+  "subtotal": 258152,
+  "tax_rate": 18,
+  "tax_amount": 46467.36,
+  "total": 304619.36
+ },
+ "delivery_note": {
+  "dn_number": "KPD-DC-4261",
+  "date": "2026-07-11",
+  "buyer_name": "Vireo Community School",
+  "buyer_address": "71 Orchard Path, Delmaran",
+  "supplier_name": "Kingfisher Pipe Depot",
+  "supplier_address": "16 Canal Street, Asterhalli",
+  "po_ref": "VCS/PO/00161",
+  "vehicle_no": "ZT 32 GF 9366",
+  "supplier_tax_no": "81-RH-951580-4",
+  "lines": [
+   {
+    "line": 1,
+    "product": "valve/15",
+    "spec": "15\\s?mm",
+    "item_code": null,
+    "description": "Brass Ball Valve 15 mm",
+    "qty": 116,
+    "unit": "Nos"
+   },
+   {
+    "line": 2,
+    "product": "tap/bib",
+    "spec": "\\bbib",
+    "item_code": null,
+    "description": "Bib Cock Tap Chrome 15 mm",
+    "qty": 184,
+    "unit": "Nos"
+   },
+   {
+    "line": 3,
+    "product": "ptfe/19",
+    "spec": "19\\s?mm",
+    "item_code": null,
+    "description": "PTFE Thread Seal Tape 19 mm",
+    "qty": 50,
+    "unit": "roll"
+   },
+   {
+    "line": 4,
+    "product": "tank/500",
+    "spec": "(?<!\\d)500\\s?(L|lit)",
+    "item_code": null,
+    "description": "Water Tank 500 L Triple Layer",
+    "qty": 22,
+    "unit": "Nos"
+   },
+   {
+    "line": 5,
+    "product": "tap/pillar",
+    "spec": "pillar",
+    "item_code": null,
+    "description": "Pillar Cock Tap Chrome 15 mm",
+    "qty": 200,
+    "unit": "Nos"
+   },
+   {
+    "line": 6,
+    "product": "elbow/90",
+    "spec": "90\\s?(deg|\u00b0)",
+    "item_code": null,
+    "description": "CPVC Elbow 25 mm 90 deg",
+    "qty": 30,
+    "unit": "Nos"
+   },
+   {
+    "line": 7,
+    "product": "upvcpipe/half",
+    "spec": "(?<![\\d/])1/2\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "UPVC Pipe 1/2 inch x 3 m",
+    "qty": 168,
+    "unit": "Nos"
+   }
+  ],
+  "signed": true,
+  "remark": null
+ },
+ "invoice": {
+  "invoice_number": "KPD/26/7461",
+  "date": "2026-07-12",
+  "buyer_name": "Vireo Community School",
+  "buyer_address": "71 Orchard Path, Delmaran",
+  "supplier_name": "Kingfisher Pipe Depot",
+  "supplier_address": "16 Canal Street, Asterhalli",
+  "po_ref": "VCS/PO/00161",
+  "dn_ref": "KPD-DC-4261",
+  "due_date": null,
+  "supplier_tax_no": null,
+  "buyer_tax_no": null,
+  "lines": [
+   {
+    "line": 1,
+    "product": "elbow/90",
+    "spec": "90\\s?(deg|\u00b0)",
+    "item_code": null,
+    "description": "CPVC Elbow 25 mm 90 deg",
+    "qty": 30,
+    "unit": "Nos",
+    "unit_price": 21,
+    "amount": 630
+   },
+   {
+    "line": 2,
+    "product": "ptfe/19",
+    "spec": "19\\s?mm",
+    "item_code": null,
+    "description": "PTFE Thread Seal Tape 19 mm",
+    "qty": 50,
+    "unit": "roll",
+    "unit_price": 19,
+    "amount": 950
+   },
+   {
+    "line": 3,
+    "product": "upvcpipe/half",
+    "spec": "(?<![\\d/])1/2\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "UPVC Pipe 1/2 inch x 3 m",
+    "qty": 168,
+    "unit": "Nos",
+    "unit_price": 139,
+    "amount": 23352
+   },
+   {
+    "line": 4,
+    "product": "valve/15",
+    "spec": "15\\s?mm",
+    "item_code": null,
+    "description": "Brass Ball Valve 15 mm",
+    "qty": 116,
+    "unit": "Nos",
+    "unit_price": 152,
+    "amount": 17632
+   },
+   {
+    "line": 5,
+    "product": "tap/bib",
+    "spec": "\\bbib",
+    "item_code": null,
+    "description": "Bib Cock Tap Chrome 15 mm",
+    "qty": 184,
+    "unit": "Nos",
+    "unit_price": 278,
+    "amount": 51152
+   },
+   {
+    "line": 6,
+    "product": "tap/pillar",
+    "spec": "pillar",
+    "item_code": null,
+    "description": "Pillar Cock Tap Chrome 15 mm",
+    "qty": 200,
+    "unit": "Nos",
+    "unit_price": 432,
+    "amount": 86400
+   },
+   {
+    "line": 7,
+    "product": "tank/500",
+    "spec": "(?<!\\d)500\\s?(L|lit)",
+    "item_code": null,
+    "description": "Water Tank 500 L Triple Layer",
+    "qty": 22,
+    "unit": "Nos",
+    "unit_price": 3231,
+    "amount": 71082
+   }
+  ],
+  "subtotal": 251198,
+  "tax_rate": 18,
+  "tax_amount": 45215.64,
+  "total": 296413.64
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": 1,
+   "invoice": 4
+  },
+  {
+   "order": 2,
+   "delivery_note": 4,
+   "invoice": 7
+  },
+  {
+   "order": 3,
+   "delivery_note": 2,
+   "invoice": 5
+  },
+  {
+   "order": 4,
+   "delivery_note": 7,
+   "invoice": 3
+  },
+  {
+   "order": 5,
+   "delivery_note": 5,
+   "invoice": 6
+  },
+  {
+   "order": 6,
+   "delivery_note": 6,
+   "invoice": 1
+  },
+  {
+   "order": null,
+   "delivery_note": 3,
+   "invoice": 2
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_not_ordered",
+ "problems": [
+  {
+   "type": "billed_not_ordered",
+   "line": 2,
+   "description": "PTFE Thread Seal Tape 19 mm",
+   "billed_qty": 50,
+   "billed_price": 19,
+   "ordered_qty": null,
+   "ordered_price": null,
+   "delivered_qty": 50
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "short_delivery_billed_correctly",
+  "similar_items",
+  "reordered",
+  "price_format"
+ ],
+ "price_styles": {
+  "order": "plain2",
+  "invoice": "plain"
+ }
+}

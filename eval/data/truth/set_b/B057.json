@@ -1,0 +1,187 @@
+{
+ "set_id": "B057",
+ "split": "set_b",
+ "trade": "building",
+ "layouts": {
+  "order": "B1",
+  "delivery_note": "B4",
+  "invoice": "B4"
+ },
+ "wording_varies": true,
+ "order": {
+  "po_number": "PO-OHS03191",
+  "date": "2026-02-20",
+  "buyer_name": "Oakfen Hospitality Services",
+  "buyer_address": "221 Mill Lane, Dravenport",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "delivery_date": null,
+  "payment_terms": "Net 15 days",
+  "quote_ref": null,
+  "buyer_tax_no": "36-WT-934002-6",
+  "supplier_tax_no": "10-RT-778566-7",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tmt/10mm",
+    "spec": "10\\s?mm",
+    "item_code": null,
+    "description": "TMT Steel Bar Fe500 10 mm x 12 m",
+    "qty": 120,
+    "unit": "Nos",
+    "unit_price": 465,
+    "amount": 55800
+   },
+   {
+    "line": 2,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": null,
+    "description": "TMT Steel Bar Fe500 12 mm x 12 m",
+    "qty": 66,
+    "unit": "Nos",
+    "unit_price": 654,
+    "amount": 43164
+   },
+   {
+    "line": 3,
+    "product": "block/4in",
+    "spec": "\\b4\\s?(in|inch|\")",
+    "item_code": null,
+    "description": "Solid Concrete Block 4 inch",
+    "qty": 192,
+    "unit": "Nos",
+    "unit_price": 36,
+    "amount": 6912
+   }
+  ],
+  "subtotal": 105876,
+  "tax_rate": 18,
+  "tax_amount": 19057.68,
+  "total": 124933.68
+ },
+ "delivery_note": {
+  "dn_number": "DMC-DC-7291",
+  "date": "2026-03-05",
+  "buyer_name": "Oakfen Hospitality Services",
+  "buyer_address": "221 Mill Lane, Dravenport",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "po_ref": null,
+  "vehicle_no": "ZT 37 BC 1014",
+  "supplier_tax_no": "10-RT-778566-7",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "DMC-40216",
+    "description": "12mm TMT Rebar Fe500 (12m)",
+    "qty": 66,
+    "unit": "No."
+   },
+   {
+    "line": 2,
+    "product": "block/4in",
+    "spec": "\\b4\\s?(in|inch|\")",
+    "item_code": "DMC-43634",
+    "description": "CONC. BLOCK SOLID 4 INCH",
+    "qty": 192,
+    "unit": "No."
+   }
+  ],
+  "signed": false,
+  "remark": "TMT Steel Bar Fe500 10 mm x 12 m - not received yet"
+ },
+ "invoice": {
+  "invoice_number": "DMC/26/10491",
+  "date": "2026-03-09",
+  "buyer_name": "Oakfen Hospitality Services",
+  "buyer_address": "221 Mill Lane, Dravenport",
+  "supplier_name": "Durnwell Materials Co",
+  "supplier_address": "118 Ring Road, Ombrela",
+  "po_ref": "PO-OHS03191",
+  "dn_ref": "DMC-DC-7291",
+  "due_date": "2026-04-08",
+  "supplier_tax_no": "10-RT-778566-7",
+  "buyer_tax_no": "36-WT-934002-6",
+  "lines": [
+   {
+    "line": 1,
+    "product": "tmt/10mm",
+    "spec": "10\\s?mm",
+    "item_code": "DMC-87987",
+    "description": "Rebar TMT 10 mm Fe-500, 12 m len",
+    "qty": 120,
+    "unit": "No.",
+    "unit_price": 465,
+    "amount": 55800
+   },
+   {
+    "line": 2,
+    "product": "tmt/12mm",
+    "spec": "12\\s?mm",
+    "item_code": "DMC-40216",
+    "description": "12mm TMT Rebar Fe500 (12m)",
+    "qty": 66,
+    "unit": "No.",
+    "unit_price": 654,
+    "amount": 43164
+   },
+   {
+    "line": 3,
+    "product": "block/4in",
+    "spec": "\\b4\\s?(in|inch|\")",
+    "item_code": "DMC-43634",
+    "description": "4in Concrete Solid Block",
+    "qty": 192,
+    "unit": "No.",
+    "unit_price": 36,
+    "amount": 6912
+   }
+  ],
+  "subtotal": 105876,
+  "tax_rate": 18,
+  "tax_amount": 19057.68,
+  "total": 124933.68
+ },
+ "matches": [
+  {
+   "order": 1,
+   "delivery_note": null,
+   "invoice": 1
+  },
+  {
+   "order": 2,
+   "delivery_note": 1,
+   "invoice": 2
+  },
+  {
+   "order": 3,
+   "delivery_note": 2,
+   "invoice": 3
+  }
+ ],
+ "variant_of": [],
+ "problem_type": "billed_not_delivered",
+ "problems": [
+  {
+   "type": "billed_not_delivered",
+   "line": 1,
+   "description": "Rebar TMT 10 mm Fe-500, 12 m len",
+   "billed_qty": 120,
+   "billed_price": 465,
+   "ordered_qty": 120,
+   "ordered_price": 465,
+   "delivered_qty": null
+  }
+ ],
+ "verdict": "problem",
+ "tags": [
+  "similar_items"
+ ],
+ "price_styles": {
+  "order": "plain",
+  "invoice": "comma0"
+ }
+}
