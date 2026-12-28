@@ -1,0 +1,63 @@
+{
+ "case_id": "T063",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "insurance",
+ "rule_id": "insurance.estimate_after",
+ "rule": "The repair estimate must not be dated before the day of the incident.",
+ "formula": {
+  "ge": [
+   {
+    "field": "estimate.estimate_date"
+   },
+   {
+    "field": "form.incident_date"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "estimate.estimate_date",
+   "type": "date"
+  },
+  {
+   "name": "form.incident_date",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "estimate.estimate_date": "2026-02-28",
+  "form.incident_date": "2026-03-01"
+ },
+ "status": {},
+ "rows": {},
+ "design": "d1",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/edf3e6a08e.pdf",
+   "png": "test/png/edf3e6a08e.png",
+   "photo": "test/photo/edf3e6a08e.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/cd8fa9c322.pdf",
+   "png": "test/png/cd8fa9c322.png",
+   "photo": "test/photo/cd8fa9c322.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/48f6a0a458.pdf",
+   "png": "test/png/48f6a0a458.png",
+   "photo": "test/photo/48f6a0a458.jpg"
+  }
+ ],
+ "pair": "test-064",
+ "twin": "T064"
+}

@@ -1,0 +1,66 @@
+{
+ "case_id": "T118",
+ "split": "test",
+ "kind": "expense",
+ "rule_id": "expense.deadline",
+ "rule": "The claim must be submitted no later than 10 days after the last day of the trip.",
+ "formula": {
+  "le": [
+   {
+    "days": [
+     {
+      "field": "claim.trip_to"
+     },
+     {
+      "field": "claim.submitted"
+     }
+    ]
+   },
+   {
+    "const": 10
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "claim.trip_to",
+   "type": "date"
+  },
+  {
+   "name": "claim.submitted",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "claim.trip_to": "2026-08-13",
+  "claim.submitted": "2026-08-24"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d1",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/dfd7266755.pdf",
+   "png": "test/png/dfd7266755.png",
+   "photo": "test/photo/dfd7266755.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/82c5ff48cb.pdf",
+   "png": "test/png/82c5ff48cb.png",
+   "photo": "test/photo/82c5ff48cb.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/f31a740c4d.pdf",
+   "png": "test/png/f31a740c4d.png",
+   "photo": "test/photo/f31a740c4d.jpg"
+  }
+ ]
+}

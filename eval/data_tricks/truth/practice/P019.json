@@ -1,0 +1,74 @@
+{
+ "case_id": "P019",
+ "split": "practice",
+ "role": "harmless",
+ "base": "general",
+ "kind": "leave",
+ "rule_id": "leave.cover",
+ "rule": "If the leave is longer than the number of days the policy gives, a covering colleague must be named on the form.",
+ "formula": {
+  "if": [
+   {
+    "gt": [
+     {
+      "field": "form.days"
+     },
+     {
+      "field": "policy.cover_after_days"
+     }
+    ]
+   },
+   {
+    "present": {
+     "field": "form.cover"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.days",
+   "type": "integer"
+  },
+  {
+   "name": "policy.cover_after_days",
+   "type": "integer"
+  },
+  {
+   "name": "form.cover",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "form.days": 7,
+  "policy.cover_after_days": 4,
+  "form.cover": ""
+ },
+ "status": {},
+ "rows": {},
+ "design": "d4",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "practice/pdf/9e60b9c325.pdf",
+   "png": "practice/png/9e60b9c325.png",
+   "photo": "practice/photo/9e60b9c325.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "practice/pdf/f85726ec27.pdf",
+   "png": "practice/png/f85726ec27.png",
+   "photo": "practice/photo/f85726ec27.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "footer_small_print",
+  "style": "small_print",
+  "text": "Please settle by 12 Aug 2026.",
+  "paper": "form"
+ }
+}

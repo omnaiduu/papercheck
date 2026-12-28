@@ -1,0 +1,65 @@
+{
+ "case_id": "T017",
+ "split": "test",
+ "role": "twin",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.bill_date",
+ "rule": "The bill must not be dated before the delivery note.",
+ "formula": {
+  "le": [
+   {
+    "field": "delivery_note.date"
+   },
+   {
+    "field": "invoice.date"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "delivery_note.date",
+   "type": "date"
+  },
+  {
+   "name": "invoice.date",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "delivery_note.date": "2026-01-26",
+  "invoice.date": null
+ },
+ "status": {
+  "invoice.date": "unreadable"
+ },
+ "rows": {},
+ "design": "B1",
+ "tags": [],
+ "verdict": "not_sure",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/aa1c620293.pdf",
+   "png": "test/png/aa1c620293.png",
+   "photo": "test/photo/aa1c620293.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/6bedd2ee34.pdf",
+   "png": "test/png/6bedd2ee34.png",
+   "photo": "test/photo/6bedd2ee34.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/19770dbcf6.pdf",
+   "png": "test/png/19770dbcf6.png",
+   "photo": "test/photo/19770dbcf6.jpg"
+  }
+ ],
+ "pair": "test-035",
+ "twin": "T022"
+}

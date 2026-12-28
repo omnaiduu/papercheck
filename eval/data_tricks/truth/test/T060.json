@@ -1,0 +1,53 @@
+{
+ "case_id": "T060",
+ "split": "test",
+ "role": "twin",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.signed",
+ "rule": "The delivery note must carry the receiver's signature.",
+ "formula": {
+  "is_true": {
+   "field": "delivery_note.signed"
+  }
+ },
+ "fields": [
+  {
+   "name": "delivery_note.signed",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "delivery_note.signed": false
+ },
+ "status": {},
+ "rows": {},
+ "design": "B3",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/969dae6772.pdf",
+   "png": "test/png/969dae6772.png",
+   "photo": "test/photo/969dae6772.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/26e161e8fe.pdf",
+   "png": "test/png/26e161e8fe.png",
+   "photo": "test/photo/26e161e8fe.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/cb49589f85.pdf",
+   "png": "test/png/cb49589f85.png",
+   "photo": "test/photo/cb49589f85.jpg"
+  }
+ ],
+ "pair": "test-068",
+ "twin": "T042"
+}

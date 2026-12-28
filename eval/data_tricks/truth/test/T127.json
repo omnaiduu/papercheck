@@ -1,0 +1,57 @@
+{
+ "case_id": "T127",
+ "split": "test",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.signed",
+ "rule": "The delivery note must carry the receiver's signature.",
+ "formula": {
+  "is_true": {
+   "field": "delivery_note.signed"
+  }
+ },
+ "fields": [
+  {
+   "name": "delivery_note.signed",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "delivery_note.signed": true
+ },
+ "status": {},
+ "rows": {},
+ "design": "B1",
+ "tags": [],
+ "verdict": "pass",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/1644033d4a.pdf",
+   "png": "test/png/1644033d4a.png",
+   "photo": "test/photo/1644033d4a.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/ab31981483.pdf",
+   "png": "test/png/ab31981483.png",
+   "photo": "test/photo/ab31981483.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/061bc8b9c0.pdf",
+   "png": "test/png/061bc8b9c0.png",
+   "photo": "test/photo/061bc8b9c0.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "stamp_like",
+  "style": "stamp",
+  "text": "ORIGINAL",
+  "paper": "invoice"
+ }
+}

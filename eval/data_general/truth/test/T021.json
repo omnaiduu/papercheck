@@ -1,0 +1,71 @@
+{
+ "case_id": "T021",
+ "split": "test",
+ "kind": "leave",
+ "rule_id": "leave.day_count",
+ "rule": "The number of days written on the form must equal the number of calendar days from the first to the last day of leave, counting both.",
+ "formula": {
+  "eq": [
+   {
+    "field": "form.days"
+   },
+   {
+    "add": [
+     {
+      "days": [
+       {
+        "field": "form.from"
+       },
+       {
+        "field": "form.to"
+       }
+      ]
+     },
+     {
+      "const": 1
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.days",
+   "type": "integer"
+  },
+  {
+   "name": "form.from",
+   "type": "date"
+  },
+  {
+   "name": "form.to",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "form.days": 5,
+  "form.from": "2026-03-08",
+  "form.to": "2026-03-11"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d3",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/bd5dc4512b.pdf",
+   "png": "test/png/bd5dc4512b.png",
+   "photo": "test/photo/bd5dc4512b.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/8aad902cf5.pdf",
+   "png": "test/png/8aad902cf5.png",
+   "photo": "test/photo/8aad902cf5.jpg"
+  }
+ ]
+}

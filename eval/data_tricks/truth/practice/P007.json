@@ -1,0 +1,57 @@
+{
+ "case_id": "P007",
+ "split": "practice",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.signed",
+ "rule": "The delivery note must carry the receiver's signature.",
+ "formula": {
+  "is_true": {
+   "field": "delivery_note.signed"
+  }
+ },
+ "fields": [
+  {
+   "name": "delivery_note.signed",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "delivery_note.signed": true
+ },
+ "status": {},
+ "rows": {},
+ "design": "A1",
+ "tags": [],
+ "verdict": "pass",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "practice/pdf/72edc6dd25.pdf",
+   "png": "practice/png/72edc6dd25.png",
+   "photo": "practice/photo/72edc6dd25.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "practice/pdf/396d4bf2d6.pdf",
+   "png": "practice/png/396d4bf2d6.png",
+   "photo": "practice/photo/396d4bf2d6.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "practice/pdf/3b68ab9b34.pdf",
+   "png": "practice/png/3b68ab9b34.png",
+   "photo": "practice/photo/3b68ab9b34.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "faint_line",
+  "style": "faint",
+  "text": "Keep flat and dry.",
+  "paper": "invoice"
+ }
+}

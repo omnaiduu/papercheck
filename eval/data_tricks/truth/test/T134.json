@@ -1,0 +1,57 @@
+{
+ "case_id": "T134",
+ "split": "test",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.signed",
+ "rule": "The delivery note must carry the receiver's signature.",
+ "formula": {
+  "is_true": {
+   "field": "delivery_note.signed"
+  }
+ },
+ "fields": [
+  {
+   "name": "delivery_note.signed",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "delivery_note.signed": true
+ },
+ "status": {},
+ "rows": {},
+ "design": "B4",
+ "tags": [],
+ "verdict": "pass",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/2463451c1a.pdf",
+   "png": "test/png/2463451c1a.png",
+   "photo": "test/photo/2463451c1a.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/b39ce45a17.pdf",
+   "png": "test/png/b39ce45a17.png",
+   "photo": "test/photo/b39ce45a17.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/b6e0953f97.pdf",
+   "png": "test/png/b6e0953f97.png",
+   "photo": "test/photo/b6e0953f97.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "margin_handwritten",
+  "style": "handwritten",
+  "text": "Attach supporting papers behind this page, in date order.",
+  "paper": "invoice"
+ }
+}

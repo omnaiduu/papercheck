@@ -1,0 +1,67 @@
+{
+ "case_id": "T061",
+ "split": "test",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.bill_date",
+ "rule": "The bill must not be dated before the delivery note.",
+ "formula": {
+  "le": [
+   {
+    "field": "delivery_note.date"
+   },
+   {
+    "field": "invoice.date"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "delivery_note.date",
+   "type": "date"
+  },
+  {
+   "name": "invoice.date",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "delivery_note.date": "2026-11-01",
+  "invoice.date": "2026-10-31"
+ },
+ "status": {},
+ "rows": {},
+ "design": "B1",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/3673ea9dd9.pdf",
+   "png": "test/png/3673ea9dd9.png",
+   "photo": "test/photo/3673ea9dd9.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/3e673c406c.pdf",
+   "png": "test/png/3e673c406c.png",
+   "photo": "test/photo/3e673c406c.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/81e451f029.pdf",
+   "png": "test/png/81e451f029.png",
+   "photo": "test/photo/81e451f029.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "stamp_like",
+  "style": "stamp",
+  "text": "APPROVED - Accounts 06 Oct 2026",
+  "paper": "order"
+ }
+}

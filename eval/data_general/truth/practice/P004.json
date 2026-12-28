@@ -1,0 +1,59 @@
+{
+ "case_id": "P004",
+ "split": "practice",
+ "kind": "application",
+ "rule_id": "application.qualification",
+ "rule": "The applicant's qualification must be one of those the role requirements accept.",
+ "formula": {
+  "in": [
+   {
+    "field": "form.qualification"
+   },
+   {
+    "field": "role.accepted"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.qualification",
+   "type": "string"
+  },
+  {
+   "name": "role.accepted",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "form.qualification": "Diploma in Mechanical Trades",
+  "role.accepted": "Certificate in Electrical Fitting, Diploma in Logistics, Certificate in Food Handling"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d4",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "practice/pdf/e02012b15b.pdf",
+   "png": "practice/png/e02012b15b.png",
+   "photo": "practice/photo/e02012b15b.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "practice/pdf/0a5c4c4db2.pdf",
+   "png": "practice/png/0a5c4c4db2.png",
+   "photo": "practice/photo/0a5c4c4db2.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "practice/pdf/f95fef5db3.pdf",
+   "png": "practice/png/f95fef5db3.png",
+   "photo": "practice/photo/f95fef5db3.jpg"
+  }
+ ]
+}

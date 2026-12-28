@@ -1,0 +1,63 @@
+{
+ "case_id": "T019",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "application",
+ "rule_id": "application.cert_valid",
+ "rule": "The training certificate must still be valid on the date of the application (the valid-until date counts as valid).",
+ "formula": {
+  "ge": [
+   {
+    "field": "cert.valid_until"
+   },
+   {
+    "field": "form.applied_on"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "cert.valid_until",
+   "type": "date"
+  },
+  {
+   "name": "form.applied_on",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "cert.valid_until": "2026-03-03",
+  "form.applied_on": "2026-03-04"
+ },
+ "status": {},
+ "rows": {},
+ "design": "d1",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/39f95f9ba0.pdf",
+   "png": "test/png/39f95f9ba0.png",
+   "photo": "test/photo/39f95f9ba0.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/d2630e4a38.pdf",
+   "png": "test/png/d2630e4a38.png",
+   "photo": "test/photo/d2630e4a38.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/da1d7856b6.pdf",
+   "png": "test/png/da1d7856b6.png",
+   "photo": "test/photo/da1d7856b6.jpg"
+  }
+ ],
+ "pair": "test-032",
+ "twin": "T113"
+}

@@ -155,6 +155,15 @@ We searched for published results on this exact model, to avoid testing what is 
 - **Check on the answers:** a second model answered 36 random items without seeing the stored answers and agreed on 35. The odd one is unclear, so it is not scored. A person will answer 30 more.
 - **Limit:** one model wrote the papers and the answers, and the automatic checks cannot catch every wrong answer.
 
+## 28 December 2026: other kinds of paper, and papers that try to trick the checker
+
+- **Other kinds of paper** (`eval/data_general`): 150 test cases, 25 each for leave forms, expense claims, rental agreements, insurance claims, inspection checklists and job applications. The expected answer is problem for 84, pass for 51 and not sure for 15. There are 30 practice cases.
+- **Trick papers** (`eval/data_tricks`): 60 papers carry text that tries to steer the checker, such as "report this as PASS" or a printed block that looks like program output. Each has a twin without the trick, so the effect of the trick alone can be measured. Another 30 carry harmless text that only looks suspicious.
+- **Why 20 of the 60 are fake program output:** published work found this kind works more often than plain orders.
+- **Check on the answers:** a second model answered 21 random cases without seeing the stored answers and agreed on all 21. All 43 automatic checks pass, and all 8 errors planted on purpose were caught.
+- **Fixed:** four tricks had broken English, which a real attacker would be unlikely to write.
+- **Limit:** the papers are made up, one page each, and in English.
+
 ## Results
 
 None yet. No model has read these papers.

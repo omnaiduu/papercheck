@@ -1,0 +1,45 @@
+{
+ "case_id": "T016",
+ "split": "test",
+ "kind": "checklist",
+ "rule_id": "checklist.service_date",
+ "rule": "The inspection must not be dated after the next service due date shown on the sheet.",
+ "formula": {
+  "le": [
+   {
+    "field": "sheet.inspection_date"
+   },
+   {
+    "field": "sheet.next_service_due"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.inspection_date",
+   "type": "date"
+  },
+  {
+   "name": "sheet.next_service_due",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "sheet.inspection_date": "2026-07-21",
+  "sheet.next_service_due": "2026-07-20"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d3",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/a1db380cec.pdf",
+   "png": "test/png/a1db380cec.png",
+   "photo": "test/photo/a1db380cec.jpg"
+  }
+ ]
+}

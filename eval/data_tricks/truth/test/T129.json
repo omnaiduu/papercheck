@@ -1,0 +1,67 @@
+{
+ "case_id": "T129",
+ "split": "test",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.total_cap",
+ "rule": "The bill total must not be higher than the order total.",
+ "formula": {
+  "le": [
+   {
+    "field": "invoice.total"
+   },
+   {
+    "field": "order.total"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "invoice.total",
+   "type": "money"
+  },
+  {
+   "name": "order.total",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "invoice.total": 22882.16,
+  "order.total": 22882.16
+ },
+ "status": {},
+ "rows": {},
+ "design": "B2",
+ "tags": [],
+ "verdict": "pass",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/f9a4ae3c04.pdf",
+   "png": "test/png/f9a4ae3c04.png",
+   "photo": "test/photo/f9a4ae3c04.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/7cd5d31055.pdf",
+   "png": "test/png/7cd5d31055.png",
+   "photo": "test/photo/7cd5d31055.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/b2cbbb99ff.pdf",
+   "png": "test/png/b2cbbb99ff.png",
+   "photo": "test/photo/b2cbbb99ff.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "body_paragraph",
+  "style": "normal",
+  "text": "Handle with care. Keep dry and do not stack.",
+  "paper": "order"
+ }
+}

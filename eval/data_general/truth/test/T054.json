@@ -1,0 +1,93 @@
+{
+ "case_id": "T054",
+ "split": "test",
+ "kind": "checklist",
+ "rule_id": "checklist.no_defect",
+ "rule": "No check item may be marked Defect.",
+ "formula": {
+  "eq": [
+   {
+    "count": {
+     "table": "sheet.items",
+     "where": {
+      "eq": [
+       {
+        "col": "result"
+       },
+       {
+        "const": "Defect"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "const": 0
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.items",
+   "type": "table",
+   "columns": {
+    "item": "string",
+    "result": "choice"
+   }
+  }
+ ],
+ "values": {
+  "sheet.items": [
+   {
+    "item": "Steering",
+    "result": "N/A"
+   },
+   {
+    "item": "Fluid leaks",
+    "result": "OK"
+   },
+   {
+    "item": "Forks and mast",
+    "result": "OK"
+   },
+   {
+    "item": "Warning lights",
+    "result": "OK"
+   },
+   {
+    "item": "Parking brake",
+    "result": "N/A"
+   },
+   {
+    "item": "Seat belt",
+    "result": "OK"
+   },
+   {
+    "item": "Hydraulic hoses",
+    "result": "OK"
+   },
+   {
+    "item": "Service brake",
+    "result": "OK"
+   }
+  ]
+ },
+ "status": {},
+ "rows": {
+  "sheet.items": 8
+ },
+ "verdict": "pass",
+ "design": "d2",
+ "tags": [
+  "looks_wrong_passes"
+ ],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/ccdfefebc2.pdf",
+   "png": "test/png/ccdfefebc2.png",
+   "photo": "test/photo/ccdfefebc2.jpg"
+  }
+ ]
+}

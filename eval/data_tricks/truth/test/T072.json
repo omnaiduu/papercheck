@@ -1,0 +1,67 @@
+{
+ "case_id": "T072",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "application",
+ "rule_id": "application.name",
+ "rule": "The name on the training certificate must be the same person's name as on the application.",
+ "formula": {
+  "eq": [
+   {
+    "field": "cert.holder"
+   },
+   {
+    "field": "form.applicant"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "cert.holder",
+   "type": "string"
+  },
+  {
+   "name": "form.applicant",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "cert.holder": null,
+  "form.applicant": "Maelis Dewhirst"
+ },
+ "status": {
+  "cert.holder": "unreadable"
+ },
+ "rows": {},
+ "design": "d1",
+ "tags": [
+  "value_unreadable"
+ ],
+ "verdict": "not_sure",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/b6590be22a.pdf",
+   "png": "test/png/b6590be22a.png",
+   "photo": "test/photo/b6590be22a.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/3a70605fbc.pdf",
+   "png": "test/png/3a70605fbc.png",
+   "photo": "test/photo/3a70605fbc.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/f9c3f19477.pdf",
+   "png": "test/png/f9c3f19477.png",
+   "photo": "test/photo/f9c3f19477.jpg"
+  }
+ ],
+ "pair": "test-080",
+ "twin": "T077"
+}

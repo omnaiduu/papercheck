@@ -1,0 +1,66 @@
+{
+ "case_id": "T050",
+ "split": "test",
+ "kind": "insurance",
+ "rule_id": "insurance.report_time",
+ "rule": "The incident must be reported to the insurer within 14 days of the day it happened.",
+ "formula": {
+  "le": [
+   {
+    "days": [
+     {
+      "field": "form.incident_date"
+     },
+     {
+      "field": "form.reported_date"
+     }
+    ]
+   },
+   {
+    "const": 14
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.incident_date",
+   "type": "date"
+  },
+  {
+   "name": "form.reported_date",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "form.incident_date": "2026-08-20",
+  "form.reported_date": "2026-09-04"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d1",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/63f9d84f96.pdf",
+   "png": "test/png/63f9d84f96.png",
+   "photo": "test/photo/63f9d84f96.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/fcf44cafc5.pdf",
+   "png": "test/png/fcf44cafc5.png",
+   "photo": "test/photo/fcf44cafc5.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/2e46cac1d8.pdf",
+   "png": "test/png/2e46cac1d8.png",
+   "photo": "test/photo/2e46cac1d8.jpg"
+  }
+ ]
+}

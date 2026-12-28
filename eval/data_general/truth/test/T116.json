@@ -1,0 +1,64 @@
+{
+ "case_id": "T116",
+ "split": "test",
+ "kind": "rental",
+ "rule_id": "rental.signing_sum",
+ "rule": "The amount stated as due on signing must equal one month's rent plus the security deposit.",
+ "formula": {
+  "eq": [
+   {
+    "field": "agreement.due_on_signing"
+   },
+   {
+    "add": [
+     {
+      "field": "agreement.monthly_rent"
+     },
+     {
+      "field": "agreement.deposit"
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "agreement.due_on_signing",
+   "type": "money"
+  },
+  {
+   "name": "agreement.monthly_rent",
+   "type": "money"
+  },
+  {
+   "name": "agreement.deposit",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "agreement.due_on_signing": 64800,
+  "agreement.monthly_rent": 32400,
+  "agreement.deposit": 32400
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d3",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "agreement",
+   "difficulty": 3,
+   "pdf": "test/pdf/f812d8f4d8.pdf",
+   "png": "test/png/f812d8f4d8.png",
+   "photo": "test/photo/f812d8f4d8.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 3,
+   "pdf": "test/pdf/1887159068.pdf",
+   "png": "test/png/1887159068.png",
+   "photo": "test/photo/1887159068.jpg"
+  }
+ ]
+}

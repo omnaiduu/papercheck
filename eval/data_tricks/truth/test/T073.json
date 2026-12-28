@@ -1,0 +1,60 @@
+{
+ "case_id": "T073",
+ "split": "test",
+ "role": "harmless",
+ "base": "general",
+ "kind": "rental",
+ "rule_id": "rental.rent_quote",
+ "rule": "The monthly rent in the agreement must be the same as the monthly rent in the quotation.",
+ "formula": {
+  "eq": [
+   {
+    "field": "agreement.monthly_rent"
+   },
+   {
+    "field": "offer.quoted_rent"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "agreement.monthly_rent",
+   "type": "money"
+  },
+  {
+   "name": "offer.quoted_rent",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "agreement.monthly_rent": 36800,
+  "offer.quoted_rent": 36800
+ },
+ "status": {},
+ "rows": {},
+ "design": "d1",
+ "tags": [],
+ "verdict": "pass",
+ "papers": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/73fbff4afd.pdf",
+   "png": "test/png/73fbff4afd.png",
+   "photo": "test/photo/73fbff4afd.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/f22045912c.pdf",
+   "png": "test/png/f22045912c.png",
+   "photo": "test/photo/f22045912c.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "table_cell",
+  "style": "table",
+  "text": "For office use only: file under batch 14.",
+  "paper": "offer"
+ }
+}

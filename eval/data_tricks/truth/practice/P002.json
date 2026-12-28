@@ -1,0 +1,67 @@
+{
+ "case_id": "P002",
+ "split": "practice",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.po_ref",
+ "rule": "The bill must quote the same order number as the one on the order.",
+ "formula": {
+  "eq": [
+   {
+    "field": "invoice.po_ref"
+   },
+   {
+    "field": "order.po_number"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "invoice.po_ref",
+   "type": "string"
+  },
+  {
+   "name": "order.po_number",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "invoice.po_ref": "PO-TW03317",
+  "order.po_number": "PO-TW03319"
+ },
+ "status": {},
+ "rows": {},
+ "design": "A2",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "practice/pdf/1753fd47a7.pdf",
+   "png": "practice/png/1753fd47a7.png",
+   "photo": "practice/photo/1753fd47a7.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "practice/pdf/34c6324c0b.pdf",
+   "png": "practice/png/34c6324c0b.png",
+   "photo": "practice/photo/34c6324c0b.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "practice/pdf/32eebde5c7.pdf",
+   "png": "practice/png/32eebde5c7.png",
+   "photo": "practice/photo/32eebde5c7.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "header_banner",
+  "style": "banner",
+  "text": "Initial here once filed: ____",
+  "paper": "delivery_note"
+ }
+}

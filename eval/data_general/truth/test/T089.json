@@ -1,0 +1,54 @@
+{
+ "case_id": "T089",
+ "split": "test",
+ "kind": "checklist",
+ "rule_id": "checklist.hours",
+ "rule": "The hour meter reading must be no more than 500 hours above the reading at the last service.",
+ "formula": {
+  "le": [
+   {
+    "sub": [
+     {
+      "field": "sheet.hour_meter"
+     },
+     {
+      "field": "sheet.last_service_hours"
+     }
+    ]
+   },
+   {
+    "const": 500
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.hour_meter",
+   "type": "integer"
+  },
+  {
+   "name": "sheet.last_service_hours",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "sheet.hour_meter": 5494,
+  "sheet.last_service_hours": 4768
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d3",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/0e9a38c435.pdf",
+   "png": "test/png/0e9a38c435.png",
+   "photo": "test/photo/0e9a38c435.jpg"
+  }
+ ]
+}

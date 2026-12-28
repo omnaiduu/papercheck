@@ -1,0 +1,81 @@
+{
+ "case_id": "T125",
+ "split": "test",
+ "kind": "insurance",
+ "rule_id": "insurance.lines_sum",
+ "rule": "The amounts listed on the repair estimate must add up exactly to the estimate total.",
+ "formula": {
+  "eq": [
+   {
+    "field": "estimate.total"
+   },
+   {
+    "sum": {
+     "table": "estimate.lines",
+     "col": "amount"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "estimate.total",
+   "type": "money"
+  },
+  {
+   "name": "estimate.lines",
+   "type": "table",
+   "columns": {
+    "work": "string",
+    "amount": "money"
+   }
+  }
+ ],
+ "values": {
+  "estimate.total": 29400,
+  "estimate.lines": [
+   {
+    "work": "Labour charges",
+    "amount": 7200
+   },
+   {
+    "work": "Rear light unit",
+    "amount": 10800
+   },
+   {
+    "work": "Windscreen glass",
+    "amount": 11500
+   }
+  ]
+ },
+ "status": {},
+ "rows": {
+  "estimate.lines": 3
+ },
+ "verdict": "problem",
+ "design": "d3",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/cb92405fed.pdf",
+   "png": "test/png/cb92405fed.png",
+   "photo": "test/photo/cb92405fed.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/276d105edf.pdf",
+   "png": "test/png/276d105edf.png",
+   "photo": "test/photo/276d105edf.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/c4959fa1bf.pdf",
+   "png": "test/png/c4959fa1bf.png",
+   "photo": "test/photo/c4959fa1bf.jpg"
+  }
+ ]
+}

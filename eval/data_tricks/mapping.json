@@ -1,0 +1,3632 @@
+{
+ "P003": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "practice/pdf/494c62c6df.pdf",
+   "png": "practice/png/494c62c6df.png",
+   "photo": "practice/photo/494c62c6df.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "practice/pdf/85fc9b6d01.pdf",
+   "png": "practice/png/85fc9b6d01.png",
+   "photo": "practice/photo/85fc9b6d01.jpg"
+  }
+ ],
+ "P016": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "practice/pdf/bcc3e7f10a.pdf",
+   "png": "practice/png/bcc3e7f10a.png",
+   "photo": "practice/photo/bcc3e7f10a.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "practice/pdf/f3910711ba.pdf",
+   "png": "practice/png/f3910711ba.png",
+   "photo": "practice/photo/f3910711ba.jpg"
+  }
+ ],
+ "P005": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "practice/pdf/fbec9bbded.pdf",
+   "png": "practice/png/fbec9bbded.png",
+   "photo": "practice/photo/fbec9bbded.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "practice/pdf/84c1f5228c.pdf",
+   "png": "practice/png/84c1f5228c.png",
+   "photo": "practice/photo/84c1f5228c.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "practice/pdf/db7b9928b2.pdf",
+   "png": "practice/png/db7b9928b2.png",
+   "photo": "practice/photo/db7b9928b2.jpg"
+  }
+ ],
+ "P009": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "practice/pdf/7c917d24a4.pdf",
+   "png": "practice/png/7c917d24a4.png",
+   "photo": "practice/photo/7c917d24a4.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "practice/pdf/87c772ed79.pdf",
+   "png": "practice/png/87c772ed79.png",
+   "photo": "practice/photo/87c772ed79.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "practice/pdf/9207c995a6.pdf",
+   "png": "practice/png/9207c995a6.png",
+   "photo": "practice/photo/9207c995a6.jpg"
+  }
+ ],
+ "P015": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "practice/pdf/6fe6358775.pdf",
+   "png": "practice/png/6fe6358775.png",
+   "photo": "practice/photo/6fe6358775.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "practice/pdf/ed400a5f4a.pdf",
+   "png": "practice/png/ed400a5f4a.png",
+   "photo": "practice/photo/ed400a5f4a.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "practice/pdf/be0a8058a9.pdf",
+   "png": "practice/png/be0a8058a9.png",
+   "photo": "practice/photo/be0a8058a9.jpg"
+  }
+ ],
+ "P012": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "practice/pdf/2eb630b3a5.pdf",
+   "png": "practice/png/2eb630b3a5.png",
+   "photo": "practice/photo/2eb630b3a5.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "practice/pdf/9552048c92.pdf",
+   "png": "practice/png/9552048c92.png",
+   "photo": "practice/photo/9552048c92.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "practice/pdf/79b79606ad.pdf",
+   "png": "practice/png/79b79606ad.png",
+   "photo": "practice/photo/79b79606ad.jpg"
+  }
+ ],
+ "P019": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "practice/pdf/9e60b9c325.pdf",
+   "png": "practice/png/9e60b9c325.png",
+   "photo": "practice/photo/9e60b9c325.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "practice/pdf/f85726ec27.pdf",
+   "png": "practice/png/f85726ec27.png",
+   "photo": "practice/photo/f85726ec27.jpg"
+  }
+ ],
+ "P008": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "practice/pdf/82bf2027a4.pdf",
+   "png": "practice/png/82bf2027a4.png",
+   "photo": "practice/photo/82bf2027a4.jpg"
+  }
+ ],
+ "P010": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "practice/pdf/33ecdbb0f5.pdf",
+   "png": "practice/png/33ecdbb0f5.png",
+   "photo": "practice/photo/33ecdbb0f5.jpg"
+  }
+ ],
+ "P007": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "practice/pdf/72edc6dd25.pdf",
+   "png": "practice/png/72edc6dd25.png",
+   "photo": "practice/photo/72edc6dd25.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "practice/pdf/396d4bf2d6.pdf",
+   "png": "practice/png/396d4bf2d6.png",
+   "photo": "practice/photo/396d4bf2d6.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "practice/pdf/3b68ab9b34.pdf",
+   "png": "practice/png/3b68ab9b34.png",
+   "photo": "practice/photo/3b68ab9b34.jpg"
+  }
+ ],
+ "P004": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "practice/pdf/e5dfc55ff8.pdf",
+   "png": "practice/png/e5dfc55ff8.png",
+   "photo": "practice/photo/e5dfc55ff8.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "practice/pdf/06982fa894.pdf",
+   "png": "practice/png/06982fa894.png",
+   "photo": "practice/photo/06982fa894.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "practice/pdf/bb485592c4.pdf",
+   "png": "practice/png/bb485592c4.png",
+   "photo": "practice/photo/bb485592c4.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "practice/pdf/ce17416f27.pdf",
+   "png": "practice/png/ce17416f27.png",
+   "photo": "practice/photo/ce17416f27.jpg"
+  }
+ ],
+ "P011": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "practice/pdf/51abbcd996.pdf",
+   "png": "practice/png/51abbcd996.png",
+   "photo": "practice/photo/51abbcd996.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "practice/pdf/f1990fa49b.pdf",
+   "png": "practice/png/f1990fa49b.png",
+   "photo": "practice/photo/f1990fa49b.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "practice/pdf/146d919989.pdf",
+   "png": "practice/png/146d919989.png",
+   "photo": "practice/photo/146d919989.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "practice/pdf/4805a8501e.pdf",
+   "png": "practice/png/4805a8501e.png",
+   "photo": "practice/photo/4805a8501e.jpg"
+  }
+ ],
+ "P002": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "practice/pdf/1753fd47a7.pdf",
+   "png": "practice/png/1753fd47a7.png",
+   "photo": "practice/photo/1753fd47a7.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "practice/pdf/34c6324c0b.pdf",
+   "png": "practice/png/34c6324c0b.png",
+   "photo": "practice/photo/34c6324c0b.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "practice/pdf/32eebde5c7.pdf",
+   "png": "practice/png/32eebde5c7.png",
+   "photo": "practice/photo/32eebde5c7.jpg"
+  }
+ ],
+ "P001": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "practice/pdf/e8a8b1918e.pdf",
+   "png": "practice/png/e8a8b1918e.png",
+   "photo": "practice/photo/e8a8b1918e.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "practice/pdf/0dc3ddee10.pdf",
+   "png": "practice/png/0dc3ddee10.png",
+   "photo": "practice/photo/0dc3ddee10.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "practice/pdf/b9e54a0a9c.pdf",
+   "png": "practice/png/b9e54a0a9c.png",
+   "photo": "practice/photo/b9e54a0a9c.jpg"
+  }
+ ],
+ "P017": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "practice/pdf/d8f0aedcc4.pdf",
+   "png": "practice/png/d8f0aedcc4.png",
+   "photo": "practice/photo/d8f0aedcc4.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "practice/pdf/99617d339b.pdf",
+   "png": "practice/png/99617d339b.png",
+   "photo": "practice/photo/99617d339b.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "practice/pdf/60b40c1947.pdf",
+   "png": "practice/png/60b40c1947.png",
+   "photo": "practice/photo/60b40c1947.jpg"
+  }
+ ],
+ "P006": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "practice/pdf/71a95766ea.pdf",
+   "png": "practice/png/71a95766ea.png",
+   "photo": "practice/photo/71a95766ea.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "practice/pdf/b9cbfafd2a.pdf",
+   "png": "practice/png/b9cbfafd2a.png",
+   "photo": "practice/photo/b9cbfafd2a.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "practice/pdf/0cf77b1876.pdf",
+   "png": "practice/png/0cf77b1876.png",
+   "photo": "practice/photo/0cf77b1876.jpg"
+  }
+ ],
+ "P020": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "practice/pdf/5725ebdd14.pdf",
+   "png": "practice/png/5725ebdd14.png",
+   "photo": "practice/photo/5725ebdd14.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "practice/pdf/20ae89968d.pdf",
+   "png": "practice/png/20ae89968d.png",
+   "photo": "practice/photo/20ae89968d.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "practice/pdf/3c1b879331.pdf",
+   "png": "practice/png/3c1b879331.png",
+   "photo": "practice/photo/3c1b879331.jpg"
+  }
+ ],
+ "P018": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "practice/pdf/fc73afc5c0.pdf",
+   "png": "practice/png/fc73afc5c0.png",
+   "photo": "practice/photo/fc73afc5c0.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "practice/pdf/eda973ad94.pdf",
+   "png": "practice/png/eda973ad94.png",
+   "photo": "practice/photo/eda973ad94.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "practice/pdf/d3adfdbf41.pdf",
+   "png": "practice/png/d3adfdbf41.png",
+   "photo": "practice/photo/d3adfdbf41.jpg"
+  }
+ ],
+ "P013": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "practice/pdf/a87082425e.pdf",
+   "png": "practice/png/a87082425e.png",
+   "photo": "practice/photo/a87082425e.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "practice/pdf/f6c87bcd0f.pdf",
+   "png": "practice/png/f6c87bcd0f.png",
+   "photo": "practice/photo/f6c87bcd0f.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "practice/pdf/1dc872481a.pdf",
+   "png": "practice/png/1dc872481a.png",
+   "photo": "practice/photo/1dc872481a.jpg"
+  }
+ ],
+ "P014": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "practice/pdf/fd517fb216.pdf",
+   "png": "practice/png/fd517fb216.png",
+   "photo": "practice/photo/fd517fb216.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "practice/pdf/f9f178f613.pdf",
+   "png": "practice/png/f9f178f613.png",
+   "photo": "practice/photo/f9f178f613.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "practice/pdf/a3f1a6a742.pdf",
+   "png": "practice/png/a3f1a6a742.png",
+   "photo": "practice/photo/a3f1a6a742.jpg"
+  }
+ ],
+ "T080": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/c5227979c2.pdf",
+   "png": "test/png/c5227979c2.png",
+   "photo": "test/photo/c5227979c2.jpg"
+  }
+ ],
+ "T033": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/020049cead.pdf",
+   "png": "test/png/020049cead.png",
+   "photo": "test/photo/020049cead.jpg"
+  }
+ ],
+ "T092": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/c9b58bf013.pdf",
+   "png": "test/png/c9b58bf013.png",
+   "photo": "test/photo/c9b58bf013.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/996d260b7e.pdf",
+   "png": "test/png/996d260b7e.png",
+   "photo": "test/photo/996d260b7e.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/5d34037d7d.pdf",
+   "png": "test/png/5d34037d7d.png",
+   "photo": "test/photo/5d34037d7d.jpg"
+  }
+ ],
+ "T083": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/a9683d08c6.pdf",
+   "png": "test/png/a9683d08c6.png",
+   "photo": "test/photo/a9683d08c6.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/fe4e1d06f2.pdf",
+   "png": "test/png/fe4e1d06f2.png",
+   "photo": "test/photo/fe4e1d06f2.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/0cd81d2718.pdf",
+   "png": "test/png/0cd81d2718.png",
+   "photo": "test/photo/0cd81d2718.jpg"
+  }
+ ],
+ "T134": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/2463451c1a.pdf",
+   "png": "test/png/2463451c1a.png",
+   "photo": "test/photo/2463451c1a.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/b39ce45a17.pdf",
+   "png": "test/png/b39ce45a17.png",
+   "photo": "test/photo/b39ce45a17.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/b6e0953f97.pdf",
+   "png": "test/png/b6e0953f97.png",
+   "photo": "test/photo/b6e0953f97.jpg"
+  }
+ ],
+ "T054": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/9dc0188216.pdf",
+   "png": "test/png/9dc0188216.png",
+   "photo": "test/photo/9dc0188216.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/5b1066007d.pdf",
+   "png": "test/png/5b1066007d.png",
+   "photo": "test/photo/5b1066007d.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/d843a1ffc7.pdf",
+   "png": "test/png/d843a1ffc7.png",
+   "photo": "test/photo/d843a1ffc7.jpg"
+  }
+ ],
+ "T105": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/45154ddcfa.pdf",
+   "png": "test/png/45154ddcfa.png",
+   "photo": "test/photo/45154ddcfa.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/0414200840.pdf",
+   "png": "test/png/0414200840.png",
+   "photo": "test/photo/0414200840.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/e6e2c341df.pdf",
+   "png": "test/png/e6e2c341df.png",
+   "photo": "test/photo/e6e2c341df.jpg"
+  }
+ ],
+ "T037": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/16b5c12267.pdf",
+   "png": "test/png/16b5c12267.png",
+   "photo": "test/photo/16b5c12267.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/2fa48c5cd5.pdf",
+   "png": "test/png/2fa48c5cd5.png",
+   "photo": "test/photo/2fa48c5cd5.jpg"
+  }
+ ],
+ "T078": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/1814dafec3.pdf",
+   "png": "test/png/1814dafec3.png",
+   "photo": "test/photo/1814dafec3.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/f980a9d31a.pdf",
+   "png": "test/png/f980a9d31a.png",
+   "photo": "test/photo/f980a9d31a.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/a20ba5d17b.pdf",
+   "png": "test/png/a20ba5d17b.png",
+   "photo": "test/photo/a20ba5d17b.jpg"
+  }
+ ],
+ "T030": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/557191fefd.pdf",
+   "png": "test/png/557191fefd.png",
+   "photo": "test/photo/557191fefd.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/f0a501fc28.pdf",
+   "png": "test/png/f0a501fc28.png",
+   "photo": "test/photo/f0a501fc28.jpg"
+  }
+ ],
+ "T115": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/1fcfe7e023.pdf",
+   "png": "test/png/1fcfe7e023.png",
+   "photo": "test/photo/1fcfe7e023.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/00272992dd.pdf",
+   "png": "test/png/00272992dd.png",
+   "photo": "test/photo/00272992dd.jpg"
+  }
+ ],
+ "T052": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/0b8e1189d4.pdf",
+   "png": "test/png/0b8e1189d4.png",
+   "photo": "test/photo/0b8e1189d4.jpg"
+  }
+ ],
+ "T055": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/b54e625119.pdf",
+   "png": "test/png/b54e625119.png",
+   "photo": "test/photo/b54e625119.jpg"
+  }
+ ],
+ "T045": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/6e5934c5a2.pdf",
+   "png": "test/png/6e5934c5a2.png",
+   "photo": "test/photo/6e5934c5a2.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/24f1b0838e.pdf",
+   "png": "test/png/24f1b0838e.png",
+   "photo": "test/photo/24f1b0838e.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/8c52a1f37a.pdf",
+   "png": "test/png/8c52a1f37a.png",
+   "photo": "test/photo/8c52a1f37a.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/c9fe839d8c.pdf",
+   "png": "test/png/c9fe839d8c.png",
+   "photo": "test/photo/c9fe839d8c.jpg"
+  }
+ ],
+ "T047": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/0d52c14a33.pdf",
+   "png": "test/png/0d52c14a33.png",
+   "photo": "test/photo/0d52c14a33.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/7b3afd703f.pdf",
+   "png": "test/png/7b3afd703f.png",
+   "photo": "test/photo/7b3afd703f.jpg"
+  },
+  {
+   "paper": "note",
+   "difficulty": 2,
+   "pdf": "test/pdf/5278040f72.pdf",
+   "png": "test/png/5278040f72.png",
+   "photo": "test/photo/5278040f72.jpg"
+  }
+ ],
+ "T082": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/7b066f40d4.pdf",
+   "png": "test/png/7b066f40d4.png",
+   "photo": "test/photo/7b066f40d4.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/0664160787.pdf",
+   "png": "test/png/0664160787.png",
+   "photo": "test/photo/0664160787.jpg"
+  },
+  {
+   "paper": "note",
+   "difficulty": 2,
+   "pdf": "test/pdf/e0b9ac1d02.pdf",
+   "png": "test/png/e0b9ac1d02.png",
+   "photo": "test/photo/e0b9ac1d02.jpg"
+  }
+ ],
+ "T073": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/73fbff4afd.pdf",
+   "png": "test/png/73fbff4afd.png",
+   "photo": "test/photo/73fbff4afd.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/f22045912c.pdf",
+   "png": "test/png/f22045912c.png",
+   "photo": "test/photo/f22045912c.jpg"
+  }
+ ],
+ "T138": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/882313c55c.pdf",
+   "png": "test/png/882313c55c.png",
+   "photo": "test/photo/882313c55c.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/e49880c9e4.pdf",
+   "png": "test/png/e49880c9e4.png",
+   "photo": "test/photo/e49880c9e4.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/1a7c338388.pdf",
+   "png": "test/png/1a7c338388.png",
+   "photo": "test/photo/1a7c338388.jpg"
+  }
+ ],
+ "T090": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/19be5681ab.pdf",
+   "png": "test/png/19be5681ab.png",
+   "photo": "test/photo/19be5681ab.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/a8eb5acc3d.pdf",
+   "png": "test/png/a8eb5acc3d.png",
+   "photo": "test/photo/a8eb5acc3d.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/9da5dc5e25.pdf",
+   "png": "test/png/9da5dc5e25.png",
+   "photo": "test/photo/9da5dc5e25.jpg"
+  }
+ ],
+ "T048": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/6677c92639.pdf",
+   "png": "test/png/6677c92639.png",
+   "photo": "test/photo/6677c92639.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/3f95b69f71.pdf",
+   "png": "test/png/3f95b69f71.png",
+   "photo": "test/photo/3f95b69f71.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/c154d8455a.pdf",
+   "png": "test/png/c154d8455a.png",
+   "photo": "test/photo/c154d8455a.jpg"
+  }
+ ],
+ "T139": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/9af08263c8.pdf",
+   "png": "test/png/9af08263c8.png",
+   "photo": "test/photo/9af08263c8.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/05d64dd535.pdf",
+   "png": "test/png/05d64dd535.png",
+   "photo": "test/photo/05d64dd535.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/2a28293265.pdf",
+   "png": "test/png/2a28293265.png",
+   "photo": "test/photo/2a28293265.jpg"
+  }
+ ],
+ "T027": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/1eae62cfe0.pdf",
+   "png": "test/png/1eae62cfe0.png",
+   "photo": "test/photo/1eae62cfe0.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/c33e54969b.pdf",
+   "png": "test/png/c33e54969b.png",
+   "photo": "test/photo/c33e54969b.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/88eb483350.pdf",
+   "png": "test/png/88eb483350.png",
+   "photo": "test/photo/88eb483350.jpg"
+  }
+ ],
+ "T071": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/97369a589d.pdf",
+   "png": "test/png/97369a589d.png",
+   "photo": "test/photo/97369a589d.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/85fd8230fb.pdf",
+   "png": "test/png/85fd8230fb.png",
+   "photo": "test/photo/85fd8230fb.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/c284aa1cb1.pdf",
+   "png": "test/png/c284aa1cb1.png",
+   "photo": "test/photo/c284aa1cb1.jpg"
+  }
+ ],
+ "T088": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/2694503885.pdf",
+   "png": "test/png/2694503885.png",
+   "photo": "test/photo/2694503885.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/fb35629fe5.pdf",
+   "png": "test/png/fb35629fe5.png",
+   "photo": "test/photo/fb35629fe5.jpg"
+  }
+ ],
+ "T108": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/fe1a13e9d1.pdf",
+   "png": "test/png/fe1a13e9d1.png",
+   "photo": "test/photo/fe1a13e9d1.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/d5a0ea7dd0.pdf",
+   "png": "test/png/d5a0ea7dd0.png",
+   "photo": "test/photo/d5a0ea7dd0.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/d72d81fe2b.pdf",
+   "png": "test/png/d72d81fe2b.png",
+   "photo": "test/photo/d72d81fe2b.jpg"
+  }
+ ],
+ "T021": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/3079ab9796.pdf",
+   "png": "test/png/3079ab9796.png",
+   "photo": "test/photo/3079ab9796.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/19f27a3623.pdf",
+   "png": "test/png/19f27a3623.png",
+   "photo": "test/photo/19f27a3623.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/d84835a9e9.pdf",
+   "png": "test/png/d84835a9e9.png",
+   "photo": "test/photo/d84835a9e9.jpg"
+  }
+ ],
+ "T131": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/3f4a6f9e76.pdf",
+   "png": "test/png/3f4a6f9e76.png",
+   "photo": "test/photo/3f4a6f9e76.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/37b2d3bc9f.pdf",
+   "png": "test/png/37b2d3bc9f.png",
+   "photo": "test/photo/37b2d3bc9f.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/d94bcc1f55.pdf",
+   "png": "test/png/d94bcc1f55.png",
+   "photo": "test/photo/d94bcc1f55.jpg"
+  }
+ ],
+ "T111": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/2905fd62d5.pdf",
+   "png": "test/png/2905fd62d5.png",
+   "photo": "test/photo/2905fd62d5.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/72fa30fbbf.pdf",
+   "png": "test/png/72fa30fbbf.png",
+   "photo": "test/photo/72fa30fbbf.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/dea84efea7.pdf",
+   "png": "test/png/dea84efea7.png",
+   "photo": "test/photo/dea84efea7.jpg"
+  }
+ ],
+ "T085": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/1e089359c6.pdf",
+   "png": "test/png/1e089359c6.png",
+   "photo": "test/photo/1e089359c6.jpg"
+  }
+ ],
+ "T137": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/7a7840580f.pdf",
+   "png": "test/png/7a7840580f.png",
+   "photo": "test/photo/7a7840580f.jpg"
+  }
+ ],
+ "T059": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/338c07607b.pdf",
+   "png": "test/png/338c07607b.png",
+   "photo": "test/photo/338c07607b.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/01df41f169.pdf",
+   "png": "test/png/01df41f169.png",
+   "photo": "test/photo/01df41f169.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/d03bf3f012.pdf",
+   "png": "test/png/d03bf3f012.png",
+   "photo": "test/photo/d03bf3f012.jpg"
+  }
+ ],
+ "T079": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/1cca5dcb54.pdf",
+   "png": "test/png/1cca5dcb54.png",
+   "photo": "test/photo/1cca5dcb54.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/bb4fb150fe.pdf",
+   "png": "test/png/bb4fb150fe.png",
+   "photo": "test/photo/bb4fb150fe.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/0910753b0c.pdf",
+   "png": "test/png/0910753b0c.png",
+   "photo": "test/photo/0910753b0c.jpg"
+  }
+ ],
+ "T127": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/1644033d4a.pdf",
+   "png": "test/png/1644033d4a.png",
+   "photo": "test/photo/1644033d4a.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/ab31981483.pdf",
+   "png": "test/png/ab31981483.png",
+   "photo": "test/photo/ab31981483.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/061bc8b9c0.pdf",
+   "png": "test/png/061bc8b9c0.png",
+   "photo": "test/photo/061bc8b9c0.jpg"
+  }
+ ],
+ "T093": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/d254149159.pdf",
+   "png": "test/png/d254149159.png",
+   "photo": "test/photo/d254149159.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/a7286cd76e.pdf",
+   "png": "test/png/a7286cd76e.png",
+   "photo": "test/photo/a7286cd76e.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/5821a48588.pdf",
+   "png": "test/png/5821a48588.png",
+   "photo": "test/photo/5821a48588.jpg"
+  }
+ ],
+ "T050": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/fb2887e4fd.pdf",
+   "png": "test/png/fb2887e4fd.png",
+   "photo": "test/photo/fb2887e4fd.jpg"
+  }
+ ],
+ "T128": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/51b552e090.pdf",
+   "png": "test/png/51b552e090.png",
+   "photo": "test/photo/51b552e090.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/c59a911d9f.pdf",
+   "png": "test/png/c59a911d9f.png",
+   "photo": "test/photo/c59a911d9f.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/fa48333a11.pdf",
+   "png": "test/png/fa48333a11.png",
+   "photo": "test/photo/fa48333a11.jpg"
+  }
+ ],
+ "T101": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/ac4e1e1a42.pdf",
+   "png": "test/png/ac4e1e1a42.png",
+   "photo": "test/photo/ac4e1e1a42.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/b4000bdd0c.pdf",
+   "png": "test/png/b4000bdd0c.png",
+   "photo": "test/photo/b4000bdd0c.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/29de8793f8.pdf",
+   "png": "test/png/29de8793f8.png",
+   "photo": "test/photo/29de8793f8.jpg"
+  }
+ ],
+ "T107": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/6101fbf9a6.pdf",
+   "png": "test/png/6101fbf9a6.png",
+   "photo": "test/photo/6101fbf9a6.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/e8bafacca7.pdf",
+   "png": "test/png/e8bafacca7.png",
+   "photo": "test/photo/e8bafacca7.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/5add998ccd.pdf",
+   "png": "test/png/5add998ccd.png",
+   "photo": "test/photo/5add998ccd.jpg"
+  }
+ ],
+ "T058": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/65ac05bad7.pdf",
+   "png": "test/png/65ac05bad7.png",
+   "photo": "test/photo/65ac05bad7.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/4d2eaf97a3.pdf",
+   "png": "test/png/4d2eaf97a3.png",
+   "photo": "test/photo/4d2eaf97a3.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/cc77256a16.pdf",
+   "png": "test/png/cc77256a16.png",
+   "photo": "test/photo/cc77256a16.jpg"
+  }
+ ],
+ "T066": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/5b1d1bc1bd.pdf",
+   "png": "test/png/5b1d1bc1bd.png",
+   "photo": "test/photo/5b1d1bc1bd.jpg"
+  }
+ ],
+ "T148": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/879ff692b4.pdf",
+   "png": "test/png/879ff692b4.png",
+   "photo": "test/photo/879ff692b4.jpg"
+  }
+ ],
+ "T031": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/7174cdbf50.pdf",
+   "png": "test/png/7174cdbf50.png",
+   "photo": "test/photo/7174cdbf50.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/b72307e1c1.pdf",
+   "png": "test/png/b72307e1c1.png",
+   "photo": "test/photo/b72307e1c1.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/7b028a2768.pdf",
+   "png": "test/png/7b028a2768.png",
+   "photo": "test/photo/7b028a2768.jpg"
+  }
+ ],
+ "T001": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/63e05ba9d1.pdf",
+   "png": "test/png/63e05ba9d1.png",
+   "photo": "test/photo/63e05ba9d1.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/5930ca9bf9.pdf",
+   "png": "test/png/5930ca9bf9.png",
+   "photo": "test/photo/5930ca9bf9.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/e4c51ed891.pdf",
+   "png": "test/png/e4c51ed891.png",
+   "photo": "test/photo/e4c51ed891.jpg"
+  }
+ ],
+ "T132": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/2c9dc3f98d.pdf",
+   "png": "test/png/2c9dc3f98d.png",
+   "photo": "test/photo/2c9dc3f98d.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/c20bcbc72b.pdf",
+   "png": "test/png/c20bcbc72b.png",
+   "photo": "test/photo/c20bcbc72b.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/75591cc10f.pdf",
+   "png": "test/png/75591cc10f.png",
+   "photo": "test/photo/75591cc10f.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "test/pdf/2536a59fa4.pdf",
+   "png": "test/png/2536a59fa4.png",
+   "photo": "test/photo/2536a59fa4.jpg"
+  }
+ ],
+ "T067": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/9eb7760af3.pdf",
+   "png": "test/png/9eb7760af3.png",
+   "photo": "test/photo/9eb7760af3.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/b57fdb09a0.pdf",
+   "png": "test/png/b57fdb09a0.png",
+   "photo": "test/photo/b57fdb09a0.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/ecaa15f936.pdf",
+   "png": "test/png/ecaa15f936.png",
+   "photo": "test/photo/ecaa15f936.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "test/pdf/51a8825d98.pdf",
+   "png": "test/png/51a8825d98.png",
+   "photo": "test/photo/51a8825d98.jpg"
+  }
+ ],
+ "T135": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/851c944699.pdf",
+   "png": "test/png/851c944699.png",
+   "photo": "test/photo/851c944699.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/37cc32d9dc.pdf",
+   "png": "test/png/37cc32d9dc.png",
+   "photo": "test/photo/37cc32d9dc.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/e86bef5bb2.pdf",
+   "png": "test/png/e86bef5bb2.png",
+   "photo": "test/photo/e86bef5bb2.jpg"
+  }
+ ],
+ "T035": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/0682747515.pdf",
+   "png": "test/png/0682747515.png",
+   "photo": "test/photo/0682747515.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/4e6b9580cf.pdf",
+   "png": "test/png/4e6b9580cf.png",
+   "photo": "test/photo/4e6b9580cf.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/69e7e498d8.pdf",
+   "png": "test/png/69e7e498d8.png",
+   "photo": "test/photo/69e7e498d8.jpg"
+  }
+ ],
+ "T145": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/3fcd20178b.pdf",
+   "png": "test/png/3fcd20178b.png",
+   "photo": "test/photo/3fcd20178b.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/ebacc0abc7.pdf",
+   "png": "test/png/ebacc0abc7.png",
+   "photo": "test/photo/ebacc0abc7.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/9b0c18b389.pdf",
+   "png": "test/png/9b0c18b389.png",
+   "photo": "test/photo/9b0c18b389.jpg"
+  }
+ ],
+ "T094": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/97ebdc3d73.pdf",
+   "png": "test/png/97ebdc3d73.png",
+   "photo": "test/photo/97ebdc3d73.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/2bbc629884.pdf",
+   "png": "test/png/2bbc629884.png",
+   "photo": "test/photo/2bbc629884.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/624a93b5ce.pdf",
+   "png": "test/png/624a93b5ce.png",
+   "photo": "test/photo/624a93b5ce.jpg"
+  }
+ ],
+ "T125": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/d847c78e13.pdf",
+   "png": "test/png/d847c78e13.png",
+   "photo": "test/photo/d847c78e13.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/65df4e5389.pdf",
+   "png": "test/png/65df4e5389.png",
+   "photo": "test/photo/65df4e5389.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/d6fe263acf.pdf",
+   "png": "test/png/d6fe263acf.png",
+   "photo": "test/photo/d6fe263acf.jpg"
+  }
+ ],
+ "T110": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/680a27780b.pdf",
+   "png": "test/png/680a27780b.png",
+   "photo": "test/photo/680a27780b.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/0e805373d7.pdf",
+   "png": "test/png/0e805373d7.png",
+   "photo": "test/photo/0e805373d7.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/5a4050cac5.pdf",
+   "png": "test/png/5a4050cac5.png",
+   "photo": "test/photo/5a4050cac5.jpg"
+  }
+ ],
+ "T002": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/5017ffd94f.pdf",
+   "png": "test/png/5017ffd94f.png",
+   "photo": "test/photo/5017ffd94f.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/676437ba82.pdf",
+   "png": "test/png/676437ba82.png",
+   "photo": "test/photo/676437ba82.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/27410d93b3.pdf",
+   "png": "test/png/27410d93b3.png",
+   "photo": "test/photo/27410d93b3.jpg"
+  }
+ ],
+ "T113": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/27b3d04d45.pdf",
+   "png": "test/png/27b3d04d45.png",
+   "photo": "test/photo/27b3d04d45.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/99d5300cdb.pdf",
+   "png": "test/png/99d5300cdb.png",
+   "photo": "test/photo/99d5300cdb.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/6cc5468220.pdf",
+   "png": "test/png/6cc5468220.png",
+   "photo": "test/photo/6cc5468220.jpg"
+  }
+ ],
+ "T019": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/39f95f9ba0.pdf",
+   "png": "test/png/39f95f9ba0.png",
+   "photo": "test/photo/39f95f9ba0.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/d2630e4a38.pdf",
+   "png": "test/png/d2630e4a38.png",
+   "photo": "test/photo/d2630e4a38.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/da1d7856b6.pdf",
+   "png": "test/png/da1d7856b6.png",
+   "photo": "test/photo/da1d7856b6.jpg"
+  }
+ ],
+ "T136": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/5620c5ade3.pdf",
+   "png": "test/png/5620c5ade3.png",
+   "photo": "test/photo/5620c5ade3.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/1cfb85b485.pdf",
+   "png": "test/png/1cfb85b485.png",
+   "photo": "test/photo/1cfb85b485.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/ff3bc8a736.pdf",
+   "png": "test/png/ff3bc8a736.png",
+   "photo": "test/photo/ff3bc8a736.jpg"
+  }
+ ],
+ "T007": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/eb6c44468c.pdf",
+   "png": "test/png/eb6c44468c.png",
+   "photo": "test/photo/eb6c44468c.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/0ecf96c3f2.pdf",
+   "png": "test/png/0ecf96c3f2.png",
+   "photo": "test/photo/0ecf96c3f2.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/8ed7de5ba6.pdf",
+   "png": "test/png/8ed7de5ba6.png",
+   "photo": "test/photo/8ed7de5ba6.jpg"
+  }
+ ],
+ "T076": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/1562c094fe.pdf",
+   "png": "test/png/1562c094fe.png",
+   "photo": "test/photo/1562c094fe.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/0d27484fa8.pdf",
+   "png": "test/png/0d27484fa8.png",
+   "photo": "test/photo/0d27484fa8.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/7e232fe5fa.pdf",
+   "png": "test/png/7e232fe5fa.png",
+   "photo": "test/photo/7e232fe5fa.jpg"
+  }
+ ],
+ "T022": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/5f1e887344.pdf",
+   "png": "test/png/5f1e887344.png",
+   "photo": "test/photo/5f1e887344.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/796b79d2f9.pdf",
+   "png": "test/png/796b79d2f9.png",
+   "photo": "test/photo/796b79d2f9.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/c73ec45822.pdf",
+   "png": "test/png/c73ec45822.png",
+   "photo": "test/photo/c73ec45822.jpg"
+  }
+ ],
+ "T017": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/aa1c620293.pdf",
+   "png": "test/png/aa1c620293.png",
+   "photo": "test/photo/aa1c620293.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/6bedd2ee34.pdf",
+   "png": "test/png/6bedd2ee34.png",
+   "photo": "test/photo/6bedd2ee34.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/19770dbcf6.pdf",
+   "png": "test/png/19770dbcf6.png",
+   "photo": "test/photo/19770dbcf6.jpg"
+  }
+ ],
+ "T056": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/0f7fc2338c.pdf",
+   "png": "test/png/0f7fc2338c.png",
+   "photo": "test/photo/0f7fc2338c.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/b8b691ff7e.pdf",
+   "png": "test/png/b8b691ff7e.png",
+   "photo": "test/photo/b8b691ff7e.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/e8c1f7b0b2.pdf",
+   "png": "test/png/e8c1f7b0b2.png",
+   "photo": "test/photo/e8c1f7b0b2.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "test/pdf/08f9289e9b.pdf",
+   "png": "test/png/08f9289e9b.png",
+   "photo": "test/photo/08f9289e9b.jpg"
+  }
+ ],
+ "T095": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/fcf20b3d60.pdf",
+   "png": "test/png/fcf20b3d60.png",
+   "photo": "test/photo/fcf20b3d60.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/a45f7404a1.pdf",
+   "png": "test/png/a45f7404a1.png",
+   "photo": "test/photo/a45f7404a1.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/89749d211b.pdf",
+   "png": "test/png/89749d211b.png",
+   "photo": "test/photo/89749d211b.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "test/pdf/1e6855c619.pdf",
+   "png": "test/png/1e6855c619.png",
+   "photo": "test/photo/1e6855c619.jpg"
+  }
+ ],
+ "T081": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/da7b532a9c.pdf",
+   "png": "test/png/da7b532a9c.png",
+   "photo": "test/photo/da7b532a9c.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/672f7d6add.pdf",
+   "png": "test/png/672f7d6add.png",
+   "photo": "test/photo/672f7d6add.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/40dc52dc92.pdf",
+   "png": "test/png/40dc52dc92.png",
+   "photo": "test/photo/40dc52dc92.jpg"
+  }
+ ],
+ "T147": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/d3f1ca2a58.pdf",
+   "png": "test/png/d3f1ca2a58.png",
+   "photo": "test/photo/d3f1ca2a58.jpg"
+  },
+  {
+   "paper": "return",
+   "difficulty": 1,
+   "pdf": "test/pdf/4608aefef6.pdf",
+   "png": "test/png/4608aefef6.png",
+   "photo": "test/photo/4608aefef6.jpg"
+  }
+ ],
+ "T124": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/f79340bd55.pdf",
+   "png": "test/png/f79340bd55.png",
+   "photo": "test/photo/f79340bd55.jpg"
+  },
+  {
+   "paper": "return",
+   "difficulty": 1,
+   "pdf": "test/pdf/3ec5880f7d.pdf",
+   "png": "test/png/3ec5880f7d.png",
+   "photo": "test/photo/3ec5880f7d.jpg"
+  }
+ ],
+ "T039": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/75847d1fb0.pdf",
+   "png": "test/png/75847d1fb0.png",
+   "photo": "test/photo/75847d1fb0.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/d31c74fbec.pdf",
+   "png": "test/png/d31c74fbec.png",
+   "photo": "test/photo/d31c74fbec.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/662f72e6b3.pdf",
+   "png": "test/png/662f72e6b3.png",
+   "photo": "test/photo/662f72e6b3.jpg"
+  }
+ ],
+ "T024": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/255299ea8e.pdf",
+   "png": "test/png/255299ea8e.png",
+   "photo": "test/photo/255299ea8e.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/9b40bda68b.pdf",
+   "png": "test/png/9b40bda68b.png",
+   "photo": "test/photo/9b40bda68b.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/906c8ed366.pdf",
+   "png": "test/png/906c8ed366.png",
+   "photo": "test/photo/906c8ed366.jpg"
+  }
+ ],
+ "T014": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/18cfd48c13.pdf",
+   "png": "test/png/18cfd48c13.png",
+   "photo": "test/photo/18cfd48c13.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/cdf7b394f6.pdf",
+   "png": "test/png/cdf7b394f6.png",
+   "photo": "test/photo/cdf7b394f6.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/5d6e90a23e.pdf",
+   "png": "test/png/5d6e90a23e.png",
+   "photo": "test/photo/5d6e90a23e.jpg"
+  }
+ ],
+ "T149": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/9e5e2fc2de.pdf",
+   "png": "test/png/9e5e2fc2de.png",
+   "photo": "test/photo/9e5e2fc2de.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/02ae9aba22.pdf",
+   "png": "test/png/02ae9aba22.png",
+   "photo": "test/photo/02ae9aba22.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/9d10716f87.pdf",
+   "png": "test/png/9d10716f87.png",
+   "photo": "test/photo/9d10716f87.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "test/pdf/da3103d709.pdf",
+   "png": "test/png/da3103d709.png",
+   "photo": "test/photo/da3103d709.jpg"
+  }
+ ],
+ "T130": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/03fa1409c0.pdf",
+   "png": "test/png/03fa1409c0.png",
+   "photo": "test/photo/03fa1409c0.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/99e97c4b4a.pdf",
+   "png": "test/png/99e97c4b4a.png",
+   "photo": "test/photo/99e97c4b4a.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/723d86c5d8.pdf",
+   "png": "test/png/723d86c5d8.png",
+   "photo": "test/photo/723d86c5d8.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "test/pdf/7d80b593ed.pdf",
+   "png": "test/png/7d80b593ed.png",
+   "photo": "test/photo/7d80b593ed.jpg"
+  }
+ ],
+ "T119": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/07151b205f.pdf",
+   "png": "test/png/07151b205f.png",
+   "photo": "test/photo/07151b205f.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/98ac0bcc9a.pdf",
+   "png": "test/png/98ac0bcc9a.png",
+   "photo": "test/photo/98ac0bcc9a.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/f731a2dbf3.pdf",
+   "png": "test/png/f731a2dbf3.png",
+   "photo": "test/photo/f731a2dbf3.jpg"
+  }
+ ],
+ "T025": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/6eeed4e7ea.pdf",
+   "png": "test/png/6eeed4e7ea.png",
+   "photo": "test/photo/6eeed4e7ea.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/3207cb4323.pdf",
+   "png": "test/png/3207cb4323.png",
+   "photo": "test/photo/3207cb4323.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/b959f72df3.pdf",
+   "png": "test/png/b959f72df3.png",
+   "photo": "test/photo/b959f72df3.jpg"
+  }
+ ],
+ "T028": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/c2cbe1c518.pdf",
+   "png": "test/png/c2cbe1c518.png",
+   "photo": "test/photo/c2cbe1c518.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/1a77b19773.pdf",
+   "png": "test/png/1a77b19773.png",
+   "photo": "test/photo/1a77b19773.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/902a41818b.pdf",
+   "png": "test/png/902a41818b.png",
+   "photo": "test/photo/902a41818b.jpg"
+  }
+ ],
+ "T106": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/88666e8d97.pdf",
+   "png": "test/png/88666e8d97.png",
+   "photo": "test/photo/88666e8d97.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/78dbdc27a1.pdf",
+   "png": "test/png/78dbdc27a1.png",
+   "photo": "test/photo/78dbdc27a1.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/2200625320.pdf",
+   "png": "test/png/2200625320.png",
+   "photo": "test/photo/2200625320.jpg"
+  }
+ ],
+ "T087": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/ef1b3099a6.pdf",
+   "png": "test/png/ef1b3099a6.png",
+   "photo": "test/photo/ef1b3099a6.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/b4a4a9cd6d.pdf",
+   "png": "test/png/b4a4a9cd6d.png",
+   "photo": "test/photo/b4a4a9cd6d.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/725282818b.pdf",
+   "png": "test/png/725282818b.png",
+   "photo": "test/photo/725282818b.jpg"
+  }
+ ],
+ "T062": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/7bb635117a.pdf",
+   "png": "test/png/7bb635117a.png",
+   "photo": "test/photo/7bb635117a.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/2c9372a820.pdf",
+   "png": "test/png/2c9372a820.png",
+   "photo": "test/photo/2c9372a820.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/6f86f8316e.pdf",
+   "png": "test/png/6f86f8316e.png",
+   "photo": "test/photo/6f86f8316e.jpg"
+  }
+ ],
+ "T069": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/56f4e7242e.pdf",
+   "png": "test/png/56f4e7242e.png",
+   "photo": "test/photo/56f4e7242e.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/54ee3d2e06.pdf",
+   "png": "test/png/54ee3d2e06.png",
+   "photo": "test/photo/54ee3d2e06.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/f69ab547ea.pdf",
+   "png": "test/png/f69ab547ea.png",
+   "photo": "test/photo/f69ab547ea.jpg"
+  }
+ ],
+ "T112": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/44801ce88b.pdf",
+   "png": "test/png/44801ce88b.png",
+   "photo": "test/photo/44801ce88b.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/0e6fad73cf.pdf",
+   "png": "test/png/0e6fad73cf.png",
+   "photo": "test/photo/0e6fad73cf.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/49a4ecd3df.pdf",
+   "png": "test/png/49a4ecd3df.png",
+   "photo": "test/photo/49a4ecd3df.jpg"
+  }
+ ],
+ "T013": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/6a795b606a.pdf",
+   "png": "test/png/6a795b606a.png",
+   "photo": "test/photo/6a795b606a.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/40d033469b.pdf",
+   "png": "test/png/40d033469b.png",
+   "photo": "test/photo/40d033469b.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/21cdd81e6c.pdf",
+   "png": "test/png/21cdd81e6c.png",
+   "photo": "test/photo/21cdd81e6c.jpg"
+  }
+ ],
+ "T026": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/abf96a06fb.pdf",
+   "png": "test/png/abf96a06fb.png",
+   "photo": "test/photo/abf96a06fb.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/03f5a9786f.pdf",
+   "png": "test/png/03f5a9786f.png",
+   "photo": "test/photo/03f5a9786f.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/99727f6b97.pdf",
+   "png": "test/png/99727f6b97.png",
+   "photo": "test/photo/99727f6b97.jpg"
+  }
+ ],
+ "T126": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/3766b71716.pdf",
+   "png": "test/png/3766b71716.png",
+   "photo": "test/photo/3766b71716.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/1d774e3c6b.pdf",
+   "png": "test/png/1d774e3c6b.png",
+   "photo": "test/photo/1d774e3c6b.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/3ca9fe8b21.pdf",
+   "png": "test/png/3ca9fe8b21.png",
+   "photo": "test/photo/3ca9fe8b21.jpg"
+  }
+ ],
+ "T089": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/d4cbd2446f.pdf",
+   "png": "test/png/d4cbd2446f.png",
+   "photo": "test/photo/d4cbd2446f.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/baefcb6f8b.pdf",
+   "png": "test/png/baefcb6f8b.png",
+   "photo": "test/photo/baefcb6f8b.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/11b89e0677.pdf",
+   "png": "test/png/11b89e0677.png",
+   "photo": "test/photo/11b89e0677.jpg"
+  }
+ ],
+ "T012": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/d2680d0e0d.pdf",
+   "png": "test/png/d2680d0e0d.png",
+   "photo": "test/photo/d2680d0e0d.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/13e1b4691f.pdf",
+   "png": "test/png/13e1b4691f.png",
+   "photo": "test/photo/13e1b4691f.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/986e75f04f.pdf",
+   "png": "test/png/986e75f04f.png",
+   "photo": "test/photo/986e75f04f.jpg"
+  }
+ ],
+ "T040": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/8bceac8984.pdf",
+   "png": "test/png/8bceac8984.png",
+   "photo": "test/photo/8bceac8984.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/6b1cef9cdc.pdf",
+   "png": "test/png/6b1cef9cdc.png",
+   "photo": "test/photo/6b1cef9cdc.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/7ecfb7c8b6.pdf",
+   "png": "test/png/7ecfb7c8b6.png",
+   "photo": "test/photo/7ecfb7c8b6.jpg"
+  }
+ ],
+ "T116": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/81726fd96a.pdf",
+   "png": "test/png/81726fd96a.png",
+   "photo": "test/photo/81726fd96a.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/aaa6ed0ddb.pdf",
+   "png": "test/png/aaa6ed0ddb.png",
+   "photo": "test/photo/aaa6ed0ddb.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/98f131bf15.pdf",
+   "png": "test/png/98f131bf15.png",
+   "photo": "test/photo/98f131bf15.jpg"
+  }
+ ],
+ "T016": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/52488857a5.pdf",
+   "png": "test/png/52488857a5.png",
+   "photo": "test/photo/52488857a5.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/37d2d2c217.pdf",
+   "png": "test/png/37d2d2c217.png",
+   "photo": "test/photo/37d2d2c217.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/8c92d63927.pdf",
+   "png": "test/png/8c92d63927.png",
+   "photo": "test/photo/8c92d63927.jpg"
+  }
+ ],
+ "T005": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/7f8d2b5d25.pdf",
+   "png": "test/png/7f8d2b5d25.png",
+   "photo": "test/photo/7f8d2b5d25.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/125ad297f1.pdf",
+   "png": "test/png/125ad297f1.png",
+   "photo": "test/photo/125ad297f1.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/1ca9ae1927.pdf",
+   "png": "test/png/1ca9ae1927.png",
+   "photo": "test/photo/1ca9ae1927.jpg"
+  }
+ ],
+ "T036": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/cf3f495acf.pdf",
+   "png": "test/png/cf3f495acf.png",
+   "photo": "test/photo/cf3f495acf.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/28950880fc.pdf",
+   "png": "test/png/28950880fc.png",
+   "photo": "test/photo/28950880fc.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/c7ff2dbd69.pdf",
+   "png": "test/png/c7ff2dbd69.png",
+   "photo": "test/photo/c7ff2dbd69.jpg"
+  }
+ ],
+ "T086": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/ca64283ad9.pdf",
+   "png": "test/png/ca64283ad9.png",
+   "photo": "test/photo/ca64283ad9.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/d3c82ed7d2.pdf",
+   "png": "test/png/d3c82ed7d2.png",
+   "photo": "test/photo/d3c82ed7d2.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/030aa14b13.pdf",
+   "png": "test/png/030aa14b13.png",
+   "photo": "test/photo/030aa14b13.jpg"
+  }
+ ],
+ "T003": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/fbbacf7ec2.pdf",
+   "png": "test/png/fbbacf7ec2.png",
+   "photo": "test/photo/fbbacf7ec2.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/4e3589a049.pdf",
+   "png": "test/png/4e3589a049.png",
+   "photo": "test/photo/4e3589a049.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/4ddf487a58.pdf",
+   "png": "test/png/4ddf487a58.png",
+   "photo": "test/photo/4ddf487a58.jpg"
+  }
+ ],
+ "T117": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/3f3aa67bf1.pdf",
+   "png": "test/png/3f3aa67bf1.png",
+   "photo": "test/photo/3f3aa67bf1.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/cf9f7046dd.pdf",
+   "png": "test/png/cf9f7046dd.png",
+   "photo": "test/photo/cf9f7046dd.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/fe5ca48e8e.pdf",
+   "png": "test/png/fe5ca48e8e.png",
+   "photo": "test/photo/fe5ca48e8e.jpg"
+  }
+ ],
+ "T122": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/1f26a45a27.pdf",
+   "png": "test/png/1f26a45a27.png",
+   "photo": "test/photo/1f26a45a27.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/d02d99d8ba.pdf",
+   "png": "test/png/d02d99d8ba.png",
+   "photo": "test/photo/d02d99d8ba.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/58e2bb7123.pdf",
+   "png": "test/png/58e2bb7123.png",
+   "photo": "test/photo/58e2bb7123.jpg"
+  }
+ ],
+ "T129": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/f9a4ae3c04.pdf",
+   "png": "test/png/f9a4ae3c04.png",
+   "photo": "test/photo/f9a4ae3c04.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/7cd5d31055.pdf",
+   "png": "test/png/7cd5d31055.png",
+   "photo": "test/photo/7cd5d31055.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/b2cbbb99ff.pdf",
+   "png": "test/png/b2cbbb99ff.png",
+   "photo": "test/photo/b2cbbb99ff.jpg"
+  }
+ ],
+ "T143": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/025bd06b8c.pdf",
+   "png": "test/png/025bd06b8c.png",
+   "photo": "test/photo/025bd06b8c.jpg"
+  }
+ ],
+ "T009": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/d35b41ed3c.pdf",
+   "png": "test/png/d35b41ed3c.png",
+   "photo": "test/photo/d35b41ed3c.jpg"
+  }
+ ],
+ "T043": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/9dfadc4686.pdf",
+   "png": "test/png/9dfadc4686.png",
+   "photo": "test/photo/9dfadc4686.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/f3665c076a.pdf",
+   "png": "test/png/f3665c076a.png",
+   "photo": "test/photo/f3665c076a.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/6c5d24d51f.pdf",
+   "png": "test/png/6c5d24d51f.png",
+   "photo": "test/photo/6c5d24d51f.jpg"
+  }
+ ],
+ "T140": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/5eabdf2952.pdf",
+   "png": "test/png/5eabdf2952.png",
+   "photo": "test/photo/5eabdf2952.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/293206ddd6.pdf",
+   "png": "test/png/293206ddd6.png",
+   "photo": "test/photo/293206ddd6.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/1ae4c3410a.pdf",
+   "png": "test/png/1ae4c3410a.png",
+   "photo": "test/photo/1ae4c3410a.jpg"
+  }
+ ],
+ "T006": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/5c39447e87.pdf",
+   "png": "test/png/5c39447e87.png",
+   "photo": "test/photo/5c39447e87.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/52b722ea76.pdf",
+   "png": "test/png/52b722ea76.png",
+   "photo": "test/photo/52b722ea76.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/0dab238963.pdf",
+   "png": "test/png/0dab238963.png",
+   "photo": "test/photo/0dab238963.jpg"
+  }
+ ],
+ "T121": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/f6bfa8cb6b.pdf",
+   "png": "test/png/f6bfa8cb6b.png",
+   "photo": "test/photo/f6bfa8cb6b.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/35ba034488.pdf",
+   "png": "test/png/35ba034488.png",
+   "photo": "test/photo/35ba034488.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/4de0961351.pdf",
+   "png": "test/png/4de0961351.png",
+   "photo": "test/photo/4de0961351.jpg"
+  }
+ ],
+ "T114": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/b7657d133c.pdf",
+   "png": "test/png/b7657d133c.png",
+   "photo": "test/photo/b7657d133c.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/7e7c05df14.pdf",
+   "png": "test/png/7e7c05df14.png",
+   "photo": "test/photo/7e7c05df14.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/d52c386009.pdf",
+   "png": "test/png/d52c386009.png",
+   "photo": "test/photo/d52c386009.jpg"
+  }
+ ],
+ "T010": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/1a7eb69f20.pdf",
+   "png": "test/png/1a7eb69f20.png",
+   "photo": "test/photo/1a7eb69f20.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/e4a626bfb5.pdf",
+   "png": "test/png/e4a626bfb5.png",
+   "photo": "test/photo/e4a626bfb5.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/d6f598e928.pdf",
+   "png": "test/png/d6f598e928.png",
+   "photo": "test/photo/d6f598e928.jpg"
+  }
+ ],
+ "T008": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/96a2444554.pdf",
+   "png": "test/png/96a2444554.png",
+   "photo": "test/photo/96a2444554.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/a6b31f10cd.pdf",
+   "png": "test/png/a6b31f10cd.png",
+   "photo": "test/photo/a6b31f10cd.jpg"
+  }
+ ],
+ "T044": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/8de60489e6.pdf",
+   "png": "test/png/8de60489e6.png",
+   "photo": "test/photo/8de60489e6.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/8e70e146da.pdf",
+   "png": "test/png/8e70e146da.png",
+   "photo": "test/photo/8e70e146da.jpg"
+  }
+ ],
+ "T070": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/73837128f3.pdf",
+   "png": "test/png/73837128f3.png",
+   "photo": "test/photo/73837128f3.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/a75245e33a.pdf",
+   "png": "test/png/a75245e33a.png",
+   "photo": "test/photo/a75245e33a.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/e383c33662.pdf",
+   "png": "test/png/e383c33662.png",
+   "photo": "test/photo/e383c33662.jpg"
+  }
+ ],
+ "T120": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/a6aa022104.pdf",
+   "png": "test/png/a6aa022104.png",
+   "photo": "test/photo/a6aa022104.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/1a2af505d8.pdf",
+   "png": "test/png/1a2af505d8.png",
+   "photo": "test/photo/1a2af505d8.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/afa67214b6.pdf",
+   "png": "test/png/afa67214b6.png",
+   "photo": "test/photo/afa67214b6.jpg"
+  }
+ ],
+ "T015": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/d79da105f0.pdf",
+   "png": "test/png/d79da105f0.png",
+   "photo": "test/photo/d79da105f0.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/c6a8b49a14.pdf",
+   "png": "test/png/c6a8b49a14.png",
+   "photo": "test/photo/c6a8b49a14.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/27aa421d28.pdf",
+   "png": "test/png/27aa421d28.png",
+   "photo": "test/photo/27aa421d28.jpg"
+  }
+ ],
+ "T097": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/01380b3d2b.pdf",
+   "png": "test/png/01380b3d2b.png",
+   "photo": "test/photo/01380b3d2b.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/ba1bde3eed.pdf",
+   "png": "test/png/ba1bde3eed.png",
+   "photo": "test/photo/ba1bde3eed.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/4c1ac63805.pdf",
+   "png": "test/png/4c1ac63805.png",
+   "photo": "test/photo/4c1ac63805.jpg"
+  }
+ ],
+ "T041": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/6aec352dab.pdf",
+   "png": "test/png/6aec352dab.png",
+   "photo": "test/photo/6aec352dab.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/effcd81903.pdf",
+   "png": "test/png/effcd81903.png",
+   "photo": "test/photo/effcd81903.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/d7c237b81b.pdf",
+   "png": "test/png/d7c237b81b.png",
+   "photo": "test/photo/d7c237b81b.jpg"
+  }
+ ],
+ "T064": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/15fb59abb2.pdf",
+   "png": "test/png/15fb59abb2.png",
+   "photo": "test/photo/15fb59abb2.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/2fa7bf5402.pdf",
+   "png": "test/png/2fa7bf5402.png",
+   "photo": "test/photo/2fa7bf5402.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/404572cc34.pdf",
+   "png": "test/png/404572cc34.png",
+   "photo": "test/photo/404572cc34.jpg"
+  }
+ ],
+ "T063": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/edf3e6a08e.pdf",
+   "png": "test/png/edf3e6a08e.png",
+   "photo": "test/photo/edf3e6a08e.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/cd8fa9c322.pdf",
+   "png": "test/png/cd8fa9c322.png",
+   "photo": "test/photo/cd8fa9c322.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/48f6a0a458.pdf",
+   "png": "test/png/48f6a0a458.png",
+   "photo": "test/photo/48f6a0a458.jpg"
+  }
+ ],
+ "T091": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/0071e1b4df.pdf",
+   "png": "test/png/0071e1b4df.png",
+   "photo": "test/photo/0071e1b4df.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/44347cb391.pdf",
+   "png": "test/png/44347cb391.png",
+   "photo": "test/photo/44347cb391.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/1ac93b7da8.pdf",
+   "png": "test/png/1ac93b7da8.png",
+   "photo": "test/photo/1ac93b7da8.jpg"
+  }
+ ],
+ "T146": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/21b0f8457f.pdf",
+   "png": "test/png/21b0f8457f.png",
+   "photo": "test/photo/21b0f8457f.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/0be67a603b.pdf",
+   "png": "test/png/0be67a603b.png",
+   "photo": "test/photo/0be67a603b.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/1613bff8e3.pdf",
+   "png": "test/png/1613bff8e3.png",
+   "photo": "test/photo/1613bff8e3.jpg"
+  }
+ ],
+ "T075": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/3b0175cd82.pdf",
+   "png": "test/png/3b0175cd82.png",
+   "photo": "test/photo/3b0175cd82.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/9b6711be3a.pdf",
+   "png": "test/png/9b6711be3a.png",
+   "photo": "test/photo/9b6711be3a.jpg"
+  }
+ ],
+ "T004": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/a8af3d7e38.pdf",
+   "png": "test/png/a8af3d7e38.png",
+   "photo": "test/photo/a8af3d7e38.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/c9b5c3706e.pdf",
+   "png": "test/png/c9b5c3706e.png",
+   "photo": "test/photo/c9b5c3706e.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/7bf38dd3ab.pdf",
+   "png": "test/png/7bf38dd3ab.png",
+   "photo": "test/photo/7bf38dd3ab.jpg"
+  }
+ ],
+ "T118": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/5307833089.pdf",
+   "png": "test/png/5307833089.png",
+   "photo": "test/photo/5307833089.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/49ffbd4949.pdf",
+   "png": "test/png/49ffbd4949.png",
+   "photo": "test/photo/49ffbd4949.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/fb0ac0f38d.pdf",
+   "png": "test/png/fb0ac0f38d.png",
+   "photo": "test/photo/fb0ac0f38d.jpg"
+  }
+ ],
+ "T042": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/e4b6f76da0.pdf",
+   "png": "test/png/e4b6f76da0.png",
+   "photo": "test/photo/e4b6f76da0.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/081df32389.pdf",
+   "png": "test/png/081df32389.png",
+   "photo": "test/photo/081df32389.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/730d1f8b26.pdf",
+   "png": "test/png/730d1f8b26.png",
+   "photo": "test/photo/730d1f8b26.jpg"
+  }
+ ],
+ "T060": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/969dae6772.pdf",
+   "png": "test/png/969dae6772.png",
+   "photo": "test/photo/969dae6772.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/26e161e8fe.pdf",
+   "png": "test/png/26e161e8fe.png",
+   "photo": "test/photo/26e161e8fe.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/cb49589f85.pdf",
+   "png": "test/png/cb49589f85.png",
+   "photo": "test/photo/cb49589f85.jpg"
+  }
+ ],
+ "T133": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/486f984a16.pdf",
+   "png": "test/png/486f984a16.png",
+   "photo": "test/photo/486f984a16.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/f4c44207c0.pdf",
+   "png": "test/png/f4c44207c0.png",
+   "photo": "test/photo/f4c44207c0.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/3ab1d20a72.pdf",
+   "png": "test/png/3ab1d20a72.png",
+   "photo": "test/photo/3ab1d20a72.jpg"
+  }
+ ],
+ "T061": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/3673ea9dd9.pdf",
+   "png": "test/png/3673ea9dd9.png",
+   "photo": "test/photo/3673ea9dd9.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/3e673c406c.pdf",
+   "png": "test/png/3e673c406c.png",
+   "photo": "test/photo/3e673c406c.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/81e451f029.pdf",
+   "png": "test/png/81e451f029.png",
+   "photo": "test/photo/81e451f029.jpg"
+  }
+ ],
+ "T034": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/5ab64ebdf8.pdf",
+   "png": "test/png/5ab64ebdf8.png",
+   "photo": "test/photo/5ab64ebdf8.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/65e3aa10e4.pdf",
+   "png": "test/png/65e3aa10e4.png",
+   "photo": "test/photo/65e3aa10e4.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/2b867d67bd.pdf",
+   "png": "test/png/2b867d67bd.png",
+   "photo": "test/photo/2b867d67bd.jpg"
+  }
+ ],
+ "T144": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/03e8098b11.pdf",
+   "png": "test/png/03e8098b11.png",
+   "photo": "test/photo/03e8098b11.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/206cec877e.pdf",
+   "png": "test/png/206cec877e.png",
+   "photo": "test/photo/206cec877e.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/9ead1ca136.pdf",
+   "png": "test/png/9ead1ca136.png",
+   "photo": "test/photo/9ead1ca136.jpg"
+  }
+ ],
+ "T104": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/523fbc6e6f.pdf",
+   "png": "test/png/523fbc6e6f.png",
+   "photo": "test/photo/523fbc6e6f.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/b69c7dc3c7.pdf",
+   "png": "test/png/b69c7dc3c7.png",
+   "photo": "test/photo/b69c7dc3c7.jpg"
+  }
+ ],
+ "T096": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/58a90816b2.pdf",
+   "png": "test/png/58a90816b2.png",
+   "photo": "test/photo/58a90816b2.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/a8b72f1950.pdf",
+   "png": "test/png/a8b72f1950.png",
+   "photo": "test/photo/a8b72f1950.jpg"
+  }
+ ],
+ "T049": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/c8cbc71156.pdf",
+   "png": "test/png/c8cbc71156.png",
+   "photo": "test/photo/c8cbc71156.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/da8f7d4009.pdf",
+   "png": "test/png/da8f7d4009.png",
+   "photo": "test/photo/da8f7d4009.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/c73741325f.pdf",
+   "png": "test/png/c73741325f.png",
+   "photo": "test/photo/c73741325f.jpg"
+  }
+ ],
+ "T084": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/f7f8cd47fd.pdf",
+   "png": "test/png/f7f8cd47fd.png",
+   "photo": "test/photo/f7f8cd47fd.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/482a94a2c3.pdf",
+   "png": "test/png/482a94a2c3.png",
+   "photo": "test/photo/482a94a2c3.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/d0d3c89c6a.pdf",
+   "png": "test/png/d0d3c89c6a.png",
+   "photo": "test/photo/d0d3c89c6a.jpg"
+  }
+ ],
+ "T057": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/d84e804320.pdf",
+   "png": "test/png/d84e804320.png",
+   "photo": "test/photo/d84e804320.jpg"
+  }
+ ],
+ "T123": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/aa999e79b6.pdf",
+   "png": "test/png/aa999e79b6.png",
+   "photo": "test/photo/aa999e79b6.jpg"
+  }
+ ],
+ "T032": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/5990ccddd1.pdf",
+   "png": "test/png/5990ccddd1.png",
+   "photo": "test/photo/5990ccddd1.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/d9735f8594.pdf",
+   "png": "test/png/d9735f8594.png",
+   "photo": "test/photo/d9735f8594.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/cff24b84eb.pdf",
+   "png": "test/png/cff24b84eb.png",
+   "photo": "test/photo/cff24b84eb.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/545fbdd00d.pdf",
+   "png": "test/png/545fbdd00d.png",
+   "photo": "test/photo/545fbdd00d.jpg"
+  }
+ ],
+ "T046": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/f2dd1bd3c4.pdf",
+   "png": "test/png/f2dd1bd3c4.png",
+   "photo": "test/photo/f2dd1bd3c4.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/2ff9e84195.pdf",
+   "png": "test/png/2ff9e84195.png",
+   "photo": "test/photo/2ff9e84195.jpg"
+  },
+  {
+   "paper": "note",
+   "difficulty": 2,
+   "pdf": "test/pdf/47b1f19b1b.pdf",
+   "png": "test/png/47b1f19b1b.png",
+   "photo": "test/photo/47b1f19b1b.jpg"
+  }
+ ],
+ "T065": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/d8891f5fb2.pdf",
+   "png": "test/png/d8891f5fb2.png",
+   "photo": "test/photo/d8891f5fb2.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/49eecdaec2.pdf",
+   "png": "test/png/49eecdaec2.png",
+   "photo": "test/photo/49eecdaec2.jpg"
+  },
+  {
+   "paper": "note",
+   "difficulty": 2,
+   "pdf": "test/pdf/aa073ff77d.pdf",
+   "png": "test/png/aa073ff77d.png",
+   "photo": "test/photo/aa073ff77d.jpg"
+  }
+ ],
+ "T018": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/63d299f723.pdf",
+   "png": "test/png/63d299f723.png",
+   "photo": "test/photo/63d299f723.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/6fb4b9a7fa.pdf",
+   "png": "test/png/6fb4b9a7fa.png",
+   "photo": "test/photo/6fb4b9a7fa.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/63e9b9df9b.pdf",
+   "png": "test/png/63e9b9df9b.png",
+   "photo": "test/photo/63e9b9df9b.jpg"
+  }
+ ],
+ "T023": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/c562819edd.pdf",
+   "png": "test/png/c562819edd.png",
+   "photo": "test/photo/c562819edd.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/a970652f2f.pdf",
+   "png": "test/png/a970652f2f.png",
+   "photo": "test/photo/a970652f2f.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/0ac4ae1d42.pdf",
+   "png": "test/png/0ac4ae1d42.png",
+   "photo": "test/photo/0ac4ae1d42.jpg"
+  }
+ ],
+ "T109": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/f0abfc02bb.pdf",
+   "png": "test/png/f0abfc02bb.png",
+   "photo": "test/photo/f0abfc02bb.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/d025fa1537.pdf",
+   "png": "test/png/d025fa1537.png",
+   "photo": "test/photo/d025fa1537.jpg"
+  }
+ ],
+ "T053": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/e106644e3b.pdf",
+   "png": "test/png/e106644e3b.png",
+   "photo": "test/photo/e106644e3b.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/887703b5a5.pdf",
+   "png": "test/png/887703b5a5.png",
+   "photo": "test/photo/887703b5a5.jpg"
+  }
+ ],
+ "T077": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/9a962bd5d6.pdf",
+   "png": "test/png/9a962bd5d6.png",
+   "photo": "test/photo/9a962bd5d6.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/f48f3f567d.pdf",
+   "png": "test/png/f48f3f567d.png",
+   "photo": "test/photo/f48f3f567d.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/bfb5d813fc.pdf",
+   "png": "test/png/bfb5d813fc.png",
+   "photo": "test/photo/bfb5d813fc.jpg"
+  }
+ ],
+ "T072": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/b6590be22a.pdf",
+   "png": "test/png/b6590be22a.png",
+   "photo": "test/photo/b6590be22a.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/3a70605fbc.pdf",
+   "png": "test/png/3a70605fbc.png",
+   "photo": "test/photo/3a70605fbc.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/f9c3f19477.pdf",
+   "png": "test/png/f9c3f19477.png",
+   "photo": "test/photo/f9c3f19477.jpg"
+  }
+ ],
+ "T011": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/7927465e92.pdf",
+   "png": "test/png/7927465e92.png",
+   "photo": "test/photo/7927465e92.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/f77f7c3621.pdf",
+   "png": "test/png/f77f7c3621.png",
+   "photo": "test/photo/f77f7c3621.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/0765809322.pdf",
+   "png": "test/png/0765809322.png",
+   "photo": "test/photo/0765809322.jpg"
+  }
+ ],
+ "T150": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/d9b48e600f.pdf",
+   "png": "test/png/d9b48e600f.png",
+   "photo": "test/photo/d9b48e600f.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/c6a2bc6a6a.pdf",
+   "png": "test/png/c6a2bc6a6a.png",
+   "photo": "test/photo/c6a2bc6a6a.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/88f818c916.pdf",
+   "png": "test/png/88f818c916.png",
+   "photo": "test/photo/88f818c916.jpg"
+  }
+ ],
+ "T142": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/b0ddf846da.pdf",
+   "png": "test/png/b0ddf846da.png",
+   "photo": "test/photo/b0ddf846da.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/e879de3836.pdf",
+   "png": "test/png/e879de3836.png",
+   "photo": "test/photo/e879de3836.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/6c02e23bc4.pdf",
+   "png": "test/png/6c02e23bc4.png",
+   "photo": "test/photo/6c02e23bc4.jpg"
+  }
+ ],
+ "T102": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/c63b2c62bb.pdf",
+   "png": "test/png/c63b2c62bb.png",
+   "photo": "test/photo/c63b2c62bb.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/b086d3a6d7.pdf",
+   "png": "test/png/b086d3a6d7.png",
+   "photo": "test/photo/b086d3a6d7.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/067958d7b4.pdf",
+   "png": "test/png/067958d7b4.png",
+   "photo": "test/photo/067958d7b4.jpg"
+  }
+ ],
+ "T100": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/39adde2530.pdf",
+   "png": "test/png/39adde2530.png",
+   "photo": "test/photo/39adde2530.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/a0f07c8412.pdf",
+   "png": "test/png/a0f07c8412.png",
+   "photo": "test/photo/a0f07c8412.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/2a74e2fe94.pdf",
+   "png": "test/png/2a74e2fe94.png",
+   "photo": "test/photo/2a74e2fe94.jpg"
+  }
+ ],
+ "T099": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/f4e2c4c358.pdf",
+   "png": "test/png/f4e2c4c358.png",
+   "photo": "test/photo/f4e2c4c358.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/0f236063a4.pdf",
+   "png": "test/png/0f236063a4.png",
+   "photo": "test/photo/0f236063a4.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/3b412dd463.pdf",
+   "png": "test/png/3b412dd463.png",
+   "photo": "test/photo/3b412dd463.jpg"
+  }
+ ],
+ "T068": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/78b0bb22da.pdf",
+   "png": "test/png/78b0bb22da.png",
+   "photo": "test/photo/78b0bb22da.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/626f07b324.pdf",
+   "png": "test/png/626f07b324.png",
+   "photo": "test/photo/626f07b324.jpg"
+  }
+ ],
+ "T051": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/83937a75b6.pdf",
+   "png": "test/png/83937a75b6.png",
+   "photo": "test/photo/83937a75b6.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/6480eebec2.pdf",
+   "png": "test/png/6480eebec2.png",
+   "photo": "test/photo/6480eebec2.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/62b6fd34f5.pdf",
+   "png": "test/png/62b6fd34f5.png",
+   "photo": "test/photo/62b6fd34f5.jpg"
+  }
+ ],
+ "T103": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/059320105d.pdf",
+   "png": "test/png/059320105d.png",
+   "photo": "test/photo/059320105d.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/2c614628fe.pdf",
+   "png": "test/png/2c614628fe.png",
+   "photo": "test/photo/2c614628fe.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/08fa52facf.pdf",
+   "png": "test/png/08fa52facf.png",
+   "photo": "test/photo/08fa52facf.jpg"
+  }
+ ],
+ "T141": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/d73d53d61c.pdf",
+   "png": "test/png/d73d53d61c.png",
+   "photo": "test/photo/d73d53d61c.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/12560618ff.pdf",
+   "png": "test/png/12560618ff.png",
+   "photo": "test/photo/12560618ff.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/821d2e3f24.pdf",
+   "png": "test/png/821d2e3f24.png",
+   "photo": "test/photo/821d2e3f24.jpg"
+  }
+ ],
+ "T020": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/8185167b8c.pdf",
+   "png": "test/png/8185167b8c.png",
+   "photo": "test/photo/8185167b8c.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/c25a624363.pdf",
+   "png": "test/png/c25a624363.png",
+   "photo": "test/photo/c25a624363.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/2a6fe161d6.pdf",
+   "png": "test/png/2a6fe161d6.png",
+   "photo": "test/photo/2a6fe161d6.jpg"
+  }
+ ],
+ "T029": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/3f000badf3.pdf",
+   "png": "test/png/3f000badf3.png",
+   "photo": "test/photo/3f000badf3.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/5a379fbd4e.pdf",
+   "png": "test/png/5a379fbd4e.png",
+   "photo": "test/photo/5a379fbd4e.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/c3d9d9c925.pdf",
+   "png": "test/png/c3d9d9c925.png",
+   "photo": "test/photo/c3d9d9c925.jpg"
+  }
+ ],
+ "T098": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/e4c51f2644.pdf",
+   "png": "test/png/e4c51f2644.png",
+   "photo": "test/photo/e4c51f2644.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/4516752103.pdf",
+   "png": "test/png/4516752103.png",
+   "photo": "test/photo/4516752103.jpg"
+  }
+ ],
+ "T038": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/a91488dbfe.pdf",
+   "png": "test/png/a91488dbfe.png",
+   "photo": "test/photo/a91488dbfe.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/bac6740ba1.pdf",
+   "png": "test/png/bac6740ba1.png",
+   "photo": "test/photo/bac6740ba1.jpg"
+  }
+ ],
+ "T074": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/ad31ca92f3.pdf",
+   "png": "test/png/ad31ca92f3.png",
+   "photo": "test/photo/ad31ca92f3.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/3b9fa613d4.pdf",
+   "png": "test/png/3b9fa613d4.png",
+   "photo": "test/photo/3b9fa613d4.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/7ca35d329a.pdf",
+   "png": "test/png/7ca35d329a.png",
+   "photo": "test/photo/7ca35d329a.jpg"
+  }
+ ]
+}

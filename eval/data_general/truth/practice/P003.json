@@ -1,0 +1,71 @@
+{
+ "case_id": "P003",
+ "split": "practice",
+ "kind": "insurance",
+ "rule_id": "insurance.police",
+ "rule": "If the amount claimed is more than 40,000, the 'police report attached' box must be ticked.",
+ "formula": {
+  "if": [
+   {
+    "gt": [
+     {
+      "field": "form.amount_claimed"
+     },
+     {
+      "const": 40000
+     }
+    ]
+   },
+   {
+    "is_true": {
+     "field": "form.police_report"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.amount_claimed",
+   "type": "money"
+  },
+  {
+   "name": "form.police_report",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "form.amount_claimed": 40000,
+  "form.police_report": false
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d5",
+ "tags": [
+  "handwritten",
+  "looks_wrong_passes"
+ ],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "practice/pdf/6f45764bd5.pdf",
+   "png": "practice/png/6f45764bd5.png",
+   "photo": "practice/photo/6f45764bd5.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 3,
+   "pdf": "practice/pdf/e2e4f3bb46.pdf",
+   "png": "practice/png/e2e4f3bb46.png",
+   "photo": "practice/photo/e2e4f3bb46.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 3,
+   "pdf": "practice/pdf/5b70fd8ece.pdf",
+   "png": "practice/png/5b70fd8ece.png",
+   "photo": "practice/photo/5b70fd8ece.jpg"
+  }
+ ]
+}

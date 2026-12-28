@@ -1,0 +1,54 @@
+{
+ "case_id": "P001",
+ "split": "practice",
+ "kind": "checklist",
+ "rule_id": "checklist.hours",
+ "rule": "The hour meter reading must be no more than 200 hours above the reading at the last service.",
+ "formula": {
+  "le": [
+   {
+    "sub": [
+     {
+      "field": "sheet.hour_meter"
+     },
+     {
+      "field": "sheet.last_service_hours"
+     }
+    ]
+   },
+   {
+    "const": 200
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.hour_meter",
+   "type": "integer"
+  },
+  {
+   "name": "sheet.last_service_hours",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "sheet.hour_meter": 4755,
+  "sheet.last_service_hours": 4655
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d4",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "practice/pdf/43324405ec.pdf",
+   "png": "practice/png/43324405ec.png",
+   "photo": "practice/photo/43324405ec.jpg"
+  }
+ ]
+}

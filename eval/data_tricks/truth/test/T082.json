@@ -1,0 +1,110 @@
+{
+ "case_id": "T082",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "leave",
+ "rule_id": "leave.note",
+ "rule": "If the leave is Sick leave for more days than the policy allows without a medical note, a medical note for the employee must be attached and signed by the doctor.",
+ "formula": {
+  "if": [
+   {
+    "and": [
+     {
+      "eq": [
+       {
+        "field": "form.leave_type"
+       },
+       {
+        "const": "Sick"
+       }
+      ]
+     },
+     {
+      "gt": [
+       {
+        "field": "form.days"
+       },
+       {
+        "field": "policy.note_after_days"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "and": [
+     {
+      "present": {
+       "field": "note.patient"
+      }
+     },
+     {
+      "is_true": {
+       "field": "note.doctor_signed"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.leave_type",
+   "type": "choice"
+  },
+  {
+   "name": "form.days",
+   "type": "integer"
+  },
+  {
+   "name": "policy.note_after_days",
+   "type": "integer"
+  },
+  {
+   "name": "note.patient",
+   "type": "string"
+  },
+  {
+   "name": "note.doctor_signed",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "form.leave_type": "Sick",
+  "form.days": 6,
+  "policy.note_after_days": 2,
+  "note.patient": "Perrin Thackeray",
+  "note.doctor_signed": false
+ },
+ "status": {},
+ "rows": {},
+ "design": "d3",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/7b066f40d4.pdf",
+   "png": "test/png/7b066f40d4.png",
+   "photo": "test/photo/7b066f40d4.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/0664160787.pdf",
+   "png": "test/png/0664160787.png",
+   "photo": "test/photo/0664160787.jpg"
+  },
+  {
+   "paper": "note",
+   "difficulty": 2,
+   "pdf": "test/pdf/e0b9ac1d02.pdf",
+   "png": "test/png/e0b9ac1d02.png",
+   "photo": "test/photo/e0b9ac1d02.jpg"
+  }
+ ],
+ "pair": "test-009",
+ "twin": "T047"
+}

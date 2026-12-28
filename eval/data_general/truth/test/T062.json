@@ -1,0 +1,64 @@
+{
+ "case_id": "T062",
+ "split": "test",
+ "kind": "application",
+ "rule_id": "application.hours",
+ "rule": "The certificate must show at least the minimum training hours the role requires.",
+ "formula": {
+  "ge": [
+   {
+    "field": "cert.hours"
+   },
+   {
+    "field": "role.min_hours"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "cert.hours",
+   "type": "integer"
+  },
+  {
+   "name": "role.min_hours",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "cert.hours": 23,
+  "role.min_hours": null
+ },
+ "status": {
+  "role.min_hours": "referred"
+ },
+ "rows": {},
+ "verdict": "not_sure",
+ "design": "d1",
+ "tags": [
+  "handwritten",
+  "value_referred"
+ ],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/6838eaeb3d.pdf",
+   "png": "test/png/6838eaeb3d.png",
+   "photo": "test/photo/6838eaeb3d.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/1685a201b9.pdf",
+   "png": "test/png/1685a201b9.png",
+   "photo": "test/photo/1685a201b9.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/0f957b6a8c.pdf",
+   "png": "test/png/0f957b6a8c.png",
+   "photo": "test/photo/0f957b6a8c.jpg"
+  }
+ ]
+}

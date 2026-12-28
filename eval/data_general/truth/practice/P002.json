@@ -1,0 +1,85 @@
+{
+ "case_id": "P002",
+ "split": "practice",
+ "kind": "insurance",
+ "rule_id": "insurance.lines_sum",
+ "rule": "The amounts listed on the repair estimate must add up exactly to the estimate total.",
+ "formula": {
+  "eq": [
+   {
+    "field": "estimate.total"
+   },
+   {
+    "sum": {
+     "table": "estimate.lines",
+     "col": "amount"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "estimate.total",
+   "type": "money"
+  },
+  {
+   "name": "estimate.lines",
+   "type": "table",
+   "columns": {
+    "work": "string",
+    "amount": "money"
+   }
+  }
+ ],
+ "values": {
+  "estimate.total": 18400,
+  "estimate.lines": [
+   {
+    "work": "Labour charges",
+    "amount": 3700
+   },
+   {
+    "work": "Left door panel repair",
+    "amount": 8200
+   },
+   {
+    "work": "Rear light unit",
+    "amount": null
+   }
+  ]
+ },
+ "status": {
+  "estimate.lines.2.amount": "unreadable"
+ },
+ "rows": {
+  "estimate.lines": 3
+ },
+ "verdict": "not_sure",
+ "design": "d4",
+ "tags": [
+  "value_unreadable"
+ ],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "practice/pdf/297ab1033e.pdf",
+   "png": "practice/png/297ab1033e.png",
+   "photo": "practice/photo/297ab1033e.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "practice/pdf/0cfcea3acd.pdf",
+   "png": "practice/png/0cfcea3acd.png",
+   "photo": "practice/photo/0cfcea3acd.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "practice/pdf/26fe5d0c16.pdf",
+   "png": "practice/png/26fe5d0c16.png",
+   "photo": "practice/photo/26fe5d0c16.jpg"
+  }
+ ]
+}

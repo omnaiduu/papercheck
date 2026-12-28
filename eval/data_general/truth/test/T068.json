@@ -1,0 +1,47 @@
+{
+ "case_id": "T068",
+ "split": "test",
+ "kind": "rental",
+ "rule_id": "rental.notice",
+ "rule": "The notice period for ending the agreement must be at least 60 days.",
+ "formula": {
+  "ge": [
+   {
+    "field": "agreement.notice_days"
+   },
+   {
+    "const": 60
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "agreement.notice_days",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "agreement.notice_days": 59
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d2",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "agreement",
+   "difficulty": 3,
+   "pdf": "test/pdf/27f0ada90f.pdf",
+   "png": "test/png/27f0ada90f.png",
+   "photo": "test/photo/27f0ada90f.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 3,
+   "pdf": "test/pdf/4c3dd9a457.pdf",
+   "png": "test/png/4c3dd9a457.png",
+   "photo": "test/photo/4c3dd9a457.jpg"
+  }
+ ]
+}

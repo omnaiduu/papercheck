@@ -1,0 +1,66 @@
+{
+ "case_id": "T049",
+ "split": "test",
+ "kind": "leave",
+ "rule_id": "leave.notice",
+ "rule": "The request must be submitted at least the number of days before the first day of leave that the leave policy asks for (count calendar days from the date submitted to the first day of leave).",
+ "formula": {
+  "ge": [
+   {
+    "days": [
+     {
+      "field": "form.submitted"
+     },
+     {
+      "field": "form.from"
+     }
+    ]
+   },
+   {
+    "field": "policy.notice_days"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.submitted",
+   "type": "date"
+  },
+  {
+   "name": "form.from",
+   "type": "date"
+  },
+  {
+   "name": "policy.notice_days",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "form.submitted": "2026-06-16",
+  "form.from": "2026-07-09",
+  "policy.notice_days": 14
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d1",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/d4ea25aef8.pdf",
+   "png": "test/png/d4ea25aef8.png",
+   "photo": "test/photo/d4ea25aef8.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/5fafbc8cb0.pdf",
+   "png": "test/png/5fafbc8cb0.png",
+   "photo": "test/photo/5fafbc8cb0.jpg"
+  }
+ ]
+}

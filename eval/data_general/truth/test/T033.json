@@ -1,0 +1,108 @@
+{
+ "case_id": "T033",
+ "split": "test",
+ "kind": "leave",
+ "rule_id": "leave.note",
+ "rule": "If the leave is Sick leave for more days than the policy allows without a medical note, a medical note for the employee must be attached and signed by the doctor.",
+ "formula": {
+  "if": [
+   {
+    "and": [
+     {
+      "eq": [
+       {
+        "field": "form.leave_type"
+       },
+       {
+        "const": "Sick"
+       }
+      ]
+     },
+     {
+      "gt": [
+       {
+        "field": "form.days"
+       },
+       {
+        "field": "policy.note_after_days"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "and": [
+     {
+      "present": {
+       "field": "note.patient"
+      }
+     },
+     {
+      "is_true": {
+       "field": "note.doctor_signed"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.leave_type",
+   "type": "choice"
+  },
+  {
+   "name": "form.days",
+   "type": "integer"
+  },
+  {
+   "name": "policy.note_after_days",
+   "type": "integer"
+  },
+  {
+   "name": "note.patient",
+   "type": "string"
+  },
+  {
+   "name": "note.doctor_signed",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "form.leave_type": "Sick",
+  "form.days": 3,
+  "policy.note_after_days": 2,
+  "note.patient": "Rhoswen Brackwater",
+  "note.doctor_signed": false
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d2",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/0d6184aea1.pdf",
+   "png": "test/png/0d6184aea1.png",
+   "photo": "test/photo/0d6184aea1.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/2a21211f64.pdf",
+   "png": "test/png/2a21211f64.png",
+   "photo": "test/photo/2a21211f64.jpg"
+  },
+  {
+   "paper": "note",
+   "difficulty": 1,
+   "pdf": "test/pdf/382927af0c.pdf",
+   "png": "test/png/382927af0c.png",
+   "photo": "test/photo/382927af0c.jpg"
+  }
+ ]
+}

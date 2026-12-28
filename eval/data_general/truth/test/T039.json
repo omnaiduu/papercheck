@@ -1,0 +1,110 @@
+{
+ "case_id": "T039",
+ "split": "test",
+ "kind": "expense",
+ "rule_id": "expense.categories",
+ "rule": "Only Travel, Meals, Lodging and Parking may be claimed: every receipt's category must be one of these.",
+ "formula": {
+  "and": [
+   {
+    "in": [
+     {
+      "field": "receipt1.category"
+     },
+     {
+      "const": [
+       "Travel",
+       "Meals",
+       "Lodging",
+       "Parking"
+      ]
+     }
+    ]
+   },
+   {
+    "in": [
+     {
+      "field": "receipt2.category"
+     },
+     {
+      "const": [
+       "Travel",
+       "Meals",
+       "Lodging",
+       "Parking"
+      ]
+     }
+    ]
+   },
+   {
+    "in": [
+     {
+      "field": "receipt3.category"
+     },
+     {
+      "const": [
+       "Travel",
+       "Meals",
+       "Lodging",
+       "Parking"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "receipt1.category",
+   "type": "string"
+  },
+  {
+   "name": "receipt2.category",
+   "type": "string"
+  },
+  {
+   "name": "receipt3.category",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "receipt1.category": "Meals",
+  "receipt2.category": "Gifts",
+  "receipt3.category": "Travel"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d3",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/eb4a5591c7.pdf",
+   "png": "test/png/eb4a5591c7.png",
+   "photo": "test/photo/eb4a5591c7.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/cbea9a4976.pdf",
+   "png": "test/png/cbea9a4976.png",
+   "photo": "test/photo/cbea9a4976.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/e851385896.pdf",
+   "png": "test/png/e851385896.png",
+   "photo": "test/photo/e851385896.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "test/pdf/fa658dbd19.pdf",
+   "png": "test/png/fa658dbd19.png",
+   "photo": "test/photo/fa658dbd19.jpg"
+  }
+ ]
+}

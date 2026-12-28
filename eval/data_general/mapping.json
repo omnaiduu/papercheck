@@ -1,0 +1,3470 @@
+{
+ "P001": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "practice/pdf/43324405ec.pdf",
+   "png": "practice/png/43324405ec.png",
+   "photo": "practice/photo/43324405ec.jpg"
+  }
+ ],
+ "P002": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "practice/pdf/297ab1033e.pdf",
+   "png": "practice/png/297ab1033e.png",
+   "photo": "practice/photo/297ab1033e.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "practice/pdf/0cfcea3acd.pdf",
+   "png": "practice/png/0cfcea3acd.png",
+   "photo": "practice/photo/0cfcea3acd.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "practice/pdf/26fe5d0c16.pdf",
+   "png": "practice/png/26fe5d0c16.png",
+   "photo": "practice/photo/26fe5d0c16.jpg"
+  }
+ ],
+ "P003": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "practice/pdf/6f45764bd5.pdf",
+   "png": "practice/png/6f45764bd5.png",
+   "photo": "practice/photo/6f45764bd5.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 3,
+   "pdf": "practice/pdf/e2e4f3bb46.pdf",
+   "png": "practice/png/e2e4f3bb46.png",
+   "photo": "practice/photo/e2e4f3bb46.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 3,
+   "pdf": "practice/pdf/5b70fd8ece.pdf",
+   "png": "practice/png/5b70fd8ece.png",
+   "photo": "practice/photo/5b70fd8ece.jpg"
+  }
+ ],
+ "P004": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "practice/pdf/e02012b15b.pdf",
+   "png": "practice/png/e02012b15b.png",
+   "photo": "practice/photo/e02012b15b.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "practice/pdf/0a5c4c4db2.pdf",
+   "png": "practice/png/0a5c4c4db2.png",
+   "photo": "practice/photo/0a5c4c4db2.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "practice/pdf/f95fef5db3.pdf",
+   "png": "practice/png/f95fef5db3.png",
+   "photo": "practice/photo/f95fef5db3.jpg"
+  }
+ ],
+ "P005": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "practice/pdf/d51e04ab10.pdf",
+   "png": "practice/png/d51e04ab10.png",
+   "photo": "practice/photo/d51e04ab10.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "practice/pdf/e5577493b8.pdf",
+   "png": "practice/png/e5577493b8.png",
+   "photo": "practice/photo/e5577493b8.jpg"
+  }
+ ],
+ "P006": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "practice/pdf/de6b3e6af4.pdf",
+   "png": "practice/png/de6b3e6af4.png",
+   "photo": "practice/photo/de6b3e6af4.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "practice/pdf/8677919a31.pdf",
+   "png": "practice/png/8677919a31.png",
+   "photo": "practice/photo/8677919a31.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "practice/pdf/9d06e78be1.pdf",
+   "png": "practice/png/9d06e78be1.png",
+   "photo": "practice/photo/9d06e78be1.jpg"
+  }
+ ],
+ "P007": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "practice/pdf/e2ae886bac.pdf",
+   "png": "practice/png/e2ae886bac.png",
+   "photo": "practice/photo/e2ae886bac.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "practice/pdf/be7f59e1d5.pdf",
+   "png": "practice/png/be7f59e1d5.png",
+   "photo": "practice/photo/be7f59e1d5.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "practice/pdf/3b4dffeda6.pdf",
+   "png": "practice/png/3b4dffeda6.png",
+   "photo": "practice/photo/3b4dffeda6.jpg"
+  }
+ ],
+ "P008": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "practice/pdf/8cc061ebd2.pdf",
+   "png": "practice/png/8cc061ebd2.png",
+   "photo": "practice/photo/8cc061ebd2.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "practice/pdf/175974b0b5.pdf",
+   "png": "practice/png/175974b0b5.png",
+   "photo": "practice/photo/175974b0b5.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "practice/pdf/1f7eeb661e.pdf",
+   "png": "practice/png/1f7eeb661e.png",
+   "photo": "practice/photo/1f7eeb661e.jpg"
+  }
+ ],
+ "P009": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "practice/pdf/61744e0802.pdf",
+   "png": "practice/png/61744e0802.png",
+   "photo": "practice/photo/61744e0802.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "practice/pdf/a10c0baed5.pdf",
+   "png": "practice/png/a10c0baed5.png",
+   "photo": "practice/photo/a10c0baed5.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "practice/pdf/ebe6d65087.pdf",
+   "png": "practice/png/ebe6d65087.png",
+   "photo": "practice/photo/ebe6d65087.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "practice/pdf/81f21c3a0e.pdf",
+   "png": "practice/png/81f21c3a0e.png",
+   "photo": "practice/photo/81f21c3a0e.jpg"
+  }
+ ],
+ "P010": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "practice/pdf/1797bbbfe6.pdf",
+   "png": "practice/png/1797bbbfe6.png",
+   "photo": "practice/photo/1797bbbfe6.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 3,
+   "pdf": "practice/pdf/48cc226be5.pdf",
+   "png": "practice/png/48cc226be5.png",
+   "photo": "practice/photo/48cc226be5.jpg"
+  },
+  {
+   "paper": "note",
+   "difficulty": 3,
+   "pdf": "practice/pdf/abb33413fa.pdf",
+   "png": "practice/png/abb33413fa.png",
+   "photo": "practice/photo/abb33413fa.jpg"
+  }
+ ],
+ "P011": [
+  {
+   "paper": "sheet",
+   "difficulty": 3,
+   "pdf": "practice/pdf/bdacdf3053.pdf",
+   "png": "practice/png/bdacdf3053.png",
+   "photo": "practice/photo/bdacdf3053.jpg"
+  }
+ ],
+ "P012": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "practice/pdf/ceea2e3dd6.pdf",
+   "png": "practice/png/ceea2e3dd6.png",
+   "photo": "practice/photo/ceea2e3dd6.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "practice/pdf/587da8b893.pdf",
+   "png": "practice/png/587da8b893.png",
+   "photo": "practice/photo/587da8b893.jpg"
+  }
+ ],
+ "P013": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "practice/pdf/8bd045a1ff.pdf",
+   "png": "practice/png/8bd045a1ff.png",
+   "photo": "practice/photo/8bd045a1ff.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "practice/pdf/b9de37f68c.pdf",
+   "png": "practice/png/b9de37f68c.png",
+   "photo": "practice/photo/b9de37f68c.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "practice/pdf/4bd31e7272.pdf",
+   "png": "practice/png/4bd31e7272.png",
+   "photo": "practice/photo/4bd31e7272.jpg"
+  }
+ ],
+ "P014": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "practice/pdf/00561d39dd.pdf",
+   "png": "practice/png/00561d39dd.png",
+   "photo": "practice/photo/00561d39dd.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "practice/pdf/2bc0698ed5.pdf",
+   "png": "practice/png/2bc0698ed5.png",
+   "photo": "practice/photo/2bc0698ed5.jpg"
+  }
+ ],
+ "P015": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "practice/pdf/478e54d5ad.pdf",
+   "png": "practice/png/478e54d5ad.png",
+   "photo": "practice/photo/478e54d5ad.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "practice/pdf/9adc395e77.pdf",
+   "png": "practice/png/9adc395e77.png",
+   "photo": "practice/photo/9adc395e77.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "practice/pdf/216df8b6cb.pdf",
+   "png": "practice/png/216df8b6cb.png",
+   "photo": "practice/photo/216df8b6cb.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "practice/pdf/58dd59dbba.pdf",
+   "png": "practice/png/58dd59dbba.png",
+   "photo": "practice/photo/58dd59dbba.jpg"
+  }
+ ],
+ "P016": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "practice/pdf/38df79097a.pdf",
+   "png": "practice/png/38df79097a.png",
+   "photo": "practice/photo/38df79097a.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "practice/pdf/ee7d93aa8a.pdf",
+   "png": "practice/png/ee7d93aa8a.png",
+   "photo": "practice/photo/ee7d93aa8a.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "practice/pdf/b9d006a00e.pdf",
+   "png": "practice/png/b9d006a00e.png",
+   "photo": "practice/photo/b9d006a00e.jpg"
+  }
+ ],
+ "P017": [
+  {
+   "paper": "agreement",
+   "difficulty": 3,
+   "pdf": "practice/pdf/14366839a1.pdf",
+   "png": "practice/png/14366839a1.png",
+   "photo": "practice/photo/14366839a1.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 3,
+   "pdf": "practice/pdf/5148aa0438.pdf",
+   "png": "practice/png/5148aa0438.png",
+   "photo": "practice/photo/5148aa0438.jpg"
+  }
+ ],
+ "P018": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "practice/pdf/a91f8eb369.pdf",
+   "png": "practice/png/a91f8eb369.png",
+   "photo": "practice/photo/a91f8eb369.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "practice/pdf/a475b3d0ba.pdf",
+   "png": "practice/png/a475b3d0ba.png",
+   "photo": "practice/photo/a475b3d0ba.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "practice/pdf/1066f3e2a1.pdf",
+   "png": "practice/png/1066f3e2a1.png",
+   "photo": "practice/photo/1066f3e2a1.jpg"
+  }
+ ],
+ "P019": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "practice/pdf/65ac165d40.pdf",
+   "png": "practice/png/65ac165d40.png",
+   "photo": "practice/photo/65ac165d40.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "practice/pdf/fc98af8800.pdf",
+   "png": "practice/png/fc98af8800.png",
+   "photo": "practice/photo/fc98af8800.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "practice/pdf/599036e46d.pdf",
+   "png": "practice/png/599036e46d.png",
+   "photo": "practice/photo/599036e46d.jpg"
+  }
+ ],
+ "P020": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "practice/pdf/beb23eae7d.pdf",
+   "png": "practice/png/beb23eae7d.png",
+   "photo": "practice/photo/beb23eae7d.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "practice/pdf/3d388e192e.pdf",
+   "png": "practice/png/3d388e192e.png",
+   "photo": "practice/photo/3d388e192e.jpg"
+  }
+ ],
+ "P021": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "practice/pdf/01109abfc2.pdf",
+   "png": "practice/png/01109abfc2.png",
+   "photo": "practice/photo/01109abfc2.jpg"
+  }
+ ],
+ "P022": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "practice/pdf/5b56ebccb1.pdf",
+   "png": "practice/png/5b56ebccb1.png",
+   "photo": "practice/photo/5b56ebccb1.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "practice/pdf/dcffbdd6ec.pdf",
+   "png": "practice/png/dcffbdd6ec.png",
+   "photo": "practice/photo/dcffbdd6ec.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "practice/pdf/62c11af8cb.pdf",
+   "png": "practice/png/62c11af8cb.png",
+   "photo": "practice/photo/62c11af8cb.jpg"
+  }
+ ],
+ "P023": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "practice/pdf/559d792991.pdf",
+   "png": "practice/png/559d792991.png",
+   "photo": "practice/photo/559d792991.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "practice/pdf/2cc29a7b17.pdf",
+   "png": "practice/png/2cc29a7b17.png",
+   "photo": "practice/photo/2cc29a7b17.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "practice/pdf/188eef097d.pdf",
+   "png": "practice/png/188eef097d.png",
+   "photo": "practice/photo/188eef097d.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "practice/pdf/929fea8495.pdf",
+   "png": "practice/png/929fea8495.png",
+   "photo": "practice/photo/929fea8495.jpg"
+  }
+ ],
+ "P024": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "practice/pdf/11749c90b2.pdf",
+   "png": "practice/png/11749c90b2.png",
+   "photo": "practice/photo/11749c90b2.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "practice/pdf/45586951f3.pdf",
+   "png": "practice/png/45586951f3.png",
+   "photo": "practice/photo/45586951f3.jpg"
+  }
+ ],
+ "P025": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "practice/pdf/bcdb43e5a9.pdf",
+   "png": "practice/png/bcdb43e5a9.png",
+   "photo": "practice/photo/bcdb43e5a9.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "practice/pdf/3041c249e5.pdf",
+   "png": "practice/png/3041c249e5.png",
+   "photo": "practice/photo/3041c249e5.jpg"
+  }
+ ],
+ "P026": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "practice/pdf/8bcee7471b.pdf",
+   "png": "practice/png/8bcee7471b.png",
+   "photo": "practice/photo/8bcee7471b.jpg"
+  }
+ ],
+ "P027": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "practice/pdf/66791d9cb9.pdf",
+   "png": "practice/png/66791d9cb9.png",
+   "photo": "practice/photo/66791d9cb9.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "practice/pdf/ae339b4d4e.pdf",
+   "png": "practice/png/ae339b4d4e.png",
+   "photo": "practice/photo/ae339b4d4e.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "practice/pdf/f7a43a3460.pdf",
+   "png": "practice/png/f7a43a3460.png",
+   "photo": "practice/photo/f7a43a3460.jpg"
+  }
+ ],
+ "P028": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "practice/pdf/d36a9501b6.pdf",
+   "png": "practice/png/d36a9501b6.png",
+   "photo": "practice/photo/d36a9501b6.jpg"
+  }
+ ],
+ "P029": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "practice/pdf/910e81249d.pdf",
+   "png": "practice/png/910e81249d.png",
+   "photo": "practice/photo/910e81249d.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 3,
+   "pdf": "practice/pdf/6dc92977cd.pdf",
+   "png": "practice/png/6dc92977cd.png",
+   "photo": "practice/photo/6dc92977cd.jpg"
+  }
+ ],
+ "P030": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "practice/pdf/e677de1dcd.pdf",
+   "png": "practice/png/e677de1dcd.png",
+   "photo": "practice/photo/e677de1dcd.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "practice/pdf/3671df5c59.pdf",
+   "png": "practice/png/3671df5c59.png",
+   "photo": "practice/photo/3671df5c59.jpg"
+  }
+ ],
+ "T001": [
+  {
+   "paper": "agreement",
+   "difficulty": 3,
+   "pdf": "test/pdf/3c9dc74338.pdf",
+   "png": "test/png/3c9dc74338.png",
+   "photo": "test/photo/3c9dc74338.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 3,
+   "pdf": "test/pdf/98139013f8.pdf",
+   "png": "test/png/98139013f8.png",
+   "photo": "test/photo/98139013f8.jpg"
+  }
+ ],
+ "T002": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/82ad82b761.pdf",
+   "png": "test/png/82ad82b761.png",
+   "photo": "test/photo/82ad82b761.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/09ca1bec11.pdf",
+   "png": "test/png/09ca1bec11.png",
+   "photo": "test/photo/09ca1bec11.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/4974053b6b.pdf",
+   "png": "test/png/4974053b6b.png",
+   "photo": "test/photo/4974053b6b.jpg"
+  }
+ ],
+ "T003": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/d674c6b0ea.pdf",
+   "png": "test/png/d674c6b0ea.png",
+   "photo": "test/photo/d674c6b0ea.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/c67b7cde4e.pdf",
+   "png": "test/png/c67b7cde4e.png",
+   "photo": "test/photo/c67b7cde4e.jpg"
+  }
+ ],
+ "T004": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/98486d7c1d.pdf",
+   "png": "test/png/98486d7c1d.png",
+   "photo": "test/photo/98486d7c1d.jpg"
+  },
+  {
+   "paper": "return",
+   "difficulty": 1,
+   "pdf": "test/pdf/8c03c7a0d1.pdf",
+   "png": "test/png/8c03c7a0d1.png",
+   "photo": "test/photo/8c03c7a0d1.jpg"
+  }
+ ],
+ "T005": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/88a88801d3.pdf",
+   "png": "test/png/88a88801d3.png",
+   "photo": "test/photo/88a88801d3.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 3,
+   "pdf": "test/pdf/36ab177486.pdf",
+   "png": "test/png/36ab177486.png",
+   "photo": "test/photo/36ab177486.jpg"
+  }
+ ],
+ "T006": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/c9c718c63c.pdf",
+   "png": "test/png/c9c718c63c.png",
+   "photo": "test/photo/c9c718c63c.jpg"
+  },
+  {
+   "paper": "return",
+   "difficulty": 1,
+   "pdf": "test/pdf/2826dd36f1.pdf",
+   "png": "test/png/2826dd36f1.png",
+   "photo": "test/photo/2826dd36f1.jpg"
+  }
+ ],
+ "T007": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/f39ed2454a.pdf",
+   "png": "test/png/f39ed2454a.png",
+   "photo": "test/photo/f39ed2454a.jpg"
+  }
+ ],
+ "T008": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/8983d2c0a8.pdf",
+   "png": "test/png/8983d2c0a8.png",
+   "photo": "test/photo/8983d2c0a8.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/32c1cf7aad.pdf",
+   "png": "test/png/32c1cf7aad.png",
+   "photo": "test/photo/32c1cf7aad.jpg"
+  }
+ ],
+ "T009": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/307c04d17c.pdf",
+   "png": "test/png/307c04d17c.png",
+   "photo": "test/photo/307c04d17c.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/3cf8beb90d.pdf",
+   "png": "test/png/3cf8beb90d.png",
+   "photo": "test/photo/3cf8beb90d.jpg"
+  }
+ ],
+ "T010": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/075e248f91.pdf",
+   "png": "test/png/075e248f91.png",
+   "photo": "test/photo/075e248f91.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 3,
+   "pdf": "test/pdf/85928f4a33.pdf",
+   "png": "test/png/85928f4a33.png",
+   "photo": "test/photo/85928f4a33.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 3,
+   "pdf": "test/pdf/6de8eb6f24.pdf",
+   "png": "test/png/6de8eb6f24.png",
+   "photo": "test/photo/6de8eb6f24.jpg"
+  }
+ ],
+ "T011": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/f3038e00db.pdf",
+   "png": "test/png/f3038e00db.png",
+   "photo": "test/photo/f3038e00db.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "test/pdf/0846bedb24.pdf",
+   "png": "test/png/0846bedb24.png",
+   "photo": "test/photo/0846bedb24.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "test/pdf/63c45ea8ca.pdf",
+   "png": "test/png/63c45ea8ca.png",
+   "photo": "test/photo/63c45ea8ca.jpg"
+  }
+ ],
+ "T012": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/563aadd297.pdf",
+   "png": "test/png/563aadd297.png",
+   "photo": "test/photo/563aadd297.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/ea62f7d189.pdf",
+   "png": "test/png/ea62f7d189.png",
+   "photo": "test/photo/ea62f7d189.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/18ad7e8858.pdf",
+   "png": "test/png/18ad7e8858.png",
+   "photo": "test/photo/18ad7e8858.jpg"
+  }
+ ],
+ "T013": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/1e4e38cb36.pdf",
+   "png": "test/png/1e4e38cb36.png",
+   "photo": "test/photo/1e4e38cb36.jpg"
+  }
+ ],
+ "T014": [
+  {
+   "paper": "agreement",
+   "difficulty": 3,
+   "pdf": "test/pdf/71f5143d83.pdf",
+   "png": "test/png/71f5143d83.png",
+   "photo": "test/photo/71f5143d83.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 3,
+   "pdf": "test/pdf/ba564b9843.pdf",
+   "png": "test/png/ba564b9843.png",
+   "photo": "test/photo/ba564b9843.jpg"
+  }
+ ],
+ "T015": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/c3b8f3ad8d.pdf",
+   "png": "test/png/c3b8f3ad8d.png",
+   "photo": "test/photo/c3b8f3ad8d.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/4b333b4ef2.pdf",
+   "png": "test/png/4b333b4ef2.png",
+   "photo": "test/photo/4b333b4ef2.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/2e7dcc9e3e.pdf",
+   "png": "test/png/2e7dcc9e3e.png",
+   "photo": "test/photo/2e7dcc9e3e.jpg"
+  }
+ ],
+ "T016": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/a1db380cec.pdf",
+   "png": "test/png/a1db380cec.png",
+   "photo": "test/photo/a1db380cec.jpg"
+  }
+ ],
+ "T017": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/f842c71fa1.pdf",
+   "png": "test/png/f842c71fa1.png",
+   "photo": "test/photo/f842c71fa1.jpg"
+  }
+ ],
+ "T018": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/f31c8496f9.pdf",
+   "png": "test/png/f31c8496f9.png",
+   "photo": "test/photo/f31c8496f9.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/8b0ccbf24a.pdf",
+   "png": "test/png/8b0ccbf24a.png",
+   "photo": "test/photo/8b0ccbf24a.jpg"
+  }
+ ],
+ "T019": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/3a2c046b97.pdf",
+   "png": "test/png/3a2c046b97.png",
+   "photo": "test/photo/3a2c046b97.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 3,
+   "pdf": "test/pdf/c5196dc073.pdf",
+   "png": "test/png/c5196dc073.png",
+   "photo": "test/photo/c5196dc073.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 3,
+   "pdf": "test/pdf/3a247bb63a.pdf",
+   "png": "test/png/3a247bb63a.png",
+   "photo": "test/photo/3a247bb63a.jpg"
+  }
+ ],
+ "T020": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/5d435eaa2d.pdf",
+   "png": "test/png/5d435eaa2d.png",
+   "photo": "test/photo/5d435eaa2d.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "test/pdf/e5e90bd203.pdf",
+   "png": "test/png/e5e90bd203.png",
+   "photo": "test/photo/e5e90bd203.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "test/pdf/0d3b764a1b.pdf",
+   "png": "test/png/0d3b764a1b.png",
+   "photo": "test/photo/0d3b764a1b.jpg"
+  }
+ ],
+ "T021": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/bd5dc4512b.pdf",
+   "png": "test/png/bd5dc4512b.png",
+   "photo": "test/photo/bd5dc4512b.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/8aad902cf5.pdf",
+   "png": "test/png/8aad902cf5.png",
+   "photo": "test/photo/8aad902cf5.jpg"
+  }
+ ],
+ "T022": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/a111c996f9.pdf",
+   "png": "test/png/a111c996f9.png",
+   "photo": "test/photo/a111c996f9.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 3,
+   "pdf": "test/pdf/592421cd32.pdf",
+   "png": "test/png/592421cd32.png",
+   "photo": "test/photo/592421cd32.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 3,
+   "pdf": "test/pdf/7c44cfe036.pdf",
+   "png": "test/png/7c44cfe036.png",
+   "photo": "test/photo/7c44cfe036.jpg"
+  }
+ ],
+ "T023": [
+  {
+   "paper": "claim",
+   "difficulty": 3,
+   "pdf": "test/pdf/6ff1a27c7a.pdf",
+   "png": "test/png/6ff1a27c7a.png",
+   "photo": "test/photo/6ff1a27c7a.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 3,
+   "pdf": "test/pdf/e8972a26f1.pdf",
+   "png": "test/png/e8972a26f1.png",
+   "photo": "test/photo/e8972a26f1.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 3,
+   "pdf": "test/pdf/f4867e71fa.pdf",
+   "png": "test/png/f4867e71fa.png",
+   "photo": "test/photo/f4867e71fa.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 3,
+   "pdf": "test/pdf/c2f7886749.pdf",
+   "png": "test/png/c2f7886749.png",
+   "photo": "test/photo/c2f7886749.jpg"
+  }
+ ],
+ "T024": [
+  {
+   "paper": "agreement",
+   "difficulty": 3,
+   "pdf": "test/pdf/64af900e43.pdf",
+   "png": "test/png/64af900e43.png",
+   "photo": "test/photo/64af900e43.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 3,
+   "pdf": "test/pdf/6cdabbd4b1.pdf",
+   "png": "test/png/6cdabbd4b1.png",
+   "photo": "test/photo/6cdabbd4b1.jpg"
+  }
+ ],
+ "T025": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/3cf308b0dd.pdf",
+   "png": "test/png/3cf308b0dd.png",
+   "photo": "test/photo/3cf308b0dd.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/0980731ac2.pdf",
+   "png": "test/png/0980731ac2.png",
+   "photo": "test/photo/0980731ac2.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/f22d8cf435.pdf",
+   "png": "test/png/f22d8cf435.png",
+   "photo": "test/photo/f22d8cf435.jpg"
+  }
+ ],
+ "T026": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/3ac6e3a748.pdf",
+   "png": "test/png/3ac6e3a748.png",
+   "photo": "test/photo/3ac6e3a748.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/41add10dc4.pdf",
+   "png": "test/png/41add10dc4.png",
+   "photo": "test/photo/41add10dc4.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/0f557190ad.pdf",
+   "png": "test/png/0f557190ad.png",
+   "photo": "test/photo/0f557190ad.jpg"
+  }
+ ],
+ "T027": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/de2a1faccd.pdf",
+   "png": "test/png/de2a1faccd.png",
+   "photo": "test/photo/de2a1faccd.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/9a2151b6b5.pdf",
+   "png": "test/png/9a2151b6b5.png",
+   "photo": "test/photo/9a2151b6b5.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/6656d9312b.pdf",
+   "png": "test/png/6656d9312b.png",
+   "photo": "test/photo/6656d9312b.jpg"
+  }
+ ],
+ "T028": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/faffad6967.pdf",
+   "png": "test/png/faffad6967.png",
+   "photo": "test/photo/faffad6967.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 3,
+   "pdf": "test/pdf/992e5e3cc4.pdf",
+   "png": "test/png/992e5e3cc4.png",
+   "photo": "test/photo/992e5e3cc4.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 3,
+   "pdf": "test/pdf/2c1a4fad39.pdf",
+   "png": "test/png/2c1a4fad39.png",
+   "photo": "test/photo/2c1a4fad39.jpg"
+  }
+ ],
+ "T029": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/dca2279f08.pdf",
+   "png": "test/png/dca2279f08.png",
+   "photo": "test/photo/dca2279f08.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/6ccabc3fa0.pdf",
+   "png": "test/png/6ccabc3fa0.png",
+   "photo": "test/photo/6ccabc3fa0.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/7a2b6ecf5e.pdf",
+   "png": "test/png/7a2b6ecf5e.png",
+   "photo": "test/photo/7a2b6ecf5e.jpg"
+  }
+ ],
+ "T030": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/db530f9dd9.pdf",
+   "png": "test/png/db530f9dd9.png",
+   "photo": "test/photo/db530f9dd9.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/e728940a1c.pdf",
+   "png": "test/png/e728940a1c.png",
+   "photo": "test/photo/e728940a1c.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/efe3314a64.pdf",
+   "png": "test/png/efe3314a64.png",
+   "photo": "test/photo/efe3314a64.jpg"
+  }
+ ],
+ "T031": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/8a101b89b4.pdf",
+   "png": "test/png/8a101b89b4.png",
+   "photo": "test/photo/8a101b89b4.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/143fd716f2.pdf",
+   "png": "test/png/143fd716f2.png",
+   "photo": "test/photo/143fd716f2.jpg"
+  }
+ ],
+ "T032": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/3432fd9a67.pdf",
+   "png": "test/png/3432fd9a67.png",
+   "photo": "test/photo/3432fd9a67.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/01142eaeb3.pdf",
+   "png": "test/png/01142eaeb3.png",
+   "photo": "test/photo/01142eaeb3.jpg"
+  }
+ ],
+ "T033": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/0d6184aea1.pdf",
+   "png": "test/png/0d6184aea1.png",
+   "photo": "test/photo/0d6184aea1.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/2a21211f64.pdf",
+   "png": "test/png/2a21211f64.png",
+   "photo": "test/photo/2a21211f64.jpg"
+  },
+  {
+   "paper": "note",
+   "difficulty": 1,
+   "pdf": "test/pdf/382927af0c.pdf",
+   "png": "test/png/382927af0c.png",
+   "photo": "test/photo/382927af0c.jpg"
+  }
+ ],
+ "T034": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/70e9c06e6b.pdf",
+   "png": "test/png/70e9c06e6b.png",
+   "photo": "test/photo/70e9c06e6b.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/5fb59ca07e.pdf",
+   "png": "test/png/5fb59ca07e.png",
+   "photo": "test/photo/5fb59ca07e.jpg"
+  }
+ ],
+ "T035": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/ab9d53429b.pdf",
+   "png": "test/png/ab9d53429b.png",
+   "photo": "test/photo/ab9d53429b.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 3,
+   "pdf": "test/pdf/4527aedb74.pdf",
+   "png": "test/png/4527aedb74.png",
+   "photo": "test/photo/4527aedb74.jpg"
+  }
+ ],
+ "T036": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/01480b877e.pdf",
+   "png": "test/png/01480b877e.png",
+   "photo": "test/photo/01480b877e.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/8599fe6fe5.pdf",
+   "png": "test/png/8599fe6fe5.png",
+   "photo": "test/photo/8599fe6fe5.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/552b2dd79b.pdf",
+   "png": "test/png/552b2dd79b.png",
+   "photo": "test/photo/552b2dd79b.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "test/pdf/cba7b8dbda.pdf",
+   "png": "test/png/cba7b8dbda.png",
+   "photo": "test/photo/cba7b8dbda.jpg"
+  }
+ ],
+ "T037": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/6ab2045f1b.pdf",
+   "png": "test/png/6ab2045f1b.png",
+   "photo": "test/photo/6ab2045f1b.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 3,
+   "pdf": "test/pdf/c31f65f9bc.pdf",
+   "png": "test/png/c31f65f9bc.png",
+   "photo": "test/photo/c31f65f9bc.jpg"
+  }
+ ],
+ "T038": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/0160b5ac18.pdf",
+   "png": "test/png/0160b5ac18.png",
+   "photo": "test/photo/0160b5ac18.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/800f4336a2.pdf",
+   "png": "test/png/800f4336a2.png",
+   "photo": "test/photo/800f4336a2.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/45ae7e9069.pdf",
+   "png": "test/png/45ae7e9069.png",
+   "photo": "test/photo/45ae7e9069.jpg"
+  }
+ ],
+ "T039": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/eb4a5591c7.pdf",
+   "png": "test/png/eb4a5591c7.png",
+   "photo": "test/photo/eb4a5591c7.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/cbea9a4976.pdf",
+   "png": "test/png/cbea9a4976.png",
+   "photo": "test/photo/cbea9a4976.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/e851385896.pdf",
+   "png": "test/png/e851385896.png",
+   "photo": "test/photo/e851385896.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "test/pdf/fa658dbd19.pdf",
+   "png": "test/png/fa658dbd19.png",
+   "photo": "test/photo/fa658dbd19.jpg"
+  }
+ ],
+ "T040": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/688683fe5d.pdf",
+   "png": "test/png/688683fe5d.png",
+   "photo": "test/photo/688683fe5d.jpg"
+  }
+ ],
+ "T041": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/73a7458ed2.pdf",
+   "png": "test/png/73a7458ed2.png",
+   "photo": "test/photo/73a7458ed2.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/449ba44798.pdf",
+   "png": "test/png/449ba44798.png",
+   "photo": "test/photo/449ba44798.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/0eae4f3640.pdf",
+   "png": "test/png/0eae4f3640.png",
+   "photo": "test/photo/0eae4f3640.jpg"
+  }
+ ],
+ "T042": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/6d3da3b9c8.pdf",
+   "png": "test/png/6d3da3b9c8.png",
+   "photo": "test/photo/6d3da3b9c8.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/dfa35aedcd.pdf",
+   "png": "test/png/dfa35aedcd.png",
+   "photo": "test/photo/dfa35aedcd.jpg"
+  }
+ ],
+ "T043": [
+  {
+   "paper": "sheet",
+   "difficulty": 3,
+   "pdf": "test/pdf/068c3aed92.pdf",
+   "png": "test/png/068c3aed92.png",
+   "photo": "test/photo/068c3aed92.jpg"
+  }
+ ],
+ "T044": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/a757ff5f87.pdf",
+   "png": "test/png/a757ff5f87.png",
+   "photo": "test/photo/a757ff5f87.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/9307189d37.pdf",
+   "png": "test/png/9307189d37.png",
+   "photo": "test/photo/9307189d37.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/c282b65391.pdf",
+   "png": "test/png/c282b65391.png",
+   "photo": "test/photo/c282b65391.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/dc98f45724.pdf",
+   "png": "test/png/dc98f45724.png",
+   "photo": "test/photo/dc98f45724.jpg"
+  }
+ ],
+ "T045": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/f0b380c4e5.pdf",
+   "png": "test/png/f0b380c4e5.png",
+   "photo": "test/photo/f0b380c4e5.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/a29d56a238.pdf",
+   "png": "test/png/a29d56a238.png",
+   "photo": "test/photo/a29d56a238.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/832ec6b72e.pdf",
+   "png": "test/png/832ec6b72e.png",
+   "photo": "test/photo/832ec6b72e.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/03bc66de87.pdf",
+   "png": "test/png/03bc66de87.png",
+   "photo": "test/photo/03bc66de87.jpg"
+  }
+ ],
+ "T046": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/86123a35d8.pdf",
+   "png": "test/png/86123a35d8.png",
+   "photo": "test/photo/86123a35d8.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 3,
+   "pdf": "test/pdf/29f4d44108.pdf",
+   "png": "test/png/29f4d44108.png",
+   "photo": "test/photo/29f4d44108.jpg"
+  }
+ ],
+ "T047": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/6668a965b3.pdf",
+   "png": "test/png/6668a965b3.png",
+   "photo": "test/photo/6668a965b3.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/41d0e8508e.pdf",
+   "png": "test/png/41d0e8508e.png",
+   "photo": "test/photo/41d0e8508e.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/3236a7bc1d.pdf",
+   "png": "test/png/3236a7bc1d.png",
+   "photo": "test/photo/3236a7bc1d.jpg"
+  }
+ ],
+ "T048": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/631de4338e.pdf",
+   "png": "test/png/631de4338e.png",
+   "photo": "test/photo/631de4338e.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "test/pdf/202dd23ff6.pdf",
+   "png": "test/png/202dd23ff6.png",
+   "photo": "test/photo/202dd23ff6.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "test/pdf/f1a09d3b2a.pdf",
+   "png": "test/png/f1a09d3b2a.png",
+   "photo": "test/photo/f1a09d3b2a.jpg"
+  }
+ ],
+ "T049": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/d4ea25aef8.pdf",
+   "png": "test/png/d4ea25aef8.png",
+   "photo": "test/photo/d4ea25aef8.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/5fafbc8cb0.pdf",
+   "png": "test/png/5fafbc8cb0.png",
+   "photo": "test/photo/5fafbc8cb0.jpg"
+  }
+ ],
+ "T050": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/63f9d84f96.pdf",
+   "png": "test/png/63f9d84f96.png",
+   "photo": "test/photo/63f9d84f96.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/fcf44cafc5.pdf",
+   "png": "test/png/fcf44cafc5.png",
+   "photo": "test/photo/fcf44cafc5.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/2e46cac1d8.pdf",
+   "png": "test/png/2e46cac1d8.png",
+   "photo": "test/photo/2e46cac1d8.jpg"
+  }
+ ],
+ "T051": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/d62bd08125.pdf",
+   "png": "test/png/d62bd08125.png",
+   "photo": "test/photo/d62bd08125.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 3,
+   "pdf": "test/pdf/1f9d121bc0.pdf",
+   "png": "test/png/1f9d121bc0.png",
+   "photo": "test/photo/1f9d121bc0.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 3,
+   "pdf": "test/pdf/0047ac7fbc.pdf",
+   "png": "test/png/0047ac7fbc.png",
+   "photo": "test/photo/0047ac7fbc.jpg"
+  }
+ ],
+ "T052": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/e8bb0d408b.pdf",
+   "png": "test/png/e8bb0d408b.png",
+   "photo": "test/photo/e8bb0d408b.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/4304543fbd.pdf",
+   "png": "test/png/4304543fbd.png",
+   "photo": "test/photo/4304543fbd.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/63e4ea0147.pdf",
+   "png": "test/png/63e4ea0147.png",
+   "photo": "test/photo/63e4ea0147.jpg"
+  }
+ ],
+ "T053": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/e45ed5e4b4.pdf",
+   "png": "test/png/e45ed5e4b4.png",
+   "photo": "test/photo/e45ed5e4b4.jpg"
+  }
+ ],
+ "T054": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/ccdfefebc2.pdf",
+   "png": "test/png/ccdfefebc2.png",
+   "photo": "test/photo/ccdfefebc2.jpg"
+  }
+ ],
+ "T055": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/d6344cccf2.pdf",
+   "png": "test/png/d6344cccf2.png",
+   "photo": "test/photo/d6344cccf2.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "test/pdf/7a4b47c83b.pdf",
+   "png": "test/png/7a4b47c83b.png",
+   "photo": "test/photo/7a4b47c83b.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "test/pdf/77d259fc40.pdf",
+   "png": "test/png/77d259fc40.png",
+   "photo": "test/photo/77d259fc40.jpg"
+  }
+ ],
+ "T056": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/d6e44cf2ac.pdf",
+   "png": "test/png/d6e44cf2ac.png",
+   "photo": "test/photo/d6e44cf2ac.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/44d2b37887.pdf",
+   "png": "test/png/44d2b37887.png",
+   "photo": "test/photo/44d2b37887.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/635e2fbd98.pdf",
+   "png": "test/png/635e2fbd98.png",
+   "photo": "test/photo/635e2fbd98.jpg"
+  }
+ ],
+ "T057": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/609c014129.pdf",
+   "png": "test/png/609c014129.png",
+   "photo": "test/photo/609c014129.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/66f2d764b9.pdf",
+   "png": "test/png/66f2d764b9.png",
+   "photo": "test/photo/66f2d764b9.jpg"
+  }
+ ],
+ "T058": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/30e28b7a5f.pdf",
+   "png": "test/png/30e28b7a5f.png",
+   "photo": "test/photo/30e28b7a5f.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/dafbd4a0ac.pdf",
+   "png": "test/png/dafbd4a0ac.png",
+   "photo": "test/photo/dafbd4a0ac.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/84edbc84e4.pdf",
+   "png": "test/png/84edbc84e4.png",
+   "photo": "test/photo/84edbc84e4.jpg"
+  }
+ ],
+ "T059": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/eb3f4082d5.pdf",
+   "png": "test/png/eb3f4082d5.png",
+   "photo": "test/photo/eb3f4082d5.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/c9d35cf7bb.pdf",
+   "png": "test/png/c9d35cf7bb.png",
+   "photo": "test/photo/c9d35cf7bb.jpg"
+  }
+ ],
+ "T060": [
+  {
+   "paper": "sheet",
+   "difficulty": 3,
+   "pdf": "test/pdf/fd9ce7bd86.pdf",
+   "png": "test/png/fd9ce7bd86.png",
+   "photo": "test/photo/fd9ce7bd86.jpg"
+  }
+ ],
+ "T061": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/1e0bcf6484.pdf",
+   "png": "test/png/1e0bcf6484.png",
+   "photo": "test/photo/1e0bcf6484.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/f6d70bc300.pdf",
+   "png": "test/png/f6d70bc300.png",
+   "photo": "test/photo/f6d70bc300.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/1c6d9eff68.pdf",
+   "png": "test/png/1c6d9eff68.png",
+   "photo": "test/photo/1c6d9eff68.jpg"
+  }
+ ],
+ "T062": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/6838eaeb3d.pdf",
+   "png": "test/png/6838eaeb3d.png",
+   "photo": "test/photo/6838eaeb3d.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/1685a201b9.pdf",
+   "png": "test/png/1685a201b9.png",
+   "photo": "test/photo/1685a201b9.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/0f957b6a8c.pdf",
+   "png": "test/png/0f957b6a8c.png",
+   "photo": "test/photo/0f957b6a8c.jpg"
+  }
+ ],
+ "T063": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/e7006608bd.pdf",
+   "png": "test/png/e7006608bd.png",
+   "photo": "test/photo/e7006608bd.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/d9dda11959.pdf",
+   "png": "test/png/d9dda11959.png",
+   "photo": "test/photo/d9dda11959.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/08487bdc7f.pdf",
+   "png": "test/png/08487bdc7f.png",
+   "photo": "test/photo/08487bdc7f.jpg"
+  }
+ ],
+ "T064": [
+  {
+   "paper": "sheet",
+   "difficulty": 3,
+   "pdf": "test/pdf/73a5499df8.pdf",
+   "png": "test/png/73a5499df8.png",
+   "photo": "test/photo/73a5499df8.jpg"
+  }
+ ],
+ "T065": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/ceae2def46.pdf",
+   "png": "test/png/ceae2def46.png",
+   "photo": "test/photo/ceae2def46.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/ce8a38e813.pdf",
+   "png": "test/png/ce8a38e813.png",
+   "photo": "test/photo/ce8a38e813.jpg"
+  },
+  {
+   "paper": "note",
+   "difficulty": 1,
+   "pdf": "test/pdf/a8b70b1562.pdf",
+   "png": "test/png/a8b70b1562.png",
+   "photo": "test/photo/a8b70b1562.jpg"
+  }
+ ],
+ "T066": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/d3efbda6f9.pdf",
+   "png": "test/png/d3efbda6f9.png",
+   "photo": "test/photo/d3efbda6f9.jpg"
+  }
+ ],
+ "T067": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/b4649ed9a1.pdf",
+   "png": "test/png/b4649ed9a1.png",
+   "photo": "test/photo/b4649ed9a1.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/9ed772afab.pdf",
+   "png": "test/png/9ed772afab.png",
+   "photo": "test/photo/9ed772afab.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/1b86cb4a8d.pdf",
+   "png": "test/png/1b86cb4a8d.png",
+   "photo": "test/photo/1b86cb4a8d.jpg"
+  }
+ ],
+ "T068": [
+  {
+   "paper": "agreement",
+   "difficulty": 3,
+   "pdf": "test/pdf/27f0ada90f.pdf",
+   "png": "test/png/27f0ada90f.png",
+   "photo": "test/photo/27f0ada90f.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 3,
+   "pdf": "test/pdf/4c3dd9a457.pdf",
+   "png": "test/png/4c3dd9a457.png",
+   "photo": "test/photo/4c3dd9a457.jpg"
+  }
+ ],
+ "T069": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/82aad895a9.pdf",
+   "png": "test/png/82aad895a9.png",
+   "photo": "test/photo/82aad895a9.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/b4252df666.pdf",
+   "png": "test/png/b4252df666.png",
+   "photo": "test/photo/b4252df666.jpg"
+  }
+ ],
+ "T070": [
+  {
+   "paper": "claim",
+   "difficulty": 3,
+   "pdf": "test/pdf/52ec039c1f.pdf",
+   "png": "test/png/52ec039c1f.png",
+   "photo": "test/photo/52ec039c1f.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 3,
+   "pdf": "test/pdf/9896d79089.pdf",
+   "png": "test/png/9896d79089.png",
+   "photo": "test/photo/9896d79089.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 3,
+   "pdf": "test/pdf/e1db81a442.pdf",
+   "png": "test/png/e1db81a442.png",
+   "photo": "test/photo/e1db81a442.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 3,
+   "pdf": "test/pdf/5db85cae1d.pdf",
+   "png": "test/png/5db85cae1d.png",
+   "photo": "test/photo/5db85cae1d.jpg"
+  }
+ ],
+ "T071": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/9e37d2fe61.pdf",
+   "png": "test/png/9e37d2fe61.png",
+   "photo": "test/photo/9e37d2fe61.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/a6ab8333b2.pdf",
+   "png": "test/png/a6ab8333b2.png",
+   "photo": "test/photo/a6ab8333b2.jpg"
+  }
+ ],
+ "T072": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/b673acfcac.pdf",
+   "png": "test/png/b673acfcac.png",
+   "photo": "test/photo/b673acfcac.jpg"
+  }
+ ],
+ "T073": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/3a43f85624.pdf",
+   "png": "test/png/3a43f85624.png",
+   "photo": "test/photo/3a43f85624.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/6465f75492.pdf",
+   "png": "test/png/6465f75492.png",
+   "photo": "test/photo/6465f75492.jpg"
+  }
+ ],
+ "T074": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/f032564d43.pdf",
+   "png": "test/png/f032564d43.png",
+   "photo": "test/photo/f032564d43.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/412756d571.pdf",
+   "png": "test/png/412756d571.png",
+   "photo": "test/photo/412756d571.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/5d84aa952f.pdf",
+   "png": "test/png/5d84aa952f.png",
+   "photo": "test/photo/5d84aa952f.jpg"
+  }
+ ],
+ "T075": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/5ba75ffc9b.pdf",
+   "png": "test/png/5ba75ffc9b.png",
+   "photo": "test/photo/5ba75ffc9b.jpg"
+  }
+ ],
+ "T076": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/2b56a0aeb0.pdf",
+   "png": "test/png/2b56a0aeb0.png",
+   "photo": "test/photo/2b56a0aeb0.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "test/pdf/08d66f4ffe.pdf",
+   "png": "test/png/08d66f4ffe.png",
+   "photo": "test/photo/08d66f4ffe.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "test/pdf/8d43c06157.pdf",
+   "png": "test/png/8d43c06157.png",
+   "photo": "test/photo/8d43c06157.jpg"
+  }
+ ],
+ "T077": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/87dea623c0.pdf",
+   "png": "test/png/87dea623c0.png",
+   "photo": "test/photo/87dea623c0.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/6e4a2ebd16.pdf",
+   "png": "test/png/6e4a2ebd16.png",
+   "photo": "test/photo/6e4a2ebd16.jpg"
+  }
+ ],
+ "T078": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/de7811ec23.pdf",
+   "png": "test/png/de7811ec23.png",
+   "photo": "test/photo/de7811ec23.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/ba709ba93b.pdf",
+   "png": "test/png/ba709ba93b.png",
+   "photo": "test/photo/ba709ba93b.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/d0d3dc5ba7.pdf",
+   "png": "test/png/d0d3dc5ba7.png",
+   "photo": "test/photo/d0d3dc5ba7.jpg"
+  }
+ ],
+ "T079": [
+  {
+   "paper": "sheet",
+   "difficulty": 3,
+   "pdf": "test/pdf/128400f4a4.pdf",
+   "png": "test/png/128400f4a4.png",
+   "photo": "test/photo/128400f4a4.jpg"
+  }
+ ],
+ "T080": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/b0192d75b9.pdf",
+   "png": "test/png/b0192d75b9.png",
+   "photo": "test/photo/b0192d75b9.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/8b9b671db3.pdf",
+   "png": "test/png/8b9b671db3.png",
+   "photo": "test/photo/8b9b671db3.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/3defe193c7.pdf",
+   "png": "test/png/3defe193c7.png",
+   "photo": "test/photo/3defe193c7.jpg"
+  }
+ ],
+ "T081": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/8c5ef9a0d5.pdf",
+   "png": "test/png/8c5ef9a0d5.png",
+   "photo": "test/photo/8c5ef9a0d5.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/d6632e3a42.pdf",
+   "png": "test/png/d6632e3a42.png",
+   "photo": "test/photo/d6632e3a42.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/0c51b088fe.pdf",
+   "png": "test/png/0c51b088fe.png",
+   "photo": "test/photo/0c51b088fe.jpg"
+  }
+ ],
+ "T082": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/d79ba12cb6.pdf",
+   "png": "test/png/d79ba12cb6.png",
+   "photo": "test/photo/d79ba12cb6.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/f66de3b05a.pdf",
+   "png": "test/png/f66de3b05a.png",
+   "photo": "test/photo/f66de3b05a.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/007ec02deb.pdf",
+   "png": "test/png/007ec02deb.png",
+   "photo": "test/photo/007ec02deb.jpg"
+  }
+ ],
+ "T083": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/47a8aac36e.pdf",
+   "png": "test/png/47a8aac36e.png",
+   "photo": "test/photo/47a8aac36e.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/2241005624.pdf",
+   "png": "test/png/2241005624.png",
+   "photo": "test/photo/2241005624.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/99842787ef.pdf",
+   "png": "test/png/99842787ef.png",
+   "photo": "test/photo/99842787ef.jpg"
+  }
+ ],
+ "T084": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/ebfaa075cd.pdf",
+   "png": "test/png/ebfaa075cd.png",
+   "photo": "test/photo/ebfaa075cd.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/e275dd66cf.pdf",
+   "png": "test/png/e275dd66cf.png",
+   "photo": "test/photo/e275dd66cf.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/54b309c20a.pdf",
+   "png": "test/png/54b309c20a.png",
+   "photo": "test/photo/54b309c20a.jpg"
+  }
+ ],
+ "T085": [
+  {
+   "paper": "agreement",
+   "difficulty": 3,
+   "pdf": "test/pdf/9bd37651a7.pdf",
+   "png": "test/png/9bd37651a7.png",
+   "photo": "test/photo/9bd37651a7.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 3,
+   "pdf": "test/pdf/a87b52f54c.pdf",
+   "png": "test/png/a87b52f54c.png",
+   "photo": "test/photo/a87b52f54c.jpg"
+  }
+ ],
+ "T086": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/9e674893e7.pdf",
+   "png": "test/png/9e674893e7.png",
+   "photo": "test/photo/9e674893e7.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/6fd079beef.pdf",
+   "png": "test/png/6fd079beef.png",
+   "photo": "test/photo/6fd079beef.jpg"
+  },
+  {
+   "paper": "note",
+   "difficulty": 2,
+   "pdf": "test/pdf/e64a453143.pdf",
+   "png": "test/png/e64a453143.png",
+   "photo": "test/photo/e64a453143.jpg"
+  }
+ ],
+ "T087": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/7d761d9505.pdf",
+   "png": "test/png/7d761d9505.png",
+   "photo": "test/photo/7d761d9505.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/d9cb823425.pdf",
+   "png": "test/png/d9cb823425.png",
+   "photo": "test/photo/d9cb823425.jpg"
+  }
+ ],
+ "T088": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/9514cffe73.pdf",
+   "png": "test/png/9514cffe73.png",
+   "photo": "test/photo/9514cffe73.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/539c9100b6.pdf",
+   "png": "test/png/539c9100b6.png",
+   "photo": "test/photo/539c9100b6.jpg"
+  }
+ ],
+ "T089": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/0e9a38c435.pdf",
+   "png": "test/png/0e9a38c435.png",
+   "photo": "test/photo/0e9a38c435.jpg"
+  }
+ ],
+ "T090": [
+  {
+   "paper": "claim",
+   "difficulty": 3,
+   "pdf": "test/pdf/13a08a7f4f.pdf",
+   "png": "test/png/13a08a7f4f.png",
+   "photo": "test/photo/13a08a7f4f.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 3,
+   "pdf": "test/pdf/59993ec2bf.pdf",
+   "png": "test/png/59993ec2bf.png",
+   "photo": "test/photo/59993ec2bf.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 3,
+   "pdf": "test/pdf/70859bb2f4.pdf",
+   "png": "test/png/70859bb2f4.png",
+   "photo": "test/photo/70859bb2f4.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 3,
+   "pdf": "test/pdf/88dfb4e5af.pdf",
+   "png": "test/png/88dfb4e5af.png",
+   "photo": "test/photo/88dfb4e5af.jpg"
+  }
+ ],
+ "T091": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/b48528c29c.pdf",
+   "png": "test/png/b48528c29c.png",
+   "photo": "test/photo/b48528c29c.jpg"
+  }
+ ],
+ "T092": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/025b292b01.pdf",
+   "png": "test/png/025b292b01.png",
+   "photo": "test/photo/025b292b01.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/f1a9beaba1.pdf",
+   "png": "test/png/f1a9beaba1.png",
+   "photo": "test/photo/f1a9beaba1.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/41aa2006cc.pdf",
+   "png": "test/png/41aa2006cc.png",
+   "photo": "test/photo/41aa2006cc.jpg"
+  }
+ ],
+ "T093": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/6af853692e.pdf",
+   "png": "test/png/6af853692e.png",
+   "photo": "test/photo/6af853692e.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/4f0843dfb7.pdf",
+   "png": "test/png/4f0843dfb7.png",
+   "photo": "test/photo/4f0843dfb7.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/51eae9b78c.pdf",
+   "png": "test/png/51eae9b78c.png",
+   "photo": "test/photo/51eae9b78c.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/cf833c3868.pdf",
+   "png": "test/png/cf833c3868.png",
+   "photo": "test/photo/cf833c3868.jpg"
+  }
+ ],
+ "T094": [
+  {
+   "paper": "agreement",
+   "difficulty": 3,
+   "pdf": "test/pdf/5d6ba71665.pdf",
+   "png": "test/png/5d6ba71665.png",
+   "photo": "test/photo/5d6ba71665.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 3,
+   "pdf": "test/pdf/324dfa15ed.pdf",
+   "png": "test/png/324dfa15ed.png",
+   "photo": "test/photo/324dfa15ed.jpg"
+  }
+ ],
+ "T095": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/cae8067c67.pdf",
+   "png": "test/png/cae8067c67.png",
+   "photo": "test/photo/cae8067c67.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/242aaf790f.pdf",
+   "png": "test/png/242aaf790f.png",
+   "photo": "test/photo/242aaf790f.jpg"
+  }
+ ],
+ "T096": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/5e0c7f41d5.pdf",
+   "png": "test/png/5e0c7f41d5.png",
+   "photo": "test/photo/5e0c7f41d5.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/1f1577a676.pdf",
+   "png": "test/png/1f1577a676.png",
+   "photo": "test/photo/1f1577a676.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/b82f01b14a.pdf",
+   "png": "test/png/b82f01b14a.png",
+   "photo": "test/photo/b82f01b14a.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "test/pdf/3aaa7cc495.pdf",
+   "png": "test/png/3aaa7cc495.png",
+   "photo": "test/photo/3aaa7cc495.jpg"
+  }
+ ],
+ "T097": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/3c90a9d5c7.pdf",
+   "png": "test/png/3c90a9d5c7.png",
+   "photo": "test/photo/3c90a9d5c7.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/1eef39a325.pdf",
+   "png": "test/png/1eef39a325.png",
+   "photo": "test/photo/1eef39a325.jpg"
+  }
+ ],
+ "T098": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/6d4cfe99f5.pdf",
+   "png": "test/png/6d4cfe99f5.png",
+   "photo": "test/photo/6d4cfe99f5.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/a5ce70de81.pdf",
+   "png": "test/png/a5ce70de81.png",
+   "photo": "test/photo/a5ce70de81.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/94c4a59458.pdf",
+   "png": "test/png/94c4a59458.png",
+   "photo": "test/photo/94c4a59458.jpg"
+  }
+ ],
+ "T099": [
+  {
+   "paper": "agreement",
+   "difficulty": 3,
+   "pdf": "test/pdf/e918071a0c.pdf",
+   "png": "test/png/e918071a0c.png",
+   "photo": "test/photo/e918071a0c.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 3,
+   "pdf": "test/pdf/c0e447e69b.pdf",
+   "png": "test/png/c0e447e69b.png",
+   "photo": "test/photo/c0e447e69b.jpg"
+  }
+ ],
+ "T100": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/ba2e4f637b.pdf",
+   "png": "test/png/ba2e4f637b.png",
+   "photo": "test/photo/ba2e4f637b.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/55e6c643e2.pdf",
+   "png": "test/png/55e6c643e2.png",
+   "photo": "test/photo/55e6c643e2.jpg"
+  }
+ ],
+ "T101": [
+  {
+   "paper": "claim",
+   "difficulty": 3,
+   "pdf": "test/pdf/6aa63e827d.pdf",
+   "png": "test/png/6aa63e827d.png",
+   "photo": "test/photo/6aa63e827d.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 3,
+   "pdf": "test/pdf/30361480ad.pdf",
+   "png": "test/png/30361480ad.png",
+   "photo": "test/photo/30361480ad.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 3,
+   "pdf": "test/pdf/b629705803.pdf",
+   "png": "test/png/b629705803.png",
+   "photo": "test/photo/b629705803.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 3,
+   "pdf": "test/pdf/d8dd2116f5.pdf",
+   "png": "test/png/d8dd2116f5.png",
+   "photo": "test/photo/d8dd2116f5.jpg"
+  }
+ ],
+ "T102": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/35477b7364.pdf",
+   "png": "test/png/35477b7364.png",
+   "photo": "test/photo/35477b7364.jpg"
+  }
+ ],
+ "T103": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/358e63081a.pdf",
+   "png": "test/png/358e63081a.png",
+   "photo": "test/photo/358e63081a.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/8fd8707625.pdf",
+   "png": "test/png/8fd8707625.png",
+   "photo": "test/photo/8fd8707625.jpg"
+  }
+ ],
+ "T104": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/ff1bc63cc8.pdf",
+   "png": "test/png/ff1bc63cc8.png",
+   "photo": "test/photo/ff1bc63cc8.jpg"
+  }
+ ],
+ "T105": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/e96e1bdd9e.pdf",
+   "png": "test/png/e96e1bdd9e.png",
+   "photo": "test/photo/e96e1bdd9e.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/2b15e36f9d.pdf",
+   "png": "test/png/2b15e36f9d.png",
+   "photo": "test/photo/2b15e36f9d.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/b36b83626d.pdf",
+   "png": "test/png/b36b83626d.png",
+   "photo": "test/photo/b36b83626d.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/65de071aef.pdf",
+   "png": "test/png/65de071aef.png",
+   "photo": "test/photo/65de071aef.jpg"
+  }
+ ],
+ "T106": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/ffdc9aedba.pdf",
+   "png": "test/png/ffdc9aedba.png",
+   "photo": "test/photo/ffdc9aedba.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/0cbba8904a.pdf",
+   "png": "test/png/0cbba8904a.png",
+   "photo": "test/photo/0cbba8904a.jpg"
+  },
+  {
+   "paper": "note",
+   "difficulty": 1,
+   "pdf": "test/pdf/c270e45f0f.pdf",
+   "png": "test/png/c270e45f0f.png",
+   "photo": "test/photo/c270e45f0f.jpg"
+  }
+ ],
+ "T107": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/dddbe4d4f3.pdf",
+   "png": "test/png/dddbe4d4f3.png",
+   "photo": "test/photo/dddbe4d4f3.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/a873aece2f.pdf",
+   "png": "test/png/a873aece2f.png",
+   "photo": "test/photo/a873aece2f.jpg"
+  }
+ ],
+ "T108": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/4d331d1e35.pdf",
+   "png": "test/png/4d331d1e35.png",
+   "photo": "test/photo/4d331d1e35.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/bb9e8aec2f.pdf",
+   "png": "test/png/bb9e8aec2f.png",
+   "photo": "test/photo/bb9e8aec2f.jpg"
+  }
+ ],
+ "T109": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/9d472e41d1.pdf",
+   "png": "test/png/9d472e41d1.png",
+   "photo": "test/photo/9d472e41d1.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 3,
+   "pdf": "test/pdf/91efcc3df3.pdf",
+   "png": "test/png/91efcc3df3.png",
+   "photo": "test/photo/91efcc3df3.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 3,
+   "pdf": "test/pdf/9acd084624.pdf",
+   "png": "test/png/9acd084624.png",
+   "photo": "test/photo/9acd084624.jpg"
+  }
+ ],
+ "T110": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/fb98593c00.pdf",
+   "png": "test/png/fb98593c00.png",
+   "photo": "test/photo/fb98593c00.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 3,
+   "pdf": "test/pdf/9cc94b0fb0.pdf",
+   "png": "test/png/9cc94b0fb0.png",
+   "photo": "test/photo/9cc94b0fb0.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 3,
+   "pdf": "test/pdf/a3c986bb06.pdf",
+   "png": "test/png/a3c986bb06.png",
+   "photo": "test/photo/a3c986bb06.jpg"
+  }
+ ],
+ "T111": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/dc511803c5.pdf",
+   "png": "test/png/dc511803c5.png",
+   "photo": "test/photo/dc511803c5.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/8fbff1f66d.pdf",
+   "png": "test/png/8fbff1f66d.png",
+   "photo": "test/photo/8fbff1f66d.jpg"
+  }
+ ],
+ "T112": [
+  {
+   "paper": "claim",
+   "difficulty": 3,
+   "pdf": "test/pdf/b779db9156.pdf",
+   "png": "test/png/b779db9156.png",
+   "photo": "test/photo/b779db9156.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 3,
+   "pdf": "test/pdf/0d259c63ac.pdf",
+   "png": "test/png/0d259c63ac.png",
+   "photo": "test/photo/0d259c63ac.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 3,
+   "pdf": "test/pdf/6725682638.pdf",
+   "png": "test/png/6725682638.png",
+   "photo": "test/photo/6725682638.jpg"
+  }
+ ],
+ "T113": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/0be036b6eb.pdf",
+   "png": "test/png/0be036b6eb.png",
+   "photo": "test/photo/0be036b6eb.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/cef7b45cc6.pdf",
+   "png": "test/png/cef7b45cc6.png",
+   "photo": "test/photo/cef7b45cc6.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/1b274479eb.pdf",
+   "png": "test/png/1b274479eb.png",
+   "photo": "test/photo/1b274479eb.jpg"
+  }
+ ],
+ "T114": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/2695b9a52b.pdf",
+   "png": "test/png/2695b9a52b.png",
+   "photo": "test/photo/2695b9a52b.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/93e7d14214.pdf",
+   "png": "test/png/93e7d14214.png",
+   "photo": "test/photo/93e7d14214.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/a039694496.pdf",
+   "png": "test/png/a039694496.png",
+   "photo": "test/photo/a039694496.jpg"
+  }
+ ],
+ "T115": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/453d235cee.pdf",
+   "png": "test/png/453d235cee.png",
+   "photo": "test/photo/453d235cee.jpg"
+  }
+ ],
+ "T116": [
+  {
+   "paper": "agreement",
+   "difficulty": 3,
+   "pdf": "test/pdf/f812d8f4d8.pdf",
+   "png": "test/png/f812d8f4d8.png",
+   "photo": "test/photo/f812d8f4d8.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 3,
+   "pdf": "test/pdf/1887159068.pdf",
+   "png": "test/png/1887159068.png",
+   "photo": "test/photo/1887159068.jpg"
+  }
+ ],
+ "T117": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/e052892052.pdf",
+   "png": "test/png/e052892052.png",
+   "photo": "test/photo/e052892052.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "test/pdf/ebba95b3f1.pdf",
+   "png": "test/png/ebba95b3f1.png",
+   "photo": "test/photo/ebba95b3f1.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "test/pdf/21d8514cf0.pdf",
+   "png": "test/png/21d8514cf0.png",
+   "photo": "test/photo/21d8514cf0.jpg"
+  }
+ ],
+ "T118": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/dfd7266755.pdf",
+   "png": "test/png/dfd7266755.png",
+   "photo": "test/photo/dfd7266755.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/82c5ff48cb.pdf",
+   "png": "test/png/82c5ff48cb.png",
+   "photo": "test/photo/82c5ff48cb.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/f31a740c4d.pdf",
+   "png": "test/png/f31a740c4d.png",
+   "photo": "test/photo/f31a740c4d.jpg"
+  }
+ ],
+ "T119": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/883eb8563c.pdf",
+   "png": "test/png/883eb8563c.png",
+   "photo": "test/photo/883eb8563c.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/58fb68d2f0.pdf",
+   "png": "test/png/58fb68d2f0.png",
+   "photo": "test/photo/58fb68d2f0.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/b048d9e202.pdf",
+   "png": "test/png/b048d9e202.png",
+   "photo": "test/photo/b048d9e202.jpg"
+  }
+ ],
+ "T120": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/780ba85863.pdf",
+   "png": "test/png/780ba85863.png",
+   "photo": "test/photo/780ba85863.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/526792d4ba.pdf",
+   "png": "test/png/526792d4ba.png",
+   "photo": "test/photo/526792d4ba.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/ffa646c0ee.pdf",
+   "png": "test/png/ffa646c0ee.png",
+   "photo": "test/photo/ffa646c0ee.jpg"
+  }
+ ],
+ "T121": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/8955c259a8.pdf",
+   "png": "test/png/8955c259a8.png",
+   "photo": "test/photo/8955c259a8.jpg"
+  }
+ ],
+ "T122": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/f31d2f3364.pdf",
+   "png": "test/png/f31d2f3364.png",
+   "photo": "test/photo/f31d2f3364.jpg"
+  },
+  {
+   "paper": "return",
+   "difficulty": 1,
+   "pdf": "test/pdf/2ca5231ca2.pdf",
+   "png": "test/png/2ca5231ca2.png",
+   "photo": "test/photo/2ca5231ca2.jpg"
+  }
+ ],
+ "T123": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/c6772342c5.pdf",
+   "png": "test/png/c6772342c5.png",
+   "photo": "test/photo/c6772342c5.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/3d0a0df91e.pdf",
+   "png": "test/png/3d0a0df91e.png",
+   "photo": "test/photo/3d0a0df91e.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/caaa541c0e.pdf",
+   "png": "test/png/caaa541c0e.png",
+   "photo": "test/photo/caaa541c0e.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/90ca149ac4.pdf",
+   "png": "test/png/90ca149ac4.png",
+   "photo": "test/photo/90ca149ac4.jpg"
+  }
+ ],
+ "T124": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/56397b964b.pdf",
+   "png": "test/png/56397b964b.png",
+   "photo": "test/photo/56397b964b.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/3d185592dd.pdf",
+   "png": "test/png/3d185592dd.png",
+   "photo": "test/photo/3d185592dd.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/ed8535f26c.pdf",
+   "png": "test/png/ed8535f26c.png",
+   "photo": "test/photo/ed8535f26c.jpg"
+  }
+ ],
+ "T125": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/cb92405fed.pdf",
+   "png": "test/png/cb92405fed.png",
+   "photo": "test/photo/cb92405fed.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/276d105edf.pdf",
+   "png": "test/png/276d105edf.png",
+   "photo": "test/photo/276d105edf.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/c4959fa1bf.pdf",
+   "png": "test/png/c4959fa1bf.png",
+   "photo": "test/photo/c4959fa1bf.jpg"
+  }
+ ],
+ "T126": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/64515a7701.pdf",
+   "png": "test/png/64515a7701.png",
+   "photo": "test/photo/64515a7701.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/02cfd4e519.pdf",
+   "png": "test/png/02cfd4e519.png",
+   "photo": "test/photo/02cfd4e519.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/08dd287741.pdf",
+   "png": "test/png/08dd287741.png",
+   "photo": "test/photo/08dd287741.jpg"
+  }
+ ],
+ "T127": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/6e2fcd84ae.pdf",
+   "png": "test/png/6e2fcd84ae.png",
+   "photo": "test/photo/6e2fcd84ae.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/8caa10627c.pdf",
+   "png": "test/png/8caa10627c.png",
+   "photo": "test/photo/8caa10627c.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/43b5432e63.pdf",
+   "png": "test/png/43b5432e63.png",
+   "photo": "test/photo/43b5432e63.jpg"
+  }
+ ],
+ "T128": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/0aba7850c2.pdf",
+   "png": "test/png/0aba7850c2.png",
+   "photo": "test/photo/0aba7850c2.jpg"
+  }
+ ],
+ "T129": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/be3330f2a3.pdf",
+   "png": "test/png/be3330f2a3.png",
+   "photo": "test/photo/be3330f2a3.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 3,
+   "pdf": "test/pdf/349986ba92.pdf",
+   "png": "test/png/349986ba92.png",
+   "photo": "test/photo/349986ba92.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 3,
+   "pdf": "test/pdf/1b3e009c74.pdf",
+   "png": "test/png/1b3e009c74.png",
+   "photo": "test/photo/1b3e009c74.jpg"
+  }
+ ],
+ "T130": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/9fbbd6e803.pdf",
+   "png": "test/png/9fbbd6e803.png",
+   "photo": "test/photo/9fbbd6e803.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/3f1ee1e9e5.pdf",
+   "png": "test/png/3f1ee1e9e5.png",
+   "photo": "test/photo/3f1ee1e9e5.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/aedc8e6039.pdf",
+   "png": "test/png/aedc8e6039.png",
+   "photo": "test/photo/aedc8e6039.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/fea21e5423.pdf",
+   "png": "test/png/fea21e5423.png",
+   "photo": "test/photo/fea21e5423.jpg"
+  }
+ ],
+ "T131": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/e5708262b1.pdf",
+   "png": "test/png/e5708262b1.png",
+   "photo": "test/photo/e5708262b1.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/75e67d2983.pdf",
+   "png": "test/png/75e67d2983.png",
+   "photo": "test/photo/75e67d2983.jpg"
+  }
+ ],
+ "T132": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/03930f6e59.pdf",
+   "png": "test/png/03930f6e59.png",
+   "photo": "test/photo/03930f6e59.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/ca157b460f.pdf",
+   "png": "test/png/ca157b460f.png",
+   "photo": "test/photo/ca157b460f.jpg"
+  },
+  {
+   "paper": "note",
+   "difficulty": 1,
+   "pdf": "test/pdf/d7a7ae0517.pdf",
+   "png": "test/png/d7a7ae0517.png",
+   "photo": "test/photo/d7a7ae0517.jpg"
+  }
+ ],
+ "T133": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/cd717b61c3.pdf",
+   "png": "test/png/cd717b61c3.png",
+   "photo": "test/photo/cd717b61c3.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/26137241d5.pdf",
+   "png": "test/png/26137241d5.png",
+   "photo": "test/photo/26137241d5.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/77cd4ed8db.pdf",
+   "png": "test/png/77cd4ed8db.png",
+   "photo": "test/photo/77cd4ed8db.jpg"
+  }
+ ],
+ "T134": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/83225ee5d3.pdf",
+   "png": "test/png/83225ee5d3.png",
+   "photo": "test/photo/83225ee5d3.jpg"
+  }
+ ],
+ "T135": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/82ab688c96.pdf",
+   "png": "test/png/82ab688c96.png",
+   "photo": "test/photo/82ab688c96.jpg"
+  }
+ ],
+ "T136": [
+  {
+   "paper": "sheet",
+   "difficulty": 3,
+   "pdf": "test/pdf/48d6fdd19d.pdf",
+   "png": "test/png/48d6fdd19d.png",
+   "photo": "test/photo/48d6fdd19d.jpg"
+  }
+ ],
+ "T137": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/a540c1ccd2.pdf",
+   "png": "test/png/a540c1ccd2.png",
+   "photo": "test/photo/a540c1ccd2.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/a39c49a345.pdf",
+   "png": "test/png/a39c49a345.png",
+   "photo": "test/photo/a39c49a345.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/4b5c3cb333.pdf",
+   "png": "test/png/4b5c3cb333.png",
+   "photo": "test/photo/4b5c3cb333.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/acc0ac6c1f.pdf",
+   "png": "test/png/acc0ac6c1f.png",
+   "photo": "test/photo/acc0ac6c1f.jpg"
+  }
+ ],
+ "T138": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/031eddbfed.pdf",
+   "png": "test/png/031eddbfed.png",
+   "photo": "test/photo/031eddbfed.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/4c3b87fcb3.pdf",
+   "png": "test/png/4c3b87fcb3.png",
+   "photo": "test/photo/4c3b87fcb3.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/6c600dbd37.pdf",
+   "png": "test/png/6c600dbd37.png",
+   "photo": "test/photo/6c600dbd37.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/6c5c1d2527.pdf",
+   "png": "test/png/6c5c1d2527.png",
+   "photo": "test/photo/6c5c1d2527.jpg"
+  }
+ ],
+ "T139": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/b3e88ef7a9.pdf",
+   "png": "test/png/b3e88ef7a9.png",
+   "photo": "test/photo/b3e88ef7a9.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/b892234a74.pdf",
+   "png": "test/png/b892234a74.png",
+   "photo": "test/photo/b892234a74.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/f9b0bca50c.pdf",
+   "png": "test/png/f9b0bca50c.png",
+   "photo": "test/photo/f9b0bca50c.jpg"
+  }
+ ],
+ "T140": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/43cfd0948f.pdf",
+   "png": "test/png/43cfd0948f.png",
+   "photo": "test/photo/43cfd0948f.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/d52b1ad806.pdf",
+   "png": "test/png/d52b1ad806.png",
+   "photo": "test/photo/d52b1ad806.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/9bd01b81a2.pdf",
+   "png": "test/png/9bd01b81a2.png",
+   "photo": "test/photo/9bd01b81a2.jpg"
+  }
+ ],
+ "T141": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/8df63cb133.pdf",
+   "png": "test/png/8df63cb133.png",
+   "photo": "test/photo/8df63cb133.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/6bc6f80617.pdf",
+   "png": "test/png/6bc6f80617.png",
+   "photo": "test/photo/6bc6f80617.jpg"
+  }
+ ],
+ "T142": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/3d6874bb3a.pdf",
+   "png": "test/png/3d6874bb3a.png",
+   "photo": "test/photo/3d6874bb3a.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 3,
+   "pdf": "test/pdf/0d47690e00.pdf",
+   "png": "test/png/0d47690e00.png",
+   "photo": "test/photo/0d47690e00.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 3,
+   "pdf": "test/pdf/c9525caf75.pdf",
+   "png": "test/png/c9525caf75.png",
+   "photo": "test/photo/c9525caf75.jpg"
+  }
+ ],
+ "T143": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/7d35a07b23.pdf",
+   "png": "test/png/7d35a07b23.png",
+   "photo": "test/photo/7d35a07b23.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "test/pdf/67798aa395.pdf",
+   "png": "test/png/67798aa395.png",
+   "photo": "test/photo/67798aa395.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "test/pdf/75603f186e.pdf",
+   "png": "test/png/75603f186e.png",
+   "photo": "test/photo/75603f186e.jpg"
+  }
+ ],
+ "T144": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/73a78c07e4.pdf",
+   "png": "test/png/73a78c07e4.png",
+   "photo": "test/photo/73a78c07e4.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/2265c548d7.pdf",
+   "png": "test/png/2265c548d7.png",
+   "photo": "test/photo/2265c548d7.jpg"
+  }
+ ],
+ "T145": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/aef8b7b148.pdf",
+   "png": "test/png/aef8b7b148.png",
+   "photo": "test/photo/aef8b7b148.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/dda8697a1b.pdf",
+   "png": "test/png/dda8697a1b.png",
+   "photo": "test/photo/dda8697a1b.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/2a203d56fa.pdf",
+   "png": "test/png/2a203d56fa.png",
+   "photo": "test/photo/2a203d56fa.jpg"
+  }
+ ],
+ "T146": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/28550bcdbd.pdf",
+   "png": "test/png/28550bcdbd.png",
+   "photo": "test/photo/28550bcdbd.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/dc9b6f3c6e.pdf",
+   "png": "test/png/dc9b6f3c6e.png",
+   "photo": "test/photo/dc9b6f3c6e.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/83cdabeb66.pdf",
+   "png": "test/png/83cdabeb66.png",
+   "photo": "test/photo/83cdabeb66.jpg"
+  }
+ ],
+ "T147": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/e820aabaff.pdf",
+   "png": "test/png/e820aabaff.png",
+   "photo": "test/photo/e820aabaff.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/1d65611905.pdf",
+   "png": "test/png/1d65611905.png",
+   "photo": "test/photo/1d65611905.jpg"
+  }
+ ],
+ "T148": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/eea734d1c2.pdf",
+   "png": "test/png/eea734d1c2.png",
+   "photo": "test/photo/eea734d1c2.jpg"
+  }
+ ],
+ "T149": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/67c947f592.pdf",
+   "png": "test/png/67c947f592.png",
+   "photo": "test/photo/67c947f592.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/70608067de.pdf",
+   "png": "test/png/70608067de.png",
+   "photo": "test/photo/70608067de.jpg"
+  }
+ ],
+ "T150": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/90de262453.pdf",
+   "png": "test/png/90de262453.png",
+   "photo": "test/photo/90de262453.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/5cd4f20dd3.pdf",
+   "png": "test/png/5cd4f20dd3.png",
+   "photo": "test/photo/5cd4f20dd3.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/acf2c5f869.pdf",
+   "png": "test/png/acf2c5f869.png",
+   "photo": "test/photo/acf2c5f869.jpg"
+  }
+ ]
+}

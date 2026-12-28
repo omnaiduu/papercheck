@@ -1,0 +1,94 @@
+{
+ "case_id": "T124",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "rental",
+ "rule_id": "rental.late_return",
+ "rule": "If the item was returned after the end date of the agreement, the return sheet must show a late fee of at least the daily late fee multiplied by the number of days late.",
+ "formula": {
+  "if": [
+   {
+    "gt": [
+     {
+      "field": "return.returned_on"
+     },
+     {
+      "field": "agreement.end"
+     }
+    ]
+   },
+   {
+    "ge": [
+     {
+      "field": "return.late_fee"
+     },
+     {
+      "mul": [
+       {
+        "field": "agreement.late_fee_per_day"
+       },
+       {
+        "days": [
+         {
+          "field": "agreement.end"
+         },
+         {
+          "field": "return.returned_on"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "return.returned_on",
+   "type": "date"
+  },
+  {
+   "name": "agreement.end",
+   "type": "date"
+  },
+  {
+   "name": "return.late_fee",
+   "type": "money"
+  },
+  {
+   "name": "agreement.late_fee_per_day",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "return.returned_on": "2027-07-14",
+  "agreement.end": "2027-07-10",
+  "return.late_fee": 1500,
+  "agreement.late_fee_per_day": 500
+ },
+ "status": {},
+ "rows": {},
+ "design": "d2",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/f79340bd55.pdf",
+   "png": "test/png/f79340bd55.png",
+   "photo": "test/photo/f79340bd55.jpg"
+  },
+  {
+   "paper": "return",
+   "difficulty": 1,
+   "pdf": "test/pdf/3ec5880f7d.pdf",
+   "png": "test/png/3ec5880f7d.png",
+   "photo": "test/photo/3ec5880f7d.jpg"
+  }
+ ],
+ "pair": "test-038",
+ "twin": "T147"
+}

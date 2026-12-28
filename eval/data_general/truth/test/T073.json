@@ -1,0 +1,52 @@
+{
+ "case_id": "T073",
+ "split": "test",
+ "kind": "leave",
+ "rule_id": "leave.max_run",
+ "rule": "A single request must not be for more consecutive days than the maximum in the leave policy.",
+ "formula": {
+  "le": [
+   {
+    "field": "form.days"
+   },
+   {
+    "field": "policy.max_days"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.days",
+   "type": "integer"
+  },
+  {
+   "name": "policy.max_days",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "form.days": 13,
+  "policy.max_days": 12
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d1",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/3a43f85624.pdf",
+   "png": "test/png/3a43f85624.png",
+   "photo": "test/photo/3a43f85624.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/6465f75492.pdf",
+   "png": "test/png/6465f75492.png",
+   "photo": "test/photo/6465f75492.jpg"
+  }
+ ]
+}

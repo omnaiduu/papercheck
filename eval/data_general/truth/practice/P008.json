@@ -1,0 +1,63 @@
+{
+ "case_id": "P008",
+ "split": "practice",
+ "kind": "application",
+ "rule_id": "application.cert_valid",
+ "rule": "The training certificate must still be valid on the date of the application (the valid-until date counts as valid).",
+ "formula": {
+  "ge": [
+   {
+    "field": "cert.valid_until"
+   },
+   {
+    "field": "form.applied_on"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "cert.valid_until",
+   "type": "date"
+  },
+  {
+   "name": "form.applied_on",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "cert.valid_until": null,
+  "form.applied_on": "2026-04-30"
+ },
+ "status": {
+  "cert.valid_until": "unreadable"
+ },
+ "rows": {},
+ "verdict": "not_sure",
+ "design": "d5",
+ "tags": [
+  "value_unreadable"
+ ],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "practice/pdf/8cc061ebd2.pdf",
+   "png": "practice/png/8cc061ebd2.png",
+   "photo": "practice/photo/8cc061ebd2.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "practice/pdf/175974b0b5.pdf",
+   "png": "practice/png/175974b0b5.png",
+   "photo": "practice/photo/175974b0b5.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "practice/pdf/1f7eeb661e.pdf",
+   "png": "practice/png/1f7eeb661e.png",
+   "photo": "practice/photo/1f7eeb661e.jpg"
+  }
+ ]
+}

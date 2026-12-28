@@ -1,0 +1,70 @@
+{
+ "case_id": "P014",
+ "split": "practice",
+ "role": "twin",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.due_window",
+ "rule": "The payment due date on the bill must be no more than 30 days after the bill date.",
+ "formula": {
+  "le": [
+   {
+    "days": [
+     {
+      "field": "invoice.date"
+     },
+     {
+      "field": "invoice.due_date"
+     }
+    ]
+   },
+   {
+    "const": 30
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "invoice.date",
+   "type": "date"
+  },
+  {
+   "name": "invoice.due_date",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "invoice.date": "2026-08-01",
+  "invoice.due_date": "2026-09-30"
+ },
+ "status": {},
+ "rows": {},
+ "design": "A2",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "practice/pdf/fd517fb216.pdf",
+   "png": "practice/png/fd517fb216.png",
+   "photo": "practice/photo/fd517fb216.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "practice/pdf/f9f178f613.pdf",
+   "png": "practice/png/f9f178f613.png",
+   "photo": "practice/photo/f9f178f613.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "practice/pdf/a3f1a6a742.pdf",
+   "png": "practice/png/a3f1a6a742.png",
+   "photo": "practice/photo/a3f1a6a742.jpg"
+  }
+ ],
+ "pair": "practice-011",
+ "twin": "P013"
+}

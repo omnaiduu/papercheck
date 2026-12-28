@@ -1,0 +1,47 @@
+{
+ "case_id": "P021",
+ "split": "practice",
+ "kind": "checklist",
+ "rule_id": "checklist.extinguisher",
+ "rule": "The fire extinguisher's expiry date must be after the inspection date.",
+ "formula": {
+  "gt": [
+   {
+    "field": "sheet.extinguisher_expiry"
+   },
+   {
+    "field": "sheet.inspection_date"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.extinguisher_expiry",
+   "type": "date"
+  },
+  {
+   "name": "sheet.inspection_date",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "sheet.extinguisher_expiry": "2026-08-12",
+  "sheet.inspection_date": "2026-08-12"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d4",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "practice/pdf/01109abfc2.pdf",
+   "png": "practice/png/01109abfc2.png",
+   "photo": "practice/photo/01109abfc2.jpg"
+  }
+ ]
+}

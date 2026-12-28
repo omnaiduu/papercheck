@@ -1,0 +1,101 @@
+{
+ "case_id": "T044",
+ "split": "test",
+ "kind": "expense",
+ "rule_id": "expense.sum_lines",
+ "rule": "The total claimed must be exactly the sum of the amounts in the claim's own table of expenses.",
+ "formula": {
+  "eq": [
+   {
+    "field": "claim.total"
+   },
+   {
+    "sum": {
+     "table": "claim.lines",
+     "col": "amount"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "claim.total",
+   "type": "money"
+  },
+  {
+   "name": "claim.lines",
+   "type": "table",
+   "columns": {
+    "receipt_no": "string",
+    "date": "date",
+    "category": "string",
+    "amount": "money"
+   }
+  }
+ ],
+ "values": {
+  "claim.total": 4527.5,
+  "claim.lines": [
+   {
+    "receipt_no": "R-36969",
+    "date": "2026-04-03",
+    "category": "Lodging",
+    "amount": null
+   },
+   {
+    "receipt_no": "R-39018",
+    "date": "2026-04-02",
+    "category": "Meals",
+    "amount": 545
+   },
+   {
+    "receipt_no": "R-48358",
+    "date": "2026-04-04",
+    "category": "Travel",
+    "amount": 2027.5
+   }
+  ]
+ },
+ "status": {
+  "claim.lines.0.amount": "unreadable"
+ },
+ "rows": {
+  "claim.lines": 3
+ },
+ "verdict": "not_sure",
+ "design": "d1",
+ "tags": [
+  "handwritten",
+  "value_unreadable"
+ ],
+ "papers": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/a757ff5f87.pdf",
+   "png": "test/png/a757ff5f87.png",
+   "photo": "test/photo/a757ff5f87.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/9307189d37.pdf",
+   "png": "test/png/9307189d37.png",
+   "photo": "test/photo/9307189d37.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/c282b65391.pdf",
+   "png": "test/png/c282b65391.png",
+   "photo": "test/photo/c282b65391.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/dc98f45724.pdf",
+   "png": "test/png/dc98f45724.png",
+   "photo": "test/photo/dc98f45724.jpg"
+  }
+ ]
+}

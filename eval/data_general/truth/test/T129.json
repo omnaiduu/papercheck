@@ -1,0 +1,73 @@
+{
+ "case_id": "T129",
+ "split": "test",
+ "kind": "insurance",
+ "rule_id": "insurance.amount",
+ "rule": "The amount claimed must not be more than the repair estimate total less the policy excess.",
+ "formula": {
+  "le": [
+   {
+    "field": "form.amount_claimed"
+   },
+   {
+    "sub": [
+     {
+      "field": "estimate.total"
+     },
+     {
+      "field": "schedule.excess"
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.amount_claimed",
+   "type": "money"
+  },
+  {
+   "name": "estimate.total",
+   "type": "money"
+  },
+  {
+   "name": "schedule.excess",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "form.amount_claimed": 32900,
+  "estimate.total": 35300,
+  "schedule.excess": 2500
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d3",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/be3330f2a3.pdf",
+   "png": "test/png/be3330f2a3.png",
+   "photo": "test/photo/be3330f2a3.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 3,
+   "pdf": "test/pdf/349986ba92.pdf",
+   "png": "test/png/349986ba92.png",
+   "photo": "test/photo/349986ba92.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 3,
+   "pdf": "test/pdf/1b3e009c74.pdf",
+   "png": "test/png/1b3e009c74.png",
+   "photo": "test/photo/1b3e009c74.jpg"
+  }
+ ]
+}

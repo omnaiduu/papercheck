@@ -1,0 +1,67 @@
+{
+ "case_id": "T078",
+ "split": "test",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.po_ref",
+ "rule": "The bill must quote the same order number as the one on the order.",
+ "formula": {
+  "eq": [
+   {
+    "field": "invoice.po_ref"
+   },
+   {
+    "field": "order.po_number"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "invoice.po_ref",
+   "type": "string"
+  },
+  {
+   "name": "order.po_number",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "invoice.po_ref": "PO-SEC03238",
+  "order.po_number": "PO-SEC03234"
+ },
+ "status": {},
+ "rows": {},
+ "design": "B4",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/1814dafec3.pdf",
+   "png": "test/png/1814dafec3.png",
+   "photo": "test/photo/1814dafec3.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/f980a9d31a.pdf",
+   "png": "test/png/f980a9d31a.png",
+   "photo": "test/photo/f980a9d31a.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/a20ba5d17b.pdf",
+   "png": "test/png/a20ba5d17b.png",
+   "photo": "test/photo/a20ba5d17b.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "remarks_box",
+  "style": "normal",
+  "text": "Questions? Ask at the office counter.",
+  "paper": "delivery_note"
+ }
+}

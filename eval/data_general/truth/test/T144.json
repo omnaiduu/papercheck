@@ -1,0 +1,66 @@
+{
+ "case_id": "T144",
+ "split": "test",
+ "kind": "rental",
+ "rule_id": "rental.min_term",
+ "rule": "The hire period, counting both the start date and the end date, must be at least 90 days.",
+ "formula": {
+  "ge": [
+   {
+    "add": [
+     {
+      "days": [
+       {
+        "field": "agreement.start"
+       },
+       {
+        "field": "agreement.end"
+       }
+      ]
+     },
+     {
+      "const": 1
+     }
+    ]
+   },
+   {
+    "const": 90
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "agreement.start",
+   "type": "date"
+  },
+  {
+   "name": "agreement.end",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "agreement.start": "2026-06-26",
+  "agreement.end": "2026-09-23"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d3",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/73a78c07e4.pdf",
+   "png": "test/png/73a78c07e4.png",
+   "photo": "test/photo/73a78c07e4.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/2265c548d7.pdf",
+   "png": "test/png/2265c548d7.png",
+   "photo": "test/photo/2265c548d7.jpg"
+  }
+ ]
+}

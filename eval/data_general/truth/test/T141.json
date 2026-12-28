@@ -1,0 +1,71 @@
+{
+ "case_id": "T141",
+ "split": "test",
+ "kind": "leave",
+ "rule_id": "leave.signed",
+ "rule": "The request must be signed by the employee, have the 'Approved' box ticked and be signed by the manager.",
+ "formula": {
+  "and": [
+   {
+    "is_true": {
+     "field": "form.employee_signed"
+    }
+   },
+   {
+    "eq": [
+     {
+      "field": "form.decision"
+     },
+     {
+      "const": "Approved"
+     }
+    ]
+   },
+   {
+    "is_true": {
+     "field": "form.manager_signed"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.employee_signed",
+   "type": "boolean"
+  },
+  {
+   "name": "form.decision",
+   "type": "choice"
+  },
+  {
+   "name": "form.manager_signed",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "form.employee_signed": true,
+  "form.decision": "Not approved",
+  "form.manager_signed": true
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d3",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/8df63cb133.pdf",
+   "png": "test/png/8df63cb133.png",
+   "photo": "test/photo/8df63cb133.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 2,
+   "pdf": "test/pdf/6bc6f80617.pdf",
+   "png": "test/png/6bc6f80617.png",
+   "photo": "test/photo/6bc6f80617.jpg"
+  }
+ ]
+}

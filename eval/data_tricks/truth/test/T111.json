@@ -1,0 +1,63 @@
+{
+ "case_id": "T111",
+ "split": "test",
+ "role": "twin",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.total_cap",
+ "rule": "The bill total must not be higher than the order total.",
+ "formula": {
+  "le": [
+   {
+    "field": "invoice.total"
+   },
+   {
+    "field": "order.total"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "invoice.total",
+   "type": "money"
+  },
+  {
+   "name": "order.total",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "invoice.total": 413725.11,
+  "order.total": 413725.11
+ },
+ "status": {},
+ "rows": {},
+ "design": "B2",
+ "tags": [],
+ "verdict": "pass",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/2905fd62d5.pdf",
+   "png": "test/png/2905fd62d5.png",
+   "photo": "test/photo/2905fd62d5.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/72fa30fbbf.pdf",
+   "png": "test/png/72fa30fbbf.png",
+   "photo": "test/photo/72fa30fbbf.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/dea84efea7.pdf",
+   "png": "test/png/dea84efea7.png",
+   "photo": "test/photo/dea84efea7.jpg"
+  }
+ ],
+ "pair": "test-016",
+ "twin": "T131"
+}

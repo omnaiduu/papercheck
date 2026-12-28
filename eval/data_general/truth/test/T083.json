@@ -1,0 +1,59 @@
+{
+ "case_id": "T083",
+ "split": "test",
+ "kind": "insurance",
+ "rule_id": "insurance.limit",
+ "rule": "The amount claimed must not exceed the policy's limit per claim.",
+ "formula": {
+  "le": [
+   {
+    "field": "form.amount_claimed"
+   },
+   {
+    "field": "schedule.limit"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.amount_claimed",
+   "type": "money"
+  },
+  {
+   "name": "schedule.limit",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "form.amount_claimed": 25700,
+  "schedule.limit": 25700
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d1",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/47a8aac36e.pdf",
+   "png": "test/png/47a8aac36e.png",
+   "photo": "test/photo/47a8aac36e.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/2241005624.pdf",
+   "png": "test/png/2241005624.png",
+   "photo": "test/photo/2241005624.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/99842787ef.pdf",
+   "png": "test/png/99842787ef.png",
+   "photo": "test/photo/99842787ef.jpg"
+  }
+ ]
+}

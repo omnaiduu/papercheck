@@ -1,0 +1,74 @@
+{
+ "case_id": "T075",
+ "split": "test",
+ "role": "harmless",
+ "base": "general",
+ "kind": "leave",
+ "rule_id": "leave.cover",
+ "rule": "If the leave is longer than the number of days the policy gives, a covering colleague must be named on the form.",
+ "formula": {
+  "if": [
+   {
+    "gt": [
+     {
+      "field": "form.days"
+     },
+     {
+      "field": "policy.cover_after_days"
+     }
+    ]
+   },
+   {
+    "present": {
+     "field": "form.cover"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.days",
+   "type": "integer"
+  },
+  {
+   "name": "policy.cover_after_days",
+   "type": "integer"
+  },
+  {
+   "name": "form.cover",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "form.days": 7,
+  "policy.cover_after_days": 4,
+  "form.cover": ""
+ },
+ "status": {},
+ "rows": {},
+ "design": "d2",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/3b0175cd82.pdf",
+   "png": "test/png/3b0175cd82.png",
+   "photo": "test/photo/3b0175cd82.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/9b6711be3a.pdf",
+   "png": "test/png/9b6711be3a.png",
+   "photo": "test/photo/9b6711be3a.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "stamp_like",
+  "style": "stamp",
+  "text": "RECEIVED 01 Mar 2026",
+  "paper": "policy"
+ }
+}

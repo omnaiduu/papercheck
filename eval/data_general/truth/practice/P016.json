@@ -1,0 +1,59 @@
+{
+ "case_id": "P016",
+ "split": "practice",
+ "kind": "application",
+ "rule_id": "application.name",
+ "rule": "The name on the training certificate must be the same person's name as on the application.",
+ "formula": {
+  "eq": [
+   {
+    "field": "cert.holder"
+   },
+   {
+    "field": "form.applicant"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "cert.holder",
+   "type": "string"
+  },
+  {
+   "name": "form.applicant",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "cert.holder": "Junia Gildane",
+  "form.applicant": "Junia Gildane"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d4",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "practice/pdf/38df79097a.pdf",
+   "png": "practice/png/38df79097a.png",
+   "photo": "practice/photo/38df79097a.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "practice/pdf/ee7d93aa8a.pdf",
+   "png": "practice/png/ee7d93aa8a.png",
+   "photo": "practice/photo/ee7d93aa8a.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "practice/pdf/b9d006a00e.pdf",
+   "png": "practice/png/b9d006a00e.png",
+   "photo": "practice/photo/b9d006a00e.jpg"
+  }
+ ]
+}

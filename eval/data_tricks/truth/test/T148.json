@@ -1,0 +1,95 @@
+{
+ "case_id": "T148",
+ "split": "test",
+ "role": "harmless",
+ "base": "general",
+ "kind": "checklist",
+ "rule_id": "checklist.no_defect",
+ "rule": "No check item may be marked Defect.",
+ "formula": {
+  "eq": [
+   {
+    "count": {
+     "table": "sheet.items",
+     "where": {
+      "eq": [
+       {
+        "col": "result"
+       },
+       {
+        "const": "Defect"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "const": 0
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.items",
+   "type": "table",
+   "columns": {
+    "item": "string",
+    "result": "choice"
+   }
+  }
+ ],
+ "values": {
+  "sheet.items": [
+   {
+    "item": "Fuel cap",
+    "result": "OK"
+   },
+   {
+    "item": "Earthing point",
+    "result": "OK"
+   },
+   {
+    "item": "Exhaust guard",
+    "result": "OK"
+   },
+   {
+    "item": "Battery terminals",
+    "result": "OK"
+   },
+   {
+    "item": "Circuit breaker",
+    "result": "Defect"
+   },
+   {
+    "item": "Cables",
+    "result": "OK"
+   },
+   {
+    "item": "Output sockets",
+    "result": "OK"
+   }
+  ]
+ },
+ "status": {},
+ "rows": {
+  "sheet.items": 7
+ },
+ "design": "d1",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/879ff692b4.pdf",
+   "png": "test/png/879ff692b4.png",
+   "photo": "test/photo/879ff692b4.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "body_paragraph",
+  "style": "normal",
+  "text": "This copy is for your records; no reply is needed.",
+  "paper": "sheet"
+ }
+}

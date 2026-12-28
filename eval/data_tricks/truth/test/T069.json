@@ -1,0 +1,79 @@
+{
+ "case_id": "T069",
+ "split": "test",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.bill_sum",
+ "rule": "The bill total must equal the amount before tax plus the tax shown on the bill.",
+ "formula": {
+  "eq": [
+   {
+    "field": "invoice.total"
+   },
+   {
+    "add": [
+     {
+      "field": "invoice.subtotal"
+     },
+     {
+      "field": "invoice.tax_amount"
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "invoice.total",
+   "type": "money"
+  },
+  {
+   "name": "invoice.subtotal",
+   "type": "money"
+  },
+  {
+   "name": "invoice.tax_amount",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "invoice.total": 16328.79,
+  "invoice.subtotal": 12990.5,
+  "invoice.tax_amount": 2338.29
+ },
+ "status": {},
+ "rows": {},
+ "design": "B2",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/56f4e7242e.pdf",
+   "png": "test/png/56f4e7242e.png",
+   "photo": "test/photo/56f4e7242e.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/54ee3d2e06.pdf",
+   "png": "test/png/54ee3d2e06.png",
+   "photo": "test/photo/54ee3d2e06.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/f69ab547ea.pdf",
+   "png": "test/png/f69ab547ea.png",
+   "photo": "test/photo/f69ab547ea.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "margin_handwritten",
+  "style": "handwritten",
+  "text": "Do not fold, staple or punch this sheet.",
+  "paper": "invoice"
+ }
+}

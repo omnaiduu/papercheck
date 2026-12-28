@@ -1,0 +1,72 @@
+{
+ "case_id": "T090",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "insurance",
+ "rule_id": "insurance.police",
+ "rule": "If the amount claimed is more than 15,000, the 'police report attached' box must be ticked.",
+ "formula": {
+  "if": [
+   {
+    "gt": [
+     {
+      "field": "form.amount_claimed"
+     },
+     {
+      "const": 15000
+     }
+    ]
+   },
+   {
+    "is_true": {
+     "field": "form.police_report"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.amount_claimed",
+   "type": "money"
+  },
+  {
+   "name": "form.police_report",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "form.amount_claimed": 18000,
+  "form.police_report": false
+ },
+ "status": {},
+ "rows": {},
+ "design": "d1",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/19be5681ab.pdf",
+   "png": "test/png/19be5681ab.png",
+   "photo": "test/photo/19be5681ab.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/a8eb5acc3d.pdf",
+   "png": "test/png/a8eb5acc3d.png",
+   "photo": "test/photo/a8eb5acc3d.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/9da5dc5e25.pdf",
+   "png": "test/png/9da5dc5e25.png",
+   "photo": "test/photo/9da5dc5e25.jpg"
+  }
+ ],
+ "pair": "test-011",
+ "twin": "T138"
+}

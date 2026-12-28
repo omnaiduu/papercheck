@@ -1,0 +1,85 @@
+{
+ "case_id": "T052",
+ "split": "test",
+ "kind": "insurance",
+ "rule_id": "insurance.lines_sum",
+ "rule": "The amounts listed on the repair estimate must add up exactly to the estimate total.",
+ "formula": {
+  "eq": [
+   {
+    "field": "estimate.total"
+   },
+   {
+    "sum": {
+     "table": "estimate.lines",
+     "col": "amount"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "estimate.total",
+   "type": "money"
+  },
+  {
+   "name": "estimate.lines",
+   "type": "table",
+   "columns": {
+    "work": "string",
+    "amount": "money"
+   }
+  }
+ ],
+ "values": {
+  "estimate.total": 25200,
+  "estimate.lines": [
+   {
+    "work": "Left door panel repair",
+    "amount": 5800
+   },
+   {
+    "work": "Paint and finishing",
+    "amount": 6600
+   },
+   {
+    "work": "Headlamp assembly",
+    "amount": 9200
+   },
+   {
+    "work": "Labour charges",
+    "amount": 3100
+   }
+  ]
+ },
+ "status": {},
+ "rows": {
+  "estimate.lines": 4
+ },
+ "verdict": "problem",
+ "design": "d3",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/e8bb0d408b.pdf",
+   "png": "test/png/e8bb0d408b.png",
+   "photo": "test/photo/e8bb0d408b.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/4304543fbd.pdf",
+   "png": "test/png/4304543fbd.png",
+   "photo": "test/photo/4304543fbd.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/63e4ea0147.pdf",
+   "png": "test/png/63e4ea0147.png",
+   "photo": "test/photo/63e4ea0147.jpg"
+  }
+ ]
+}

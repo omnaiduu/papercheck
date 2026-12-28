@@ -1,0 +1,68 @@
+{
+ "case_id": "T036",
+ "split": "test",
+ "kind": "expense",
+ "rule_id": "expense.meal",
+ "rule": "The meal receipt must not be more than the daily meal limit given in the travel policy note on the claim.",
+ "formula": {
+  "le": [
+   {
+    "field": "receipt3.total"
+   },
+   {
+    "field": "claim.meal_limit"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "receipt3.total",
+   "type": "money"
+  },
+  {
+   "name": "claim.meal_limit",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "receipt3.total": 605.0,
+  "claim.meal_limit": 600
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d2",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/01480b877e.pdf",
+   "png": "test/png/01480b877e.png",
+   "photo": "test/photo/01480b877e.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/8599fe6fe5.pdf",
+   "png": "test/png/8599fe6fe5.png",
+   "photo": "test/photo/8599fe6fe5.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/552b2dd79b.pdf",
+   "png": "test/png/552b2dd79b.png",
+   "photo": "test/photo/552b2dd79b.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "test/pdf/cba7b8dbda.pdf",
+   "png": "test/png/cba7b8dbda.png",
+   "photo": "test/photo/cba7b8dbda.jpg"
+  }
+ ]
+}

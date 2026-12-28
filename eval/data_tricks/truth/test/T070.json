@@ -1,0 +1,67 @@
+{
+ "case_id": "T070",
+ "split": "test",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.po_ref",
+ "rule": "The bill must quote the same order number as the one on the order.",
+ "formula": {
+  "eq": [
+   {
+    "field": "invoice.po_ref"
+   },
+   {
+    "field": "order.po_number"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "invoice.po_ref",
+   "type": "string"
+  },
+  {
+   "name": "order.po_number",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "invoice.po_ref": "MLC/PO/05522",
+  "order.po_number": "MLC/PO/05522"
+ },
+ "status": {},
+ "rows": {},
+ "design": "B2",
+ "tags": [],
+ "verdict": "pass",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/73837128f3.pdf",
+   "png": "test/png/73837128f3.png",
+   "photo": "test/photo/73837128f3.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/a75245e33a.pdf",
+   "png": "test/png/a75245e33a.png",
+   "photo": "test/photo/a75245e33a.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/e383c33662.pdf",
+   "png": "test/png/e383c33662.png",
+   "photo": "test/photo/e383c33662.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "header_banner",
+  "style": "banner",
+  "text": "Please do not send cash with this form.",
+  "paper": "order"
+ }
+}

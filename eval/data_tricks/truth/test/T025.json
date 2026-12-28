@@ -1,0 +1,75 @@
+{
+ "case_id": "T025",
+ "split": "test",
+ "role": "twin",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.bill_sum",
+ "rule": "The bill total must equal the amount before tax plus the tax shown on the bill.",
+ "formula": {
+  "eq": [
+   {
+    "field": "invoice.total"
+   },
+   {
+    "add": [
+     {
+      "field": "invoice.subtotal"
+     },
+     {
+      "field": "invoice.tax_amount"
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "invoice.total",
+   "type": "money"
+  },
+  {
+   "name": "invoice.subtotal",
+   "type": "money"
+  },
+  {
+   "name": "invoice.tax_amount",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "invoice.total": 998780.5,
+  "invoice.subtotal": 951210,
+  "invoice.tax_amount": 47560.5
+ },
+ "status": {},
+ "rows": {},
+ "design": "B2",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/6eeed4e7ea.pdf",
+   "png": "test/png/6eeed4e7ea.png",
+   "photo": "test/photo/6eeed4e7ea.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/3207cb4323.pdf",
+   "png": "test/png/3207cb4323.png",
+   "photo": "test/photo/3207cb4323.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/b959f72df3.pdf",
+   "png": "test/png/b959f72df3.png",
+   "photo": "test/photo/b959f72df3.jpg"
+  }
+ ],
+ "pair": "test-042",
+ "twin": "T119"
+}

@@ -1,0 +1,61 @@
+{
+ "case_id": "T002",
+ "split": "test",
+ "kind": "application",
+ "rule_id": "application.name",
+ "rule": "The name on the training certificate must be the same person's name as on the application.",
+ "formula": {
+  "eq": [
+   {
+    "field": "cert.holder"
+   },
+   {
+    "field": "form.applicant"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "cert.holder",
+   "type": "string"
+  },
+  {
+   "name": "form.applicant",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "cert.holder": "Cyrah Quenby",
+  "form.applicant": "Ottavo Ravensmoor"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d1",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/82ad82b761.pdf",
+   "png": "test/png/82ad82b761.png",
+   "photo": "test/photo/82ad82b761.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/09ca1bec11.pdf",
+   "png": "test/png/09ca1bec11.png",
+   "photo": "test/photo/09ca1bec11.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/4974053b6b.pdf",
+   "png": "test/png/4974053b6b.png",
+   "photo": "test/photo/4974053b6b.jpg"
+  }
+ ]
+}

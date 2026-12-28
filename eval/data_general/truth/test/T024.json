@@ -1,0 +1,61 @@
+{
+ "case_id": "T024",
+ "split": "test",
+ "kind": "rental",
+ "rule_id": "rental.renew",
+ "rule": "If the automatic renewal box is ticked, the notice period must be 45 days or less.",
+ "formula": {
+  "if": [
+   {
+    "is_true": {
+     "field": "agreement.auto_renew"
+    }
+   },
+   {
+    "le": [
+     {
+      "field": "agreement.notice_days"
+     },
+     {
+      "const": 45
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "agreement.auto_renew",
+   "type": "boolean"
+  },
+  {
+   "name": "agreement.notice_days",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "agreement.auto_renew": true,
+  "agreement.notice_days": 60
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d2",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "agreement",
+   "difficulty": 3,
+   "pdf": "test/pdf/64af900e43.pdf",
+   "png": "test/png/64af900e43.png",
+   "photo": "test/photo/64af900e43.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 3,
+   "pdf": "test/pdf/6cdabbd4b1.pdf",
+   "png": "test/png/6cdabbd4b1.png",
+   "photo": "test/photo/6cdabbd4b1.jpg"
+  }
+ ]
+}

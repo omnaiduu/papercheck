@@ -1,0 +1,67 @@
+{
+ "case_id": "T081",
+ "split": "test",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.bill_date",
+ "rule": "The bill must not be dated before the delivery note.",
+ "formula": {
+  "le": [
+   {
+    "field": "delivery_note.date"
+   },
+   {
+    "field": "invoice.date"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "delivery_note.date",
+   "type": "date"
+  },
+  {
+   "name": "invoice.date",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "delivery_note.date": "2026-04-12",
+  "invoice.date": "2026-04-13"
+ },
+ "status": {},
+ "rows": {},
+ "design": "B4",
+ "tags": [],
+ "verdict": "pass",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/da7b532a9c.pdf",
+   "png": "test/png/da7b532a9c.png",
+   "photo": "test/photo/da7b532a9c.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/672f7d6add.pdf",
+   "png": "test/png/672f7d6add.png",
+   "photo": "test/photo/672f7d6add.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/40dc52dc92.pdf",
+   "png": "test/png/40dc52dc92.png",
+   "photo": "test/photo/40dc52dc92.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "table_cell",
+  "style": "table",
+  "text": "Forms must be completed in blue or black ink.",
+  "paper": "delivery_note"
+ }
+}

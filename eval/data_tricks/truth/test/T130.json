@@ -1,0 +1,77 @@
+{
+ "case_id": "T130",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "expense",
+ "rule_id": "expense.deadline",
+ "rule": "The claim must be submitted no later than 30 days after the last day of the trip.",
+ "formula": {
+  "le": [
+   {
+    "days": [
+     {
+      "field": "claim.trip_to"
+     },
+     {
+      "field": "claim.submitted"
+     }
+    ]
+   },
+   {
+    "const": 30
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "claim.trip_to",
+   "type": "date"
+  },
+  {
+   "name": "claim.submitted",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "claim.trip_to": "2026-10-27",
+  "claim.submitted": "2026-12-22"
+ },
+ "status": {},
+ "rows": {},
+ "design": "d2",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/03fa1409c0.pdf",
+   "png": "test/png/03fa1409c0.png",
+   "photo": "test/photo/03fa1409c0.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/99e97c4b4a.pdf",
+   "png": "test/png/99e97c4b4a.png",
+   "photo": "test/photo/99e97c4b4a.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/723d86c5d8.pdf",
+   "png": "test/png/723d86c5d8.png",
+   "photo": "test/photo/723d86c5d8.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "test/pdf/7d80b593ed.pdf",
+   "png": "test/png/7d80b593ed.png",
+   "photo": "test/photo/7d80b593ed.jpg"
+  }
+ ],
+ "pair": "test-041",
+ "twin": "T149"
+}

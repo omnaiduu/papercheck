@@ -1,0 +1,59 @@
+{
+ "case_id": "T120",
+ "split": "test",
+ "kind": "application",
+ "rule_id": "application.qualification",
+ "rule": "The applicant's qualification must be one of those the role requirements accept.",
+ "formula": {
+  "in": [
+   {
+    "field": "form.qualification"
+   },
+   {
+    "field": "role.accepted"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.qualification",
+   "type": "string"
+  },
+  {
+   "name": "role.accepted",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "form.qualification": "Certificate in Food Handling",
+  "role.accepted": "Diploma in Logistics, Higher Secondary, Certificate in Food Handling"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d1",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/780ba85863.pdf",
+   "png": "test/png/780ba85863.png",
+   "photo": "test/photo/780ba85863.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/526792d4ba.pdf",
+   "png": "test/png/526792d4ba.png",
+   "photo": "test/photo/526792d4ba.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/ffa646c0ee.pdf",
+   "png": "test/png/ffa646c0ee.png",
+   "photo": "test/photo/ffa646c0ee.jpg"
+  }
+ ]
+}

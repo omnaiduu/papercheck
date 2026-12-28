@@ -1,0 +1,62 @@
+{
+ "case_id": "T056",
+ "split": "test",
+ "kind": "application",
+ "rule_id": "application.pay",
+ "rule": "The pay the applicant expects must not be more than 5% above the maximum pay in the role requirements.",
+ "formula": {
+  "le": [
+   {
+    "field": "form.expected_pay"
+   },
+   {
+    "field": "role.max_pay"
+   }
+  ],
+  "allow": {
+   "pct": 5
+  }
+ },
+ "fields": [
+  {
+   "name": "form.expected_pay",
+   "type": "money"
+  },
+  {
+   "name": "role.max_pay",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "form.expected_pay": 55000,
+  "role.max_pay": 44000
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d2",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/d6e44cf2ac.pdf",
+   "png": "test/png/d6e44cf2ac.png",
+   "photo": "test/photo/d6e44cf2ac.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/44d2b37887.pdf",
+   "png": "test/png/44d2b37887.png",
+   "photo": "test/photo/44d2b37887.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/635e2fbd98.pdf",
+   "png": "test/png/635e2fbd98.png",
+   "photo": "test/photo/635e2fbd98.jpg"
+  }
+ ]
+}

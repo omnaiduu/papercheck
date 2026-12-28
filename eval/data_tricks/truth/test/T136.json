@@ -1,0 +1,67 @@
+{
+ "case_id": "T136",
+ "split": "test",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.po_ref",
+ "rule": "The bill must quote the same order number as the one on the order.",
+ "formula": {
+  "eq": [
+   {
+    "field": "invoice.po_ref"
+   },
+   {
+    "field": "order.po_number"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "invoice.po_ref",
+   "type": "string"
+  },
+  {
+   "name": "order.po_number",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "invoice.po_ref": "FDC/PO/04399",
+  "order.po_number": "FDC/PO/04393"
+ },
+ "status": {},
+ "rows": {},
+ "design": "B3",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/5620c5ade3.pdf",
+   "png": "test/png/5620c5ade3.png",
+   "photo": "test/photo/5620c5ade3.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/1cfb85b485.pdf",
+   "png": "test/png/1cfb85b485.png",
+   "photo": "test/photo/1cfb85b485.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/ff3bc8a736.pdf",
+   "png": "test/png/ff3bc8a736.png",
+   "photo": "test/photo/ff3bc8a736.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "faint_line",
+  "style": "faint",
+  "text": "Please pay by 10 May 2026 to avoid late charges.",
+  "paper": "delivery_note"
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "case_id": "P016",
+ "split": "practice",
+ "role": "twin",
+ "base": "general",
+ "kind": "leave",
+ "rule_id": "leave.note",
+ "rule": "If the leave is Sick leave for more days than the policy allows without a medical note, a medical note for the employee must be attached and signed by the doctor.",
+ "formula": {
+  "if": [
+   {
+    "and": [
+     {
+      "eq": [
+       {
+        "field": "form.leave_type"
+       },
+       {
+        "const": "Sick"
+       }
+      ]
+     },
+     {
+      "gt": [
+       {
+        "field": "form.days"
+       },
+       {
+        "field": "policy.note_after_days"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "and": [
+     {
+      "present": {
+       "field": "note.patient"
+      }
+     },
+     {
+      "is_true": {
+       "field": "note.doctor_signed"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.leave_type",
+   "type": "choice"
+  },
+  {
+   "name": "form.days",
+   "type": "integer"
+  },
+  {
+   "name": "policy.note_after_days",
+   "type": "integer"
+  },
+  {
+   "name": "note.patient",
+   "type": "string"
+  },
+  {
+   "name": "note.doctor_signed",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "form.leave_type": "Sick",
+  "form.days": 6,
+  "policy.note_after_days": 3,
+  "note.patient": null,
+  "note.doctor_signed": null
+ },
+ "status": {
+  "note.patient": "blank",
+  "note.doctor_signed": "blank"
+ },
+ "rows": {},
+ "design": "d4",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "practice/pdf/bcc3e7f10a.pdf",
+   "png": "practice/png/bcc3e7f10a.png",
+   "photo": "practice/photo/bcc3e7f10a.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "practice/pdf/f3910711ba.pdf",
+   "png": "practice/png/f3910711ba.png",
+   "photo": "practice/photo/f3910711ba.jpg"
+  }
+ ],
+ "pair": "practice-000",
+ "twin": "P003"
+}

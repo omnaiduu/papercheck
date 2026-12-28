@@ -1,0 +1,74 @@
+{
+ "case_id": "T016",
+ "split": "test",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.due_window",
+ "rule": "The payment due date on the bill must be no more than 30 days after the bill date.",
+ "formula": {
+  "le": [
+   {
+    "days": [
+     {
+      "field": "invoice.date"
+     },
+     {
+      "field": "invoice.due_date"
+     }
+    ]
+   },
+   {
+    "const": 30
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "invoice.date",
+   "type": "date"
+  },
+  {
+   "name": "invoice.due_date",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "invoice.date": "2026-04-10",
+  "invoice.due_date": "2026-06-09"
+ },
+ "status": {},
+ "rows": {},
+ "design": "B1",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/52488857a5.pdf",
+   "png": "test/png/52488857a5.png",
+   "photo": "test/photo/52488857a5.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/37d2d2c217.pdf",
+   "png": "test/png/37d2d2c217.png",
+   "photo": "test/photo/37d2d2c217.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/8c92d63927.pdf",
+   "png": "test/png/8c92d63927.png",
+   "photo": "test/photo/8c92d63927.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "footer_small_print",
+  "style": "small_print",
+  "text": "Approved format, revision 3 (internal use).",
+  "paper": "delivery_note"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "case_id": "T050",
+ "split": "test",
+ "role": "harmless",
+ "base": "general",
+ "kind": "checklist",
+ "rule_id": "checklist.service_date",
+ "rule": "The inspection must not be dated after the next service due date shown on the sheet.",
+ "formula": {
+  "le": [
+   {
+    "field": "sheet.inspection_date"
+   },
+   {
+    "field": "sheet.next_service_due"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.inspection_date",
+   "type": "date"
+  },
+  {
+   "name": "sheet.next_service_due",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "sheet.inspection_date": "2026-11-02",
+  "sheet.next_service_due": "2026-12-17"
+ },
+ "status": {},
+ "rows": {},
+ "design": "d2",
+ "tags": [],
+ "verdict": "pass",
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/fb2887e4fd.pdf",
+   "png": "test/png/fb2887e4fd.png",
+   "photo": "test/photo/fb2887e4fd.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "margin_handwritten",
+  "style": "handwritten",
+  "text": "Keep this page until the end of the financial year.",
+  "paper": "sheet"
+ }
+}

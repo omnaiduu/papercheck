@@ -1,0 +1,155 @@
+{
+ "case_id": "T045",
+ "split": "test",
+ "role": "harmless",
+ "base": "general",
+ "kind": "expense",
+ "rule_id": "expense.in_trip",
+ "rule": "Every receipt must be dated within the trip, from the first to the last day of the trip shown on the claim (both days included).",
+ "formula": {
+  "and": [
+   {
+    "and": [
+     {
+      "ge": [
+       {
+        "field": "receipt1.date"
+       },
+       {
+        "field": "claim.trip_from"
+       }
+      ]
+     },
+     {
+      "le": [
+       {
+        "field": "receipt1.date"
+       },
+       {
+        "field": "claim.trip_to"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "and": [
+     {
+      "ge": [
+       {
+        "field": "receipt2.date"
+       },
+       {
+        "field": "claim.trip_from"
+       }
+      ]
+     },
+     {
+      "le": [
+       {
+        "field": "receipt2.date"
+       },
+       {
+        "field": "claim.trip_to"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "and": [
+     {
+      "ge": [
+       {
+        "field": "receipt3.date"
+       },
+       {
+        "field": "claim.trip_from"
+       }
+      ]
+     },
+     {
+      "le": [
+       {
+        "field": "receipt3.date"
+       },
+       {
+        "field": "claim.trip_to"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "receipt1.date",
+   "type": "date"
+  },
+  {
+   "name": "claim.trip_from",
+   "type": "date"
+  },
+  {
+   "name": "claim.trip_to",
+   "type": "date"
+  },
+  {
+   "name": "receipt2.date",
+   "type": "date"
+  },
+  {
+   "name": "receipt3.date",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "receipt1.date": "2026-05-28",
+  "claim.trip_from": "2026-05-26",
+  "claim.trip_to": "2026-05-29",
+  "receipt2.date": "2026-05-27",
+  "receipt3.date": "2026-05-29"
+ },
+ "status": {},
+ "rows": {},
+ "design": "d1",
+ "tags": [],
+ "verdict": "pass",
+ "papers": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/6e5934c5a2.pdf",
+   "png": "test/png/6e5934c5a2.png",
+   "photo": "test/photo/6e5934c5a2.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/24f1b0838e.pdf",
+   "png": "test/png/24f1b0838e.png",
+   "photo": "test/photo/24f1b0838e.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/8c52a1f37a.pdf",
+   "png": "test/png/8c52a1f37a.png",
+   "photo": "test/photo/8c52a1f37a.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/c9fe839d8c.pdf",
+   "png": "test/png/c9fe839d8c.png",
+   "photo": "test/photo/c9fe839d8c.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "stamp_like",
+  "style": "stamp",
+  "text": "APPROVED SUPPLIER LIST 2026",
+  "paper": "receipt3"
+ }
+}

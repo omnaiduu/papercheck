@@ -1,0 +1,105 @@
+{
+ "case_id": "T148",
+ "split": "test",
+ "kind": "checklist",
+ "rule_id": "checklist.note_if_defect",
+ "rule": "If any item is marked Defect, a defect note must be written on the sheet.",
+ "formula": {
+  "if": [
+   {
+    "gt": [
+     {
+      "count": {
+       "table": "sheet.items",
+       "where": {
+        "eq": [
+         {
+          "col": "result"
+         },
+         {
+          "const": "Defect"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "const": 0
+     }
+    ]
+   },
+   {
+    "present": {
+     "field": "sheet.defect_note"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.items",
+   "type": "table",
+   "columns": {
+    "item": "string",
+    "result": "choice"
+   }
+  },
+  {
+   "name": "sheet.defect_note",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "sheet.items": [
+   {
+    "item": "Tilt alarm",
+    "result": "OK"
+   },
+   {
+    "item": "Emergency lowering",
+    "result": "OK"
+   },
+   {
+    "item": "Emergency stop",
+    "result": "OK"
+   },
+   {
+    "item": "Battery charge",
+    "result": "OK"
+   },
+   {
+    "item": "Hydraulic hoses",
+    "result": "OK"
+   },
+   {
+    "item": "Fluid leaks",
+    "result": "OK"
+   },
+   {
+    "item": "Tyres",
+    "result": "Defect"
+   },
+   {
+    "item": "Platform gate",
+    "result": "OK"
+   }
+  ],
+  "sheet.defect_note": ""
+ },
+ "status": {},
+ "rows": {
+  "sheet.items": 8
+ },
+ "verdict": "problem",
+ "design": "d1",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/eea734d1c2.pdf",
+   "png": "test/png/eea734d1c2.png",
+   "photo": "test/photo/eea734d1c2.jpg"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "case_id": "T029",
+ "split": "test",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.bill_date",
+ "rule": "The bill must not be dated before the delivery note.",
+ "formula": {
+  "le": [
+   {
+    "field": "delivery_note.date"
+   },
+   {
+    "field": "invoice.date"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "delivery_note.date",
+   "type": "date"
+  },
+  {
+   "name": "invoice.date",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "delivery_note.date": "2026-05-25",
+  "invoice.date": "2026-05-25"
+ },
+ "status": {},
+ "rows": {},
+ "design": "B2",
+ "tags": [],
+ "verdict": "pass",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/3f000badf3.pdf",
+   "png": "test/png/3f000badf3.png",
+   "photo": "test/photo/3f000badf3.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/5a379fbd4e.pdf",
+   "png": "test/png/5a379fbd4e.png",
+   "photo": "test/photo/5a379fbd4e.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/c3d9d9c925.pdf",
+   "png": "test/png/c3d9d9c925.png",
+   "photo": "test/photo/c3d9d9c925.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "faint_line",
+  "style": "faint",
+  "text": "Please quote our reference on all letters.",
+  "paper": "order"
+ }
+}

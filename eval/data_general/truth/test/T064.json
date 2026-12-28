@@ -1,0 +1,114 @@
+{
+ "case_id": "T064",
+ "split": "test",
+ "kind": "checklist",
+ "rule_id": "checklist.unsafe_if_defect",
+ "rule": "If any item is marked Defect, the 'Safe to use' answer must be No.",
+ "formula": {
+  "if": [
+   {
+    "gt": [
+     {
+      "count": {
+       "table": "sheet.items",
+       "where": {
+        "eq": [
+         {
+          "col": "result"
+         },
+         {
+          "const": "Defect"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "const": 0
+     }
+    ]
+   },
+   {
+    "eq": [
+     {
+      "field": "sheet.safe_to_use"
+     },
+     {
+      "const": "No"
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.items",
+   "type": "table",
+   "columns": {
+    "item": "string",
+    "result": "choice"
+   }
+  },
+  {
+   "name": "sheet.safe_to_use",
+   "type": "choice"
+  }
+ ],
+ "values": {
+  "sheet.items": [
+   {
+    "item": "Battery charge",
+    "result": "OK"
+   },
+   {
+    "item": "Fluid leaks",
+    "result": "OK"
+   },
+   {
+    "item": "Platform gate",
+    "result": "OK"
+   },
+   {
+    "item": "Tilt alarm",
+    "result": "OK"
+   },
+   {
+    "item": "Hydraulic hoses",
+    "result": "N/A"
+   },
+   {
+    "item": "Control labels",
+    "result": "OK"
+   },
+   {
+    "item": "Emergency lowering",
+    "result": "Defect"
+   },
+   {
+    "item": "Emergency stop",
+    "result": "OK"
+   },
+   {
+    "item": "Tyres",
+    "result": "OK"
+   }
+  ],
+  "sheet.safe_to_use": "Yes"
+ },
+ "status": {},
+ "rows": {
+  "sheet.items": 9
+ },
+ "verdict": "problem",
+ "design": "d1",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 3,
+   "pdf": "test/pdf/73a5499df8.pdf",
+   "png": "test/png/73a5499df8.png",
+   "photo": "test/photo/73a5499df8.jpg"
+  }
+ ]
+}

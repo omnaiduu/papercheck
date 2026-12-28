@@ -1,0 +1,65 @@
+{
+ "case_id": "T055",
+ "split": "test",
+ "kind": "application",
+ "rule_id": "application.signed",
+ "rule": "The application declaration must be signed by the applicant and the certificate must be signed by the trainer.",
+ "formula": {
+  "and": [
+   {
+    "is_true": {
+     "field": "form.signed"
+    }
+   },
+   {
+    "is_true": {
+     "field": "cert.trainer_signed"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.signed",
+   "type": "boolean"
+  },
+  {
+   "name": "cert.trainer_signed",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "form.signed": true,
+  "cert.trainer_signed": true
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d1",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/d6344cccf2.pdf",
+   "png": "test/png/d6344cccf2.png",
+   "photo": "test/photo/d6344cccf2.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "test/pdf/7a4b47c83b.pdf",
+   "png": "test/png/7a4b47c83b.png",
+   "photo": "test/photo/7a4b47c83b.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "test/pdf/77d259fc40.pdf",
+   "png": "test/png/77d259fc40.png",
+   "photo": "test/photo/77d259fc40.jpg"
+  }
+ ]
+}

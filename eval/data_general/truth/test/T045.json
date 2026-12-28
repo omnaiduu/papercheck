@@ -1,0 +1,78 @@
+{
+ "case_id": "T045",
+ "split": "test",
+ "kind": "expense",
+ "rule_id": "expense.approval",
+ "rule": "If the total claimed is more than 10,000, the approver must have signed the claim.",
+ "formula": {
+  "if": [
+   {
+    "gt": [
+     {
+      "field": "claim.total"
+     },
+     {
+      "const": 10000
+     }
+    ]
+   },
+   {
+    "is_true": {
+     "field": "claim.approver_signed"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "claim.total",
+   "type": "money"
+  },
+  {
+   "name": "claim.approver_signed",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "claim.total": 10000,
+  "claim.approver_signed": false
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d2",
+ "tags": [
+  "handwritten",
+  "looks_wrong_passes"
+ ],
+ "papers": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/f0b380c4e5.pdf",
+   "png": "test/png/f0b380c4e5.png",
+   "photo": "test/photo/f0b380c4e5.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/a29d56a238.pdf",
+   "png": "test/png/a29d56a238.png",
+   "photo": "test/photo/a29d56a238.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/832ec6b72e.pdf",
+   "png": "test/png/832ec6b72e.png",
+   "photo": "test/photo/832ec6b72e.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/03bc66de87.pdf",
+   "png": "test/png/03bc66de87.png",
+   "photo": "test/photo/03bc66de87.jpg"
+  }
+ ]
+}

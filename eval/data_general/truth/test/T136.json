@@ -1,0 +1,101 @@
+{
+ "case_id": "T136",
+ "split": "test",
+ "kind": "checklist",
+ "rule_id": "checklist.all_marked",
+ "rule": "Every check item on the sheet must have one of the boxes OK, Defect or N/A ticked.",
+ "formula": {
+  "eq": [
+   {
+    "count": {
+     "table": "sheet.items",
+     "where": {
+      "eq": [
+       {
+        "col": "result"
+       },
+       {
+        "const": "blank"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "const": 0
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.items",
+   "type": "table",
+   "columns": {
+    "item": "string",
+    "result": "choice"
+   }
+  }
+ ],
+ "values": {
+  "sheet.items": [
+   {
+    "item": "Earthing point",
+    "result": "OK"
+   },
+   {
+    "item": "Battery terminals",
+    "result": "OK"
+   },
+   {
+    "item": "Cables",
+    "result": "OK"
+   },
+   {
+    "item": "Exhaust guard",
+    "result": "OK"
+   },
+   {
+    "item": "Fluid leaks",
+    "result": "OK"
+   },
+   {
+    "item": "Output sockets",
+    "result": "OK"
+   },
+   {
+    "item": "Coolant level",
+    "result": "OK"
+   },
+   {
+    "item": "Fuel cap",
+    "result": "OK"
+   },
+   {
+    "item": "Oil level",
+    "result": "OK"
+   },
+   {
+    "item": "Circuit breaker",
+    "result": "OK"
+   }
+  ]
+ },
+ "status": {},
+ "rows": {
+  "sheet.items": 10
+ },
+ "verdict": "pass",
+ "design": "d3",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 3,
+   "pdf": "test/pdf/48d6fdd19d.pdf",
+   "png": "test/png/48d6fdd19d.png",
+   "photo": "test/photo/48d6fdd19d.jpg"
+  }
+ ]
+}

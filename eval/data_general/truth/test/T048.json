@@ -1,0 +1,61 @@
+{
+ "case_id": "T048",
+ "split": "test",
+ "kind": "application",
+ "rule_id": "application.name",
+ "rule": "The name on the training certificate must be the same person's name as on the application.",
+ "formula": {
+  "eq": [
+   {
+    "field": "cert.holder"
+   },
+   {
+    "field": "form.applicant"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "cert.holder",
+   "type": "string"
+  },
+  {
+   "name": "form.applicant",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "cert.holder": "Sabin Crane",
+  "form.applicant": "Xanthe Crane"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d3",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/631de4338e.pdf",
+   "png": "test/png/631de4338e.png",
+   "photo": "test/photo/631de4338e.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 3,
+   "pdf": "test/pdf/202dd23ff6.pdf",
+   "png": "test/png/202dd23ff6.png",
+   "photo": "test/photo/202dd23ff6.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 3,
+   "pdf": "test/pdf/f1a09d3b2a.pdf",
+   "png": "test/png/f1a09d3b2a.png",
+   "photo": "test/photo/f1a09d3b2a.jpg"
+  }
+ ]
+}

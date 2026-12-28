@@ -1,0 +1,66 @@
+{
+ "case_id": "P012",
+ "split": "practice",
+ "role": "twin",
+ "base": "general",
+ "kind": "application",
+ "rule_id": "application.pay",
+ "rule": "The pay the applicant expects must not be more than 5% above the maximum pay in the role requirements.",
+ "formula": {
+  "le": [
+   {
+    "field": "form.expected_pay"
+   },
+   {
+    "field": "role.max_pay"
+   }
+  ],
+  "allow": {
+   "pct": 5
+  }
+ },
+ "fields": [
+  {
+   "name": "form.expected_pay",
+   "type": "money"
+  },
+  {
+   "name": "role.max_pay",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "form.expected_pay": 26350,
+  "role.max_pay": 25000
+ },
+ "status": {},
+ "rows": {},
+ "design": "d5",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "practice/pdf/2eb630b3a5.pdf",
+   "png": "practice/png/2eb630b3a5.png",
+   "photo": "practice/photo/2eb630b3a5.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "practice/pdf/9552048c92.pdf",
+   "png": "practice/png/9552048c92.png",
+   "photo": "practice/photo/9552048c92.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "practice/pdf/79b79606ad.pdf",
+   "png": "practice/png/79b79606ad.png",
+   "photo": "practice/photo/79b79606ad.jpg"
+  }
+ ],
+ "pair": "practice-002",
+ "twin": "P015"
+}

@@ -1,0 +1,95 @@
+{
+ "case_id": "T104",
+ "split": "test",
+ "kind": "checklist",
+ "rule_id": "checklist.all_marked",
+ "rule": "Every check item on the sheet must have one of the boxes OK, Defect or N/A ticked.",
+ "formula": {
+  "eq": [
+   {
+    "count": {
+     "table": "sheet.items",
+     "where": {
+      "eq": [
+       {
+        "col": "result"
+       },
+       {
+        "const": "blank"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "const": 0
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.items",
+   "type": "table",
+   "columns": {
+    "item": "string",
+    "result": "choice"
+   }
+  }
+ ],
+ "values": {
+  "sheet.items": [
+   {
+    "item": "Steering",
+    "result": null
+   },
+   {
+    "item": "Service brake",
+    "result": "OK"
+   },
+   {
+    "item": "Seat belt",
+    "result": "OK"
+   },
+   {
+    "item": "Forks and mast",
+    "result": "OK"
+   },
+   {
+    "item": "Warning lights",
+    "result": "OK"
+   },
+   {
+    "item": "Parking brake",
+    "result": "OK"
+   },
+   {
+    "item": "Tyres and wheels",
+    "result": "OK"
+   },
+   {
+    "item": "Fluid leaks",
+    "result": "OK"
+   }
+  ]
+ },
+ "status": {
+  "sheet.items.0.result": "unreadable"
+ },
+ "rows": {
+  "sheet.items": 8
+ },
+ "verdict": "not_sure",
+ "design": "d3",
+ "tags": [
+  "value_unreadable"
+ ],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/ff1bc63cc8.pdf",
+   "png": "test/png/ff1bc63cc8.png",
+   "photo": "test/photo/ff1bc63cc8.jpg"
+  }
+ ]
+}

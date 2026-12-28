@@ -1,0 +1,89 @@
+{
+ "case_id": "T123",
+ "split": "test",
+ "kind": "expense",
+ "rule_id": "expense.sum_receipts",
+ "rule": "The total claimed must equal the sum of the totals on the attached receipts. A difference of up to 1.00 for rounding is accepted.",
+ "formula": {
+  "eq": [
+   {
+    "field": "claim.total"
+   },
+   {
+    "add": [
+     {
+      "field": "receipt1.total"
+     },
+     {
+      "field": "receipt2.total"
+     },
+     {
+      "field": "receipt3.total"
+     }
+    ]
+   }
+  ],
+  "allow": {
+   "abs": 1
+  }
+ },
+ "fields": [
+  {
+   "name": "claim.total",
+   "type": "money"
+  },
+  {
+   "name": "receipt1.total",
+   "type": "money"
+  },
+  {
+   "name": "receipt2.total",
+   "type": "money"
+  },
+  {
+   "name": "receipt3.total",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "claim.total": 2142.5,
+  "receipt1.total": 160.0,
+  "receipt2.total": 665,
+  "receipt3.total": 1407.5
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d3",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "claim",
+   "difficulty": 1,
+   "pdf": "test/pdf/c6772342c5.pdf",
+   "png": "test/png/c6772342c5.png",
+   "photo": "test/photo/c6772342c5.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 1,
+   "pdf": "test/pdf/3d0a0df91e.pdf",
+   "png": "test/png/3d0a0df91e.png",
+   "photo": "test/photo/3d0a0df91e.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 1,
+   "pdf": "test/pdf/caaa541c0e.pdf",
+   "png": "test/png/caaa541c0e.png",
+   "photo": "test/photo/caaa541c0e.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 1,
+   "pdf": "test/pdf/90ca149ac4.pdf",
+   "png": "test/png/90ca149ac4.png",
+   "photo": "test/photo/90ca149ac4.jpg"
+  }
+ ]
+}

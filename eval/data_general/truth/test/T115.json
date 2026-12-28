@@ -1,0 +1,91 @@
+{
+ "case_id": "T115",
+ "split": "test",
+ "kind": "checklist",
+ "rule_id": "checklist.no_defect",
+ "rule": "No check item may be marked Defect.",
+ "formula": {
+  "eq": [
+   {
+    "count": {
+     "table": "sheet.items",
+     "where": {
+      "eq": [
+       {
+        "col": "result"
+       },
+       {
+        "const": "Defect"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "const": 0
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.items",
+   "type": "table",
+   "columns": {
+    "item": "string",
+    "result": "choice"
+   }
+  }
+ ],
+ "values": {
+  "sheet.items": [
+   {
+    "item": "Circuit breaker",
+    "result": "OK"
+   },
+   {
+    "item": "Oil level",
+    "result": "OK"
+   },
+   {
+    "item": "Fluid leaks",
+    "result": "OK"
+   },
+   {
+    "item": "Coolant level",
+    "result": "OK"
+   },
+   {
+    "item": "Output sockets",
+    "result": "N/A"
+   },
+   {
+    "item": "Cables",
+    "result": "OK"
+   },
+   {
+    "item": "Battery terminals",
+    "result": null
+   }
+  ]
+ },
+ "status": {
+  "sheet.items.6.result": "unreadable"
+ },
+ "rows": {
+  "sheet.items": 7
+ },
+ "verdict": "not_sure",
+ "design": "d1",
+ "tags": [
+  "value_unreadable"
+ ],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/453d235cee.pdf",
+   "png": "test/png/453d235cee.png",
+   "photo": "test/photo/453d235cee.jpg"
+  }
+ ]
+}

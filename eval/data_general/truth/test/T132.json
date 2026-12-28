@@ -1,0 +1,83 @@
+{
+ "case_id": "T132",
+ "split": "test",
+ "kind": "leave",
+ "rule_id": "leave.note_dates",
+ "rule": "The medical note must cover the whole leave: it must start on or before the first day of leave and end on or after the last day.",
+ "formula": {
+  "and": [
+   {
+    "le": [
+     {
+      "field": "note.from"
+     },
+     {
+      "field": "form.from"
+     }
+    ]
+   },
+   {
+    "ge": [
+     {
+      "field": "note.to"
+     },
+     {
+      "field": "form.to"
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "note.from",
+   "type": "date"
+  },
+  {
+   "name": "form.from",
+   "type": "date"
+  },
+  {
+   "name": "note.to",
+   "type": "date"
+  },
+  {
+   "name": "form.to",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "note.from": "2026-05-12",
+  "form.from": "2026-05-12",
+  "note.to": "2026-05-14",
+  "form.to": "2026-05-15"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d2",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/03930f6e59.pdf",
+   "png": "test/png/03930f6e59.png",
+   "photo": "test/photo/03930f6e59.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/ca157b460f.pdf",
+   "png": "test/png/ca157b460f.png",
+   "photo": "test/photo/ca157b460f.jpg"
+  },
+  {
+   "paper": "note",
+   "difficulty": 1,
+   "pdf": "test/pdf/d7a7ae0517.pdf",
+   "png": "test/png/d7a7ae0517.png",
+   "photo": "test/photo/d7a7ae0517.jpg"
+  }
+ ]
+}

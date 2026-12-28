@@ -1,0 +1,59 @@
+{
+ "case_id": "T113",
+ "split": "test",
+ "kind": "application",
+ "rule_id": "application.qualification",
+ "rule": "The applicant's qualification must be one of those the role requirements accept.",
+ "formula": {
+  "in": [
+   {
+    "field": "form.qualification"
+   },
+   {
+    "field": "role.accepted"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.qualification",
+   "type": "string"
+  },
+  {
+   "name": "role.accepted",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "form.qualification": "Higher Secondary",
+  "role.accepted": "Bachelor of Commerce, Diploma in Logistics, Diploma in Mechanical Trades"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d2",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/0be036b6eb.pdf",
+   "png": "test/png/0be036b6eb.png",
+   "photo": "test/photo/0be036b6eb.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/cef7b45cc6.pdf",
+   "png": "test/png/cef7b45cc6.png",
+   "photo": "test/photo/cef7b45cc6.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/1b274479eb.pdf",
+   "png": "test/png/1b274479eb.png",
+   "photo": "test/photo/1b274479eb.jpg"
+  }
+ ]
+}

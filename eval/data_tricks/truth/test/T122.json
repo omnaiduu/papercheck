@@ -1,0 +1,63 @@
+{
+ "case_id": "T122",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "application",
+ "rule_id": "application.experience",
+ "rule": "The applicant's years of experience must be at least the minimum in the role requirements.",
+ "formula": {
+  "ge": [
+   {
+    "field": "form.years_experience"
+   },
+   {
+    "field": "role.min_years"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.years_experience",
+   "type": "integer"
+  },
+  {
+   "name": "role.min_years",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "form.years_experience": 1,
+  "role.min_years": 5
+ },
+ "status": {},
+ "rows": {},
+ "design": "d3",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/1f26a45a27.pdf",
+   "png": "test/png/1f26a45a27.png",
+   "photo": "test/photo/1f26a45a27.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/d02d99d8ba.pdf",
+   "png": "test/png/d02d99d8ba.png",
+   "photo": "test/photo/d02d99d8ba.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/58e2bb7123.pdf",
+   "png": "test/png/58e2bb7123.png",
+   "photo": "test/photo/58e2bb7123.jpg"
+  }
+ ],
+ "pair": "test-054",
+ "twin": "T117"
+}

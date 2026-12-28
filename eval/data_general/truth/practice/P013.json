@@ -1,0 +1,78 @@
+{
+ "case_id": "P013",
+ "split": "practice",
+ "kind": "insurance",
+ "rule_id": "insurance.in_cover",
+ "rule": "The incident must have happened while the cover was in force (from the cover start date to the cover end date, both included).",
+ "formula": {
+  "and": [
+   {
+    "ge": [
+     {
+      "field": "form.incident_date"
+     },
+     {
+      "field": "schedule.cover_from"
+     }
+    ]
+   },
+   {
+    "le": [
+     {
+      "field": "form.incident_date"
+     },
+     {
+      "field": "schedule.cover_to"
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.incident_date",
+   "type": "date"
+  },
+  {
+   "name": "schedule.cover_from",
+   "type": "date"
+  },
+  {
+   "name": "schedule.cover_to",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "form.incident_date": "2026-04-23",
+  "schedule.cover_from": "2025-04-10",
+  "schedule.cover_to": "2026-04-09"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d5",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "practice/pdf/8bd045a1ff.pdf",
+   "png": "practice/png/8bd045a1ff.png",
+   "photo": "practice/photo/8bd045a1ff.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "practice/pdf/b9de37f68c.pdf",
+   "png": "practice/png/b9de37f68c.png",
+   "photo": "practice/photo/b9de37f68c.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "practice/pdf/4bd31e7272.pdf",
+   "png": "practice/png/4bd31e7272.png",
+   "photo": "practice/photo/4bd31e7272.jpg"
+  }
+ ]
+}

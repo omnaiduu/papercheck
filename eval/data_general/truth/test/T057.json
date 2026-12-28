@@ -1,0 +1,54 @@
+{
+ "case_id": "T057",
+ "split": "test",
+ "kind": "leave",
+ "rule_id": "leave.balance",
+ "rule": "The number of leave days asked for must not be more than the leave balance shown on the form.",
+ "formula": {
+  "le": [
+   {
+    "field": "form.days"
+   },
+   {
+    "field": "form.balance"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.days",
+   "type": "integer"
+  },
+  {
+   "name": "form.balance",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "form.days": 6,
+  "form.balance": 5
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d2",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/609c014129.pdf",
+   "png": "test/png/609c014129.png",
+   "photo": "test/photo/609c014129.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/66f2d764b9.pdf",
+   "png": "test/png/66f2d764b9.png",
+   "photo": "test/photo/66f2d764b9.jpg"
+  }
+ ]
+}

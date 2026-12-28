@@ -9,3 +9,9 @@ eval/data_judge/build/
 eval/data_judge/downloads/
 eval/data_judge/set_*/png/
 eval/data_judge/set_*/photo/
+eval/data_general/build/
+eval/data_general/*/png/
+eval/data_general/*/photo/
+eval/data_tricks/build/
+eval/data_tricks/*/png/
+eval/data_tricks/*/photo/

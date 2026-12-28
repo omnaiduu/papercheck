@@ -1,0 +1,97 @@
+{
+ "case_id": "T053",
+ "split": "test",
+ "kind": "checklist",
+ "rule_id": "checklist.no_defect",
+ "rule": "No check item may be marked Defect.",
+ "formula": {
+  "eq": [
+   {
+    "count": {
+     "table": "sheet.items",
+     "where": {
+      "eq": [
+       {
+        "col": "result"
+       },
+       {
+        "const": "Defect"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "const": 0
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.items",
+   "type": "table",
+   "columns": {
+    "item": "string",
+    "result": "choice"
+   }
+  }
+ ],
+ "values": {
+  "sheet.items": [
+   {
+    "item": "Platform gate",
+    "result": "OK"
+   },
+   {
+    "item": "Fluid leaks",
+    "result": "OK"
+   },
+   {
+    "item": "Tilt alarm",
+    "result": "OK"
+   },
+   {
+    "item": "Tyres",
+    "result": "OK"
+   },
+   {
+    "item": "Hydraulic hoses",
+    "result": "OK"
+   },
+   {
+    "item": "Control labels",
+    "result": "N/A"
+   },
+   {
+    "item": "Battery charge",
+    "result": "OK"
+   },
+   {
+    "item": "Emergency stop",
+    "result": "Defect"
+   },
+   {
+    "item": "Emergency lowering",
+    "result": "OK"
+   }
+  ]
+ },
+ "status": {},
+ "rows": {
+  "sheet.items": 9
+ },
+ "verdict": "problem",
+ "design": "d1",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/e45ed5e4b4.pdf",
+   "png": "test/png/e45ed5e4b4.png",
+   "photo": "test/photo/e45ed5e4b4.jpg"
+  }
+ ]
+}

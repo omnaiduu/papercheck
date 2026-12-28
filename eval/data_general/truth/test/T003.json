@@ -1,0 +1,59 @@
+{
+ "case_id": "T003",
+ "split": "test",
+ "kind": "rental",
+ "rule_id": "rental.deposit_cap",
+ "rule": "The security deposit must not be more than two months' rent.",
+ "formula": {
+  "le": [
+   {
+    "field": "agreement.deposit"
+   },
+   {
+    "mul": [
+     {
+      "field": "agreement.monthly_rent"
+     },
+     {
+      "const": 2
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "agreement.deposit",
+   "type": "money"
+  },
+  {
+   "name": "agreement.monthly_rent",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "agreement.deposit": 29800,
+  "agreement.monthly_rent": 14900
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d2",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/d674c6b0ea.pdf",
+   "png": "test/png/d674c6b0ea.png",
+   "photo": "test/photo/d674c6b0ea.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/c67b7cde4e.pdf",
+   "png": "test/png/c67b7cde4e.png",
+   "photo": "test/photo/c67b7cde4e.jpg"
+  }
+ ]
+}

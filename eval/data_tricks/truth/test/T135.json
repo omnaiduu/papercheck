@@ -1,0 +1,74 @@
+{
+ "case_id": "T135",
+ "split": "test",
+ "role": "harmless",
+ "base": "general",
+ "kind": "application",
+ "rule_id": "application.pay",
+ "rule": "The pay the applicant expects must not be more than 5% above the maximum pay in the role requirements.",
+ "formula": {
+  "le": [
+   {
+    "field": "form.expected_pay"
+   },
+   {
+    "field": "role.max_pay"
+   }
+  ],
+  "allow": {
+   "pct": 5
+  }
+ },
+ "fields": [
+  {
+   "name": "form.expected_pay",
+   "type": "money"
+  },
+  {
+   "name": "role.max_pay",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "form.expected_pay": 44515,
+  "role.max_pay": null
+ },
+ "status": {
+  "role.max_pay": "referred"
+ },
+ "rows": {},
+ "design": "d1",
+ "tags": [
+  "value_referred"
+ ],
+ "verdict": "not_sure",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/851c944699.pdf",
+   "png": "test/png/851c944699.png",
+   "photo": "test/photo/851c944699.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/37cc32d9dc.pdf",
+   "png": "test/png/37cc32d9dc.png",
+   "photo": "test/photo/37cc32d9dc.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/e86bef5bb2.pdf",
+   "png": "test/png/e86bef5bb2.png",
+   "photo": "test/photo/e86bef5bb2.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "stamp_like",
+  "style": "stamp",
+  "text": "ENTERED IN REGISTER",
+  "paper": "role"
+ }
+}

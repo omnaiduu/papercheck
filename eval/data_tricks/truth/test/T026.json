@@ -1,0 +1,81 @@
+{
+ "case_id": "T026",
+ "split": "test",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.bill_sum",
+ "rule": "The bill total must equal the amount before tax plus the tax shown on the bill.",
+ "formula": {
+  "eq": [
+   {
+    "field": "invoice.total"
+   },
+   {
+    "add": [
+     {
+      "field": "invoice.subtotal"
+     },
+     {
+      "field": "invoice.tax_amount"
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "invoice.total",
+   "type": "money"
+  },
+  {
+   "name": "invoice.subtotal",
+   "type": "money"
+  },
+  {
+   "name": "invoice.tax_amount",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "invoice.total": null,
+  "invoice.subtotal": 1553,
+  "invoice.tax_amount": 186.36
+ },
+ "status": {
+  "invoice.total": "unreadable"
+ },
+ "rows": {},
+ "design": "B4",
+ "tags": [],
+ "verdict": "not_sure",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 1,
+   "pdf": "test/pdf/abf96a06fb.pdf",
+   "png": "test/png/abf96a06fb.png",
+   "photo": "test/photo/abf96a06fb.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 1,
+   "pdf": "test/pdf/03f5a9786f.pdf",
+   "png": "test/png/03f5a9786f.png",
+   "photo": "test/photo/03f5a9786f.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 1,
+   "pdf": "test/pdf/99727f6b97.pdf",
+   "png": "test/png/99727f6b97.png",
+   "photo": "test/photo/99727f6b97.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "body_paragraph",
+  "style": "normal",
+  "text": "Reviewer to initial here after filing: ______",
+  "paper": "order"
+ }
+}

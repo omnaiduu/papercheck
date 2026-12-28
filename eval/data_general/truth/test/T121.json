@@ -1,0 +1,49 @@
+{
+ "case_id": "T121",
+ "split": "test",
+ "kind": "checklist",
+ "rule_id": "checklist.both_signed",
+ "rule": "The sheet must be signed by the inspector and by the supervisor.",
+ "formula": {
+  "and": [
+   {
+    "is_true": {
+     "field": "sheet.inspector_signed"
+    }
+   },
+   {
+    "is_true": {
+     "field": "sheet.supervisor_signed"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.inspector_signed",
+   "type": "boolean"
+  },
+  {
+   "name": "sheet.supervisor_signed",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "sheet.inspector_signed": true,
+  "sheet.supervisor_signed": false
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d2",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 2,
+   "pdf": "test/pdf/8955c259a8.pdf",
+   "png": "test/png/8955c259a8.png",
+   "photo": "test/photo/8955c259a8.jpg"
+  }
+ ]
+}

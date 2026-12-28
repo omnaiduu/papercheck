@@ -1,0 +1,52 @@
+{
+ "case_id": "T018",
+ "split": "test",
+ "kind": "rental",
+ "rule_id": "rental.rent_quote",
+ "rule": "The monthly rent in the agreement must be the same as the monthly rent in the quotation.",
+ "formula": {
+  "eq": [
+   {
+    "field": "agreement.monthly_rent"
+   },
+   {
+    "field": "offer.quoted_rent"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "agreement.monthly_rent",
+   "type": "money"
+  },
+  {
+   "name": "offer.quoted_rent",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "agreement.monthly_rent": 29200,
+  "offer.quoted_rent": 29300
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d1",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/f31c8496f9.pdf",
+   "png": "test/png/f31c8496f9.png",
+   "photo": "test/photo/f31c8496f9.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/8b0ccbf24a.pdf",
+   "png": "test/png/8b0ccbf24a.png",
+   "photo": "test/photo/8b0ccbf24a.jpg"
+  }
+ ]
+}

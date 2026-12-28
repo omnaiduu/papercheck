@@ -1,0 +1,71 @@
+{
+ "case_id": "T014",
+ "split": "test",
+ "role": "harmless",
+ "base": "general",
+ "kind": "insurance",
+ "rule_id": "insurance.limit",
+ "rule": "The amount claimed must not exceed the policy's limit per claim.",
+ "formula": {
+  "le": [
+   {
+    "field": "form.amount_claimed"
+   },
+   {
+    "field": "schedule.limit"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.amount_claimed",
+   "type": "money"
+  },
+  {
+   "name": "schedule.limit",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "form.amount_claimed": 26200,
+  "schedule.limit": null
+ },
+ "status": {
+  "schedule.limit": "referred"
+ },
+ "rows": {},
+ "design": "d2",
+ "tags": [
+  "value_referred"
+ ],
+ "verdict": "not_sure",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/18cfd48c13.pdf",
+   "png": "test/png/18cfd48c13.png",
+   "photo": "test/photo/18cfd48c13.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/cdf7b394f6.pdf",
+   "png": "test/png/cdf7b394f6.png",
+   "photo": "test/photo/cdf7b394f6.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/5d6e90a23e.pdf",
+   "png": "test/png/5d6e90a23e.png",
+   "photo": "test/photo/5d6e90a23e.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "stamp_like",
+  "style": "stamp",
+  "text": "FILE COPY",
+  "paper": "form"
+ }
+}

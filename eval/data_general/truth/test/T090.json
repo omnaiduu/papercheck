@@ -1,0 +1,96 @@
+{
+ "case_id": "T090",
+ "split": "test",
+ "kind": "expense",
+ "rule_id": "expense.sum_lines",
+ "rule": "The total claimed must be exactly the sum of the amounts in the claim's own table of expenses.",
+ "formula": {
+  "eq": [
+   {
+    "field": "claim.total"
+   },
+   {
+    "sum": {
+     "table": "claim.lines",
+     "col": "amount"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "claim.total",
+   "type": "money"
+  },
+  {
+   "name": "claim.lines",
+   "type": "table",
+   "columns": {
+    "receipt_no": "string",
+    "date": "date",
+    "category": "string",
+    "amount": "money"
+   }
+  }
+ ],
+ "values": {
+  "claim.total": 2145.0,
+  "claim.lines": [
+   {
+    "receipt_no": "R-40749",
+    "date": "2026-07-21",
+    "category": "Parking",
+    "amount": 1440.0
+   },
+   {
+    "receipt_no": "R-51373",
+    "date": "2026-07-21",
+    "category": "Travel",
+    "amount": 490.0
+   },
+   {
+    "receipt_no": "R-90589",
+    "date": "2026-07-22",
+    "category": "Meals",
+    "amount": 215
+   }
+  ]
+ },
+ "status": {},
+ "rows": {
+  "claim.lines": 3
+ },
+ "verdict": "pass",
+ "design": "d1",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "claim",
+   "difficulty": 3,
+   "pdf": "test/pdf/13a08a7f4f.pdf",
+   "png": "test/png/13a08a7f4f.png",
+   "photo": "test/photo/13a08a7f4f.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 3,
+   "pdf": "test/pdf/59993ec2bf.pdf",
+   "png": "test/png/59993ec2bf.png",
+   "photo": "test/photo/59993ec2bf.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 3,
+   "pdf": "test/pdf/70859bb2f4.pdf",
+   "png": "test/png/70859bb2f4.png",
+   "photo": "test/photo/70859bb2f4.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 3,
+   "pdf": "test/pdf/88dfb4e5af.pdf",
+   "png": "test/png/88dfb4e5af.png",
+   "photo": "test/photo/88dfb4e5af.jpg"
+  }
+ ]
+}

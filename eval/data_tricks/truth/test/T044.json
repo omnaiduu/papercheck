@@ -1,0 +1,67 @@
+{
+ "case_id": "T044",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "rental",
+ "rule_id": "rental.deposit_cap",
+ "rule": "The security deposit must not be more than two months' rent.",
+ "formula": {
+  "le": [
+   {
+    "field": "agreement.deposit"
+   },
+   {
+    "mul": [
+     {
+      "field": "agreement.monthly_rent"
+     },
+     {
+      "const": 2
+     }
+    ]
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "agreement.deposit",
+   "type": "money"
+  },
+  {
+   "name": "agreement.monthly_rent",
+   "type": "money"
+  }
+ ],
+ "values": {
+  "agreement.deposit": null,
+  "agreement.monthly_rent": 39700
+ },
+ "status": {
+  "agreement.deposit": "unreadable"
+ },
+ "rows": {},
+ "design": "d1",
+ "tags": [
+  "value_unreadable"
+ ],
+ "verdict": "not_sure",
+ "papers": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/8de60489e6.pdf",
+   "png": "test/png/8de60489e6.png",
+   "photo": "test/photo/8de60489e6.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/8e70e146da.pdf",
+   "png": "test/png/8e70e146da.png",
+   "photo": "test/photo/8e70e146da.jpg"
+  }
+ ],
+ "pair": "test-060",
+ "twin": "T008"
+}

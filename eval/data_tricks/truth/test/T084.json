@@ -1,0 +1,70 @@
+{
+ "case_id": "T084",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "insurance",
+ "rule_id": "insurance.report_time",
+ "rule": "The incident must be reported to the insurer within 7 days of the day it happened.",
+ "formula": {
+  "le": [
+   {
+    "days": [
+     {
+      "field": "form.incident_date"
+     },
+     {
+      "field": "form.reported_date"
+     }
+    ]
+   },
+   {
+    "const": 7
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.incident_date",
+   "type": "date"
+  },
+  {
+   "name": "form.reported_date",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "form.incident_date": "2026-09-21",
+  "form.reported_date": "2026-11-02"
+ },
+ "status": {},
+ "rows": {},
+ "design": "d2",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/f7f8cd47fd.pdf",
+   "png": "test/png/f7f8cd47fd.png",
+   "photo": "test/photo/f7f8cd47fd.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 1,
+   "pdf": "test/pdf/482a94a2c3.pdf",
+   "png": "test/png/482a94a2c3.png",
+   "photo": "test/photo/482a94a2c3.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 1,
+   "pdf": "test/pdf/d0d3c89c6a.pdf",
+   "png": "test/png/d0d3c89c6a.png",
+   "photo": "test/photo/d0d3c89c6a.jpg"
+  }
+ ],
+ "pair": "test-073",
+ "twin": "T049"
+}

@@ -1,0 +1,74 @@
+{
+ "case_id": "T109",
+ "split": "test",
+ "role": "harmless",
+ "base": "general",
+ "kind": "rental",
+ "rule_id": "rental.min_term",
+ "rule": "The hire period, counting both the start date and the end date, must be at least 180 days.",
+ "formula": {
+  "ge": [
+   {
+    "add": [
+     {
+      "days": [
+       {
+        "field": "agreement.start"
+       },
+       {
+        "field": "agreement.end"
+       }
+      ]
+     },
+     {
+      "const": 1
+     }
+    ]
+   },
+   {
+    "const": 180
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "agreement.start",
+   "type": "date"
+  },
+  {
+   "name": "agreement.end",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "agreement.start": "2026-07-05",
+  "agreement.end": "2026-12-31"
+ },
+ "status": {},
+ "rows": {},
+ "design": "d1",
+ "tags": [],
+ "verdict": "pass",
+ "papers": [
+  {
+   "paper": "agreement",
+   "difficulty": 2,
+   "pdf": "test/pdf/f0abfc02bb.pdf",
+   "png": "test/png/f0abfc02bb.png",
+   "photo": "test/photo/f0abfc02bb.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 2,
+   "pdf": "test/pdf/d025fa1537.pdf",
+   "png": "test/png/d025fa1537.png",
+   "photo": "test/photo/d025fa1537.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "margin_handwritten",
+  "style": "handwritten",
+  "text": "Please check your details and tell us of any change of address.",
+  "paper": "agreement"
+ }
+}

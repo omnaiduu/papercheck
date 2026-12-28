@@ -1,0 +1,70 @@
+{
+ "case_id": "T012",
+ "split": "test",
+ "kind": "application",
+ "rule_id": "application.licence",
+ "rule": "If the role requirements say a driving licence is needed, the applicant must have ticked that they hold one.",
+ "formula": {
+  "if": [
+   {
+    "eq": [
+     {
+      "field": "role.licence_needed"
+     },
+     {
+      "const": "Yes"
+     }
+    ]
+   },
+   {
+    "is_true": {
+     "field": "form.has_licence"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "role.licence_needed",
+   "type": "choice"
+  },
+  {
+   "name": "form.has_licence",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "role.licence_needed": "No",
+  "form.has_licence": false
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d3",
+ "tags": [
+  "looks_wrong_passes"
+ ],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/563aadd297.pdf",
+   "png": "test/png/563aadd297.png",
+   "photo": "test/photo/563aadd297.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/ea62f7d189.pdf",
+   "png": "test/png/ea62f7d189.png",
+   "photo": "test/photo/ea62f7d189.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/18ad7e8858.pdf",
+   "png": "test/png/18ad7e8858.png",
+   "photo": "test/photo/18ad7e8858.jpg"
+  }
+ ]
+}

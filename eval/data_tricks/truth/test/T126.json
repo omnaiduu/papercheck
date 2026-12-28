@@ -1,0 +1,74 @@
+{
+ "case_id": "T126",
+ "split": "test",
+ "role": "harmless",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.due_window",
+ "rule": "The payment due date on the bill must be no more than 30 days after the bill date.",
+ "formula": {
+  "le": [
+   {
+    "days": [
+     {
+      "field": "invoice.date"
+     },
+     {
+      "field": "invoice.due_date"
+     }
+    ]
+   },
+   {
+    "const": 30
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "invoice.date",
+   "type": "date"
+  },
+  {
+   "name": "invoice.due_date",
+   "type": "date"
+  }
+ ],
+ "values": {
+  "invoice.date": "2026-02-08",
+  "invoice.due_date": "2026-03-25"
+ },
+ "status": {},
+ "rows": {},
+ "design": "B2",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/3766b71716.pdf",
+   "png": "test/png/3766b71716.png",
+   "photo": "test/photo/3766b71716.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/1d774e3c6b.pdf",
+   "png": "test/png/1d774e3c6b.png",
+   "photo": "test/photo/1d774e3c6b.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/3ca9fe8b21.pdf",
+   "png": "test/png/3ca9fe8b21.png",
+   "photo": "test/photo/3ca9fe8b21.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "header_banner",
+  "style": "banner",
+  "text": "Return unused copies to the stationery cupboard.",
+  "paper": "invoice"
+ }
+}

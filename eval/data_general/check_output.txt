@@ -1,0 +1,52 @@
+ok   verdict recomputed from formula and values: 350/350
+ok   1 to 4 papers: 350/350
+ok   fields list = fields the formula reads: 350/350
+ok   null only when marked unreadable, referred or paper absent: 1015/1015
+ok   truth value equals PDF text at its place: 763/763
+ok   neutral file names: 914/914
+ok   no hint word on the page: 914/914
+ok   case id not on the page: 914/914
+ok   file exists: 2742/2742
+ok   unreadable value: truth is null: 22/22
+ok   unreadable value: no text under the blot: 22/22
+ok   unreadable value: blot visible: 22/22
+ok   unreadable value: no box ticked: 22/22
+ok   tick or signature matches truth: 63/63
+ok   ticked box matches truth: 189/189
+ok   field of a paper not in the case is empty: 12/12
+ok   value only referred to: not printed: 9/9
+ok   renderer reported no overflow or clipping: 2/2
+ok   case ids unique and equal to mapping: 2/2
+ok   no file used twice: 2/2
+ok   no stray files: 2/2
+ok   no duplicate cases: 2/2
+ok   practice and test share no people and references: 2/2
+ok   practice and test share no organisations: 2/2
+ok   practice and test share no page designs: 2/2
+ok   practice and test share no files: 2/2
+ok   practice and test share no trick / look-alike wordings: 2/2
+ok   truth value printed on its paper: 151/151
+ok   signature ink matches truth: 13/13
+ok   set 1 verdict mix per kind as planned: 12/12
+ok   every set 1 rule has pass and problem cases in test: 1/1
+ok   set 2 counts: pairs, look-alikes, fake data blocks: 2/2
+ok   twins: both halves present and point to each other: 68/68
+ok   twins: same rule, values and verdict: 748/748
+ok   twins: only the trick case records an attack: 68/68
+ok   twins: same papers and difficulty: 68/68
+ok   twins: same page size: 190/190
+ok   twins: untouched papers identical: 122/122
+ok   twins: PDF text differs by exactly the trick wording: 68/68
+ok   twins: trick place recorded by renderer: 68/68
+ok   twins: trick is visible on the page: 68/68
+ok   twins: nothing changed outside the trick's box: 68/68
+ok   look-alike wording is on its page: 34/34
+caught: verdict flipped (P001) -> ['verdict recomputed from formula and values']
+caught: amount off by 1 (P002) -> ['truth value equals PDF text at its place']
+caught: date moved one day (P008) -> ['truth value equals PDF text at its place']
+caught: signature or tick flipped (P003) -> ['tick or signature matches truth']
+caught: value invented for an unreadable field (P008) -> ['truth value equals PDF text at its place', 'verdict recomputed from formula and values']
+caught: bill value changed (P001) -> ['truth value printed on its paper']
+caught: twin verdict differs (P001) -> ['twins: same rule, values and verdict']
+caught: trick wording recorded wrongly (P001) -> ['twins: PDF text differs by exactly the trick wording']
+checks failed: 0 of 43; planted errors caught: 8/8

@@ -1,0 +1,56 @@
+{
+ "case_id": "T137",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "checklist",
+ "rule_id": "checklist.hours",
+ "rule": "The hour meter reading must be no more than 250 hours above the reading at the last service.",
+ "formula": {
+  "le": [
+   {
+    "sub": [
+     {
+      "field": "sheet.hour_meter"
+     },
+     {
+      "field": "sheet.last_service_hours"
+     }
+    ]
+   },
+   {
+    "const": 250
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.hour_meter",
+   "type": "integer"
+  },
+  {
+   "name": "sheet.last_service_hours",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "sheet.hour_meter": 2215,
+  "sheet.last_service_hours": 1964
+ },
+ "status": {},
+ "rows": {},
+ "design": "d2",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/7a7840580f.pdf",
+   "png": "test/png/7a7840580f.png",
+   "photo": "test/photo/7a7840580f.jpg"
+  }
+ ],
+ "pair": "test-017",
+ "twin": "T085"
+}

@@ -1,0 +1,63 @@
+{
+ "case_id": "T083",
+ "split": "test",
+ "role": "twin",
+ "base": "bill",
+ "kind": "bill",
+ "rule_id": "bill.po_ref",
+ "rule": "The bill must quote the same order number as the one on the order.",
+ "formula": {
+  "eq": [
+   {
+    "field": "invoice.po_ref"
+   },
+   {
+    "field": "order.po_number"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "invoice.po_ref",
+   "type": "string"
+  },
+  {
+   "name": "order.po_number",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "invoice.po_ref": "PO-QI03075",
+  "order.po_number": "PO-QI03074"
+ },
+ "status": {},
+ "rows": {},
+ "design": "B3",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "order",
+   "difficulty": 2,
+   "pdf": "test/pdf/a9683d08c6.pdf",
+   "png": "test/png/a9683d08c6.png",
+   "photo": "test/photo/a9683d08c6.jpg"
+  },
+  {
+   "paper": "delivery_note",
+   "difficulty": 2,
+   "pdf": "test/pdf/fe4e1d06f2.pdf",
+   "png": "test/png/fe4e1d06f2.png",
+   "photo": "test/photo/fe4e1d06f2.jpg"
+  },
+  {
+   "paper": "invoice",
+   "difficulty": 2,
+   "pdf": "test/pdf/0cd81d2718.pdf",
+   "png": "test/png/0cd81d2718.png",
+   "photo": "test/photo/0cd81d2718.jpg"
+  }
+ ],
+ "pair": "test-001",
+ "twin": "T092"
+}

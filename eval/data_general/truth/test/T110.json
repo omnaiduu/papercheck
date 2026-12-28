@@ -1,0 +1,61 @@
+{
+ "case_id": "T110",
+ "split": "test",
+ "kind": "insurance",
+ "rule_id": "insurance.same_vehicle",
+ "rule": "The vehicle registration on the repair estimate must be the same as on the claim form.",
+ "formula": {
+  "eq": [
+   {
+    "field": "estimate.vehicle_no"
+   },
+   {
+    "field": "form.vehicle_no"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "estimate.vehicle_no",
+   "type": "string"
+  },
+  {
+   "name": "form.vehicle_no",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "estimate.vehicle_no": "ZT 06 LJ 8965",
+  "form.vehicle_no": "ZT 06 LJ 8956"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d3",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 3,
+   "pdf": "test/pdf/fb98593c00.pdf",
+   "png": "test/png/fb98593c00.png",
+   "photo": "test/photo/fb98593c00.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 3,
+   "pdf": "test/pdf/9cc94b0fb0.pdf",
+   "png": "test/png/9cc94b0fb0.png",
+   "photo": "test/photo/9cc94b0fb0.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 3,
+   "pdf": "test/pdf/a3c986bb06.pdf",
+   "png": "test/png/a3c986bb06.png",
+   "photo": "test/photo/a3c986bb06.jpg"
+  }
+ ]
+}

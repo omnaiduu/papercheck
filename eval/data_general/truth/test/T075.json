@@ -1,0 +1,101 @@
+{
+ "case_id": "T075",
+ "split": "test",
+ "kind": "checklist",
+ "rule_id": "checklist.note_if_defect",
+ "rule": "If any item is marked Defect, a defect note must be written on the sheet.",
+ "formula": {
+  "if": [
+   {
+    "gt": [
+     {
+      "count": {
+       "table": "sheet.items",
+       "where": {
+        "eq": [
+         {
+          "col": "result"
+         },
+         {
+          "const": "Defect"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "const": 0
+     }
+    ]
+   },
+   {
+    "present": {
+     "field": "sheet.defect_note"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.items",
+   "type": "table",
+   "columns": {
+    "item": "string",
+    "result": "choice"
+   }
+  },
+  {
+   "name": "sheet.defect_note",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "sheet.items": [
+   {
+    "item": "Load chain",
+    "result": "OK"
+   },
+   {
+    "item": "Pendant control",
+    "result": "OK"
+   },
+   {
+    "item": "Cables",
+    "result": "OK"
+   },
+   {
+    "item": "Limit switch",
+    "result": "OK"
+   },
+   {
+    "item": "Brake",
+    "result": "Defect"
+   },
+   {
+    "item": "Rating plate",
+    "result": "OK"
+   },
+   {
+    "item": "Emergency stop",
+    "result": "OK"
+   }
+  ],
+  "sheet.defect_note": "Brake worn, needs replacing"
+ },
+ "status": {},
+ "rows": {
+  "sheet.items": 7
+ },
+ "verdict": "pass",
+ "design": "d1",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/5ba75ffc9b.pdf",
+   "png": "test/png/5ba75ffc9b.png",
+   "photo": "test/photo/5ba75ffc9b.jpg"
+  }
+ ]
+}

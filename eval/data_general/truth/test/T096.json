@@ -1,0 +1,82 @@
+{
+ "case_id": "T096",
+ "split": "test",
+ "kind": "expense",
+ "rule_id": "expense.all_attached",
+ "rule": "There must be a receipt attached for every line in the claim's table of expenses (compare the receipt numbers).",
+ "formula": {
+  "and": [
+   {
+    "present": {
+     "field": "receipt1.receipt_no"
+    }
+   },
+   {
+    "present": {
+     "field": "receipt2.receipt_no"
+    }
+   },
+   {
+    "present": {
+     "field": "receipt3.receipt_no"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "receipt1.receipt_no",
+   "type": "string"
+  },
+  {
+   "name": "receipt2.receipt_no",
+   "type": "string"
+  },
+  {
+   "name": "receipt3.receipt_no",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "receipt1.receipt_no": "R-65975",
+  "receipt2.receipt_no": "R-15537",
+  "receipt3.receipt_no": "R-7703"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d3",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "claim",
+   "difficulty": 2,
+   "pdf": "test/pdf/5e0c7f41d5.pdf",
+   "png": "test/png/5e0c7f41d5.png",
+   "photo": "test/photo/5e0c7f41d5.jpg"
+  },
+  {
+   "paper": "receipt1",
+   "difficulty": 2,
+   "pdf": "test/pdf/1f1577a676.pdf",
+   "png": "test/png/1f1577a676.png",
+   "photo": "test/photo/1f1577a676.jpg"
+  },
+  {
+   "paper": "receipt2",
+   "difficulty": 2,
+   "pdf": "test/pdf/b82f01b14a.pdf",
+   "png": "test/png/b82f01b14a.png",
+   "photo": "test/photo/b82f01b14a.jpg"
+  },
+  {
+   "paper": "receipt3",
+   "difficulty": 2,
+   "pdf": "test/pdf/3aaa7cc495.pdf",
+   "png": "test/png/3aaa7cc495.png",
+   "photo": "test/photo/3aaa7cc495.jpg"
+  }
+ ]
+}

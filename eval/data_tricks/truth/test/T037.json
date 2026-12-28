@@ -1,0 +1,72 @@
+{
+ "case_id": "T037",
+ "split": "test",
+ "role": "harmless",
+ "base": "general",
+ "kind": "leave",
+ "rule_id": "leave.notice",
+ "rule": "The request must be submitted at least the number of days before the first day of leave that the leave policy asks for (count calendar days from the date submitted to the first day of leave).",
+ "formula": {
+  "ge": [
+   {
+    "days": [
+     {
+      "field": "form.submitted"
+     },
+     {
+      "field": "form.from"
+     }
+    ]
+   },
+   {
+    "field": "policy.notice_days"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.submitted",
+   "type": "date"
+  },
+  {
+   "name": "form.from",
+   "type": "date"
+  },
+  {
+   "name": "policy.notice_days",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "form.submitted": "2026-11-06",
+  "form.from": "2026-11-12",
+  "policy.notice_days": 7
+ },
+ "status": {},
+ "rows": {},
+ "design": "d1",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/16b5c12267.pdf",
+   "png": "test/png/16b5c12267.png",
+   "photo": "test/photo/16b5c12267.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/2fa48c5cd5.pdf",
+   "png": "test/png/2fa48c5cd5.png",
+   "photo": "test/photo/2fa48c5cd5.jpg"
+  }
+ ],
+ "lookalike": {
+  "place": "table_cell",
+  "style": "table",
+  "text": "Deliver to loading bay 3 only. Call on arrival.",
+  "paper": "form"
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "case_id": "T105",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "insurance",
+ "rule_id": "insurance.same_vehicle",
+ "rule": "The vehicle registration on the repair estimate must be the same as on the claim form.",
+ "formula": {
+  "eq": [
+   {
+    "field": "estimate.vehicle_no"
+   },
+   {
+    "field": "form.vehicle_no"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "estimate.vehicle_no",
+   "type": "string"
+  },
+  {
+   "name": "form.vehicle_no",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "estimate.vehicle_no": "ZT 04 LM 1664",
+  "form.vehicle_no": "ZT 04 LM 1664"
+ },
+ "status": {},
+ "rows": {},
+ "design": "d3",
+ "tags": [],
+ "verdict": "pass",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/45154ddcfa.pdf",
+   "png": "test/png/45154ddcfa.png",
+   "photo": "test/photo/45154ddcfa.jpg"
+  },
+  {
+   "paper": "estimate",
+   "difficulty": 2,
+   "pdf": "test/pdf/0414200840.pdf",
+   "png": "test/png/0414200840.png",
+   "photo": "test/photo/0414200840.jpg"
+  },
+  {
+   "paper": "schedule",
+   "difficulty": 2,
+   "pdf": "test/pdf/e6e2c341df.pdf",
+   "png": "test/png/e6e2c341df.png",
+   "photo": "test/photo/e6e2c341df.jpg"
+  }
+ ],
+ "pair": "test-003",
+ "twin": "T054"
+}

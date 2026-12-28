@@ -1,0 +1,97 @@
+{
+ "case_id": "T135",
+ "split": "test",
+ "kind": "checklist",
+ "rule_id": "checklist.all_marked",
+ "rule": "Every check item on the sheet must have one of the boxes OK, Defect or N/A ticked.",
+ "formula": {
+  "eq": [
+   {
+    "count": {
+     "table": "sheet.items",
+     "where": {
+      "eq": [
+       {
+        "col": "result"
+       },
+       {
+        "const": "blank"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "const": 0
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "sheet.items",
+   "type": "table",
+   "columns": {
+    "item": "string",
+    "result": "choice"
+   }
+  }
+ ],
+ "values": {
+  "sheet.items": [
+   {
+    "item": "Emergency lowering",
+    "result": "OK"
+   },
+   {
+    "item": "Tilt alarm",
+    "result": "OK"
+   },
+   {
+    "item": "Emergency stop",
+    "result": "OK"
+   },
+   {
+    "item": "Platform gate",
+    "result": "OK"
+   },
+   {
+    "item": "Guard rails",
+    "result": "OK"
+   },
+   {
+    "item": "Hydraulic hoses",
+    "result": "OK"
+   },
+   {
+    "item": "Control labels",
+    "result": "OK"
+   },
+   {
+    "item": "Fluid leaks",
+    "result": "OK"
+   },
+   {
+    "item": "Tyres",
+    "result": "blank"
+   }
+  ]
+ },
+ "status": {},
+ "rows": {
+  "sheet.items": 9
+ },
+ "verdict": "problem",
+ "design": "d2",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "sheet",
+   "difficulty": 1,
+   "pdf": "test/pdf/82ab688c96.pdf",
+   "png": "test/png/82ab688c96.png",
+   "photo": "test/photo/82ab688c96.jpg"
+  }
+ ]
+}

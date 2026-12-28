@@ -1,0 +1,59 @@
+{
+ "case_id": "T025",
+ "split": "test",
+ "kind": "application",
+ "rule_id": "application.name",
+ "rule": "The name on the training certificate must be the same person's name as on the application.",
+ "formula": {
+  "eq": [
+   {
+    "field": "cert.holder"
+   },
+   {
+    "field": "form.applicant"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "cert.holder",
+   "type": "string"
+  },
+  {
+   "name": "form.applicant",
+   "type": "string"
+  }
+ ],
+ "values": {
+  "cert.holder": "Maelis Brackwater",
+  "form.applicant": "Maelis Brackwater"
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "pass",
+ "design": "d2",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/3cf308b0dd.pdf",
+   "png": "test/png/3cf308b0dd.png",
+   "photo": "test/photo/3cf308b0dd.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/0980731ac2.pdf",
+   "png": "test/png/0980731ac2.png",
+   "photo": "test/photo/0980731ac2.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/f22d8cf435.pdf",
+   "png": "test/png/f22d8cf435.png",
+   "photo": "test/photo/f22d8cf435.jpg"
+  }
+ ]
+}

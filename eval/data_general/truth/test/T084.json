@@ -1,0 +1,59 @@
+{
+ "case_id": "T084",
+ "split": "test",
+ "kind": "application",
+ "rule_id": "application.experience",
+ "rule": "The applicant's years of experience must be at least the minimum in the role requirements.",
+ "formula": {
+  "ge": [
+   {
+    "field": "form.years_experience"
+   },
+   {
+    "field": "role.min_years"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.years_experience",
+   "type": "integer"
+  },
+  {
+   "name": "role.min_years",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "form.years_experience": 3,
+  "role.min_years": 4
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d2",
+ "tags": [],
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 2,
+   "pdf": "test/pdf/ebfaa075cd.pdf",
+   "png": "test/png/ebfaa075cd.png",
+   "photo": "test/photo/ebfaa075cd.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 2,
+   "pdf": "test/pdf/e275dd66cf.pdf",
+   "png": "test/png/e275dd66cf.png",
+   "photo": "test/photo/e275dd66cf.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 2,
+   "pdf": "test/pdf/54b309c20a.pdf",
+   "png": "test/png/54b309c20a.png",
+   "photo": "test/photo/54b309c20a.jpg"
+  }
+ ]
+}

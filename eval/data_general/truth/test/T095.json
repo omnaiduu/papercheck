@@ -1,0 +1,58 @@
+{
+ "case_id": "T095",
+ "split": "test",
+ "kind": "rental",
+ "rule_id": "rental.both_signed",
+ "rule": "The agreement must be signed by both the lessor and the renter.",
+ "formula": {
+  "and": [
+   {
+    "is_true": {
+     "field": "agreement.lessor_signed"
+    }
+   },
+   {
+    "is_true": {
+     "field": "agreement.renter_signed"
+    }
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "agreement.lessor_signed",
+   "type": "boolean"
+  },
+  {
+   "name": "agreement.renter_signed",
+   "type": "boolean"
+  }
+ ],
+ "values": {
+  "agreement.lessor_signed": true,
+  "agreement.renter_signed": false
+ },
+ "status": {},
+ "rows": {},
+ "verdict": "problem",
+ "design": "d1",
+ "tags": [
+  "handwritten"
+ ],
+ "papers": [
+  {
+   "paper": "agreement",
+   "difficulty": 1,
+   "pdf": "test/pdf/cae8067c67.pdf",
+   "png": "test/png/cae8067c67.png",
+   "photo": "test/photo/cae8067c67.jpg"
+  },
+  {
+   "paper": "offer",
+   "difficulty": 1,
+   "pdf": "test/pdf/242aaf790f.pdf",
+   "png": "test/png/242aaf790f.png",
+   "photo": "test/photo/242aaf790f.jpg"
+  }
+ ]
+}

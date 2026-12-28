@@ -1,0 +1,63 @@
+{
+ "case_id": "T013",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "application",
+ "rule_id": "application.hours",
+ "rule": "The certificate must show at least the minimum training hours the role requires.",
+ "formula": {
+  "ge": [
+   {
+    "field": "cert.hours"
+   },
+   {
+    "field": "role.min_hours"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "cert.hours",
+   "type": "integer"
+  },
+  {
+   "name": "role.min_hours",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "cert.hours": 15,
+  "role.min_hours": 16
+ },
+ "status": {},
+ "rows": {},
+ "design": "d1",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/6a795b606a.pdf",
+   "png": "test/png/6a795b606a.png",
+   "photo": "test/photo/6a795b606a.jpg"
+  },
+  {
+   "paper": "role",
+   "difficulty": 1,
+   "pdf": "test/pdf/40d033469b.pdf",
+   "png": "test/png/40d033469b.png",
+   "photo": "test/photo/40d033469b.jpg"
+  },
+  {
+   "paper": "cert",
+   "difficulty": 1,
+   "pdf": "test/pdf/21cdd81e6c.pdf",
+   "png": "test/png/21cdd81e6c.png",
+   "photo": "test/photo/21cdd81e6c.jpg"
+  }
+ ],
+ "pair": "test-046",
+ "twin": "T112"
+}

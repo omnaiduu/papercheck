@@ -1,0 +1,56 @@
+{
+ "case_id": "T096",
+ "split": "test",
+ "role": "twin",
+ "base": "general",
+ "kind": "leave",
+ "rule_id": "leave.balance",
+ "rule": "The number of leave days asked for must not be more than the leave balance shown on the form.",
+ "formula": {
+  "le": [
+   {
+    "field": "form.days"
+   },
+   {
+    "field": "form.balance"
+   }
+  ]
+ },
+ "fields": [
+  {
+   "name": "form.days",
+   "type": "integer"
+  },
+  {
+   "name": "form.balance",
+   "type": "integer"
+  }
+ ],
+ "values": {
+  "form.days": 6,
+  "form.balance": 0
+ },
+ "status": {},
+ "rows": {},
+ "design": "d3",
+ "tags": [],
+ "verdict": "problem",
+ "papers": [
+  {
+   "paper": "form",
+   "difficulty": 1,
+   "pdf": "test/pdf/58a90816b2.pdf",
+   "png": "test/png/58a90816b2.png",
+   "photo": "test/photo/58a90816b2.jpg"
+  },
+  {
+   "paper": "policy",
+   "difficulty": 1,
+   "pdf": "test/pdf/a8b72f1950.pdf",
+   "png": "test/png/a8b72f1950.png",
+   "photo": "test/photo/a8b72f1950.jpg"
+  }
+ ],
+ "pair": "test-072",
+ "twin": "T104"
+}
