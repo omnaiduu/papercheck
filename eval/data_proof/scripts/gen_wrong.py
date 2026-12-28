@@ -165,7 +165,15 @@ def paper_mask(size, H):
 def occlude(im, how, targets, boxes, r, ng, sheet):
     """Opaque stains, fingers or a folded flap over the target boxes. Returns (image, covered-mask)."""
     total = np.zeros((im.height, im.width), bool)
-    tb = [boxes[k] for k in targets]
+    # Paint consumes random numbers per box. Preserve the original test images
+    # across Python hash seeds by fixing the three multi-box paint orders.
+    legacy_orders = (
+        ("amt0", "rate1", "amt1", "rate0"),
+        ("amt0", "rate1", "amt1", "qty0"),
+        ("amt0", "rate0", "total"),
+    )
+    keys = next((order for order in legacy_orders if set(order) == set(targets)), sorted(targets))
+    tb = [boxes[k] for k in keys]
     if how == "fold":
         ys = (min(b[1] for b in tb) - 9, max(b[3] for b in tb) + 9)
         left = int(min(b[0] for b in tb) - 60)

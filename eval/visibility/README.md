@@ -28,6 +28,6 @@ python3 eval/visibility/build.py
 python3 -m unittest discover -s eval/visibility -v
 ```
 
-For images, follow [the dataset build instructions](../data_proof/README.md) in a clean checkout. The image root for [the runner](../runner/README.md) is `eval/data_wrong/test`. Use `eval/visibility/manifest.jsonl` as the single manifest. Use the same Qwen3.8-27B FP8 model as the original evaluation with thinking off. Obtain a separate spending approval before starting a machine.
+For images, follow [the dataset build instructions](../data_proof/README.md) in a clean checkout. With Pillow 13.0.0 and pypdfium2 installed, run `python3 eval/visibility/prepare.py eval/data_wrong/test /tmp/visibility-images`. This applies the original resizing and checks the images against the saved input hashes. Use the output directory as the image root for [the runner](../runner/README.md). Use `eval/visibility/manifest.jsonl` as the single manifest. Use the same Qwen3.8-27B FP8 model as the original evaluation with thinking off. Obtain a separate spending approval before starting a machine.
 
 Score the runner's saved JSONL answers with `python3 eval/visibility/score.py PATH_TO_RESULTS.jsonl`. A missing answer counts as invalid. Keep the raw answers and computed report together. Do not compare this single-page result directly with the previous verdict-only score on whole sets.

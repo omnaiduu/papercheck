@@ -258,3 +258,11 @@ The big test is in the section above. This table is the small first run: 20 prac
 **What changed our plan.** A checker that always asks a person would get 47 of 52 adverse cases right on the old test. The old 80% mark alone cannot tell us whether a checker is useful. We now count unsafe reads and correctly handled readable pages separately.
 
 **Next experiment.** We prepared [45 single-page requests and a scorer](../eval/visibility/README.md). Five offline tests passed, including an example where dropping a whole row leaves only valid-looking values. The scorer catches that omission with the answer key. The live routing check has no such key. The model run is pending. These papers have been seen before, so this is a diagnostic. The finished app still needs new papers.
+
+## 28 December 2026 — Reproducing the exact pages
+
+**What broke.** Four of the 45 pages differed from the archived image hashes even though their field labels matched. The generator painted simulated damage by iterating over a Python set. Changing the order changed which patch received each random draw.
+
+**Fix and verification.** We used the checked-in PDFs for rendering and recovered the drawing orders by matching the archived hashes. We fixed the order for the three affected groups of fields. The four pages matched again under two different Python hash seeds. The [preparation script](../eval/visibility/prepare.py) applies the same resizing as the original evaluation and checks the archived hash for each page. All 45 matched and the runner built all 45 requests locally.
+
+**What remains.** We tested the backup GPU configuration and price limit against a simulated provider. The live read-only plan estimated 21 minutes, including 17 minutes of setup. Timing is an estimate. No GPU was rented and no new Qwen answers were collected in this step.

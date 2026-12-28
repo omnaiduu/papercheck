@@ -15,7 +15,7 @@ We reproduced the original report from saved answers. The 77 wrong-paper answers
 
 We edited a copy of each of the 39 passing reads. The existing rule deferred all 39 when one delivered quantity was marked missing or unreadable. It accepted all 39 when given a matching quantity. These were simulations.
 
-**Next test:** [45 single pages](../eval/visibility/README.md) to find out what Qwen actually returns for hidden numbers. The offline tests passed. The live model result is pending. Check for skipped rows as well as guesses. Keep fresh papers for the complete app test.
+**Next test:** [45 single pages](../eval/visibility/README.md) to find out what Qwen actually returns for hidden numbers. All 45 images match the archived input hashes. Five offline checks passed. Run the preparation script before inference and check the price again. A paid run needs separate approval. The live model result is pending. Check for skipped rows as well as guesses. Keep fresh papers for the complete app test.
 
 ## How the app will work
 
