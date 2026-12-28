@@ -124,6 +124,30 @@ We searched for published results on this exact model, to avoid testing what is 
 
 **What this means for the product.** A doubtful name match should become "not sure" instead of being trusted. Important values need checks in code, because a warning in the prompt does not stop every trick.
 
+## 28 December 2026: first real run
+
+**Setup:** Qwen3.8-27B FP8 on one H100 PCIe, thinking off. 20 practice bill sets (order, delivery note, bill), each as clean pages and as simulated phone photos. 220 requests, all answered. Practice papers only, so these numbers guide our fixes and are not the final score.
+
+| Check | Clean | Photo | Total |
+| --- | --- | --- | --- |
+| Full check (model reads and matches, code decides): right verdict | 18 of 20 | 16 of 20 | **34 of 40** |
+| Model decides alone: right verdict | 14 of 20 | 15 of 20 | **29 of 40** |
+| Matching item names from text: whole set right | 19 of 20 | not run | **19 of 20** |
+| Reading one page with the plain prompt: page came back empty | 16 of 60 | 10 of 60 | **26 of 120** |
+
+**What we learned**
+
+- **No bad bill was passed by the full check.** Of 24 checks with a real problem, 21 were caught and 3 became "not sure".
+- **Letting the model decide alone is worse.** It raised a false alarm on 10 of 16 good checks and passed one bad bill. This supports the design: the model reads, the code decides.
+- **Reading is strong when it works.** The full check read 2,789 of 2,792 line values correctly.
+- **The plain prompt sometimes returns an empty page.** The answer is valid JSON with every field marked "missing". The full check read the same pages correctly, so the likely cause is the prompt, which never explains what "missing" means. Not proven yet.
+- **One false alarm was our bug.** The model numbered the lines from 0 and we expected 1.
+- **Two smaller causes of wrong values:** 18% returned as 0.18, and an unsigned note returned as "missing" instead of "not signed".
+
+**Cost and time:** about 28 minutes. 17 of them were setup. The provider's web address worked and the machine was confirmed deleted.
+
+**Next:** number the lines in the prompt and refuse line 0, define percentages and "signed", treat an all-empty page as a failed read, and keep the plain prompt as the baseline to compare against.
+
 ## Results
 
 None yet. No model has read these papers.
