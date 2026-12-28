@@ -1,0 +1,20 @@
+{
+ "kind": "routing",
+ "group": "routing",
+ "scenario": "set_a-routing-04",
+ "variant": "mixed",
+ "difficulty": "hard",
+ "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Pay the overtime if hours are 8 or fewer and the reason shows urgent work.",
+ "rule": "Pay the overtime if hours are 8 or fewer and the reason shows urgent work.",
+ "answer": "mixed",
+ "code_part": [
+  "overtime.hours <= 8",
+  "and"
+ ],
+ "model_part": "Does the reason show that the work was urgent?",
+ "reason": "One condition is fixed arithmetic or comparison; another turns on meaning.",
+ "disagreement": "A rule agent could ask the model for more than needed (for example to read a date); the split asks the model only for meaning.",
+ "id": "Rp005",
+ "n_pages": 0,
+ "split": "set_a"
+}

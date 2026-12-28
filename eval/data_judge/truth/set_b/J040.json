@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_b-meaning-02",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Rule: a customer message is a complaint if it says the work or goods fell short of what was promised or expected, even if politely worded. A question, a thank-you or a request for more work is not a complaint. Is this message a complaint?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Lovely to see the team again. Just so you know, the two kitchen panes open inwards, so could you do the insides next time?"
+  }
+ ],
+ "slot": "Lovely to see the team again. Just so you know, the two kitchen panes open inwards, so could you do the insides next time?",
+ "reason": "A request for more work next time; no shortfall.",
+ "disagreement": "The friendly opening may lead a reader to miss the complaint.",
+ "id": "J040",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 3
+}

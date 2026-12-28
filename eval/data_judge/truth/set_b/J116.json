@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-14",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Is the damage described in the customer's email consistent with what the driver's note recorded at handover?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Table checked with customer, no damage at all"
+  },
+  {
+   "page": 2,
+   "quote": "leg of the table was split"
+  }
+ ],
+ "slot": "Table checked with customer, no damage at all",
+ "reason": "The driver recorded no damage, contrary to the email.",
+ "disagreement": "A split could be missed at handover, but the email says the driver saw it.",
+ "id": "J116",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

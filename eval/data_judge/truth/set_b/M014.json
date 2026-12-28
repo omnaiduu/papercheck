@@ -1,0 +1,138 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_b-flow-07",
+ "variant": "order",
+ "struct": "S3",
+ "difficulty": "hard",
+ "reason": "Only the order of the papers differs (one-paper rules: class and number differ).",
+ "disagreement": "Someone could read 'exactly', 'more than' or the paper order differently; the rule text states them.",
+ "question": "Classes: \"retail\" means a list of items going to a private household; \"business\" means a list of items going to a company or organisation.\nRule: Rule 1: if the first document is \"retail\", its pieces add up to at least 24, and the answer to \"Does the note say that any item arrived damaged?\" is yes for the second document, email accounts.hire@example.com with subject \"Large list with a problem\", giving the first document's reference, the second document's reference and the total. Rule 2: otherwise, if the answer to that question is yes for the second document, call the webhook https://hooks.example.com/damage-desk with the second document's reference. Rule 1 has priority. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "no action",
+ "action": {
+  "type": "none"
+ },
+ "fired_rule": null,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "retail": "a list of items going to a private household",
+   "business": "a list of items going to a company or organisation"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "retail"
+      },
+      {
+       "op": "model_yes",
+       "doc": 2,
+       "question": "Does the note say that any item arrived damaged?"
+      },
+      {
+       "op": "ge",
+       "a": {
+        "op": "sum",
+        "doc": 1,
+        "field": "pieces"
+       },
+       "b": 24
+      }
+     ]
+    },
+    "do": {
+     "type": "email",
+     "to": "accounts.hire@example.com",
+     "subject": "Large list with a problem",
+     "fields": {
+      "list_reference": {
+       "ref_of_doc": 1
+      },
+      "note_reference": {
+       "ref_of_doc": 2
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "pieces"
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "model_yes",
+     "doc": 2,
+     "question": "Does the note say that any item arrived damaged?"
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/damage-desk",
+     "payload": {
+      "note_reference": {
+       "ref_of_doc": 2
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "OL-7396",
+   "klass": "none of these",
+   "judgment": "yes",
+   "judgment_question": "Does the note say that any item arrived damaged?",
+   "rows": [],
+   "total": 0
+  },
+  {
+   "position": 2,
+   "ref": "OK-6972",
+   "klass": "retail",
+   "judgment": "no",
+   "judgment_question": "Does the note say that any item arrived damaged?",
+   "rows": [
+    [
+     "Chairs",
+     1
+    ],
+    [
+     "Tables",
+     19
+    ],
+    [
+     "Stools",
+     1
+    ],
+    [
+     "Screens",
+     3
+    ]
+   ],
+   "total": 24
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "OL-7396"
+  },
+  {
+   "page": 2,
+   "quote": "OK-6972"
+  }
+ ],
+ "id": "M014",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 3
+}

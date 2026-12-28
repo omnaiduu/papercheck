@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-14",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Is the damage described in the customer's email consistent with what the driver's note recorded at handover?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "One leg split on unloading, shown to customer"
+  },
+  {
+   "page": 2,
+   "quote": "leg of the table was split"
+  }
+ ],
+ "slot": "One leg split on unloading, shown to customer",
+ "reason": "The driver recorded the same damage.",
+ "disagreement": "A split could be missed at handover, but the email says the driver saw it.",
+ "id": "J072",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

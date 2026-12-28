@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_b-meaning-09",
+ "variant": "no",
+ "difficulty": "hard",
+ "question": "Rule: a site report records a safety incident if a person was hurt, or could easily have been hurt by something that happened. Ordinary housekeeping notes and damage with nobody at risk are not safety incidents. Does this entry record a safety incident?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "A pallet was found slid off the top rack at 06:00 in the locked bay, before anyone had arrived. No injury."
+  }
+ ],
+ "slot": "A pallet was found slid off the top rack at 06:00 in the locked bay, before anyone had arrived. No injury.",
+ "reason": "Damage with nobody present or at risk.",
+ "disagreement": "A cautious reader might call any falling pallet an incident.",
+ "id": "J077",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 0
+}

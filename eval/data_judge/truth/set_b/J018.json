@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-32",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "Does the policy clause cover this loss?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "sudden burst"
+  },
+  {
+   "page": 2,
+   "quote": "water was found across the floor this morning"
+  }
+ ],
+ "slot": "water was found across the floor this morning",
+ "reason": "The source of the water is not given.",
+ "disagreement": "Finding water suddenly does not show a sudden burst.",
+ "id": "J018",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 2
+}

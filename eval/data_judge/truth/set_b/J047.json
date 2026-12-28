@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_b-sufficiency-22",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Guidance: sickness absence of more than three calendar days needs a note from a doctor or nurse covering every day of the absence. Is the evidence sufficient for this absence?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "14 to 18 September"
+  },
+  {
+   "page": 2,
+   "quote": "from 14 to 18 September 2026 inclusive"
+  }
+ ],
+ "slot": "from 14 to 18 September 2026 inclusive",
+ "reason": "The certificate covers all five days.",
+ "disagreement": "One might assume the illness continued; every day must be covered.",
+ "id": "J047",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

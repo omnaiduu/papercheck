@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-44",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Was any figure on this voucher changed after it was first written (struck out, or written over)?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "850 (as quoted)"
+  }
+ ],
+ "slot": "850 (as quoted)",
+ "reason": "The figure is as printed.",
+ "disagreement": "An overwrite could be an honest correction; the question is only whether it changed.",
+ "id": "J026",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

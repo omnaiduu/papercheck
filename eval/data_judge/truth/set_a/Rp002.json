@@ -1,0 +1,19 @@
+{
+ "kind": "routing",
+ "group": "routing",
+ "scenario": "set_a-routing-00",
+ "variant": "code",
+ "difficulty": "clear",
+ "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Fail the order if any unit price is higher than the price on the contract list.",
+ "rule": "Fail the order if any unit price is higher than the price on the contract list.",
+ "answer": "code",
+ "code_part": [
+  "any(order.line.price > pricelist.price) per matched item"
+ ],
+ "model_part": null,
+ "reason": "Every condition is a comparison, sum, date difference or presence test on printed values.",
+ "disagreement": "A rule agent could ask the model for more than needed (for example to read a date); the split asks the model only for meaning.",
+ "id": "Rp002",
+ "n_pages": 0,
+ "split": "set_a"
+}

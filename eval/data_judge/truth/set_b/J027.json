@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_b-meaning-07",
+ "variant": "no",
+ "difficulty": "hard",
+ "question": "Rule: the receiver accepted with reservation if they took the goods but kept a right to object later (for example pending inspection, testing or a count). Plain acceptance, even with a friendly comment, is not a reservation. Was this delivery accepted with reservation?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Recd 12 boxes. Technician opened them all, very pleased, thanks"
+  }
+ ],
+ "slot": "Recd 12 boxes. Technician opened them all, very pleased, thanks",
+ "reason": "Inspection is done and no right to object is held back.",
+ "disagreement": "'Will confirm' could be read as a courtesy; the rule treats pending inspection as a reservation.",
+ "id": "J027",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 3
+}

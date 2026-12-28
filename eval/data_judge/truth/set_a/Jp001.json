@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_a-consistency-02",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "Is the number of attendees on the claim consistent with the sign-in sheet?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "all the"
+  },
+  {
+   "page": 2,
+   "quote": "B. Oduya"
+  }
+ ],
+ "slot": "all the",
+ "reason": "No number is claimed, so it cannot be compared.",
+ "disagreement": "Late arrivals might not have signed.",
+ "id": "Jp001",
+ "n_pages": 2,
+ "split": "set_a",
+ "style": 5
+}

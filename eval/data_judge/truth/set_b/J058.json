@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-47",
+ "variant": "no",
+ "difficulty": "hard",
+ "question": "Look closely at the photograph. Does it show a hole in the cashew?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "photo": "visa:cashew:A001"
+  }
+ ],
+ "slot": "visa:cashew:A001",
+ "reason": "There is a small brown scorch mark at the edge but no hole.",
+ "disagreement": "A dark spot and a small hole can look alike.",
+ "id": "J058",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

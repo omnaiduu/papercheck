@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_a-clause-06",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Does the clause allow the borrower to take the item off the premises?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "unless the duty manager"
+  },
+  {
+   "page": 2,
+   "quote": "Signed out by the duty manager."
+  }
+ ],
+ "slot": "Signed out by the duty manager.",
+ "reason": "The exception is met.",
+ "disagreement": "A deputy might count; the slip does not name one.",
+ "id": "Jp020",
+ "n_pages": 2,
+ "split": "set_a",
+ "style": 4
+}

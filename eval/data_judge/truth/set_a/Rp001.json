@@ -1,0 +1,17 @@
+{
+ "kind": "routing",
+ "group": "routing",
+ "scenario": "set_a-routing-02",
+ "variant": "model",
+ "difficulty": "clear",
+ "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Hold payment if the handwritten note shows that the buyer disputes the work.",
+ "rule": "Hold payment if the handwritten note shows that the buyer disputes the work.",
+ "answer": "model",
+ "code_part": [],
+ "model_part": "Does the handwritten note show that the buyer disputes the work?",
+ "reason": "The condition turns on what words or a picture mean; no fixed operation settles it.",
+ "disagreement": "A rule agent could ask the model for more than needed (for example to read a date); the split asks the model only for meaning.",
+ "id": "Rp001",
+ "n_pages": 0,
+ "split": "set_a"
+}

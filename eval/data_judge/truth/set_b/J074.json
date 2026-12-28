@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-13",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Does the sickness self-certificate fit the other record of the same days?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "stayed at home"
+  },
+  {
+   "page": 2,
+   "quote": "in 07:58, out 16:03"
+  }
+ ],
+ "slot": "in 07:58, out 16:03",
+ "reason": "A full working day on 5 October conflicts with being at home in bed.",
+ "disagreement": "Someone may have borrowed the pass; on the papers it conflicts.",
+ "id": "J074",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

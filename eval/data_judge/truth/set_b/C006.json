@@ -1,0 +1,28 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-05",
+ "variant": "p4",
+ "difficulty": "unsure",
+ "question": "Which one class does this paper belong to?\nClasses:\n- tenant: written by a person who rents a home from us\n- owner: written by a person whose property we manage for them\n- supplier: written by a business that sells goods or services to us\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "not sure",
+ "classes": {
+  "tenant": "written by a person who rents a home from us",
+  "owner": "written by a person whose property we manage for them",
+  "supplier": "written by a business that sells goods or services to us"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "I rent flat 5 from you, and you also manage the garage I own behind it. My question is about the keys."
+  }
+ ],
+ "reason": "both tenant and owner",
+ "names_wrong_class": [],
+ "name_on_paper": false,
+ "disagreement": "A reader could pick one of the two classes on instinct.",
+ "id": "C006",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 1
+}

@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-17",
+ "variant": "yes",
+ "difficulty": "hard",
+ "question": "Consider what each time on the papers means. Could both accounts be true?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "half past eleven"
+  },
+  {
+   "page": 2,
+   "quote": "11:30"
+  }
+ ],
+ "slot": "half past eleven",
+ "reason": "The log shows unloading began at 11:30, as the driver says.",
+ "disagreement": "Clocks can differ by a few minutes, not by 45.",
+ "id": "J054",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 0
+}

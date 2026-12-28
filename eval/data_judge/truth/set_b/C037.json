@@ -1,0 +1,28 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-02",
+ "variant": "p2",
+ "difficulty": "clear",
+ "question": "Which one class does this paper belong to?\nClasses:\n- accounts: questions or papers about money owed, paid or to be refunded\n- stores: goods coming in, going out or being counted\n- people office: an employee's hiring, leave, sickness or conduct\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "people office",
+ "classes": {
+  "accounts": "questions or papers about money owed, paid or to be refunded",
+  "stores": "goods coming in, going out or being counted",
+  "people office": "an employee's hiring, leave, sickness or conduct"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Nadia from the loading dock wants to move her two weeks off to August."
+  }
+ ],
+ "reason": "leave",
+ "names_wrong_class": [],
+ "name_on_paper": false,
+ "disagreement": "A reader who matches words instead of definitions would choose differently.",
+ "id": "C037",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

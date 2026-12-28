@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_a-clause-07",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "Does the clause forbid the charge?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "more than 10 days"
+  },
+  {
+   "page": 2,
+   "quote": "some days"
+  }
+ ],
+ "slot": "some days",
+ "reason": "The number of days is not stated.",
+ "disagreement": "'Forbid' flips the usual direction.",
+ "id": "Jp023",
+ "n_pages": 2,
+ "split": "set_a",
+ "style": 4
+}

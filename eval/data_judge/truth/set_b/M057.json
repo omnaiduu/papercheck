@@ -1,0 +1,161 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_b-flow-02",
+ "variant": "clas",
+ "struct": "S1",
+ "difficulty": "hard",
+ "reason": "Only the class of one paper differs from the base case.",
+ "disagreement": "Someone could read 'exactly', 'more than' or the paper order differently; the rule text states them.",
+ "question": "Classes: \"own harvest\" means a tally of produce picked from our own fields; \"bought in\" means a tally of produce bought from another grower.\nRule: If the first document is \"own harvest\" and its crates add up to exactly 50, and the second document is \"bought in\", email yard.manager@example.com with subject \"Sheet matched\", giving the first document's reference and its total crates. Otherwise, if the first document's crates add up to more than 50, call the webhook https://hooks.example.com/stock-review with the first document's reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "no action",
+ "action": {
+  "type": "none"
+ },
+ "fired_rule": null,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "own harvest": "a tally of produce picked from our own fields",
+   "bought in": "a tally of produce bought from another grower"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "own harvest"
+      },
+      {
+       "op": "eq",
+       "a": {
+        "op": "sum",
+        "doc": 1,
+        "field": "crates"
+       },
+       "b": 50
+      },
+      {
+       "op": "class_is",
+       "doc": 2,
+       "class": "bought in"
+      }
+     ]
+    },
+    "do": {
+     "type": "email",
+     "to": "yard.manager@example.com",
+     "subject": "Sheet matched",
+     "fields": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "crates"
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "gt",
+     "a": {
+      "op": "sum",
+      "doc": 1,
+      "field": "crates"
+     },
+     "b": 50
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/stock-review",
+     "payload": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "crates"
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "CK-5838",
+   "klass": "bought in",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Leeks",
+     2
+    ],
+    [
+     "Kale",
+     23
+    ],
+    [
+     "Chard",
+     16
+    ],
+    [
+     "Beets",
+     9
+    ]
+   ],
+   "total": 50
+  },
+  {
+   "position": 2,
+   "ref": "CL-4355",
+   "klass": "bought in",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Leeks",
+     5
+    ],
+    [
+     "Kale",
+     2
+    ],
+    [
+     "Chard",
+     16
+    ],
+    [
+     "Beets",
+     18
+    ]
+   ],
+   "total": 41
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "CK-5838"
+  },
+  {
+   "page": 2,
+   "quote": "CL-4355"
+  }
+ ],
+ "id": "M057",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

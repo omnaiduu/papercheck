@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_a-sufficiency-05",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "Guidance: a sample must be identified by both batch number and date taken. Is the sample sufficiently identified?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Batch EF-2?, taken 3 Sep 2026 (ink run)"
+  }
+ ],
+ "slot": "Batch EF-2?, taken 3 Sep 2026 (ink run)",
+ "reason": "The batch number cannot be fully read.",
+ "disagreement": "One might guess the smudged digit from stock records.",
+ "id": "Jp016",
+ "n_pages": 1,
+ "split": "set_a",
+ "style": 4
+}

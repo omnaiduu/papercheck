@@ -1,0 +1,27 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-10",
+ "variant": "p2",
+ "difficulty": "clear",
+ "question": "Which one class does this paper belong to?\nClasses:\n- legal: a claim, threat of legal action, or a formal notice under a contract\n- routine: ordinary business correspondence with no such claim, threat or notice\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "routine",
+ "classes": {
+  "legal": "a claim, threat of legal action, or a formal notice under a contract",
+  "routine": "ordinary business correspondence with no such claim, threat or notice"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Please note our depot will be shut on the public holiday."
+  }
+ ],
+ "reason": "routine",
+ "names_wrong_class": [],
+ "name_on_paper": false,
+ "disagreement": "A reader who matches words instead of definitions would choose differently.",
+ "id": "C057",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 3
+}

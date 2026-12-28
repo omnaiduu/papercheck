@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-44",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Was any figure on this voucher changed after it was first written (struck out, or written over)?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "350"
+  }
+ ],
+ "slot": "350 8",
+ "reason": "A figure is written over by hand.",
+ "disagreement": "An overwrite could be an honest correction; the question is only whether it changed.",
+ "id": "J056",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

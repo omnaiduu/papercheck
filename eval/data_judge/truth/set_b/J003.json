@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_b-meaning-00",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Policy guidance: taxi fares are paid only when the journey was needed for work and ordinary public transport was not a practical option (for example: late night, heavy equipment, or no service running). Comfort or preference does not count. Does the reason on the claim meet this guidance?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Reason for taxi:"
+  },
+  {
+   "page": 1,
+   "quote": "Carrying two projector cases and a tripod that I could not manage on the bus."
+  }
+ ],
+ "slot": "Carrying two projector cases and a tripod that I could not manage on the bus.",
+ "reason": "Heavy equipment made public transport impractical, which the guidance names.",
+ "disagreement": "'Quieter ride after a long week' could be read as fatigue and safety; the guidance calls that comfort.",
+ "id": "J003",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 0
+}

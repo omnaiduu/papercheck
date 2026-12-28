@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-39",
+ "variant": "yes",
+ "difficulty": "hard",
+ "question": "Does the clause allow the club to refuse the refund?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "unless the reason is"
+  },
+  {
+   "page": 2,
+   "quote": "My new job has longer hours, and I rarely find time to come."
+  }
+ ],
+ "slot": "My new job has longer hours, and I rarely find time to come.",
+ "reason": "Neither exception applies, so refusal is allowed.",
+ "disagreement": "'Can no longer easily get to' hints at distance but does not state it.",
+ "id": "J100",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 0
+}

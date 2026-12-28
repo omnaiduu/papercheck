@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-41",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "The complaint describes the damage. Does the photograph show damage matching that description?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "has a patch broken out of its face, showing pale flesh"
+  },
+  {
+   "page": 2,
+   "photo": "visa:cashew:A033"
+  }
+ ],
+ "slot": "has a patch broken out of its face, showing pale flesh",
+ "reason": "The photo shows a pale broken patch on the face.",
+ "disagreement": "The patch could be called a flaw rather than a break; it matches the first description.",
+ "id": "J009",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 0
+}

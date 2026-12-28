@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_a-meaning-00",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "Guidance: parking is repaid only for visits made for work, not for the normal commute to the usual office. Does the reason given make this parking repayable?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Parked near Weir Road for a while in the course of the day."
+  }
+ ],
+ "slot": "Parked near Weir Road for a while in the course of the day.",
+ "reason": "No reason connected to work is given.",
+ "disagreement": "'Weir Road' sounds like a site; the reason has to say it was for work.",
+ "id": "Jp013",
+ "n_pages": 1,
+ "split": "set_a",
+ "style": 4
+}

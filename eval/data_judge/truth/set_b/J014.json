@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_b-sufficiency-21",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Guidance: a defect report must say what is wrong, where it is, and on which unit, so that a technician could find it without asking. Is this report specific enough?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "One of the lifts is not behaving itself again and somebody should really look at it soon."
+  }
+ ],
+ "slot": "One of the lifts is not behaving itself again and somebody should really look at it soon.",
+ "reason": "No unit, place or fault.",
+ "disagreement": "A technician could test all lifts, but the guidance requires no asking.",
+ "id": "J014",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

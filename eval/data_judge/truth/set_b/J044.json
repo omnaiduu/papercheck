@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-36",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "Does the clause allow the buyer to reject the whole delivery?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "more than one in ten"
+  },
+  {
+   "page": 2,
+   "quote": "a number of them, mostly near the top"
+  }
+ ],
+ "slot": "a number of them, mostly near the top",
+ "reason": "No count, so the threshold cannot be applied.",
+ "disagreement": "'A number of them' might sound large; it is not a count.",
+ "id": "J044",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 2
+}

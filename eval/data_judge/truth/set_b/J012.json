@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-33",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Does the clause permit the supplier to do this without the consent it has not asked for?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "save that consent is not required"
+  },
+  {
+   "page": 2,
+   "quote": "the washing of your third-floor carpets"
+  }
+ ],
+ "slot": "the washing of your third-floor carpets",
+ "reason": "Part of the services, needing consent that was not asked.",
+ "disagreement": "The notice says 'our own', which places it inside the exception.",
+ "id": "J012",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 3
+}

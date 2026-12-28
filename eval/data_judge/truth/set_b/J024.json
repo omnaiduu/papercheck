@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-17",
+ "variant": "no",
+ "difficulty": "hard",
+ "question": "Consider what each time on the papers means. Could both accounts be true?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "one o'clock"
+  },
+  {
+   "page": 2,
+   "quote": "11:30"
+  }
+ ],
+ "slot": "one o'clock",
+ "reason": "The vehicle had left at 12:15, so it could not have waited until one.",
+ "disagreement": "Clocks can differ by a few minutes, not by 45.",
+ "id": "J024",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 0
+}

@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-46",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "The rule asks for a tax invoice from the seller: a document headed as an invoice that carries a supplier tax number and an invoice number. Is page 2 that kind of document?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 2,
+   "quote": "TAX INVOICE No. BE-4410 - Supplier tax no. hidden by an ink blot"
+  }
+ ],
+ "slot": "TAX INVOICE No. BE-4410 - Supplier tax no. hidden by an ink blot",
+ "reason": "The tax number cannot be read, so it is unknown whether one is carried.",
+ "disagreement": "A pro forma sometimes gets paid in practice; it is not the required document.",
+ "id": "J067",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 3
+}

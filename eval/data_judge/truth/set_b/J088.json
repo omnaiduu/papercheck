@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-34",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Under the clause, may the employee carry over the number of days requested?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "up to five days"
+  },
+  {
+   "page": 2,
+   "quote": "four days"
+  }
+ ],
+ "slot": "four days",
+ "reason": "The sickness exception applies and four is within five.",
+ "disagreement": "Five of the eight could be granted; the request as made is not allowed.",
+ "id": "J088",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

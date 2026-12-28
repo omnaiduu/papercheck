@@ -1,0 +1,158 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_a-flow-00",
+ "variant": "number",
+ "struct": "S1",
+ "difficulty": "hard",
+ "reason": "Only one number differs from the base case.",
+ "disagreement": "Someone could read 'exactly', 'more than' or the paper order differently; the rule text states them.",
+ "question": "Classes: \"staff\" means time recorded by yard employees; \"visitor trade\" means time recorded by outside tradespeople.\nRule: If the first document is \"staff\" and its hours add up to exactly 10, and the second document is \"visitor trade\", email yard.office@example.com with subject \"Sheet matched\", giving the first document's reference and its total hours. Otherwise, if the first document's hours add up to more than 10, call the webhook https://hooks.example.com/slip-review with the first document's reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "webhook",
+ "action": {
+  "type": "webhook",
+  "url": "https://hooks.example.com/slip-review",
+  "payload": {
+   "reference": "JK-6308",
+   "total": 11
+  }
+ },
+ "fired_rule": 2,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "staff": "time recorded by yard employees",
+   "visitor trade": "time recorded by outside tradespeople"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "staff"
+      },
+      {
+       "op": "eq",
+       "a": {
+        "op": "sum",
+        "doc": 1,
+        "field": "hours"
+       },
+       "b": 10
+      },
+      {
+       "op": "class_is",
+       "doc": 2,
+       "class": "visitor trade"
+      }
+     ]
+    },
+    "do": {
+     "type": "email",
+     "to": "yard.office@example.com",
+     "subject": "Sheet matched",
+     "fields": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "hours"
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "gt",
+     "a": {
+      "op": "sum",
+      "doc": 1,
+      "field": "hours"
+     },
+     "b": 10
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/slip-review",
+     "payload": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "hours"
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "JK-6308",
+   "klass": "staff",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Sanding",
+     2
+    ],
+    [
+     "Painting",
+     7
+    ],
+    [
+     "Rigging",
+     2
+    ]
+   ],
+   "total": 11
+  },
+  {
+   "position": 2,
+   "ref": "JL-9884",
+   "klass": "visitor trade",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Sanding",
+     2
+    ],
+    [
+     "Painting",
+     4
+    ],
+    [
+     "Rigging",
+     2
+    ]
+   ],
+   "total": 8
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "JK-6308"
+  },
+  {
+   "page": 2,
+   "quote": "JL-9884"
+  }
+ ],
+ "id": "Mp008",
+ "n_pages": 2,
+ "split": "set_a",
+ "style": 4
+}

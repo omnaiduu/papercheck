@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_b-sufficiency-29",
+ "variant": "no",
+ "difficulty": "hard",
+ "question": "Guidance: mileage must be backed by a record giving date, start, destination, business reason and distance. An odometer pair counts as the distance. Is this log entry complete enough to support payment?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "see usual arrangement"
+  },
+  {
+   "page": 1,
+   "quote": "41,220"
+  }
+ ],
+ "slot": "see usual arrangement",
+ "reason": "No business reason is stated.",
+ "disagreement": "A supervisor may know the usual arrangement; the paper does not say it.",
+ "id": "J109",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 0
+}

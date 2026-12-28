@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-35",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Read the clause carefully. On these facts, is the hirer excused from paying the cancellation fee?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "not be excused"
+  },
+  {
+   "page": 2,
+   "quote": "8 October 2026"
+  }
+ ],
+ "slot": "8 October 2026",
+ "reason": "Cancelled 12 days ahead, not within the final 7 days, so excused.",
+ "disagreement": "The double negative is easy to read backwards.",
+ "id": "J028",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 0
+}

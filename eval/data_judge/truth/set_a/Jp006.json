@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_a-clause-06",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "Does the clause allow the borrower to take the item off the premises?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "unless the duty manager"
+  },
+  {
+   "page": 2,
+   "quote": "Signed out; signature unreadable."
+  }
+ ],
+ "slot": "Signed out; signature unreadable.",
+ "reason": "Who signed cannot be told, so the exception may or may not be met.",
+ "disagreement": "A deputy might count; the slip does not name one.",
+ "id": "Jp006",
+ "n_pages": 2,
+ "split": "set_a",
+ "style": 4
+}

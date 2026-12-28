@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-30",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Under the clause shown, is the tenant allowed to do what the request asks?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "single caged bird"
+  },
+  {
+   "page": 2,
+   "quote": "one single canary in a cage"
+  }
+ ],
+ "slot": "one single canary in a cage",
+ "reason": "A single caged bird with written consent is allowed.",
+ "disagreement": "Two birds in one cage could be argued as one household pet; the clause says single.",
+ "id": "J036",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 3
+}

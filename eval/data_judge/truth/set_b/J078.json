@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_b-meaning-05",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Rule: a meal claim is allowed only if it was for business, meaning with a client or supplier to discuss work, or while the claimant was travelling away from base for work. Personal occasions are not allowed. Does the stated purpose make this meal allowable?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Went through the renewal terms with the Larkspur Mills buyer over dinner."
+  }
+ ],
+ "slot": "Went through the renewal terms with the Larkspur Mills buyer over dinner.",
+ "reason": "A meal with a client to discuss work.",
+ "disagreement": "The mention of work talk could tempt a yes.",
+ "id": "J078",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 0
+}

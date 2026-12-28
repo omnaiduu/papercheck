@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-41",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "The complaint describes the damage. Does the photograph show damage matching that description?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "is scorched black over most of its surface from frying"
+  },
+  {
+   "page": 2,
+   "photo": "visa:cashew:A033"
+  }
+ ],
+ "slot": "is scorched black over most of its surface from frying",
+ "reason": "The photo shows no blackened surface.",
+ "disagreement": "The patch could be called a flaw rather than a break; it matches the first description.",
+ "id": "J059",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 0
+}

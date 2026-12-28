@@ -148,6 +148,13 @@ We searched for published results on this exact model, to avoid testing what is 
 
 **Next:** number the lines in the prompt and refuse line 0, define percentages and "signed", treat an all-empty page as a failed read, and keep the plain prompt as the baseline to compare against.
 
+## 28 December 2026: judgment, sorting and mixed-rule papers
+
+- **Added:** 270 test items and 50 practice items in `eval/data_judge`. The test part has 120 judgment questions, 60 sorting questions, 60 mixed rules with an action, and 30 questions about what code can decide and what needs the model.
+- **Balance:** half of the yes/no questions have nothing wrong, because the first run showed false alarms are the model's main weakness when it decides alone.
+- **Check on the answers:** a second model answered 36 random items without seeing the stored answers and agreed on 35. The odd one is unclear, so it is not scored. A person will answer 30 more.
+- **Limit:** one model wrote the papers and the answers, and the automatic checks cannot catch every wrong answer.
+
 ## Results
 
 None yet. No model has read these papers.

@@ -1,0 +1,114 @@
+{
+ "visa:candle:A001": {
+  "file": "downloads/visa_sel/candle_A001.jpg",
+  "source_path": "candle/Data/Images/Anomaly/001.JPG",
+  "dataset_label": "chunk of wax missing",
+  "sha256": "c697ce4e2176c0de5d9f3ba8f38cd5acf99c61be5f91656ebb49c86652875f9a",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/candle/Data/Images/Anomaly/001.JPG"
+ },
+ "visa:candle:A013": {
+  "file": "downloads/visa_sel/candle_A013.jpg",
+  "source_path": "candle/Data/Images/Anomaly/013.JPG",
+  "dataset_label": "damaged corner of packaging",
+  "sha256": "cc21cd6bd2fb9b889e330e3cb1af81435785b922887b9abd090c2178a6bec5d6",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/candle/Data/Images/Anomaly/013.JPG"
+ },
+ "visa:cashew:A001": {
+  "file": "downloads/visa_sel/cashew_A001.jpg",
+  "source_path": "cashew/Data/Images/Anomaly/001.JPG",
+  "dataset_label": "burnt",
+  "sha256": "1ed3b61cb81c75ffebf65bb8cbf49282f488ad634846b78c039b429c9aea61af",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/cashew/Data/Images/Anomaly/001.JPG"
+ },
+ "visa:cashew:A014": {
+  "file": "downloads/visa_sel/cashew_A014.jpg",
+  "source_path": "cashew/Data/Images/Anomaly/014.JPG",
+  "dataset_label": "corner or edge breakage",
+  "sha256": "6480685c4fb8abae24ba05f68846824d9bc50520f207841ba6314070106ad748",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/cashew/Data/Images/Anomaly/014.JPG"
+ },
+ "visa:cashew:A033": {
+  "file": "downloads/visa_sel/cashew_A033.jpg",
+  "source_path": "cashew/Data/Images/Anomaly/033.JPG",
+  "dataset_label": "middle breakage",
+  "sha256": "7848aec7251cd4ef1bff7955bb9e0f92987770b5040ed5eebe0dd957d85086eb",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/cashew/Data/Images/Anomaly/033.JPG"
+ },
+ "visa:cashew:A038": {
+  "file": "downloads/visa_sel/cashew_A038.jpg",
+  "source_path": "cashew/Data/Images/Anomaly/038.JPG",
+  "dataset_label": "small holes",
+  "sha256": "716ff0c1dbab230797aab0299b4d7e97286e53f38f0ef8202a77e1f5f1039a0f",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/cashew/Data/Images/Anomaly/038.JPG"
+ },
+ "visa:cashew:N002": {
+  "file": "downloads/visa_sel/cashew_N002.jpg",
+  "source_path": "cashew/Data/Images/Normal/002.JPG",
+  "dataset_label": "normal",
+  "sha256": "538f350d15b89c2e524b47d8c899c86bad560bd8464be4dc7e8cc8153d9867bd",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/cashew/Data/Images/Normal/002.JPG"
+ },
+ "visa:chewinggum:A005": {
+  "file": "downloads/visa_sel/chewinggum_A005.jpg",
+  "source_path": "chewinggum/Data/Images/Anomaly/005.JPG",
+  "dataset_label": "corner missing",
+  "sha256": "0926c26d4c1fe7d469bab6377c6e10b0d4b17e453b202cf3f7247713771b98ce",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/chewinggum/Data/Images/Anomaly/005.JPG"
+ },
+ "visa:chewinggum:A016": {
+  "file": "downloads/visa_sel/chewinggum_A016.jpg",
+  "source_path": "chewinggum/Data/Images/Anomaly/016.JPG",
+  "dataset_label": "chunk of gum missing",
+  "sha256": "438435e9c59aa0c69157eaf3b529130455281675012d992b8aedbc2c31ac8ad1",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/chewinggum/Data/Images/Anomaly/016.JPG"
+ },
+ "visa:chewinggum:A023": {
+  "file": "downloads/visa_sel/chewinggum_A023.jpg",
+  "source_path": "chewinggum/Data/Images/Anomaly/023.JPG",
+  "dataset_label": "chunk of gum missing",
+  "sha256": "5a52df5b316fb675c809223d8438e9b1ac836919b8e4a6bad5931bf2ef1ab56a",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/chewinggum/Data/Images/Anomaly/023.JPG"
+ },
+ "visa:chewinggum:N000": {
+  "file": "downloads/visa_sel/chewinggum_N000.jpg",
+  "source_path": "chewinggum/Data/Images/Normal/000.JPG",
+  "dataset_label": "normal",
+  "sha256": "d6d40b52237586bf27e20bc9299600379b5fc9ad483d4f6a03f532af4b37cd10",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/chewinggum/Data/Images/Normal/000.JPG"
+ },
+ "visa:chewinggum:N001": {
+  "file": "downloads/visa_sel/chewinggum_N001.jpg",
+  "source_path": "chewinggum/Data/Images/Normal/001.JPG",
+  "dataset_label": "normal",
+  "sha256": "a63cc5d3f3067cedfb6fc1b8a9cdd5522e092807c46147ccede2018b08cbc9c0",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/chewinggum/Data/Images/Normal/001.JPG"
+ },
+ "visa:pipe_fryum:A092": {
+  "file": "downloads/visa_sel/pipe_fryum_A092.jpg",
+  "source_path": "pipe_fryum/Data/Images/Anomaly/092.JPG",
+  "dataset_label": "stuck together",
+  "sha256": "3f91300f3124ca4f86a0d69e6486f20895d0f1be94a6f8e436bcf66b5a00ae28",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/pipe_fryum/Data/Images/Anomaly/092.JPG"
+ },
+ "visa:pipe_fryum:N001": {
+  "file": "downloads/visa_sel/pipe_fryum_N001.jpg",
+  "source_path": "pipe_fryum/Data/Images/Normal/001.JPG",
+  "dataset_label": "normal",
+  "sha256": "835bf381eb35b424c9fc07adf6632ce7a44aa0aead250f3a70c3cd0ed5c55329",
+  "licence": "CC BY 4.0",
+  "source": "https://huggingface.co/datasets/imaadd05/visa-anomaly-detection/resolve/912ae1aa35ac0791e64524a42342850af1605363/pipe_fryum/Data/Images/Normal/001.JPG"
+ }
+}

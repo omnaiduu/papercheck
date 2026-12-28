@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_b-sufficiency-25",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Guidance: a claim with a lost ticket needs a written statement giving the date, the start and end points, the amount, and why the ticket is missing. All four are required. Does the statement meet the guidance?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Holt Junction"
+  },
+  {
+   "page": 1,
+   "quote": "I no longer have the ticket because the exit gate kept it."
+  }
+ ],
+ "slot": "I no longer have the ticket because the exit gate kept it.",
+ "reason": "All four: date, points, amount and why it is missing.",
+ "disagreement": "A reader might assume the gate kept it; it is not written.",
+ "id": "J119",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 1
+}

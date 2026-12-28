@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-45",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Rule: a changed figure is acceptable only if the change is initialled next to it. Is the change on this sheet acceptable?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "60"
+  }
+ ],
+ "slot": "60 54",
+ "reason": "The change has no initials.",
+ "disagreement": "The counter's name on the sheet is not an initial next to the change.",
+ "id": "J042",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 3
+}

@@ -1,0 +1,172 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_b-flow-03",
+ "variant": "order",
+ "struct": "S2",
+ "difficulty": "hard",
+ "reason": "Only the order of the papers differs (one-paper rules: class and number differ).",
+ "disagreement": "Someone could read 'exactly', 'more than' or the paper order differently; the rule text states them.",
+ "question": "Classes: \"charity\" means an order placed by a registered charity; \"trade\" means an order placed by a business that will resell the work.\nRule: Rule 1: if the first document is \"charity\" and the amount of the first and second documents together come to more than 8000, call the webhook https://hooks.example.com/discount-review with the first document's reference and the combined total. Rule 2: if the second document is \"trade\", email trade.desk@example.com with subject \"Second paper received\", giving the second document's reference and total. If both rules apply, only rule 1 fires. If neither applies, do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "no action",
+ "action": {
+  "type": "none"
+ },
+ "fired_rule": null,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "charity": "an order placed by a registered charity",
+   "trade": "an order placed by a business that will resell the work"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "charity"
+      },
+      {
+       "op": "gt",
+       "a": {
+        "op": "add",
+        "args": [
+         {
+          "op": "sum",
+          "doc": 1,
+          "field": "amount"
+         },
+         {
+          "op": "sum",
+          "doc": 2,
+          "field": "amount"
+         }
+        ]
+       },
+       "b": 8000
+      }
+     ]
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/discount-review",
+     "payload": {
+      "first_reference": {
+       "ref_of_doc": 1
+      },
+      "combined_total": {
+       "op": "add",
+       "args": [
+        {
+         "op": "sum",
+         "doc": 1,
+         "field": "amount"
+        },
+        {
+         "op": "sum",
+         "doc": 2,
+         "field": "amount"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "class_is",
+     "doc": 2,
+     "class": "trade"
+    },
+    "do": {
+     "type": "email",
+     "to": "trade.desk@example.com",
+     "subject": "Second paper received",
+     "fields": {
+      "reference": {
+       "ref_of_doc": 2
+      },
+      "total": {
+       "op": "sum",
+       "doc": 2,
+       "field": "amount"
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "ML-1671",
+   "klass": "trade",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Leaflets",
+     556
+    ],
+    [
+     "Posters",
+     320
+    ],
+    [
+     "Booklets",
+     104
+    ],
+    [
+     "Banners",
+     2221
+    ]
+   ],
+   "total": 3201
+  },
+  {
+   "position": 2,
+   "ref": "MK-2807",
+   "klass": "charity",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Leaflets",
+     1840
+    ],
+    [
+     "Posters",
+     773
+    ],
+    [
+     "Booklets",
+     1720
+    ],
+    [
+     "Banners",
+     467
+    ]
+   ],
+   "total": 4800
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "ML-1671"
+  },
+  {
+   "page": 2,
+   "quote": "MK-2807"
+  }
+ ],
+ "id": "M034",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 3
+}

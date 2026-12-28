@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-16",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "Is the accident report consistent with the repair estimate about which part of the forklift was damaged?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "corner"
+  },
+  {
+   "page": 2,
+   "quote": "rear counterweight"
+  }
+ ],
+ "slot": "corner",
+ "reason": "'Corner' does not say front or rear.",
+ "disagreement": "Forks could also be damaged and not quoted; the described impact still differs.",
+ "id": "J008",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

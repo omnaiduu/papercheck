@@ -1,0 +1,120 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_b-flow-11",
+ "variant": "unsure",
+ "struct": "S5",
+ "difficulty": "unsure",
+ "reason": "A class or judgment the decision needs cannot be settled from the papers.",
+ "disagreement": "Someone might act on the likelier reading of an ambiguous paper instead of sending it to a person.",
+ "question": "Classes: \"loan in\" means objects we are borrowing from someone else; \"loan out\" means objects of ours going to someone else.\nRule: If the document is \"loan in\" and its items add up to more than 12, call the webhook https://hooks.example.com/insurance-notice with its reference and total. If it is \"loan out\", whatever the total, email registrar@example.com with subject \"Paper logged\", giving its reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "not sure, send to a person",
+ "action": null,
+ "fired_rule": null,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "loan in": "objects we are borrowing from someone else",
+   "loan out": "objects of ours going to someone else"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "loan in"
+      },
+      {
+       "op": "gt",
+       "a": {
+        "op": "sum",
+        "doc": 1,
+        "field": "items"
+       },
+       "b": 12
+      }
+     ]
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/insurance-notice",
+     "payload": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "items"
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "class_is",
+     "doc": 1,
+     "class": "loan out"
+    },
+    "do": {
+     "type": "email",
+     "to": "registrar@example.com",
+     "subject": "Paper logged",
+     "fields": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "items"
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "FK-9133",
+   "klass": "not sure",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Ceramics",
+     1
+    ],
+    [
+     "Prints",
+     1
+    ],
+    [
+     "Textiles",
+     2
+    ],
+    [
+     "Tools",
+     9
+    ]
+   ],
+   "total": 13
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "FK-9133"
+  }
+ ],
+ "id": "M050",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 0
+}

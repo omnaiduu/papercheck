@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_b-sufficiency-20",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Guidance: a purchase claim needs proof that payment was made (a receipt, or a statement showing the payment). A quotation, order confirmation or price list is not proof of payment. Is the attached evidence enough to support the claim?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 2,
+   "quote": "Quotation - valid for thirty days"
+  }
+ ],
+ "slot": "Quotation - valid for thirty days",
+ "reason": "A quotation does not show payment.",
+ "disagreement": "Some accept a confirmation; the guidance does not.",
+ "id": "J039",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

@@ -1,0 +1,136 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_b-flow-06",
+ "variant": "unsure",
+ "struct": "S3",
+ "difficulty": "unsure",
+ "reason": "A class or judgment the decision needs cannot be settled from the papers.",
+ "disagreement": "Someone might act on the likelier reading of an ambiguous paper instead of sending it to a person.",
+ "question": "Classes: \"event\" means a list for a one-off function; \"contract\" means a list for a standing weekly supply.\nRule: Rule 1: if the first document is \"event\", its trays add up to at least 18, and the answer to \"Does the note record that the customer refused or sent back any of the food?\" is yes for the second document, email kitchen.lead@example.com with subject \"Large list with a problem\", giving the first document's reference, the second document's reference and the total. Rule 2: otherwise, if the answer to that question is yes for the second document, call the webhook https://hooks.example.com/contract-dispute with the second document's reference. Rule 1 has priority. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "not sure, send to a person",
+ "action": null,
+ "fired_rule": null,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "event": "a list for a one-off function",
+   "contract": "a list for a standing weekly supply"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "event"
+      },
+      {
+       "op": "model_yes",
+       "doc": 2,
+       "question": "Does the note record that the customer refused or sent back any of the food?"
+      },
+      {
+       "op": "ge",
+       "a": {
+        "op": "sum",
+        "doc": 1,
+        "field": "trays"
+       },
+       "b": 18
+      }
+     ]
+    },
+    "do": {
+     "type": "email",
+     "to": "kitchen.lead@example.com",
+     "subject": "Large list with a problem",
+     "fields": {
+      "list_reference": {
+       "ref_of_doc": 1
+      },
+      "note_reference": {
+       "ref_of_doc": 2
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "trays"
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "model_yes",
+     "doc": 2,
+     "question": "Does the note record that the customer refused or sent back any of the food?"
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/contract-dispute",
+     "payload": {
+      "note_reference": {
+       "ref_of_doc": 2
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "BK-2665",
+   "klass": "event",
+   "judgment": "no",
+   "judgment_question": "Does the note record that the customer refused or sent back any of the food?",
+   "rows": [
+    [
+     "Savoury",
+     1
+    ],
+    [
+     "Salad",
+     11
+    ],
+    [
+     "Bread",
+     4
+    ],
+    [
+     "Dessert",
+     2
+    ]
+   ],
+   "total": 18
+  },
+  {
+   "position": 2,
+   "ref": "BL-2530",
+   "klass": "none of these",
+   "judgment": "not sure",
+   "judgment_question": "Does the note record that the customer refused or sent back any of the food?",
+   "rows": [],
+   "total": 0
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "BK-2665"
+  },
+  {
+   "page": 2,
+   "quote": "BL-2530"
+  }
+ ],
+ "id": "M006",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 3
+}

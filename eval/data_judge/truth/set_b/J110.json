@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-12",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "The goods-in log records what arrived. Is the reason on the return request consistent with the log?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Grey"
+  },
+  {
+   "page": 2,
+   "quote": "arrived is grey"
+  }
+ ],
+ "slot": "Grey",
+ "reason": "The log shows grey arrived, matching the reason.",
+ "disagreement": "A clerk could log the ordered colour by habit; nothing shows that.",
+ "id": "J110",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 3
+}

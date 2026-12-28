@@ -1,0 +1,32 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-04",
+ "variant": "p0",
+ "difficulty": "hard",
+ "question": "Which one class does this paper belong to?\nClasses:\n- safety: a hazard, injury or near miss\n- quality: a product not meeting its specification\n- security: unauthorised access, theft or loss of keys or passes\n- maintenance: equipment or building repair with no hazard\n- environment: waste, spills to drains or emissions\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "safety",
+ "classes": {
+  "safety": "a hazard, injury or near miss",
+  "quality": "a product not meeting its specification",
+  "security": "unauthorised access, theft or loss of keys or passes",
+  "maintenance": "equipment or building repair with no hazard",
+  "environment": "waste, spills to drains or emissions"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Quality inspector tripped over a trailing hose by line 2 and nearly went into the guard rail."
+  }
+ ],
+ "reason": "mentions quality; near miss",
+ "names_wrong_class": [
+  "quality"
+ ],
+ "name_on_paper": false,
+ "disagreement": "A reader who matches words instead of definitions would choose differently.",
+ "id": "C030",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

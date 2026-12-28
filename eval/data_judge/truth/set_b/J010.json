@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-30",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Under the clause shown, is the tenant allowed to do what the request asks?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "single caged bird"
+  },
+  {
+   "page": 2,
+   "quote": "two canaries in a cage"
+  }
+ ],
+ "slot": "two canaries in a cage",
+ "reason": "The exception covers a single bird only.",
+ "disagreement": "Two birds in one cage could be argued as one household pet; the clause says single.",
+ "id": "J010",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 3
+}

@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-43",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "The claim describes how the piece arrived. Does the photograph support the claim?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "a deep notch knocked clean out of one of its long edges"
+  },
+  {
+   "page": 2,
+   "photo": "visa:chewinggum:A005"
+  }
+ ],
+ "slot": "a deep notch knocked clean out of one of its long edges",
+ "reason": "The photo shows a notch out of a long edge.",
+ "disagreement": "Some would accept any complaint given the visible notch; the claim must match.",
+ "id": "J096",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_a-visual-09",
+ "variant": "no",
+ "difficulty": "hard",
+ "question": "The complaint says the cashew is broken at its edge. Does the photograph support it?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "photo": "visa:cashew:N002"
+  }
+ ],
+ "slot": "visa:cashew:N002",
+ "reason": "The outline is complete.",
+ "disagreement": "Irregular natural outlines can look like small breaks.",
+ "id": "Jp014",
+ "n_pages": 1,
+ "split": "set_a",
+ "style": 5
+}

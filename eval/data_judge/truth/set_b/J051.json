@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-33",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Does the clause permit the supplier to do this without the consent it has not asked for?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "save that consent is not required"
+  },
+  {
+   "page": 2,
+   "quote": "the routine washing of our own floor machines"
+  }
+ ],
+ "slot": "the routine washing of our own floor machines",
+ "reason": "Within the exception, so no consent is needed.",
+ "disagreement": "The notice says 'our own', which places it inside the exception.",
+ "id": "J051",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 3
+}

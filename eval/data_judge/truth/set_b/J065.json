@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-39",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "Does the clause allow the club to refuse the refund?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "unless the reason is"
+  },
+  {
+   "page": 2,
+   "quote": "I have moved house and can no longer easily get to the club."
+  }
+ ],
+ "slot": "I have moved house and can no longer easily get to the club.",
+ "reason": "The distance of the move is not given.",
+ "disagreement": "'Can no longer easily get to' hints at distance but does not state it.",
+ "id": "J065",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 0
+}

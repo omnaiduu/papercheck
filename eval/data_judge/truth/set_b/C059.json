@@ -1,0 +1,27 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-01",
+ "variant": "p2",
+ "difficulty": "hard",
+ "question": "Which one class does this paper belong to?\nClasses:\n- urgent: someone is at risk of harm, or property is being damaged right now\n- normal: a fault or request that can wait for the next working day without harm\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "urgent",
+ "classes": {
+  "urgent": "someone is at risk of harm, or property is being damaged right now",
+  "normal": "a fault or request that can wait for the next working day without harm"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "No rush at all, and sorry to bother you, but there is a strong smell of gas in the kitchen since this morning."
+  }
+ ],
+ "reason": "says no rush; risk of harm",
+ "names_wrong_class": [],
+ "name_on_paper": false,
+ "disagreement": "A reader who matches words instead of definitions would choose differently.",
+ "id": "C059",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

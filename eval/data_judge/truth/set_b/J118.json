@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-49",
+ "variant": "yes",
+ "difficulty": "hard",
+ "question": "The rule asks for proof of delivery: a paper showing that the goods reached the customer, signed or stamped by the receiver. Does page 2 serve as proof of delivery?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 2,
+   "quote": "Delivery note, received in good order"
+  },
+  {
+   "page": 2,
+   "quote": "Recd 10 boxes - S. Ahmed"
+  }
+ ],
+ "slot": "Delivery note, received in good order\n~ Recd 10 boxes - S. Ahmed",
+ "reason": "A delivery note signed by the receiver.",
+ "disagreement": "Both carry handwriting; only one is the receiver's.",
+ "id": "J118",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 2
+}

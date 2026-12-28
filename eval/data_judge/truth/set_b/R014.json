@@ -1,0 +1,17 @@
+{
+ "kind": "routing",
+ "group": "routing",
+ "scenario": "set_b-routing-13",
+ "variant": "model",
+ "difficulty": "clear",
+ "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Flag the expense if the stated purpose looks personal rather than for the business.",
+ "rule": "Flag the expense if the stated purpose looks personal rather than for the business.",
+ "answer": "model",
+ "code_part": [],
+ "model_part": "Does the stated purpose look personal rather than business?",
+ "reason": "The condition turns on what words or a picture mean; no fixed operation settles it.",
+ "disagreement": "A rule agent could ask the model for more than needed (for example to read a date); the split asks the model only for meaning.",
+ "id": "R014",
+ "n_pages": 0,
+ "split": "set_b"
+}

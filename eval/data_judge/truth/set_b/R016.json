@@ -1,0 +1,19 @@
+{
+ "kind": "routing",
+ "group": "routing",
+ "scenario": "set_b-routing-27",
+ "variant": "code",
+ "difficulty": "clear",
+ "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Reject the certificate if the dates it covers do not include every day of the absence.",
+ "rule": "Reject the certificate if the dates it covers do not include every day of the absence.",
+ "answer": "code",
+ "code_part": [
+  "absence.start >= cert.start and absence.end <= cert.end"
+ ],
+ "model_part": null,
+ "reason": "Every condition is a comparison, sum, date difference or presence test on printed values.",
+ "disagreement": "A rule agent could ask the model for more than needed (for example to read a date); the split asks the model only for meaning.",
+ "id": "R016",
+ "n_pages": 0,
+ "split": "set_b"
+}

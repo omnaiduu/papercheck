@@ -1,0 +1,17 @@
+{
+ "kind": "routing",
+ "group": "routing",
+ "scenario": "set_b-routing-25",
+ "variant": "model",
+ "difficulty": "clear",
+ "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Fail the mileage claim if the account of the journey does not fit the site log.",
+ "rule": "Fail the mileage claim if the account of the journey does not fit the site log.",
+ "answer": "model",
+ "code_part": [],
+ "model_part": "Is the account of the journey consistent with the site log?",
+ "reason": "The condition turns on what words or a picture mean; no fixed operation settles it.",
+ "disagreement": "A rule agent could ask the model for more than needed (for example to read a date); the split asks the model only for meaning.",
+ "id": "R001",
+ "n_pages": 0,
+ "split": "set_b"
+}

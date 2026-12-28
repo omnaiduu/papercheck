@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_b-meaning-04",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "Leave policy: compassionate leave is for the death or serious illness of a close family member or dependant. Routine appointments, celebrations and household matters are not covered. Does the stated reason fall within compassionate leave?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Something has come up at home with my father and I need to be there for him."
+  }
+ ],
+ "slot": "Something has come up at home with my father and I need to be there for him.",
+ "reason": "It does not say whether this is illness or anything serious.",
+ "disagreement": "Some would accept 'something has come up' out of kindness.",
+ "id": "J046",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 1
+}

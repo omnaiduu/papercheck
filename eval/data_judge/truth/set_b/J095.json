@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-38",
+ "variant": "no",
+ "difficulty": "hard",
+ "question": "Does the licence condition permit the work at the time stated?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "emergency work"
+  },
+  {
+   "page": 2,
+   "quote": "broke out a wall early so that the plasterers could start on Monday"
+  }
+ ],
+ "slot": "broke out a wall early so that the plasterers could start on Monday",
+ "reason": "Programme convenience, not an emergency.",
+ "disagreement": "Whether the leak could have been stopped at a valve is debatable.",
+ "id": "J095",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 2
+}

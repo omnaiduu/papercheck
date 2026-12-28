@@ -1,0 +1,17 @@
+{
+ "kind": "routing",
+ "group": "routing",
+ "scenario": "set_b-routing-10",
+ "variant": "model",
+ "difficulty": "clear",
+ "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Reject the leave form if the reason does not fit the compassionate leave policy.",
+ "rule": "Reject the leave form if the reason does not fit the compassionate leave policy.",
+ "answer": "model",
+ "code_part": [],
+ "model_part": "Does the stated reason fit the compassionate leave policy?",
+ "reason": "The condition turns on what words or a picture mean; no fixed operation settles it.",
+ "disagreement": "A rule agent could ask the model for more than needed (for example to read a date); the split asks the model only for meaning.",
+ "id": "R007",
+ "n_pages": 0,
+ "split": "set_b"
+}

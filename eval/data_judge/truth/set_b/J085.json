@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-40",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Look at the photograph. Is the chewing gum piece shown visibly damaged (a piece or corner missing)?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "photo": "visa:chewinggum:A016"
+  }
+ ],
+ "slot": "visa:chewinggum:A016",
+ "reason": "A chunk is missing from the edge.",
+ "disagreement": "Tiny surface marks on a whole piece are not missing material.",
+ "id": "J085",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 0
+}

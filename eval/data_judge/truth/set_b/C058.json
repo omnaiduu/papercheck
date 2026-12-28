@@ -1,0 +1,31 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-11",
+ "variant": "p4",
+ "difficulty": "unsure",
+ "question": "Which one class does this paper belong to?\nClasses:\n- design: changes to drawings, sizes, materials or appearance\n- site: what happens on the building plot: deliveries, access, labour, weather\n- money: prices, variations to the sum, payments\n- permits: approvals from a public authority\n- handover: completion, keys, defects list at the end\n- other supplier: an offer from a business we do not yet use\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "not sure",
+ "classes": {
+  "design": "changes to drawings, sizes, materials or appearance",
+  "site": "what happens on the building plot: deliveries, access, labour, weather",
+  "money": "prices, variations to the sum, payments",
+  "permits": "approvals from a public authority",
+  "handover": "completion, keys, defects list at the end",
+  "other supplier": "an offer from a business we do not yet use"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "If we switch to oak stairs, what would that add to the price?"
+  }
+ ],
+ "reason": "design change and price",
+ "names_wrong_class": [],
+ "name_on_paper": false,
+ "disagreement": "A reader could pick one of the two classes on instinct.",
+ "id": "C058",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_b-meaning-03",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Rule: the invoice line must be for the work that was ordered. Different words for the same job are fine; a different job, or a different part of the building, is not. Is the invoiced work the work that was ordered?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "rear slope"
+  },
+  {
+   "page": 2,
+   "quote": "Renewal of broken and lost slating, front pitch of store building"
+  }
+ ],
+ "slot": "Renewal of broken and lost slating, front pitch of store building",
+ "reason": "The front slope was not ordered.",
+ "disagreement": "'Store building' versus 'warehouse' could be questioned.",
+ "id": "J099",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 3
+}

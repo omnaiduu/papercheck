@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-43",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "The claim describes how the piece arrived. Does the photograph support the claim?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "a split running right through, in two halves"
+  },
+  {
+   "page": 2,
+   "photo": "visa:chewinggum:A005"
+  }
+ ],
+ "slot": "a split running right through, in two halves",
+ "reason": "The piece is in one part.",
+ "disagreement": "Some would accept any complaint given the visible notch; the claim must match.",
+ "id": "J038",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

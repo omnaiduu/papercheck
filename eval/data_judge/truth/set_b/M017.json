@@ -1,0 +1,177 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_b-flow-05",
+ "variant": "base",
+ "struct": "S2",
+ "difficulty": "hard",
+ "reason": "All conditions of rule 1 hold.",
+ "disagreement": "Someone could read 'exactly', 'more than' or the paper order differently; the rule text states them.",
+ "question": "Classes: \"classroom\" means spending used directly by pupils in lessons; \"premises\" means spending on the building or grounds.\nRule: Rule 1: if the first document is \"classroom\" and the amount of the first and second documents together come to more than 15000, call the webhook https://hooks.example.com/governor-approval with the first document's reference and the combined total. Rule 2: if the second document is \"premises\", email estates@example.com with subject \"Second paper received\", giving the second document's reference and total. If both rules apply, only rule 1 fires. If neither applies, do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "webhook",
+ "action": {
+  "type": "webhook",
+  "url": "https://hooks.example.com/governor-approval",
+  "payload": {
+   "first_reference": "HK-1024",
+   "combined_total": 15001
+  }
+ },
+ "fired_rule": 1,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "classroom": "spending used directly by pupils in lessons",
+   "premises": "spending on the building or grounds"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "classroom"
+      },
+      {
+       "op": "gt",
+       "a": {
+        "op": "add",
+        "args": [
+         {
+          "op": "sum",
+          "doc": 1,
+          "field": "amount"
+         },
+         {
+          "op": "sum",
+          "doc": 2,
+          "field": "amount"
+         }
+        ]
+       },
+       "b": 15000
+      }
+     ]
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/governor-approval",
+     "payload": {
+      "first_reference": {
+       "ref_of_doc": 1
+      },
+      "combined_total": {
+       "op": "add",
+       "args": [
+        {
+         "op": "sum",
+         "doc": 1,
+         "field": "amount"
+        },
+        {
+         "op": "sum",
+         "doc": 2,
+         "field": "amount"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "class_is",
+     "doc": 2,
+     "class": "premises"
+    },
+    "do": {
+     "type": "email",
+     "to": "estates@example.com",
+     "subject": "Second paper received",
+     "fields": {
+      "reference": {
+       "ref_of_doc": 2
+      },
+      "total": {
+       "op": "sum",
+       "doc": 2,
+       "field": "amount"
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "HK-1024",
+   "klass": "classroom",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Line 1",
+     3195
+    ],
+    [
+     "Line 2",
+     5131
+    ],
+    [
+     "Line 3",
+     423
+    ],
+    [
+     "Line 4",
+     251
+    ]
+   ],
+   "total": 9000
+  },
+  {
+   "position": 2,
+   "ref": "HL-7214",
+   "klass": "premises",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Line 1",
+     958
+    ],
+    [
+     "Line 2",
+     1411
+    ],
+    [
+     "Line 3",
+     941
+    ],
+    [
+     "Line 4",
+     2691
+    ]
+   ],
+   "total": 6001
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "HK-1024"
+  },
+  {
+   "page": 2,
+   "quote": "HL-7214"
+  }
+ ],
+ "id": "M017",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 3
+}

@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_a-meaning-00",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Guidance: parking is repaid only for visits made for work, not for the normal commute to the usual office. Does the reason given make this parking repayable?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Parked by our own office on an ordinary day as the bus was late."
+  }
+ ],
+ "slot": "Parked by our own office on an ordinary day as the bus was late.",
+ "reason": "Ordinary commute to the usual office.",
+ "disagreement": "'Weir Road' sounds like a site; the reason has to say it was for work.",
+ "id": "Jp010",
+ "n_pages": 1,
+ "split": "set_a",
+ "style": 4
+}

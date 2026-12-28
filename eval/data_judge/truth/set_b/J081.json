@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_b-meaning-04",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Leave policy: compassionate leave is for the death or serious illness of a close family member or dependant. Routine appointments, celebrations and household matters are not covered. Does the stated reason fall within compassionate leave?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "My father was taken into intensive care last night and I need to be with him."
+  }
+ ],
+ "slot": "My father was taken into intensive care last night and I need to be with him.",
+ "reason": "Serious illness of a close family member.",
+ "disagreement": "Some would accept 'something has come up' out of kindness.",
+ "id": "J081",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 1
+}

@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_b-meaning-03",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "Rule: the invoice line must be for the work that was ordered. Different words for the same job are fine; a different job, or a different part of the building, is not. Is the invoiced work the work that was ordered?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "rear slope"
+  },
+  {
+   "page": 2,
+   "quote": "Roofing attendance and materials at store building as instructed"
+  }
+ ],
+ "slot": "Roofing attendance and materials at store building as instructed",
+ "reason": "The line does not say what was done or where.",
+ "disagreement": "'Store building' versus 'warehouse' could be questioned.",
+ "id": "J052",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 3
+}

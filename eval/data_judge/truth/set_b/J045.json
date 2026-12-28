@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_b-sufficiency-26",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Guidance: a warranty claim needs proof of purchase that shows both the date and the item. Is the proof attached here sufficient?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 2,
+   "quote": "12 May 2026 - GENERAL GOODS - 1,450.00"
+  }
+ ],
+ "slot": "12 May 2026 - GENERAL GOODS - 1,450.00",
+ "reason": "The item is not identified.",
+ "disagreement": "The amount may match the kettle price; the receipt must show the item.",
+ "id": "J045",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 0
+}

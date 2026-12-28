@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-11",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Is the account of where the employee was consistent across the two papers?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Coldwater Farm"
+  },
+  {
+   "page": 2,
+   "quote": "Coldwater Farm"
+  }
+ ],
+ "slot": "Coldwater Farm",
+ "reason": "Both put the surveyor at Coldwater Farm all day.",
+ "disagreement": "A quarry could be next to the farm; the claim names it as a different site.",
+ "id": "J075",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-38",
+ "variant": "yes",
+ "difficulty": "hard",
+ "question": "Does the licence condition permit the work at the time stated?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "emergency work"
+  },
+  {
+   "page": 2,
+   "quote": "broke out a wall to stop a gushing water main from flooding the floors below"
+  }
+ ],
+ "slot": "broke out a wall to stop a gushing water main from flooding the floors below",
+ "reason": "Emergency work to prevent serious damage.",
+ "disagreement": "Whether the leak could have been stopped at a valve is debatable.",
+ "id": "J053",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 2
+}

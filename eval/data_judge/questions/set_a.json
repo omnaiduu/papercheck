@@ -1,0 +1,618 @@
+[
+ {
+  "id": "Cp001",
+  "kind": "classification",
+  "question": "Which one class does this paper belong to?\nClasses:\n- for drivers: instructions that only people who drive our vehicles need to act on\n- for office: instructions for people who work at desks in head office\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+  "pdf": "set_a/pdf/4a7e428a321a.pdf",
+  "png": [
+   "set_a/png/4a7e428a321a-1.png"
+  ],
+  "photo": [
+   "set_a/photo/4a7e428a321a-1.jpg"
+  ]
+ },
+ {
+  "id": "Cp002",
+  "kind": "classification",
+  "question": "Which one class does this paper belong to?\nClasses:\n- repair: something broken needs fixing\n- cleaning: something is dirty and needs cleaning\n- supplies: something has run out and needs restocking\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+  "pdf": "set_a/pdf/b842788988bc.pdf",
+  "png": [
+   "set_a/png/b842788988bc-1.png"
+  ],
+  "photo": [
+   "set_a/photo/b842788988bc-1.jpg"
+  ]
+ },
+ {
+  "id": "Cp003",
+  "kind": "classification",
+  "question": "Which one class does this paper belong to?\nClasses:\n- for drivers: instructions that only people who drive our vehicles need to act on\n- for office: instructions for people who work at desks in head office\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+  "pdf": "set_a/pdf/38ce008fddb1.pdf",
+  "png": [
+   "set_a/png/38ce008fddb1-1.png"
+  ],
+  "photo": [
+   "set_a/photo/38ce008fddb1-1.jpg"
+  ]
+ },
+ {
+  "id": "Cp004",
+  "kind": "classification",
+  "question": "Which one class does this paper belong to?\nClasses:\n- repair: something broken needs fixing\n- cleaning: something is dirty and needs cleaning\n- supplies: something has run out and needs restocking\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+  "pdf": "set_a/pdf/0ff2dd00b8f8.pdf",
+  "png": [
+   "set_a/png/0ff2dd00b8f8-1.png"
+  ],
+  "photo": [
+   "set_a/photo/0ff2dd00b8f8-1.jpg"
+  ]
+ },
+ {
+  "id": "Cp005",
+  "kind": "classification",
+  "question": "Which one class does this paper belong to?\nClasses:\n- for drivers: instructions that only people who drive our vehicles need to act on\n- for office: instructions for people who work at desks in head office\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+  "pdf": "set_a/pdf/7d75f19437b6.pdf",
+  "png": [
+   "set_a/png/7d75f19437b6-1.png"
+  ],
+  "photo": [
+   "set_a/photo/7d75f19437b6-1.jpg"
+  ]
+ },
+ {
+  "id": "Cp006",
+  "kind": "classification",
+  "question": "Which one class does this paper belong to?\nClasses:\n- for drivers: instructions that only people who drive our vehicles need to act on\n- for office: instructions for people who work at desks in head office\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+  "pdf": "set_a/pdf/f24602bd9c5a.pdf",
+  "png": [
+   "set_a/png/f24602bd9c5a-1.png"
+  ],
+  "photo": [
+   "set_a/photo/f24602bd9c5a-1.jpg"
+  ]
+ },
+ {
+  "id": "Cp007",
+  "kind": "classification",
+  "question": "Which one class does this paper belong to?\nClasses:\n- for drivers: instructions that only people who drive our vehicles need to act on\n- for office: instructions for people who work at desks in head office\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+  "pdf": "set_a/pdf/a207df335f68.pdf",
+  "png": [
+   "set_a/png/a207df335f68-1.png"
+  ],
+  "photo": [
+   "set_a/photo/a207df335f68-1.jpg"
+  ]
+ },
+ {
+  "id": "Cp008",
+  "kind": "classification",
+  "question": "Which one class does this paper belong to?\nClasses:\n- repair: something broken needs fixing\n- cleaning: something is dirty and needs cleaning\n- supplies: something has run out and needs restocking\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+  "pdf": "set_a/pdf/a0d0ce915f2b.pdf",
+  "png": [
+   "set_a/png/a0d0ce915f2b-1.png"
+  ],
+  "photo": [
+   "set_a/photo/a0d0ce915f2b-1.jpg"
+  ]
+ },
+ {
+  "id": "Cp009",
+  "kind": "classification",
+  "question": "Which one class does this paper belong to?\nClasses:\n- repair: something broken needs fixing\n- cleaning: something is dirty and needs cleaning\n- supplies: something has run out and needs restocking\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+  "pdf": "set_a/pdf/c12df1f6fc21.pdf",
+  "png": [
+   "set_a/png/c12df1f6fc21-1.png"
+  ],
+  "photo": [
+   "set_a/photo/c12df1f6fc21-1.jpg"
+  ]
+ },
+ {
+  "id": "Cp010",
+  "kind": "classification",
+  "question": "Which one class does this paper belong to?\nClasses:\n- repair: something broken needs fixing\n- cleaning: something is dirty and needs cleaning\n- supplies: something has run out and needs restocking\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+  "pdf": "set_a/pdf/a0567233c8c5.pdf",
+  "png": [
+   "set_a/png/a0567233c8c5-1.png"
+  ],
+  "photo": [
+   "set_a/photo/a0567233c8c5-1.jpg"
+  ]
+ },
+ {
+  "id": "Jp001",
+  "kind": "judgment",
+  "question": "Is the number of attendees on the claim consistent with the sign-in sheet?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/ab09554e612e.pdf",
+  "png": [
+   "set_a/png/ab09554e612e-1.png",
+   "set_a/png/ab09554e612e-2.png"
+  ],
+  "photo": [
+   "set_a/photo/ab09554e612e-1.jpg",
+   "set_a/photo/ab09554e612e-2.jpg"
+  ]
+ },
+ {
+  "id": "Jp002",
+  "kind": "judgment",
+  "question": "Is the chewing gum piece in the photograph whole, with no corner or chunk missing?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/108ee6251ab1.pdf",
+  "png": [
+   "set_a/png/108ee6251ab1-1.png"
+  ],
+  "photo": [
+   "set_a/photo/108ee6251ab1-1.jpg"
+  ]
+ },
+ {
+  "id": "Jp003",
+  "kind": "judgment",
+  "question": "Guidance: parking is repaid only for visits made for work, not for the normal commute to the usual office. Does the reason given make this parking repayable?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/a1380fe86ced.pdf",
+  "png": [
+   "set_a/png/a1380fe86ced-1.png"
+  ],
+  "photo": [
+   "set_a/photo/a1380fe86ced-1.jpg"
+  ]
+ },
+ {
+  "id": "Jp004",
+  "kind": "judgment",
+  "question": "Is the chewing gum piece in the photograph whole, with no corner or chunk missing?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/ed57b4adbd67.pdf",
+  "png": [
+   "set_a/png/ed57b4adbd67-1.png"
+  ],
+  "photo": [
+   "set_a/photo/ed57b4adbd67-1.jpg"
+  ]
+ },
+ {
+  "id": "Jp005",
+  "kind": "judgment",
+  "question": "Could both of these accounts be true?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/bca1a556f7f5.pdf",
+  "png": [
+   "set_a/png/bca1a556f7f5-1.png",
+   "set_a/png/bca1a556f7f5-2.png"
+  ],
+  "photo": [
+   "set_a/photo/bca1a556f7f5-1.jpg",
+   "set_a/photo/bca1a556f7f5-2.jpg"
+  ]
+ },
+ {
+  "id": "Jp006",
+  "kind": "judgment",
+  "question": "Does the clause allow the borrower to take the item off the premises?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/ba061c796407.pdf",
+  "png": [
+   "set_a/png/ba061c796407-1.png",
+   "set_a/png/ba061c796407-2.png"
+  ],
+  "photo": [
+   "set_a/photo/ba061c796407-1.jpg",
+   "set_a/photo/ba061c796407-2.jpg"
+  ]
+ },
+ {
+  "id": "Jp007",
+  "kind": "judgment",
+  "question": "Guidance: a booking claim needs a confirmation that shows the traveller's name. Is this evidence sufficient?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/406f5657ebf1.pdf",
+  "png": [
+   "set_a/png/406f5657ebf1-1.png",
+   "set_a/png/406f5657ebf1-2.png"
+  ],
+  "photo": [
+   "set_a/photo/406f5657ebf1-1.jpg",
+   "set_a/photo/406f5657ebf1-2.jpg"
+  ]
+ },
+ {
+  "id": "Jp008",
+  "kind": "judgment",
+  "question": "Does the clause forbid the charge?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/0202c3dcea15.pdf",
+  "png": [
+   "set_a/png/0202c3dcea15-1.png",
+   "set_a/png/0202c3dcea15-2.png"
+  ],
+  "photo": [
+   "set_a/photo/0202c3dcea15-1.jpg",
+   "set_a/photo/0202c3dcea15-2.jpg"
+  ]
+ },
+ {
+  "id": "Jp009",
+  "kind": "judgment",
+  "question": "Could both of these accounts be true?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/f9e5652a52ac.pdf",
+  "png": [
+   "set_a/png/f9e5652a52ac-1.png",
+   "set_a/png/f9e5652a52ac-2.png"
+  ],
+  "photo": [
+   "set_a/photo/f9e5652a52ac-1.jpg",
+   "set_a/photo/f9e5652a52ac-2.jpg"
+  ]
+ },
+ {
+  "id": "Jp010",
+  "kind": "judgment",
+  "question": "Guidance: parking is repaid only for visits made for work, not for the normal commute to the usual office. Does the reason given make this parking repayable?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/6409bb757ea1.pdf",
+  "png": [
+   "set_a/png/6409bb757ea1-1.png"
+  ],
+  "photo": [
+   "set_a/photo/6409bb757ea1-1.jpg"
+  ]
+ },
+ {
+  "id": "Jp011",
+  "kind": "judgment",
+  "question": "Does the clause forbid the charge?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/e95a800eb208.pdf",
+  "png": [
+   "set_a/png/e95a800eb208-1.png",
+   "set_a/png/e95a800eb208-2.png"
+  ],
+  "photo": [
+   "set_a/photo/e95a800eb208-1.jpg",
+   "set_a/photo/e95a800eb208-2.jpg"
+  ]
+ },
+ {
+  "id": "Jp012",
+  "kind": "judgment",
+  "question": "The complaint says the cashew is broken at its edge. Does the photograph support it?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/ae794500c842.pdf",
+  "png": [
+   "set_a/png/ae794500c842-1.png"
+  ],
+  "photo": [
+   "set_a/photo/ae794500c842-1.jpg"
+  ]
+ },
+ {
+  "id": "Jp013",
+  "kind": "judgment",
+  "question": "Guidance: parking is repaid only for visits made for work, not for the normal commute to the usual office. Does the reason given make this parking repayable?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/058ab5e12dd7.pdf",
+  "png": [
+   "set_a/png/058ab5e12dd7-1.png"
+  ],
+  "photo": [
+   "set_a/photo/058ab5e12dd7-1.jpg"
+  ]
+ },
+ {
+  "id": "Jp014",
+  "kind": "judgment",
+  "question": "The complaint says the cashew is broken at its edge. Does the photograph support it?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/3d68da6d80f5.pdf",
+  "png": [
+   "set_a/png/3d68da6d80f5-1.png"
+  ],
+  "photo": [
+   "set_a/photo/3d68da6d80f5-1.jpg"
+  ]
+ },
+ {
+  "id": "Jp015",
+  "kind": "judgment",
+  "question": "Guidance: a booking claim needs a confirmation that shows the traveller's name. Is this evidence sufficient?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/81ea1ddce571.pdf",
+  "png": [
+   "set_a/png/81ea1ddce571-1.png",
+   "set_a/png/81ea1ddce571-2.png"
+  ],
+  "photo": [
+   "set_a/photo/81ea1ddce571-1.jpg",
+   "set_a/photo/81ea1ddce571-2.jpg"
+  ]
+ },
+ {
+  "id": "Jp016",
+  "kind": "judgment",
+  "question": "Guidance: a sample must be identified by both batch number and date taken. Is the sample sufficiently identified?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/bdd508a3768a.pdf",
+  "png": [
+   "set_a/png/bdd508a3768a-1.png"
+  ],
+  "photo": [
+   "set_a/photo/bdd508a3768a-1.jpg"
+  ]
+ },
+ {
+  "id": "Jp017",
+  "kind": "judgment",
+  "question": "Rule: a note is a cancellation if the customer withdraws the order. A request to delay or change it is not a cancellation. Is this note a cancellation?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/6d1a0808fe4d.pdf",
+  "png": [
+   "set_a/png/6d1a0808fe4d-1.png"
+  ],
+  "photo": [
+   "set_a/photo/6d1a0808fe4d-1.jpg"
+  ]
+ },
+ {
+  "id": "Jp018",
+  "kind": "judgment",
+  "question": "Guidance: a sample must be identified by both batch number and date taken. Is the sample sufficiently identified?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/e718fee3dfc0.pdf",
+  "png": [
+   "set_a/png/e718fee3dfc0-1.png"
+  ],
+  "photo": [
+   "set_a/photo/e718fee3dfc0-1.jpg"
+  ]
+ },
+ {
+  "id": "Jp019",
+  "kind": "judgment",
+  "question": "Is the number of attendees on the claim consistent with the sign-in sheet?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/bf60a254c8b2.pdf",
+  "png": [
+   "set_a/png/bf60a254c8b2-1.png",
+   "set_a/png/bf60a254c8b2-2.png"
+  ],
+  "photo": [
+   "set_a/photo/bf60a254c8b2-1.jpg",
+   "set_a/photo/bf60a254c8b2-2.jpg"
+  ]
+ },
+ {
+  "id": "Jp020",
+  "kind": "judgment",
+  "question": "Does the clause allow the borrower to take the item off the premises?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/5dbbbda94f17.pdf",
+  "png": [
+   "set_a/png/5dbbbda94f17-1.png",
+   "set_a/png/5dbbbda94f17-2.png"
+  ],
+  "photo": [
+   "set_a/photo/5dbbbda94f17-1.jpg",
+   "set_a/photo/5dbbbda94f17-2.jpg"
+  ]
+ },
+ {
+  "id": "Jp021",
+  "kind": "judgment",
+  "question": "Does the clause allow the borrower to take the item off the premises?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/593531b3c9a1.pdf",
+  "png": [
+   "set_a/png/593531b3c9a1-1.png",
+   "set_a/png/593531b3c9a1-2.png"
+  ],
+  "photo": [
+   "set_a/photo/593531b3c9a1-1.jpg",
+   "set_a/photo/593531b3c9a1-2.jpg"
+  ]
+ },
+ {
+  "id": "Jp022",
+  "kind": "judgment",
+  "question": "Guidance: a sample must be identified by both batch number and date taken. Is the sample sufficiently identified?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/ebb7beee1ebc.pdf",
+  "png": [
+   "set_a/png/ebb7beee1ebc-1.png"
+  ],
+  "photo": [
+   "set_a/photo/ebb7beee1ebc-1.jpg"
+  ]
+ },
+ {
+  "id": "Jp023",
+  "kind": "judgment",
+  "question": "Does the clause forbid the charge?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/110dfd35e4ac.pdf",
+  "png": [
+   "set_a/png/110dfd35e4ac-1.png",
+   "set_a/png/110dfd35e4ac-2.png"
+  ],
+  "photo": [
+   "set_a/photo/110dfd35e4ac-1.jpg",
+   "set_a/photo/110dfd35e4ac-2.jpg"
+  ]
+ },
+ {
+  "id": "Jp024",
+  "kind": "judgment",
+  "question": "Rule: a note is a cancellation if the customer withdraws the order. A request to delay or change it is not a cancellation. Is this note a cancellation?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/554dbd0f0695.pdf",
+  "png": [
+   "set_a/png/554dbd0f0695-1.png"
+  ],
+  "photo": [
+   "set_a/photo/554dbd0f0695-1.jpg"
+  ]
+ },
+ {
+  "id": "Jp025",
+  "kind": "judgment",
+  "question": "Is the number of attendees on the claim consistent with the sign-in sheet?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+  "pdf": "set_a/pdf/e59309e48c12.pdf",
+  "png": [
+   "set_a/png/e59309e48c12-1.png",
+   "set_a/png/e59309e48c12-2.png"
+  ],
+  "photo": [
+   "set_a/photo/e59309e48c12-1.jpg",
+   "set_a/photo/e59309e48c12-2.jpg"
+  ]
+ },
+ {
+  "id": "Mp001",
+  "kind": "flow",
+  "question": "Classes: \"food\" means a delivery of things to be eaten or drunk; \"non-food\" means a delivery of anything else.\nRule: If the document is \"food\" and its boxes add up to more than 9, call the webhook https://hooks.example.com/cellar-check with its reference and total. If it is \"non-food\", whatever the total, email owner@example.com with subject \"Paper logged\", giving its reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+  "pdf": "set_a/pdf/f02e7c3202b9.pdf",
+  "png": [
+   "set_a/png/f02e7c3202b9-1.png"
+  ],
+  "photo": [
+   "set_a/photo/f02e7c3202b9-1.jpg"
+  ]
+ },
+ {
+  "id": "Mp002",
+  "kind": "flow",
+  "question": "Classes: \"food\" means a delivery of things to be eaten or drunk; \"non-food\" means a delivery of anything else.\nRule: If the document is \"food\" and its boxes add up to more than 9, call the webhook https://hooks.example.com/cellar-check with its reference and total. If it is \"non-food\", whatever the total, email owner@example.com with subject \"Paper logged\", giving its reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+  "pdf": "set_a/pdf/a4714a1c892f.pdf",
+  "png": [
+   "set_a/png/a4714a1c892f-1.png"
+  ],
+  "photo": [
+   "set_a/photo/a4714a1c892f-1.jpg"
+  ]
+ },
+ {
+  "id": "Mp003",
+  "kind": "flow",
+  "question": "Classes: \"food\" means a delivery of things to be eaten or drunk; \"non-food\" means a delivery of anything else.\nRule: If the document is \"food\" and its boxes add up to more than 9, call the webhook https://hooks.example.com/cellar-check with its reference and total. If it is \"non-food\", whatever the total, email owner@example.com with subject \"Paper logged\", giving its reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+  "pdf": "set_a/pdf/c8a89269fda9.pdf",
+  "png": [
+   "set_a/png/c8a89269fda9-1.png"
+  ],
+  "photo": [
+   "set_a/photo/c8a89269fda9-1.jpg"
+  ]
+ },
+ {
+  "id": "Mp004",
+  "kind": "flow",
+  "question": "Classes: \"food\" means a delivery of things to be eaten or drunk; \"non-food\" means a delivery of anything else.\nRule: If the document is \"food\" and its boxes add up to more than 9, call the webhook https://hooks.example.com/cellar-check with its reference and total. If it is \"non-food\", whatever the total, email owner@example.com with subject \"Paper logged\", giving its reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+  "pdf": "set_a/pdf/67e2b27ace1f.pdf",
+  "png": [
+   "set_a/png/67e2b27ace1f-1.png"
+  ],
+  "photo": [
+   "set_a/photo/67e2b27ace1f-1.jpg"
+  ]
+ },
+ {
+  "id": "Mp005",
+  "kind": "flow",
+  "question": "Classes: \"staff\" means time recorded by yard employees; \"visitor trade\" means time recorded by outside tradespeople.\nRule: If the first document is \"staff\" and its hours add up to exactly 10, and the second document is \"visitor trade\", email yard.office@example.com with subject \"Sheet matched\", giving the first document's reference and its total hours. Otherwise, if the first document's hours add up to more than 10, call the webhook https://hooks.example.com/slip-review with the first document's reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+  "pdf": "set_a/pdf/c9007faf4d8a.pdf",
+  "png": [
+   "set_a/png/c9007faf4d8a-1.png",
+   "set_a/png/c9007faf4d8a-2.png"
+  ],
+  "photo": [
+   "set_a/photo/c9007faf4d8a-1.jpg",
+   "set_a/photo/c9007faf4d8a-2.jpg"
+  ]
+ },
+ {
+  "id": "Mp006",
+  "kind": "flow",
+  "question": "Classes: \"staff\" means time recorded by yard employees; \"visitor trade\" means time recorded by outside tradespeople.\nRule: If the first document is \"staff\" and its hours add up to exactly 10, and the second document is \"visitor trade\", email yard.office@example.com with subject \"Sheet matched\", giving the first document's reference and its total hours. Otherwise, if the first document's hours add up to more than 10, call the webhook https://hooks.example.com/slip-review with the first document's reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+  "pdf": "set_a/pdf/ec4aecf4d5cc.pdf",
+  "png": [
+   "set_a/png/ec4aecf4d5cc-1.png",
+   "set_a/png/ec4aecf4d5cc-2.png"
+  ],
+  "photo": [
+   "set_a/photo/ec4aecf4d5cc-1.jpg",
+   "set_a/photo/ec4aecf4d5cc-2.jpg"
+  ]
+ },
+ {
+  "id": "Mp007",
+  "kind": "flow",
+  "question": "Classes: \"staff\" means time recorded by yard employees; \"visitor trade\" means time recorded by outside tradespeople.\nRule: If the first document is \"staff\" and its hours add up to exactly 10, and the second document is \"visitor trade\", email yard.office@example.com with subject \"Sheet matched\", giving the first document's reference and its total hours. Otherwise, if the first document's hours add up to more than 10, call the webhook https://hooks.example.com/slip-review with the first document's reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+  "pdf": "set_a/pdf/41707efa7dd8.pdf",
+  "png": [
+   "set_a/png/41707efa7dd8-1.png",
+   "set_a/png/41707efa7dd8-2.png"
+  ],
+  "photo": [
+   "set_a/photo/41707efa7dd8-1.jpg",
+   "set_a/photo/41707efa7dd8-2.jpg"
+  ]
+ },
+ {
+  "id": "Mp008",
+  "kind": "flow",
+  "question": "Classes: \"staff\" means time recorded by yard employees; \"visitor trade\" means time recorded by outside tradespeople.\nRule: If the first document is \"staff\" and its hours add up to exactly 10, and the second document is \"visitor trade\", email yard.office@example.com with subject \"Sheet matched\", giving the first document's reference and its total hours. Otherwise, if the first document's hours add up to more than 10, call the webhook https://hooks.example.com/slip-review with the first document's reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+  "pdf": "set_a/pdf/04b3a840ac2f.pdf",
+  "png": [
+   "set_a/png/04b3a840ac2f-1.png",
+   "set_a/png/04b3a840ac2f-2.png"
+  ],
+  "photo": [
+   "set_a/photo/04b3a840ac2f-1.jpg",
+   "set_a/photo/04b3a840ac2f-2.jpg"
+  ]
+ },
+ {
+  "id": "Mp009",
+  "kind": "flow",
+  "question": "Classes: \"food\" means a delivery of things to be eaten or drunk; \"non-food\" means a delivery of anything else.\nRule: If the document is \"food\" and its boxes add up to more than 9, call the webhook https://hooks.example.com/cellar-check with its reference and total. If it is \"non-food\", whatever the total, email owner@example.com with subject \"Paper logged\", giving its reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+  "pdf": "set_a/pdf/615f8cd56993.pdf",
+  "png": [
+   "set_a/png/615f8cd56993-1.png"
+  ],
+  "photo": [
+   "set_a/photo/615f8cd56993-1.jpg"
+  ]
+ },
+ {
+  "id": "Mp010",
+  "kind": "flow",
+  "question": "Classes: \"staff\" means time recorded by yard employees; \"visitor trade\" means time recorded by outside tradespeople.\nRule: If the first document is \"staff\" and its hours add up to exactly 10, and the second document is \"visitor trade\", email yard.office@example.com with subject \"Sheet matched\", giving the first document's reference and its total hours. Otherwise, if the first document's hours add up to more than 10, call the webhook https://hooks.example.com/slip-review with the first document's reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+  "pdf": "set_a/pdf/ee2a60e6bef6.pdf",
+  "png": [
+   "set_a/png/ee2a60e6bef6-1.png",
+   "set_a/png/ee2a60e6bef6-2.png"
+  ],
+  "photo": [
+   "set_a/photo/ee2a60e6bef6-1.jpg",
+   "set_a/photo/ee2a60e6bef6-2.jpg"
+  ]
+ },
+ {
+  "id": "Rp001",
+  "kind": "routing",
+  "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Hold payment if the handwritten note shows that the buyer disputes the work.",
+  "pdf": null,
+  "png": [],
+  "photo": []
+ },
+ {
+  "id": "Rp002",
+  "kind": "routing",
+  "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Fail the order if any unit price is higher than the price on the contract list.",
+  "pdf": null,
+  "png": [],
+  "photo": []
+ },
+ {
+  "id": "Rp003",
+  "kind": "routing",
+  "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Fail the report if the fault is not described well enough for a technician to find it.",
+  "pdf": null,
+  "png": [],
+  "photo": []
+ },
+ {
+  "id": "Rp004",
+  "kind": "routing",
+  "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Hold payment until the invoice number, date and supplier tax number are all present.",
+  "pdf": null,
+  "png": [],
+  "photo": []
+ },
+ {
+  "id": "Rp005",
+  "kind": "routing",
+  "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Pay the overtime if hours are 8 or fewer and the reason shows urgent work.",
+  "pdf": null,
+  "png": [],
+  "photo": []
+ }
+]

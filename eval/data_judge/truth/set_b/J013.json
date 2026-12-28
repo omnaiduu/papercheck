@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_b-meaning-01",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Rule: a handwritten remark on a delivery note counts as a refusal of goods if any item was turned away or sent back, even partly. A remark that only records a mark or delay while the goods were kept is not a refusal. Does the remark record a refusal of any goods?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Gloves box 3 wet through - gave it straight back to the driver"
+  }
+ ],
+ "slot": "Gloves box 3 wet through - gave it straight back to the driver",
+ "reason": "An item was handed back to the driver, so it was refused.",
+ "disagreement": "Any damp box is a problem, but a problem is not a refusal under the rule.",
+ "id": "J013",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 1
+}

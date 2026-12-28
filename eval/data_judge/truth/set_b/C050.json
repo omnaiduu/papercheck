@@ -1,0 +1,27 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-06",
+ "variant": "p4",
+ "difficulty": "unsure",
+ "question": "Which one class does this paper belong to?\nClasses:\n- clinical: about a patient's care, symptoms or medicines\n- administrative: about appointments, forms, records or billing\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "not sure",
+ "classes": {
+  "clinical": "about a patient's care, symptoms or medicines",
+  "administrative": "about appointments, forms, records or billing"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Caller has run out of inhaler and also says the last repeat was billed to the wrong address."
+  }
+ ],
+ "reason": "medicine and billing",
+ "names_wrong_class": [],
+ "name_on_paper": false,
+ "disagreement": "A reader could pick one of the two classes on instinct.",
+ "id": "C050",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 0
+}

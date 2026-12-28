@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_b-sufficiency-21",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Guidance: a defect report must say what is wrong, where it is, and on which unit, so that a technician could find it without asking. Is this report specific enough?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Lift B, inside the car: the button for floor 6 does not light up or register at all when pressed."
+  }
+ ],
+ "slot": "Lift B, inside the car: the button for floor 6 does not light up or register at all when pressed.",
+ "reason": "Names the unit, the place and the fault.",
+ "disagreement": "A technician could test all lifts, but the guidance requires no asking.",
+ "id": "J070",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

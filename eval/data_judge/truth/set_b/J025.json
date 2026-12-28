@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-48",
+ "variant": "yes",
+ "difficulty": "hard",
+ "question": "The claim says one item in the photograph has wax missing or gouged from its top. Does the photograph bear this out?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "photo": "visa:candle:A001"
+  }
+ ],
+ "slot": "visa:candle:A001",
+ "reason": "The lower right candle has a gouge.",
+ "disagreement": "The rim flaw in the second photo could be mistaken for a gouge.",
+ "id": "J025",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

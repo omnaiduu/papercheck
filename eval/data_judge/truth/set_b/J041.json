@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_b-sufficiency-23",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Guidance: a claim that goods never arrived is supported only if something besides the customer's own statement points to non-delivery, such as a carrier scan, a missing signature or a warehouse record. Is there supporting evidence here?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 2,
+   "quote": "Delivered, signature of resident held"
+  }
+ ],
+ "slot": "Delivered, signature of resident held",
+ "reason": "The carrier record points to delivery; only the statement says otherwise.",
+ "disagreement": "A wrong-house delivery is possible but nothing shows it.",
+ "id": "J041",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 2
+}

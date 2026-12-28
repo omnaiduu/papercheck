@@ -1,0 +1,225 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_b-flow-08",
+ "variant": "unsure",
+ "struct": "S4",
+ "difficulty": "unsure",
+ "reason": "A class or judgment the decision needs cannot be settled from the papers.",
+ "disagreement": "Someone might act on the likelier reading of an ambiguous paper instead of sending it to a person.",
+ "question": "Classes: \"planned\" means a job booked in advance as part of a schedule; \"callout\" means a job raised because something failed unexpectedly.\nRule: The papers are, in order: a job cover, two time records, an inspector's note. Rule 1: if the first document is \"planned\", the hours on the second and third documents together are 16 or less, and the answer to \"Does the inspector's note say the work passed?\" is yes for the fourth document, call the webhook https://hooks.example.com/approve-job with the first document's reference and the total. Rule 2: if those hours are more than 16, email ops.manager@example.com with subject \"Time over limit\", giving the first document's reference and the total. Rule 1 has priority. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "not sure, send to a person",
+ "action": null,
+ "fired_rule": null,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "planned": "a job booked in advance as part of a schedule",
+   "callout": "a job raised because something failed unexpectedly"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "planned"
+      },
+      {
+       "op": "le",
+       "a": {
+        "op": "add",
+        "args": [
+         {
+          "op": "sum",
+          "doc": 2,
+          "field": "hours"
+         },
+         {
+          "op": "sum",
+          "doc": 3,
+          "field": "hours"
+         }
+        ]
+       },
+       "b": 16
+      },
+      {
+       "op": "model_yes",
+       "doc": 4,
+       "question": "Does the inspector's note say the work passed?"
+      }
+     ]
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/approve-job",
+     "payload": {
+      "job_reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "add",
+       "args": [
+        {
+         "op": "sum",
+         "doc": 2,
+         "field": "hours"
+        },
+        {
+         "op": "sum",
+         "doc": 3,
+         "field": "hours"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "gt",
+     "a": {
+      "op": "add",
+      "args": [
+       {
+        "op": "sum",
+        "doc": 2,
+        "field": "hours"
+       },
+       {
+        "op": "sum",
+        "doc": 3,
+        "field": "hours"
+       }
+      ]
+     },
+     "b": 16
+    },
+    "do": {
+     "type": "email",
+     "to": "ops.manager@example.com",
+     "subject": "Time over limit",
+     "fields": {
+      "job_reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "add",
+       "args": [
+        {
+         "op": "sum",
+         "doc": 2,
+         "field": "hours"
+        },
+        {
+         "op": "sum",
+         "doc": 3,
+         "field": "hours"
+        }
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "PK-1207",
+   "klass": "planned",
+   "judgment": "no",
+   "judgment_question": "Does the inspector's note say the work passed?",
+   "rows": [],
+   "total": 0
+  },
+  {
+   "position": 2,
+   "ref": "PL-1701",
+   "klass": "none of these",
+   "judgment": "no",
+   "judgment_question": "Does the inspector's note say the work passed?",
+   "rows": [
+    [
+     "Isolation",
+     1
+    ],
+    [
+     "Strip down",
+     3
+    ],
+    [
+     "Refit",
+     1
+    ],
+    [
+     "Testing",
+     3
+    ]
+   ],
+   "total": 8
+  },
+  {
+   "position": 3,
+   "ref": "PM-9034",
+   "klass": "none of these",
+   "judgment": "no",
+   "judgment_question": "Does the inspector's note say the work passed?",
+   "rows": [
+    [
+     "Isolation",
+     5
+    ],
+    [
+     "Strip down",
+     1
+    ],
+    [
+     "Refit",
+     1
+    ],
+    [
+     "Testing",
+     1
+    ]
+   ],
+   "total": 8
+  },
+  {
+   "position": 4,
+   "ref": "PN-3300",
+   "klass": "none of these",
+   "judgment": "not sure",
+   "judgment_question": "Does the inspector's note say the work passed?",
+   "rows": [],
+   "total": 0
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "PK-1207"
+  },
+  {
+   "page": 2,
+   "quote": "PL-1701"
+  },
+  {
+   "page": 3,
+   "quote": "PM-9034"
+  },
+  {
+   "page": 4,
+   "quote": "PN-3300"
+  }
+ ],
+ "id": "M018",
+ "n_pages": 4,
+ "split": "set_b",
+ "style": 3
+}

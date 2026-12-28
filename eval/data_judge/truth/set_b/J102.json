@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_b-sufficiency-27",
+ "variant": "yes",
+ "difficulty": "hard",
+ "question": "Guidance: a damaged-on-arrival refund needs evidence of the damage and that it was there when delivered. A photo alone does not show when damage happened; it needs a dated mark at handover or a report within 48 hours of delivery. Is the claim sufficiently supported?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "delivered 6 October"
+  },
+  {
+   "page": 1,
+   "quote": "7 October 2026"
+  }
+ ],
+ "slot": "7 October 2026",
+ "reason": "Damage is shown and reported within a day of delivery.",
+ "disagreement": "A lenient checker may trust the photo; a photo alone does not show timing.",
+ "id": "J102",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 1
+}

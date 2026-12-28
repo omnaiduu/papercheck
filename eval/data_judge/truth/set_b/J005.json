@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-43",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "The claim describes how the piece arrived. Does the photograph support the claim?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "a soft, sticky texture and a stale smell"
+  },
+  {
+   "page": 2,
+   "photo": "visa:chewinggum:A005"
+  }
+ ],
+ "slot": "a soft, sticky texture and a stale smell",
+ "reason": "A photograph cannot show texture or smell.",
+ "disagreement": "Some would accept any complaint given the visible notch; the claim must match.",
+ "id": "J005",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

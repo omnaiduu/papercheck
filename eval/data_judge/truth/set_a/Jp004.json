@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_a-visual-08",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Is the chewing gum piece in the photograph whole, with no corner or chunk missing?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "photo": "visa:chewinggum:N001"
+  }
+ ],
+ "slot": "visa:chewinggum:N001",
+ "reason": "The piece is whole.",
+ "disagreement": "A very small chip is still missing material.",
+ "id": "Jp004",
+ "n_pages": 1,
+ "split": "set_a",
+ "style": 5
+}

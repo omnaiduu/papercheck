@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-10",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "The claim form and the repair receipt should describe the same event. Is the account on the claim consistent with what the repair receipt shows was repaired?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "A heavy pan slipped and struck the oven door, cracking the glass."
+  },
+  {
+   "page": 2,
+   "quote": "oven door"
+  }
+ ],
+ "slot": "A heavy pan slipped and struck the oven door, cracking the glass.",
+ "reason": "The event damages exactly what was repaired.",
+ "disagreement": "One might guess a mistype; on the papers they conflict.",
+ "id": "J105",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

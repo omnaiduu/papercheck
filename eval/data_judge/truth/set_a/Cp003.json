@@ -1,0 +1,29 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_a-class-00",
+ "variant": "p4",
+ "difficulty": "unsure",
+ "question": "Which one class does this paper belong to?\nClasses:\n- for drivers: instructions that only people who drive our vehicles need to act on\n- for office: instructions for people who work at desks in head office\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "not sure",
+ "classes": {
+  "for drivers": "instructions that only people who drive our vehicles need to act on",
+  "for office": "instructions for people who work at desks in head office"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Everyone, drivers and desk staff alike, must change their password today."
+  }
+ ],
+ "reason": "both",
+ "names_wrong_class": [
+  "for drivers"
+ ],
+ "name_on_paper": false,
+ "disagreement": "A reader could pick one of the two classes on instinct.",
+ "id": "Cp003",
+ "n_pages": 1,
+ "split": "set_a",
+ "style": 5
+}

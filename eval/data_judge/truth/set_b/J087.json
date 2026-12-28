@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_b-sufficiency-20",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Guidance: a purchase claim needs proof that payment was made (a receipt, or a statement showing the payment). A quotation, order confirmation or price list is not proof of payment. Is the attached evidence enough to support the claim?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 2,
+   "quote": "Payment receipt - paid in full by debit card"
+  }
+ ],
+ "slot": "Payment receipt - paid in full by debit card",
+ "reason": "A receipt shows payment.",
+ "disagreement": "Some accept a confirmation; the guidance does not.",
+ "id": "J087",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

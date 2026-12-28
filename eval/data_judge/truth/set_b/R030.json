@@ -1,0 +1,17 @@
+{
+ "kind": "routing",
+ "group": "routing",
+ "scenario": "set_b-routing-04",
+ "variant": "model",
+ "difficulty": "clear",
+ "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Pass the invoice only if its lines describe the work that was ordered.",
+ "rule": "Pass the invoice only if its lines describe the work that was ordered.",
+ "answer": "model",
+ "code_part": [],
+ "model_part": "Do the invoice lines describe the work that was ordered, even if worded differently?",
+ "reason": "The condition turns on what words or a picture mean; no fixed operation settles it.",
+ "disagreement": "A rule agent could ask the model for more than needed (for example to read a date); the split asks the model only for meaning.",
+ "id": "R030",
+ "n_pages": 0,
+ "split": "set_b"
+}

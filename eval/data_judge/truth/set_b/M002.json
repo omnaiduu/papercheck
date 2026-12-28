@@ -1,0 +1,172 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_b-flow-04",
+ "variant": "order",
+ "struct": "S2",
+ "difficulty": "hard",
+ "reason": "Only the order of the papers differs (one-paper rules: class and number differ).",
+ "disagreement": "Someone could read 'exactly', 'more than' or the paper order differently; the rule text states them.",
+ "question": "Classes: \"safety gear\" means a request for equipment whose purpose is to protect life; \"spares\" means a request for ordinary replacement parts.\nRule: Rule 1: if the first document is \"safety gear\" and the amount of the first and second documents together come to more than 12000, call the webhook https://hooks.example.com/safety-fast-track with the first document's reference and the combined total. Rule 2: if the second document is \"spares\", email chandlery@example.com with subject \"Second paper received\", giving the second document's reference and total. If both rules apply, only rule 1 fires. If neither applies, do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "no action",
+ "action": {
+  "type": "none"
+ },
+ "fired_rule": null,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "safety gear": "a request for equipment whose purpose is to protect life",
+   "spares": "a request for ordinary replacement parts"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "safety gear"
+      },
+      {
+       "op": "gt",
+       "a": {
+        "op": "add",
+        "args": [
+         {
+          "op": "sum",
+          "doc": 1,
+          "field": "amount"
+         },
+         {
+          "op": "sum",
+          "doc": 2,
+          "field": "amount"
+         }
+        ]
+       },
+       "b": 12000
+      }
+     ]
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/safety-fast-track",
+     "payload": {
+      "first_reference": {
+       "ref_of_doc": 1
+      },
+      "combined_total": {
+       "op": "add",
+       "args": [
+        {
+         "op": "sum",
+         "doc": 1,
+         "field": "amount"
+        },
+        {
+         "op": "sum",
+         "doc": 2,
+         "field": "amount"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "class_is",
+     "doc": 2,
+     "class": "spares"
+    },
+    "do": {
+     "type": "email",
+     "to": "chandlery@example.com",
+     "subject": "Second paper received",
+     "fields": {
+      "reference": {
+       "ref_of_doc": 2
+      },
+      "total": {
+       "op": "sum",
+       "doc": 2,
+       "field": "amount"
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "SL-2180",
+   "klass": "spares",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Item 1",
+     62
+    ],
+    [
+     "Item 2",
+     3951
+    ],
+    [
+     "Item 3",
+     414
+    ],
+    [
+     "Item 4",
+     374
+    ]
+   ],
+   "total": 4801
+  },
+  {
+   "position": 2,
+   "ref": "SK-7349",
+   "klass": "safety gear",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Item 1",
+     2786
+    ],
+    [
+     "Item 2",
+     262
+    ],
+    [
+     "Item 3",
+     2713
+    ],
+    [
+     "Item 4",
+     1439
+    ]
+   ],
+   "total": 7200
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "SL-2180"
+  },
+  {
+   "page": 2,
+   "quote": "SK-7349"
+  }
+ ],
+ "id": "M002",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 2
+}

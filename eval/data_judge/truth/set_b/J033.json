@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-32",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Does the policy clause cover this loss?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "sudden burst"
+  },
+  {
+   "page": 2,
+   "quote": "rain water ran in from the street this morning"
+  }
+ ],
+ "slot": "rain water ran in from the street this morning",
+ "reason": "Surface water flooding is excluded.",
+ "disagreement": "Finding water suddenly does not show a sudden burst.",
+ "id": "J033",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 2
+}

@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_a-meaning-01",
+ "variant": "yes",
+ "difficulty": "hard",
+ "question": "Rule: a note is a cancellation if the customer withdraws the order. A request to delay or change it is not a cancellation. Is this note a cancellation?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Please do not go ahead with the shelving after all; we will manage without it."
+  }
+ ],
+ "slot": "Please do not go ahead with the shelving after all; we will manage without it.",
+ "reason": "The order is withdrawn.",
+ "disagreement": "Both begin the same way.",
+ "id": "Jp017",
+ "n_pages": 1,
+ "split": "set_a",
+ "style": 5
+}

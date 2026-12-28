@@ -1,0 +1,124 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_a-flow-01",
+ "variant": "order",
+ "struct": "S5",
+ "difficulty": "hard",
+ "reason": "Only the order of the papers differs (one-paper rules: class and number differ).",
+ "disagreement": "Someone could read 'exactly', 'more than' or the paper order differently; the rule text states them.",
+ "question": "Classes: \"food\" means a delivery of things to be eaten or drunk; \"non-food\" means a delivery of anything else.\nRule: If the document is \"food\" and its boxes add up to more than 9, call the webhook https://hooks.example.com/cellar-check with its reference and total. If it is \"non-food\", whatever the total, email owner@example.com with subject \"Paper logged\", giving its reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "email",
+ "action": {
+  "type": "email",
+  "to": "owner@example.com",
+  "subject": "Paper logged",
+  "fields": {
+   "reference": "CK-3771",
+   "total": 9
+  }
+ },
+ "fired_rule": 2,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "food": "a delivery of things to be eaten or drunk",
+   "non-food": "a delivery of anything else"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "food"
+      },
+      {
+       "op": "gt",
+       "a": {
+        "op": "sum",
+        "doc": 1,
+        "field": "boxes"
+       },
+       "b": 9
+      }
+     ]
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/cellar-check",
+     "payload": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "boxes"
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "class_is",
+     "doc": 1,
+     "class": "non-food"
+    },
+    "do": {
+     "type": "email",
+     "to": "owner@example.com",
+     "subject": "Paper logged",
+     "fields": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "boxes"
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "CK-3771",
+   "klass": "non-food",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Lot 1",
+     1
+    ],
+    [
+     "Lot 2",
+     5
+    ],
+    [
+     "Lot 3",
+     3
+    ]
+   ],
+   "total": 9
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "CK-3771"
+  }
+ ],
+ "id": "Mp003",
+ "n_pages": 1,
+ "split": "set_a",
+ "style": 4
+}

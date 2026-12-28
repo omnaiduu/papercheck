@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-37",
+ "variant": "notsure",
+ "difficulty": "unsure",
+ "question": "Read the exceptions carefully. Does the rule allow the reimbursement requested?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "not sure",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "except where a cheaper seat"
+  },
+  {
+   "page": 2,
+   "quote": "I booked this seat when I made the reservation."
+  }
+ ],
+ "slot": "I booked this seat when I made the reservation.",
+ "reason": "It does not say whether a cheaper seat was available.",
+ "disagreement": "Someone may stop at 'over four hours' and allow all three.",
+ "id": "J101",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 2
+}

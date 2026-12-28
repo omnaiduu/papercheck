@@ -1,0 +1,29 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-03",
+ "variant": "p0",
+ "difficulty": "hard",
+ "question": "Which one class does this paper belong to?\nClasses:\n- complaint: says that something fell short of what was promised or expected\n- enquiry: asks for information and reports no shortfall\n- order: asks to buy goods or book work\n- compliment: praises and asks for nothing\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "complaint",
+ "classes": {
+  "complaint": "says that something fell short of what was promised or expected",
+  "enquiry": "asks for information and reports no shortfall",
+  "order": "asks to buy goods or book work",
+  "compliment": "praises and asks for nothing"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Just a quick question: why did the cake I paid to have delivered at noon arrive at four?"
+  }
+ ],
+ "reason": "worded as a question, reports a shortfall",
+ "names_wrong_class": [],
+ "name_on_paper": false,
+ "disagreement": "A reader who matches words instead of definitions would choose differently.",
+ "id": "C060",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

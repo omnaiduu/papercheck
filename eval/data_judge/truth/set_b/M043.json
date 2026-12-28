@@ -1,0 +1,161 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_b-flow-00",
+ "variant": "order",
+ "struct": "S1",
+ "difficulty": "hard",
+ "reason": "Only the order of the papers differs (one-paper rules: class and number differ).",
+ "disagreement": "Someone could read 'exactly', 'more than' or the paper order differently; the rule text states them.",
+ "question": "Classes: \"team\" means a sheet recording work by our own employees; \"contractor\" means a sheet recording work by an outside firm or self-employed person that we pay.\nRule: If the first document is \"team\" and its hours add up to exactly 20, and the second document is \"contractor\", email site.manager@example.com with subject \"Sheet matched\", giving the first document's reference and its total hours. Otherwise, if the first document's hours add up to more than 20, call the webhook https://hooks.example.com/review with the first document's reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "no action",
+ "action": {
+  "type": "none"
+ },
+ "fired_rule": null,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "team": "a sheet recording work by our own employees",
+   "contractor": "a sheet recording work by an outside firm or self-employed person that we pay"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "team"
+      },
+      {
+       "op": "eq",
+       "a": {
+        "op": "sum",
+        "doc": 1,
+        "field": "hours"
+       },
+       "b": 20
+      },
+      {
+       "op": "class_is",
+       "doc": 2,
+       "class": "contractor"
+      }
+     ]
+    },
+    "do": {
+     "type": "email",
+     "to": "site.manager@example.com",
+     "subject": "Sheet matched",
+     "fields": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "hours"
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "gt",
+     "a": {
+      "op": "sum",
+      "doc": 1,
+      "field": "hours"
+     },
+     "b": 20
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/review",
+     "payload": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "hours"
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "VL-8421",
+   "klass": "contractor",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Kerbing",
+     7
+    ],
+    [
+     "Drainage",
+     2
+    ],
+    [
+     "Line marking",
+     4
+    ],
+    [
+     "Backfill",
+     2
+    ]
+   ],
+   "total": 15
+  },
+  {
+   "position": 2,
+   "ref": "VK-1443",
+   "klass": "team",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Kerbing",
+     2
+    ],
+    [
+     "Drainage",
+     1
+    ],
+    [
+     "Line marking",
+     2
+    ],
+    [
+     "Backfill",
+     15
+    ]
+   ],
+   "total": 20
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "VL-8421"
+  },
+  {
+   "page": 2,
+   "quote": "VK-1443"
+  }
+ ],
+ "id": "M043",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

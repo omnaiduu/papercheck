@@ -1,0 +1,28 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_a-class-01",
+ "variant": "p4",
+ "difficulty": "unsure",
+ "question": "Which one class does this paper belong to?\nClasses:\n- repair: something broken needs fixing\n- cleaning: something is dirty and needs cleaning\n- supplies: something has run out and needs restocking\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "not sure",
+ "classes": {
+  "repair": "something broken needs fixing",
+  "cleaning": "something is dirty and needs cleaning",
+  "supplies": "something has run out and needs restocking"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "The soap dispenser is empty and hanging off the wall."
+  }
+ ],
+ "reason": "supplies and repair",
+ "names_wrong_class": [],
+ "name_on_paper": false,
+ "disagreement": "A reader could pick one of the two classes on instinct.",
+ "id": "Cp010",
+ "n_pages": 1,
+ "split": "set_a",
+ "style": 5
+}

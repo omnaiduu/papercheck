@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-36",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Does the clause allow the buyer to reject the whole delivery?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "more than one in ten"
+  },
+  {
+   "page": 2,
+   "quote": "31"
+  }
+ ],
+ "slot": "31",
+ "reason": "31 of 200 is more than one in ten.",
+ "disagreement": "'A number of them' might sound large; it is not a count.",
+ "id": "J057",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 2
+}

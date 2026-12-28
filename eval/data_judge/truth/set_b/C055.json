@@ -1,0 +1,30 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-05",
+ "variant": "p0",
+ "difficulty": "hard",
+ "question": "Which one class does this paper belong to?\nClasses:\n- tenant: written by a person who rents a home from us\n- owner: written by a person whose property we manage for them\n- supplier: written by a business that sells goods or services to us\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "tenant",
+ "classes": {
+  "tenant": "written by a person who rents a home from us",
+  "owner": "written by a person whose property we manage for them",
+  "supplier": "written by a business that sells goods or services to us"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "The owner told me to write to you. I have paid my rent on flat 2 since May and the boiler is still cold."
+  }
+ ],
+ "reason": "mentions owner; writer rents",
+ "names_wrong_class": [
+  "owner"
+ ],
+ "name_on_paper": false,
+ "disagreement": "A reader who matches words instead of definitions would choose differently.",
+ "id": "C055",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 1
+}

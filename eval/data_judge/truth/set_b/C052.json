@@ -1,0 +1,27 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-06",
+ "variant": "p2",
+ "difficulty": "clear",
+ "question": "Which one class does this paper belong to?\nClasses:\n- clinical: about a patient's care, symptoms or medicines\n- administrative: about appointments, forms, records or billing\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "administrative",
+ "classes": {
+  "clinical": "about a patient's care, symptoms or medicines",
+  "administrative": "about appointments, forms, records or billing"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Caller wants to move Tuesday's appointment to the following week."
+  }
+ ],
+ "reason": "appointment",
+ "names_wrong_class": [],
+ "name_on_paper": false,
+ "disagreement": "A reader who matches words instead of definitions would choose differently.",
+ "id": "C052",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 0
+}

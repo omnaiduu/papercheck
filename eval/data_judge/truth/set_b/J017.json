@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-10",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "The claim form and the repair receipt should describe the same event. Is the account on the claim consistent with what the repair receipt shows was repaired?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "A heavy pan slipped and struck the fridge door, denting the steel."
+  },
+  {
+   "page": 2,
+   "quote": "oven door"
+  }
+ ],
+ "slot": "A heavy pan slipped and struck the fridge door, denting the steel.",
+ "reason": "The claim describes fridge damage; the receipt repairs oven glass.",
+ "disagreement": "One might guess a mistype; on the papers they conflict.",
+ "id": "J017",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

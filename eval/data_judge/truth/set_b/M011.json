@@ -1,0 +1,159 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_b-flow-01",
+ "variant": "unsure",
+ "struct": "S1",
+ "difficulty": "unsure",
+ "reason": "A class or judgment the decision needs cannot be settled from the papers.",
+ "disagreement": "Someone might act on the likelier reading of an ambiguous paper instead of sending it to a person.",
+ "question": "Classes: \"crew\" means a log of shifts worked by people employed by the theatre; \"hire\" means a log of shifts worked by people supplied by an agency.\nRule: If the first document is \"crew\" and its hours add up to exactly 36, and the second document is \"hire\", email production.lead@example.com with subject \"Sheet matched\", giving the first document's reference and its total hours. Otherwise, if the first document's hours add up to more than 36, call the webhook https://hooks.example.com/overtime-check with the first document's reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "not sure, send to a person",
+ "action": null,
+ "fired_rule": null,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "crew": "a log of shifts worked by people employed by the theatre",
+   "hire": "a log of shifts worked by people supplied by an agency"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "crew"
+      },
+      {
+       "op": "eq",
+       "a": {
+        "op": "sum",
+        "doc": 1,
+        "field": "hours"
+       },
+       "b": 36
+      },
+      {
+       "op": "class_is",
+       "doc": 2,
+       "class": "hire"
+      }
+     ]
+    },
+    "do": {
+     "type": "email",
+     "to": "production.lead@example.com",
+     "subject": "Sheet matched",
+     "fields": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "hours"
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "gt",
+     "a": {
+      "op": "sum",
+      "doc": 1,
+      "field": "hours"
+     },
+     "b": 36
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/overtime-check",
+     "payload": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "hours"
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "LK-3521",
+   "klass": "not sure",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Get-in",
+     4
+    ],
+    [
+     "Focus",
+     1
+    ],
+    [
+     "Rehearsal",
+     7
+    ],
+    [
+     "Strike",
+     24
+    ]
+   ],
+   "total": 36
+  },
+  {
+   "position": 2,
+   "ref": "LL-9343",
+   "klass": "hire",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Get-in",
+     16
+    ],
+    [
+     "Focus",
+     5
+    ],
+    [
+     "Rehearsal",
+     2
+    ],
+    [
+     "Strike",
+     4
+    ]
+   ],
+   "total": 27
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "LK-3521"
+  },
+  {
+   "page": 2,
+   "quote": "LL-9343"
+  }
+ ],
+ "id": "M011",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 0
+}

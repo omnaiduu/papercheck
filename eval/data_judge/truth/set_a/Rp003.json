@@ -1,0 +1,17 @@
+{
+ "kind": "routing",
+ "group": "routing",
+ "scenario": "set_a-routing-03",
+ "variant": "model",
+ "difficulty": "clear",
+ "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Fail the report if the fault is not described well enough for a technician to find it.",
+ "rule": "Fail the report if the fault is not described well enough for a technician to find it.",
+ "answer": "model",
+ "code_part": [],
+ "model_part": "Could a technician find the fault from this description?",
+ "reason": "The condition turns on what words or a picture mean; no fixed operation settles it.",
+ "disagreement": "A rule agent could ask the model for more than needed (for example to read a date); the split asks the model only for meaning.",
+ "id": "Rp003",
+ "n_pages": 0,
+ "split": "set_a"
+}

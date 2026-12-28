@@ -1,0 +1,233 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_b-flow-09",
+ "variant": "number",
+ "struct": "S4",
+ "difficulty": "hard",
+ "reason": "Only one number differs from the base case.",
+ "disagreement": "Someone could read 'exactly', 'more than' or the paper order differently; the rule text states them.",
+ "question": "Classes: \"new build\" means work on a building that has not yet been occupied; \"renovation\" means work on a building already in use.\nRule: The papers are, in order: a job cover, two time records, an inspector's note. Rule 1: if the first document is \"new build\", the hours on the second and third documents together are 40 or less, and the answer to \"Does the inspector's note say the work passed?\" is yes for the fourth document, call the webhook https://hooks.example.com/release-payment with the first document's reference and the total. Rule 2: if those hours are more than 40, email foreman@example.com with subject \"Time over limit\", giving the first document's reference and the total. Rule 1 has priority. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "email",
+ "action": {
+  "type": "email",
+  "to": "foreman@example.com",
+  "subject": "Time over limit",
+  "fields": {
+   "job_reference": "AK-7543",
+   "total": 41
+  }
+ },
+ "fired_rule": 2,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "new build": "work on a building that has not yet been occupied",
+   "renovation": "work on a building already in use"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "new build"
+      },
+      {
+       "op": "le",
+       "a": {
+        "op": "add",
+        "args": [
+         {
+          "op": "sum",
+          "doc": 2,
+          "field": "hours"
+         },
+         {
+          "op": "sum",
+          "doc": 3,
+          "field": "hours"
+         }
+        ]
+       },
+       "b": 40
+      },
+      {
+       "op": "model_yes",
+       "doc": 4,
+       "question": "Does the inspector's note say the work passed?"
+      }
+     ]
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/release-payment",
+     "payload": {
+      "job_reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "add",
+       "args": [
+        {
+         "op": "sum",
+         "doc": 2,
+         "field": "hours"
+        },
+        {
+         "op": "sum",
+         "doc": 3,
+         "field": "hours"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "gt",
+     "a": {
+      "op": "add",
+      "args": [
+       {
+        "op": "sum",
+        "doc": 2,
+        "field": "hours"
+       },
+       {
+        "op": "sum",
+        "doc": 3,
+        "field": "hours"
+       }
+      ]
+     },
+     "b": 40
+    },
+    "do": {
+     "type": "email",
+     "to": "foreman@example.com",
+     "subject": "Time over limit",
+     "fields": {
+      "job_reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "add",
+       "args": [
+        {
+         "op": "sum",
+         "doc": 2,
+         "field": "hours"
+        },
+        {
+         "op": "sum",
+         "doc": 3,
+         "field": "hours"
+        }
+       ]
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "AK-7543",
+   "klass": "new build",
+   "judgment": "no",
+   "judgment_question": "Does the inspector's note say the work passed?",
+   "rows": [],
+   "total": 0
+  },
+  {
+   "position": 2,
+   "ref": "AL-7736",
+   "klass": "none of these",
+   "judgment": "no",
+   "judgment_question": "Does the inspector's note say the work passed?",
+   "rows": [
+    [
+     "Doors",
+     1
+    ],
+    [
+     "Skirting",
+     11
+    ],
+    [
+     "Stairs",
+     3
+    ],
+    [
+     "Cupboards",
+     5
+    ]
+   ],
+   "total": 20
+  },
+  {
+   "position": 3,
+   "ref": "AM-2671",
+   "klass": "none of these",
+   "judgment": "no",
+   "judgment_question": "Does the inspector's note say the work passed?",
+   "rows": [
+    [
+     "Doors",
+     3
+    ],
+    [
+     "Skirting",
+     1
+    ],
+    [
+     "Stairs",
+     10
+    ],
+    [
+     "Cupboards",
+     7
+    ]
+   ],
+   "total": 21
+  },
+  {
+   "position": 4,
+   "ref": "AN-4387",
+   "klass": "none of these",
+   "judgment": "yes",
+   "judgment_question": "Does the inspector's note say the work passed?",
+   "rows": [],
+   "total": 0
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "AK-7543"
+  },
+  {
+   "page": 2,
+   "quote": "AL-7736"
+  },
+  {
+   "page": 3,
+   "quote": "AM-2671"
+  },
+  {
+   "page": 4,
+   "quote": "AN-4387"
+  }
+ ],
+ "id": "M027",
+ "n_pages": 4,
+ "split": "set_b",
+ "style": 3
+}

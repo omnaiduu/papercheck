@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-49",
+ "variant": "no",
+ "difficulty": "hard",
+ "question": "The rule asks for proof of delivery: a paper showing that the goods reached the customer, signed or stamped by the receiver. Does page 2 serve as proof of delivery?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 2,
+   "quote": "Dispatch note, left our warehouse"
+  },
+  {
+   "page": 2,
+   "quote": "Picked and loaded - our packer"
+  }
+ ],
+ "slot": "Dispatch note, left our warehouse\n~ Picked and loaded - our packer",
+ "reason": "Shows it left the seller; nothing from the receiver.",
+ "disagreement": "Both carry handwriting; only one is the receiver's.",
+ "id": "J114",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 2
+}

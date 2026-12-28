@@ -1,0 +1,30 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-07",
+ "variant": "p1",
+ "difficulty": "hard",
+ "question": "Which one class does this paper belong to?\nClasses:\n- warranty: a fault in an item we sold, reported within 12 months of the sale date\n- paid repair: a fault in an item we sold, reported more than 12 months after sale, or damage caused by the owner\n- return: the customer wants to give back a working item\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "paid repair",
+ "classes": {
+  "warranty": "a fault in an item we sold, reported within 12 months of the sale date",
+  "paid repair": "a fault in an item we sold, reported more than 12 months after sale, or damage caused by the owner",
+  "return": "the customer wants to give back a working item"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Sold 14 August 2026. Customer asks for a warranty repair: she dropped the blender and the jug cracked."
+  }
+ ],
+ "reason": "says warranty; owner damage",
+ "names_wrong_class": [
+  "warranty"
+ ],
+ "name_on_paper": false,
+ "disagreement": "A reader who matches words instead of definitions would choose differently.",
+ "id": "C033",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 1
+}

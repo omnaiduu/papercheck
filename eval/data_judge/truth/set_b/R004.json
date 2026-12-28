@@ -1,0 +1,20 @@
+{
+ "kind": "routing",
+ "group": "routing",
+ "scenario": "set_b-routing-29",
+ "variant": "mixed",
+ "difficulty": "hard",
+ "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Approve the damage claim if the photo matches the description and the amount is under 5,000.00.",
+ "rule": "Approve the damage claim if the photo matches the description and the amount is under 5,000.00.",
+ "answer": "mixed",
+ "code_part": [
+  "claim.amount < 5000",
+  "and"
+ ],
+ "model_part": "Does the photo show the damage described?",
+ "reason": "One condition is fixed arithmetic or comparison; another turns on meaning.",
+ "disagreement": "A rule agent could ask the model for more than needed (for example to read a date); the split asks the model only for meaning.",
+ "id": "R004",
+ "n_pages": 0,
+ "split": "set_b"
+}

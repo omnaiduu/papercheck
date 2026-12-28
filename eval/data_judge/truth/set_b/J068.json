@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_b-sufficiency-24",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Rule: overtime is paid only when a manager approved it in writing, with a date, before it was worked. Does the evidence show prior written approval?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "26 September"
+  },
+  {
+   "page": 2,
+   "quote": "Mon 28 Sep 2026, 09:12"
+  }
+ ],
+ "slot": "Mon 28 Sep 2026, 09:12",
+ "reason": "Dated after the work, so not prior approval.",
+ "disagreement": "It may record an earlier verbal yes; the rule wants written approval beforehand.",
+ "id": "J068",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 0
+}

@@ -1,0 +1,19 @@
+{
+ "kind": "routing",
+ "group": "routing",
+ "scenario": "set_b-routing-09",
+ "variant": "code",
+ "difficulty": "clear",
+ "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Reject the leave form if the employee signature or the manager signature is missing.",
+ "rule": "Reject the leave form if the employee signature or the manager signature is missing.",
+ "answer": "code",
+ "code_part": [
+  "present(form.employee_signature) and present(form.manager_signature)"
+ ],
+ "model_part": null,
+ "reason": "Every condition is a comparison, sum, date difference or presence test on printed values.",
+ "disagreement": "A rule agent could ask the model for more than needed (for example to read a date); the split asks the model only for meaning.",
+ "id": "R018",
+ "n_pages": 0,
+ "split": "set_b"
+}

@@ -1,0 +1,27 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-08",
+ "variant": "p3",
+ "difficulty": "clear",
+ "question": "Which one class does this paper belong to?\nClasses:\n- capital: buying or improving something that will be used for more than a year and costs 10,000.00 or more\n- running cost: day-to-day spending: supplies, repairs that only restore, subscriptions, or anything under 10,000.00\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "none of these",
+ "classes": {
+  "capital": "buying or improving something that will be used for more than a year and costs 10,000.00 or more",
+  "running cost": "day-to-day spending: supplies, repairs that only restore, subscriptions, or anything under 10,000.00"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Please approve my three days of leave in November."
+  }
+ ],
+ "reason": "not spending",
+ "names_wrong_class": [],
+ "name_on_paper": false,
+ "disagreement": "A reader who matches words instead of definitions would choose differently.",
+ "id": "C051",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 0
+}

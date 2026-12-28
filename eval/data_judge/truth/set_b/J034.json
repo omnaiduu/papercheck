@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_b-sufficiency-28",
+ "variant": "no",
+ "difficulty": "hard",
+ "question": "Guidance: a contractor's claim for extra work must be backed by an instruction from the client that asks for that particular work. General goodwill or an instruction for something else is not enough. Is the extra-work claim backed?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "two additional power sockets"
+  },
+  {
+   "page": 2,
+   "quote": "While your electrician is here, please move the light switch in the meeting room."
+  }
+ ],
+ "slot": "While your electrician is here, please move the light switch in the meeting room.",
+ "reason": "An instruction for different work.",
+ "disagreement": "'Sort out' could be read as covering sockets.",
+ "id": "J034",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 0
+}

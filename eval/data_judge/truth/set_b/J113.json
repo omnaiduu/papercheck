@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_b-meaning-06",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Contract guidance: a delay is outside the contractor's control only if caused by events the contractor could not reasonably prevent, such as severe weather, a public road closure or a strike by a third party. Its own staffing, planning or purchasing mistakes are within its control. Is the stated cause of delay outside the contractor's control?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "The council closed the only access road to deal with a burst water main, so no lorry could reach the site."
+  }
+ ],
+ "slot": "The council closed the only access road to deal with a burst water main, so no lorry could reach the site.",
+ "reason": "A public road closure the contractor could not prevent.",
+ "disagreement": "One might argue a backup roller could be hired, which supports no.",
+ "id": "J113",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 1
+}

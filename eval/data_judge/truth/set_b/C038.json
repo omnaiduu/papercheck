@@ -1,0 +1,31 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-11",
+ "variant": "p2",
+ "difficulty": "clear",
+ "question": "Which one class does this paper belong to?\nClasses:\n- design: changes to drawings, sizes, materials or appearance\n- site: what happens on the building plot: deliveries, access, labour, weather\n- money: prices, variations to the sum, payments\n- permits: approvals from a public authority\n- handover: completion, keys, defects list at the end\n- other supplier: an offer from a business we do not yet use\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "permits",
+ "classes": {
+  "design": "changes to drawings, sizes, materials or appearance",
+  "site": "what happens on the building plot: deliveries, access, labour, weather",
+  "money": "prices, variations to the sum, payments",
+  "permits": "approvals from a public authority",
+  "handover": "completion, keys, defects list at the end",
+  "other supplier": "an offer from a business we do not yet use"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "The council has not yet signed off the drain connection."
+  }
+ ],
+ "reason": "authority approval",
+ "names_wrong_class": [],
+ "name_on_paper": false,
+ "disagreement": "A reader who matches words instead of definitions would choose differently.",
+ "id": "C038",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

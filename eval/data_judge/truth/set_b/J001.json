@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-11",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Is the account of where the employee was consistent across the two papers?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Ravensmoor Quarry"
+  },
+  {
+   "page": 2,
+   "quote": "Coldwater Farm"
+  }
+ ],
+ "slot": "Ravensmoor Quarry",
+ "reason": "The visitor book places the surveyor at Coldwater Farm all day.",
+ "disagreement": "A quarry could be next to the farm; the claim names it as a different site.",
+ "id": "J001",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

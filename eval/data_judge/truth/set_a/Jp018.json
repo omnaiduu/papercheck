@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_a-sufficiency-05",
+ "variant": "no",
+ "difficulty": "hard",
+ "question": "Guidance: a sample must be identified by both batch number and date taken. Is the sample sufficiently identified?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Batch EF-22, taken by J. Moss"
+  }
+ ],
+ "slot": "Batch EF-22, taken by J. Moss",
+ "reason": "Date taken is missing.",
+ "disagreement": "One might guess the smudged digit from stock records.",
+ "id": "Jp018",
+ "n_pages": 1,
+ "split": "set_a",
+ "style": 4
+}

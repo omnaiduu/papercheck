@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-37",
+ "variant": "yes",
+ "difficulty": "hard",
+ "question": "Read the exceptions carefully. Does the rule allow the reimbursement requested?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "except where a cheaper seat"
+  },
+  {
+   "page": 2,
+   "quote": "Every standard class seat on that train had already sold out."
+  }
+ ],
+ "slot": "Every standard class seat on that train had already sold out.",
+ "reason": "Over four hours and no cheaper seat was available.",
+ "disagreement": "Someone may stop at 'over four hours' and allow all three.",
+ "id": "J022",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 2
+}

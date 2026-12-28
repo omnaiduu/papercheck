@@ -1,0 +1,28 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-02",
+ "variant": "p4",
+ "difficulty": "unsure",
+ "question": "Which one class does this paper belong to?\nClasses:\n- accounts: questions or papers about money owed, paid or to be refunded\n- stores: goods coming in, going out or being counted\n- people office: an employee's hiring, leave, sickness or conduct\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "not sure",
+ "classes": {
+  "accounts": "questions or papers about money owed, paid or to be refunded",
+  "stores": "goods coming in, going out or being counted",
+  "people office": "an employee's hiring, leave, sickness or conduct"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "The warehouse temp says his pay for last week is wrong and also that he was not on the rota he signed."
+  }
+ ],
+ "reason": "money owed and employment conduct",
+ "names_wrong_class": [],
+ "name_on_paper": false,
+ "disagreement": "A reader could pick one of the two classes on instinct.",
+ "id": "C056",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

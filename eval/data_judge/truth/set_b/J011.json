@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-15",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Does the hotel folio support the claimant's account of the trip?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Two nights"
+  },
+  {
+   "page": 2,
+   "quote": "14 Oct 2026"
+  }
+ ],
+ "slot": "14 Oct 2026",
+ "reason": "Arrive 12, leave 14: the nights of the 12th and 13th.",
+ "disagreement": "A second night elsewhere is possible but not claimed.",
+ "id": "J011",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 3
+}

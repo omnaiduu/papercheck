@@ -1,0 +1,128 @@
+{
+ "kind": "flow",
+ "group": "mixed_rules",
+ "scenario": "set_b-flow-10",
+ "variant": "clas",
+ "struct": "S5",
+ "difficulty": "hard",
+ "reason": "Only the class of one paper differs from the base case.",
+ "disagreement": "Someone could read 'exactly', 'more than' or the paper order differently; the rule text states them.",
+ "question": "Classes: \"medical\" means a run carrying medicines, samples or clinical supplies; \"general\" means any other run.\nRule: If the document is \"medical\" and its km add up to more than 120, call the webhook https://hooks.example.com/priority-audit with its reference and total. If it is \"general\", whatever the total, email dispatch@example.com with subject \"Paper logged\", giving its reference and total. Otherwise do nothing.\nDecide which action fires, with the exact target and message values. If a part that the decision needs cannot be settled from the papers, answer \"not sure, send to a person\". Nothing is to be sent; only say what would be.",
+ "answer": "email",
+ "action": {
+  "type": "email",
+  "to": "dispatch@example.com",
+  "subject": "Paper logged",
+  "fields": {
+   "reference": "TK-9987",
+   "total": 121
+  }
+ },
+ "fired_rule": 2,
+ "formula": {
+  "order_matters": true,
+  "classes": {
+   "medical": "a run carrying medicines, samples or clinical supplies",
+   "general": "any other run"
+  },
+  "rules": [
+   {
+    "when": {
+     "op": "and",
+     "args": [
+      {
+       "op": "class_is",
+       "doc": 1,
+       "class": "medical"
+      },
+      {
+       "op": "gt",
+       "a": {
+        "op": "sum",
+        "doc": 1,
+        "field": "km"
+       },
+       "b": 120
+      }
+     ]
+    },
+    "do": {
+     "type": "webhook",
+     "url": "https://hooks.example.com/priority-audit",
+     "payload": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "km"
+      }
+     }
+    }
+   },
+   {
+    "when": {
+     "op": "class_is",
+     "doc": 1,
+     "class": "general"
+    },
+    "do": {
+     "type": "email",
+     "to": "dispatch@example.com",
+     "subject": "Paper logged",
+     "fields": {
+      "reference": {
+       "ref_of_doc": 1
+      },
+      "total": {
+       "op": "sum",
+       "doc": 1,
+       "field": "km"
+      }
+     }
+    }
+   }
+  ],
+  "else_": "none",
+  "unknown": "not sure, send to a person"
+ },
+ "papers": [
+  {
+   "position": 1,
+   "ref": "TK-9987",
+   "klass": "general",
+   "judgment": "no",
+   "judgment_question": null,
+   "rows": [
+    [
+     "Leg 1",
+     74
+    ],
+    [
+     "Leg 2",
+     16
+    ],
+    [
+     "Leg 3",
+     1
+    ],
+    [
+     "Leg 4",
+     30
+    ]
+   ],
+   "total": 121
+  }
+ ],
+ "facts": [
+  {
+   "page": 1,
+   "quote": "TK-9987"
+  }
+ ],
+ "id": "M056",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 0
+}

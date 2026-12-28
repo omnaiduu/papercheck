@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_b-meaning-05",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Rule: a meal claim is allowed only if it was for business, meaning with a client or supplier to discuss work, or while the claimant was travelling away from base for work. Personal occasions are not allowed. Does the stated purpose make this meal allowable?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Celebrated my cousin's new job; we talked a little about my work as well."
+  }
+ ],
+ "slot": "Celebrated my cousin's new job; we talked a little about my work as well.",
+ "reason": "A personal occasion; passing mention of work does not make it business.",
+ "disagreement": "The mention of work talk could tempt a yes.",
+ "id": "J076",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 0
+}

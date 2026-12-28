@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "clause",
+ "scenario": "set_b-clause-31",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Does the clause allow this return?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "unfit for use on arrival"
+  },
+  {
+   "page": 2,
+   "quote": "we over-ordered and will not use them all in time"
+  }
+ ],
+ "slot": "we over-ordered and will not use them all in time",
+ "reason": "Perishable and not unfit on arrival.",
+ "disagreement": "'Not suitable' might mean spoiled or simply the wrong kind.",
+ "id": "J108",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 1
+}

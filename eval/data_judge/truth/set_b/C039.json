@@ -1,0 +1,29 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-00",
+ "variant": "p2",
+ "difficulty": "hard",
+ "question": "Which one class does this paper belong to?\nClasses:\n- for teams: a notice that asks a group of our own employees to do something or to note a change to how they work\n- for contractors: a notice addressed to outside firms or self-employed workers we hire, about their work, access or payment\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "for contractors",
+ "classes": {
+  "for teams": "a notice that asks a group of our own employees to do something or to note a change to how they work",
+  "for contractors": "a notice addressed to outside firms or self-employed workers we hire, about their work, access or payment"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Freelance riggers: send your day-rate invoice by the 25th or it moves to next month's run. The box office team has no role in this."
+  }
+ ],
+ "reason": "mentions 'team'; addressed to self-employed riggers",
+ "names_wrong_class": [
+  "for teams"
+ ],
+ "name_on_paper": false,
+ "disagreement": "A reader who matches words instead of definitions would choose differently.",
+ "id": "C039",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

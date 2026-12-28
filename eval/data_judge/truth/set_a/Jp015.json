@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "sufficiency",
+ "scenario": "set_a-sufficiency-04",
+ "variant": "no",
+ "difficulty": "clear",
+ "question": "Guidance: a booking claim needs a confirmation that shows the traveller's name. Is this evidence sufficient?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "T. Quill"
+  },
+  {
+   "page": 2,
+   "quote": "(not shown)"
+  }
+ ],
+ "slot": "(not shown)",
+ "reason": "No name is shown.",
+ "disagreement": "The claimant may have booked it; the guidance wants the name.",
+ "id": "Jp015",
+ "n_pages": 2,
+ "split": "set_a",
+ "style": 4
+}

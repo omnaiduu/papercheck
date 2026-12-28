@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_a-consistency-03",
+ "variant": "yes",
+ "difficulty": "hard",
+ "question": "Could both of these accounts be true?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Tuesday 8 September"
+  },
+  {
+   "page": 2,
+   "quote": "Tuesday 8 September"
+  }
+ ],
+ "slot": "Tuesday 8 September",
+ "reason": "Same day; a door can start to stick later.",
+ "disagreement": "A door closing properly and sticking days later do not conflict.",
+ "id": "Jp005",
+ "n_pages": 2,
+ "split": "set_a",
+ "style": 5
+}

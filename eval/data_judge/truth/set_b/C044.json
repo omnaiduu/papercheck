@@ -1,0 +1,27 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-00",
+ "variant": "p3",
+ "difficulty": "clear",
+ "question": "Which one class does this paper belong to?\nClasses:\n- for teams: a notice that asks a group of our own employees to do something or to note a change to how they work\n- for contractors: a notice addressed to outside firms or self-employed workers we hire, about their work, access or payment\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "none of these",
+ "classes": {
+  "for teams": "a notice that asks a group of our own employees to do something or to note a change to how they work",
+  "for contractors": "a notice addressed to outside firms or self-employed workers we hire, about their work, access or payment"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Dear members of the public, the cafe will close at 16:00 on Sunday for a private booking."
+  }
+ ],
+ "reason": "addressed to the public",
+ "names_wrong_class": [],
+ "name_on_paper": false,
+ "disagreement": "A reader who matches words instead of definitions would choose differently.",
+ "id": "C044",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}

@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "meaning",
+ "scenario": "set_b-meaning-08",
+ "variant": "yes",
+ "difficulty": "hard",
+ "question": "Policy intent: the training budget pays for courses that build skills the employee uses in their current role or in a move already agreed in writing. General interest and hobbies are not funded. Does this course fit the intent of the policy?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "Payroll administrator"
+  },
+  {
+   "page": 1,
+   "quote": "I would like this mainly out of curiosity, but I do run payroll and the rules come up in it every single week at month end."
+  }
+ ],
+ "slot": "I would like this mainly out of curiosity, but I do run payroll and the rules come up in it every single week at month end.",
+ "reason": "Despite the curiosity, the skill is used weekly in the current role.",
+ "disagreement": "The course title sounds job related; the note decides.",
+ "id": "J006",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 3
+}

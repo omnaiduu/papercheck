@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-42",
+ "variant": "yes",
+ "difficulty": "clear",
+ "question": "Inspection rule: pieces stuck to one another fail. Does the photograph show pieces stuck together instead of a single separate piece?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "photo": "visa:pipe_fryum:A092"
+  }
+ ],
+ "slot": "visa:pipe_fryum:A092",
+ "reason": "Two tubes are fused side by side.",
+ "disagreement": "Pieces merely resting together would be judged differently.",
+ "id": "J060",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 0
+}

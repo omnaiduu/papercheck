@@ -1,0 +1,30 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-18",
+ "variant": "yes",
+ "difficulty": "hard",
+ "question": "Is the tenant's account of when the leak was first reported consistent with the property manager's record? Guidance: a report to any member of the manager's staff, by any means, counts as reporting it.\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "7 September"
+  },
+  {
+   "page": 2,
+   "quote": "7 Sep"
+  },
+  {
+   "page": 2,
+   "quote": "Tenant mentioned a damp patch on the ceiling to our caretaker"
+  }
+ ],
+ "slot": "7 Sep | Tenant mentioned a damp patch on the ceiling to our caretaker",
+ "reason": "A report to a staff member on the 7th, which the guidance counts.",
+ "disagreement": "A verbal report could go unlogged; the record for the 'no' version states the 9th was the first.",
+ "id": "J103",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 2
+}

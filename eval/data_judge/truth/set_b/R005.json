@@ -1,0 +1,19 @@
+{
+ "kind": "routing",
+ "group": "routing",
+ "scenario": "set_b-routing-06",
+ "variant": "code",
+ "difficulty": "clear",
+ "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Hold the delivery if any quantity received is below the quantity ordered.",
+ "rule": "Hold the delivery if any quantity received is below the quantity ordered.",
+ "answer": "code",
+ "code_part": [
+  "any(delivery.qty < order.qty) per matched line"
+ ],
+ "model_part": null,
+ "reason": "Every condition is a comparison, sum, date difference or presence test on printed values.",
+ "disagreement": "A rule agent could ask the model for more than needed (for example to read a date); the split asks the model only for meaning.",
+ "id": "R005",
+ "n_pages": 0,
+ "split": "set_b"
+}

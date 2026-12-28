@@ -1,0 +1,26 @@
+{
+ "kind": "judgment",
+ "group": "consistency",
+ "scenario": "set_b-consistency-19",
+ "variant": "no",
+ "difficulty": "hard",
+ "question": "Does the fuel receipt fit the trip the claimant describes? Guidance: fuel may be bought on the way out or back, so a purchase on the day of travel along the route is consistent. A purchase far off the route or on a different day is not.\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "no",
+ "facts": [
+  {
+   "page": 1,
+   "quote": "19 September"
+  },
+  {
+   "page": 2,
+   "quote": "Marlow Cross Services, 16 Sep 2026, 17:40"
+  }
+ ],
+ "slot": "Marlow Cross Services, 16 Sep 2026, 17:40",
+ "reason": "Three days before the trip.",
+ "disagreement": "Fuel bought days before could still be used; the guidance says a different day is not consistent.",
+ "id": "J079",
+ "n_pages": 2,
+ "split": "set_b",
+ "style": 0
+}

@@ -1,0 +1,30 @@
+{
+ "kind": "classification",
+ "group": "classification",
+ "scenario": "set_b-class-09",
+ "variant": "p1",
+ "difficulty": "hard",
+ "question": "Which one class does this paper belong to?\nClasses:\n- press: a journalist or publication asking for information or comment\n- sponsor: an organisation offering or discussing money or goods in return for being named\n- volunteer: a person offering unpaid time\nAnswer with exactly one class name, \"none of these\" if no definition fits, or \"not sure\" if the paper fits two or more definitions or does not say enough to choose. Give a short reason and the evidence.",
+ "answer": "sponsor",
+ "classes": {
+  "press": "a journalist or publication asking for information or comment",
+  "sponsor": "an organisation offering or discussing money or goods in return for being named",
+  "volunteer": "a person offering unpaid time"
+ },
+ "facts": [
+  {
+   "page": 1,
+   "quote": "No need for a press release yet. Our nursery would give the plants if our name is on the stage board."
+  }
+ ],
+ "reason": "mentions press; offer for naming",
+ "names_wrong_class": [
+  "press"
+ ],
+ "name_on_paper": false,
+ "disagreement": "A reader who matches words instead of definitions would choose differently.",
+ "id": "C004",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 1
+}

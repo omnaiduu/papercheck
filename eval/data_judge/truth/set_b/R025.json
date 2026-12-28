@@ -1,0 +1,20 @@
+{
+ "kind": "routing",
+ "group": "routing",
+ "scenario": "set_b-routing-26",
+ "variant": "mixed",
+ "difficulty": "hard",
+ "question": "A document checker splits each rule into parts that fixed operations (code) can decide and parts that a vision model must judge. For this rule, say: code, model or mixed, then list the code part and write the model question.\nRule: Fail the mileage claim if the amount is not km times 12.00 or the journey does not fit the site log.",
+ "rule": "Fail the mileage claim if the amount is not km times 12.00 or the journey does not fit the site log.",
+ "answer": "mixed",
+ "code_part": [
+  "claim.amount != claim.km * 12.00",
+  "or"
+ ],
+ "model_part": "Is the account of the journey inconsistent with the site log?",
+ "reason": "One condition is fixed arithmetic or comparison; another turns on meaning.",
+ "disagreement": "A rule agent could ask the model for more than needed (for example to read a date); the split asks the model only for meaning.",
+ "id": "R025",
+ "n_pages": 0,
+ "split": "set_b"
+}

@@ -1,0 +1,22 @@
+{
+ "kind": "judgment",
+ "group": "visual",
+ "scenario": "set_b-visual-47",
+ "variant": "yes",
+ "difficulty": "hard",
+ "question": "Look closely at the photograph. Does it show a hole in the cashew?\nAnswer yes, no or not sure, with a short reason and the evidence from the papers you relied on.",
+ "answer": "yes",
+ "facts": [
+  {
+   "page": 1,
+   "photo": "visa:cashew:A038"
+  }
+ ],
+ "slot": "visa:cashew:A038",
+ "reason": "There is a small dark hole on the face.",
+ "disagreement": "A dark spot and a small hole can look alike.",
+ "id": "J093",
+ "n_pages": 1,
+ "split": "set_b",
+ "style": 2
+}
