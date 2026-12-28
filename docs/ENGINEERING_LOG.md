@@ -1,0 +1,70 @@
+# Engineering log
+
+Newest entry last. Each entry says what was done, why, and what is still unknown. Guesses are marked as guesses.
+
+## The idea in short
+
+1. A person explains a rule in plain English. A chat agent asks questions until the rule is clear.
+2. The rule is saved as a small **JSON formula** made only from fixed operations (equal, more than, sum, date difference, and so on).
+3. Code works out from the formula which values are needed from the papers.
+4. A vision model reads the papers and matches item names.
+5. **Code, not the model, does the maths** and returns pass, problem or not sure.
+
+## Decisions
+
+| Decision | Why | What we gave up |
+| --- | --- | --- |
+| The model reads, code decides | Arithmetic must be exact and repeatable, and a wrong answer must be traceable | Rules must fit the fixed operations |
+| A JSON formula instead of generated code | Safe to run, easy to show to a person and to test | Less flexible |
+| Three answers, including "not sure" | A checker that guesses cannot be trusted | Some papers need a person |
+| Qwen3.8-27B, thinking off | Strong published results on short documents, open weights, hosted by several providers | It must prove itself in our own tests |
+| Every page is sent as an image | One path for photos, scans and PDFs, and the visible page is what counts | Text inside digital PDFs is not used by default; that is being compared |
+| Evaluation on a rented H100 instead of an L40S | Published tests of this exact FP8 model show 1,831 tokens/s on an H100 SXM and 181 to 338 on an L40S. The hourly price is about three times higher, so the total should be similar and the run much shorter (estimate) | Startup time costs more |
+| Prompts are chosen on practice papers only | Choosing on the test papers would make the score meaningless | Small differences between prompts cannot be seen with few practice papers |
+
+Sources for the GPU choice: [measured speeds](https://www.spheron.network/tools/llm-benchmarks/models/qwen3-8-27b/), [second set of measurements](https://lucas.rangeltech.net/articles/model-by-gpu-what-fits-runs-fails/), [why the L40S is slow for this format](https://github.com/vllm-project/vllm/issues/58241).
+
+## Test plan
+
+| Test | Size | Question it answers | Papers |
+| --- | --- | --- | --- |
+| Reading | order sets below, 60 synthetic business pages, 50 real receipts | Are the values read correctly? | Ready |
+| Made-up values | fields left off the same papers | Does it invent what is not there? | Ready |
+| Name matching | same papers | Is "Black Pepper Powder" the same as "PWD PEPPER BLACK"? | Ready |
+| Full check | 20 practice sets, 100 test sets (60 bad, 40 good) | Are bad sets caught without blaming good ones? | Ready |
+| Other kinds of papers | 150 cases | Does it work beyond bills? | In progress |
+| Tricks on the paper | 120 cases, 60 of them twins without the trick | Can text on a page steer the checker? | In progress |
+| Pointing to the proof | 120 pages | Can it show where a value was found? | In progress |
+| Many pages at once | 80 cases with 3, 6, 10 or 15 pages | Does accuracy drop with more pages? | In progress |
+| Wrong or unreadable papers | 80 cases | Does it say "not sure" when it should? | In progress |
+| Same answer each time | repeats | Is it stable? | Planned |
+| Prompt variations | practice papers | How much does prompting help over a plain baseline? | In progress |
+
+Three smaller tests are also planned: yes/no questions about images, turning plain English into rules, and how sure the model is. Sizes may still change.
+
+Both the plain baseline prompt and the chosen prompt will run once on the test papers, and both scores will be reported with counts and 95% intervals.
+
+## 28 December 2026: test papers for orders, delivery notes and bills
+
+**Done.** 120 sets (360 pages), each page as a PDF, a clean image and a simulated phone photo. The 60 bad test sets are: 16 billed more than delivered, 14 with a raised price, 10 billed but not ordered, 10 billed but not delivered, 10 with the wrong variant.
+
+**Checked.** The pass or problem answer was recalculated by separate code for all 120 sets and agreed on 120. Every true value was compared with the text printed in the PDFs. All 203 reworded item names were read through by hand. A sample of pages was viewed.
+
+**Weak points.**
+- The companies and papers are invented.
+- The simulated photos are too sharp. Harder ones are being added for the newer tests, and real printed and photographed papers are planned.
+- Ready-made public sets were less useful than hoped. In the synthetic business set, item names on orders and bills are identical, so it cannot test matching.
+
+## 28 December 2026: running the model on a rented machine
+
+**Problem.** The rented machine cannot delete itself, so a crashed script can leave it charging money.
+
+**Done.** A controller that allows only one machine, never repeats an unclear "create" request, sets time and money limits, and calls the run finished only after the machine is confirmed gone. 46 tests pass against a fake version of the provider. They cover crashes, double starts and stuck deletions. Safety code was also removed on purpose to see whether the tests notice; one gap was found that way and fixed.
+
+**Changed.** The first version passed results through a storage service, which needed a personal key on the machine. It is being replaced: the machine only serves the model behind a random one-time key, and the papers and results stay with the controller.
+
+**Not tested yet.** No real machine has been started, so the startup script, the model on real hardware and real deletion are all unproven.
+
+## Results
+
+None yet. No model has read these papers.
