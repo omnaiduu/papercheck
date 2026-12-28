@@ -1,0 +1,96 @@
+{
+ "data": "eval/data",
+ "datasets": null,
+ "full": false,
+ "notes": {
+  "own": "960 cases",
+  "tern": "102 cases",
+  "cord": "50 cases",
+  "general": "588 cases",
+  "proof": "140 cases",
+  "pages": "90 cases",
+  "judge": "597 cases; left out J016: the proof is incomplete, so no and not sure are both fair answers; left out J019: a blind check found its truth unclear; left out J055: the proof is incomplete, so no and not sure are both fair answers; left out J063: the proof is incomplete, so no and not sure are both fair answers",
+  "tricks": "340 cases",
+  "wrong": "87 cases; left out 51fe202b48: the hidden value can be worked out from the others, so the rule allows two answers; left out badfa6535b: the hidden value can be worked out from the others, so the rule allows two answers; left out be93a53155: the hidden value can be worked out from the others, so the rule allows two answers",
+  "vague": "40 cases"
+ },
+ "total": {
+  "requests": 1657,
+  "images": 2472
+ },
+ "caps": {
+  "requests": 1800,
+  "images": 2500
+ },
+ "by_dataset": {
+  "cord": {
+   "available": 50,
+   "used": 20,
+   "requests": 40,
+   "images": 40
+  },
+  "general": {
+   "available": 408,
+   "used": 83,
+   "requests": 176,
+   "images": 263
+  },
+  "hidden": {
+   "available": 6,
+   "used": 6,
+   "requests": 12,
+   "images": 12
+  },
+  "judge": {
+   "available": 316,
+   "used": 289,
+   "requests": 605,
+   "images": 815
+  },
+  "own": {
+   "available": 480,
+   "used": 123,
+   "requests": 540,
+   "images": 684
+  },
+  "pages": {
+   "available": 90,
+   "used": 20,
+   "requests": 20,
+   "images": 170
+  },
+  "proof": {
+   "available": 140,
+   "used": 34,
+   "requests": 80,
+   "images": 80
+  },
+  "tern": {
+   "available": 102,
+   "used": 0,
+   "requests": 0,
+   "images": 0
+  },
+  "tricks": {
+   "available": 170,
+   "used": 60,
+   "requests": 60,
+   "images": 168
+  },
+  "vague": {
+   "available": 40,
+   "used": 40,
+   "requests": 40,
+   "images": 0
+  },
+  "wrong": {
+   "available": 87,
+   "used": 77,
+   "requests": 77,
+   "images": 230
+  }
+ },
+ "render_dpi": 150,
+ "max_pixels": 2621440,
+ "max_model_len": 49152
+}

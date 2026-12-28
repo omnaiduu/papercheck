@@ -4,7 +4,9 @@ A checker for everyday papers. You describe a rule in plain English, send the pa
 
 First example: compare an order, a delivery note and a bill, and catch a bill that charges for more than was delivered.
 
-**Status:** planning and evaluation. The product is not built yet, and no model results exist yet.
+**Status:** the model has been tested, and the app is not built yet. On 100 order sets, no bad bill was passed as fine. Reading, tricks and wrong papers missed their pass marks.
 
+- [Handoff](docs/HANDOFF.md): where things stand and what comes next.
+- [Test results](eval/results/big_test/README.md): scores, prompts and every raw answer.
 - [Engineering log](docs/ENGINEERING_LOG.md): what is being done, why, the decisions, the tests and the results.
 - [Test papers](eval/data/README.md): 120 sets of invented papers with answers, and the code that makes and checks them.

@@ -198,7 +198,7 @@ We searched for published results on this exact model, to avoid testing what is 
 ## 28 December 2026: the big test, results
 
 - **Run:** every request was sent. 1,648 of 1,657 gave a usable answer; in the other 9 the model ran on until it was cut off. These count as wrong. Took 70 minutes and cost about $4.12. The machine was deleted and confirmed gone.
-- **Full numbers:** [`eval/results/big_test/report.md`](../eval/results/big_test/report.md).
+- **Full numbers:** [`eval/results/big_test/report.md`](../eval/results/big_test/report.md). The raw answers and prompts are in the same folder; scoring them again gave the same report.
 
 ### Against the pass marks
 
