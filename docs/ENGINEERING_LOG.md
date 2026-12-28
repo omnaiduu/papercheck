@@ -111,6 +111,19 @@ A separate review of the whole plan found problems before any money was spent.
 - **Backup machine:** the H100 is not always offered. The second choice is an RTX PRO 6000, which is also on the model's published hardware list.
 - **Being checked:** whether published benchmarks already answer some of our tests, so those can be cut.
 
+## 28 December 2026: what others already measured
+
+We searched for published results on this exact model, to avoid testing what is already known. No test can be dropped completely, but several can shrink.
+
+| Skill | Published result | What we do |
+| --- | --- | --- |
+| Reading | [95.5 on short documents](https://raw.githubusercontent.com/run-llama/ExtractBench/main/leaderboard.csv), 89.0 medium, 39.6 long (FP8, thinking off) | Drop the 60 synthetic pages, use 20 receipts |
+| Matching names | [F1 73.4 on average](https://arxiv.org/html/2610.34626v2) over eight public sets, against about 91 for the strongest models | Keep. This is a likely weak spot |
+| Tricks on the page | [Obeyed 3.2% of the time](https://doi.org/10.5281/zenodo.24079055) with a plain prompt. A fake JSON block worked in 7 of 40 invoices | Cut to 60 cases, and include fake data blocks |
+| Classes a person defines, mixed rules with actions | Nothing found | Keep |
+
+**What this means for the product.** A doubtful name match should become "not sure" instead of being trusted. Important values need checks in code, because a warning in the prompt does not stop every trick.
+
 ## Results
 
 None yet. No model has read these papers.
