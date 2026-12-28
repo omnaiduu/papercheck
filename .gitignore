@@ -5,3 +5,7 @@ node_modules/
 eval/data/build/
 eval/data/downloads/
 eval/data/ready/
+eval/data_judge/build/
+eval/data_judge/downloads/
+eval/data_judge/set_*/png/
+eval/data_judge/set_*/photo/
