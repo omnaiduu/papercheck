@@ -1,7 +1,8 @@
 /** Printed text to values, values to printed text, and exact decimal numbers. Nothing here throws. */
 import type { Cell, CellStatus, FieldType } from "./types"
 
-export type NumberStyle = "dot" | "comma"
+/** "mixed": the document has clear numbers of both kinds, so a single comma or point proves nothing. */
+export type NumberStyle = "dot" | "comma" | "mixed"
 
 // ---------------------------------------------------------------- exact decimals
 /** Decimal numbers are kept as whole numbers of 1/10^12, so 0.1 + 0.2 is exactly 0.3. */
@@ -39,6 +40,8 @@ const COMMA = amount(".", ",")
 /** "5 lakh" is not 5. Such words are left for a person. */
 const SCALE_WORD =
   /(?<!\p{L})(?:k|cr|bn|mn|tn|mio|mrd|tsd|mil|lakhs?|lacs?|crores?|(?:dozen|hundred|thousand|million|billion|trillion)s?)(?!\p{L})/iu
+/** Also a scale, but only behind a number: "Block B 5" is 5. A small "m" is a size, and so is "15MM". */
+const SCALE_BEHIND = /^\s*(?:M|[bB]|(?:[dD](?:o?z)|mln|MLN))(?!\p{L})/u
 /** "$2M" is two million and "₹2L" two lakh, but "2 m" and "2 L" can be sizes. */
 const MONEY_SCALE = /^\s*(?:mm?|l)(?!\p{L})/iu
 
@@ -61,6 +64,7 @@ function numberParts(
   // "R-17" is a reference and "Total - 500" a label, not a minus. "USD -50" is minus 50
   if (/\p{L}\.?(?:[-−–]\s*|\s+[-−–]\s+)$/u.test(before)) return null
   if (/(?<!\p{L})(?:minus|negative|less)(?!\p{L})/iu.test(before)) return null
+  if (SCALE_BEHIND.test(after)) return null
   if (SCALE_WORD.test(after) || SCALE_WORD.test(before.replace(/\bk\b/i, "")))
     return null
   // "5O" and "l00" are most likely 50 and 100, read badly
@@ -90,6 +94,11 @@ function readings(digits: string): { dot?: number; comma?: number } {
   }
 }
 
+/** "1,2345" is a comma that slipped far more often than four decimals. Only a paper that writes decimals so settles it. */
+const isOdd = (digits: string) => /^\d+,\d{4,}$/.test(digits)
+/** "1,250.00" and "1,234,567" can be read in one way whatever the rest of the paper does. "12,50" cannot. */
+const isPlain = (digits: string) => (digits.match(/[., ]/g)?.length ?? 0) >= 2
+
 function parseNumber(
   source: string,
   type: FieldType,
@@ -99,27 +108,163 @@ function parseNumber(
   if (!parts) return null
   if (type === "money" && MONEY_SCALE.test(source.replace(/^.*\d/s, "")))
     return null
-  const { dot, comma } = readings(parts.digits)
+  const { digits, negative } = parts
+  const { dot, comma } = readings(digits)
   let value = dot ?? comma
-  if (dot !== undefined && comma !== undefined && dot !== comma) {
-    if (style) value = style === "dot" ? dot : comma
-    else if (parts.digits.includes(".")) return null // 26.250 can be 26.25 or 26250
+  if (dot !== comma) {
+    const only = dot === undefined ? "comma" : comma === undefined && "dot"
+    if (style === "mixed" && !(only && isPlain(digits))) return null
+    if (isOdd(digits) && style !== "comma") return null
+    if (only) {
+      // Unlike the rest of the paper: more likely a digit was lost than that the writer changed
+      if (style && style !== "mixed" && style !== only) return null
+    } else if (style) value = style === "dot" ? dot : comma
+    else if (digits.includes(".")) return null // 26.250 can be 26.25 or 26250
   }
   if (value === undefined) return null
-  return parts.negative && value !== 0 ? -value : value
+  return negative && value !== 0 ? -value : value
 }
 
 /** How a document writes its decimals, from the numbers that can be read in one way only. */
 export function numberStyle(sources: string[]): NumberStyle | null {
   const seen = new Set<NumberStyle>()
+  const sure = new Set<NumberStyle>()
   for (const source of sources) {
-    const parts = numberParts(source)
-    if (!parts) continue
-    const { dot, comma } = readings(parts.digits)
-    if (dot !== undefined && comma === undefined) seen.add("dot")
-    if (comma !== undefined && dot === undefined) seen.add("comma")
+    const digits = numberParts(source)?.digits
+    if (!digits || isOdd(digits)) continue
+    const { dot, comma } = readings(digits)
+    if ((dot === undefined) === (comma === undefined)) continue
+    const style = dot === undefined ? "comma" : "dot"
+    seen.add(style)
+    if (isPlain(digits)) sure.add(style)
   }
-  return seen.size === 1 ? [...seen][0]! : null
+  if (seen.size < 2) return [...seen][0] ?? null
+  return sure.size === 1 ? [...sure][0]! : "mixed"
+}
+
+// ---------------------------------------------------------------- units
+export interface Unit {
+  /** What it can stand for: "$" is the dollar of several countries. */
+  codes: string[]
+  /** As printed. */
+  shown: string
+  money: boolean
+}
+const words = (text: string) => text.split(" ")
+const RUPEE = words("INR PKR LKR NPR")
+const CURRENCY: Record<string, string[]> = {
+  $: words("USD AUD CAD NZD SGD HKD MXN"),
+  "€": ["EUR"],
+  "£": ["GBP"],
+  "₹": ["INR"],
+  "¥": words("JPY CNY"),
+  us$: ["USD"],
+  a$: ["AUD"],
+  au$: ["AUD"],
+  c$: ["CAD"],
+  ca$: ["CAD"],
+  nz$: ["NZD"],
+  s$: ["SGD"],
+  hk$: ["HKD"],
+  r$: ["BRL"],
+  rs: RUPEE,
+  re: RUPEE,
+  rupee: RUPEE,
+  euro: ["EUR"],
+  dollar: words("USD AUD CAD NZD SGD HKD"),
+  kr: words("SEK NOK DKK ISK"),
+  ...Object.fromEntries(
+    words(
+      "USD EUR GBP INR PKR LKR NPR BDT AED SAR QAR OMR KWD BHD JPY CNY KRW AUD CAD NZD SGD HKD MXN BRL ZAR NGN KES GHS EGP PLN CZK HUF RON SEK NOK DKK ISK CHF THB VND IDR MYR PHP TWD ILS"
+    ).map((code) => [code.toLowerCase(), [code]])
+  ),
+}
+/** Other ways to write a unit. A word that is not here is a unit of its own: bags are not boxes. */
+const MEASURE = new Map(
+  Object.entries({
+    "%": "",
+    piece: "pc pcs nos no ea each unit",
+    kg: "kgs kilo kilogram",
+    g: "gm gms gr gram",
+    t: "ton tonne mt",
+    lb: "lbs pound",
+    l: "lt ltr ltrs litre liter",
+    ml: "mls",
+    km: "kms",
+    m: "mtr mtrs metre meter",
+    cm: "cms",
+    mm: "mms",
+    ft: "feet foot",
+    in: "inch inches",
+    hour: "h hr hrs",
+    minute: "min mins",
+    day: "d",
+    week: "wk wks",
+    month: "mo mth mths",
+    year: "yr yrs",
+    "°c": "c celsius",
+    "°f": "f fahrenheit",
+  }).flatMap(([unit, others]) =>
+    [unit, ...words(others)].map((name): [string, string] => [name, unit])
+  )
+)
+MEASURE.delete("")
+/** Words behind a number that say nothing about its unit. */
+const NO_UNIT = new Set(
+  words("only net gross total approx st nd rd th") // "5th", "Rs. 500 only"
+)
+const singular = (word: string) =>
+  word.length > 3
+    ? word.replace(/(x|ch|sh|ss)es$/, "$1").replace(/(?<!s)s$/, "")
+    : word
+
+/** The unit printed beside a number, or null when none can be seen. */
+export function unitOf(source: string): Unit | null {
+  const first = source.search(/\d/)
+  if (first < 0) return null
+  const before = source.slice(0, first)
+  const after = source.slice(source.search(/\d\D*$/) + 1)
+  const money = [before, after].flatMap((side) =>
+    (side.match(/\p{L}{0,2}\p{Sc}|\p{L}+/gu) ?? []).flatMap((shown) => {
+      const name = singular(shown.toLowerCase())
+      const symbol = /\p{Sc}$/u.exec(shown)?.[0]
+      const codes = Object.hasOwn(CURRENCY, name)
+        ? CURRENCY[name]!
+        : symbol && (CURRENCY[symbol] ?? [symbol])
+      return codes ? [{ codes, shown, money: true }] : []
+    })
+  )
+  if (money.length) {
+    const [one, ...others] = money as [Unit, ...Unit[]]
+    return others.reduce(
+      (a, b) => ({ ...a, codes: a.codes.filter((c) => b.codes.includes(c)) }),
+      one
+    )
+  }
+  const tail = after
+    .replace(/[^\p{L}°%²³\s]/gu, "")
+    .split(/\s+/)
+    .filter((w) => w && !NO_UNIT.has(w.toLowerCase()))
+  if (!tail.length) return null
+  // "30 days from today" is in days, but "5 working days" are not 5 days
+  const known = measureOf(tail[0]!)
+  const shown = known ? tail[0]! : tail.join(" ")
+  return {
+    codes: known ?? [singular(shown.toLowerCase())],
+    shown,
+    money: false,
+  }
+}
+function measureOf(printed: string): string[] | null {
+  const word = printed.toLowerCase()
+  if (word === "°") return ["°c", "°f"]
+  const found = [word, singular(word)].find((w) => MEASURE.has(w))
+  return found ? [MEASURE.get(found)!] : null
+}
+/** What two units have in common, or null when they are surely different. Kilograms are not turned into grams. */
+export function sharedUnit(a: Unit, b: Unit): Unit | null {
+  const codes = a.codes.filter((c) => b.codes.includes(c))
+  return codes.length ? { ...a, codes } : null
 }
 
 // ---------------------------------------------------------------- dates

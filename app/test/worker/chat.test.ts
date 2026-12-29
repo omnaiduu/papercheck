@@ -1,8 +1,9 @@
-import { describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it } from "vitest"
 import { examples, explain } from "../../shared/explain"
 import { validateDefinition } from "../../shared/validate"
 import { chat } from "../../worker/chat"
-import { formDef, Raw, scripted } from "./helpers"
+import { setModelForTests } from "../../worker/model"
+import { asOwner, formDef, fresh, newWorkflow, Raw, scripted } from "./helpers"
 
 const say = (content: string) => [{ role: "user" as const, content }]
 const drafted = (draft: unknown) => ({
@@ -114,5 +115,37 @@ describe("chat", () => {
       "The old wording of the rule.",
     ])
       expect(model.calls[0].prompt).toContain(s)
+  })
+})
+
+describe("chat through the API, while a draft is not saved yet", () => {
+  beforeEach(fresh)
+  const ask = async (more: object) => {
+    const model = scripted({ chat: () => drafted(formDef()) })
+    setModelForTests(model)
+    const r = await asOwner("/api/chat", {
+      json: { messages: say("Now 200 is fine"), ...more },
+    })
+    expect(r.status, await r.clone().text()).toBe(200)
+    return model.calls[0].prompt
+  }
+  const draft = formDef({ sentence: "The draft on the screen." })
+  it("sends the draft to the model for a new rule", async () => {
+    expect(await ask({ draft })).toContain("The draft on the screen.")
+  })
+  it("sends the draft instead of the rule that is stored", async () => {
+    const w = await newWorkflow(formDef({ sentence: "The stored rule." }))
+    const prompt = await ask({ draft, workflowId: w.id })
+    expect(prompt).toContain("The draft on the screen.")
+    expect(prompt).not.toContain("The stored rule.")
+  })
+  it("uses the stored rule when the draft is not a valid one", async () => {
+    const w = await newWorkflow(formDef({ sentence: "The stored rule." }))
+    const prompt = await ask({
+      draft: { ...broken, sentence: "A broken draft." },
+      workflowId: w.id,
+    })
+    expect(prompt).toContain("The stored rule.")
+    expect(prompt).not.toContain("A broken draft.")
   })
 })

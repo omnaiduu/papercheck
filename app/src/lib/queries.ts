@@ -4,7 +4,7 @@ import {
   keepPreviousData,
   queryOptions,
 } from "@tanstack/react-query"
-import type { RunSummary } from "@shared/types"
+import type { Delivery, RunSummary } from "@shared/types"
 import { ApiFailure, api, type RunFilters } from "./api"
 
 export const RUNS_PER_PAGE = 50
@@ -27,6 +27,42 @@ export function makeQueryClient() {
 
 export const unfinished = (run: Pick<RunSummary, "status">) =>
   run.status === "queued" || run.status === "running"
+
+const SELDOM = 15_000
+/** A run that waited or worked for longer than this is not about to change. */
+const QUEUED_LONG = 60_000
+const RUNNING_LONG = 600_000
+const JUST_SENT = 30_000
+type Polled = Pick<RunSummary, "status" | "createdAt">
+
+/** Milliseconds until the next look at these runs, or false when all have ended. */
+export function pollRuns(
+  runs: Polled[] | undefined,
+  now = Date.now(),
+  often = 2_000
+): number | false {
+  const open = (runs ?? []).filter(unfinished)
+  if (!open.length) return false
+  const isSlow = ({ status, createdAt }: Polled) =>
+    now - Date.parse(createdAt) >
+    (status === "queued" ? QUEUED_LONG : RUNNING_LONG)
+  return open.every(isSlow) ? SELDOM : often
+}
+/** Also while something is being sent. A failed try waits for minutes or an hour before the next one. */
+export function pollRun(
+  run: Polled & {
+    deliveries: Pick<Delivery, "status" | "updatedAt">[]
+  },
+  now = Date.now()
+): number | false {
+  const often = 1_200
+  if (unfinished(run)) return pollRuns([run], now, often)
+  const waiting = run.deliveries.filter((d) => d.status === "pending")
+  if (!waiting.length) return false
+  return waiting.some((d) => now - Date.parse(d.updatedAt) < JUST_SENT)
+    ? often
+    : SELDOM
+}
 
 export const healthQuery = queryOptions({
   queryKey: ["health"],
@@ -59,9 +95,7 @@ export const testsQuery = (id: string) =>
     queryKey: ["workflow", id, "tests"],
     queryFn: () => api.tests(id),
     refetchInterval: (query) =>
-      query.state.data?.some((t) => t.lastRun && unfinished(t.lastRun))
-        ? 1500
-        : false,
+      pollRuns(query.state.data?.flatMap((t) => t.lastRun ?? [])),
   })
 export const runsQuery = (id: string, filters: RunFilters) =>
   infiniteQueryOptions({
@@ -70,8 +104,7 @@ export const runsQuery = (id: string, filters: RunFilters) =>
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) =>
       last.length === RUNS_PER_PAGE ? last.at(-1)?.createdAt : undefined,
-    refetchInterval: (query) =>
-      query.state.data?.pages[0]?.some(unfinished) ? 2000 : false,
+    refetchInterval: (query) => pollRuns(query.state.data?.pages[0]),
   })
 /** Runs that wait for a person, over all workflows. */
 export const waitingQuery = queryOptions({
@@ -100,9 +133,5 @@ export const runQuery = (id: string) =>
   queryOptions({
     queryKey: ["run", id],
     queryFn: () => api.run(id),
-    refetchInterval: ({ state: { data } }) =>
-      data &&
-      (unfinished(data) || data.deliveries.some((d) => d.status === "pending"))
-        ? 1200
-        : false,
+    refetchInterval: ({ state: { data } }) => (data ? pollRun(data) : false),
   })

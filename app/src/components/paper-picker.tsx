@@ -21,25 +21,41 @@ interface Paper {
   id: string
   name: string
   document: string | null
-  pages: { file: File; url: string }[]
+  /** `turns`: quarter turns made by hand. */
+  pages: { file: File; url: string; turns: number }[]
   original: File
 }
 const AUTO = "auto"
 
+type Sendable = Pick<Paper, "document" | "pages" | "original">
+const isTurned = ({ pages }: Pick<Paper, "pages">) =>
+  pages.some((page) => page.turns % 4 !== 0)
+
 /**
- * One file for each page. The server takes 10 files, so a set with more pages than that
- * sends its longer PDFs whole, and the server draws their pages.
+ * One file for each page. The server takes 10 files, so with more pages than that the longest PDFs go whole, and the
+ * server draws their pages. It would draw a page that was turned by hand the old way round, so such a PDF never goes
+ * whole. Null when the papers do not fit like that.
  */
-export function toSend(
-  papers: Pick<Paper, "document" | "pages" | "original">[]
-): PaperFile[] {
-  const tooMany = papers.reduce((n, p) => n + p.pages.length, 0) > MAX_FILES
-  return papers.flatMap(({ document, pages, original }) =>
-    tooMany && pages.length > 1
+export function toSend(papers: Sendable[]): PaperFile[] | null {
+  const whole = new Set<Sendable>()
+  let files = papers.reduce((n, p) => n + p.pages.length, 0)
+  const longest = papers
+    .filter((p) => p.pages.length > 1 && !isTurned(p))
+    .sort((a, b) => b.pages.length - a.pages.length)
+  for (const paper of longest) {
+    if (files <= MAX_FILES) break
+    whole.add(paper)
+    files -= paper.pages.length - 1
+  }
+  if (files > MAX_FILES) return null
+  return papers.flatMap((paper) => {
+    const { document, pages, original } = paper
+    return whole.has(paper)
       ? [{ file: original, document }]
       : pages.map(({ file }) => ({ file, document }))
-  )
+  })
 }
+const DOES_NOT_FIT = `Pages you turned are sent one by one, and only ${MAX_FILES} files fit. Take some papers out, or turn those pages back and send a PDF that is the right way up.`
 
 /** Holds the papers a person dropped, already turned into pages. */
 export function usePapers() {
@@ -48,6 +64,8 @@ export function usePapers() {
   const [problems, setProblems] = useState<string[]>([])
   const now = useRef<Paper[]>([])
   const busy = useRef(false)
+  /** Pages that are being turned: a second click would turn the old picture again. */
+  const turning = useRef(new Set<string>())
   const set = useCallback((next: Paper[]) => {
     now.current = next
     setPapers(next)
@@ -90,7 +108,11 @@ export function usePapers() {
             name: file.name,
             document,
             original: file,
-            pages: pages.map((f) => ({ file: f, url: URL.createObjectURL(f) })),
+            pages: pages.map((f) => ({
+              file: f,
+              url: URL.createObjectURL(f),
+              turns: 0,
+            })),
           },
         ])
       } catch (error) {
@@ -118,21 +140,26 @@ export function usePapers() {
     set(now.current.map((p) => (p.id === id ? { ...p, document } : p)))
   const turn = async (id: string, page: number) => {
     const old = now.current.find((p) => p.id === id)?.pages[page]
-    if (!old) return
-    const file = await turnPage(old.file)
+    if (!old || turning.current.has(old.url)) return
+    turning.current.add(old.url)
+    const file = await turnPage(old.file).finally(() =>
+      turning.current.delete(old.url)
+    )
     const url = URL.createObjectURL(file)
+    const turned = { file, url, turns: old.turns + 1 }
     set(
       now.current.map((p) =>
         p.id === id
           ? {
               ...p,
-              pages: p.pages.map((x, i) => (i === page ? { file, url } : x)),
+              pages: p.pages.map((x, i) => (i === page ? turned : x)),
             }
           : p
       )
     )
     URL.revokeObjectURL(old.url)
   }
+  const files = toSend(papers)
   return {
     papers,
     working,
@@ -144,7 +171,9 @@ export function usePapers() {
     turn,
     clearProblems: () => setProblems([]),
     pageCount: papers.reduce((n, p) => n + p.pages.length, 0),
-    files: () => toSend(papers),
+    files: files ?? [],
+    /** Why these papers cannot be sent as they are, or null. */
+    blocked: files ? null : DOES_NOT_FIT,
   }
 }
 
@@ -240,6 +269,12 @@ export function PaperPicker({
             </Button>
           </AlertDescription>
         </Alert>
+      )}
+
+      {state.blocked && (
+        <p role="alert" className="text-sm text-problem">
+          {state.blocked}
+        </p>
       )}
 
       {papers.length > 0 && (

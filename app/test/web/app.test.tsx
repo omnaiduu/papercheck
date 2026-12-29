@@ -382,6 +382,7 @@ describe("papers", () => {
     original: file(name),
     pages: Array.from({ length: pages }, (_, i) => ({
       url: "",
+      turns: 0,
       file: file(pageName(name, i + 1)),
     })),
   })
@@ -395,10 +396,10 @@ describe("papers", () => {
   })
   it("sends one file for each page, or whole PDFs when there would be more than 10 files", () => {
     expect(
-      toSend([paper("a.pdf", 3), paper("b.jpg", 1)]).map((f) => f.file.name)
+      toSend([paper("a.pdf", 3), paper("b.jpg", 1)])!.map((f) => f.file.name)
     ).toEqual(["a p1.jpg", "a p2.jpg", "a p3.jpg", "b p1.jpg"])
     expect(
-      toSend([paper("a.pdf", 12), paper("b.jpg", 1)]).map((f) => f.file.name)
+      toSend([paper("a.pdf", 12), paper("b.jpg", 1)])!.map((f) => f.file.name)
     ).toEqual(["a.pdf", "b p1.jpg"])
   })
 })

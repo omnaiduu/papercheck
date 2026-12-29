@@ -30,7 +30,7 @@ export function AddTest({
   const papers = usePapers()
   const save = useAction({
     mutationFn: ({ name, expected }: { name: string; expected: Verdict }) =>
-      api.addTest(id, name, expected, papers.files()),
+      api.addTest(id, name, expected, papers.files),
     onSuccess: () => {
       toast.success("Test saved.")
       done()
@@ -107,7 +107,9 @@ export function AddTest({
       <DialogFooter>
         <Button
           type="submit"
-          disabled={save.isPending || papers.working !== null}
+          disabled={
+            save.isPending || papers.working !== null || papers.blocked !== null
+          }
         >
           {save.isPending && <Spinner />}Save test
         </Button>

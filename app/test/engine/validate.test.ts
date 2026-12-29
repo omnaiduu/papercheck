@@ -34,6 +34,8 @@ describe("accepts", () => {
     ["present on any type", { present: { field: "form.price" } }],
     ["is_true on a yes/no field", { is_true: { field: "form.signed" } }],
     ["a column inside sum where", { ge: [{ sum: { table: L, col: "cost", where: { gt: [{ col: "qty" }, c(1)] } } }, c(1)] }],
+    ["the same question twice, with its papers in another order", { or: [
+      { ask: { id: "a", documents: ["form", "slip"], question: "Do they agree?" } }, { ask: { id: "a", documents: ["slip", "form"], question: "Do they agree?" } }] }],
     ["a tolerance", { eq: [f("asked"), f("allowed")], allow: { abs: 1, pct: 2 } }],
   ])("%s", (_name, formula) => accepts(def(formula)))
 })
@@ -56,6 +58,9 @@ describe("refuses a formula with", () => {
     ["a misspelled field", { le: [{ field: "form.askd" }, c(1)] }],
     ["a field without its paper", { le: [{ field: "asked" }, c(1)] }],
     ["present on an undeclared field", { present: { field: "form.stamp" } }],
+    ["present on a yes/no field: a \"no\" is there too", { present: { field: "form.signed" } }],
+    ["missing on a yes/no field", { missing: { field: "form.signed" } }],
+    ["present on a yes/no column", inRow({ present: { col: "checked" } })],
     ["is_true on text", { is_true: { field: "form.city" } }],
     ["is_true on a number", { is_true: { field: "form.asked" } }],
     ["is_true on a text column", inRow({ is_true: { col: "item" } })],
@@ -81,6 +86,8 @@ describe("refuses a formula with", () => {
     ["ask about an undeclared paper", { ask: { id: "a", documents: ["lease"], question: "Is it dated?" } }],
     ["two questions with one id", { and: [
       { ask: { id: "a", documents: ["form"], question: "Is it dated?" } }, { ask: { id: "a", documents: ["form"], question: "Is it stamped?" } }] }],
+    ["one id for the same question about two papers", { and: [
+      { ask: { id: "a", documents: ["form"], question: "Is it signed?" } }, { ask: { id: "a", documents: ["slip"], question: "Is it signed?" } }] }],
   ])("%s", (_name, formula) => refuses(def(formula as Expr)))
 
   test.each([["this table", L], ["the other table", S]])("matched when %s has no item column", (_name, t) => {
@@ -88,6 +95,9 @@ describe("refuses a formula with", () => {
     refuses(def(inRow({ has_match: { table: S } }) as Expr, { fields: without(t) }))
   })
   it("no matching, so no item column is needed", () => accepts(def(inRow({ le: [{ col: "qty" }, c(9)] }) as Expr, { fields: without(L) })))
+  it("present on a yes/no field, and the error says what to use", () => {
+    expect(errorsOf(def({ present: { field: "form.signed" } })).join(" ")).toContain("is_true")
+  })
   it("a misspelled field, and the error names it", () => {
     expect(errorsOf(def({ le: [{ field: "form.askd" }, c(1)] })).join(" ")).toContain("form.askd")
   })
