@@ -29,6 +29,7 @@ import {
   setting,
   text,
   type Mail,
+  query,
 } from "./helpers"
 import {
   email,
@@ -353,7 +354,7 @@ describe("the owner's list of emails", () => {
     await waitOnExecutionContext(ctx)
   }
   const log = async () =>
-    (await (await asOwner("/api/emails")).json()) as EmailLog
+    (await (await asOwner(query("emails.log"))).json()) as EmailLog
   const heic = { files: [{ name: "Private name.HEIC", bytes: HEIC }] }
 
   it("shows a refused email, its reason and that the reply was sent, without the file name", async () => {
@@ -469,10 +470,10 @@ describe("the owner's list of emails", () => {
   })
   it("is only for the owner, like the settings", async () => {
     await receive(heic)
-    expect(await (await call("/api/emails")).json()).toEqual({
+    expect(await (await call(query("emails.log"))).json()).toEqual({
       emails: [],
       refused: [],
     })
-    await expectError(await call("/api/settings"), 401)
+    await expectError(await call(query("settings.get")), 401)
   })
 })

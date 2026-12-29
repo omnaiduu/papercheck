@@ -21,7 +21,7 @@ import { Switch } from "@/components/ui/switch"
 import { useAction } from "@/hooks/use-action"
 import { useChangeStatus } from "@/hooks/use-change-status"
 import { api } from "@/lib/api"
-import { workflowQuery, workflowsQuery } from "@/lib/queries"
+import { forgetWorkflow, workflowQuery, workflowsQuery } from "@/lib/queries"
 import { tabTitle } from "@/lib/title"
 
 export const Route = createFileRoute("/workflows/$id/settings")({
@@ -43,7 +43,7 @@ function Settings() {
     onSuccess: async () => {
       toast(`${definition.name} was deleted.`)
       await navigate({ to: "/" })
-      client.removeQueries({ queryKey: ["workflow", id] })
+      forgetWorkflow(client, id)
       void client.invalidateQueries({ queryKey: workflowsQuery.queryKey })
     },
   })

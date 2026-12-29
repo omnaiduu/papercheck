@@ -47,7 +47,7 @@ describe("changing a rule", () => {
   it("tells the chat what is on the screen, also what was changed by hand", async () => {
     const sent: { draft?: WorkflowDefinition }[] = []
     server.events.on("request:start", async ({ request }) => {
-      if (request.url.endsWith("/api/chat"))
+      if (request.url.endsWith("/api/trpc/chat"))
         sent.push((await request.clone().json()) as (typeof sent)[number])
     })
     await open("/workflows/new")

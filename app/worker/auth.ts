@@ -131,15 +131,6 @@ export const readSession = createMiddleware<App>(async (c, next) => {
   c.set("viewer", { owner: await isOwner(c), guest: await readGuest(c) })
   await next()
 })
-export const ownerOnly = createMiddleware<App>(async (c, next) => {
-  if (!c.get("viewer").owner)
-    throw new Refusal(
-      401,
-      "owner_only",
-      "Only the owner can do this. Sign in first."
-    )
-  await next()
-})
 
 /** Browsers say where a request comes from. Another website must not act with the owner's cookie. */
 export const sameOrigin = createMiddleware<App>(async (c, next) => {

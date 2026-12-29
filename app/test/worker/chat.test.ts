@@ -3,7 +3,15 @@ import { examples, explain } from "../../shared/explain"
 import { validateDefinition } from "../../shared/validate"
 import { chat } from "../../worker/chat"
 import { setModelForTests } from "../../worker/model"
-import { asOwner, formDef, fresh, newWorkflow, Raw, scripted } from "./helpers"
+import {
+  asOwner,
+  formDef,
+  fresh,
+  newWorkflow,
+  Raw,
+  scripted,
+  mutate,
+} from "./helpers"
 
 const say = (content: string) => [{ role: "user" as const, content }]
 const drafted = (draft: unknown) => ({
@@ -123,9 +131,9 @@ describe("chat through the API, while a draft is not saved yet", () => {
   const ask = async (more: object) => {
     const model = scripted({ chat: () => drafted(formDef()) })
     setModelForTests(model)
-    const r = await asOwner("/api/chat", {
-      json: { messages: say("Now 200 is fine"), ...more },
-    })
+    const r = await asOwner(
+      ...mutate("chat", { messages: say("Now 200 is fine"), ...more })
+    )
     expect(r.status, await r.clone().text()).toBe(200)
     return model.calls[0].prompt
   }

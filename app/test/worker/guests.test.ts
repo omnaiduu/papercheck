@@ -44,6 +44,8 @@ import {
   webhook,
   type Mail,
   type Upload,
+  mutate,
+  query,
 } from "./helpers"
 
 const FREE = "The free plan is used up for now. Please try again tomorrow."
@@ -76,13 +78,13 @@ function browser(ip = `198.18.${++ips >> 8}.${ips & 255}`) {
     cookie: () => cookie,
     forget: () => (cookie = undefined),
     async make(definition = formDef(), live = true) {
-      const r = await send("/api/workflows", { json: { definition } })
-      expect(r.status, await r.clone().text()).toBe(201)
+      const r = await send(...mutate("workflows.create", { definition }))
+      expect(r.status, await r.clone().text()).toBe(200)
       const made = (await r.json()) as Workflow
       if (live)
-        await send(`/api/workflows/${made.id}/status`, {
-          json: { status: "live" },
-        })
+        await send(
+          ...mutate("workflows.setStatus", { id: made.id, status: "live" })
+        )
       return made
     },
     async run(id: string, files = [MINE], mode = "live") {
@@ -94,7 +96,7 @@ function browser(ip = `198.18.${++ips >> 8}.${ips & 255}`) {
 }
 type Browser = ReturnType<typeof browser>
 const runsOf = (who: Browser, id: string) =>
-  json<RunSummary[]>(who.send(`/api/workflows/${id}/runs`))
+  json<RunSummary[]>(who.send(query("runs.list", { workflowId: id })))
 
 let outbox: Mail[]
 beforeEach(async () => {
@@ -113,28 +115,30 @@ describe("a guest", () => {
     const run = await anna.run(w.id)
     expect(run).toMatchObject({ mode: "live", verdict: "problem" })
     expect(
-      await json(anna.send(`/api/workflows/${w.id}/analytics`))
+      await json(anna.send(query("workflows.analytics", { id: w.id })))
     ).toMatchObject({ live: { total: 1, problem: 1 } })
     expect((await anna.send(run.files[0].pages[0].url)).status).toBe(200)
     expect(
-      (await anna.send(`/api/runs/${run.id}/explain`, { method: "POST" }))
-        .status
+      (await anna.send(...mutate("runs.explain", { id: run.id }))).status
     ).toBe(200)
     expect(
       await json(
-        anna.send(`/api/runs/${run.id}/review`, {
-          json: { verdict: "pass", note: "" },
-        })
+        anna.send(
+          ...mutate("runs.review", { id: run.id, verdict: "pass", note: "" })
+        )
       )
     ).toMatchObject({ review: { verdict: "pass" }, canEdit: true })
   })
   it("gets a safe cookie on the first write only, and the server keeps only its hash", async () => {
-    const r = await call("/api/workflows")
+    const r = await call(query("workflows.list"))
     expect(r.headers.get("Set-Cookie")).toBeNull()
-    const made = await call("/api/workflows", {
-      json: { definition: formDef() },
-      ip: "198.19.0.1",
-    })
+    const made = await call(
+      ...mutate(
+        "workflows.create",
+        { definition: formDef() },
+        { ip: "198.19.0.1" }
+      )
+    )
     const set = made.headers.get("Set-Cookie")!
     for (const part of [
       /HttpOnly/i,
@@ -159,16 +163,19 @@ describe("a guest", () => {
       })
     )
     const [run] = await json<RunSummary[]>(
-      anna.send(`/api/workflows/${w.id}/tests/run`, { method: "POST" })
+      anna.send(...mutate("tests.runAll", { workflowId: w.id }))
     )
     await finished(run.id)
     expect(
-      (await json<Analytics>(anna.send(`/api/workflows/${w.id}/analytics`)))
-        .tests
+      (
+        await json<Analytics>(
+          anna.send(query("workflows.analytics", { id: w.id }))
+        )
+      ).tests
     ).toMatchObject({ total: 1, right: 1 })
     expect(
-      (await anna.send(`/api/tests/${test.id}`, { method: "DELETE" })).status
-    ).toBe(204)
+      (await anna.send(...mutate("tests.delete", { id: test.id }))).status
+    ).toBe(200)
   })
 })
 
@@ -182,30 +189,30 @@ describe("another guest", () => {
     const run = await anna.run(w.id)
     const image = run.files[0].pages[0].url
     const requests: [string, Parameters<typeof call>[1]?][] = [
-      [`/api/runs/${run.id}`],
+      [query("runs.get", { id: run.id })],
       [image],
-      [`/api/runs/${run.id}/explain`, { method: "POST" }],
-      [`/api/runs/${run.id}/review`, { json: { verdict: "pass", note: "" } }],
+      [...mutate("runs.explain", { id: run.id })],
+      [...mutate("runs.review", { id: run.id, verdict: "pass", note: "" })],
     ]
     for (const who of [ben, browser()]) {
       for (const [path, init] of requests)
         await expectError(await who.send(path, init), 404)
       for (const path of [
-        "/api/runs",
-        "/api/runs?guests=1",
-        `/api/workflows/${w.id}/runs`,
-        `/api/workflows/${w.id}/runs?guests=1`,
+        query("runs.list", {}),
+        query("runs.list", { guests: true }),
+        query("runs.list", { workflowId: w.id }),
+        query("runs.list", { workflowId: w.id, guests: true }),
       ])
         expect(await (await who.send(path)).text()).not.toContain(run.id)
       expect(
-        await json(who.send(`/api/workflows/${w.id}/analytics`))
+        await json(who.send(query("workflows.analytics", { id: w.id })))
       ).toMatchObject({
         live: { total: 0 },
         topReasons: [],
         waitingForReview: 0,
       })
       expect(
-        (await json<WorkflowSummary[]>(who.send("/api/workflows"))).find(
+        (await json<WorkflowSummary[]>(who.send(query("workflows.list")))).find(
           (x) => x.id === w.id
         )!.counts.total
       ).toBe(0)
@@ -222,29 +229,38 @@ describe("another guest", () => {
         body: uploadForm([MINE], { name: "Secret name", expected: "pass" }),
       })
     )
-    expect(await json(ben.send(`/api/workflows/${w.id}`))).toMatchObject({
+    expect(
+      await json(ben.send(query("workflows.get", { id: w.id })))
+    ).toMatchObject({
       madeBy: "visitor",
       canEdit: false,
     })
-    expect(await json(ben.send(`/api/workflows/${w.id}/tests`))).toEqual([])
-    const at = `/api/workflows/${w.id}`
+    expect(
+      await json(ben.send(query("tests.list", { workflowId: w.id })))
+    ).toEqual([])
     const say = [{ role: "user", content: "hi" }]
     const refused: [string, Parameters<typeof call>[1], number][] = [
-      [at, { method: "PUT", json: { definition: formDef() } }, 403],
-      [at, { method: "DELETE" }, 403],
-      [`${at}/status`, { json: { status: "paused" } }, 403],
-      [`${at}/tests`, { method: "POST", body: uploadForm([MINE], {}) }, 403],
-      [`${at}/tests/run`, { method: "POST" }, 403],
-      ["/api/chat", { json: { messages: say, workflowId: w.id } }, 403],
-      [`/api/tests/${test.id}`, { method: "DELETE" }, 404],
-      [`/api/tests/${test.id}/run`, { method: "POST" }, 404],
+      [...mutate("workflows.update", { id: w.id, definition: formDef() }), 403],
+      [...mutate("workflows.delete", { id: w.id }), 403],
+      [...mutate("workflows.setStatus", { id: w.id, status: "paused" }), 403],
+      [
+        `/api/workflows/${w.id}/tests`,
+        { method: "POST", body: uploadForm([MINE], {}) },
+        403,
+      ],
+      [...mutate("tests.runAll", { workflowId: w.id }), 403],
+      [...mutate("chat", { messages: say, workflowId: w.id }), 403],
+      [...mutate("tests.delete", { id: test.id }), 404],
+      [...mutate("tests.run", { id: test.id }), 404],
       [`/api/files/${test.files[0].id}/1`, {}, 404],
     ]
     for (const [path, init, status] of refused)
       await expectError(await ben.send(path, init), status)
     expect(await ben.run(w.id)).toMatchObject({ mode: "live" })
     // Paused, only its maker can still test it
-    await anna.send(`${at}/status`, { json: { status: "paused" } })
+    await anna.send(
+      ...mutate("workflows.setStatus", { id: w.id, status: "paused" })
+    )
     await expectError(await ben.upload(w.id, [MINE], "test"), 409)
     expect(await anna.run(w.id, [MINE], "test")).toBeTruthy()
   })
@@ -275,9 +291,11 @@ describe("another guest", () => {
       target: second.id,
     }
     await expectError(
-      await anna.send("/api/workflows", {
-        json: { definition: formDef({ actions: [start] }) },
-      }),
+      await anna.send(
+        ...mutate("workflows.create", {
+          definition: formDef({ actions: [start] }),
+        })
+      ),
       422
     )
     const first = await ben.make(formDef({ actions: [start] }))
@@ -286,14 +304,19 @@ describe("another guest", () => {
     const [followed] = await runsOf(anna, second.id)
     await finished(followed.id)
     expect(await runsOf(ben, second.id)).toEqual([])
-    await expectError(await ben.send(`/api/runs/${followed.id}`), 404)
-    expect(await json(anna.send(`/api/runs/${run.id}`))).toMatchObject({
+    await expectError(
+      await ben.send(query("runs.get", { id: followed.id })),
+      404
+    )
+    expect(
+      await json(anna.send(query("runs.get", { id: run.id })))
+    ).toMatchObject({
       started: [{ id: followed.id }],
     })
     await expectError(
-      await ben.send(`/api/deliveries/${run.deliveries[0].id}/retry`, {
-        method: "POST",
-      }),
+      await ben.send(
+        ...mutate("deliveries.retry", { id: run.deliveries[0].id })
+      ),
       404
     )
   })
@@ -309,17 +332,25 @@ describe("the workflows of the owner", () => {
       mode: "test",
       deliveries: [{ status: "skipped_test" }],
     })
-    const seen = await (await anna.send(`/api/runs/${run.id}`)).text()
+    const seen = await (
+      await anna.send(query("runs.get", { id: run.id }))
+    ).text()
     expect(seen).not.toContain("secret-path-123")
-    await expectError(await ben.send(`/api/runs/${run.id}`), 404)
+    await expectError(await ben.send(query("runs.get", { id: run.id })), 404)
     expect(hooks).toEqual([])
     // Sample papers are public, as before
     const sample = await anna.run(w.id, [SAMPLE])
-    expect((await ben.send(`/api/runs/${sample.id}`)).status).toBe(200)
-    const at = `/api/workflows/${w.id}`
-    await expectError(await anna.send(at, { method: "DELETE" }), 403)
+    expect((await ben.send(query("runs.get", { id: sample.id }))).status).toBe(
+      200
+    )
     await expectError(
-      await anna.send(at, { method: "PUT", json: { definition: formDef() } }),
+      await anna.send(...mutate("workflows.delete", { id: w.id })),
+      403
+    )
+    await expectError(
+      await anna.send(
+        ...mutate("workflows.update", { id: w.id, definition: formDef() })
+      ),
       403
     )
     await expectError(await anna.upload((await newWorkflow()).id, [MINE]), 404)
@@ -333,18 +364,22 @@ describe("the workflows of the owner", () => {
     const inMade = await anna.run(made.id)
     const ids = async (path: string) =>
       (await json<RunSummary[]>(asOwner(path))).map((r) => r.id)
-    const all = await ids("/api/runs")
+    const all = await ids(query("runs.list", {}))
     expect(all).toContain(own.id)
     for (const r of [theirs, inMade]) expect(all).not.toContain(r.id)
-    expect(await ids(`/api/workflows/${w.id}/runs`)).toEqual([own.id])
-    expect(await ids(`/api/workflows/${w.id}/runs?guests=1`)).toEqual([
-      theirs.id,
+    expect(await ids(query("runs.list", { workflowId: w.id }))).toEqual([
+      own.id,
     ])
-    expect(await ids(`/api/workflows/${made.id}/runs`)).toEqual([inMade.id])
-    expect(await ids("/api/runs?guests=1")).toEqual(
+    expect(
+      await ids(query("runs.list", { workflowId: w.id, guests: true }))
+    ).toEqual([theirs.id])
+    expect(await ids(query("runs.list", { workflowId: made.id }))).toEqual([
+      inMade.id,
+    ])
+    expect(await ids(query("runs.list", { guests: true }))).toEqual(
       expect.arrayContaining([theirs.id, inMade.id])
     )
-    const list = await json<WorkflowSummary[]>(asOwner("/api/workflows"))
+    const list = await json<WorkflowSummary[]>(asOwner(query("workflows.list")))
     expect(list.find((x) => x.id === made.id)).toMatchObject({
       madeBy: "visitor",
       canEdit: true,
@@ -355,8 +390,8 @@ describe("the workflows of the owner", () => {
       counts: { total: 1 },
     })
     expect(
-      (await asOwner(`/api/workflows/${made.id}`, { method: "DELETE" })).status
-    ).toBe(204)
+      (await asOwner(...mutate("workflows.delete", { id: made.id }))).status
+    ).toBe(200)
   })
 })
 
@@ -373,9 +408,11 @@ describe("sending", () => {
       expect(
         (
           await expectError(
-            await anna.send("/api/workflows", {
-              json: { definition: formDef({ actions: [action] }) },
-            }),
+            await anna.send(
+              ...mutate("workflows.create", {
+                definition: formDef({ actions: [action] }),
+              })
+            ),
             403
           )
         ).code
@@ -383,10 +420,12 @@ describe("sending", () => {
     const made = await anna.make()
     // Nor does the owner turn it on by mistake
     await expectError(
-      await asOwner(`/api/workflows/${made.id}`, {
-        method: "PUT",
-        json: { definition: formDef({ actions: [mail] }) },
-      }),
+      await asOwner(
+        ...mutate("workflows.update", {
+          id: made.id,
+          definition: formDef({ actions: [mail] }),
+        })
+      ),
       403
     )
     setModelForTests(
@@ -399,11 +438,11 @@ describe("sending", () => {
       })
     )
     const reply = await json<ChatReply>(
-      anna.send("/api/chat", {
-        json: {
+      anna.send(
+        ...mutate("chat", {
           messages: [{ role: "user", content: "Email victim@company.test" }],
-        },
-      })
+        })
+      )
     )
     expect(reply.draft!.actions).toEqual([])
     expect(reply.message).toMatch(/left out/)
@@ -412,9 +451,13 @@ describe("sending", () => {
     const anna = browser()
     const w = await anna.make()
     await expectError(
-      await anna.send(`/api/workflows/${w.id}/status`, {
-        json: { status: "live", public: true },
-      }),
+      await anna.send(
+        ...mutate("workflows.setStatus", {
+          id: w.id,
+          status: "live",
+          public: true,
+        })
+      ),
       403
     )
   })
@@ -435,7 +478,7 @@ describe("the key of a guest", () => {
     const key = async (who: Browser) =>
       (
         await json<{ key: string }>(
-          who.send(`/api/workflows/${w.id}/key`, { method: "POST" })
+          who.send(...mutate("workflows.createKey", { id: w.id }))
         )
       ).key
     const [hers, his] = [await key(anna), await key(ben)]
@@ -446,8 +489,8 @@ describe("the key of a guest", () => {
       call(`/api/runs/${runId}`, { headers: { Authorization: `Bearer ${k}` } })
     expect((await read(hers)).status).toBe(200)
     await expectError(await read(his), 404)
-    await expectError(await ben.send(`/api/runs/${runId}`), 404)
-    expect((await anna.send(`/api/runs/${runId}`)).status).toBe(200)
+    await expectError(await ben.send(query("runs.get", { id: runId })), 404)
+    expect((await anna.send(query("runs.get", { id: runId }))).status).toBe(200)
     expect(hooks).toEqual([])
     // The key of the owner is another one, still works, and does not open runs of guests
     const owners = await newKey(w.id)
@@ -458,16 +501,20 @@ describe("the key of a guest", () => {
     const other = await newWorkflow(formDef(), "live", true)
     await expectError(await post(other.id, hers), 401)
     // And ends when the workflow stops being public
-    await asOwner(`/api/workflows/${w.id}/status`, {
-      json: { status: "live", public: false },
-    })
+    await asOwner(
+      ...mutate("workflows.setStatus", {
+        id: w.id,
+        status: "live",
+        public: false,
+      })
+    )
     await expectError(await post(w.id, hers), 401)
   })
   it("works on workflows of guests, inside the same limits", async () => {
     const anna = browser()
     const w = await anna.make()
     const { key } = await json<{ key: string }>(
-      anna.send(`/api/workflows/${w.id}/key`, { method: "POST" })
+      anna.send(...mutate("workflows.createKey", { id: w.id }))
     )
     let last = 0
     for (let i = 0; i <= GUEST_LIMITS.pages.guest; i++)
@@ -487,11 +534,8 @@ describe("the email address of a guest", () => {
     await waitOnExecutionContext(ctx)
   }
   const ask = async (who: Browser, id: string) =>
-    (
-      await json<Workflow>(
-        who.send(`/api/workflows/${id}/address`, { method: "POST" })
-      )
-    ).emailAddress!
+    (await json<Workflow>(who.send(...mutate("workflows.giveAddress", { id }))))
+      .emailAddress!
   it("takes papers from anybody, shows the run in that browser and answers nobody", async () => {
     const [anna, ben] = [browser(), browser()]
     const w = await newWorkflow(formDef(), "live", true)
@@ -500,7 +544,8 @@ describe("the email address of a guest", () => {
     expect(new Set([hers, his, w.emailAddress]).size).toBe(3)
     expect(await ask(anna, w.id)).toBe(hers)
     expect(
-      (await json<Workflow>(anna.send(`/api/workflows/${w.id}`))).emailAddress
+      (await json<Workflow>(anna.send(query("workflows.get", { id: w.id }))))
+        .emailAddress
     ).toBe(hers)
     await receive(hers, {
       from: "someone@anywhere.test",
@@ -514,7 +559,7 @@ describe("the email address of a guest", () => {
     })
     await pause(50)
     expect(outbox).toEqual([])
-    await expectError(await ben.send(`/api/runs/${run.id}`), 404)
+    await expectError(await ben.send(query("runs.get", { id: run.id })), 404)
     expect(await runsOf(ben, w.id)).toEqual([])
     const tables = await env.DB.batch(
       ["emails", "runs", "email_counts"].map((t) =>
@@ -524,15 +569,15 @@ describe("the email address of a guest", () => {
     expect(JSON.stringify(tables.map((t) => t.results))).not.toContain(
       "someone@"
     )
-    expect(await json<EmailLog>(anna.send("/api/emails"))).toMatchObject({
+    expect(await json<EmailLog>(anna.send(query("emails.log")))).toMatchObject({
       emails: [{ runId: run.id, reason: null, reply: null }],
       refused: [],
     })
-    expect(await json<EmailLog>(ben.send("/api/emails"))).toMatchObject({
+    expect(await json<EmailLog>(ben.send(query("emails.log")))).toMatchObject({
       emails: [],
     })
     expect(
-      (await json<EmailLog>(asOwner("/api/emails"))).emails.filter(
+      (await json<EmailLog>(asOwner(query("emails.log")))).emails.filter(
         (e) => e.runId === run.id
       )
     ).toEqual([])
@@ -542,11 +587,11 @@ describe("the email address of a guest", () => {
     const w = await anna.make()
     const to = await ask(anna, w.id)
     await receive(to, { files: [] })
-    await anna.send(`/api/workflows/${w.id}/status`, {
-      json: { status: "paused" },
-    })
+    await anna.send(
+      ...mutate("workflows.setStatus", { id: w.id, status: "paused" })
+    )
     await receive(to, { files: [{ name: "a.png", bytes: png() }] })
-    const { emails } = await json<EmailLog>(anna.send("/api/emails"))
+    const { emails } = await json<EmailLog>(anna.send(query("emails.log")))
     expect(emails.map((e) => e.reason)).toEqual([
       "The workflow was not live.",
       "No paper was found in the email. Attach a PDF or a photo.",
@@ -554,7 +599,7 @@ describe("the email address of a guest", () => {
     expect(outbox).toEqual([])
     for (let i = 0; i < 12; i++) await receive(to, { files: [] })
     expect(
-      (await json<EmailLog>(anna.send("/api/emails"))).emails
+      (await json<EmailLog>(anna.send(query("emails.log")))).emails
     ).toHaveLength(10)
   })
   it("stops at the limits before the model is asked", async () => {
@@ -574,7 +619,7 @@ describe("the email address of a guest", () => {
     expect(model.calls).toEqual([])
     expect(await runsOf(anna, w.id)).toEqual([])
     expect(
-      (await json<EmailLog>(anna.send("/api/emails"))).emails[0].reason
+      (await json<EmailLog>(anna.send(query("emails.log")))).emails[0].reason
     ).toBe(FREE)
   })
 })
@@ -625,9 +670,9 @@ describe("the free plan", () => {
     expect(used).toBe(pages.all)
   })
   it("sees through cleared cookies on the real routes", async () => {
-    const say = {
-      json: { messages: [{ role: "user", content: "A rule" }] },
-    }
+    const say = mutate("chat", {
+      messages: [{ role: "user", content: "A rule" }],
+    })
     setModelForTests(
       scripted({
         chat: () => ({ kind: "question", message: "?", draft: null }),
@@ -637,13 +682,11 @@ describe("the free plan", () => {
     let right = 0
     for (let i = 0; i < GUEST_LIMITS.requests.network + 3; i++) {
       anna.forget()
-      if ((await anna.send("/api/chat", say)).status === 200) right++
+      if ((await anna.send(...say)).status === 200) right++
     }
     expect(right).toBe(GUEST_LIMITS.requests.network)
-    expect(
-      (await expectError(await anna.send("/api/chat", say), 429)).message
-    ).toBe(FREE)
-    expect((await asOwner("/api/chat", say)).status).toBe(200)
+    expect((await expectError(await anna.send(...say), 429)).message).toBe(FREE)
+    expect((await asOwner(...say)).status).toBe(200)
   })
   it("leaves pages for the owner", async () => {
     const all = Number(env.PAGES_PER_DAY)
@@ -667,7 +710,7 @@ describe("the free plan", () => {
     const anna = browser()
     const w = await anna.make()
     expect((await expectError(await anna.upload(w.id), 429)).message).toBe(FREE)
-    expect(await json(anna.send("/api/session"))).toEqual({
+    expect(await json(anna.send(query("session.get")))).toEqual({
       owner: false,
       pagesLeft: null,
     })
@@ -676,15 +719,19 @@ describe("the free plan", () => {
     const anna = browser()
     const content = "x".repeat(7_000)
     await expectError(
-      await anna.send("/api/chat", {
-        json: { messages: [1, 2].map(() => ({ role: "user", content })) },
-      }),
+      await anna.send(
+        ...mutate("chat", {
+          messages: [1, 2].map(() => ({ role: "user", content })),
+        })
+      ),
       413
     )
     await expectError(
-      await anna.send("/api/workflows", {
-        json: { definition: formDef({ sentence: "x".repeat(33_000) }) },
-      }),
+      await anna.send(
+        ...mutate("workflows.create", {
+          definition: formDef({ sentence: "x".repeat(33_000) }),
+        })
+      ),
       413
     )
   })
@@ -804,21 +851,26 @@ describe("after 24 hours", () => {
       method: "POST",
       body: uploadForm([MINE], { name: "T", expected: "pass" }),
     })
-    for (const what of ["key", "address"])
-      await anna.send(`/api/workflows/${w.id}/${what}`, { method: "POST" })
+    for (const what of [
+      "workflows.createKey",
+      "workflows.giveAddress",
+    ] as const)
+      await anna.send(...mutate(what, { id: w.id }))
     expect((await objects()).length).toBe(before.length + 5)
 
     await expireGuests(env, Date.now() + 23 * HOUR)
-    expect((await anna.send(`/api/runs/${one.id}`)).status).toBe(200)
+    expect((await anna.send(query("runs.get", { id: one.id }))).status).toBe(
+      200
+    )
 
     await worker.scheduled({} as ScheduledController, env)
     expect((await objects()).length).toBe(before.length + 5)
     await expireGuests(env, Date.now() + 24 * HOUR + 1000)
     expect(await objects()).toEqual(before)
     for (const path of [
-      `/api/runs/${one.id}`,
-      `/api/runs/${two.id}`,
-      `/api/workflows/${made.id}`,
+      query("runs.get", { id: one.id }),
+      query("runs.get", { id: two.id }),
+      query("workflows.get", { id: made.id }),
     ])
       await expectError(await anna.send(path), 404)
     const left = await env.DB.batch<{ n: number }>(

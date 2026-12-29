@@ -20,6 +20,7 @@ import {
   setting,
   text,
   type Mail,
+  query,
 } from "./helpers"
 
 /** Another one for each test, so that a late answer to an earlier test is not counted. */
@@ -147,7 +148,9 @@ async function receive(o: Options = {}) {
   outbox.push(...replies)
 }
 const runs = async () =>
-  (await (await asOwner(`/api/workflows/${w.id}/runs`)).json()) as RunSummary[]
+  (await (
+    await asOwner(query("runs.list", { workflowId: w.id }))
+  ).json()) as RunSummary[]
 
 describe("incoming email", () => {
   it("from an approved sender starts a live run and gets the result back", async () => {

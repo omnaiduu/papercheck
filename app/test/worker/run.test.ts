@@ -33,6 +33,8 @@ import {
   upload,
   uploadForm,
   webhook,
+  mutate,
+  query,
 } from "./helpers"
 
 beforeEach(fresh)
@@ -348,7 +350,7 @@ describe("test runs", () => {
     await expectError(await add("Bad answer", "maybe"), 400, 422)
 
     const one = (await (
-      await asOwner(`/api/tests/${saved.id}/run`, { method: "POST" })
+      await asOwner(...mutate("tests.run", { id: saved.id }))
     ).json()) as RunSummary
     expect(await finished(one.id)).toMatchObject({
       mode: "test",
@@ -356,23 +358,23 @@ describe("test runs", () => {
       verdict: "problem",
     })
     const list = (await (
-      await asOwner(`/api/workflows/${w.id}/tests`)
+      await asOwner(query("tests.list", { workflowId: w.id }))
     ).json()) as TestCase[]
     expect(list).toMatchObject([
       { id: saved.id, lastRun: { id: one.id, verdict: "problem" } },
     ])
 
     const all = (await (
-      await asOwner(`/api/workflows/${w.id}/tests/run`, { method: "POST" })
+      await asOwner(...mutate("tests.runAll", { workflowId: w.id }))
     ).json()) as RunSummary[]
     expect(all).toHaveLength(1)
     expect(all[0].id).not.toBe(one.id)
     await finished(all[0].id)
     expect(
-      (await asOwner(`/api/tests/${saved.id}`, { method: "DELETE" })).ok
+      (await asOwner(...mutate("tests.delete", { id: saved.id }))).ok
     ).toBe(true)
     expect(
-      await (await asOwner(`/api/workflows/${w.id}/tests`)).json()
+      await (await asOwner(query("tests.list", { workflowId: w.id }))).json()
     ).toEqual([])
   })
 })
@@ -388,13 +390,14 @@ describe("review", () => {
       needsReview: true,
       review: null,
     })
-    const r = await asOwner(`/api/runs/${first.id}/review`, {
-      json: {
+    const r = await asOwner(
+      ...mutate("runs.review", {
+        id: first.id,
         verdict: "pass",
         note: "I read it on the paper.",
         corrections: { "form.total": "85.00" },
-      },
-    })
+      })
+    )
     expect(r.status).toBe(200)
     for (const run of [(await r.json()) as RunDetail, await getRun(first.id)]) {
       expect(run).toMatchObject({
@@ -417,9 +420,9 @@ describe("review", () => {
     setModelForTests(scripted({ read: blurredForm }))
     const run = await runToEnd((await newWorkflow()).id, [{ document: "form" }])
     await expectError(
-      await asOwner(`/api/runs/${run.id}/review`, {
-        json: { verdict: "fine", note: "" },
-      }),
+      await asOwner(
+        ...mutate("runs.review", { id: run.id, verdict: "fine", note: "" })
+      ),
       400,
       422
     )
@@ -433,7 +436,7 @@ describe("explain", () => {
     suggestion: "Take the photo again.",
   }
   const ask = async (id: string) => {
-    const r = await asOwner(`/api/runs/${id}/explain`, { method: "POST" })
+    const r = await asOwner(...mutate("runs.explain", { id }))
     expect(r.status).toBe(200)
     return (await r.json()) as Explanation
   }
