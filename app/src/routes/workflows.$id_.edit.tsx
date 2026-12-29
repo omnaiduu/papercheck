@@ -5,6 +5,7 @@ import { workflowQuery } from "@/lib/queries"
 
 export const Route = createFileRoute("/workflows/$id_/edit")({
   loader: async ({ context, params: { id } }) => {
+    // oxlint-disable-next-line typescript/no-deprecated -- the new call would keep the data "static"
     const { definition } = await context.queryClient.ensureQueryData(
       workflowQuery(id)
     )

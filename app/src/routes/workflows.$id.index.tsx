@@ -1,5 +1,6 @@
 import { Suspense, lazy, useState } from "react"
 import {
+  noop,
   useInfiniteQuery,
   useQuery,
   useSuspenseQuery,
@@ -31,7 +32,7 @@ export const Route = createFileRoute("/workflows/$id/")({
   }),
   loaderDeps: ({ search }) => ({ days: search.days ?? 30 }),
   loader: ({ context: { queryClient }, params, deps }) =>
-    void queryClient.prefetchQuery(analyticsQuery(params.id, deps.days)),
+    void queryClient.query(analyticsQuery(params.id, deps.days)).catch(noop),
   component: Overview,
 })
 

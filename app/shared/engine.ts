@@ -9,6 +9,7 @@ import {
   describeTolerance,
   describeValue,
   documentOf,
+  isComparison,
   isThere,
   kindOfType,
   list,
@@ -19,6 +20,7 @@ import {
   tableName,
   tableOf,
   yesNo,
+  type Step,
 } from "./derive"
 import {
   dayNumber,
@@ -71,6 +73,8 @@ export interface Context {
   def: WorkflowDefinition
   input: EvaluationInput
   row: { table: string; index: number } | null
+  /** Rows without a name that are counted to this item as well, in one of the cases being tried. */
+  also?: Record<string, number[]>
 }
 
 const single = (fact: Fact): Result => ({ truth: fact.truth, facts: [fact] })
@@ -119,11 +123,19 @@ const rowsOf = (ctx: Context, table: string) =>
 const itemCell = (ctx: Context, table: string, index: number) =>
   rowsOf(ctx, table)[index]?.[tableOf(ctx.def, table)?.itemColumn ?? ""]
 
-function itemName(ctx: Context, table: string, index: number): string {
+function readName(ctx: Context, table: string, index: number): string {
   const cell = itemCell(ctx, table, index)
-  const name = cell?.status === "found" ? String(cell.value ?? "").trim() : ""
-  return name || `Row ${index + 1}`
+  return cell?.status === "found" ? String(cell.value ?? "").trim() : ""
 }
+const itemName = (ctx: Context, table: string, index: number) =>
+  readName(ctx, table, index) || `Row ${index + 1}`
+
+/** The rows whose name could not be read. Each of them may be any item. */
+const nameless = (ctx: Context, table: string) =>
+  rowsOf(ctx, table).flatMap((_, i) => (readName(ctx, table, i) ? [] : [i]))
+
+const unnamed = (ctx: Context, table: string, index: number) =>
+  `the name in row ${index + 1} of ${tableName(ctx.def, table)} (${paperName(ctx.def, table)}) could not be read`
 
 const isClear = (c?: Cell) => c?.status === "found" || c?.status === "missing"
 /** The same words are often read with another full stop, comma or capital on a second photo. */
@@ -323,6 +335,8 @@ export function valueOf(v: ValueExpr, ctx: Context): Got {
   if ("sum" in v) return total(ctx, v.sum.table, v.sum.where, v.sum.col)
   if ("count" in v) return total(ctx, v.count.table, v.count.where)
   if ("matched" in v) return matchedValue(v.matched, ctx)
+  // Every operation is above. A rule that was saved wrongly must still get an answer
+  v satisfies never
   return unknown(doubt("the rule has a step that is not known"))
 }
 
@@ -479,13 +493,11 @@ function findMatch(ctx: Context, to: string): Match {
   if (pair.to.length === 0) {
     if (incomplete) return notSure(`not found ${place}, but ${incomplete.text}`)
     // A name that could not be read might be this very item
-    const names = rowsOf(ctx, to).map((_, i) => itemCell(ctx, to, i))
-    if (
-      [...names, itemCell(ctx, from, index)].some((c) => c?.status !== "found")
-    )
-      return notSure(
-        `not found ${place}, but not every item name could be read`
-      )
+    const [other] = nameless(ctx, to)
+    if (other !== undefined)
+      return notSure(`not found ${place}, but ${unnamed(ctx, to, other)}`)
+    if (!readName(ctx, from, index))
+      return notSure(`not found ${place}, but ${unnamed(ctx, from, index)}`)
     return { is: "absent", fact: doubt(`not found ${place}`, refs, item) }
   }
   const rows = [...new Set(pair.to)]
@@ -493,6 +505,11 @@ function findMatch(ctx: Context, to: string): Match {
     return notSure(`could not tell whether this item is ${place}`)
   if (pairs.some((p) => p !== pair && p.to.some((r) => rows.includes(r))))
     return notSure(`the same row ${place} was matched with more than one item`)
+  const claimant = nameless(ctx, from).find((i) => i !== index)
+  if (claimant !== undefined)
+    return notSure(
+      `${unnamed(ctx, from, claimant)}, so it may be the same item as this one`
+    )
   return { is: "found", rows }
 }
 
@@ -506,7 +523,8 @@ function matchedValue(
   if (incomplete) return unknown(incomplete)
 
   const item = ctx.row ? itemName(ctx, ctx.row.table, ctx.row.index) : undefined
-  const got = match.rows.map((index) =>
+  const rows = [...match.rows, ...(ctx.also?.[table] ?? [])]
+  const got = rows.map((index) =>
     valueOf({ col }, { ...ctx, row: { table, index } })
   )
   const doubts = got.flatMap((g) => g.doubts)
@@ -587,6 +605,62 @@ function sameKind(a: Got, b: Got): [Got, Got] {
   if (a.value?.kind === "date") return [a, asDate(b)]
   if (b.value?.kind === "date") return [asDate(a), b]
   return [a, b]
+}
+
+// ---------------------------------------------------------------- rows without a name
+/** The tables whose matching rows these values read. A `where` has its own rows and is looked at there. */
+function matchedTables(x: unknown): string[] {
+  if (typeof x !== "object" || x === null) return []
+  if ("matched" in x)
+    return [(x as { matched: { table: string } }).matched.table]
+  return Object.entries(x).flatMap(([key, v]) =>
+    key === "where" ? [] : matchedTables(v)
+  )
+}
+
+/** More than this and the cases are not tried one by one. */
+const MOST_NAMELESS = 4
+
+/**
+ * A matched value may leave out rows without a name. The check is run with none of them, some and all
+ * of them counted to this item. It is sure only when the answer is the same every time.
+ */
+function inEveryCase(
+  values: ValueExpr[],
+  ctx: Context,
+  run: (ctx: Context) => Result
+): Result {
+  const spare = [...new Set(matchedTables(values))].flatMap((table) => {
+    const match = findMatch(ctx, table)
+    if (match.is !== "found") return []
+    return nameless(ctx, table)
+      .filter((row) => !match.rows.includes(row))
+      .map((row) => ({ table, row }))
+  })
+  const [first] = spare
+  // Rows counted for an outer item do not belong to this one
+  if (!first) return run({ ...ctx, also: undefined })
+  const unsure = () => {
+    const { table: from, index } = ctx.row!
+    return single(
+      doubt(
+        `${unnamed(ctx, first.table, first.row)}, so it may be this item too, which would change the answer`,
+        [`${first.table}[${first.row}]`, `${from}[${index}]`],
+        itemName(ctx, from, index)
+      )
+    )
+  }
+  const without = run({ ...ctx, also: undefined })
+  if (without.truth === null) return without
+  if (spare.length > MOST_NAMELESS) return unsure()
+  for (let picked = 1; picked < 1 << spare.length; picked++) {
+    const also: Record<string, number[]> = {}
+    spare.forEach(({ table, row }, i) => {
+      if (picked & (1 << i)) (also[table] ??= []).push(row)
+    })
+    if (run({ ...ctx, also }).truth !== without.truth) return unsure()
+  }
+  return without
 }
 
 function evalComparison(
@@ -737,15 +811,20 @@ function onlyIf(condition: Result, needed: Result): Result {
 }
 
 export function evalExpr(e: Expr, ctx: Context): Result {
-  const compared = comparison(e)
-  if (compared) return evalComparison(compared, ctx)
+  if (isComparison(e)) {
+    const parts = comparison(e)
+    return inEveryCase(parts.sides, ctx, (c) => evalComparison(parts, c))
+  }
   if ("and" in e && e.and.length)
     return both(e.and.map((x) => evalExpr(x, ctx)))
   if ("or" in e && e.or.length) return either(e.or.map((x) => evalExpr(x, ctx)))
   if ("not" in e) return negate(evalExpr(e.not, ctx))
   if ("if" in e) return onlyIf(evalExpr(e.if[0], ctx), evalExpr(e.if[1], ctx))
-  if ("in" in e) return evalText(e.in, "in", ctx)
-  if ("contains" in e) return evalText(e.contains, "contains", ctx)
+  if ("in" in e) return inEveryCase(e.in, ctx, (c) => evalText(e.in, "in", c))
+  if ("contains" in e)
+    return inEveryCase(e.contains, ctx, (c) =>
+      evalText(e.contains, "contains", c)
+    )
   if ("present" in e) return evalPresent(locate(ctx, e.present), ctx)
   if ("missing" in e) return negate(evalPresent(locate(ctx, e.missing), ctx))
   if ("is_true" in e) {
@@ -776,6 +855,8 @@ export function evalExpr(e: Expr, ctx: Context): Result {
     })
   }
   if ("ask" in e) return evalAsk(e.ask, ctx)
+  // Every operation is above. Only an empty "and" or "or" can still come here
+  e satisfies Step<"and" | "or">
   return single(doubt("the rule has a step that is empty or not known"))
 }
 

@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  // Only what the compiler and ESLint miss. ESLint keeps the rest
+  "plugins": ["typescript"],
+  "jsPlugins": ["eslint-plugin-drizzle"],
+  "categories": { "correctness": "off" },
+  "options": { "typeAware": true },
+  "ignorePatterns": ["dist/**", ".cloudflare/**", "src/routeTree.gen.ts"],
+  "rules": {
+    // checkThenables: a Drizzle query without `await` is never sent
+    "typescript/no-floating-promises": ["error", { "checkThenables": true }],
+    "typescript/no-misused-promises": "error",
+    "typescript/no-deprecated": "error",
+    "drizzle/enforce-delete-with-where": ["error", { "drizzleObjectName": ["db", "orm"] }],
+    "drizzle/enforce-update-with-where": ["error", { "drizzleObjectName": ["db", "orm"] }]
+  },
+  // Listeners in tests may be async
+  "overrides": [{ "files": ["test/**"], "rules": { "typescript/no-misused-promises": ["error", { "checksVoidReturn": false }] } }]
+}

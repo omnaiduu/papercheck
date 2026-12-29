@@ -1,3 +1,4 @@
+import { noop } from "@tanstack/react-query"
 import type { QueryClient } from "@tanstack/react-query"
 import {
   HeadContent,
@@ -14,8 +15,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   {
     // Runs beside the loader of the page. Owners and visitors see different pages, so the session is awaited.
     loader: async ({ context }) => {
-      void context.queryClient.prefetchQuery(healthQuery)
-      await context.queryClient.prefetchQuery(sessionQuery)
+      void context.queryClient.query(healthQuery).catch(noop)
+      await context.queryClient.query(sessionQuery).catch(noop)
     },
     head: () => ({ meta: [{ title: "Papercheck" }] }),
     component: () => (

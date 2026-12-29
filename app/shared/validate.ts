@@ -7,11 +7,19 @@ import {
   fieldsUsed,
   kindOf,
   tableOf,
+  type ConditionOp,
   type Kind,
+  type ValueOp,
 } from "./derive"
 import { RULES, WrittenDefinition } from "./shape"
 import { dayNumber } from "./values"
-import type { ActionType, Expr, ValueExpr, WorkflowDefinition } from "./types"
+import type {
+  ActionType,
+  CompareOp,
+  Expr,
+  ValueExpr,
+  WorkflowDefinition,
+} from "./types"
 
 export function validateDefinition(
   input: unknown
@@ -210,7 +218,9 @@ function checkFormula(def: WorkflowDefinition): string[] {
     const found = operation(node, depth)
     if (!found) return null
     const [op, arg] = found
-    switch (op) {
+    // Anything can stand here. The type only makes sure that no known operation is forgotten below
+    const known = op as ValueOp
+    switch (known) {
       case "const": {
         const ok =
           typeof arg === "string" ||
@@ -268,6 +278,7 @@ function checkFormula(def: WorkflowDefinition): string[] {
           : column(other, (arg as { col?: unknown }).col)
       }
       default:
+        known satisfies never
         fail(`"${op}" is not a known operation for a value.`)
         return null
     }
@@ -309,7 +320,8 @@ function checkFormula(def: WorkflowDefinition): string[] {
     if (comparison(node as Expr)) return compare(node as Expr, row, depth)
     if ("allow" in (node as object))
       fail(`"allow" cannot be used with "${op}".`)
-    switch (op) {
+    const known = op as Exclude<ConditionOp, CompareOp>
+    switch (known) {
       case "and":
       case "or":
         return several(op, arg).forEach((x) => inner(x))
@@ -359,6 +371,7 @@ function checkFormula(def: WorkflowDefinition): string[] {
       case "ask":
         return ask(arg)
       default:
+        known satisfies never
         fail(`"${op}" is not a known operation for a condition.`)
     }
   }

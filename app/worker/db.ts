@@ -53,10 +53,19 @@ import {
 } from "./schema"
 
 export const now = () => new Date().toISOString()
+/** A new status does not compile until it is decided here whether a run is over then. */
+const ENDED: Record<RunStatus, boolean> = {
+  queued: false,
+  running: false,
+  done: true,
+  failed: true,
+}
+export const hasEnded = (status: RunStatus) => ENDED[status]
 /** The same as a condition, for a run `r`. */
-export const HAS_ENDED = inArray(r.status, ["done", "failed"])
-export const hasEnded = (status: RunStatus) =>
-  status === "done" || status === "failed"
+export const HAS_ENDED = inArray(
+  r.status,
+  Object.entries(ENDED).flatMap(([s, over]) => (over ? [s as RunStatus] : []))
+)
 
 /** Only the maker and the owner may change a thing. `guest` is the hash of the maker, null for the owner. */
 export const mayEdit = (viewer: Viewer, guest: string | null) =>

@@ -5,6 +5,7 @@ import {
   declared,
   describeCondition,
   fieldsUsed,
+  isComparison,
   isThere,
   list,
   lower,
@@ -16,6 +17,7 @@ import {
   subject,
   walk,
   yesNo,
+  type Step,
 } from "./derive"
 import { evalExpr, evaluate, valueOf, type Context } from "./engine"
 import { dayNumber, dayToIso, formatValue, fromExact } from "./values"
@@ -323,8 +325,8 @@ function oddities(ctx: Context): number {
 function settle(e: Expr, want: boolean, ctx: Making): void {
   if (evalExpr(e, ctx).truth === want) return
   const go = (x: Expr, w = want, c = ctx) => settle(x, w, c)
-  const compare = comparison(e)
-  if (compare) {
+  if (isComparison(e)) {
+    const compare = comparison(e)
     const op = want ? compare.op : opposite(compare.op)
     const [left, right] = compare.sides
     const { abs = 0, pct = 0 } = compare.allow ?? {}
@@ -381,7 +383,7 @@ function settle(e: Expr, want: boolean, ctx: Making): void {
   } else if ("ask" in e) {
     const answer = ctx.input.answers.find((a) => a.id === e.ask.id)
     if (answer) answer.answer = want ? "yes" : "no"
-  }
+  } else e satisfies never
 }
 
 /** A number of things or days, not an amount of money. */
@@ -522,6 +524,8 @@ function setTo(v: ValueExpr, target: Plain | null, ctx: Making): boolean {
         settle(where, index < target, { ...ctx, row: { table, index } })
     return true
   }
+  // Fixed by the rule, or not on these papers
+  v satisfies Step<"const" | "today" | "field" | "col">
   return false
 }
 

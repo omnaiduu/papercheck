@@ -4,7 +4,7 @@ import { orm } from "./orm"
 import { login_tries } from "./schema"
 import type { Context } from "hono"
 import { getCookie, setCookie } from "hono/cookie"
-import { createMiddleware } from "hono/factory"
+import { defineMiddleware } from "hono/handler"
 import { Refusal } from "./errors"
 import { readGuest } from "./guests"
 
@@ -133,13 +133,13 @@ export async function countTry(c: Context<App>, what: "login" | "run") {
     )
 }
 
-export const readSession = createMiddleware<App>(async (c, next) => {
+export const readSession = defineMiddleware<App>(async (c, next) => {
   c.set("viewer", { owner: await isOwner(c), guest: await readGuest(c) })
   await next()
 })
 
 /** Browsers say where a request comes from. Another website must not act with the owner's cookie. */
-export const sameOrigin = createMiddleware<App>(async (c, next) => {
+export const sameOrigin = defineMiddleware<App>(async (c, next) => {
   if (!["GET", "HEAD", "OPTIONS"].includes(c.req.method)) {
     const origin = c.req.header("Origin")
     const site = c.req.header("Sec-Fetch-Site")

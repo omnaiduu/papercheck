@@ -34,6 +34,7 @@ import { samplesFor } from "@/lib/samples"
 
 export const Route = createFileRoute("/runs/$id")({
   loader: async ({ context, params: { id } }) => {
+    // oxlint-disable-next-line typescript/no-deprecated -- the new call would keep the data "static"
     const run = await context.queryClient.ensureQueryData(runQuery(id))
     const verdict = run.review?.verdict ?? run.verdict
     return {

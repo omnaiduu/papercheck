@@ -123,6 +123,8 @@ async function send(env: Env, run: RunRow, d: DeliveryRow): Promise<Outcome> {
   const def = run.definition
   if (d.type === "webhook") return sendWebhook(env, run, def, d)
   if (d.type === "workflow") return startNext(env, run, d.target)
+  // Without this line a new type of action would go out as an email
+  d.type satisfies "email"
   const texts = await textsOf(env, run, def)
   if (d.action_id === REPLY)
     return sendEmail(

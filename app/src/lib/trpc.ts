@@ -1,4 +1,9 @@
-import { TRPCClientError, createTRPCClient, httpLink } from "@trpc/client"
+import {
+  TRPCClientError,
+  createTRPCClient,
+  httpLink,
+  routerType,
+} from "@trpc/client"
 // Types only: no code of the server gets into the website
 import type { AppRouter } from "../../worker/trpc/router"
 
@@ -62,7 +67,8 @@ export async function ask(
   return body
 }
 
-export const client = createTRPCClient<AppRouter>({
+export const client = createTRPCClient({
+  router: routerType<AppRouter>(),
   links: [
     // Not the batch link: the server takes one call in a request (docs/CONTRACT.md)
     httpLink({

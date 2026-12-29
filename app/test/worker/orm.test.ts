@@ -16,6 +16,8 @@ const workflow = (id: string) => ({
 })
 afterEach(async () => {
   vi.restoreAllMocks()
+  // Every test starts with an empty table
+  // oxlint-disable-next-line drizzle/enforce-delete-with-where
   await db.delete(t.workflows).run()
 })
 
