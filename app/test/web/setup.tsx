@@ -50,7 +50,9 @@ afterEach(() => {
 /** Shows a page of the real app. Only the network is replaced. */
 export async function open(
   path: string,
-  options: Parameters<typeof makeHandlers>[0] = {}
+  options: Parameters<typeof makeHandlers>[0] = {},
+  /** Answers that replace the made-up ones from the first request on. */
+  instead: Parameters<typeof server.use> = []
 ) {
   server.use(
     ...makeHandlers({ wait: 0, ...options }),
@@ -58,6 +60,7 @@ export async function open(
       HttpResponse.arrayBuffer(new ArrayBuffer(8))
     )
   )
+  server.use(...instead)
   const queryClient = makeQueryClient()
   clean = () => queryClient.clear()
   const router = makeRouter(

@@ -212,6 +212,8 @@ Each press of "Run all" is one round (`runs.test_round`); a test run by itself i
 
 Overview, "Send papers", Results, Tests and, for who made it, Settings. "Send papers" holds every way in: upload, email and API. Everyone who can use the workflow sees it. Email is left out for visitors while it is not set up. Visitors are not asked whether their paper is a test.
 
+On the home page a visitor sees their own workflows first, then those to try, then the 3 newest that other visitors made, with "Show all". The sidebar shows a visitor no workflows of others. The owner sees everything, also 3 of the visitors' at first.
+
 ## Sample data
 
 `seed/samples.json` holds four demo workflows (leave, expense, rental, delivery), their tests with right answers, and the known printed values of every paper in `public/samples/`. The fake model answers from it, matched by file SHA-256. A seeding command loads the workflows and tests into an empty database and marks them public.

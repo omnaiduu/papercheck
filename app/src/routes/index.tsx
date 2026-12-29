@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query"
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { InboxIcon, PlusIcon } from "lucide-react"
@@ -60,7 +61,8 @@ function Workflows() {
       )}
       {!owner && <Rows title="Yours" rows={mine} />}
       <Rows title={owner ? null : "Workflows to try"} rows={owners} />
-      <Rows title="Made by visitors" rows={others} />
+      {/* Anyone can make one, so only the newest are open. The server sends them newest first. */}
+      <Rows title="Made by visitors" rows={others} first={3} />
     </Page>
   )
 }
@@ -68,10 +70,14 @@ function Workflows() {
 function Rows({
   title,
   rows,
+  first = Infinity,
 }: {
   title: string | null
   rows: { workflow: WorkflowSummary; waiting: number }[]
+  /** How many are shown before the person asks for all. */
+  first?: number
 }) {
+  const [all, setAll] = useState(false)
   if (rows.length === 0) return null
   return (
     <section className="mt-8">
@@ -81,10 +87,20 @@ function Rows({
         </h2>
       )}
       <ul className="divide-y rounded-xl border bg-card">
-        {rows.map((row) => (
+        {(all ? rows : rows.slice(0, first)).map((row) => (
           <Row key={row.workflow.id} {...row} />
         ))}
       </ul>
+      {rows.length > first && (
+        <Button
+          variant="outline"
+          className="mt-3"
+          aria-expanded={all}
+          onClick={() => setAll(!all)}
+        >
+          {all ? "Show fewer" : "Show all"}
+        </Button>
+      )}
     </section>
   )
 }

@@ -467,6 +467,48 @@ describe("a result", () => {
   })
 })
 
+describe("many workflows by visitors", () => {
+  /** The usual ones, and five more that visitors made, newest first. */
+  async function withFive(owner: boolean) {
+    await open("/settings", { owner })
+    const list = await client.workflows.list.query()
+    cleanup()
+    const five = [1, 2, 3, 4, 5].map((n) => ({
+      ...list[0]!,
+      id: `other_${n}`,
+      name: `Other ${n}`,
+      madeBy: "visitor" as const,
+      canEdit: owner,
+    }))
+    await open(
+      "/",
+      { owner },
+      mockCalls({ workflows: { list: () => [...list, ...five] } })
+    )
+    await screen.findByRole("heading", { level: 2, name: "Made by visitors" })
+    return {
+      main: within(screen.getByRole("main")),
+      side: within(screen.getByRole("navigation", { name: "Main" })),
+    }
+  }
+  it("show the three newest on the home page until all are asked for, and none in a visitor's sidebar", async () => {
+    const { main, side } = await withFive(false)
+    expect(main.getByRole("link", { name: "Other 3" })).toBeTruthy()
+    expect(main.queryByRole("link", { name: "Other 4" })).toBeNull()
+    expect(side.queryByRole("link", { name: /Other/ })).toBeNull()
+    fireEvent.click(main.getByRole("button", { name: "Show all" }))
+    expect(main.getByRole("link", { name: "Other 5" })).toBeTruthy()
+  })
+  it("are also three at first for the owner, in the sidebar too", async () => {
+    const { main, side } = await withFive(true)
+    for (const part of [main, side]) {
+      expect(part.queryByRole("link", { name: "Other 5" })).toBeNull()
+      fireEvent.click(part.getByRole("button", { name: "Show all" }))
+      expect(part.getByRole("link", { name: "Other 5" })).toBeTruthy()
+    }
+  })
+})
+
 describe("the example on the home page", () => {
   it("says what the engine really answers for that sample", () => {
     const { definition } = seed.workflows.find((w) => w.key === "rental")!

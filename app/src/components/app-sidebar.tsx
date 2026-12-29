@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { Link, useRouterState } from "@tanstack/react-router"
 import {
@@ -75,14 +76,15 @@ export function AppSidebar() {
   const path = useRouterState({ select: (s) => s.location.pathname })
   const { setOpenMobile } = useSidebar()
   const close = () => setOpenMobile(false)
-  // What this person made comes first, above what other visitors made
+  // A visitor gets the workflows to try and their own. What other visitors made is on the home page.
   const isOurs = (w: WorkflowSummary) =>
     w.madeBy === "owner" || (!owner && w.canEdit)
   const mine = workflows?.filter(isOurs) ?? []
   const ours = owner
     ? mine
     : easiestFirst(mine).sort((a, b) => Number(b.canEdit) - Number(a.canEdit))
-  const theirs = workflows?.filter((w) => !isOurs(w)) ?? []
+  const theirs = owner ? (workflows?.filter((w) => !isOurs(w)) ?? []) : []
+  const [allTheirs, setAllTheirs] = useState(false)
   return (
     <Sidebar>
       <nav aria-label="Main" className="flex size-full min-h-0 flex-col">
@@ -169,7 +171,21 @@ export function AppSidebar() {
               <SidebarGroupLabel>Made by visitors</SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
-                  <WorkflowLinks list={theirs} close={close} />
+                  <WorkflowLinks
+                    list={allTheirs ? theirs : theirs.slice(0, 3)}
+                    close={close}
+                  />
+                  {theirs.length > 3 && (
+                    <SidebarMenuItem>
+                      <SidebarMenuButton
+                        className="text-muted-foreground"
+                        aria-expanded={allTheirs}
+                        onClick={() => setAllTheirs(!allTheirs)}
+                      >
+                        <span>{allTheirs ? "Show fewer" : "Show all"}</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  )}
                 </SidebarMenu>
               </SidebarGroupContent>
             </SidebarGroup>
