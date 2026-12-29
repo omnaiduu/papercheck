@@ -32,6 +32,7 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 - A comparison with a value that is not found is unknown. Text compares without case or repeated spaces. Dates compare as dates. A type mismatch is unknown.
 - `allow` widens a comparison: `abs`, plus `pct` percent of the right side. Decimal arithmetic must be exact to 6 places (0.1 + 0.2 equals 0.3).
 - `present`: found is true, missing is false, unreadable or ambiguous is unknown. `missing` is the opposite. `is_true` needs a found boolean.
+- `present` and `missing` are not for boolean fields: "not signed" is a value that was found. The validator refuses them. In a rule saved earlier, a found "no" is unknown, never there.
 - A document that was not sent: `present` on its fields is false and `missing` is true; every other use of its fields or tables is unknown. Findings name the paper. A part of the rule that does not depend on it still decides: "over 3 days needs a certificate" passes for 2 days without one.
 - `days`: whole days. Division by zero is unknown.
 - Tables: with no rows, or `complete: false`, `sum`, `count` and an `every` with no false row are unknown. `every` is false as soon as one row is false. `some` is true as soon as one row is true.
@@ -40,7 +41,7 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 - `matched`: the value from the matched row. Several rows are added when numeric. A row of the other table used by two rows of this table makes both unknown, for `has_match` too. An incomplete other table makes the value unknown, because rows may be hidden. Repeated neighbouring rows are not added up. A row with no entry in the matching is unknown.
 - A row that has columns typed as quantity, unit price and amount is NOT checked automatically: only the formula decides.
 - Negative numbers are allowed values.
-- `ask`: yes is true, no is false, not_sure or no answer is unknown. Its findings carry `opinion: true`.
+- `ask`: yes is true, no is false, not_sure or no answer is unknown. Its findings carry `opinion: true`. Each question is asked once for its `id`, so one id with other words or other papers is refused; in a rule saved earlier it is unknown for the papers that were not asked about.
 - `reason` is the text of the most important finding: problems first, then doubts, then a pass sentence. Findings name the item (item column) and both values: "Cement bag: billed 100, delivered 90." Use field descriptions, never raw JSON.
 
 ## Parsing printed text

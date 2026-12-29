@@ -394,8 +394,14 @@ function checkFormula(def: WorkflowDefinition): string[] {
         }
         return
       case "present":
-      case "missing":
-        return void ref(arg, row)
+      case "missing": {
+        // "no" and "not signed" are values too, so an empty signature box would count as there
+        if (ref(arg, row) === "boolean")
+          fail(
+            `"${op}" cannot be used with a yes/no value. Use "is_true", or "not" around it.`
+          )
+        return
+      }
       case "is_true": {
         const kind = ref(arg, row)
         if (kind && kind !== "boolean") fail('"is_true" needs a yes/no field.')
@@ -417,6 +423,8 @@ function checkFormula(def: WorkflowDefinition): string[] {
   }
 
   const questions = new Map<string, string>()
+  const same = (question: string, documents: string[]) =>
+    JSON.stringify([question, ...[...new Set(documents)].sort()])
   function ask(arg: unknown) {
     const parsed = z
       .object({
@@ -433,9 +441,11 @@ function checkFormula(def: WorkflowDefinition): string[] {
         fail(
           `The question "${question}" is about a paper "${d}" that is not listed.`
         )
-    if (questions.has(id) && questions.get(id) !== question)
-      fail(`Two questions have the same id "${id}".`)
-    questions.set(id, question)
+    // Each id is asked once, so one answer would count for the papers of the other question too
+    const key = same(question, documents)
+    if (questions.has(id) && questions.get(id) !== key)
+      fail(`Two questions have the same id "${id}". Give each its own id.`)
+    questions.set(id, key)
   }
 
   condition(def.formula, null, 0)

@@ -3,6 +3,7 @@
  * Nothing here throws on odd data. What cannot be used is unknown.
  */
 import {
+  asksNeeded,
   comparison,
   declared,
   describeTolerance,
@@ -698,6 +699,15 @@ function evalPresent(place: Place, ctx: Context): Result {
   if (cell?.status !== "found" && cell?.status !== "missing")
     return single(cellDoubt(ctx, place))
   const there = cell.status === "found"
+  // "Not signed" is written on the paper, but it does not mean that a signature is there
+  if (cell.value === false)
+    return single(
+      doubt(
+        `“${cell.source?.trim() || "no"}” was read for “${description}”, and the rule does not say whether that counts as there`,
+        [ref],
+        item
+      )
+    )
   return single({
     truth: there,
     text: isThere(description, there),
@@ -788,7 +798,11 @@ function evalAsk(
   const got = ctx.input.answers.find((a) => a.id === ask.id)
   const question = `“${ask.question.trim()}”`
   const unsent = ask.documents.find((d) => !wasSent(ctx, d))
-  if (!got || unsent) {
+  // Rules saved earlier may ask about two papers with one id. The answer is about the last of them only.
+  const asked = asksNeeded(ctx.def).find((a) => a.id === ask.id)
+  const papers = (list: string[] = []) => [...new Set(list)].sort().join()
+  const other = papers(ask.documents) !== papers(asked?.documents)
+  if (!got || unsent || other) {
     const text = unsent
       ? `${paperName(ctx.def, unsent)} was not sent, so AI could not answer ${question}`
       : `there is no AI answer to ${question}`

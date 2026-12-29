@@ -46,11 +46,11 @@ Conditions:
 {"eq":[v,v]} {"ne":[v,v]} {"lt":[v,v]} {"le":[v,v]} {"gt":[v,v]} {"ge":[v,v]}  equal, different, less, at most, more, at least. Beside it "allow":{"abs":n,"pct":n} accepts a small difference, only if the person wants one
 {"in":[v,{"const":["A","B"]}]}  the value is one of a list
 {"contains":[v,{"const":"text"}]}  the text contains this
-{"present":{"field":n}}  {"missing":{"field":n}}  the value is, or is not, on the paper. A paper that was not sent counts as missing
-{"is_true":{"field":n}}  only for boolean fields
+{"present":{"field":n}}  {"missing":{"field":n}}  the value is, or is not, on the paper. A paper that was not sent counts as missing. Never for boolean fields: "not signed" is on the paper too
+{"is_true":{"field":n}}  only for boolean fields. This is how to say that something is signed, stamped or ticked
 {"every":{"table":t,"check":c}}  {"some":{"table":t,"check":c}}  each row, or at least one row. Inside, {"col":x} is a value of the row, and present, missing and is_true may also take {"col":x}
 {"has_match":{"table":t}}  only inside every or some: the item of this row is also in the other table, even when it is worded differently
-{"ask":{"id","documents":[keys],"question"}}  a narrow yes/no question for the reading model, where "yes" means fine. Only for what the wording of a paper says and no other operation can decide. Never for amounts, dates, counts or signatures
+{"ask":{"id","documents":[keys],"question"}}  a narrow yes/no question for the reading model, where "yes" means fine. Each question needs its own id. Only for what the wording of a paper says and no other operation can decide. Never for amounts, dates, counts or signatures
 Values:
 {"const":5}  a number without % or currency, a text, or a date as "YYYY-MM-DD"
 {"field":n}  {"col":x}  {"today":true}
