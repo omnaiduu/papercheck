@@ -50,26 +50,31 @@ const PLAIN: Record<FailureKind, Words> = {
   },
 }
 
+const BROKEN: Words = {
+  summary: "The papers were read, and they do not follow the rule.",
+  suggestion:
+    "Check these values on the papers, and ask the sender about them if they are right.",
+}
+
 /** Never throws. */
 export async function explainRun(
   model: Model,
   kind: FailureKind,
   run: ExplainedRun
 ): Promise<Explanation> {
-  const plain = PLAIN[kind]
+  // The check itself went well, but the person still wants to know what is wrong with the papers
+  const broken = kind === "none" && run.evaluation?.verdict === "problem"
+  const plain = broken ? BROKEN : PLAIN[kind]
+  const fine = kind === "none" && !broken
   const known =
-    kind === "system"
-      ? run.error
-      : kind === "none"
-        ? null
-        : run.evaluation?.reason
+    kind === "system" ? run.error : fine ? null : run.evaluation?.reason
   const own = {
     kind,
     summary: [plain.summary, known].filter(Boolean).join(" "),
     suggestion: plain.suggestion,
   }
   // Nothing on the papers can explain these two, and after a fault the model may be what is down
-  if (kind === "none" || kind === "system") return own
+  if (fine || kind === "system") return own
 
   const words = await completeJson<Words>(model, {
     prompt: [
@@ -88,7 +93,7 @@ export async function explainRun(
   return {
     kind,
     summary: words.summary.trim(),
-    suggestion: words.suggestion.trim(),
+    suggestion: words.suggestion.trim() || own.suggestion,
   }
 }
 

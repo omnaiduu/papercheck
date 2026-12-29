@@ -70,7 +70,8 @@ function numberParts(
   const lead = before.replace(/[\p{Sc}\s]/gu, "")
   const tail = after.replace(/[\p{Sc}\s]/gu, "")
   if (!/^[\p{L}.]*[-−–+(]?[\p{L}.]*$/u.test(lead)) return null
-  if (!/^%?(?:[\p{L}.]*|\/-)\)?$/u.test(tail)) return null
+  // "-18 °C" and "42 m²" are a number and its unit
+  if (!/^%?(?:°?(?:[\p{L}.]+[²³]?)?|\/-)\)?$/u.test(tail)) return null
   if (lead.includes("(") !== tail.includes(")")) return null
   return {
     negative: /[-−–(]/.test(lead),

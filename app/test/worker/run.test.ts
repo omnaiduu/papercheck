@@ -439,6 +439,24 @@ describe("explain", () => {
     ])
     expect((await ask(failed.id)).kind).toBe("system")
   })
+  it("says that the papers break the rule when nothing else went wrong", async () => {
+    setModelForTests(scripted({ read: badForm, explain: () => words }))
+    const { id } = await newWorkflow()
+    const run = await runToEnd(id, [{ document: "form" }])
+    expect(run.verdict).toBe("problem")
+    expect(await ask(run.id)).toEqual({ kind: "none", ...words })
+
+    setModelForTests(
+      scripted({
+        read: badForm,
+        explain: () => ({ summary: "", suggestion: "" }),
+      })
+    )
+    const own = await ask(run.id)
+    expect(own.summary).not.toMatch(/nothing went wrong/i)
+    expect(own.summary).toContain(run.reason)
+    expect(own.suggestion).toMatch(/\S/)
+  })
   it("still answers when the model does not", async () => {
     setModelForTests(
       scripted({

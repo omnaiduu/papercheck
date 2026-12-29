@@ -4,7 +4,7 @@ A checker for everyday papers. You describe a rule in plain English, send the pa
 
 First example: compare an order, a delivery note and a bill, and catch a bill that charges for more than was delivered.
 
-**Status:** the model has been tested, and the app is not built yet. On 100 order sets, no bad bill was passed as fine. Reading, tricks and wrong papers missed their pass marks.
+**Status:** the model has been tested on its own, and a first version of the [app](app/README.md) runs locally with saved answers. The app has not been tested with the real model yet. On 100 order sets, no bad bill was passed as fine. Reading, tricks and wrong papers missed their pass marks.
 
 - [Handoff](docs/HANDOFF.md): where things stand and what comes next.
 - [Test results](eval/results/big_test/README.md): scores, prompts and every raw answer.

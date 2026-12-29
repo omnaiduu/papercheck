@@ -56,6 +56,11 @@ describe("findings", () => {
     const got = check(def(rule), { tables: { [L]: table([{ item: "Pen", qty: 1 }, { item: "Ink", qty: 2 }]) } })
     expect(got.reason).toBe("Checked all 2 rows in list of things and every one fits.")
   })
+  it("does not say that a row fails when the papers pass", () => {
+    const rule: Expr = { not: { some: { table: L, check: { eq: [{ col: "item" }, c("Knife")] } } } }
+    const got = check(def(rule), { tables: { [L]: table([{ item: "Pen", qty: 1 }]) } })
+    expect(got.findings).toMatchObject([{ verdict: "pass", text: "Checked the only row in list of things and it does not match what was looked for." }])
+  })
   it("names the unit of a difference in days", () => {
     const rule: Expr = { le: [f("from"), f("until")], allow: { abs: 2 } }
     expect(check(def(rule), { cells: { "form.from": "2026-03-05", "form.until": "2026-03-01" } }).reason).toContain("2 days")

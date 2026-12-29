@@ -5,9 +5,9 @@ For the next person or agent. Last updated 29 December 2026.
 ## Where things stand
 
 - **Goal:** an app that checks papers against rules written in plain English. First example: an order, a delivery note and a bill.
-- **Done:** the original model test. Test papers, prompts, scoring code, machine code, raw answers and scores are all in this repository.
-- **Not built:** the app itself. Nothing of it exists yet.
-- **Next decision, for the owner:** start building the app with Qwen3.8-27B. The recommendation is yes. It has not been approved yet.
+- **Done:** the model test, and version 1 of the app in [`app/`](../app/README.md). It runs locally with saved answers in place of the model.
+- **Not proven yet:** real Qwen reading papers inside the app, real email, and Cloudflare's free limits.
+- **Next:** put the app online and test it there. Read the end of the [engineering log](ENGINEERING_LOG.md) for the latest state.
 
 ## Latest follow-up, 29 December 2026
 
@@ -15,9 +15,7 @@ The hidden-number test ran. On 20 damaged pages Qwen gave no value for any of th
 
 The rented machine is confirmed deleted. Any new paid run needs separate approval.
 
-**Next decision.** The owner approves the version 1 plan, then the build starts with tests for the decision code.
-
-## Version 1 plan, waiting for the owner's yes
+## Version 1 plan, approved and built on 29 December 2026
 
 - **In:** rule chat, website upload, email in and out, `POST /workflows/{id}/run`, results with the numbers read, fixing a number by hand, history.
 - **Right after:** a chart of passed and failed test papers, an AI summary of failures, then webhooks.

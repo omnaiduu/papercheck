@@ -768,8 +768,12 @@ function evalRows(
   const one = rows.length === 1
   const seen = `checked ${one ? "the only row" : `all ${rows.length} rows`} in ${tableName(ctx.def, table)}`
   const fit = one
-    ? `it ${looking ? "does not fit" : "fits"}`
-    : `${looking ? "none" : "every one"} fits`
+    ? looking
+      ? "it does not match what was looked for"
+      : "it fits"
+    : looking
+      ? "none matches what was looked for"
+      : "every one fits"
   return single({
     truth: result.truth,
     text: `${seen} and ${fit}`,

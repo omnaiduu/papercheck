@@ -170,16 +170,18 @@ function Explained({ run }: { run: RunDetail }) {
           {summary}
         </span>
       </p>
-      <p className="flex gap-2.5">
-        <LightbulbIcon
-          className="mt-1 size-4 shrink-0 text-muted-foreground"
-          aria-hidden
-        />
-        <span>
-          <span className="font-medium">What to do: </span>
-          {suggestion}
-        </span>
-      </p>
+      {suggestion && (
+        <p className="flex gap-2.5">
+          <LightbulbIcon
+            className="mt-1 size-4 shrink-0 text-muted-foreground"
+            aria-hidden
+          />
+          <span>
+            <span className="font-medium">What to do: </span>
+            {suggestion}
+          </span>
+        </p>
+      )}
     </div>
   )
 }

@@ -27,12 +27,19 @@ describe("numbers and money: one clear reading", () => {
     ["EUR 45.50", 45.5],
     ["100 bags", 100],
     ["12.5 kg", 12.5],
+    ["-18.5 °C", -18.5],
+    ["-18°", -18],
     ["  42  ", 42],
   ])("%j is %d", (source, value) => {
     for (const type of ["number", "money"] as const) {
       expect(parseCell(type, "found", source), type).toMatchObject({ status: "found", value, source })
     }
   })
+})
+
+it("reads an area as a number, but not as money", () => {
+  expect(parseCell("number", "found", "42 m²").value).toBe(42)
+  expect(parseCell("money", "found", "42 m²").status).toBe("ambiguous")
 })
 
 describe("numbers: the style of the document settles two readings", () => {
