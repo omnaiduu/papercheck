@@ -53,9 +53,9 @@ export const Route = createFileRoute("/runs/$id")({
 /** A visitor should never end at an answer with nowhere to go. */
 function Next({ run }: { run: RunDetail }) {
   const { owner } = useOwner()
+  const { data: workflow } = useQuery(workflowQuery(run.workflowId))
   if (owner) return null
   const params = { id: run.workflowId }
-  const { data: workflow } = useQuery(workflowQuery(run.workflowId))
   // Who made the workflow finds no samples on its first page, once it has results
   return (
     <nav aria-label="What next" className="flex flex-wrap gap-2.5">
