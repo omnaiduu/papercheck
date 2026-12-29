@@ -278,3 +278,11 @@ The big test is in the section above. This table is the small first run: 20 prac
 **Cleanup.** The runner confirmed deletion after three consecutive empty listings. Separate API and CLI checks also showed zero machines. About 19 minutes elapsed from the create request to confirmed deletion. The observed credit decrease was $0.85. All 45 request IDs were marked `not_run`. No second machine was started.
 
 **Before another attempt.** Check with the provider which supported endpoint is reachable from the controller. Verify the connection first using an existing authorized endpoint if available. Do not rent another GPU under the previous approval.
+
+## 29 December 2026 — Checking a second way to transfer test papers
+
+**Why.** The Brev account and pricing checks succeeded, but they only proved access to the management API. They could not establish that a newly rented machine would accept requests. The HTTP 403 remains unexplained. We kept Brev for evaluation and made no Groq inference calls.
+
+**Change.** The existing private Hugging Face dataset option lets the machine fetch the papers and upload answers without an incoming connection. We fixed a missing RTX PRO 6000 setting in that mode. The new [storage check](../eval/runner/README.md#private-file-transfer-check) tests both credentials from the controller before a rental. It writes two random markers without uploading papers. During development, a simulated write denial exposed that the check had to run inside the start command too. The runner now does that automatically in private dataset mode.
+
+**Evidence and limits.** Fifteen local tests passed, covering simulated file exchange, the GPU setting, cleanup, spending controls, and refusal to rent if the dataset is public or the machine credential cannot write results. All services were simulated. No real dataset was used, no second machine was rented and no new answers were collected. The private route needs owner approval and a temporary credential scoped to one dataset. Live connectivity from the GPU remains unverified.

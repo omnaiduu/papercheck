@@ -120,6 +120,14 @@ Fallbacks: `--type l40s-48gb.1x` (flexible ports, $1.74/h, much slower), or the 
 `--transport hf:OWNER/DATASET --machine-token-file FILE` (private HF dataset with a fine-grained token that can
 only read and write that dataset; one manifest only, no session plan).
 
+## Private file transfer check
+
+For an approved private Hugging Face dataset, supply `PC_HF_CONTROLLER_TOKEN` and `PC_HF_MACHINE_TOKEN` through secret settings. The second must be a temporary token restricted to reading and writing just this dataset. A live rental embeds it in the startup script, which the provider can retain. Revoke it after the run. Never use an account-wide token on the machine.
+
+From `eval/runner`, run `python3 runner.py check-store --transport hf:OWNER/DATASET`. Both credentials must see a private dataset. The command leaves two small random markers under `checks/`. It verifies transfer in both directions from the controller, uses no test papers and requests no GPU. It cannot verify access from a future GPU.
+
+With separate spending approval, `start --transport hf:OWNER/DATASET` uses the same check before uploading the bundle and requesting a machine. This mode supports one manifest. It does not depend on the public HTTP port or SSH.
+
 ## Sizing
 
 Server context = the biggest request (images read from the files at one token per 32x32 pixels, plus prompt and

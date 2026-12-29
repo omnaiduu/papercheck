@@ -48,6 +48,7 @@ def render(cfg, token=""):
     values = {
         "PC_RUN_ID": cfg["run_id"], "PC_ATTEMPT": cfg["attempt"], "PC_TRANSPORT": cfg["transport"],
         "PC_HF_TOKEN": token, "PC_HF_ENDPOINT": cfg.get("hf_endpoint", ""),
+        "PC_DOCKER_ENV": cfg.get("docker_env", ""),
         "PC_IMAGE": cfg["image"], "PC_MODEL": cfg["model"], "PC_PORT": cfg["port"],
         "PC_VLLM_FLAGS_B64": base64.b64encode(("\n".join(vllm_flags(cfg)) + "\n").encode()).decode(),
         "PC_HARD_LIMIT": int(cfg["job_limit_s"]), "PC_BEAT_EVERY": cfg["beat_every_s"],

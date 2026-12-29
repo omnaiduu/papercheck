@@ -8,7 +8,7 @@ umask 077
 
 PC_WORK="${PC_WORK_BASE:-${HOME:-/var/tmp}/pc-job}/$PC_RUN_ID"
 export PC_WORK PC_RUN_ID PC_ATTEMPT PC_TRANSPORT PC_HF_TOKEN PC_HF_ENDPOINT PC_RETRY_WAIT PC_FINAL_TRIES
-export PC_IMAGE PC_MODEL PC_PORT PC_VLLM_FLAGS_B64 PC_MIN_DISK_GB PC_PULL_LIMIT PC_HEALTH_LIMIT PC_SMOKE_N
+export PC_IMAGE PC_MODEL PC_PORT PC_DOCKER_ENV PC_VLLM_FLAGS_B64 PC_MIN_DISK_GB PC_PULL_LIMIT PC_HEALTH_LIMIT PC_SMOKE_N
 export PC_CONCURRENCY PC_REQUEST_TIMEOUT PC_MAX_TOKENS PC_REQUEST_RETRIES
 
 mkdir -p "$PC_WORK" || exit 1
@@ -59,7 +59,9 @@ stage start_server
 "${DOCKER[@]}" rm -f pc-vllm >/dev/null 2>&1
 mapfile -t VLLM_FLAGS < <(printf '%s' "$PC_VLLM_FLAGS_B64" | base64 -d)
 mkdir -p "$PC_WORK/hf-cache"
-timeout 300 "${DOCKER[@]}" run -d --name pc-vllm --gpus all --ipc=host -p "127.0.0.1:$PC_PORT:8000" \
+ENV_FLAGS=()
+[ -z "$PC_DOCKER_ENV" ] || ENV_FLAGS=(-e "$PC_DOCKER_ENV")
+timeout 300 "${DOCKER[@]}" run -d --name pc-vllm --gpus all --ipc=host "${ENV_FLAGS[@]}" -p "127.0.0.1:$PC_PORT:8000" \
   -v "$PC_WORK/hf-cache:/root/.cache/huggingface" "$PC_IMAGE" "$PC_MODEL" --served-model-name "$PC_MODEL" \
   "${VLLM_FLAGS[@]}" || fail "could not start the server container"
 

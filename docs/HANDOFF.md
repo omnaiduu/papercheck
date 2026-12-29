@@ -17,7 +17,9 @@ We edited a copy of each of the 39 passing reads. The existing rule deferred all
 
 **Live attempt stopped before inference.** The [45-page diagnostic](../eval/visibility/README.md) is ready. All 45 images match the archived hashes and five scoring tests passed. The machine started but its status endpoint returned HTTP 403. The controller sent zero pages. Deletion is confirmed and there are no machines left from the run. We have no new evidence about how often Qwen guesses. See the [engineering log](ENGINEERING_LOG.md) for the connection checks and cleanup.
 
-**Next decision.** Resolve the endpoint access issue before requesting a new paid run. The prior approval covered one attempt. Keep fresh papers for the complete app test.
+**Connection follow-up.** Brev remains the evaluation provider. The direct HTTP 403 is unresolved. The [private file transfer option](../eval/runner/README.md#private-file-transfer-check) can exchange inputs and outputs without opening a public GPU port. Fifteen local tests passed with simulated services. No live storage check or second rental took place.
+
+**Next decision.** If the owner approves private storage, use a temporary dataset-only token and run `check-store` before considering a rental. The check runs from the controller and cannot prove the GPU's network access. Any new paid attempt needs separate approval. Keep fresh papers for the complete app test.
 
 ## How the app will work
 

@@ -38,6 +38,19 @@ def status(world):
         return json.load(f)
 
 
+@pytest.mark.parametrize("machine, expected", [
+    ("g7e.2xlarge", ["VLLM_USE_DEEP_GEMM=0"]),
+    ("massedcompute_H100", []),
+])
+def test_file_transport_docker_env(world, monkeypatch, machine, expected):
+    monkeypatch.delenv("PC_DOCKER_ENV", raising=False)
+    path, env = make_job(world, docker_env=controller.settings(machine)["docker_env"])
+    subprocess.run(["bash", path], env=env, timeout=60, check=True)
+    with open(os.path.join(world.stub, "docker_run.json")) as f:
+        args = json.load(f)
+    assert [args[i + 1] for i, arg in enumerate(args) if arg == "-e"] == expected
+
+
 def test_job_twice_in_a_row(world):
     path, env = make_job(world)
     assert subprocess.run(["bash", path], env=env, timeout=60).returncode == 0
@@ -141,3 +154,67 @@ def test_hf_transport(monkeypatch):
     finally:
         server.shutdown()
         server.server_close()
+
+
+@pytest.fixture
+def private_store(world):
+    class PrivateHub(Hub):
+        files = {}
+        seen_auth = []
+        deny_reply = False
+
+        def do_GET(self):
+            if self.path == "/api/datasets/o/r":
+                self.reply(200, json.dumps({"private": self.private}).encode())
+            else:
+                super().do_GET()
+
+        def do_POST(self):
+            auth = self.headers.get("Authorization")
+            if auth == "Bearer machine" and self.deny_reply:
+                self.reply(403)
+                return
+            assert auth in ("Bearer controller", "Bearer machine")
+            super().do_POST()
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), PrivateHub)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    world.env.update(PC_HF_ENDPOINT="http://127.0.0.1:%d" % server.server_address[1],
+                     PC_HF_CONTROLLER_TOKEN="controller", PC_HF_MACHINE_TOKEN="machine")
+    try:
+        yield PrivateHub
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_store_check_no_gpu(world, private_store):
+    result = world.run("check-store", "--transport", "hf:o/r")
+    assert result.returncode == 0 and not world.fake.posts
+    assert len(private_store.files) == 2
+    assert all(k.startswith("checks/") for k in private_store.files)
+    assert set(private_store.seen_auth) == {"Bearer controller", "Bearer machine"}
+
+
+@pytest.mark.parametrize("problem", ["public", "no_write"])
+def test_hf_start_fails_before_rental(world, private_store, problem):
+    if problem == "public":
+        private_store.private = False
+    else:
+        private_store.deny_reply = True
+    args = world.start_args()
+    args[-1] = "hf:o/r"
+    result = world.run(*args)
+    assert result.returncode == 2 and not world.fake.posts
+    assert all(k.startswith("checks/") for k in private_store.files)
+    if problem == "public":
+        assert not private_store.files
+
+
+def test_private_store_end_to_end(world, private_store):
+    args = world.start_args()
+    args[-1] = "hf:o/r"
+    result = world.run(*args)
+    assert result.returncode == 0, result.stderr
+    assert sorted(row["id"] for row in world.results() if row["status"] == "ok") == sorted(world.ids)
+    world.assert_deleted()

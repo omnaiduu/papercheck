@@ -325,6 +325,27 @@ def build_bundle(manifest, images_root, allow_missing):
     return buf.getvalue(), items
 
 
+def check_private_store(spec, token):
+    """Verify both credentials before spending. Only random probe bytes cross the wire."""
+    if not spec.startswith("hf:") or not token:
+        raise Refused("need hf:OWNER/DATASET and a temporary machine token")
+    controller = transport_for(spec)
+    machine = open_transport(spec, token)
+    for side in (controller, machine):
+        if side.info().get("private") is not True:
+            raise Refused("the Hugging Face dataset must be private")
+    prefix = "checks/" + secrets.token_hex(10)
+    probe = secrets.token_hex(16).encode()
+    controller.put({prefix + "/input.txt": probe})
+    if machine.get(prefix + "/input.txt") != probe:
+        raise Refused("the machine credential cannot read the controller's probe")
+    path = prefix + "/reply.txt"
+    machine.put({path: probe})
+    if path not in controller.list(prefix) or controller.get(path) != probe:
+        raise Refused("the controller cannot retrieve the machine's probe")
+    return controller
+
+
 def upload_bundle(transport, run_id, blob, part_size=4_000_000):
     base = "runs/%s/bundle" % run_id
     chunks = [blob[i:i + part_size * 3 // 4] for i in range(0, len(blob), part_size * 3 // 4)]
@@ -589,9 +610,8 @@ def start(brev, cfg, state, a):
     name = "%s%s-%s" % (PREFIX, run_id, attempt[:4])
 
     if not is_direct:
-        transport = transport_for(a.transport)
-        if a.transport.startswith("hf:") and transport.info().get("private") is not True:
-            raise Refused("the Hugging Face dataset is not private")
+        transport = (check_private_store(a.transport, token) if a.transport.startswith("hf:")
+                     else transport_for(a.transport))
         say("uploading the bundle (%.1f MB) before any machine exists" % (len(blob) / 1e6))
         upload_bundle(transport, run_id, blob)
 

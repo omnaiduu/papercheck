@@ -21,6 +21,8 @@ def main(argv=None):
     pl.add_argument("--manifest", help="with --images-root: estimate from its requests and images")
     pl.add_argument("--images-root")
     pl.add_argument("--session")
+    probe = sub.add_parser("check-store", help="write two random markers to a private HF dataset, no GPU")
+    probe.add_argument("--transport", required=True, help="hf:OWNER/DATASET")
     s = sub.add_parser("start", help="SPENDS MONEY: create one machine, then watch it")
     s.add_argument("--confirm-spend", action="store_true")
     s.add_argument("--max-spend", type=float)
@@ -58,6 +60,10 @@ def main(argv=None):
                 pass
         cfg = c.settings(instance_type)
         brev = c.make_brev(cfg)
+        if a.cmd == "check-store":
+            c.check_private_store(a.transport, os.environ.get("PC_HF_MACHINE_TOKEN", ""))
+            print("Private store round trip verified from this controller. No machine requested.")
+            return c.EXIT_OK
         if a.cmd == "plan":
             stages = []
             if a.manifest:
