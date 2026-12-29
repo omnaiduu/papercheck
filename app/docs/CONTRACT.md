@@ -10,7 +10,7 @@ The design is the owner's: a person's sentence becomes a **formula** of small op
 | `shared/values.ts` | `parseCell(type, status, source, style?) => Cell`, `numberStyle(sources: string[]) => "dot"\|"comma"\|null`, `formatValue(v, type)` |
 | `shared/engine.ts` | `evaluate(def, input: EvaluationInput) => Evaluation`, `applyCorrections(readings, corrections: Record<string, string>, def) => Readings` |
 | `shared/validate.ts` | `validateDefinition(unknown) => { ok: true, definition } \| { ok: false, errors: string[] }` |
-| `shared/derive.ts` | `fieldsUsed(def) => Field[]` (only fields the formula needs), `matchesNeeded(def) => {from,to}[]`, `asksNeeded(def)` |
+| `shared/derive.ts` | `fieldsUsed(def) => Field[]` (only the fields, columns and item columns the formula needs), `matchesNeeded(def) => {from,to}[]`, `asksNeeded(def)` |
 | `shared/explain.ts` | `explain(def) => string[]` (plain sentences), `examples(def) => WorkedExample[]` (2 to 4, verdicts computed by `evaluate`) |
 | `worker/model.ts` | `interface Model { complete(r: { prompt; images: {mime, bytes}[]; schema; maxTokens; tag }): Promise<{ text; finish: string }> }`, `modelFor(env): Model` |
 | `worker/reader.ts` | `sortDocuments`, `readPage`, `mergePages`, `matchRows`, `answerAsk` |
@@ -32,12 +32,12 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 - A comparison with a value that is not found is unknown. Text compares without case or repeated spaces. Dates compare as dates. A type mismatch is unknown.
 - `allow` widens a comparison: `abs`, plus `pct` percent of the right side. Decimal arithmetic must be exact to 6 places (0.1 + 0.2 equals 0.3).
 - `present`: found is true, missing is false, unreadable or ambiguous is unknown. `missing` is the opposite. `is_true` needs a found boolean.
-- Any field of a document that was not sent makes the result unknown, with a finding naming the paper, even if other parts pass. A definite false elsewhere still gives problem.
+- A document that was not sent: `present` on its fields is false and `missing` is true; every other use of its fields or tables is unknown. Findings name the paper. A part of the rule that does not depend on it still decides: "over 3 days needs a certificate" passes for 2 days without one.
 - `days`: whole days. Division by zero is unknown.
-- Tables: with no rows, or `complete: false`, `sum`, `count`, `min`, `max` and an `every` with no false row are unknown. `every` is false as soon as one row is false. `some` is true as soon as one row is true.
+- Tables: with no rows, or `complete: false`, `sum`, `count` and an `every` with no false row are unknown. `every` is false as soon as one row is false. `some` is true as soon as one row is true.
 - A repeated row (every read column identical to the row before it) makes the table incomplete.
 - `has_match`: true with a sure match. No match is false only when the other table is complete and has rows, else unknown. An unsure match is unknown.
-- `matched`: the value from the matched row. Several rows are added when numeric. A row of the other table used by two rows of this table makes both unknown.
+- `matched`: the value from the matched row. Several rows are added when numeric. A row of the other table used by two rows of this table makes both unknown, for `has_match` too. An incomplete other table makes the value unknown, because rows may be hidden. Repeated neighbouring rows are not added up. A row with no entry in the matching is unknown.
 - A row that has columns typed as quantity, unit price and amount is NOT checked automatically: only the formula decides.
 - Negative numbers are allowed values.
 - `ask`: yes is true, no is false, not_sure or no answer is unknown. Its findings carry `opinion: true`.
@@ -93,6 +93,7 @@ Errors: `{ error: { code, message } }` with a plain message. Owner = signed cook
 | `POST /api/tests/:id/run`, `POST /api/workflows/:id/tests/run` | owner | `RunSummary` / `RunSummary[]` |
 | `GET /api/workflows/:id/analytics?days=30` | any | `Analytics` |
 | `POST /api/deliveries/:id/retry` | owner | `Delivery` |
+| `GET /api/settings`, `PUT /api/settings` `{ approvedSenders: string[] }` | owner | `{ approvedSenders, webhookSecret, emailDomain }`; the secret is created on first use |
 | `POST /workflows/:id/run` multipart or JSON `{ files: [{ name, mime, base64, document? }] }`, `Authorization: Bearer <key>`, optional `Idempotency-Key` | key | waits up to 90 s: 200 `{ runId, status, verdict, reason, findings, readings }`, else 202 `{ runId, status, url }`. Only live workflows (409 otherwise) |
 
 Limits: 10 files, 10 MB each, 20 pages a run, PDF/JPG/PNG/WebP checked by content, not name. Over the daily page limit: 429 `daily_limit`.
@@ -112,3 +113,16 @@ The same dedupe key (Idempotency-Key, or the email Message-ID) returns the first
 ## Sample data
 
 `seed/samples.json` holds four demo workflows (leave, expense, rental, delivery), their tests with right answers, and the known printed values of every paper in `public/samples/`. The fake model answers from it, matched by file SHA-256. A seeding command loads the workflows and tests into an empty database.
+
+## Seams for tests
+
+`setModelForTests` in `worker/model.ts`; `setFetchForTests` and `setEmailForTests` in `worker/actions.ts`. `worker/pdf.ts` exists already and throws `PdfError` with a plain message. Call it only inside the Durable Object.
+
+## Settled questions
+
+- Email to a workflow that is not live: no run, a short reply saying it is not live.
+- A review never fires actions again.
+- `review=1` lists runs with `needsReview`. `GET /api/runs?review=1` does the same across workflows.
+- Test totals use the latest finished run of each test case.
+- Upload field names are literally `files[]`, `documents`, `mode`, `expected`, `name`.
+- A run is started by the Durable Object named after the run id. Database setup: `cf d1 migrations apply`, then `npm run seed` loads the demo workflows.

@@ -1,0 +1,218 @@
+import { createExecutionContext, waitOnExecutionContext } from "cloudflare:test"
+import { beforeEach, describe, expect, it } from "vitest"
+import type { RunSummary, Workflow } from "../../shared/types"
+import worker from "../../worker/index"
+import { setModelForTests } from "../../worker/model"
+import {
+  badForm,
+  base64,
+  call,
+  catchMail,
+  env,
+  finished,
+  fresh,
+  getRun,
+  newWorkflow,
+  pause,
+  png,
+  recipients,
+  scripted,
+  setting,
+  text,
+  type Mail,
+} from "./helpers"
+
+/** Another one for each test, so that a late answer to an earlier test is not counted. */
+let OWNER = ""
+let tests = 0
+const PASS =
+  "mx.cloudflare.net; dkim=pass header.d=company.test; spf=pass smtp.mailfrom=company.test; dmarc=pass header.from=company.test policy.dmarc=reject"
+const FAIL = PASS.replace("dmarc=pass", "dmarc=fail").replace(
+  "dkim=pass",
+  "dkim=fail"
+)
+let outbox: Mail[]
+let w: Workflow
+beforeEach(async () => {
+  await fresh()
+  OWNER = `anna-${++tests}@company.test`
+  outbox = catchMail()
+  setModelForTests(scripted({ read: badForm }))
+  await setting("approved_senders", JSON.stringify([OWNER]))
+  w = await newWorkflow()
+})
+interface Options {
+  to?: string
+  envelope?: string
+  from?: string
+  auth?: string[]
+  id?: string
+  file?: { name: string; mime: string; bytes: Uint8Array }
+}
+async function receive(o: Options = {}) {
+  const {
+    to = w.emailAddress!,
+    from = OWNER,
+    envelope = from,
+    auth = [PASS],
+    id = `<${crypto.randomUUID()}@company.test>`,
+  } = o
+  const file = o.file ?? { name: "form.png", mime: "image/png", bytes: png() }
+  const head: [string, string][] = [
+    ...auth.map((a): [string, string] => ["Authentication-Results", a]),
+    ["From", `Anna <${from}>`],
+    ["To", to],
+    ["Subject", "A form"],
+    ["Message-ID", id],
+    ["MIME-Version", "1.0"],
+    ["Content-Type", 'multipart/mixed; boundary="b1"'],
+  ]
+  const raw = text(
+    [
+      ...head.map(([k, v]) => `${k}: ${v}`),
+      "",
+      "--b1",
+      "Content-Type: text/plain; charset=utf-8",
+      "",
+      "Please check this.",
+      "--b1",
+      `Content-Type: ${file.mime}; name="${file.name}"`,
+      `Content-Disposition: attachment; filename="${file.name}"`,
+      "Content-Transfer-Encoding: base64",
+      "",
+      base64(file.bytes),
+      "--b1--",
+      "",
+    ].join("\r\n")
+  )
+  const headers = new Headers()
+  for (const [k, v] of head) headers.append(k, v)
+  const replies: Mail[] = []
+  const message = {
+    from: envelope,
+    to,
+    headers,
+    raw: new Response(raw).body!,
+    rawSize: raw.length,
+    canBeForwarded: true,
+    rejected: null as string | null,
+    setReject(reason: string) {
+      this.rejected = reason
+    },
+    async forward(): Promise<never> {
+      throw new Error("nothing is forwarded")
+    },
+    async reply(m: object) {
+      replies.push({ ...m, to: envelope })
+      return { messageId: "<reply@example.test>" }
+    },
+  }
+  const ctx = createExecutionContext()
+  await (worker as unknown as ExportedHandler<Env>).email!(
+    message as unknown as ForwardableEmailMessage,
+    env,
+    ctx
+  )
+  await waitOnExecutionContext(ctx)
+  outbox.push(...replies)
+}
+const runs = async () =>
+  (await (await call(`/api/workflows/${w.id}/runs`)).json()) as RunSummary[]
+
+describe("incoming email", () => {
+  it("from an approved sender starts a live run and gets the result back", async () => {
+    await receive()
+    const [run, ...more] = await runs()
+    expect(more).toEqual([])
+    expect(await finished(run.id)).toMatchObject({
+      source: "email",
+      mode: "live",
+      verdict: "problem",
+      files: [{ name: "form.png", mime: "image/png" }],
+    })
+    const { reason } = await getRun(run.id)
+    const answered = () =>
+      outbox.some(
+        (m) =>
+          recipients(m).join() === OWNER &&
+          (m.text ?? m.html ?? "").includes(reason!)
+      )
+    for (let i = 0; i < 100 && !answered(); i++) await pause(20)
+    expect(answered()).toBe(true)
+  })
+  it("compares the sender without case", async () => {
+    await receive({ from: OWNER.toUpperCase() })
+    expect(await runs()).toHaveLength(1)
+  })
+  it.each<[string, Options | (() => Options)]>([
+    ["a sender who is not approved", { from: "stranger@company.test" }],
+    ["a failed DMARC check", { auth: [FAIL] }],
+    [
+      "no DMARC result",
+      { auth: ["mx.cloudflare.net; spf=pass smtp.mailfrom=company.test"] },
+    ],
+    ["no result at all", { auth: [] }],
+    ["a second, forged result after the real one", { auth: [FAIL, PASS] }],
+    [
+      "a result written by someone else",
+      { auth: [PASS.replace("mx.cloudflare.net", "mx.evil.test")] },
+    ],
+    [
+      "an approved envelope with another From line",
+      () => ({
+        from: "thief@evil.test",
+        envelope: OWNER,
+        auth: [PASS.replaceAll("company.test", "evil.test")],
+      }),
+    ],
+  ])("is refused with %s, and nothing is sent back", async (_, options) => {
+    await receive(typeof options === "function" ? options() : options)
+    expect(await runs()).toEqual([])
+    expect(
+      outbox
+        .flatMap(recipients)
+        .filter((a) =>
+          [OWNER, "stranger@company.test", "thief@evil.test"].includes(a)
+        )
+    ).toEqual([])
+  })
+  it("is refused when no sender was approved", async () => {
+    await env.DB.prepare(
+      "DELETE FROM settings WHERE key = 'approved_senders'"
+    ).run()
+    await receive()
+    expect(await runs()).toEqual([])
+  })
+  it("counts the same Message-ID once", async () => {
+    await receive({ id: "<same@company.test>" })
+    await receive({ id: "<same@company.test>" })
+    expect(await runs()).toHaveLength(1)
+    await receive({ id: "<other@company.test>" })
+    expect(await runs()).toHaveLength(2)
+  })
+  it("starts nothing for an attachment of the wrong type", async () => {
+    await receive({
+      file: {
+        name: "form.pdf",
+        mime: "application/pdf",
+        bytes: text("only text in here"),
+      },
+    })
+    await receive({
+      file: {
+        name: "form.docx",
+        mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        bytes: text("PK...."),
+      },
+    })
+    expect(await runs()).toEqual([])
+  })
+  it("starts nothing for an unknown address", async () => {
+    const count = () =>
+      env.DB.prepare("SELECT count(*) AS n FROM runs").first<number>("n")
+    const before = await count()
+    await receive({ to: "check-0000000000@example.test" })
+    await receive({ to: "hello@example.test" })
+    expect(await count()).toBe(before)
+  })
+})

@@ -331,3 +331,11 @@ The plan is in the [handoff](HANDOFF.md) and waits for the owner's yes. Email in
 **Qwen on Cloudflare.** One tiny live test with a made-up table: with our tested wording it read the visible number and marked the covered one unreadable, twice out of twice. A shorter prompt of ours returned the word "value" instead of the number, so the tested wording stays. This shows it can work, not how accurate it is there.
 
 **Done.** The project builds and one test passes. The [contract](../app/docs/CONTRACT.md) fixes how the parts fit together. Tests come first, written by a different agent than the code. No feature exists yet.
+
+## 29 December 2026 — Tests written before the code
+
+**Done.** Two agents wrote the tests, and different agents are now writing the code: about 480 tests for the rule engine and 175 for the server. The test writers checked their tests against throwaway code, which they deleted. The rule-explanation tests have not had that check.
+
+**Writing tests first found gaps in our own contract.** Example: "more than 3 days needs a certificate". Our wording made a 2-day request without a certificate "not sure". It should pass, because the certificate is not needed. We changed the rule and its tests before any code existed.
+
+**PDF pages.** PDFium (WebAssembly) turns a page into a sharp JPEG in about 0.1 seconds in the local Workers runtime; 17 tests pass. Cloudflare's documents are unclear about the processing limit for this on the free plan. Only a deployment can settle it.
