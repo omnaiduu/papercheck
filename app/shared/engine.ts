@@ -120,13 +120,16 @@ function itemName(ctx: Context, table: string, index: number): string {
   return name || `Row ${index + 1}`
 }
 
+const isClear = (c?: Cell) => c?.status === "found" || c?.status === "missing"
+/** True unless some column surely differs: a hidden value may well be the same one. */
 function sameRow(a: Record<string, Cell>, b: Record<string, Cell>): boolean {
   const names = new Set([...Object.keys(a), ...Object.keys(b)])
   return [...names].every((n) => {
-    if (a[n]?.status !== b[n]?.status) return false
-    return a[n]?.status === "found"
-      ? a[n].value === b[n]?.value
-      : a[n]?.source === b[n]?.source
+    const x = a[n]
+    const y = b[n]
+    if (isClear(x) && isClear(y))
+      return x!.status === y!.status && x!.value === y!.value
+    return !x?.source || !y?.source || x.source === y.source
   })
 }
 
@@ -582,7 +585,7 @@ function marginNote(
   truth: boolean,
   allow?: Tolerance
 ): string {
-  const words = allow && describeTolerance(allow)
+  const words = allow && describeTolerance(allow, a.kind === "date")
   if (!words) return ""
   const strict = compare(op, a, b)
   if (strict && truth) return ""
@@ -631,12 +634,16 @@ const negate = ({ truth, facts }: Result): Result => {
 function onlyIf(condition: Result, needed: Result): Result {
   const result = either([negate(condition), needed])
   if (result.truth !== false) return result
-  const because = decided([condition], true).map((f) => f.text)
+  const reasons = decided([condition], true)
+  const because = reasons.map((f) => f.text).join(" and ")
+  // A problem that only counts because of an AI answer is an opinion too
+  const opinion = reasons.some((f) => f.opinion)
   return {
     truth: false,
     facts: decided([needed], false).map((f) => ({
       ...f,
-      text: `${f.text}. This matters because ${because.join(" and ")}`,
+      ...(opinion ? { opinion } : {}),
+      text: `${f.text}. This matters because ${because}`,
     })),
   }
 }
@@ -758,10 +765,14 @@ function evalRows(
   const result = looking ? either(results) : both(results)
   if (result.truth === null || result.truth === looking) return result
   // One line for the whole table instead of one for every row that is as it should be
-  const seen = `checked ${rows.length === 1 ? "the only row" : `all ${rows.length} rows`} in ${tableName(ctx.def, table)}`
+  const one = rows.length === 1
+  const seen = `checked ${one ? "the only row" : `all ${rows.length} rows`} in ${tableName(ctx.def, table)}`
+  const fit = one
+    ? `it ${looking ? "does not fit" : "fits"}`
+    : `${looking ? "none" : "every one"} fits`
   return single({
     truth: result.truth,
-    text: looking ? `${seen} and none fits` : seen,
+    text: `${seen} and ${fit}`,
     refs: [table],
   })
 }
@@ -772,8 +783,8 @@ function evalAsk(
 ): Result {
   const got = ctx.input.answers.find((a) => a.id === ask.id)
   const question = `“${ask.question.trim()}”`
-  if (!got) {
-    const unsent = ask.documents.find((d) => !wasSent(ctx, d))
+  const unsent = ask.documents.find((d) => !wasSent(ctx, d))
+  if (!got || unsent) {
     const text = unsent
       ? `${paperName(ctx.def, unsent)} was not sent, so AI could not answer ${question}`
       : `there is no AI answer to ${question}`

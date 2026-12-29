@@ -35,7 +35,7 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 - A document that was not sent: `present` on its fields is false and `missing` is true; every other use of its fields or tables is unknown. Findings name the paper. A part of the rule that does not depend on it still decides: "over 3 days needs a certificate" passes for 2 days without one.
 - `days`: whole days. Division by zero is unknown.
 - Tables: with no rows, or `complete: false`, `sum`, `count` and an `every` with no false row are unknown. `every` is false as soon as one row is false. `some` is true as soon as one row is true.
-- A repeated row (every read column identical to the row before it) makes the table incomplete.
+- A row that may be a repeat of the one before it (no readable column differs) makes the table incomplete.
 - `has_match`: true with a sure match. No match is false only when the other table is complete and has rows, else unknown. An unsure match is unknown.
 - `matched`: the value from the matched row. Several rows are added when numeric. A row of the other table used by two rows of this table makes both unknown, for `has_match` too. An incomplete other table makes the value unknown, because rows may be hidden. Repeated neighbouring rows are not added up. A row with no entry in the matching is unknown.
 - A row that has columns typed as quantity, unit price and amount is NOT checked automatically: only the formula decides.
@@ -49,6 +49,7 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 - "26.250" or "1,250" can be read two ways. Use the `style` found from other numbers on the same document; with no evidence, a single group of three digits after "," is grouping, after "." is `ambiguous`.
 - Dates: 2026-12-29, 29/12/2026, 29-12-2026, 29.12.2026, 29 Dec 2026, December 29, 2026. "03/04/2026" is `ambiguous`; "15/04/2026" is not. Impossible dates are `ambiguous`.
 - Booleans: yes/no, true/false, signed/unsigned, checked/unchecked, present/absent.
+- An empty line ("____"), a dash and "N/A" are `ambiguous` as text: they do not prove that something was filled in. "None" is an ordinary answer.
 - Text found but not parseable for its type is `ambiguous`, never `missing`.
 
 ## Reading

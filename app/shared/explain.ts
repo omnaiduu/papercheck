@@ -2,6 +2,7 @@
 import {
   asksNeeded,
   comparison,
+  declared,
   describeCondition,
   fieldsUsed,
   isThere,
@@ -13,6 +14,7 @@ import {
   placeOf,
   sentence,
   subject,
+  walk,
   yesNo,
 } from "./derive"
 import { evalExpr, evaluate, valueOf, type Context } from "./engine"
@@ -193,8 +195,28 @@ function setRowCount(
     }))
 }
 
+/** There are many papers that fit a rule. These are the choices that lead to different ones. */
+interface Way {
+  /** Change the right side of a comparison instead of the left. */
+  rightFirst: boolean
+  /** Make a value that must differ smaller instead of bigger. */
+  down: boolean
+  /** Change the last part of a calculation instead of the first. */
+  lastPart: boolean
+}
+interface Making extends Context {
+  way: Way
+}
+const both = [false, true]
+const WAYS: Way[] = both.flatMap((down) =>
+  both.flatMap((lastPart) =>
+    both.map((rightFirst) => ({ rightFirst, down, lastPart }))
+  )
+)
+
 /**
  * Changes the papers until every part holds, except `broken`, which must not hold.
+ * Of all ways it takes the one that looks most like real papers.
  * This is only a good guess: the verdict of an example always comes from evaluate().
  */
 function solve(
@@ -204,31 +226,74 @@ function solve(
   broken: Expr | null
 ): EvaluationInput {
   const others = parts.filter((p) => p !== broken)
-  let first: EvaluationInput | null = null
-  for (const rightFirst of [false, true]) {
+  let best = start
+  let lowest = Infinity
+  for (const way of WAYS) {
     const input = structuredClone(start)
-    const ctx: Context = { def, input, row: null }
+    const ctx: Making = { def, input, row: null, way }
     // Setting one value can undo an earlier part, so go over them a few times
     for (let round = 0; round < 4; round++) {
-      if (broken) settle(broken, false, ctx, rightFirst)
-      for (const part of others) settle(part, true, ctx, rightFirst)
+      orderDates(ctx)
+      if (broken) settle(broken, false, ctx)
+      for (const part of others) settle(part, true, ctx)
     }
-    if (broken) settle(broken, false, ctx, rightFirst)
-    if (others.every((p) => evalExpr(p, ctx).truth === true)) return input
-    first ??= input
+    if (broken) settle(broken, false, ctx)
+    const holds = (e: Expr) => evalExpr(e, ctx).truth
+    const cost =
+      oddities(ctx) +
+      (others.every((p) => holds(p) === true) ? 0 : 1_000_000) +
+      (!broken || holds(broken) === false ? 0 : 10_000)
+    if (cost < lowest) [best, lowest] = [input, cost]
+    if (cost === 0) break
   }
-  return first!
+  return best
+}
+
+/** The dates that a rule counts days between, first and last, for every row they are in. */
+function periods(ctx: Context): [Cell, Cell][] {
+  const found: [Cell, Cell][] = []
+  walk(ctx.def.formula, null, (node, table) => {
+    if (!("days" in node)) return
+    const rows = table ? ctx.input.readings.tables[table]!.rows : [null]
+    rows.forEach((_, index) => {
+      const inRow = { ...ctx, row: table ? { table, index } : null }
+      const [first, last] = node.days.map((v) => cellOf(v, inRow))
+      if (first && last) found.push([first, last])
+    })
+  })
+  return found
+}
+const daysIn = ([first, last]: [Cell, Cell]) =>
+  (dayNumber(String(last.value)) ?? 0) - (dayNumber(String(first.value)) ?? 0)
+
+/** Moves a last day that is before the first day to a few days after it. */
+function orderDates(ctx: Context) {
+  for (const period of periods(ctx))
+    if (daysIn(period) < 0)
+      Object.assign(period[1], found(shift(String(period[0].value), 4)!))
+}
+
+/** Counts what would look strange on a real paper: amounts below 0, parts of a day, a last day before the first. */
+function oddities(ctx: Context): number {
+  const { cells, tables } = ctx.input.readings
+  const odd = (cell: Cell | undefined, type: FieldType) =>
+    typeof cell?.value === "number" &&
+    (cell.value < 0 || (type === "number" && !Number.isInteger(cell.value)))
+  const values = fieldsUsed(ctx.def).flatMap((f) =>
+    f.type === "table"
+      ? tables[f.name]!.rows.flatMap((row) =>
+          f.columns.map((c) => odd(row[c.name], c.type))
+        )
+      : [odd(cells[f.name], f.type)]
+  )
+  return [...values, ...periods(ctx).map((p) => daysIn(p) < 0)].filter(Boolean)
+    .length
 }
 
 /** Changes the papers so that a condition is true or false. */
-function settle(
-  e: Expr,
-  want: boolean,
-  ctx: Context,
-  rightFirst: boolean
-): void {
+function settle(e: Expr, want: boolean, ctx: Making): void {
   if (evalExpr(e, ctx).truth === want) return
-  const go = (x: Expr, w = want, c = ctx) => settle(x, w, c, rightFirst)
+  const go = (x: Expr, w = want, c = ctx) => settle(x, w, c)
   const compare = comparison(e)
   if (compare) {
     const op = want ? compare.op : opposite(compare.op)
@@ -238,10 +303,21 @@ function settle(
     const allowed =
       abs + (typeof size === "number" ? Math.abs(size) * pct : 0) / 100
     const step = Math.floor(allowed) + 1
-    const gap = op === "lt" ? -step : op === "gt" || op === "ne" ? step : 0
-    const setLeft = () => setTo(left, shift(plain(right, ctx), gap), ctx)
-    const setRight = () => setTo(right, shift(plain(left, ctx), -gap), ctx)
-    if (rightFirst) void (setRight() || setLeft())
+    const below = op === "lt" || (op === "ne" && ctx.way.down)
+    const gap = below ? -step : op === "gt" || op === "ne" ? step : 0
+    /** At most 2.5 days is shown as 2, and at least 2.5 as 3. */
+    const whole = (v: ValueExpr, target: Plain | null, up: boolean) =>
+      typeof target !== "number" || op === "eq" || !isCount(v, ctx)
+        ? target
+        : up
+          ? Math.ceil(target)
+          : Math.floor(target)
+    const up = op === "gt" || op === "ge" || (op === "ne" && !below)
+    const setLeft = () =>
+      setTo(left, whole(left, shift(plain(right, ctx), gap), up), ctx)
+    const setRight = () =>
+      setTo(right, whole(right, shift(plain(left, ctx), -gap), !up), ctx)
+    if (ctx.way.rightFirst) void (setRight() || setLeft())
     else void (setLeft() || setRight())
   } else if ("not" in e) go(e.not, !want)
   else if ("and" in e || "or" in e) {
@@ -271,12 +347,19 @@ function settle(
     const set = input.matches.find(
       (m) => m.from === row?.table && m.to === e.has_match.table
     )
-    if (set && row) set.pairs[row.index]!.to = want ? [row.index] : []
+    const pair = row && set?.pairs[row.index]
+    if (pair) pair.to = want ? [row.index] : []
   } else if ("ask" in e) {
     const answer = ctx.input.answers.find((a) => a.id === e.ask.id)
     if (answer) answer.answer = want ? "yes" : "no"
   }
 }
+
+/** A number of things or days, not an amount of money. */
+const isCount = (v: ValueExpr, ctx: Context) =>
+  "count" in v ||
+  (("field" in v || "col" in v) &&
+    declared(ctx.def, v, ctx.row?.table ?? null)?.type === "number")
 
 function plain(v: ValueExpr, ctx: Context): Plain | null {
   const { value } = valueOf(v, ctx)
@@ -300,7 +383,9 @@ function shift(value: Plain | null, by: number): Plain | null {
   if (typeof value === "number") return value + by
   if (typeof value === "boolean") return !value
   const day = dayNumber(value)
-  return day === null ? "Something else" : dayToIso(day + by)
+  if (day === null) return "Something else"
+  // Further than any date on a paper, and at some point no date at all
+  return Math.abs(by) > 100_000 ? null : dayToIso(day + by)
 }
 
 function cellOf(ref: ValueExpr, ctx: Context): Cell | undefined {
@@ -318,11 +403,12 @@ function setThere(
   const cell = cellOf(ref, ctx)
   if (!cell) return
   const missing: Cell = { status: "missing", value: null, source: null }
-  Object.assign(cell, there ? found("Example") : missing)
+  const type = declared(ctx.def, ref, ctx.row?.table ?? null)?.type ?? "text"
+  Object.assign(cell, there ? found(USUAL[type]) : missing)
 }
 
 /** Changes the papers so that a value becomes `target`. False when it is fixed by the rule. */
-function setTo(v: ValueExpr, target: Plain | null, ctx: Context): boolean {
+function setTo(v: ValueExpr, target: Plain | null, ctx: Making): boolean {
   if (target === null) return false
   const cell = cellOf(v, ctx)
   if (cell) {
@@ -354,27 +440,36 @@ function setTo(v: ValueExpr, target: Plain | null, ctx: Context): boolean {
   if (typeof target !== "number") return false
 
   const n = (x: ValueExpr, c = ctx) => Number(plain(x, c) ?? 0)
-  /** Changes the first part that can change, so that all parts together give the target. */
+  const inTurn = <T>(xs: T[]) => (ctx.way.lastPart ? xs.toReversed() : xs)
+  /** Changes one part that can change, so that all parts together give the target. */
   const setOne = (parts: ValueExpr[], need: (rest: number[]) => number) =>
-    parts.some((part, i) =>
-      setTo(part, need(parts.filter((_, j) => j !== i).map((x) => n(x))), ctx)
+    inTurn(parts).some((part) =>
+      setTo(part, need(parts.filter((x) => x !== part).map((x) => n(x))), ctx)
     )
   const add = (a: number, b: number) => a + b
-  if ("add" in v) return setOne(v.add, (rest) => target - rest.reduce(add, 0))
+  if ("add" in v) {
+    // When the other parts are already too much, all parts share the target
+    const share = Math.floor(target / v.add.length)
+    if (target >= 0 && v.add.some((x) => target < n(v) - n(x)))
+      v.add.forEach((x) => setTo(x, share, ctx))
+    return setOne(v.add, (rest) => target - rest.reduce(add, 0))
+  }
   if ("mul" in v)
     return setOne(
       v.mul,
       (rest) => target / (rest.reduce((a, b) => a * b, 1) || 1)
     )
   if ("sub" in v)
-    return (
-      setTo(v.sub[0], target + n(v.sub[1]), ctx) ||
-      setTo(v.sub[1], n(v.sub[0]) - target, ctx)
+    return inTurn([0, 1] as const).some((i) =>
+      i === 0
+        ? setTo(v.sub[0], target + n(v.sub[1]), ctx)
+        : setTo(v.sub[1], n(v.sub[0]) - target, ctx)
     )
   if ("div" in v)
-    return (
-      setTo(v.div[0], target * n(v.div[1]), ctx) ||
-      setTo(v.div[1], n(v.div[0]) / (target || 1), ctx)
+    return inTurn([0, 1] as const).some((i) =>
+      i === 0
+        ? setTo(v.div[0], target * n(v.div[1]), ctx)
+        : setTo(v.div[1], n(v.div[0]) / (target || 1), ctx)
     )
   if ("min" in v || "max" in v)
     return ("min" in v ? v.min : v.max)
@@ -383,17 +478,19 @@ function setTo(v: ValueExpr, target: Plain | null, ctx: Context): boolean {
   if ("sum" in v) {
     const { table, col, where } = v.sum
     const inRow = { ...ctx, row: { table, index: 0 } }
-    if (where) settle(where, true, inRow, false)
+    if (where) settle(where, true, inRow)
     return setTo({ col }, target - n(v) + n({ col }, inRow), inRow)
   }
   if ("count" in v) {
     const { table, where } = v.count
     const rows = ctx.input.readings.tables[table]!.rows.length
-    if (target < 0 || target > MAX_ROWS || (!where && target < 1)) return false
+    if (!Number.isInteger(target) || target < 0 || target > MAX_ROWS)
+      return false
+    if (!where && target < 1) return false
     if (!where || target > rows) setRowCount(ctx.def, ctx.input, target)
     if (where)
       for (let index = 0; index < Math.max(rows, target); index++)
-        settle(where, index < target, { ...ctx, row: { table, index } }, false)
+        settle(where, index < target, { ...ctx, row: { table, index } })
     return true
   }
   return false

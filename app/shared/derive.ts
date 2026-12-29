@@ -102,7 +102,11 @@ function children(node: Node, row: Row): [Node, Row][] {
   }
   return []
 }
-function walk(node: Node, row: Row, see: (node: Node, row: Row) => void) {
+export function walk(
+  node: Node,
+  row: Row,
+  see: (node: Node, row: Row) => void
+) {
   see(node, row)
   for (const [child, childRow] of children(node, row))
     walk(child, childRow, see)
@@ -213,16 +217,20 @@ export const isThere = (description: string, there: boolean) =>
     : `${lower(description)} is ${there ? "there" : "missing"}`
 
 // ---------------------------------------------------------------- wording: values
-const isArithmetic = (v: ValueExpr) =>
-  ["days", "add", "sub", "mul", "div"].some((op) => op in v)
+/** Values in several words, which need a comma or brackets next to other words. */
+const isLong = (v: ValueExpr) =>
+  ["days", "add", "sub", "mul", "div", "min", "max"].some((op) => op in v) ||
+  ("sum" in v && v.sum.where !== undefined) ||
+  ("count" in v && v.count.where !== undefined)
 
 export function describeValue(def: Def, v: ValueExpr, row: Row): string {
   const say = (x: ValueExpr) => describeValue(def, x, row)
   /** "a plus 1, times 2" but "2 times (a plus 1)" */
   const part = (x: ValueExpr, i: number) => {
-    if (!isArithmetic(x)) return say(x)
+    if (!isLong(x)) return say(x)
     return i === 0 ? `${say(x)},` : `(${say(x)})`
   }
+  const inList = (x: ValueExpr) => (isLong(x) ? `(${say(x)})` : say(x))
   const where = (table: string, e?: Expr) =>
     e ? ` where ${describeCondition(def, e, table)}` : ""
 
@@ -239,8 +247,8 @@ export function describeValue(def: Def, v: ValueExpr, row: Row): string {
   if ("sub" in v) return v.sub.map(part).join(" minus ")
   if ("mul" in v) return v.mul.map(part).join(" times ")
   if ("div" in v) return v.div.map(part).join(" divided by ")
-  if ("min" in v) return `the smallest of ${list(v.min.map(say))}`
-  if ("max" in v) return `the largest of ${list(v.max.map(say))}`
+  if ("min" in v) return `the smallest of ${list(v.min.map(inList))}`
+  if ("max" in v) return `the largest of ${list(v.max.map(inList))}`
   if ("sum" in v) {
     const { table, col } = v.sum
     const column = describeValue(def, { col }, table)
@@ -285,10 +293,11 @@ const DATE_WORDS: Record<CompareOp, string> = {
   ge: "is on or after",
 }
 
-export function describeTolerance(allow: Tolerance): string {
+export function describeTolerance(allow: Tolerance, dates = false): string {
+  const unit = dates ? (allow.abs === 1 ? " day" : " days") : ""
   return list(
     [
-      ...(allow.abs ? [formatValue(allow.abs, "number")] : []),
+      ...(allow.abs ? [formatValue(allow.abs, "number") + unit] : []),
       ...(allow.pct ? [`${formatValue(allow.pct, "number")}%`] : []),
     ],
     "plus"
@@ -306,12 +315,14 @@ export function describeCondition(
     describeCondition(def, x, row, opposite)
   const value = (v: ValueExpr) => describeValue(def, v, row)
   const about = (ref: Ref) => declared(def, ref, row)?.description ?? "a value"
-  const part = (x: Expr) =>
-    ("and" in x && x.and.length > 1) ||
-    ("or" in x && x.or.length > 1) ||
-    "if" in x
-      ? `(${say(x)})`
-      : say(x)
+  /** Brackets around whatever could swallow the "and" or "or" that comes after it. */
+  const isWide = (x: Expr): boolean => {
+    if ("not" in x) return isWide(x.not)
+    if ("and" in x) return x.and.length > 1 || isWide(x.and[0]!)
+    if ("or" in x) return x.or.length > 1 || isWide(x.or[0]!)
+    return "if" in x || "every" in x || "some" in x
+  }
+  const part = (x: Expr) => (isWide(x) ? `(${say(x)})` : say(x))
 
   if ("not" in e) return say(e.not, !no)
   if ("and" in e || "or" in e || "if" in e) {
@@ -324,14 +335,22 @@ export function describeCondition(
   const compare = comparison(e)
   if (compare) {
     const { op, sides, allow } = compare
-    const used = no ? opposite(op) : op
     const kinds = sides.map((v) => kindOf(def, v, row))
-    let words = NUMBER_WORDS[used]
-    if (kinds.includes("date")) words = DATE_WORDS[used]
-    else if (used === "eq" && !kinds.includes("number"))
+    const dates = kinds.includes("date")
+    const margin = allow && describeTolerance(allow, dates)
+    // "Not at most 100, with 5 allowed" means above 105: more than 100, by more than 5
+    const beyond = margin && (no ? op !== "ne" : op === "ne")
+    const strict = op === "lt" || op === "gt"
+    let used = no ? opposite(op) : op
+    if (beyond && strict) used = op === "lt" ? "gt" : "lt"
+    let words = (dates ? DATE_WORDS : NUMBER_WORDS)[used]
+    if (used === "eq" && !dates && !kinds.includes("number"))
       words = "is the same as"
-    const margin = allow && describeTolerance(allow)
-    return `${value(sides[0])} ${words} ${value(sides[1])}${margin ? ` (a difference of up to ${margin} is allowed)` : ""}`
+    const text = `${value(sides[0])} ${words} ${value(sides[1])}`
+    if (!margin) return text
+    if (beyond)
+      return `${text}, by ${strict ? "at least" : "more than"} ${margin}`
+    return `${text} (a difference of up to ${margin} is allowed)`
   }
 
   if ("in" in e)

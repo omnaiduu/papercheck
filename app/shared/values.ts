@@ -38,7 +38,9 @@ const DOT = amount(",", "\\.")
 const COMMA = amount(".", ",")
 /** "5 lakh" is not 5. Such words are left for a person. */
 const SCALE_WORD =
-  /(?:^|[^\p{L}])(?:k|cr|bn|mn|dozen|hundred|thousand|lakhs?|lacs?|million|crores?|billion)(?:$|[^\p{L}])/iu
+  /(?<!\p{L})(?:k|cr|bn|mn|tn|mio|mrd|tsd|mil|lakhs?|lacs?|crores?|(?:dozen|hundred|thousand|million|billion|trillion)s?)(?!\p{L})/iu
+/** "$2M" is two million and "₹2L" two lakh, but "2 m" and "2 L" can be sizes. */
+const MONEY_SCALE = /^\s*(?:mm?|l)(?!\p{L})/iu
 
 /** Splits printed text into a sign and the digits with their separators. */
 function numberParts(
@@ -56,8 +58,14 @@ function numberParts(
     before = before.slice(0, -1)
     digits = `0.${digits}`
   }
-  // "R-17" is a reference, not minus 17
-  if (/\p{L}[-−–]$/u.test(before) || SCALE_WORD.test(after)) return null
+  // "R-17" is a reference and "Total - 500" a label, not a minus. "USD -50" is minus 50
+  if (/\p{L}\.?(?:[-−–]\s*|\s+[-−–]\s+)$/u.test(before)) return null
+  if (/(?<!\p{L})(?:minus|negative|less)(?!\p{L})/iu.test(before)) return null
+  if (SCALE_WORD.test(after) || SCALE_WORD.test(before.replace(/\bk\b/i, "")))
+    return null
+  // "5O" and "l00" are most likely 50 and 100, read badly
+  if (/(?<!\p{L})[oil]+$/iu.test(before) || /^[oil]+(?!\p{L})/iu.test(after))
+    return null
 
   const lead = before.replace(/[\p{Sc}\s]/gu, "")
   const tail = after.replace(/[\p{Sc}\s]/gu, "")
@@ -81,9 +89,15 @@ function readings(digits: string): { dot?: number; comma?: number } {
   }
 }
 
-function parseNumber(source: string, style?: NumberStyle): number | null {
+function parseNumber(
+  source: string,
+  type: FieldType,
+  style?: NumberStyle
+): number | null {
   const parts = numberParts(source)
   if (!parts) return null
+  if (type === "money" && MONEY_SCALE.test(source.replace(/^.*\d/s, "")))
+    return null
   const { dot, comma } = readings(parts.digits)
   let value = dot ?? comma
   if (dot !== undefined && comma !== undefined && dot !== comma) {
@@ -188,9 +202,9 @@ function parseBoolean(source: string): boolean | null {
 }
 
 // ---------------------------------------------------------------- cells
-/** The form in which two texts are compared: no case, no repeated spaces. */
+/** The form in which two texts are compared: no case, no repeated spaces, one way to write "é". */
 export const sameText = (text: string): string =>
-  text.trim().replace(/\s+/g, " ").toLowerCase()
+  text.normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase()
 
 export function parseCell(
   type: FieldType,
@@ -213,13 +227,17 @@ function parseValue(
   switch (type) {
     case "number":
     case "money":
-      return parseNumber(source, style)
+      return parseNumber(source, type, style)
     case "date":
       return parseDate(source)
     case "boolean":
       return parseBoolean(source)
     default:
-      return source.trim() || null
+      // An empty line such as "____", a dash or "N/A" is not proof that something was filled in
+      return /^[\s\-−–—_.…/]*$/.test(source) ||
+        /^\s*(n\s*[./]?\s*a\.?|not applicable)\s*$/i.test(source)
+        ? null
+        : source.trim()
   }
 }
 
