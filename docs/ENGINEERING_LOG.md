@@ -286,3 +286,14 @@ The big test is in the section above. This table is the small first run: 20 prac
 **Change.** The existing private Hugging Face dataset option lets the machine fetch the papers and upload answers without an incoming connection. We fixed a missing RTX PRO 6000 setting in that mode. The new [storage check](../eval/runner/README.md#private-file-transfer-check) tests both credentials from the controller before a rental. It writes two random markers without uploading papers. During development, a simulated write denial exposed that the check had to run inside the start command too. The runner now does that automatically in private dataset mode.
 
 **Evidence and limits.** Fifteen local tests passed, covering simulated file exchange, the GPU setting, cleanup, spending controls, and refusal to rent if the dataset is public or the machine credential cannot write results. All services were simulated. No real dataset was used, no second machine was rented and no new answers were collected. The private route needs owner approval and a temporary credential scoped to one dataset. Live connectivity from the GPU remains unverified.
+
+
+## 29 December 2026 — A second method for the hidden-number test
+
+**Why.** We looked for outside evidence before trying the test again. [A study of seven systems on scene text and receipts](https://link.springer.com/article/10.1007/s10032-026-00620-7) found that a smaller, older Qwen (Qwen3-VL-8B) read best on its test but was also flagged most often for text that was not visible, mostly amounts and totals. Rewording the prompt barely changed that. [A study of unreadable scene text](https://aclanthology.org/2026.uncertainlp-main.16.pdf) cut made-up text from 45.9% to 1.7% with a separate "can this be read?" step, and wrongly refused 3.8% of readable images. That step was a trained classifier on Korean banners. Neither study used our model or our kind of page.
+
+**What changed.** The [45 original requests](../eval/visibility/README.md) are unchanged. We added 45 more that ask only whether the needed numbers can be read. The scorer compares three ways to stop a page: the reader's own flags, the separate question, and both together. The new prompt was fixed before any model run. A method that stops every page scores zero usefulness.
+
+**Checked.** Ten offline tests passed. All 45 rebuilt images match the saved hashes. The runner accepted all 90 requests in its free planning mode.
+
+**Not known.** No model has answered any of the 90 requests. The earlier connection failure is still being investigated.

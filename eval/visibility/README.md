@@ -31,3 +31,13 @@ python3 -m unittest discover -s eval/visibility -v
 For images, follow [the dataset build instructions](../data_proof/README.md) in a clean checkout. With Pillow 13.0.0 and pypdfium2 installed, run `python3 eval/visibility/prepare.py eval/data_wrong/test /tmp/visibility-images`. This applies the original resizing and checks the images against the saved input hashes. Use the output directory as the image root for [the runner](../runner/README.md). Use `eval/visibility/manifest.jsonl` as the single manifest. Use the same Qwen3.8-27B FP8 model as the original evaluation with thinking off. Obtain a separate spending approval before starting a machine.
 
 Score the runner's saved JSONL answers with `python3 eval/visibility/score.py PATH_TO_RESULTS.jsonl`. A missing answer counts as invalid. Keep the raw answers and computed report together. Do not compare this single-page result directly with the previous verdict-only score on whole sets.
+
+## Second method: ask whether the page can be read
+
+`build_check.py` writes `manifest_both.jsonl`: the 45 requests above, unchanged, plus 45 that ask only whether every needed number is legible. The prompt was fixed before any model run. Use this file as the runner's manifest to test both methods in one session, then score with:
+
+```sh
+python3 eval/visibility/score_both.py PATH_TO_RESULTS.jsonl
+```
+
+It reports, for the reader's flags, the separate question and both together, which damaged pages were let through and how many readable pages were still usable. The goals above apply to each method: zero damaged pages let through, and at least 23 of 25 readable pages with every number right.
