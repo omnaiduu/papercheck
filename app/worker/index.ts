@@ -2,6 +2,7 @@ import { Hono, type Context } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { nanoid } from "nanoid"
 import { z } from "zod"
+import { dayIn, isZone } from "../shared/day"
 import { applyCorrections } from "../shared/engine"
 import type {
   Action,
@@ -96,6 +97,8 @@ import {
 import { runnerOf } from "./run"
 import {
   approvedSenders,
+  browserZone,
+  ownZone,
   pagesLeft,
   saveSetting,
   webhookSecret,
@@ -324,7 +327,8 @@ app.post("/api/chat", JSON_LIMIT, async (c) => {
     (w) => w.id !== workflowId
   )
   const model = modelOf(c.env, by)
-  const reply = await chat(model, messages, current, others)
+  const today = dayIn(browserZone(c) ?? (await ownZone(c.env)), now())
+  const reply = await chat(model, messages, current, others, today)
   return c.json(guest ? withoutSending(reply) : reply)
 })
 /** A guest workflow cannot send emails or call webhooks, so its draft does not promise it. */
@@ -367,6 +371,7 @@ app.post("/api/workflows/:id/runs", async (c) => {
     source: "website",
     by,
     dedupeKey,
+    timeZone: browserZone(c),
   })
   return c.json((await summaries(c.env, c.get("viewer"), [id]))[0], 202)
 })
@@ -505,7 +510,11 @@ async function runTests(
 ) {
   const found = await getWorkflow(c.env, workflowId)
   const by = await writer(c)
-  return startAll(c, await createTestRuns(c.env, found, tests, asRound, by))
+  const zone = browserZone(c)
+  return startAll(
+    c,
+    await createTestRuns(c.env, found, tests, asRound, by, zone)
+  )
 }
 
 // ---------------------------------------------------------------- deliveries and settings
@@ -539,18 +548,26 @@ const settings = async (env: Env) => ({
   approvedSenders: await approvedSenders(env),
   webhookSecret: await webhookSecret(env),
   emailDomain: env.EMAIL_DOMAIN,
+  timeZone: await ownZone(env),
 })
 app.get("/api/settings", ownerOnly, async (c) => c.json(await settings(c.env)))
 app.put("/api/settings", ownerOnly, JSON_LIMIT, async (c) => {
-  const { approvedSenders: list } = await body(
+  const { approvedSenders: list, timeZone } = await body(
     c,
-    z.object({ approvedSenders: z.array(z.string()).max(100) })
+    z.object({
+      approvedSenders: z.array(z.string()).max(100).optional(),
+      timeZone: z.string().optional(),
+    })
   )
-  const senders = [...new Set(list.map((s) => s.trim().toLowerCase()))]
-  const bad = senders.find((s) => !z.email().safeParse(s).success)
+  const senders = list && [...new Set(list.map((s) => s.trim().toLowerCase()))]
+  const bad = senders?.find((s) => !z.email().safeParse(s).success)
   if (bad !== undefined)
     throw invalid(`"${bad.slice(0, 100)}" is not an email address.`)
-  await saveSetting(c.env, "approved_senders", JSON.stringify(senders))
+  if (timeZone !== undefined && !isZone(timeZone))
+    throw invalid("This is not a time zone. Write a name such as Asia/Kolkata.")
+  if (senders)
+    await saveSetting(c.env, "approved_senders", JSON.stringify(senders))
+  if (timeZone) await saveSetting(c.env, "time_zone", timeZone)
   return c.json(await settings(c.env))
 })
 

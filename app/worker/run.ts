@@ -21,6 +21,7 @@ import {
   HAS_ENDED,
   hasEnded,
   now,
+  todayOf,
   type DeliveryRow,
   type RunFileRow,
   type RunResult,
@@ -119,6 +120,7 @@ type Ask = {
   workflowId: string
   source: RunSource
   by?: Counted | null
+  timeZone?: string | null
 }
 type Saved<T> = {
   tries: number
@@ -188,7 +190,7 @@ export class RunRunner extends DurableObject<Env> {
     })
   }
   async #take(
-    { id, workflowId, source, by }: Ask,
+    { id, workflowId, source, by, timeZone }: Ask,
     open: (
       workflow: StoredWorkflow
     ) => Promise<Partial<NewRun> & { papers: Paper[] }>
@@ -202,6 +204,7 @@ export class RunRunner extends DurableObject<Env> {
         mode: "live",
         source,
         by,
+        timeZone,
         ...rest,
       })
       // Also when it is the first run of this key again: that one may have been cut off before its start
@@ -367,7 +370,7 @@ export class RunRunner extends DurableObject<Env> {
       : []
 
     const evaluation = await this.#step(run, "decide", async () => {
-      const today = run.created_at.slice(0, 10)
+      const today = todayOf(run)
       const result = evaluate(def, { readings, matches, answers, today })
       return [withStrangers(result, readings, files, def), null]
     })

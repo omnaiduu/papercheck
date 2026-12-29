@@ -258,7 +258,13 @@ export interface RunRow extends SummaryRow {
   started_by: string | null
   /** JSON list of the workflows that ran before this one in the chain. */
   chain: string
+  /** The day that the rule took for "today", and where that was. */
+  today: string | null
+  time_zone: string | null
 }
+/** Older runs did not store it: they used the UTC day. */
+export const todayOf = (r: Pick<RunRow, "today" | "created_at">) =>
+  r.today ?? r.created_at.slice(0, 10)
 const MAKER =
   "(SELECT guest FROM workflows WHERE id = r.workflow_id) AS workflow_guest"
 const SUMMARY = `SELECT r.id, r.workflow_id, r.guest, ${MAKER}, json_extract(v.definition, '$.name') AS workflow_name,
@@ -454,6 +460,7 @@ export async function runDetail(
   const detail = {
     ...plainSummary(viewer, run),
     definition,
+    today: todayOf(run),
     files: files.map(({ pages, ...f }) => ({
       ...f,
       pages: Array.from({ length: pages ?? 0 }, (_, i) => ({

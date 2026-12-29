@@ -1,6 +1,7 @@
 /** Makes runs from papers. Starting the work is up to the caller: `RunRunner.start`. */
 import { nanoid } from "nanoid"
 import { z } from "zod"
+import { dayIn } from "../shared/day"
 import type {
   RunMode,
   RunSource,
@@ -29,7 +30,7 @@ import {
   type StoredPaper,
 } from "./papers"
 import { SAMPLES } from "./samples"
-import { releasePages, reservePages } from "./settings"
+import { ownZone, releasePages, reservePages } from "./settings"
 
 /** The delivery that answers the person who sent an email. Not an action id: those come from the workflow. */
 export const REPLY = "@reply"
@@ -47,6 +48,8 @@ export interface NewRun {
   dedupeKey?: string | null
   /** The guest who sends the papers. */
   by?: Counted | null
+  /** Where the visitor's browser is. Without it the time zone of the owner counts. */
+  timeZone?: string | null
   /** The approved sender who gets the result by email. */
   replyTo?: string
   /** The run whose action started this one, and the workflows before it in the chain. */
@@ -87,8 +90,10 @@ export async function createRun(
   if ((mode === "live" || stranger) && workflow.status !== "live")
     throw notLive()
   const checked = early ?? (await checkPapers(def, papers))
+  const timeZone = run.timeZone ?? (await ownZone(env))
   if (samples) {
-    const known = await sameReading(env, run, checked, samples)
+    const today = dayIn(timeZone, now())
+    const known = await sameReading(env, run, checked, samples, today)
     if (known) return known
     // Other visitors see this run, so it gets the names we know
     checked.forEach((p, i) => (p.name = SAMPLES.get(samples[i])!))
@@ -110,6 +115,7 @@ export async function createRun(
           papers: stored,
           pages: stored.length,
           at: now(),
+          timeZone,
         },
       ])
     )
@@ -132,11 +138,12 @@ const sameReading = (
   env: Env,
   { workflow, expected }: Omit<NewRun, "mode">,
   papers: Paper[],
-  hashes: string[]
+  hashes: string[],
+  today: string
 ) =>
   env.DB.prepare(
     `SELECT id FROM runs r WHERE workflow_id = ?1 AND version = ?2 AND mode = 'test' AND status = 'done' AND review IS NULL AND guest IS NULL
-       AND expected IS ?3 AND created_at >= ?4 AND ?5 = (SELECT json_group_array(json_array(sha256, document)) FROM
+       AND expected IS ?3 AND created_at >= ?4 AND today = ?6 AND ?5 = (SELECT json_group_array(json_array(sha256, document)) FROM
          (SELECT f.sha256, rf.document FROM run_files rf JOIN files f ON f.id = rf.file_id WHERE rf.run_id = r.id ORDER BY rf.position))
      ORDER BY created_at DESC LIMIT 1`
   )
@@ -145,7 +152,8 @@ const sameReading = (
       workflow.version,
       expected ?? null,
       now().slice(0, 10),
-      JSON.stringify(papers.map((p, i) => [hashes[i], p.document]))
+      JSON.stringify(papers.map((p, i) => [hashes[i], p.document])),
+      today
     )
     .first<string>("id")
 
@@ -178,6 +186,7 @@ export async function followUp(
   const files = await filesOfRun(env, before.id)
   const pages = files.reduce((n, f) => n + (f.pages ?? 1), 0)
   const by = before.counted ? (JSON.parse(before.counted) as Counted) : null
+  const timeZone = before.time_zone ?? (await ownZone(env))
   await reservePages(env, pages, by)
   const id = nanoid()
   try {
@@ -198,6 +207,7 @@ export async function followUp(
           pages,
           at: now(),
           by,
+          timeZone,
           guest: before.guest,
           startedBy: before.id,
           chain,
@@ -233,7 +243,8 @@ export async function createTestRuns(
   workflow: StoredWorkflow,
   tests: TestRow[],
   asRound: boolean,
-  by: Counted | null
+  by: Counted | null,
+  zone: string | null
 ): Promise<string[]> {
   const files = tests.map(testFiles)
   const ids = JSON.stringify(files.flat().map((f) => f.id))
@@ -248,6 +259,7 @@ export async function createTestRuns(
   )
   const total = pages.reduce((a, b) => a + b, 0)
   if (!total) return []
+  const timeZone = zone ?? (await ownZone(env))
   await reservePages(env, total, by)
 
   const kinds = new Set(workflow.definition.documents.map((d) => d.key))
@@ -262,6 +274,7 @@ export async function createTestRuns(
     testCaseId: test.id,
     testRound,
     by,
+    timeZone,
     guest: by?.guest ?? null,
     // The rule may have lost a kind of paper since the test was saved
     papers: files[i].map((f) => ({
@@ -289,6 +302,7 @@ type ReadyRun = NewRun & {
   papers: StoredPaper[]
   pages: number
   at: string
+  timeZone: string
 }
 /** The same few statements for one run and for many: the free plan allows 50 queries in one request. */
 function insertRuns(env: Env, runs: ReadyRun[]): D1PreparedStatement[] {
@@ -296,16 +310,21 @@ function insertRuns(env: Env, runs: ReadyRun[]): D1PreparedStatement[] {
     ...run,
     chain: JSON.stringify(chain),
     counted: by ? JSON.stringify(by) : null,
+    // The day is fixed here, so a run that goes on after midnight or is tried again keeps it
+    today: dayIn(run.timeZone, run.at),
+    // A public run of sample papers stays, so it does not keep where the visitor was
+    timeZone: by && !run.guest ? null : run.timeZone,
     workflowId: workflow.id,
     version: workflow.version,
     reply: nanoid(),
   }))
   return [
     `INSERT INTO runs (id, workflow_id, version, mode, source, expected, test_case_id, test_round, dedupe_key, pages, started_by, chain,
-       guest, counted, created_at)
+       guest, counted, created_at, today, time_zone)
      SELECT value ->> 'id', value ->> 'workflowId', value ->> 'version', value ->> 'mode', value ->> 'source',
        value ->> 'expected', value ->> 'testCaseId', value ->> 'testRound', value ->> 'key', value ->> 'pages', value ->> 'startedBy',
-       value ->> 'chain', value ->> 'guest', value ->> 'counted', value ->> 'at' FROM json_each(?)`,
+       value ->> 'chain', value ->> 'guest', value ->> 'counted', value ->> 'at',
+       value ->> 'today', value ->> 'timeZone' FROM json_each(?)`,
     `INSERT INTO run_files (run_id, file_id, position, document)
      SELECT r.value ->> 'id', p.value ->> 'id', p.key, p.value ->> 'document'
      FROM json_each(?) r, json_each(r.value, '$.papers') p`,

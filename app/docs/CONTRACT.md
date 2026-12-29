@@ -8,13 +8,14 @@ The design is the owner's: a person's sentence becomes a **formula** of small op
 | File | Exports |
 |---|---|
 | `shared/values.ts` | `parseCell(type, status, source, style?) => Cell`, `numberStyle(sources: string[]) => "dot"\|"comma"\|"mixed"\|null`, `unitOf(source) => Unit \| null`, `sharedUnit(a, b) => Unit \| null`, `formatValue(v, type)` |
+| `shared/day.ts` | `dayIn(zone, at) => "YYYY-MM-DD"`, `isZone(name)`, `usesToday(def)` |
 | `shared/engine.ts` | `evaluate(def, input: EvaluationInput) => Evaluation`, `applyCorrections(readings, corrections: Record<string, string>, def) => Readings` |
 | `shared/validate.ts` | `validateDefinition(unknown) => { ok: true, definition } \| { ok: false, errors: string[] }` |
 | `shared/derive.ts` | `fieldsUsed(def) => Field[]` (only the fields, columns and item columns the formula needs), `matchesNeeded(def) => {from,to}[]`, `asksNeeded(def)` |
 | `shared/explain.ts` | `explain(def) => string[]` (plain sentences), `examples(def) => WorkedExample[]` (2 to 5, verdicts computed by `evaluate`; each `if` gets one where its condition holds and its consequence fails, as far as 5 allow) |
 | `worker/model.ts` | `interface Model { complete(r: { prompt; images: {mime, bytes}[]; schema; maxTokens; tag }): Promise<{ text; finish: string }> }`, `modelFor(env): Model` |
 | `worker/reader.ts` | `sortDocuments`, `readPage`, `mergePages`, `matchRows`, `answerAsk` |
-| `worker/chat.ts` | `chat(model, messages, current?, workflows?: { id, name }[]) => ChatReply` |
+| `worker/chat.ts` | `chat(model, messages, current?, workflows?: { id, name }[], today?) => ChatReply` |
 | `worker/pdf.ts` | `pdfToImages(bytes) => Promise<{ mime, bytes }[]>` |
 | `worker/run.ts` | Durable Object `RunRunner`: `start(runId)`, runs the steps, survives restarts through alarms |
 | `worker/actions.ts` | `deliver(...)`, webhook signing, address checks, starting the next workflow |
@@ -114,7 +115,7 @@ Visitors are never told numbers. Over any limit they get 429 `daily_limit`, or a
 - On a public workflow visitors see only runs and tests whose files are all sample papers (SHA-256 in `seed/samples.json`), and their own runs. Every other run, its files and its text stay hidden, also in counts, analytics and top reasons.
 - Addresses that results go to are replaced by "(hidden)" wherever they appear. So are the ids of workflows that an action starts, and their names in the rule sentence. This also holds for workflows of other guests.
 - `startedBy` and `started` of a run hold only runs that the visitor may see. The source of a run stays "workflow".
-- A visitor starts at most 5 runs a minute for each address (429 `too_many_tries`). A finished test of the same day, version, sample papers and `expected` may be given again; then no pages are counted.
+- A visitor starts at most 5 runs a minute for each address (429 `too_many_tries`). A finished test of the same day (also the same "today"), version, sample papers and `expected` may be given again; then no pages are counted.
 
 | Route | Who | Answer |
 |---|---|---|
@@ -140,7 +141,7 @@ Visitors are never told numbers. Over any limit they get 429 `daily_limit`, or a
 | `POST /api/tests/:id/run`, `POST /api/workflows/:id/tests/run` | maker, owner | `RunSummary` / `RunSummary[]` |
 | `GET /api/workflows/:id/analytics?days=30` | any | `Analytics` |
 | `POST /api/deliveries/:id/retry` | sender, owner | `Delivery` |
-| `GET /api/settings`, `PUT /api/settings` `{ approvedSenders: string[] }` | owner | `{ approvedSenders, webhookSecret, emailDomain }`; the secret is created on first use |
+| `GET /api/settings`, `PUT /api/settings` `{ approvedSenders?: string[], timeZone?: string }` | owner | `{ approvedSenders, webhookSecret, emailDomain, timeZone }`; what is left out of a `PUT` stays as it was; the secret is created on first use |
 | `GET /api/emails` | any | `EmailLog`. Owner: the last 50 emails of approved senders, and counts of refused strangers. Guest: the last 10 to their own addresses |
 | `POST /workflows/:id/run` multipart or JSON `{ files: [{ name, mime, base64, document? }] }`, `Authorization: Bearer <key>`, optional `Idempotency-Key` | key | waits up to 90 s: 200 `{ runId, status, verdict, reason, findings, readings }`, else 202 `{ runId, status, url }`. Only live workflows (409 otherwise) |
 
@@ -150,6 +151,14 @@ Limits: 10 files, 10 MB each, 40 MB in one form, 20 pages a run, PDF/JPG/PNG/Web
 
 Steps in order: prepare, sort (only when a file has no document; papers sent straight to a workflow with one kind get that kind), read, match, ask, decide, act. Each is saved in `run_steps`. A crashed run continues from the last finished step. Three failed tries of a step make the run `failed` with a plain message, never a pass. `needs_review` is set for not_sure and failed live runs until a person reviews.
 Test runs never send anything: deliveries are saved as `skipped_test`.
+**Today** in a rule is a calendar day in one time zone, worked out once when the run is made and stored with it (`runs.today`, `runs.time_zone`). Going on after midnight, a restart or a new setting never changes it. Summer time counts.
+
+- The owner has one setting, an IANA name such as "Asia/Kolkata" (settings row `time_zone`, "UTC" until it is set). It decides for everything the owner sends, for every email and for every API call, also those of guests.
+- What a visitor sends on the website, tests too, takes the time zone of their browser: the website sends it in the header `X-Time-Zone`. When it is missing or not a known name, the setting of the owner counts. The owner's own header is ignored.
+- A run started by another run uses the time zone of that one.
+- `RunDetail.today` shows the day. The time zone is never shown, and a public run of sample papers does not store it. Runs from before this have neither: they used the UTC day of `created_at`.
+- The rule chat is told the same day. Daily limits and the days of analytics stay UTC days.
+
 The same dedupe key (Idempotency-Key, or the email Message-ID) returns the first run of the same workflow, also when both requests arrive at the same moment. The website sends an Idempotency-Key for each click. Keys of the owner, of each guest and of API callers never meet. Visitors who send only sample papers share theirs.
 
 Each press of "Run all" is one round (`runs.test_round`); a test run by itself is none. `Analytics.testRounds` counts the last 12 rounds that have ended. The website draws a chart from 3 rounds on, and plain numbers below that.

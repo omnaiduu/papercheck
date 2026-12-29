@@ -89,11 +89,13 @@ export async function chat(
   messages: ChatMessage[],
   current?: WorkflowDefinition,
   /** Other workflows of the owner, which an action may start. */
-  workflows: Named[] = []
+  workflows: Named[] = [],
+  /** YYYY-MM-DD where the person is. */
+  today = new Date().toISOString().slice(0, 10)
 ): Promise<ChatReply> {
   const prompt = [
     CHAT,
-    `Today is ${new Date().toISOString().slice(0, 10)}.`,
+    `Today is ${today}.`,
     `WORKFLOWS THAT EXIST, as JSON:\n${JSON.stringify(workflows.slice(0, MAX_NAMED).map(({ id, name }) => ({ id, name })))}`,
     current &&
       `The person is changing this workflow. Keep everything they did not ask to change and give the whole definition:\n${JSON.stringify(current)}`,

@@ -248,6 +248,8 @@ export interface RunLink {
 }
 export interface RunDetail extends RunSummary {
   definition: WorkflowDefinition
+  /** YYYY-MM-DD: the day that the rule took for "today". */
+  today: string
   files: RunFile[]
   steps: RunStep[]
   readings: Readings | null
