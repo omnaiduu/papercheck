@@ -477,3 +477,11 @@ The owner asked for every test, failure and conclusion to be written down for th
 - We looked at all 16 clear receipts that got no answer. Nothing that mattered was hidden on any of them. Eight doubts came from the dataset's blur above the items and six from a cover drawn elsewhere, twice even below the total. The last two are one receipt whose item name is printed on two lines and was read as two items. It was not a missed price, as first thought.
 - The old reader's caution was partly luck. With the total covered it also took a number from another line, on 5 of 20 pages, and four of those were stopped only by the blurred shop name.
 - The page question went into the app 27 minutes after a test had shown that such a question caught nothing extra. We had not used our own result.
+
+## 29 December 2026 — The update is online
+
+With the owner's yes, migration 0006 was applied and the app deployed at about 11:30 UTC. This replaces "none of this is online yet" above. It includes the new receipts reader, although three of its five marks were missed.
+
+**Checked live, as a visitor, with real Qwen.** Typed a leave rule, answered one question from the chat, saved it and uploaded the sample leave form: "problem", 2 days asked and 1 left, in 4.3 seconds. A second browser could not open the result. The owner's time zone is set, so "today" in a rule is their day.
+
+**Not checked live:** a visitor's email, and the deletion after 24 hours.

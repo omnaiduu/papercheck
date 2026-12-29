@@ -4,7 +4,7 @@ A checker for everyday papers. You describe a rule in plain English, send the pa
 
 First example: compare an order, a delivery note and a bill, and catch a bill that charges for more than was delivered.
 
-**Status:** the model has been tested on its own, and a first version of the [app](app/README.md) is [online](https://papercheck.cloudcreatr2879.workers.dev) with the real model. All seven sample tests gave the right answer there, but on papers used before, so the app's accuracy is not proven yet. Real email works for the owner. The newest changes in this repository are not online yet.
+**Status:** the model has been tested on its own, and a first version of the [app](app/README.md) is [online](https://papercheck.cloudcreatr2879.workers.dev) with the real model. All seven sample tests gave the right answer there, but on papers used before, so the app's accuracy is not proven yet. Real email works for the owner.
 
 In the model's own test, on 100 order sets, no bad bill was passed as fine. Reading, tricks and wrong papers missed their pass marks.
 

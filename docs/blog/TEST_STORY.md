@@ -110,6 +110,8 @@ One group of agents wrote the tests first and another wrote the code. Then agent
 
 Seven sample tests with the real model on Cloudflare: 7 right, and 107 of 107 requested values right. **This is not an accuracy result.** They were nine clean, invented pages that we had used before. Six rules typed into the rule chat were handled sensibly: four formulas, one question back, one refusal. Later, a visitor's sentence became the right rule on the live site.
 
+After the big update of the same day we walked the whole path as a visitor: typed a leave rule, answered one question from the chat, saved, and uploaded the sample leave form. The answer was "problem", 2 days asked and 1 left, in 4.3 seconds. A second browser could not open that result. This is again a paper we knew.
+
 ## 7. Real emails (29 December)
 
 The owner sent the same leave form photo three times.
@@ -250,7 +252,7 @@ It passed 1 and 1 where the new one passed 3 and 3. That is too few to prove a d
 - **Rows.** On 8 of the 40 covered-row pages the old reader's note names only the blurred head or foot and not the covered row (our reading of its notes). Without the dataset's blur, those might have passed.
 - **The new reader had luck too.** Three of its six wrongly read totals were stopped only by a needless doubt about the list.
 
-**Conclusion.** The new reader answers far more and still gives no wrong answer on clear receipts. It does not always notice a covered row. The suggestion is to use it and say so. When this was written, it was not online and waited for the owner's yes.
+**Conclusion.** The new reader answers far more and still gives no wrong answer on clear receipts. It does not always notice a covered row. The owner agreed to put it online, and the weakness is to be stated openly.
 
 **Unknown.** Whether the new reader misses more covered rows than the old one. Real fingers and folds; ours are drawn. The copy of the model that the live site uses. These receipts are now seen, so the next change needs others.
 

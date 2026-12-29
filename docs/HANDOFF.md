@@ -5,11 +5,10 @@ For the next person or agent. Last updated 29 December 2026.
 ## Where things stand
 
 - **Goal:** an app that checks papers against rules written in plain English. First example: an order, a delivery note and a bill.
-- **Online:** an earlier state of version 1 of the app in [`app/`](../app/README.md), at https://papercheck.cloudcreatr2879.workers.dev, with four sample workflows and real Qwen on Cloudflare. Visitors use it without a login, and what they make is deleted after 24 hours.
-- **Done since, in the code only:** the last five review bugs, tRPC, Drizzle, one Zod description of a workflow, clearer screens, tools for coding agents (`npm run check`, the GitHub check, [`AGENTS.md`](../AGENTS.md)), and a doubt for each value and list instead of the whole page. 1,369 automated tests pass.
-- **Not online:** all of the above waits for the owner's yes to deploy.
+- **Online**, last updated on 29 December at about 11:30 UTC: the app in [`app/`](../app/README.md), at https://papercheck.cloudcreatr2879.workers.dev, with four sample workflows and real Qwen on Cloudflare. Visitors use it without a login, and what they make is deleted after 24 hours.
+- **In that update:** the last five review bugs, tRPC, Drizzle, one Zod description of a workflow, clearer screens, tools for coding agents (`npm run check`, the GitHub check, [`AGENTS.md`](../AGENTS.md)), and a doubt for each value and list instead of the whole page. 1,369 automated tests pass.
 - **Real email works** for the owner, tried with one real photo.
-- **Not proven:** accuracy on new papers and real photos. The new receipts reader missed three of five marks. Online, a visitor's rule chat was tried with real Qwen; saving that rule, uploading to it and a visitor's email were not.
+- **Not proven:** accuracy on new papers and real photos. The new receipts reader missed three of five marks. Online, one visitor's path was tried with real Qwen, from typed rule to result; a visitor's email and the timed deletion were not.
 - **Known gap:** when part of a table is hidden and held a second claim on a row, an "at least one row" rule can still be sure.
 
 ## Email
@@ -74,11 +73,9 @@ The app was built around these. Automated tests cover the code with saved answer
 
 ## Steps left
 
-1. Get the owner's yes to deploy. Claude suggests putting the receipts change online too.
-2. Apply migration 0006, then deploy.
-3. Set the owner's time zone on the Settings page. Then the live check as a visitor: save a rule, upload a paper, send one by email.
-4. Blog draft for the owner to read. All tests, failures and causes are in [`blog/TEST_STORY.md`](blog/TEST_STORY.md); how to write it is in [`blog/HOW_TO_WRITE_IT.md`](blog/HOW_TO_WRITE_IT.md). Nothing is published without the owner's yes.
-5. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
+1. Send a paper by email as a visitor, on the live site.
+2. Blog draft for the owner to read. All tests, failures and causes are in [`blog/TEST_STORY.md`](blog/TEST_STORY.md); how to write it is in [`blog/HOW_TO_WRITE_IT.md`](blog/HOW_TO_WRITE_IT.md). Nothing is published without the owner's yes.
+3. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
 
 Decided by the owner, not done: tracing without paper contents ([report](reviews/2026-12-29-type-safety.md)).
 
