@@ -191,7 +191,7 @@ export const LoadError = ({
   retry,
   isPage,
 }: {
-  error: Error
+  error: Pick<Error, "message">
   retry: () => void
   isPage?: boolean
 }) => (
@@ -211,7 +211,7 @@ export const ErrorState = (props: Parameters<typeof LoadError>[0]) => (
   </Page>
 )
 export function NotFoundState() {
-  const { owner, signIn } = useOwner()
+  const { owner } = useOwner()
   return (
     <Page>
       <title>Not found · Papercheck</title>
@@ -229,11 +229,6 @@ export function NotFoundState() {
         <Button variant="outline" asChild>
           <Link to="/">All workflows</Link>
         </Button>
-        {!owner && (
-          <Button variant="ghost" onClick={signIn}>
-            Owner sign in
-          </Button>
-        )}
       </Nothing>
     </Page>
   )
@@ -243,8 +238,8 @@ export function OwnerOnly() {
   return (
     <Nothing
       icon={LockIcon}
-      title="Only the owner sees this"
-      text="It holds email addresses, live papers or a secret."
+      title="This part is only for the owner"
+      text="It holds private settings."
     >
       <Button variant="outline" onClick={signIn}>
         Owner sign in

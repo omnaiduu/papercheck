@@ -8,9 +8,9 @@ import { Textarea } from "@/components/ui/textarea"
 import { cn } from "@/lib/utils"
 
 const ideas = [
-  "A leave form passes when the days asked for match the dates and both the employee and the manager have signed.",
+  "A rental agreement passes when the deposit is no more than two months' rent and both sides have signed.",
+  "A permission slip passes when a parent signed it and wrote a phone number.",
   "Everything on our purchase order must be on the delivery note, in the same quantity.",
-  "A rental agreement passes when the deposit is no more than two months' rent and the tenant has signed.",
 ]
 
 export function Chat({
@@ -61,7 +61,7 @@ export function Chat({
             </h1>
             <p className="mt-2 text-sm/6 text-muted-foreground">
               {editing
-                ? "Say it in plain English. The rule on file stays in use until you approve the new one."
+                ? "Say it in plain English. The old rule stays in use until you save the new one."
                 : "Write it the way you would explain it to a new colleague. If something is unclear, you will be asked."}
             </p>
             {!editing && (

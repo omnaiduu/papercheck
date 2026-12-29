@@ -32,7 +32,7 @@ export const Route = createFileRoute("/workflows/$id/runs")({
     void context.queryClient
       .infiniteQuery(runsQuery(params.id, filters(deps)))
       .catch(noop),
-  head: ({ matches }) => tabTitle("Runs", matches),
+  head: ({ matches }) => tabTitle("Results", matches),
   component: Runs,
 })
 const filters = (s: {
@@ -71,7 +71,7 @@ function Runs() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent position="popper">
-            <SelectItem value="all">Every answer</SelectItem>
+            <SelectItem value="all">All answers</SelectItem>
             {verdictList.map((v) => (
               <SelectItem key={v} value={v}>
                 {verdicts[v].label}
@@ -82,16 +82,18 @@ function Runs() {
             )}
           </SelectContent>
         </Select>
-        <Select value={search.mode ?? "all"} onValueChange={pick("mode")}>
-          <SelectTrigger aria-label="Kind of run" className="w-40">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent position="popper">
-            <SelectItem value="all">Live and test</SelectItem>
-            <SelectItem value="live">Live only</SelectItem>
-            <SelectItem value="test">Test only</SelectItem>
-          </SelectContent>
-        </Select>
+        {owner && (
+          <Select value={search.mode ?? "all"} onValueChange={pick("mode")}>
+            <SelectTrigger aria-label="Real or test" className="w-40">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              <SelectItem value="all">Real and test</SelectItem>
+              <SelectItem value="live">Real only</SelectItem>
+              <SelectItem value="test">Test only</SelectItem>
+            </SelectContent>
+          </Select>
+        )}
         {owner && workflow.madeBy === "owner" && (
           <Select value={search.from ?? "all"} onValueChange={pick("from")}>
             <SelectTrigger aria-label="Who sent them" className="w-44">
@@ -111,11 +113,11 @@ function Runs() {
       ) : runs.length === 0 ? (
         <Nothing
           icon={filtered ? ListFilterIcon : FileUpIcon}
-          title={filtered ? "No runs match" : "No runs yet"}
+          title={filtered ? "No results match" : "No results yet"}
           text={
             filtered
               ? "Try a wider choice."
-              : "Every set of papers you send appears here with its answer."
+              : "Every set of papers you send shows up here with its answer."
           }
         >
           {filtered ? (
@@ -123,12 +125,12 @@ function Runs() {
               variant="outline"
               onClick={() => void navigate({ search: {} })}
             >
-              Show all runs
+              Show all results
             </Button>
           ) : (
             <Button variant="outline" asChild>
               <Link to="/workflows/$id/check" params={{ id }}>
-                Check papers
+                Send papers
               </Link>
             </Button>
           )}
@@ -143,7 +145,7 @@ function Runs() {
               disabled={query.isFetchingNextPage}
               onClick={() => void query.fetchNextPage()}
             >
-              {query.isFetchingNextPage && <Spinner />}Show older runs
+              {query.isFetchingNextPage && <Spinner />}Show older results
             </Button>
           )}
         </>

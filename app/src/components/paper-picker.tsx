@@ -14,6 +14,7 @@ import {
 import { Spinner } from "@/components/ui/spinner"
 import type { PaperFile } from "@/lib/api"
 import { plural } from "@/lib/format"
+import { useIsMobile } from "@/hooks/use-mobile"
 import { ACCEPT, MAX_FILES, MAX_PAGES, toPages, turnPage } from "@/lib/papers"
 import { cn } from "@/lib/utils"
 
@@ -191,6 +192,7 @@ export function PaperPicker({
   const [over, setOver] = useState(false)
   const { papers, working } = state
   const { owner } = useOwner()
+  const phone = useIsMobile()
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
       <button
@@ -226,16 +228,18 @@ export function PaperPicker({
             ? `Preparing ${working}`
             : papers.length
               ? "Add more papers"
-              : "Drop papers here, or choose files"}
+              : phone
+                ? "Choose papers or take a photo"
+                : "Drop papers here, or choose files"}
         </span>
         <span className="text-muted-foreground">
-          PDF, JPG, PNG or WebP. Up to {MAX_FILES} files and {MAX_PAGES} pages.
+          PDF, JPG, PNG or WebP.
+          {owner && ` Up to ${MAX_FILES} files and ${MAX_PAGES} pages.`}
         </span>
       </button>
       {!owner && (
         <p className="text-sm text-muted-foreground">
-          Demo: papers are deleted after 24 hours. Please don't upload private
-          ones.
+          Papers are deleted after 24 hours. Do not send private papers.
         </p>
       )}
       <input

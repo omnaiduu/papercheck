@@ -94,7 +94,7 @@ async function whoseAddress(
   if (!access) return null
   const workflow = await getWorkflow(env, access.workflow_id)
   if (!workflow.guest && !workflow.public) return null
-  return { workflow, by: JSON.parse(access.counted) as Counted }
+  return { workflow, by: access.counted }
 }
 
 /** The address in the From line, in lower case, when DMARC has proven it. */

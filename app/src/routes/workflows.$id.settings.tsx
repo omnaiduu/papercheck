@@ -2,9 +2,7 @@ import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query"
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router"
 import { toast } from "sonner"
 import { ActionRow } from "@/components/actions-editor"
-import { useOwner } from "@/components/owner"
 import { OwnerOnly, SettingRow as Row } from "@/components/page"
-import { ApiWay, EmailWay } from "@/components/send-ways"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -21,7 +19,7 @@ import { Switch } from "@/components/ui/switch"
 import { useAction } from "@/hooks/use-action"
 import { useChangeStatus } from "@/hooks/use-change-status"
 import { api } from "@/lib/api"
-import { workflowQuery, workflowsQuery } from "@/lib/queries"
+import { forgetWorkflow, workflowQuery, workflowsQuery } from "@/lib/queries"
 import { tabTitle } from "@/lib/title"
 
 export const Route = createFileRoute("/workflows/$id/settings")({
@@ -33,7 +31,6 @@ function Settings() {
   const { id } = Route.useParams()
   const client = useQueryClient()
   const navigate = useNavigate()
-  const { owner } = useOwner()
   const { data: workflow } = useSuspenseQuery(workflowQuery(id))
   const { status, definition } = workflow
   const demo = workflow.madeBy === "visitor"
@@ -43,7 +40,7 @@ function Settings() {
     onSuccess: async () => {
       toast(`${definition.name} was deleted.`)
       await navigate({ to: "/" })
-      client.removeQueries({ queryKey: ["workflow", id] })
+      forgetWorkflow(client, id)
       void client.invalidateQueries({ queryKey: workflowsQuery.queryKey })
     },
   })
@@ -52,12 +49,12 @@ function Settings() {
     <div className="divide-y">
       <Row
         title="Status"
-        text="While it is on, papers from this website, email and the API are checked."
+        text={`While it is on, papers from this website${workflow.emailOn ? ", email" : ""} and the API are checked.`}
       >
         <div className="flex items-center gap-3 text-sm">
           <Switch
             id="live"
-            aria-label="Accept live papers"
+            aria-label="Accept papers"
             checked={status === "live"}
             disabled={change.isPending}
             onCheckedChange={(on) =>
@@ -66,10 +63,10 @@ function Settings() {
           />
           <label htmlFor="live">
             {status === "live"
-              ? "On, accepting live papers"
+              ? "On, accepting papers"
               : status === "draft"
-                ? "Draft, not accepting live papers yet"
-                : "Paused, not accepting live papers"}
+                ? "Draft, not accepting papers yet"
+                : "Paused, not accepting papers"}
           </label>
         </div>
       </Row>
@@ -97,28 +94,6 @@ function Settings() {
       )}
 
       <Row
-        title="Send papers by email"
-        text={
-          owner && !demo ? (
-            <>
-              Attach PDFs or photos. The answer comes back as a reply. Only{" "}
-              <Link
-                to="/settings"
-                className="text-foreground underline underline-offset-4"
-              >
-                approved senders
-              </Link>{" "}
-              are accepted.
-            </>
-          ) : (
-            "Attach PDFs or photos. The address is yours alone and works for 24 hours."
-          )
-        }
-      >
-        <EmailWay workflow={workflow} />
-      </Row>
-
-      <Row
         title="Actions"
         text="What happens by itself when an answer is ready."
       >
@@ -140,15 +115,8 @@ function Settings() {
       </Row>
 
       <Row
-        title="API"
-        text="Send papers from another program. It waits for the answer, up to 90 seconds."
-      >
-        <ApiWay workflow={workflow} />
-      </Row>
-
-      <Row
         title="Delete"
-        text="Removes the rule, its runs, its tests and all papers. This cannot be undone."
+        text="Removes the rule, its results, its tests and all papers. This cannot be undone."
       >
         <AlertDialog>
           <AlertDialogTrigger asChild>
@@ -160,7 +128,7 @@ function Settings() {
             <AlertDialogHeader>
               <AlertDialogTitle>Delete {definition.name}?</AlertDialogTitle>
               <AlertDialogDescription>
-                The rule, its runs, its tests and all papers will be gone for
+                The rule, its results, its tests and all papers will be gone for
                 good.
               </AlertDialogDescription>
             </AlertDialogHeader>

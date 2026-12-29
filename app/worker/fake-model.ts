@@ -1,6 +1,6 @@
 /**
  * Stands in for the model when MODEL is "fake": local work and tests, with no network and no cost.
- * It knows only the sample papers, by their SHA-256. Every other paper has all values missing and may be incomplete.
+ * It knows only the sample papers, by their SHA-256. On every other paper it can read nothing.
  */
 import samples from "../seed/samples.json"
 import { sha256 } from "./auth"
@@ -60,16 +60,13 @@ function sort({ schema }: ModelRequest, file?: string) {
 function read({ schema }: ModelRequest, file?: string) {
   const paper: Paper = (file && papers[file]) || {}
   const cell = (known?: Known) => ({
-    status: known?.status ?? "missing",
+    status: known?.status ?? "unreadable",
     value: known?.source ?? null,
   })
   const fields = Object.keys(part(schema, "fields")?.properties ?? {})
   const tables = Object.entries(part(schema, "tables")?.properties ?? {})
   const rowsOf = (name: string) =>
     Array.isArray(paper[name]) ? paper[name] : []
-  const complete = [...fields, ...tables.map(([name]) => name)].every(
-    (name) => name in paper
-  )
   return {
     fields: Object.fromEntries(
       fields.map((name) => [name, cell(paper[name] as Known | undefined)])
@@ -77,18 +74,24 @@ function read({ schema }: ModelRequest, file?: string) {
     tables: Object.fromEntries(
       tables.map(([name, table]) => [
         name,
-        rowsOf(name).map((row) =>
-          Object.fromEntries(
-            Object.keys(table.items?.properties ?? {}).map((col) => [
-              col,
-              cell(row[col]),
-            ])
-          )
-        ),
+        {
+          rows: rowsOf(name).map((row) =>
+            Object.fromEntries(
+              Object.keys(part(table, "rows")?.items?.properties ?? {}).map(
+                (col) => [col, cell(row[col])]
+              )
+            )
+          ),
+          doubt:
+            name in paper ? "" : "Practice mode does not know this paper.",
+          status: !(name in paper)
+            ? "unreadable"
+            : rowsOf(name).length
+              ? "found"
+              : "missing",
+        },
       ])
     ),
-    page_complete: complete ? "yes" : "not_sure",
-    page_note: complete ? "" : "The fake model does not know this paper.",
   }
 }
 
@@ -152,7 +155,7 @@ function talk(prompt: string) {
   if (best && best.score >= 0.6)
     return {
       kind: "draft",
-      message: `Demo mode: this is the sample rule “${best.draft.name}”.`,
+      message: `Practice mode: this is the sample rule “${best.draft.name}”.`,
       draft: best.draft,
     }
   return { kind: "question", message: question(last, rules), draft: null }
@@ -162,5 +165,5 @@ function question(text: string, rules: { sentence: string }[]) {
     return "What is the exact amount you accept?"
   if (/\b(old|recent|late|soon|early|on time)\b/i.test(text))
     return "How many days do you allow?"
-  return `Demo mode knows only four rules. Which one do you want to try?\n${rules.map((r) => `- ${r.sentence}`).join("\n")}`
+  return `Practice mode knows only four rules. Which one do you want to try?\n${rules.map((r) => `- ${r.sentence}`).join("\n")}`
 }

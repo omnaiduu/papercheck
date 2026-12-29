@@ -29,10 +29,11 @@ const noteOf = (run: RunSummary, owner: boolean, showWorkflow?: boolean) =>
   [
     showWorkflow && run.workflowName,
     owner && run.madeBy === "visitor" && "Sent by a visitor",
-    run.mode === "test" &&
-      (run.expected
-        ? `Test, right answer: ${verdicts[run.expected].label.toLowerCase()}`
-        : "Test"),
+    owner && run.mode === "test" && "Test",
+    // A visitor only needs it when the app was wrong
+    run.expected &&
+      (owner || (run.verdict && run.verdict !== run.expected)) &&
+      `${owner ? "right" : "Right"} answer: ${verdicts[run.expected].label.toLowerCase()}`,
   ]
     .filter(Boolean)
     .join(", ")

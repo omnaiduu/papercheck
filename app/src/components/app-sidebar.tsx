@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { Link, useRouterState } from "@tanstack/react-router"
 import {
@@ -43,6 +44,7 @@ import {
 } from "@/components/ui/sidebar"
 import { StatusDot } from "@/components/verdict"
 import { plural } from "@/lib/format"
+import { easiestFirst } from "@/lib/samples"
 import {
   RUNS_PER_PAGE,
   sessionQuery,
@@ -74,105 +76,125 @@ export function AppSidebar() {
   const path = useRouterState({ select: (s) => s.location.pathname })
   const { setOpenMobile } = useSidebar()
   const close = () => setOpenMobile(false)
-  // What this person made comes first, above what other visitors made
+  // A visitor gets the workflows to try and their own. What other visitors made is on the home page.
   const isOurs = (w: WorkflowSummary) =>
     w.madeBy === "owner" || (!owner && w.canEdit)
-  const ours = workflows?.filter(isOurs) ?? []
-  const theirs = workflows?.filter((w) => !isOurs(w)) ?? []
+  const mine = workflows?.filter(isOurs) ?? []
+  const ours = owner
+    ? mine
+    : easiestFirst(mine).sort((a, b) => Number(b.canEdit) - Number(a.canEdit))
+  const theirs = owner ? (workflows?.filter((w) => !isOurs(w)) ?? []) : []
+  const [allTheirs, setAllTheirs] = useState(false)
   return (
     <Sidebar>
-      <SidebarHeader className="h-14 justify-center px-4">
-        <Link
-          to="/"
-          onClick={close}
-          className="flex w-fit items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          <Mark className="size-6" />
-          <span className="text-[0.95rem] font-semibold tracking-tight">
-            Papercheck
-          </span>
-        </Link>
-      </SidebarHeader>
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton asChild isActive={path === "/"}>
-                <Link to="/" onClick={close}>
-                  <LayersIcon />
-                  <span>Workflows</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            {owner && (
-              <>
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild isActive={path === "/review"}>
-                    <Link to="/review" onClick={close}>
-                      <InboxIcon />
-                      <span>Needs review</span>
-                    </Link>
-                  </SidebarMenuButton>
-                  {waiting && waiting.length > 0 && (
-                    <SidebarMenuBadge className="rounded-full bg-primary/8 text-primary!">
-                      {waiting.length}
-                      {waiting.length >= RUNS_PER_PAGE && "+"}
-                    </SidebarMenuBadge>
-                  )}
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild isActive={path === "/settings"}>
-                    <Link to="/settings" onClick={close}>
-                      <Settings2Icon />
-                      <span>Settings</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              </>
-            )}
-          </SidebarMenu>
-        </SidebarGroup>
-        <SidebarGroup>
-          <SidebarGroupLabel>
-            {owner ? "Your workflows" : "Workflows to try"}
-          </SidebarGroupLabel>
-          <SidebarGroupAction asChild title="New workflow">
-            <Link to="/workflows/new" onClick={close}>
-              <PlusIcon />
-              <span className="sr-only">New workflow</span>
-            </Link>
-          </SidebarGroupAction>
-          <SidebarGroupContent>
+      <nav aria-label="Main" className="flex size-full min-h-0 flex-col">
+        <SidebarHeader className="h-14 justify-center px-4">
+          <Link
+            to="/"
+            onClick={close}
+            className="flex w-fit items-center gap-2.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Mark className="size-6" />
+            <span className="text-[0.95rem] font-semibold tracking-tight">
+              Papercheck
+            </span>
+          </Link>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
             <SidebarMenu>
-              {isPending &&
-                [0, 1, 2].map((n) => (
-                  <SidebarMenuItem key={n}>
-                    <SidebarMenuSkeleton />
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={path === "/"}>
+                  <Link to="/" onClick={close}>
+                    <LayersIcon />
+                    <span>Workflows</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              {owner && (
+                <>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild isActive={path === "/review"}>
+                      <Link to="/review" onClick={close}>
+                        <InboxIcon />
+                        <span>Needs review</span>
+                      </Link>
+                    </SidebarMenuButton>
+                    {waiting && waiting.length > 0 && (
+                      <SidebarMenuBadge className="rounded-full bg-primary/8 text-primary!">
+                        {waiting.length}
+                        {waiting.length >= RUNS_PER_PAGE && "+"}
+                      </SidebarMenuBadge>
+                    )}
                   </SidebarMenuItem>
-                ))}
-              {workflows && <WorkflowLinks list={ours} close={close} />}
-              {workflows && ours.length === 0 && (
-                <li className="px-2 py-1 text-sm text-muted-foreground">
-                  None yet
-                </li>
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild isActive={path === "/settings"}>
+                      <Link to="/settings" onClick={close}>
+                        <Settings2Icon />
+                        <span>Settings</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </>
               )}
             </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        {theirs.length > 0 && (
+          </SidebarGroup>
           <SidebarGroup>
-            <SidebarGroupLabel>Made by visitors</SidebarGroupLabel>
+            <SidebarGroupLabel>
+              {owner ? "Your workflows" : "Workflows to try"}
+            </SidebarGroupLabel>
+            <SidebarGroupAction asChild title="New workflow">
+              <Link to="/workflows/new" onClick={close}>
+                <PlusIcon />
+                <span className="sr-only">New workflow</span>
+              </Link>
+            </SidebarGroupAction>
             <SidebarGroupContent>
               <SidebarMenu>
-                <WorkflowLinks list={theirs} close={close} />
+                {isPending &&
+                  [0, 1, 2].map((n) => (
+                    <SidebarMenuItem key={n}>
+                      <SidebarMenuSkeleton />
+                    </SidebarMenuItem>
+                  ))}
+                {workflows && <WorkflowLinks list={ours} close={close} />}
+                {workflows && ours.length === 0 && (
+                  <li className="px-2 py-1 text-sm text-muted-foreground">
+                    None yet
+                  </li>
+                )}
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
-        )}
-      </SidebarContent>
-      <SidebarFooter className="p-3">
-        <AccountMenu />
-      </SidebarFooter>
+          {theirs.length > 0 && (
+            <SidebarGroup>
+              <SidebarGroupLabel>Made by visitors</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  <WorkflowLinks
+                    list={allTheirs ? theirs : theirs.slice(0, 3)}
+                    close={close}
+                  />
+                  {theirs.length > 3 && (
+                    <SidebarMenuItem>
+                      <SidebarMenuButton
+                        className="text-muted-foreground"
+                        aria-expanded={allTheirs}
+                        onClick={() => setAllTheirs(!allTheirs)}
+                      >
+                        <span>{allTheirs ? "Show fewer" : "Show all"}</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  )}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          )}
+        </SidebarContent>
+        <SidebarFooter className="p-3">
+          <AccountMenu />
+        </SidebarFooter>
+      </nav>
     </Sidebar>
   )
 }

@@ -1,11 +1,23 @@
 import {
   QueryClient,
-  infiniteQueryOptions,
   keepPreviousData,
   queryOptions,
 } from "@tanstack/react-query"
+import {
+  createTRPCOptionsProxy,
+  type TRPCQueryKey,
+} from "@trpc/tanstack-react-query"
 import type { Delivery, RunSummary } from "@shared/types"
+import type { AppRouter } from "../../worker/trpc/router"
 import { ApiFailure, api, type RunFilters } from "./api"
+import { client } from "./trpc"
+
+declare module "@tanstack/react-query" {
+  interface Register {
+    /** A key written by hand would match nothing and refresh nothing, so it does not compile. */
+    queryKey: readonly ["health"] | TRPCQueryKey
+  }
+}
 
 export const RUNS_PER_PAGE = 50
 
@@ -71,73 +83,77 @@ export function pollRun(
 }
 
 export const healthQuery = queryOptions({
-  queryKey: ["health"],
+  queryKey: ["health"] as const,
   queryFn: api.health,
   staleTime: Infinity,
 })
-export const sessionQuery = queryOptions({
-  queryKey: ["session"],
-  queryFn: api.session,
+
+/** The keys of the cache come from tRPC: the name of the call and its input. */
+const trpc = createTRPCOptionsProxy<AppRouter>({
+  client,
+  // Never used: tRPC needs it only for streams, and there are none. The pages get theirs from makeQueryClient
+  queryClient: new QueryClient(),
+})
+export const sessionQuery = trpc.session.get.queryOptions(undefined, {
   staleTime: 60_000,
 })
-export const workflowsQuery = queryOptions({
-  queryKey: ["workflows"],
-  queryFn: api.workflows,
-})
-/** Everything about one workflow sits under ["workflow", id], so one call refreshes it all. */
+export const workflowsQuery = trpc.workflows.list.queryOptions()
 export const workflowQuery = (id: string) =>
-  queryOptions({
-    queryKey: ["workflow", id, "detail"],
-    queryFn: () => api.workflow(id),
-  })
+  trpc.workflows.get.queryOptions({ id })
 export const analyticsQuery = (id: string, days: number) =>
-  queryOptions({
-    queryKey: ["workflow", id, "analytics", days],
-    queryFn: () => api.analytics(id, days),
-    placeholderData: keepPreviousData,
-  })
+  trpc.workflows.analytics.queryOptions(
+    { id, days },
+    { placeholderData: keepPreviousData }
+  )
 export const testsQuery = (id: string) =>
-  queryOptions({
-    queryKey: ["workflow", id, "tests"],
-    queryFn: () => api.tests(id),
-    refetchInterval: (query) =>
-      pollRuns(query.state.data?.flatMap((t) => t.lastRun ?? [])),
-  })
+  trpc.tests.list.queryOptions(
+    { workflowId: id },
+    {
+      refetchInterval: (query) =>
+        pollRuns(query.state.data?.flatMap((t) => t.lastRun ?? [])),
+    }
+  )
 export const runsQuery = (id: string, filters: RunFilters) =>
-  infiniteQueryOptions({
-    queryKey: ["workflow", id, "runs", filters],
-    queryFn: ({ pageParam }) => api.runs(id, filters, pageParam),
-    initialPageParam: undefined as string | undefined,
-    getNextPageParam: (last) =>
-      last.length === RUNS_PER_PAGE ? last.at(-1)?.createdAt : undefined,
-    refetchInterval: (query) => pollRuns(query.state.data?.pages[0]),
-  })
+  trpc.runs.list.infiniteQueryOptions(
+    { workflowId: id, ...filters },
+    {
+      getNextPageParam: (last) =>
+        last.length === RUNS_PER_PAGE ? last.at(-1)?.createdAt : undefined,
+      refetchInterval: (query) => pollRuns(query.state.data?.pages[0]),
+    }
+  )
 /** Runs that wait for a person, over all workflows. */
-export const waitingQuery = queryOptions({
-  queryKey: ["waiting"],
-  queryFn: api.waiting,
-  staleTime: 30_000,
-})
-export const settingsQuery = queryOptions({
-  queryKey: ["settings"],
-  queryFn: api.settings,
-})
-export const emailsQuery = queryOptions({
-  queryKey: ["emails"],
-  queryFn: api.emails,
-})
+export const waitingQuery = trpc.runs.list.queryOptions(
+  { review: true },
+  { staleTime: 30_000 }
+)
+export const settingsQuery = trpc.settings.get.queryOptions()
+export const emailsQuery = trpc.emails.log.queryOptions()
+
+/** Everything that is kept about one workflow, but its single runs. */
+const aboutWorkflow = (id: string) => [
+  workflowQuery(id).queryKey,
+  trpc.workflows.analytics.queryKey({ id }),
+  trpc.tests.list.queryKey({ workflowId: id }),
+  trpc.runs.list.infiniteQueryKey({ workflowId: id }),
+]
+export const refreshWorkflow = (client: QueryClient, id: string) =>
+  Promise.all(
+    aboutWorkflow(id).map((queryKey) => client.invalidateQueries({ queryKey }))
+  )
+export const forgetWorkflow = (client: QueryClient, id: string) =>
+  aboutWorkflow(id).forEach((queryKey) => client.removeQueries({ queryKey }))
 /** After anything that changes the results of a workflow. */
 export const refreshResults = (client: QueryClient, workflowId: string) =>
-  Promise.all(
-    [
-      ["workflow", workflowId],
-      workflowsQuery.queryKey,
-      waitingQuery.queryKey,
-    ].map((queryKey) => client.invalidateQueries({ queryKey }))
-  )
+  Promise.all([
+    refreshWorkflow(client, workflowId),
+    client.invalidateQueries({ queryKey: workflowsQuery.queryKey }),
+    client.invalidateQueries({ queryKey: waitingQuery.queryKey }),
+  ])
 export const runQuery = (id: string) =>
-  queryOptions({
-    queryKey: ["run", id],
-    queryFn: () => api.run(id),
-    refetchInterval: ({ state: { data } }) => (data ? pollRun(data) : false),
-  })
+  trpc.runs.get.queryOptions(
+    { id },
+    {
+      refetchInterval: ({ state: { data } }) => (data ? pollRun(data) : false),
+    }
+  )

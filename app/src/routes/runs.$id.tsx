@@ -1,7 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query"
-import { createFileRoute, useRouter } from "@tanstack/react-router"
+import {
+  useQueryClient,
+  useQuery,
+  useSuspenseQuery,
+} from "@tanstack/react-query"
+import { Link, createFileRoute, useRouter } from "@tanstack/react-router"
+import type { RunDetail } from "@shared/types"
 import { Page } from "@/components/page"
+import { Button } from "@/components/ui/button"
+import { useOwner } from "@/components/owner"
 import { Answer, Findings } from "@/components/result/answer"
 import { Items, itemTables } from "@/components/result/items"
 import { PaperViewer } from "@/components/result/paper-viewer"
@@ -17,7 +24,13 @@ import {
   type ResultView,
 } from "@/components/result/view"
 import { verdicts } from "@/components/verdict"
-import { refreshResults, runQuery, unfinished } from "@/lib/queries"
+import {
+  refreshResults,
+  runQuery,
+  unfinished,
+  workflowQuery,
+} from "@/lib/queries"
+import { samplesFor } from "@/lib/samples"
 
 export const Route = createFileRoute("/runs/$id")({
   loader: async ({ context, params: { id } }) => {
@@ -38,6 +51,33 @@ export const Route = createFileRoute("/runs/$id")({
   }),
   component: RunPage,
 })
+/** A visitor should never end at an answer with nowhere to go. */
+function Next({ run }: { run: RunDetail }) {
+  const { owner } = useOwner()
+  const { data: workflow } = useQuery(workflowQuery(run.workflowId))
+  if (owner) return null
+  const params = { id: run.workflowId }
+  // Who made the workflow finds no samples on its first page, once it has results
+  return (
+    <nav aria-label="What next" className="flex flex-wrap gap-2.5">
+      <Button asChild>
+        {!workflow?.canEdit && samplesFor(run).length > 0 ? (
+          <Link to="/workflows/$id" params={params}>
+            Try another sample
+          </Link>
+        ) : (
+          <Link to="/workflows/$id/check" params={params}>
+            Send another paper
+          </Link>
+        )}
+      </Button>
+      <Button variant="outline" asChild>
+        <Link to="/workflows/new">Write your own rule</Link>
+      </Button>
+    </nav>
+  )
+}
+
 function RunPage() {
   const { id } = Route.useParams()
   return <Run key={id} id={id} />
@@ -137,6 +177,7 @@ function Run({ id }: { id: string }) {
           ))}
           <Deliveries run={run} />
           {!run.needsReview && review}
+          {!running && <Next run={run} />}
           <Steps run={run} />
         </div>
       </div>

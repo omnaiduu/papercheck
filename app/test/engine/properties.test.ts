@@ -361,7 +361,9 @@ describe("joining tables", () => {
   type Raw = { status: "found" | "unreadable"; value: string | null }
   const raw = (value: string): Raw => ({ status: "found", value })
   const page = (page: number, list: Record<string, Raw>[], complete: "yes" | "no" = "yes"): PageReading => ({
-    document: "form", page, answer: { fields: { "form.city": raw("Pune") }, tables: { "form.lines": list }, page_complete: complete, page_note: "" },
+    document: "form", page, answer: { fields: { "form.city": raw("Pune") }, tables: { "form.lines": {
+      rows: list, doubt: "", status: complete === "no" ? "unreadable" : list.length ? "found" : "missing",
+    } } },
   })
   const lines = fc.uniqueArray(fc.nat(99), { minLength: 1, maxLength: 10 })
   const row = (n: number) => ({ item: raw(`Thing ${n}`), qty: raw(String(n + 1)) })

@@ -57,7 +57,7 @@ const verbs: Record<ActionType, string> = {
 
 const whenText = (when: Verdict[]) =>
   when.length === 3
-    ? "After every run"
+    ? "After every result"
     : `When the answer is ${when.map((v) => verdicts[v].label.toLowerCase()).join(" or ")}`
 
 export function ActionRow({
@@ -126,7 +126,7 @@ export function ActionsEditor({
       )}
       <Button variant="outline" size="sm" onClick={() => setEditing("new")}>
         <PlusIcon data-icon="inline-start" />
-        Add an action
+        {demo ? "Start another workflow" : "Add an action"}
       </Button>
       <Dialog
         open={editing !== null}
@@ -224,59 +224,55 @@ function ActionForm({
       }}
     >
       <DialogHeader>
-        <DialogTitle>{action ? "Edit action" : "Add an action"}</DialogTitle>
+        <DialogTitle>
+          {demo
+            ? "Start another workflow"
+            : action
+              ? "Edit action"
+              : "Add an action"}
+        </DialogTitle>
         <DialogDescription>
-          Runs by itself when an answer is ready. Test runs never send anything.
+          {demo
+            ? "Happens by itself when an answer is ready."
+            : "Happens by itself when an answer is ready. Tests never send anything."}
         </DialogDescription>
       </DialogHeader>
-      <form.Field name="type">
-        {(field) => (
-          <Field>
-            <FieldLabel id="action-type">What to do</FieldLabel>
-            <ToggleGroup
-              type="single"
-              variant="outline"
-              aria-labelledby="action-type"
-              value={field.state.value}
-              onValueChange={(v) => {
-                if (!v) return
-                // An address is no workflow, and the other way round
-                if (v === "workflow" || field.state.value === "workflow")
-                  form.setFieldValue("target", "")
-                field.handleChange(v as ActionType)
-              }}
-              className="w-full max-sm:flex-col max-sm:items-stretch"
-            >
-              <ToggleGroupItem
-                value="email"
-                disabled={demo}
-                className="sm:flex-1"
+      {!demo && (
+        <form.Field name="type">
+          {(field) => (
+            <Field>
+              <FieldLabel id="action-type">What to do</FieldLabel>
+              <ToggleGroup
+                type="single"
+                variant="outline"
+                aria-labelledby="action-type"
+                value={field.state.value}
+                onValueChange={(v) => {
+                  if (!v) return
+                  // An address is no workflow, and the other way round
+                  if (v === "workflow" || field.state.value === "workflow")
+                    form.setFieldValue("target", "")
+                  field.handleChange(v as ActionType)
+                }}
+                className="w-full max-sm:flex-col max-sm:items-stretch"
               >
-                <MailIcon />
-                Send an email
-              </ToggleGroupItem>
-              <ToggleGroupItem
-                value="webhook"
-                disabled={demo}
-                className="sm:flex-1"
-              >
-                <WebhookIcon />
-                Call a webhook
-              </ToggleGroupItem>
-              <ToggleGroupItem value="workflow" className="sm:flex-1">
-                <WorkflowIcon />
-                Start a workflow
-              </ToggleGroupItem>
-            </ToggleGroup>
-            {demo && (
-              <FieldDescription>
-                Off in this demo: the free plan can't email unverified
-                addresses, and webhooks are for the owner only.
-              </FieldDescription>
-            )}
-          </Field>
-        )}
-      </form.Field>
+                <ToggleGroupItem value="email" className="sm:flex-1">
+                  <MailIcon />
+                  Send an email
+                </ToggleGroupItem>
+                <ToggleGroupItem value="webhook" className="sm:flex-1">
+                  <WebhookIcon />
+                  Call a webhook
+                </ToggleGroupItem>
+                <ToggleGroupItem value="workflow" className="sm:flex-1">
+                  <WorkflowIcon />
+                  Start a workflow
+                </ToggleGroupItem>
+              </ToggleGroup>
+            </Field>
+          )}
+        </form.Field>
+      )}
       <form.Field name="when" mode="array">
         {(field) => (
           <FieldSet>
@@ -433,7 +429,7 @@ function NextWorkflow({
             <SelectItem key={w.id} value={w.id}>
               {w.name}
               {w.status !== "live" && (
-                <span className="text-muted-foreground">not live</span>
+                <span className="text-muted-foreground">not on</span>
               )}
             </SelectItem>
           ))}
@@ -441,8 +437,8 @@ function NextWorkflow({
       </Select>
       <FieldError errors={errors} />
       <FieldDescription>
-        It checks the same papers with its own rule, if it is live. A chain
-        stops after 3 runs.
+        It checks the same papers with its own rule, if it is on. At most 3
+        workflows can follow each other like this.
       </FieldDescription>
     </Field>
   )

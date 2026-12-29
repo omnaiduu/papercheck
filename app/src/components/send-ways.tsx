@@ -1,5 +1,5 @@
 /** Other ways to send papers: by email, and from another program. */
-import { useEffect, useRef, useState } from "react"
+import { Fragment, useEffect, useRef, useState } from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { Link } from "@tanstack/react-router"
 import type { EmailLog, Workflow } from "@shared/types"
@@ -22,6 +22,7 @@ import { useAction } from "@/hooks/use-action"
 import { api } from "@/lib/api"
 import { ago } from "@/lib/format"
 import { emailsQuery, refreshResults, workflowQuery } from "@/lib/queries"
+import { samplesFor } from "@/lib/samples"
 
 /** While a visitor has an address, looks for new emails, so that a result appears without loading the page again. */
 export function useEmailWatch({ id, emailAddress }: Workflow) {
@@ -85,8 +86,8 @@ export function EmailWay({ workflow }: { workflow: Workflow }) {
       {!owner && (
         <>
           <p className="max-w-[60ch] text-sm/6 text-muted-foreground">
-            Results show up here, not in your inbox. This demo runs on
-            Cloudflare's free plan, which can't email people it hasn't verified.
+            The result shows up here, not in your inbox. We cannot email it
+            back, because this demo uses a free email plan.
           </p>
           <Arrived emails={log?.emails.filter((e) => e.workflowId === id)} />
         </>
@@ -139,6 +140,13 @@ function Arrived({ emails }: { emails: EmailLog["emails"] | undefined }) {
 
 export function ApiWay({ workflow }: { workflow: Workflow }) {
   const { id, definition } = workflow
+  // With a sample, the command works as it is once the key is in it
+  const sample = samplesFor(workflow)[0]
+  const files = sample?.files.map((f) => f.name) ?? ["paper.pdf"]
+  const [only, another] = definition.documents
+  const kinds = sample
+    ? sample.files.map((f) => f.document)
+    : [only && !another ? only.key : null]
   const [key, setKey] = useState<string | null>(null)
   const createKey = useAction({
     mutationFn: () => api.createKey(id),
@@ -146,8 +154,7 @@ export function ApiWay({ workflow }: { workflow: Workflow }) {
   })
   const curl = `curl ${window.location.origin}/workflows/${id}/run \\
   -H "Authorization: Bearer ${key ?? "YOUR_KEY"}" \\
-  -F "files[]=@paper.pdf" \\
-  -F 'documents=[${definition.documents.length === 1 ? `"${definition.documents[0]!.key}"` : "null"}]'`
+${files.map((name) => `  -F "files[]=@${name}" \\\n`).join("")}  -F 'documents=${JSON.stringify(kinds)}'`
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
       {key ? (
@@ -194,6 +201,27 @@ export function ApiWay({ workflow }: { workflow: Workflow }) {
           <h3 className="text-sm text-muted-foreground">Example</h3>
           <CopyButton text={curl} />
         </div>
+        <p className="mb-2 text-sm/6 text-muted-foreground">
+          {sample ? (
+            <>
+              Download the sample first:{" "}
+              {files.map((name, i) => (
+                <Fragment key={name}>
+                  {i > 0 && ", "}
+                  <a
+                    href={`/samples/${name}`}
+                    download
+                    className="text-foreground underline underline-offset-4"
+                  >
+                    {name}
+                  </a>
+                </Fragment>
+              ))}
+            </>
+          ) : (
+            "Put the name of your own file in place of paper.pdf."
+          )}
+        </p>
         <pre
           tabIndex={0}
           className="overflow-x-auto rounded-lg border bg-card p-3.5 font-mono text-xs/5"

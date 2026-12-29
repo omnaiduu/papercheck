@@ -11,6 +11,7 @@ import {
   type Kind,
   type ValueOp,
 } from "./derive"
+import { RULES, WrittenDefinition } from "./shape"
 import { dayNumber } from "./values"
 import type {
   ActionType,
@@ -20,72 +21,12 @@ import type {
   WorkflowDefinition,
 } from "./types"
 
-// ---------------------------------------------------------------- everything around the formula
-const text = z.string().refine((s) => s.trim() !== "", "must not be empty")
-const type = z.enum(["text", "number", "money", "date", "boolean"])
-const name = z
-  .string()
-  .regex(/^[a-z]\w*$/i, "may only have letters, digits and _")
-const fieldName = z
-  .string()
-  .regex(
-    /^[a-z][a-z0-9_]*\.[a-z]\w*$/i,
-    'must be written as "paper.name", such as "form.total"'
-  )
-
-const shape = z.object({
-  name: text,
-  sentence: text,
-  documents: z
-    .array(
-      z.object({
-        key: z
-          .string()
-          .regex(
-            /^[a-z][a-z0-9_]*$/,
-            "may only have small letters, digits and _"
-          ),
-        label: text,
-        description: z.string(),
-      })
-    )
-    .min(1, "needs at least one paper"),
-  fields: z.array(
-    z.union([
-      z.object({
-        name: fieldName,
-        type: z.literal("table"),
-        description: text,
-        columns: z
-          .array(z.object({ name, type, description: text }))
-          .min(1, "needs at least one column"),
-        itemColumn: z.string().optional(),
-      }),
-      z.object({ name: fieldName, type, description: text }),
-    ])
-  ),
-  formula: z.unknown(),
-  actions: z.array(
-    z.object({
-      id: text,
-      when: z
-        .array(z.enum(["pass", "problem", "not_sure"]))
-        .min(1, "needs at least one answer to act on"),
-      type: z.enum(["email", "webhook", "workflow"]),
-      target: z.string(),
-      name: z.string().optional(),
-      subject: z.string().optional(),
-      body: z.string().optional(),
-    })
-  ),
-})
-
 export function validateDefinition(
   input: unknown
 ):
   | { ok: true; definition: WorkflowDefinition }
   | { ok: false; errors: string[] } {
-  const parsed = shape.safeParse(input)
+  const parsed = WrittenDefinition.safeParse(input)
   if (!parsed.success)
     return { ok: false, errors: parsed.error.issues.flatMap(issueText) }
   // The formula is still unchecked. checkFormula comes before anything that reads it.
@@ -441,9 +382,9 @@ function checkFormula(def: WorkflowDefinition): string[] {
   function ask(arg: unknown) {
     const parsed = z
       .object({
-        id: text,
+        id: RULES.text,
         documents: z.array(z.string()).min(1),
-        question: text,
+        question: RULES.text,
       })
       .safeParse(arg)
     if (!parsed.success)

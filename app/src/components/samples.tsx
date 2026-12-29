@@ -1,32 +1,13 @@
-import { useQueryClient } from "@tanstack/react-query"
-import { useNavigate } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
 import type { Workflow } from "@shared/types"
 import { Spinner } from "@/components/ui/spinner"
-import { useAction } from "@/hooks/use-action"
-import { api } from "@/lib/api"
+import { useStartSample } from "@/hooks/use-start-sample"
 import { plural } from "@/lib/format"
-import { refreshResults } from "@/lib/queries"
-import { loadSample, samplesFor, type Sample } from "@/lib/samples"
+import { samplesFor } from "@/lib/samples"
 
 /** Invented papers for the demo rules. Choosing one checks it straight away, always as a test. */
 export function Samples({ workflow }: { workflow: Workflow }) {
-  const client = useQueryClient()
-  const navigate = useNavigate()
-  const start = useAction({
-    mutationFn: async (sample: Sample) =>
-      api.startRun(
-        workflow.id,
-        await loadSample(sample),
-        "test",
-        sample.expected,
-        crypto.randomUUID()
-      ),
-    onSuccess: (run) => {
-      void refreshResults(client, workflow.id)
-      return navigate({ to: "/runs/$id", params: { id: run.id } })
-    },
-  })
+  const start = useStartSample(workflow.id)
   return (
     <ul className="grid gap-3 sm:grid-cols-2" aria-busy={start.isPending}>
       {samplesFor(workflow).map((sample) => (

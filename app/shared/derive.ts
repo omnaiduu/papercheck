@@ -254,6 +254,15 @@ export function paperName(def: Def, fieldName: string): string {
 export const tableName = (def: Def, table: string) =>
   lower(tableOf(def, table)?.description.split(/[,;(]/)[0] ?? "a table")
 
+const DONE =
+  /^items (ordered|billed|invoiced|delivered|received|shipped|supplied|packed|quoted|requested|claimed|returned)$/
+/** One row in words. "Items billed" is a list of billed items; other names are too free to turn around. */
+const everyRow = (def: Def, table: string) => {
+  const name = tableName(def, table)
+  const done = DONE.exec(name)?.[1]
+  return done ? `every ${done} item` : `every row in ${name}`
+}
+
 /** Where a matching row is looked for, seen from a row of another table. */
 export const placeOf = (def: Def, table: string, from: Row) =>
   from !== null && documentOf(from) === documentOf(table)
@@ -289,7 +298,7 @@ function isLong(v: ValueExpr): boolean {
 
 export function describeValue(def: Def, v: ValueExpr, row: Row): string {
   const say = (x: ValueExpr) => describeValue(def, x, row)
-  /** "a plus 1, times 2" but "2 times (a plus 1)" */
+  /** "a plus 1, minus 2" but "2 minus (a plus 1)" */
   const part = (x: ValueExpr, i: number) => {
     if (!isLong(x)) return say(x)
     return i === 0 ? `${say(x)},` : `(${say(x)})`
@@ -309,7 +318,12 @@ export function describeValue(def: Def, v: ValueExpr, row: Row): string {
     return `the number of days from ${say(v.days[0])} to ${say(v.days[1])}`
   if ("add" in v) return v.add.map(part).join(" plus ")
   if ("sub" in v) return v.sub.map(part).join(" minus ")
-  if ("mul" in v) return v.mul.map(part).join(" times ")
+  if ("mul" in v) {
+    // "2 × rent", also when the rule says rent times 2: the order changes nothing
+    const fixed = v.mul.filter((x) => "const" in x)
+    const read = v.mul.filter((x) => !("const" in x))
+    return [...fixed, ...read].map(inList).join(" × ")
+  }
   if ("div" in v) return v.div.map(part).join(" divided by ")
   if ("min" in v) return `the smallest of ${list(v.min.map(inList))}`
   if ("max" in v) return `the largest of ${list(v.max.map(inList))}`
@@ -345,9 +359,9 @@ const NUMBER_WORDS: Record<CompareOp, string> = {
   eq: "is equal to",
   ne: "is different from",
   lt: "is less than",
-  le: "is at most",
+  le: "is not more than",
   gt: "is more than",
-  ge: "is at least",
+  ge: "is not less than",
 }
 const DATE_WORDS: Record<CompareOp, string> = {
   eq: "is the same day as",
@@ -419,7 +433,9 @@ export function describeCondition(
     if (!margin) return text
     if (beyond)
       return `${text}, by ${strict ? "at least" : "more than"} ${margin}`
-    return `${text} (a difference of up to ${margin} is allowed)`
+    // "Less than 100, with 5 allowed" is true below 105, and not at 105 itself
+    const most = strict ? "less than" : "up to"
+    return `${text} (a difference of ${most} ${margin} is allowed)`
   }
 
   if ("in" in e)
@@ -433,7 +449,9 @@ export function describeCondition(
     const { table, check } = e.every
     if (no)
       return `there is a row in ${tableName(def, table)} where ${describeCondition(def, check, table, true)}`
-    return `for each row in ${tableName(def, table)}, ${describeCondition(def, check, table)}`
+    if ("has_match" in check && DONE.test(tableName(def, table)))
+      return `${everyRow(def, table)} is also ${placeOf(def, check.has_match.table, table)}`
+    return `for ${everyRow(def, table)}, ${describeCondition(def, check, table)}`
   }
   if ("some" in e) {
     const { table, check } = e.some

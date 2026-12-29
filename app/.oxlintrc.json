@@ -11,8 +11,8 @@
     "typescript/no-floating-promises": ["error", { "checkThenables": true }],
     "typescript/no-misused-promises": "error",
     "typescript/no-deprecated": "error",
-    "drizzle/enforce-delete-with-where": ["error", { "drizzleObjectName": ["db"] }],
-    "drizzle/enforce-update-with-where": ["error", { "drizzleObjectName": ["db"] }]
+    "drizzle/enforce-delete-with-where": ["error", { "drizzleObjectName": ["db", "orm"] }],
+    "drizzle/enforce-update-with-where": ["error", { "drizzleObjectName": ["db", "orm"] }]
   },
   // Listeners in tests may be async
   "overrides": [{ "files": ["test/**"], "rules": { "typescript/no-misused-promises": ["error", { "checksVoidReturn": false }] } }]

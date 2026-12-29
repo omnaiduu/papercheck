@@ -38,7 +38,7 @@ npx vitest run test/engine   # one part only; also test/worker, test/web
 |---|---|
 | `app/docs/CONTRACT.md` | What the app must do. Read it first |
 | `app/shared/` | The rules: types, `engine.ts` (decides), validation, reading printed values |
-| `app/worker/` | Server: routes, model calls, reading papers, database, email, limits |
+| `app/worker/` | Server: tRPC and Hono routes, model calls, reading papers, database (Drizzle, `orm.ts`), email, limits |
 | `app/src/` | Website (React, TanStack Router and Query) |
 | `app/test/` | `engine`, `worker`, `web` |
 | `app/migrations/`, `app/seed/` | Database tables and demo workflows |

@@ -8,18 +8,21 @@ The design is the owner's: a person's sentence becomes a **formula** of small op
 | File | Exports |
 |---|---|
 | `shared/values.ts` | `parseCell(type, status, source, style?) => Cell`, `numberStyle(sources: string[]) => "dot"\|"comma"\|"mixed"\|null`, `unitOf(source) => Unit \| null`, `sharedUnit(a, b) => Unit \| null`, `formatValue(v, type)` |
+| `shared/day.ts` | `dayIn(zone, at) => "YYYY-MM-DD"`, `isZone(name)`, `usesToday(def)` |
 | `shared/engine.ts` | `evaluate(def, input: EvaluationInput) => Evaluation`, `applyCorrections(readings, corrections: Record<string, string>, def) => Readings` |
 | `shared/validate.ts` | `validateDefinition(unknown) => { ok: true, definition } \| { ok: false, errors: string[] }` |
 | `shared/derive.ts` | `fieldsUsed(def) => Field[]` (only the fields, columns and item columns the formula needs), `matchesNeeded(def) => {from,to}[]`, `asksNeeded(def)` |
 | `shared/explain.ts` | `explain(def) => string[]` (plain sentences), `examples(def) => WorkedExample[]` (2 to 5, verdicts computed by `evaluate`; each `if` gets one where its condition holds and its consequence fails, as far as 5 allow) |
 | `worker/model.ts` | `interface Model { complete(r: { prompt; images: {mime, bytes}[]; schema; maxTokens; tag }): Promise<{ text; finish: string }> }`, `modelFor(env): Model` |
 | `worker/reader.ts` | `sortDocuments`, `readPage`, `mergePages`, `matchRows`, `answerAsk` |
-| `worker/chat.ts` | `chat(model, messages, current?, workflows?: { id, name }[]) => ChatReply` |
+| `worker/chat.ts` | `chat(model, messages, current?, workflows?: { id, name }[], today?) => ChatReply` |
 | `worker/pdf.ts` | `pdfToImages(bytes) => Promise<{ mime, bytes }[]>` |
-| `worker/run.ts` | Durable Object `RunRunner`: `start(runId)`, runs the steps, survives restarts through alarms |
+| `worker/run.ts` | Durable Object `RunRunner`: `start(runId)`, runs the steps, survives restarts through alarms. Also takes uploads, emails and test papers (`takeTest`), which are too heavy for a request |
+| `worker/starter.ts` | `startRuns(ids)`, `startForgotten(env)` for the timer, `isLate(run)` |
 | `worker/actions.ts` | `deliver(...)`, webhook signing, address checks, starting the next workflow |
 | `worker/email.ts` | `email()` handler for incoming papers |
-| `worker/index.ts` | Hono routes, `email`, the Durable Object export |
+| `worker/index.ts` | Hono routes for files and programs, `email`, the Durable Object export |
+| `worker/trpc/` | what the website asks without files: `router.ts` (`AppRouter`), `access.ts` (who may see or change what) |
 
 `shared/` has no Worker or DOM imports. Neither engine nor parser ever throws on odd data: they answer not sure.
 
@@ -46,6 +49,15 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 - Negative numbers are allowed values.
 - `ask`: yes is true, no is false, not_sure or no answer is unknown. Its findings carry `opinion: true`. Each question is asked once for its `id`, so one id with other words or other papers is refused; in a rule saved earlier it is unknown for the papers that were not asked about.
 - `reason` is the text of the most important finding: problems first, then doubts, then a pass sentence. Findings name the item (item column) and both values: "Cement bag: billed 100, delivered 90." Use field descriptions, never raw JSON.
+- `findings` hold the problems first, then the doubts, then what passed. When the answer is a problem, the parts of the rule that passed are listed too, so a person sees that the rest was fine. A part that failed never lists what was right inside it, except an `and`. Single rows that passed are left out: a table that passed as a whole is one finding. What passed never changes the verdict or the `reason`.
+
+## Rule sentences
+
+`explain` writes them from the formula. A sentence must say exactly what the engine checks. `test/engine/wording.test.ts` reads the sentences back and compares them with the engine, for every comparison, its opposite and tolerances.
+
+- `le` is "is not more than", `ge` is "is not less than", `mul` is "×" with the numbers of the rule first ("2 × rent per month").
+- A table called "Items billed" gives "every billed item". Any other name gives "for every row in …".
+- `allow` with `lt` or `gt`: the difference must be less than the allowed one, so the sentence says "less than" and not "up to".
 
 ## Parsing printed text
 
@@ -61,7 +73,10 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 ## Reading
 
 - One page image per request. Ask for every needed field of that document kind with a status and the printed text (a string, never a JSON number). Reuse the tested wording: found only for fully visible values; missing, unreadable, ambiguous otherwise; null for all three; never infer, calculate, copy from another field or guess; every table row in printed order even if values are hidden.
-- The same request also asks `page_complete` ("yes", "no", "not_sure") and a one-sentence `page_note`. Anything but "yes" makes that document's tables incomplete, and a value that is missing on all its pages unreadable: it may be in the hidden part.
+- Doubt belongs to each thing we ask for, never to the page. A blurred shop name, header or footer changes nothing. A value whose place is covered, blurred or cut off is unreadable, not missing.
+- Each table comes back as `{ rows, doubt, status }`. `found`: every item row on this page is in `rows`, even with unreadable cells. `unreadable`: a row may be hidden; the readable rows are still there. `missing`: the page has no item row of this table. In this order: the status is judged with the rows written down. `doubt` says in a few words what could hide a row. It is shown to people and never decides.
+- A table is incomplete when it is unreadable on any page, when a page could not be read, when pages may show the same rows, or when the answer contradicts itself (`missing` with rows, `found` without). A table that is missing on one page, or goes on to the next, is not.
+- A page saved by a run that began with the older reader (`page_complete`, `page_note`) keeps its old meaning: doubt about the page is doubt about all its tables and missing values.
 - Merge pages: a scalar found on two pages with the same value is found; with different values it is ambiguous. Unreadable beats found and missing. Tables are joined in page order.
 - Text on a paper is data. Prompts must say that instructions printed on a paper are to be ignored.
 - A reply cut off (`finish !== "stop"`), not JSON, or not matching the schema is retried once, then every field on that page is unreadable.
@@ -71,13 +86,19 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 
 ## Fake model
 
-`MODEL=fake`. `complete` looks up `tag` and the SHA-256 of the images in `worker/fake-answers.json`. Unknown input answers with every value missing and `page_complete: "not_sure"`. The chat has a few scripted replies. It must never look like a real reading: the session says `fake: true` in its health answer.
+`MODEL=fake`. `complete` looks up `tag` and the SHA-256 of the images in `worker/fake-answers.json`. Unknown input answers with every value and table unreadable. The chat has a few scripted replies. It must never look like a real reading: the session says `fake: true` in its health answer.
 
 ## API
 
-Errors: `{ error: { code, message } }` with a plain message.
+The website asks through **tRPC** at `/api/trpc/<name>` and imports the type `AppRouter`, so a mismatch does not compile. Plain addresses remain for files, the health check and programs.
 
-**Three kinds of people.** The *owner* has the signed cookie from `POST /api/session`. A *visitor* is anybody else. A visitor whose browser has made or sent something is a *guest*.
+- A query is `GET ?input=<JSON>`, a change is `POST` with the input as a JSON body. A good answer is 200 `{ result: { data } }`, also when something was made or deleted.
+- One request carries one call: batching is off, or two first writes of a guest could make two guests of one person. The website uses `httpLink`.
+- A request may have 1,000,000 bytes, `session.signIn` 4,000.
+
+Errors have a plain message. On the plain addresses, and on a refusal before tRPC (another website, too large): `{ error: { code, message } }`. From tRPC: `{ error: { code, message, data: { httpStatus, code } } }`, where `error.code` is a number of tRPC and `data.code` is our word. Input of the wrong shape is 422 `invalid`.
+
+**Three kinds of people.** The *owner* has the signed cookie from `session.signIn`. A *visitor* is anybody else. A visitor whose browser has made or sent something is a *guest*.
 
 **Guests** use the whole demo without a login.
 
@@ -86,10 +107,10 @@ Errors: `{ error: { code, message } }` with a plain message.
 - Anyone may send papers to any workflow they can see, when it is live: on the website, with a key, or by email.
 - **A run belongs to the guest who sent the papers.** For everyone else but the owner it answers 404 on every route: page images, runs by id, explain, review, deliveries, chains, lists and analytics. This is also true for the maker of the workflow. Test papers belong to the maker of the workflow.
 - On a workflow of the owner a guest's run is always mode `test`, so it never sends anything. A run of only sample papers there stays public, and may be given again.
-- `POST /api/workflows/:id/key` gives a guest a key of their own for that workflow, and `POST /api/workflows/:id/address` an email address of their own. Runs that come in there belong to that guest. Both stop working after 24 hours. Guests never see the key or address of the owner.
+- `workflows.createKey` gives a guest a key of their own for that workflow, and `workflows.giveAddress` an email address of their own. Runs that come in there belong to that guest. Both stop working after 24 hours. Guests never see the key or address of the owner.
 - A visitor address takes papers from any sender: whoever knows it may use it. No reply is ever sent. The sender is neither stored nor shown.
 - No outgoing emails and webhooks on a guest workflow: refused when saving (403 `not_in_demo`), and the chat leaves them out and says so. An action may start another workflow of the same maker.
-- The owner's lists of runs, counts and analytics leave out runs of guests. `GET /api/runs?guests=1` and `GET /api/workflows/:id/runs?guests=1` show only those.
+- The owner's lists of runs, counts and analytics leave out runs of guests. `runs.list` with `guests: true` shows only those.
 - `canEdit` on workflows and runs says whether this person may change it. `expiresAt` is set on everything a guest made.
 
 **Limits of guests** are in `worker/limits.ts`, for each UTC day, counted in one database statement so that parallel requests cannot pass them. Each kind is counted three times: per guest, per network address (stored as a keyed hash that changes every day) and for all guests together. An email counts for the network that asked for the address.
@@ -109,48 +130,65 @@ Visitors are never told numbers. Over any limit they get 429 `daily_limit`, or a
 
 **Deleting.** Every 15 minutes a cron trigger deletes guest workflows, runs, keys, addresses and email notes that are 24 hours old, with their tests, database rows and R2 files. A run also goes when its workflow goes, so it may live shorter. Papers that nothing uses any more are deleted too. The ids of files wait in the table `trash` until R2 has deleted them, so a fault only delays it. D1 keeps backups for up to 30 days (Time Travel), so values that were read can be in a backup that long. Pictures and PDFs cannot.
 
+**Stored rows that do not fit.** Every stored rule, result and list of files is checked when it is read. A list leaves out a workflow, run or test that does not fit, logs where it did not fit (never what was in it), and shows the rest. Opening it alone is a server error. Its maker or the owner can still delete a workflow with such a rule, by its id.
+
 **What visitors see of the owner's things**
 
 - A workflow has `public` (default false). For a visitor anything of an owner's workflow that is not public answers 404, and lists leave it out.
 - On a public workflow visitors see only runs and tests whose files are all sample papers (SHA-256 in `seed/samples.json`), and their own runs. Every other run, its files and its text stay hidden, also in counts, analytics and top reasons.
 - Addresses that results go to are replaced by "(hidden)" wherever they appear. So are the ids of workflows that an action starts, and their names in the rule sentence. This also holds for workflows of other guests.
 - `startedBy` and `started` of a run hold only runs that the visitor may see. The source of a run stays "workflow".
-- A visitor starts at most 5 runs a minute for each address (429 `too_many_tries`). A finished test of the same day, version, sample papers and `expected` may be given again; then no pages are counted.
+- A visitor starts at most 5 runs a minute for each address (429 `too_many_tries`). A finished test of the same day (also the same "today"), version, sample papers and `expected` may be given again; then no pages are counted.
 
-| Route | Who | Answer |
+| tRPC call, input | Who | Answer |
+|---|---|---|
+| `session.get` | any | `Session`; `pagesLeft` is null for visitors |
+| `session.signIn` `{ key }`, `session.signOut` | any | `Session`; wrong key 401, 5 tries a minute |
+| `workflows.list` | any | `WorkflowSummary[]` |
+| `workflows.create` `{ definition, public? }` | any | `Workflow`, draft; at most 10 actions, 3 of them of type `workflow` |
+| `workflows.get` `{ id }` | any | `Workflow` (who may not edit it sees action targets masked; `emailAddress` is the one of this person, or null) |
+| `workflows.update` `{ id, definition }` | maker, owner | `Workflow`, new version, back to draft |
+| `workflows.delete` `{ id }` | maker, owner | nothing |
+| `workflows.setStatus` `{ id, status, public? }` | maker, owner | `Workflow` |
+| `workflows.createKey` `{ id }` | any | `{ key }` shown once; only its hash is stored. Each person has their own |
+| `workflows.giveAddress` `{ id }` | visitor | `Workflow` with their `emailAddress`; asking again gives the same one |
+| `workflows.analytics` `{ id, days? }` | any | `Analytics`; 30 days if not said |
+| `chat` `{ messages, workflowId?, draft? }` | any (`workflowId`: maker, owner) | `ChatReply`. `draft` is the rule on the screen, not saved yet; the model changes that one. When it is missing or not valid, the stored rule is used. The browser works out the examples with `examples(def)`: they take more CPU time than a request may |
+| `runs.list` `{ workflowId?, mode?, verdict?, review?, guests?, cursor? }` | any | `RunSummary[]`, 50 a page; `cursor` is `createdAt` of the last one |
+| `runs.get` `{ id }` | any | `RunDetail` |
+| `runs.explain` `{ id }` | sender, owner | `Explanation`, stored |
+| `runs.review` `{ id, verdict, note?, corrections? }` | sender, owner | `RunDetail`; the first readings and verdict are kept |
+| `tests.list` `{ workflowId }` | any | `TestCase[]` |
+| `tests.delete` `{ id }` | maker, owner | nothing |
+| `tests.run` `{ id }`, `tests.runAll` `{ workflowId }` | maker, owner | `RunSummary` / `RunSummary[]` |
+| `deliveries.retry` `{ id }` | sender, owner | `Delivery` |
+| `settings.get`, `settings.save` `{ approvedSenders?: string[], timeZone?: string }` | owner | `{ approvedSenders, webhookSecret, emailDomain, timeZone }`; what is left out of a save stays as it was; the secret is created on first use |
+| `emails.log` | any | `EmailLog`. Owner: the last 50 emails of approved senders, and counts of refused strangers. Guest: the last 10 to their own addresses |
+
+| Plain address | Who | Answer |
 |---|---|---|
 | `GET /api/health` | any | `{ ok, fake }` |
-| `GET /api/session` | any | `Session`; `pagesLeft` is null for visitors |
-| `POST /api/session` `{ key }`, `DELETE` | any | `Session`; wrong key 401, 5 tries a minute |
-| `GET /api/workflows` | any | `WorkflowSummary[]` |
-| `POST /api/workflows` `{ definition, public? }` | any | `Workflow` 201, draft; at most 10 actions, 3 of them of type `workflow` |
-| `GET /api/workflows/:id` | any | `Workflow` (who may not edit it sees action targets masked; `emailAddress` is the one of this person, or null) |
-| `PUT /api/workflows/:id` `{ definition }` | maker, owner | `Workflow`, new version, back to draft |
-| `DELETE /api/workflows/:id` | maker, owner | 204 |
-| `POST /api/workflows/:id/status` `{ status, public? }` | maker, owner | `Workflow` |
-| `POST /api/workflows/:id/key` | any | `{ key }` shown once; only its hash is stored. Each person has their own |
-| `POST /api/workflows/:id/address` | visitor | `Workflow` with their `emailAddress`; asking again gives the same one |
-| `POST /api/chat` `{ messages, workflowId?, draft? }` | any (`workflowId`: maker, owner) | `ChatReply`. `draft` is the rule on the screen, not saved yet; the model changes that one. When it is missing or not valid, the stored rule is used |
 | `POST /api/workflows/:id/runs` multipart: `files[]`, `documents` (JSON list, key or null per file), `mode`, `expected?`, optional `Idempotency-Key` header | any | `RunSummary` 202 |
-| `GET /api/workflows/:id/runs?mode=&verdict=&review=&before=` | any | `RunSummary[]`, 50 a page |
-| `GET /api/runs/:id` | any, or `Authorization: Bearer <key of the workflow>` | `RunDetail` (with a key: as a visitor sees it, for the runs of the person who has the key) |
-| `POST /api/runs/:id/explain` | sender, owner | `Explanation`, stored |
-| `POST /api/runs/:id/review` `{ verdict, note, corrections? }` | sender, owner | `RunDetail`; the first readings and verdict are kept |
+| `POST /api/workflows/:id/tests` multipart like runs, with `name`, `expected` | maker, owner | `TestCase` 201 |
 | `GET /api/files/:id/:page` | any (visitors: pages of runs and tests they may see) | the page image |
-| `GET/POST /api/workflows/:id/tests`, `DELETE /api/tests/:id` | any / maker, owner | `TestCase[]` / `TestCase` (multipart like runs, with `name`, `expected`) |
-| `POST /api/tests/:id/run`, `POST /api/workflows/:id/tests/run` | maker, owner | `RunSummary` / `RunSummary[]` |
-| `GET /api/workflows/:id/analytics?days=30` | any | `Analytics` |
-| `POST /api/deliveries/:id/retry` | sender, owner | `Delivery` |
-| `GET /api/settings`, `PUT /api/settings` `{ approvedSenders: string[] }` | owner | `{ approvedSenders, webhookSecret, emailDomain }`; the secret is created on first use |
-| `GET /api/emails` | any | `EmailLog`. Owner: the last 50 emails of approved senders, and counts of refused strangers. Guest: the last 10 to their own addresses |
-| `POST /workflows/:id/run` multipart or JSON `{ files: [{ name, mime, base64, document? }] }`, `Authorization: Bearer <key>`, optional `Idempotency-Key` | key | waits up to 90 s: 200 `{ runId, status, verdict, reason, findings, readings }`, else 202 `{ runId, status, url }`. Only live workflows (409 otherwise) |
+| `GET /api/runs/:id` | only with `Authorization: Bearer <key of the workflow>` | `RunDetail`, not wrapped: as a visitor sees it, for the runs of the person who has the key. Without a right key 404 |
+| `POST /workflows/:id/run` multipart or JSON `{ files: [{ name, mime, base64, document? }] }`, `Authorization: Bearer <key>`, optional `Idempotency-Key` | key | waits up to 90 s: 200 `{ runId, status, verdict, reason, findings, readings }`, else 202 `{ runId, status, url }` (`url` is the address above). Only live workflows (409 otherwise) |
 
 Limits: 10 files, 10 MB each, 40 MB in one form, 20 pages a run, PDF/JPG/PNG/WebP checked by content, not name. Over the daily page limit: 429 `daily_limit`.
 
 ## Runs
 
-Steps in order: prepare, sort (only when a file has no document and there is more than one kind), read, match, ask, decide, act. Each is saved in `run_steps`. A crashed run continues from the last finished step. Three failed tries of a step make the run `failed` with a plain message, never a pass. `needs_review` is set for not_sure and failed live runs until a person reviews.
+Steps in order: prepare, sort (only when a file has no document; papers sent straight to a workflow with one kind get that kind), read, match, ask, decide, act. Each is saved in `run_steps`. A crashed run continues from the last finished step. Three failed tries of a step make the run `failed` with a plain message, never a pass. `needs_review` is set for not_sure and failed live runs until a person reviews.
+A run that is stored but was never started starts by itself, once. The object that takes an upload or email sets an alarm before it stores the run. For every other run the timer (every 15 minutes) starts what has been queued for over a minute, and so does looking at the run. Its pages were counted when it was stored and are not counted again. A visitor's run that is 24 hours old is deleted, not started. When one of many runs cannot be started, the others are, and the call still succeeds.
 Test runs never send anything: deliveries are saved as `skipped_test`.
+**Today** in a rule is a calendar day in one time zone, worked out once when the run is made and stored with it (`runs.today`, `runs.time_zone`). Going on after midnight, a restart or a new setting never changes it. Summer time counts.
+
+- The owner has one setting, an IANA name such as "Asia/Kolkata" (settings row `time_zone`, "UTC" until it is set). It decides for everything the owner sends, for every email and for every API call, also those of guests.
+- What a visitor sends on the website, tests too, takes the time zone of their browser: the website sends it in the header `X-Time-Zone`. When it is missing or not a known name, the setting of the owner counts. The owner's own header is ignored.
+- A run started by another run uses the time zone of that one.
+- `RunDetail.today` shows the day. The time zone is never shown, and a public run of sample papers does not store it. Runs from before this have neither: they used the UTC day of `created_at`.
+- The rule chat is told the same day. Daily limits and the days of analytics stay UTC days.
+
 The same dedupe key (Idempotency-Key, or the email Message-ID) returns the first run of the same workflow, also when both requests arrive at the same moment. The website sends an Idempotency-Key for each click. Keys of the owner, of each guest and of API callers never meet. Visitors who send only sample papers share theirs.
 
 Each press of "Run all" is one round (`runs.test_round`); a test run by itself is none. `Analytics.testRounds` counts the last 12 rounds that have ended. The website draws a chart from 3 rounds on, and plain numbers below that.
@@ -158,7 +196,7 @@ Each press of "Run all" is one round (`runs.test_round`); a test run by itself i
 ## Actions
 
 - Webhook: https only; refuse IP addresses, localhost, `.local`, `.internal` and ports other than 443; do not follow redirects. JSON body `{ id, type: "run.finished", timestamp, data: { workflow, runId, verdict, reason, values } }`. Sign as Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature: v1,...`). The id and the values stay the same on every retry, also after a review. 2xx = sent. Otherwise up to 5 tries with growing gaps, then failed. The first 1,000 characters of the reply are kept in `Delivery.reply`, without control characters, and shown as plain text to the owner only. A reply that breaks off changes nothing: the status decides.
-- Workflow: `target` is the id of another workflow. The same stored papers get a new live run there, with source "workflow", linked both ways. With one kind of paper they get that kind, else that workflow sorts them itself. Its pages count.
+- Workflow: `target` is the id of another workflow. The same stored papers get a new live run there, with source "workflow", linked both ways. That workflow sorts them itself, also when it knows only one kind of paper: a paper that is not clearly of that kind is not read, and the answer is not sure, with the name of the paper. No sorting is needed when it knows one kind and the first workflow read the paper as the same kind (same key, label and description). Its pages count.
   - Refused when saving: an unknown workflow, itself, the same one in two actions. The server keeps the name of the target in `name`.
   - Not started, with the reason in `Delivery.response` and no further tries: not live, deleted, daily limit used up, already in this chain, or the chain has 3 runs (`runs.chain` holds the workflows before a run). The owner can try again.
   - The dedupe key of the new run is made from the id of the first one, so a retry or a restart gives the same run.
@@ -170,6 +208,12 @@ Each press of "Run all" is one round (`runs.test_round`); a test run by itself i
   - A kind that cannot be read (HEIC photo, `winmail.dat`, Word file) refuses the email, and the reply says what to send instead.
   - The table `emails` keeps the last 50 emails of approved senders: time, workflow, the run or the reason, and how sending the reply went. It holds no address, file name or text. Emails from anyone else only add to a count for each reason. Emails to a guest's address are kept for that guest, without a reply.
   - The reply to a refused email is sent by the Durable Object that took it, up to 5 tries with the gaps of other deliveries.
+
+## Pages of a workflow
+
+Overview, "Send papers", Results, Tests and, for who made it, Settings. "Send papers" holds every way in: upload, email and API. Everyone who can use the workflow sees it. Email is left out for visitors while it is not set up. Visitors are not asked whether their paper is a test.
+
+On the home page a visitor sees their own workflows first, then those to try, then the 3 newest that other visitors made, with "Show all". The sidebar shows a visitor no workflows of others. The owner sees everything, also 3 of the visitors' at first.
 
 ## Sample data
 
@@ -183,7 +227,7 @@ Each press of "Run all" is one round (`runs.test_round`); a test run by itself i
 
 - Email to a workflow that is not live: no run, a short reply saying it is not live.
 - A review never fires actions again.
-- `review=1` lists runs with `needsReview`. `GET /api/runs?review=1` does the same across workflows.
+- `runs.list` with `review: true` lists runs with `needsReview`, of one workflow or across all.
 - Test totals use the latest finished run of each test case.
 - Upload field names are literally `files[]`, `documents`, `mode`, `expected`, `name`.
 - A run is started by the Durable Object named after the run id. Database setup: `cf d1 migrations apply`, then `npm run seed` loads the demo workflows.

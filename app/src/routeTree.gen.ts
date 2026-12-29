@@ -16,10 +16,10 @@ import { Route as RunsIdRouteImport } from './routes/runs.$id'
 import { Route as WorkflowsIdRouteImport } from './routes/workflows.$id'
 import { Route as WorkflowsNewRouteImport } from './routes/workflows.new'
 import { Route as WorkflowsIdIndexRouteImport } from './routes/workflows.$id.index'
+import { Route as WorkflowsIdCheckRouteImport } from './routes/workflows.$id.check'
 import { Route as WorkflowsIdRunsRouteImport } from './routes/workflows.$id.runs'
 import { Route as WorkflowsIdSettingsRouteImport } from './routes/workflows.$id.settings'
 import { Route as WorkflowsIdTestsRouteImport } from './routes/workflows.$id.tests'
-import { Route as WorkflowsIdCheckRouteImport } from './routes/workflows.$id_.check'
 import { Route as WorkflowsIdEditRouteImport } from './routes/workflows.$id_.edit'
 
 const IndexRoute = IndexRouteImport.update({
@@ -57,6 +57,11 @@ const WorkflowsIdIndexRoute = WorkflowsIdIndexRouteImport.update({
   path: '/',
   getParentRoute: () => WorkflowsIdRoute,
 } as any)
+const WorkflowsIdCheckRoute = WorkflowsIdCheckRouteImport.update({
+  id: '/check',
+  path: '/check',
+  getParentRoute: () => WorkflowsIdRoute,
+} as any)
 const WorkflowsIdRunsRoute = WorkflowsIdRunsRouteImport.update({
   id: '/runs',
   path: '/runs',
@@ -72,11 +77,6 @@ const WorkflowsIdTestsRoute = WorkflowsIdTestsRouteImport.update({
   path: '/tests',
   getParentRoute: () => WorkflowsIdRoute,
 } as any)
-const WorkflowsIdCheckRoute = WorkflowsIdCheckRouteImport.update({
-  id: '/workflows/$id_/check',
-  path: '/workflows/$id/check',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const WorkflowsIdEditRoute = WorkflowsIdEditRouteImport.update({
   id: '/workflows/$id_/edit',
   path: '/workflows/$id/edit',
@@ -90,10 +90,10 @@ export interface FileRoutesByFullPath {
   '/runs/$id': typeof RunsIdRoute
   '/workflows/$id': typeof WorkflowsIdRouteWithChildren
   '/workflows/new': typeof WorkflowsNewRoute
+  '/workflows/$id/check': typeof WorkflowsIdCheckRoute
   '/workflows/$id/runs': typeof WorkflowsIdRunsRoute
   '/workflows/$id/settings': typeof WorkflowsIdSettingsRoute
   '/workflows/$id/tests': typeof WorkflowsIdTestsRoute
-  '/workflows/$id/check': typeof WorkflowsIdCheckRoute
   '/workflows/$id/edit': typeof WorkflowsIdEditRoute
   '/workflows/$id/': typeof WorkflowsIdIndexRoute
 }
@@ -103,10 +103,10 @@ export interface FileRoutesByTo {
   '/settings': typeof SettingsRoute
   '/runs/$id': typeof RunsIdRoute
   '/workflows/new': typeof WorkflowsNewRoute
+  '/workflows/$id/check': typeof WorkflowsIdCheckRoute
   '/workflows/$id/runs': typeof WorkflowsIdRunsRoute
   '/workflows/$id/settings': typeof WorkflowsIdSettingsRoute
   '/workflows/$id/tests': typeof WorkflowsIdTestsRoute
-  '/workflows/$id/check': typeof WorkflowsIdCheckRoute
   '/workflows/$id/edit': typeof WorkflowsIdEditRoute
   '/workflows/$id': typeof WorkflowsIdIndexRoute
 }
@@ -118,10 +118,10 @@ export interface FileRoutesById {
   '/runs/$id': typeof RunsIdRoute
   '/workflows/$id': typeof WorkflowsIdRouteWithChildren
   '/workflows/new': typeof WorkflowsNewRoute
+  '/workflows/$id/check': typeof WorkflowsIdCheckRoute
   '/workflows/$id/runs': typeof WorkflowsIdRunsRoute
   '/workflows/$id/settings': typeof WorkflowsIdSettingsRoute
   '/workflows/$id/tests': typeof WorkflowsIdTestsRoute
-  '/workflows/$id_/check': typeof WorkflowsIdCheckRoute
   '/workflows/$id_/edit': typeof WorkflowsIdEditRoute
   '/workflows/$id/': typeof WorkflowsIdIndexRoute
 }
@@ -134,10 +134,10 @@ export interface FileRouteTypes {
     | '/runs/$id'
     | '/workflows/$id'
     | '/workflows/new'
+    | '/workflows/$id/check'
     | '/workflows/$id/runs'
     | '/workflows/$id/settings'
     | '/workflows/$id/tests'
-    | '/workflows/$id/check'
     | '/workflows/$id/edit'
     | '/workflows/$id/'
   fileRoutesByTo: FileRoutesByTo
@@ -147,10 +147,10 @@ export interface FileRouteTypes {
     | '/settings'
     | '/runs/$id'
     | '/workflows/new'
+    | '/workflows/$id/check'
     | '/workflows/$id/runs'
     | '/workflows/$id/settings'
     | '/workflows/$id/tests'
-    | '/workflows/$id/check'
     | '/workflows/$id/edit'
     | '/workflows/$id'
   id:
@@ -161,10 +161,10 @@ export interface FileRouteTypes {
     | '/runs/$id'
     | '/workflows/$id'
     | '/workflows/new'
+    | '/workflows/$id/check'
     | '/workflows/$id/runs'
     | '/workflows/$id/settings'
     | '/workflows/$id/tests'
-    | '/workflows/$id_/check'
     | '/workflows/$id_/edit'
     | '/workflows/$id/'
   fileRoutesById: FileRoutesById
@@ -176,7 +176,6 @@ export interface RootRouteChildren {
   RunsIdRoute: typeof RunsIdRoute
   WorkflowsIdRoute: typeof WorkflowsIdRouteWithChildren
   WorkflowsNewRoute: typeof WorkflowsNewRoute
-  WorkflowsIdCheckRoute: typeof WorkflowsIdCheckRoute
   WorkflowsIdEditRoute: typeof WorkflowsIdEditRoute
 }
 
@@ -231,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkflowsIdIndexRouteImport
       parentRoute: typeof WorkflowsIdRoute
     }
+    '/workflows/$id/check': {
+      id: '/workflows/$id/check'
+      path: '/check'
+      fullPath: '/workflows/$id/check'
+      preLoaderRoute: typeof WorkflowsIdCheckRouteImport
+      parentRoute: typeof WorkflowsIdRoute
+    }
     '/workflows/$id/runs': {
       id: '/workflows/$id/runs'
       path: '/runs'
@@ -252,13 +258,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkflowsIdTestsRouteImport
       parentRoute: typeof WorkflowsIdRoute
     }
-    '/workflows/$id_/check': {
-      id: '/workflows/$id_/check'
-      path: '/workflows/$id/check'
-      fullPath: '/workflows/$id/check'
-      preLoaderRoute: typeof WorkflowsIdCheckRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/workflows/$id_/edit': {
       id: '/workflows/$id_/edit'
       path: '/workflows/$id/edit'
@@ -270,6 +269,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface WorkflowsIdRouteChildren {
+  WorkflowsIdCheckRoute: typeof WorkflowsIdCheckRoute
   WorkflowsIdRunsRoute: typeof WorkflowsIdRunsRoute
   WorkflowsIdSettingsRoute: typeof WorkflowsIdSettingsRoute
   WorkflowsIdTestsRoute: typeof WorkflowsIdTestsRoute
@@ -277,6 +277,7 @@ interface WorkflowsIdRouteChildren {
 }
 
 const WorkflowsIdRouteChildren: WorkflowsIdRouteChildren = {
+  WorkflowsIdCheckRoute: WorkflowsIdCheckRoute,
   WorkflowsIdRunsRoute: WorkflowsIdRunsRoute,
   WorkflowsIdSettingsRoute: WorkflowsIdSettingsRoute,
   WorkflowsIdTestsRoute: WorkflowsIdTestsRoute,
@@ -294,7 +295,6 @@ const rootRouteChildren: RootRouteChildren = {
   RunsIdRoute: RunsIdRoute,
   WorkflowsIdRoute: WorkflowsIdRouteWithChildren,
   WorkflowsNewRoute: WorkflowsNewRoute,
-  WorkflowsIdCheckRoute: WorkflowsIdCheckRoute,
   WorkflowsIdEditRoute: WorkflowsIdEditRoute,
 }
 export const routeTree = rootRouteImport

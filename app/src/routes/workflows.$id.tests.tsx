@@ -45,6 +45,7 @@ import { api } from "@/lib/api"
 import { ago, plural } from "@/lib/format"
 import {
   analyticsQuery,
+  refreshWorkflow,
   testsQuery,
   unfinished,
   workflowQuery,
@@ -97,7 +98,7 @@ function Tests() {
   const { data: analytics } = useQuery(analyticsQuery(id, 30))
   const [adding, setAdding] = useState(false)
   const [deleting, setDeleting] = useState<TestCase | null>(null)
-  const refresh = () => client.invalidateQueries({ queryKey: ["workflow", id] })
+  const refresh = () => refreshWorkflow(client, id)
 
   const runAll = useAction({
     mutationFn: () => api.runTests(id),
@@ -130,8 +131,7 @@ function Tests() {
   const wasRunning = useRef(running)
   useEffect(() => {
     // The round counts from the moment that its last test ends.
-    if (wasRunning.current && !running)
-      void client.invalidateQueries({ queryKey: ["workflow", id] })
+    if (wasRunning.current && !running) void refreshWorkflow(client, id)
     wasRunning.current = running
   }, [running, client, id])
 
@@ -147,7 +147,11 @@ function Tests() {
                 ? `${right} of ${ran} right`
                 : `${plural(tests.length, "test")}, not run yet`
         }
-        description="Papers you already know the answer to. Run them after every change to the rule."
+        description={
+          canEdit
+            ? "Papers you already know the answer to. Run them after every change to the rule."
+            : "Papers where we know the right answer. They show how often the app is right."
+        }
         action={
           canEdit &&
           tests &&

@@ -17,6 +17,7 @@ import {
   scripted,
   text,
   uploadForm,
+  query,
 } from "./helpers"
 
 beforeEach(async () => {
@@ -42,7 +43,9 @@ const post = (
     ...(body instanceof FormData ? { body } : { json: body }),
   })
 const runs = async (id: string) =>
-  (await (await asOwner(`/api/workflows/${id}/runs`)).json()) as RunSummary[]
+  (await (
+    await asOwner(query("runs.list", { workflowId: id }))
+  ).json()) as RunSummary[]
 
 describe("POST /workflows/:id/run", () => {
   it.each([

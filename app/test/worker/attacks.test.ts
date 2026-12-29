@@ -37,6 +37,8 @@ import {
   upload,
   webhook,
   type Printed,
+  query,
+  mutate,
 } from "./helpers"
 
 beforeEach(async () => {
@@ -70,7 +72,7 @@ function slowReader() {
   return { ...g, model }
 }
 const pagesLeft = async () =>
-  (await json<{ pagesLeft: number }>(asOwner("/api/session"))).pagesLeft
+  (await json<{ pagesLeft: number }>(asOwner(query("session.get")))).pagesLeft
 const objects = async (prefix: string) =>
   (await env.FILES.list({ prefix })).objects.map((o) => o.key)
 
@@ -91,8 +93,7 @@ describe("a wrong pass", () => {
       )
     return mergePages(def, pages).cells["form.total"]
   }
-  const total = (p: Printed, complete?: "yes" | "no" | "not_sure") =>
-    page({ "form.signed": "yes", "form.total": p }, {}, complete)
+  const total = (p: Printed) => page({ "form.signed": "yes", "form.total": p })
   it("never comes from a value on one page while the same value on another cannot be read", async () => {
     expect(
       (await read(formDef(), total("90.00"), total({ is: "unreadable" })))
@@ -103,21 +104,17 @@ describe("a wrong pass", () => {
         .status
     ).toBe("unreadable")
   })
-  it.each(["no", "not_sure"] as const)(
-    "never comes from 'missing' on a page that is complete: %s",
-    async (complete) => {
-      expect((await read(formDef(), total(null, complete))).status).toBe(
-        "unreadable"
+  it.each(["unreadable", "ambiguous"] as const)(
+    "never comes from 'missing' for a value whose place is %s",
+    async (is) => {
+      expect((await read(formDef(), total({ is }))).status).toBe(is)
+      expect((await read(formDef(), total(null), total({ is }))).status).toBe(
+        is
       )
-      expect(
-        (await read(formDef(), total(null, complete), total("90.00"))).status
-      ).toBe("found")
       expect((await read(formDef(), total(null), total(null))).status).toBe(
         "missing"
       )
-      setModelForTests(
-        scripted({ read: () => page({ "form.total": null }, {}, complete) })
-      )
+      setModelForTests(scripted({ read: () => page({ "form.total": { is } }) }))
       const w = await newWorkflow(
         formDef({
           fields: [formDef().fields[1]],
@@ -184,13 +181,10 @@ describe("at the same moment", () => {
     )
     await waiting()
     await expectError(
-      await asOwner(`/api/runs/${id}/review`, { json: { verdict: "pass" } }),
+      await asOwner(...mutate("runs.review", { id, verdict: "pass" })),
       409
     )
-    await expectError(
-      await asOwner(`/api/runs/${id}/explain`, { method: "POST" }),
-      409
-    )
+    await expectError(await asOwner(...mutate("runs.explain", { id })), 409)
     open()
     expect(await finished(id)).toMatchObject({
       verdict: "problem",
@@ -205,8 +199,8 @@ describe("at the same moment", () => {
     await waiting()
     const { files } = await getRun(id)
     expect(
-      (await asOwner(`/api/workflows/${w.id}`, { method: "DELETE" })).status
-    ).toBe(204)
+      (await asOwner(...mutate("workflows.delete", { id: w.id }))).status
+    ).toBe(200)
     open()
     await pause(200)
     expect(hooks).toEqual([])
@@ -309,9 +303,9 @@ describe("sending", () => {
     for (let i = 0; i < 100 && !(await failed()); i++) await pause(10)
     expect(
       (
-        await asOwner(`/api/deliveries/${(await failed())!.id}/retry`, {
-          method: "POST",
-        })
+        await asOwner(
+          ...mutate("deliveries.retry", { id: (await failed())!.id })
+        )
       ).status
     ).toBe(200)
     g.open()
@@ -351,9 +345,10 @@ describe("sending", () => {
     expect(delivery.status).toBe("failed")
     const review = { verdict: "pass", corrections: { "form.total": "1.00" } }
     expect(
-      (await asOwner(`/api/runs/${run.id}/review`, { json: review })).status
+      (await asOwner(...mutate("runs.review", { id: run.id, ...review })))
+        .status
     ).toBe(200)
-    await asOwner(`/api/deliveries/${delivery.id}/retry`, { method: "POST" })
+    await asOwner(...mutate("deliveries.retry", { id: delivery.id }))
     await delivered(run.id)
     expect(hooks).toHaveLength(6)
     expect(new Set(hooks.map((h) => h.body)).size).toBe(1)
@@ -364,9 +359,9 @@ describe("sending", () => {
       webhook({ id: `a${i}` })
     )
     await expectError(
-      await asOwner("/api/workflows", {
-        json: { definition: formDef({ actions }) },
-      }),
+      await asOwner(
+        ...mutate("workflows.create", { definition: formDef({ actions }) })
+      ),
       422
     )
   })
@@ -449,13 +444,14 @@ describe("requests made to hurt", () => {
       { "Sec-Fetch-Site": "same-site" },
     ] as Record<string, string>[])
       await expectError(
-        await asOwner(`/api/workflows/${w.id}`, {
-          method: "DELETE",
-          headers: headers,
-        }),
+        await asOwner(
+          ...mutate("workflows.delete", { id: w.id }, { headers: headers })
+        ),
         403
       )
-    expect((await asOwner(`/api/workflows/${w.id}`)).status).toBe(200)
+    expect((await asOwner(query("workflows.get", { id: w.id }))).status).toBe(
+      200
+    )
   })
   it.each([
     "null",

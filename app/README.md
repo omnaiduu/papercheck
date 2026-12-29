@@ -4,7 +4,7 @@ You describe a rule in plain English. The app turns it into a formula and shows 
 
 The model reads values from the papers, matches item names and answers narrow yes/no questions. Code does the maths and decides.
 
-Papers come in through the website, by email, or through `POST /workflows/{id}/run`. Results can go out as an email or a signed webhook.
+Papers come in through the website, by email, or through `POST /workflows/{id}/run`. Each workflow has a "Send papers" tab with all three. Results can go out as an email or a signed webhook.
 
 ## Visitors
 

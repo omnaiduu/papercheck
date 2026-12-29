@@ -1,5 +1,5 @@
 import { evictDurableObject } from "cloudflare:test"
-import { beforeEach, describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 import type {
   Explanation,
   RunDetail,
@@ -7,6 +7,7 @@ import type {
   TestCase,
 } from "../../shared/types"
 import { setModelForTests } from "../../worker/model"
+import { RunRunner } from "../../worker/run"
 import {
   asOwner,
   askDef,
@@ -33,6 +34,9 @@ import {
   upload,
   uploadForm,
   webhook,
+  mutate,
+  query,
+  type Upload,
 } from "./helpers"
 
 beforeEach(fresh)
@@ -348,7 +352,7 @@ describe("test runs", () => {
     await expectError(await add("Bad answer", "maybe"), 400, 422)
 
     const one = (await (
-      await asOwner(`/api/tests/${saved.id}/run`, { method: "POST" })
+      await asOwner(...mutate("tests.run", { id: saved.id }))
     ).json()) as RunSummary
     expect(await finished(one.id)).toMatchObject({
       mode: "test",
@@ -356,24 +360,62 @@ describe("test runs", () => {
       verdict: "problem",
     })
     const list = (await (
-      await asOwner(`/api/workflows/${w.id}/tests`)
+      await asOwner(query("tests.list", { workflowId: w.id }))
     ).json()) as TestCase[]
     expect(list).toMatchObject([
       { id: saved.id, lastRun: { id: one.id, verdict: "problem" } },
     ])
 
     const all = (await (
-      await asOwner(`/api/workflows/${w.id}/tests/run`, { method: "POST" })
+      await asOwner(...mutate("tests.runAll", { workflowId: w.id }))
     ).json()) as RunSummary[]
     expect(all).toHaveLength(1)
     expect(all[0].id).not.toBe(one.id)
     await finished(all[0].id)
     expect(
-      (await asOwner(`/api/tests/${saved.id}`, { method: "DELETE" })).ok
+      (await asOwner(...mutate("tests.delete", { id: saved.id }))).ok
     ).toBe(true)
     expect(
-      await (await asOwner(`/api/workflows/${w.id}/tests`)).json()
+      await (await asOwner(query("tests.list", { workflowId: w.id }))).json()
     ).toEqual([])
+  })
+})
+
+describe("test papers", () => {
+  it("are taken apart and hashed by the Durable Object, and refused as before", async () => {
+    const take = vi.spyOn(RunRunner.prototype, "takeTest")
+    const { id } = await newWorkflow()
+    const add = (
+      files: Upload[],
+      extra: Record<string, string> = { name: " T ", expected: "pass" }
+    ) =>
+      asOwner(`/api/workflows/${id}/tests`, {
+        method: "POST",
+        body: uploadForm(files, extra),
+      })
+    const made = await add([{ document: "form" }])
+    expect(made.status).toBe(201)
+    expect(await made.json()).toMatchObject({ name: "T", expected: "pass" })
+    expect(take).toHaveBeenCalledOnce()
+
+    const code = async (r: Response, status: number) =>
+      (await expectError(r, status)).code
+    expect(await code(await add([]), 400)).toBe("no_files")
+    const text = new TextEncoder().encode("hello")
+    expect(await code(await add([{ bytes: text }]), 415)).toBe("wrong_type")
+    expect(await code(await add([{ document: "bill" }]), 422)).toBe("invalid")
+    expect(
+      await code(await add([{}], { name: " ", expected: "pass" }), 422)
+    ).toBe("invalid")
+    expect(await code(await add([{}], { name: "T" }), 422)).toBe("invalid")
+    const broken = asOwner(`/api/workflows/${id}/tests`, {
+      method: "POST",
+      body: "no form",
+    })
+    expect(await code(await broken, 400)).toBe("bad_request")
+    const list = await asOwner(query("tests.list", { workflowId: id }))
+    expect(await list.json()).toHaveLength(1)
+    take.mockRestore()
   })
 })
 
@@ -388,13 +430,14 @@ describe("review", () => {
       needsReview: true,
       review: null,
     })
-    const r = await asOwner(`/api/runs/${first.id}/review`, {
-      json: {
+    const r = await asOwner(
+      ...mutate("runs.review", {
+        id: first.id,
         verdict: "pass",
         note: "I read it on the paper.",
         corrections: { "form.total": "85.00" },
-      },
-    })
+      })
+    )
     expect(r.status).toBe(200)
     for (const run of [(await r.json()) as RunDetail, await getRun(first.id)]) {
       expect(run).toMatchObject({
@@ -417,9 +460,9 @@ describe("review", () => {
     setModelForTests(scripted({ read: blurredForm }))
     const run = await runToEnd((await newWorkflow()).id, [{ document: "form" }])
     await expectError(
-      await asOwner(`/api/runs/${run.id}/review`, {
-        json: { verdict: "fine", note: "" },
-      }),
+      await asOwner(
+        ...mutate("runs.review", { id: run.id, verdict: "fine", note: "" })
+      ),
       400,
       422
     )
@@ -433,7 +476,7 @@ describe("explain", () => {
     suggestion: "Take the photo again.",
   }
   const ask = async (id: string) => {
-    const r = await asOwner(`/api/runs/${id}/explain`, { method: "POST" })
+    const r = await asOwner(...mutate("runs.explain", { id }))
     expect(r.status).toBe(200)
     return (await r.json()) as Explanation
   }
@@ -483,6 +526,16 @@ describe("explain", () => {
     expect(own.summary).not.toMatch(/nothing went wrong/i)
     expect(own.summary).toContain(run.reason)
     expect(own.suggestion).toMatch(/\S/)
+  })
+  it("tells the model about the problem and not about what passed", async () => {
+    const model = scripted({ read: badForm, explain: () => words })
+    setModelForTests(model)
+    const run = await runToEnd((await newWorkflow()).id, [{ document: "form" }])
+    const passed = run.evaluation!.findings.filter((f) => f.verdict === "pass")
+    expect(passed).toHaveLength(1)
+    await ask(run.id)
+    const { prompt } = model.of("explain")[0]!
+    expect(prompt).toContain(`"findings":[${JSON.stringify(run.reason)}]`)
   })
   it("still answers when the model does not", async () => {
     setModelForTests(
