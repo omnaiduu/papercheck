@@ -11,6 +11,7 @@ import type {
   RunSource,
   StepKind,
   TableField,
+  TestCase,
   WorkflowDefinition,
 } from "../shared/types"
 import { deliver, sendEmail } from "./actions"
@@ -29,7 +30,13 @@ import {
   type StoredWorkflow,
 } from "./db"
 import { asRefusal, type Refusal } from "./errors"
-import { createRun, papersFromJson, wishesOf, type NewRun } from "./intake"
+import {
+  createRun,
+  createTest,
+  papersFromJson,
+  wishesOf,
+  type NewRun,
+} from "./intake"
 import { ModelError, type Model } from "./model"
 import {
   makePages,
@@ -115,8 +122,11 @@ class Again extends Error {
   }
 }
 
-export type Taken =
-  { runId: string } | { refused: Pick<Refusal, "status" | "code" | "message"> }
+/** Classes do not survive the way back to the caller. */
+export type Refused = {
+  refused: Pick<Refusal, "status" | "code" | "message">
+}
+export type Taken = { runId: string } | Refused
 type Ask = {
   id: string
   workflowId: string
@@ -222,18 +232,24 @@ export class RunRunner extends DurableObject<Env> {
       }
       return { runId }
     } catch (error) {
-      // Classes do not survive the way back to the caller
-      const refusal = asRefusal(error)
-      if (!refusal) throw error
+      const refused = refusedFor(error)
       // Nothing was stored, so there is nothing to start
       await this.ctx.storage.deleteAll()
-      return {
-        refused: {
-          status: refusal.status,
-          code: refusal.code,
-          message: refusal.message,
-        },
-      }
+      return refused
+    }
+  }
+  /** Papers to keep as a test. Nothing runs, and this object keeps nothing. */
+  async takeTest(
+    upload: Upload,
+    workflowId: string,
+    by: Counted | null
+  ): Promise<{ test: TestCase } | Refused> {
+    try {
+      const workflow = await getWorkflow(this.env, workflowId)
+      const form = await readForm(upload)
+      return { test: await createTest(this.env, workflow, form, by) }
+    } catch (error) {
+      return refusedFor(error)
     }
   }
 
@@ -601,6 +617,13 @@ export class RunRunner extends DurableObject<Env> {
 }
 
 // ---------------------------------------------------------------- small helpers
+/** Throws what is not a refusal. */
+function refusedFor(error: unknown): Refused {
+  const refusal = asRefusal(error)
+  if (!refusal) throw error
+  const { status, code, message } = refusal
+  return { refused: { status, code, message } }
+}
 const countedOf = ({ counted }: RunRow) =>
   counted ? (JSON.parse(counted) as Counted) : null
 const plural = (n: number, what: string) => `${n} ${what}${n === 1 ? "" : "s"}`

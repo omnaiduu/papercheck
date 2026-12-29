@@ -1,5 +1,5 @@
 /** Turns a person's sentence into a workflow, or asks one question. Code checks every draft and writes the explanation. */
-import { examples, explain } from "../shared/explain"
+import { explain } from "../shared/explain"
 import type {
   ChatMessage,
   ChatReply,
@@ -79,7 +79,6 @@ const say = (message: string): ChatReply => ({
   message,
   draft: null,
   explanation: [],
-  examples: [],
 })
 const GIVE_UP =
   "I could not turn that into a rule I can check. Please say it again in other words, one condition at a time."
@@ -152,7 +151,6 @@ function check(answer: unknown, talk: Talk): Checked {
       message: words || "Here is the rule. Please check it.",
       draft: definition,
       explanation: explain(definition),
-      examples: examples(definition),
     },
   }
 }

@@ -313,6 +313,7 @@ export interface ChatMessage {
   role: "user" | "assistant"
   content: string
 }
+/** Computed by the engine, for the person to approve. The browser does it: it takes longer than a request may. */
 export interface WorkedExample {
   description: string
   verdict: Verdict
@@ -322,8 +323,6 @@ export interface ChatReply {
   /** Set only when the rule is clear, uses known operations and passed validation. */
   draft: WorkflowDefinition | null
   explanation: string[]
-  /** Computed by the engine, for the person to approve. */
-  examples: WorkedExample[]
 }
 export interface Session {
   owner: boolean

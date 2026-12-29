@@ -17,7 +17,7 @@ import type {
   WorkflowDefinition,
   WorkflowSummary,
 } from "@shared/types"
-import { examples, explain } from "@shared/explain"
+import { explain } from "@shared/explain"
 import { mockWorkflows, type MockWorkflow } from "./data"
 import { drawPaper } from "./paper"
 
@@ -636,14 +636,12 @@ export function makeHandlers({
               "I think I have most of it. One question: if a quantity on the delivery note is smaller than on the order, is that always a problem, or is a small difference fine?",
             draft: null,
             explanation: [],
-            examples: [],
           })
         return HttpResponse.json({
           message:
             "Here is what I understood. Check the examples. If they match what you expect, approve it.",
           draft: flow?.definition ?? source.definition,
           explanation: explain(source.definition),
-          examples: examples(source.definition),
         })
       }
     ),

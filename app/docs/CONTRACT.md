@@ -17,7 +17,7 @@ The design is the owner's: a person's sentence becomes a **formula** of small op
 | `worker/reader.ts` | `sortDocuments`, `readPage`, `mergePages`, `matchRows`, `answerAsk` |
 | `worker/chat.ts` | `chat(model, messages, current?, workflows?: { id, name }[], today?) => ChatReply` |
 | `worker/pdf.ts` | `pdfToImages(bytes) => Promise<{ mime, bytes }[]>` |
-| `worker/run.ts` | Durable Object `RunRunner`: `start(runId)`, runs the steps, survives restarts through alarms |
+| `worker/run.ts` | Durable Object `RunRunner`: `start(runId)`, runs the steps, survives restarts through alarms. Also takes uploads, emails and test papers (`takeTest`), which are too heavy for a request |
 | `worker/starter.ts` | `startRuns(ids)`, `startForgotten(env)` for the timer, `isLate(run)` |
 | `worker/actions.ts` | `deliver(...)`, webhook signing, address checks, starting the next workflow |
 | `worker/email.ts` | `email()` handler for incoming papers |
@@ -131,7 +131,7 @@ Visitors are never told numbers. Over any limit they get 429 `daily_limit`, or a
 | `POST /api/workflows/:id/status` `{ status, public? }` | maker, owner | `Workflow` |
 | `POST /api/workflows/:id/key` | any | `{ key }` shown once; only its hash is stored. Each person has their own |
 | `POST /api/workflows/:id/address` | visitor | `Workflow` with their `emailAddress`; asking again gives the same one |
-| `POST /api/chat` `{ messages, workflowId?, draft? }` | any (`workflowId`: maker, owner) | `ChatReply`. `draft` is the rule on the screen, not saved yet; the model changes that one. When it is missing or not valid, the stored rule is used |
+| `POST /api/chat` `{ messages, workflowId?, draft? }` | any (`workflowId`: maker, owner) | `ChatReply`. `draft` is the rule on the screen, not saved yet; the model changes that one. When it is missing or not valid, the stored rule is used. The browser works out the examples with `examples(def)`: they take more CPU time than a request may |
 | `POST /api/workflows/:id/runs` multipart: `files[]`, `documents` (JSON list, key or null per file), `mode`, `expected?`, optional `Idempotency-Key` header | any | `RunSummary` 202 |
 | `GET /api/workflows/:id/runs?mode=&verdict=&review=&before=` | any | `RunSummary[]`, 50 a page |
 | `GET /api/runs/:id` | any, or `Authorization: Bearer <key of the workflow>` | `RunDetail` (with a key: as a visitor sees it, for the runs of the person who has the key) |

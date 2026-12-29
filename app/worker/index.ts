@@ -9,7 +9,6 @@ import type {
   ChatReply,
   RunMode,
   Session,
-  TestCase,
   Verdict,
   WorkflowDefinition,
 } from "../shared/types"
@@ -66,7 +65,12 @@ import {
 } from "./errors"
 import { expireGuests } from "./expire"
 import { explainRun } from "./explain-run"
-import { idempotencyKey, runFromOutside, takeUpload } from "./external"
+import {
+  idempotencyKey,
+  runFromOutside,
+  takeTest,
+  takeUpload,
+} from "./external"
 import { failureKind } from "./failure"
 import {
   emailToken,
@@ -85,15 +89,7 @@ import {
   reserveForGuest,
 } from "./limits"
 import { emailLog } from "./mailbox"
-import {
-  checkPapers,
-  dropPapers,
-  papersOf,
-  readForm,
-  servePage,
-  storePapers,
-  uploadOf,
-} from "./papers"
+import { dropPapers, servePage } from "./papers"
 import { runnerOf } from "./run"
 import { isLate, startForgotten, startRuns } from "./starter"
 import {
@@ -454,37 +450,10 @@ app.get("/api/workflows/:id/tests", async (c) => {
   return c.json(await listTests(c.env, c.get("viewer"), id))
 })
 app.post("/api/workflows/:id/tests", async (c) => {
-  const { id: workflowId, definition } = await editable(c, c.req.param("id"))
+  const { id: workflowId } = await editable(c, c.req.param("id"))
   const by = await writer(c)
   if (by) await countTry(c, "run")
-  const form = await readForm(uploadOf(c))
-  const name = form.get("name")
-  if (typeof name !== "string" || !name.trim() || name.length > 200)
-    throw invalid("Give the test a short name.")
-  const expected = choice(form.get("expected"), VERDICTS, "expected")
-  const papers = await checkPapers(definition, papersOf(form))
-  if (by) await reserveForGuest(c.env, "tests", papers.length, by)
-  const files = await storePapers(c.env, papers)
-  const test: TestCase = {
-    id: nanoid(),
-    name: name.trim(),
-    expected,
-    files,
-    lastRun: null,
-  }
-  await c.env.DB.prepare(
-    "INSERT INTO test_cases (id, workflow_id, name, expected, files, created_at) VALUES (?, ?, ?, ?, ?, ?)"
-  )
-    .bind(
-      test.id,
-      workflowId,
-      test.name,
-      expected,
-      JSON.stringify(files),
-      now()
-    )
-    .run()
-  return c.json(test, 201)
+  return c.json(await takeTest(c, workflowId, by), 201)
 })
 app.delete("/api/tests/:id", async (c) => {
   const test = await editableTest(c, c.req.param("id"))

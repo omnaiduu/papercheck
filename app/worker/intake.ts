@@ -5,6 +5,7 @@ import { dayIn } from "../shared/day"
 import type {
   RunMode,
   RunSource,
+  TestCase,
   Verdict,
   WorkflowDefinition,
 } from "../shared/types"
@@ -20,11 +21,12 @@ import {
   type TestRow,
 } from "./db"
 import { choice, invalid, notLive, Refusal, VERDICTS } from "./errors"
-import type { Counted } from "./limits"
+import { reserveForGuest, type Counted } from "./limits"
 import {
   checkPapers,
   dropPapers,
   hashSamples,
+  papersOf,
   storePapers,
   type Paper,
   type StoredPaper,
@@ -231,6 +233,42 @@ function knownKinds(before: RunRow, next: WorkflowDefinition): Set<string> {
       sameText(d.description) === sameText(only.description)
   )
   return new Set(same && !others.length ? [only.key] : [])
+}
+
+/** Keeps papers with the right answer. */
+export async function createTest(
+  env: Env,
+  { id: workflowId, definition }: StoredWorkflow,
+  form: FormData,
+  by: Counted | null
+): Promise<TestCase> {
+  const name = form.get("name")
+  if (typeof name !== "string" || !name.trim() || name.length > 200)
+    throw invalid("Give the test a short name.")
+  const expected = choice(form.get("expected"), VERDICTS, "expected")
+  const papers = await checkPapers(definition, papersOf(form))
+  if (by) await reserveForGuest(env, "tests", papers.length, by)
+  const files = await storePapers(env, papers)
+  const test: TestCase = {
+    id: nanoid(),
+    name: name.trim(),
+    expected,
+    files,
+    lastRun: null,
+  }
+  await env.DB.prepare(
+    "INSERT INTO test_cases (id, workflow_id, name, expected, files, created_at) VALUES (?, ?, ?, ?, ?, ?)"
+  )
+    .bind(
+      test.id,
+      workflowId,
+      test.name,
+      expected,
+      JSON.stringify(files),
+      now()
+    )
+    .run()
+  return test
 }
 
 /** Runs saved test papers with the current rule: all of them, or none when the daily limit is too low. */
