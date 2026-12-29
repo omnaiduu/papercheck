@@ -419,3 +419,23 @@ Each workflow gets its own address at `papers.omnaidu.com`. Cloudflare's "every 
 ## 29 December 2026 — The second real email: accepted sender, refused paper
 
 The sender check now worked, but the app found no paper in the message. It ignores pictures inside the text, because those are usually logos. Phones often put a photo there. That is the likely cause; we could not see the message itself. If nothing is attached, the app now takes pictures inside the text from 10 kB up. A paper that is attached still wins. Refusals of papers are logged with their reason too. The reply that should have told the sender did not appear in Cloudflare's sending records within a minute, so that is being looked into.
+
+## 29 December 2026 — Email works; the public test: orders good, receipts failed
+
+**Email.** The owner sent the same photo again. The app read it, answered "problem" (2 days asked, 1 left), which is right, and recorded the reply as sent. Replies do arrive: the owner had received the earlier refusal, only late.
+
+**Public test.** One L40S, $0.77 of credit, machine confirmed deleted. Marks were fixed before the run.
+
+| | Wrong passes | False alarms | Not sure | Right |
+| --- | --- | --- | --- | --- |
+| Orders, app | 0 of 30 | 0 of 20 | 3 of 50 | 47 of 50 |
+| Orders, comparing totals | 12 of 30 | 0 of 20 | 0 | 38 of 50 |
+| Orders, model alone | 13 of 30 | 4 of 20 | 0 | 33 of 50 |
+| Receipts, app | 0 of 15 | 0 of 15 | **28 of 30** | 2 of 30 |
+| Receipts, model alone | 0 of 15 | 0 of 15 | 0 | 30 of 30 |
+
+Orders reached all marks. Receipts missed two: too many "not sure", and 59% of values right (goal 90%).
+
+**Why.** The public receipts hide the shop name with blur. The model then says the page is not complete, although we ask only about the items and the total. The app takes that as "rows may be missing" and refuses to decide. This was the only obstacle on 14 receipts. On 7 more, "26.250" could also mean two things. No amount was read as a wrong number.
+
+**Next (idea, untested).** Ask per table whether rows are hidden, instead of once for the page, and let a workflow set its number style. Both need a test on other receipts, plus a check that hidden rows are still caught. Details: `eval/results/public_app/README.md`.

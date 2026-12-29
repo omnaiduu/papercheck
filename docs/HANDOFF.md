@@ -7,7 +7,7 @@ For the next person or agent. Last updated 29 December 2026.
 - **Goal:** an app that checks papers against rules written in plain English. First example: an order, a delivery note and a bill.
 - **Done:** the model test, and version 1 of the app in [`app/`](../app/README.md). It is online at https://papercheck.cloudcreatr2879.workers.dev with four sample workflows and real Qwen on Cloudflare.
 - **Not proven yet:** accuracy on new papers and real photos, and real email.
-- **Next:** set up email, run one public test for the blog, then the final test on new papers. Read the end of the [engineering log](ENGINEERING_LOG.md) for the latest state.
+- **Next:** fix the receipt problem the public test found, write the blog draft, then the final test on new papers. Read the end of the [engineering log](ENGINEERING_LOG.md) for the latest state.
 
 ## Email plan
 
@@ -17,7 +17,7 @@ For the next person or agent. Last updated 29 December 2026.
 
 ## Public test plan
 
-- One test on public papers, for the blog. The owner approved up to $2 of Brev credit for it. It is being prepared in `eval/public_app/`; no machine has been rented.
+- One test on public papers, for the blog. The owner approved up to $2 of Brev credit for it. It ran on 29 December ($0.77, machine deleted). Orders reached all marks; receipts missed two. See `eval/results/public_app/README.md`.
 - After it comes a blog draft for the owner to read. Nothing is published without his yes.
 
 ## Hidden-number test, 29 December 2026
@@ -77,7 +77,7 @@ The app was built around these. Automated tests cover the code with saved answer
 Done: the first version is built, and the demo is online.
 
 1. Switch on real email.
-2. Run the public test, then write the blog draft.
+2. Write the blog draft from the public test. Fix the page-complete problem on receipts and test it on other receipts.
 3. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
 4. Check about 20 sets on the live host, because its copy of the model may behave differently. So far only nine clean pages were checked there.
 

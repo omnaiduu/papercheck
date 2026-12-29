@@ -1,0 +1,3767 @@
+{
+ "complete": true,
+ "missing": [],
+ "failed": [
+  "CORD_068 app",
+  "CORD_091 app"
+ ],
+ "marks": {
+  "orders": {
+   "wrong_passes": 1,
+   "false_alarms": 2,
+   "not_sure": 5,
+   "right_values": 0.95
+  },
+  "receipts": {
+   "wrong_passes": 1,
+   "false_alarms": 2,
+   "not_sure": 11,
+   "right_values": 0.9
+  }
+ },
+ "results": {
+  "orders": {
+   "app": {
+    "wrong_passes": {
+     "k": 0,
+     "n": 30,
+     "share": 0,
+     "interval": [
+      0,
+      0.11351339476145204
+     ]
+    },
+    "false_alarms": {
+     "k": 0,
+     "n": 20,
+     "share": 0,
+     "interval": [
+      0,
+      0.16112516018512965
+     ]
+    },
+    "not_sure": {
+     "k": 3,
+     "n": 50,
+     "share": 0.06,
+     "interval": [
+      0.020614970188436152,
+      0.16217091796874428
+     ]
+    },
+    "right": {
+     "k": 47,
+     "n": 50,
+     "share": 0.94,
+     "interval": [
+      0.8378290820312557,
+      0.9793850298115638
+     ]
+    }
+   },
+   "alone": {
+    "wrong_passes": {
+     "k": 13,
+     "n": 30,
+     "share": 0.43333333333333335,
+     "interval": [
+      0.27377485469947366,
+      0.6080269312687199
+     ]
+    },
+    "false_alarms": {
+     "k": 4,
+     "n": 20,
+     "share": 0.2,
+     "interval": [
+      0.08065766201776073,
+      0.41601743409331715
+     ]
+    },
+    "not_sure": {
+     "k": 0,
+     "n": 50,
+     "share": 0,
+     "interval": [
+      0,
+      0.07134760017861413
+     ]
+    },
+    "right": {
+     "k": 33,
+     "n": 50,
+     "share": 0.66,
+     "interval": [
+      0.5215382593969471,
+      0.7756305085458965
+     ]
+    }
+   },
+   "totals": {
+    "wrong_passes": {
+     "k": 12,
+     "n": 30,
+     "share": 0.4,
+     "interval": [
+      0.24590628016444746,
+      0.576796398787843
+     ]
+    },
+    "false_alarms": {
+     "k": 0,
+     "n": 20,
+     "share": 0,
+     "interval": [
+      0,
+      0.16112516018512965
+     ]
+    },
+    "not_sure": {
+     "k": 0,
+     "n": 50,
+     "share": 0,
+     "interval": [
+      0,
+      0.07134760017861413
+     ]
+    },
+    "right": {
+     "k": 38,
+     "n": 50,
+     "share": 0.76,
+     "interval": [
+      0.6258731612803865,
+      0.8570260866267341
+     ]
+    }
+   },
+   "app_without_edited": {
+    "wrong_passes": {
+     "k": 0,
+     "n": 22,
+     "share": 0,
+     "interval": [
+      0,
+      0.14865487660514556
+     ]
+    },
+    "false_alarms": {
+     "k": 0,
+     "n": 14,
+     "share": 0,
+     "interval": [
+      0,
+      0.21531080540298042
+     ]
+    },
+    "not_sure": {
+     "k": 1,
+     "n": 36,
+     "share": 0.027777777777777776,
+     "interval": [
+      0.004920407085360526,
+      0.1416971878852477
+     ]
+    },
+    "right": {
+     "k": 35,
+     "n": 36,
+     "share": 0.9722222222222222,
+     "interval": [
+      0.8583028121147521,
+      0.9950795929146393
+     ]
+    }
+   },
+   "right_values": {
+    "k": 1965,
+    "n": 1965,
+    "share": 1,
+    "interval": [
+     0.9980488734306321,
+     0.9999999999999998
+    ]
+   },
+   "read_right_but_unclear_to_the_app": 0,
+   "wrong_values": 0,
+   "values_not_read": 0,
+   "extra_rows": 0,
+   "papers_all_right": {
+    "k": 150,
+    "n": 150,
+    "share": 1,
+    "interval": [
+     0.9750297552478355,
+     1
+    ]
+   },
+   "caught_for_another_reason": [],
+   "by_scenario": {
+    "exact_match": {
+     "expected": "pass",
+     "app": "7/8",
+     "alone": "8/8",
+     "totals": "8/8"
+    },
+    "within_tolerance_match": {
+     "expected": "pass",
+     "app": "6/6",
+     "alone": "5/6",
+     "totals": "6/6"
+    },
+    "short_shipment_properly_billed": {
+     "expected": "pass",
+     "app": "4/6",
+     "alone": "3/6",
+     "totals": "6/6"
+    },
+    "short_shipment_overbilled": {
+     "expected": "problem",
+     "app": "8/8",
+     "alone": "3/8",
+     "totals": "0/8"
+    },
+    "unit_price_hike": {
+     "expected": "problem",
+     "app": "5/5",
+     "alone": "5/5",
+     "totals": "5/5"
+    },
+    "unapproved_freight_or_surcharge": {
+     "expected": "problem",
+     "app": "4/4",
+     "alone": "3/4",
+     "totals": "4/4"
+    },
+    "invoice_math_or_tax_error": {
+     "expected": "problem",
+     "app": "5/5",
+     "alone": "1/5",
+     "totals": "5/5"
+    },
+    "unordered_line_item": {
+     "expected": "problem",
+     "app": "4/4",
+     "alone": "4/4",
+     "totals": "4/4"
+    },
+    "wrong_po_or_vendor_mismatch": {
+     "expected": "problem",
+     "app": "4/4",
+     "alone": "1/4",
+     "totals": "0/4"
+    }
+   },
+   "reached": {
+    "wrong_passes": true,
+    "false_alarms": true,
+    "not_sure": true,
+    "right_values": true
+   }
+  },
+  "receipts": {
+   "app": {
+    "wrong_passes": {
+     "k": 0,
+     "n": 15,
+     "share": 0,
+     "interval": [
+      0,
+      0.20388330359648707
+     ]
+    },
+    "false_alarms": {
+     "k": 0,
+     "n": 15,
+     "share": 0,
+     "interval": [
+      0,
+      0.20388330359648707
+     ]
+    },
+    "not_sure": {
+     "k": 28,
+     "n": 30,
+     "share": 0.9333333333333333,
+     "interval": [
+      0.7867654148312584,
+      0.9815229763754831
+     ]
+    },
+    "right": {
+     "k": 2,
+     "n": 30,
+     "share": 0.06666666666666667,
+     "interval": [
+      0.018477023624516822,
+      0.21323458516874166
+     ]
+    }
+   },
+   "alone": {
+    "wrong_passes": {
+     "k": 0,
+     "n": 15,
+     "share": 0,
+     "interval": [
+      0,
+      0.20388330359648707
+     ]
+    },
+    "false_alarms": {
+     "k": 0,
+     "n": 15,
+     "share": 0,
+     "interval": [
+      0,
+      0.20388330359648707
+     ]
+    },
+    "not_sure": {
+     "k": 0,
+     "n": 30,
+     "share": 0,
+     "interval": [
+      0,
+      0.11351339476145204
+     ]
+    },
+    "right": {
+     "k": 30,
+     "n": 30,
+     "share": 1,
+     "interval": [
+      0.886486605238548,
+      1
+     ]
+    }
+   },
+   "right_values": {
+    "k": 122,
+    "n": 208,
+    "share": 0.5865384615384616,
+    "interval": [
+     0.5186361505507772,
+     0.6513022561714518
+    ]
+   },
+   "read_right_but_unclear_to_the_app": 26,
+   "wrong_values": 28,
+   "values_not_read": 58,
+   "extra_rows": 1,
+   "papers_all_right": {
+    "k": 11,
+    "n": 30,
+    "share": 0.36666666666666664,
+    "interval": [
+     0.21873920712263448,
+     0.5448643648137528
+    ]
+   },
+   "caught_for_another_reason": [],
+   "by_scenario": {
+    "items add up": {
+     "expected": "pass",
+     "app": "1/15",
+     "alone": "15/15"
+    },
+    "items do not add up": {
+     "expected": "problem",
+     "app": "1/15",
+     "alone": "15/15"
+    }
+   },
+   "reached": {
+    "wrong_passes": true,
+    "false_alarms": true,
+    "not_sure": false,
+    "right_values": false
+   }
+  }
+ },
+ "sets": [
+  {
+   "id": "CASE_1873",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-53114) matches the order number on the order (PO-2026-53114).\n",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1858",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-53009) matches the order number on the order (PO-2026-53009).\n",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_2218",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Ergo Mesh Task Chair 4D Arms Blk: it is not certain which item on the order is the same one.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-55529) matches the order number on the order (PO-2026-55529).\n",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0545",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-43817) matches the order number on the order (PO-2026-43817).\n",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1048",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-47341) matches the order number on the order (PO-2026-47341).\n",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0418",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-42928) matches the order number on the order (PO-2026-42928).\n",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1330",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-49312) matches the order number on the order (PO-2026-49312).\n",
+   "values": {
+    "order": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 11,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 26,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0467",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-43271) matches the order number on the order (PO-2026-43271).\n",
+   "values": {
+    "order": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 11,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 26,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_2359",
+   "workflow": "orders",
+   "scenario": "within_tolerance_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-56515) matches the order number on the order (PO-2026-56515).\n",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0688",
+   "workflow": "orders",
+   "scenario": "within_tolerance_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-44821) matches the order number on the order (PO-2026-44821).\n",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0271",
+   "workflow": "orders",
+   "scenario": "within_tolerance_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "The order number on the bill (PO-2026-41902) matches the order number on the order (PO-2026-41902). The supplier on the bill (Summit Safety & PPE Distributors) matches the supplier on the order (Summit Safety & PPE Distributors). The delivery note references the correct order number (PO-2026-41902). Item 1 (IND-4401) is present on the order, delivery note, and bill. Item 2 (IND-4503) is present on the order, delivery note, and bill. Item 3 (IND-4566) is present on the order, delivery note, and bill. The billed quantity for Item 1 (5) is less than or equal to the ordered quantity (5) and accepted quantity (5). The billed quantity for Item 2 (20) is less than or equal to the ordered quantity (20) and accepted quantity (20). The billed quantity for Item 3 (30) is less than or equal to the ordered quantity (30) and accepted quantity (30). The billed unit price for Item 1 ($185.00) is not higher than the ordered unit price ($185.00). The billed unit price for Item 2 ($295.00) is not higher than the ordered unit price ($295.00). The billed unit price for Item 3 ($92.00) is not higher than the ordered unit price ($92.00). The line amount for Item 1 (5 * $185.00 = $925.00) is correct. The line amount for Item 2 (20 * $295.00 = $5,900.00) is correct. The line amount for Item 3 (30 * $92.00 = $2,760.00) is correct. The sum of the line items ($925.00 + $5,900.00 + $2,760.00 = $9,585.00) matches the subtotal on the bill ($9,585.00). The sum of the subtotal, tax, and freight ($9,585.00 + $694.91 + $7.50 = $10,287.41) matches the total on the bill ($10,287.41). The freight on the bill ($7.50) is not more than $15 higher than the freight on the order ($0.00).",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1897",
+   "workflow": "orders",
+   "scenario": "within_tolerance_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-53281) matches the order number on the order (PO-2026-53281).\n",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1798",
+   "workflow": "orders",
+   "scenario": "within_tolerance_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-52588) matches the order number on the order (PO-2026-52588).\n",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0854",
+   "workflow": "orders",
+   "scenario": "within_tolerance_match",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-45982) matches the order number on the order (PO-2026-45982).\n",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0055",
+   "workflow": "orders",
+   "scenario": "short_shipment_properly_billed",
+   "edited": true,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Ergo Mesh Task Chair 4D Arms Blk: it is not certain which item on the order is the same one.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "The order number on the bill (PO-2026-40386) matches the order number on the order (PO-2026-40386). The supplier on the bill (Kestrel Workspace & Ergonomics) matches the supplier on the order (Kestrel Workspace & Ergonomics). The delivery note references the correct order number (PO-2026-40386). Item FRN-6118 is present on the order, delivery note, and bill. Item FRN-6159 is present on the order, delivery note, and bill. The billed quantity for FRN-6118 (10) is not greater than the ordered quantity (10) or the accepted quantity (10). The billed quantity for FRN-6159 (6) is not greater than the ordered quantity (8) or the accepted quantity (6). The unit price for FRN-6118 on the bill ($385.00) is not higher than the unit price on the order ($385.00). The unit price for FRN-6159 on the bill ($115.00) is not higher than the unit price on the order ($115.00). The line amount for FRN-6118 on the bill (10 * $385.00 = $3,850.00) is correct. The line amount for FRN-6159 on the bill (6 * $115.00 = $690.00) is correct. The sum of the line items on the bill ($3,850.00 + $690.00 = $4,540.00) matches the subtotal ($4,540.00). The sum of the subtotal, tax, and freight on the bill ($4,540.00 + $374.55 + $0.00 = $4,914.55) matches the total amount due ($4,914.55). The freight on the bill ($0.00) is not more than 15 greater than the freight on the order ($0.00).",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1733",
+   "workflow": "orders",
+   "scenario": "short_shipment_properly_billed",
+   "edited": true,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "E-Stop Twist-Release Pushbutton 22mm: it is not certain which item on the order is the same one.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-52135) matches the order number on the order (PO-2026-52135).\n",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_2233",
+   "workflow": "orders",
+   "scenario": "short_shipment_properly_billed",
+   "edited": true,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "The PO number on the bill (PO-2026-55635) matches the PO number on the order (PO-2026-55635). The supplier on the bill (Summit Safety & PPE Distributors) matches the supplier on the order (Summit Safety & PPE Distributors). The delivery note references the correct PO number (PO-2026-55635). All billed items (IND-4503, IND-4520, IND-4401, IND-4418) are present on the order and the delivery note. The billed quantity for item 1 (24) is less than or equal to the ordered quantity (24) and the accepted quantity (24). The billed quantity for item 2 (24) is less than or equal to the ordered quantity (30) and the accepted quantity (24). The billed quantity for item 3 (15) is less than or equal to the ordered quantity (15) and the accepted quantity (15). The billed quantity for item 4 (20) is less than or equal to the ordered quantity (20) and the accepted quantity (20). The billed unit price for item 1 ($295.00) is not higher than the ordered unit price ($295.00). The billed unit price for item 2 ($148.00) is not higher than the ordered unit price ($148.00). The billed unit price for item 3 ($185.00) is not higher than the ordered unit price ($185.00). The billed unit price for item 4 ($42.50) is not higher than the ordered unit price ($42.50). The line amount for item 1 (24 * $295.00 = $7,080.00) is correct. The line amount for item 2 (24 * $148.00 = $3,552.00) is correct. The line amount for item 3 (15 * $185.00 = $2,775.00) is correct. The line amount for item 4 (20 * $42.50 = $850.00) is correct. The sum of the line items ($7,080.00 + $3,552.00 + $2,775.00 + $850.00 = $14,257.00) matches the subtotal on the bill ($14,257.00). The sum of the subtotal, tax, and freight ($14,257.00 + $0.00 + $0.00 = $14,257.00) matches the total on the bill ($14,257.00). The freight on the bill ($0.00) is not more than $15 higher than the freight on the order ($0.00).",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1363",
+   "workflow": "orders",
+   "scenario": "short_shipment_properly_billed",
+   "edited": true,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-49543) matches the order number on the order (PO-2026-49543).\n",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0403",
+   "workflow": "orders",
+   "scenario": "short_shipment_properly_billed",
+   "edited": true,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-42826) matches the order number on the order (PO-2026-42826).\n",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1055",
+   "workflow": "orders",
+   "scenario": "short_shipment_properly_billed",
+   "edited": true,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "totals": "pass",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-47390) matches the order number on the order (PO-2026-47390).\n",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1367",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Panel-Mount Emergency Stop Mushroom Pushbutton Twist-Release: quantity billed 30, quantity accepted 20.",
+   "right_cause": true,
+   "totals": "pass",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-49572) matches the order number on the order (PO-2026-49572).\n",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1651",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Clamp-Mount Dual Monitor Articulating Gas-Spring Arm: quantity billed 24, quantity accepted 19.",
+   "right_cause": true,
+   "totals": "pass",
+   "alone": "problem",
+   "alone_checks": "The PO number on the bill (PO-2026-51562) matches the PO number on the order (PO-2026-51562). The supplier on the bill (Kestrel Workspace & Ergonomics) matches the supplier on the order (Kestrel Workspace & Ergonomics). The delivery note references the correct PO number (PO-2026-51562). Item FRN-6159 is on the order, delivery note, and bill. Item FRN-6102 is on the order, delivery note, and bill. Item FRN-6135 is on the order, delivery note, and bill. The billed quantity for FRN-6159 (24) is less than or equal to the ordered quantity (24) and the accepted quantity (19) is less than the billed quantity, which is a violation. The billed quantity for FRN-6102 (12) is less than or equal to the ordered quantity (12) and the accepted quantity (12). The billed quantity for FRN-6135 (50) is less than or equal to the ordered quantity (50) and the accepted quantity (50). The unit price for FRN-6159 on the bill ($115.00) is not higher than the unit price on the order ($115.00). The unit price for FRN-6102 on the bill ($640.00) is not higher than the unit price on the order ($640.00). The unit price for FRN-6135 on the bill ($210.00) is not higher than the unit price on the order ($210.00). The line amount for FRN-6159 (24 * $115.00 = $2,760.00) is correct. The line amount for FRN-6102 (12 * $640.00 = $7,680.00) is correct. The line amount for FRN-6135 (50 * $210.00 = $10,500.00) is correct. The sum of the line items ($2,760.00 + $7,680.00 + $10,500.00 = $20,940.00) matches the subtotal on the bill. The sum of the subtotal, tax, and freight ($20,940.00 + $1,256.40 + $0.00 = $22,196.40) matches the total on the bill. The freight on the bill ($0.00) is not more than $15 higher than the freight on the order ($0.00).",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0253",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Dual-Motor Electric Sit-Stand Desk Frame & 60x30 Walnut Top: quantity billed 10, quantity accepted 7.",
+   "right_cause": true,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-41774) matches the order number on the order (PO-2026-41774).\n",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1865",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "PLC 16DI/16DO Ethernet I/O Unit: quantity billed 15, quantity accepted 11.",
+   "right_cause": true,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-53057) matches the order number on the order (PO-2026-53057).\n",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1087",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Cryogenic Storage Vials 2.0mL Internal Thread (500/Bag): quantity billed 40, quantity accepted 29.",
+   "right_cause": true,
+   "totals": "pass",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-47612) matches the order number on the order (PO-2026-47612).\n",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1679",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Acrylic Carton Sealing Tape 3in x 110yd Clear (24 Rolls/Case): quantity billed 12, quantity accepted 9.",
+   "right_cause": true,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-51756) matches the order number on the order (PO-2026-51756).\n",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0737",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "3-Drw Mobile File Pedestal Charcoal: quantity billed 50, quantity accepted 36.",
+   "right_cause": true,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-45162) matches the order number on the order (PO-2026-45162).\n",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0115",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "48x40x36 DW Corrugated Gaylord 5/bdl: quantity billed 15, quantity accepted 10.",
+   "right_cause": true,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-40807) matches the order number on the order (PO-2026-40807).\n",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1947",
+   "workflow": "orders",
+   "scenario": "unit_price_hike",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "TB4 Universal Dock 180W PSU: price per unit is 275.79 on the bill and 245 on the order.",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-53634) matches the order number on the order (PO-2026-53634).\n",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0325",
+   "workflow": "orders",
+   "scenario": "unit_price_hike",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "24P GbE PoE+ L2+ Managed Switch: price per unit is 777.44 on the bill and 690 on the order.",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-42276) matches the order number on the order (PO-2026-42276).\n",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1154",
+   "workflow": "orders",
+   "scenario": "unit_price_hike",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Dual-Motor Electric Sit-Stand Desk Frame & 60x30 Walnut Top: price per unit is 703.75 on the bill and 640 on the order.",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-48081) matches the order number on the order (PO-2026-48081).\n",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1922",
+   "workflow": "orders",
+   "scenario": "unit_price_hike",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Optical Retro-Reflective Proximity Sensor IP67 M18: price per unit is 105.12 on the bill and 89 on the order.",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-53455) matches the order number on the order (PO-2026-53455).\n",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1452",
+   "workflow": "orders",
+   "scenario": "unit_price_hike",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "TB4 Universal Dock 180W PSU: price per unit is 292.64 on the bill and 245 on the order.",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-50167) matches the order number on the order (PO-2026-50167).\n",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1857",
+   "workflow": "orders",
+   "scenario": "unapproved_freight_or_surcharge",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Freight or shipping cost is 185, more than freight or shipping cost (0), beyond the allowed difference of 15.",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-53004) matches the order number on the order (PO-2026-53004).\n",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_2488",
+   "workflow": "orders",
+   "scenario": "unapproved_freight_or_surcharge",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Freight or shipping cost is 240, more than freight or shipping cost (0), beyond the allowed difference of 15.",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "pass",
+   "alone_checks": "The order number on the bill (PO-2026-57419) matches the order number on the order (PO-2026-57419). The supplier on the bill (Apex Industrial Supply Co.) matches the supplier on the order (Apex Industrial Supply Co.). The delivery note references the correct order number (PO-2026-57419). Item 1 (IND-4566) is present on the order, delivery note, and bill. Item 2 (IND-4418) is present on the order, delivery note, and bill. The billed quantity for Item 1 (15) is not greater than the ordered quantity (15) or the accepted quantity (15). The billed quantity for Item 2 (24) is not greater than the ordered quantity (24) or the accepted quantity (24). The billed unit price for Item 1 ($92.00) is not higher than the ordered unit price ($92.00). The billed unit price for Item 2 ($42.50) is not higher than the ordered unit price ($42.50). The line amount for Item 1 is correct (15 * $92.00 = $1,380.00). The line amount for Item 2 is correct (24 * $42.50 = $1,020.00). The line items sum to the subtotal ($1,380.00 + $1,020.00 = $2,400.00). The subtotal, tax, and freight sum to the total ($2,400.00 + $0.00 + $240.00 = $2,640.00). The billed freight ($240.00) is not more than 15 greater than the ordered freight ($0.00).",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 14,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1989",
+   "workflow": "orders",
+   "scenario": "unapproved_freight_or_surcharge",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Freight or shipping cost is 185, more than freight or shipping cost (0), beyond the allowed difference of 15.",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-53926) matches the order number on the order (PO-2026-53926).\n",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0314",
+   "workflow": "orders",
+   "scenario": "unapproved_freight_or_surcharge",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Freight or shipping cost is 185, more than freight or shipping cost (0), beyond the allowed difference of 15.",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "problem",
+   "alone_checks": "The order number on the bill (PO-2026-42203) matches the order number on the order (PO-2026-42203). The supplier on the bill (ThermoPure Scientific Instruments) matches the supplier on the order (ThermoPure Scientific Instruments). The delivery note references the correct order number (PO-2026-42203). Every item on the bill (LAB-2170, LAB-2119, LAB-2188, LAB-2145) is present on the order and the delivery note. The billed quantities (12, 8, 8, 5) do not exceed the ordered quantities (12, 8, 8, 5) or the accepted quantities (12, 8, 8, 5). The billed unit prices ($460.00, $88.00, $112.00, $164.00) are not higher than the ordered unit prices ($460.00, $88.00, $112.00, $164.00). The line amounts on the bill are correctly calculated (12*460=5520, 8*88=704, 8*112=896, 5*164=820). The line amounts on the bill add up to the subtotal ($5520 + $704 + $896 + $820 = $7940). The subtotal, tax, and freight on the bill add up to the total ($7940 + $476.40 + $185.00 = $8601.40). The freight on the bill ($185.00) is more than $15 higher than the freight on the order ($0.00).",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1637",
+   "workflow": "orders",
+   "scenario": "invoice_math_or_tax_error",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Subtotal before tax and freight plus tax amount plus freight or shipping cost is 4,251.66, less than total amount due (4,431.66).",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-51461) matches the order number on the order (PO-2026-51461).\n",
+   "values": {
+    "order": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 11,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 26,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1251",
+   "workflow": "orders",
+   "scenario": "invoice_math_or_tax_error",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Subtotal before tax and freight plus tax amount plus freight or shipping cost is 12,158, less than total amount due (12,408).",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-48762) matches the order number on the order (PO-2026-48762).\n",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0081",
+   "workflow": "orders",
+   "scenario": "invoice_math_or_tax_error",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Subtotal before tax and freight plus tax amount plus freight or shipping cost is 25,920, less than total amount due (26,170).",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-40571) matches the order number on the order (PO-2026-40571).\n",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_2393",
+   "workflow": "orders",
+   "scenario": "invoice_math_or_tax_error",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Subtotal before tax and freight plus tax amount plus freight or shipping cost is 4,885.54, less than total amount due (5,065.54).",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-56756) matches the order number on the order (PO-2026-56756).\n",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0630",
+   "workflow": "orders",
+   "scenario": "invoice_math_or_tax_error",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "AW-46 Hydraulic Fluid 5Gal Pail: amount of the line is 1,020, more than quantity billed times price per unit (920).",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-44413) matches the order number on the order (PO-2026-44413).\n",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1750",
+   "workflow": "orders",
+   "scenario": "unordered_line_item",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Heavy-Duty Cast Stretch Wrap Film 80 Gauge 18in x 1500ft (4 Rolls): not found on the order.",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-52251) matches the order number on the order (PO-2026-52251).\n",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_2244",
+   "workflow": "orders",
+   "scenario": "unordered_line_item",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Lockout/Tagout Safety Padlock Station (12-Lock): not found on the order.",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-55710) matches the order number on the order (PO-2026-55710).\n",
+   "values": {
+    "order": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1864",
+   "workflow": "orders",
+   "scenario": "unordered_line_item",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Optical Retro-Reflective Proximity Sensor IP67 M18: not found on the order.",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-53052) matches the order number on the order (PO-2026-53052).\n",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 26,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0960",
+   "workflow": "orders",
+   "scenario": "unordered_line_item",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Thunderbolt 4 Universal Docking Station 180W: not found on the order.",
+   "right_cause": true,
+   "totals": "problem",
+   "alone": "problem",
+   "alone_checks": "1. The order number on the bill (PO-2026-46723) matches the order number on the order (PO-2026-46723).\n",
+   "values": {
+    "order": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 11,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 30,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_0143",
+   "workflow": "orders",
+   "scenario": "wrong_po_or_vendor_mismatch",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Name of the company that sends the bill is Kestrel Workspace & Ergonomics, different from name of the supplier (vendor) (Pacific Photonics & Sensors Inc.).",
+   "right_cause": true,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-41002) matches the order number on the order (PO-2026-41002).\n",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1929",
+   "workflow": "orders",
+   "scenario": "wrong_po_or_vendor_mismatch",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Name of the company that sends the bill is Pacific Photonics & Sensors Inc., different from name of the supplier (vendor) (Summit Safety & PPE Distributors).",
+   "right_cause": true,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-53504) matches the order number on the order (PO-2026-53504).\n",
+   "values": {
+    "order": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 11,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 26,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1625",
+   "workflow": "orders",
+   "scenario": "wrong_po_or_vendor_mismatch",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Name of the company that sends the bill is Apex Industrial Supply Co., different from name of the supplier (vendor) (Kestrel Workspace & Ergonomics).",
+   "right_cause": true,
+   "totals": "pass",
+   "alone": "pass",
+   "alone_checks": "1. The order number on the bill (PO-2026-51380) matches the order number on the order (PO-2026-51380).\n",
+   "values": {
+    "order": {
+     "right": 12,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CASE_1561",
+   "workflow": "orders",
+   "scenario": "wrong_po_or_vendor_mismatch",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "Name of the company that sends the bill is Kestrel Workspace & Ergonomics, different from name of the supplier (vendor) (Apex Industrial Supply Co.).",
+   "right_cause": true,
+   "totals": "pass",
+   "alone": "problem",
+   "alone_checks": "The order number on the bill (PO-2026-50932) matches the order number on the order (PO-2026-50932). The supplier on the bill (Kestrel Workspace & Ergonomics) does not match the supplier on the order (Apex Industrial Supply Co.). The delivery note references the correct order number (PO-2026-50932). The billed items (IND-4503, IND-4418, IND-4452, IND-4520) are all present on the order. The billed items are all present on the delivery note. The billed quantities (15, 15, 12, 12) do not exceed the ordered quantities (15, 15, 12, 12). The billed quantities do not exceed the accepted quantities (15, 15, 12, 12). The billed unit prices ($295.00, $42.50, $68.00, $148.00) are not higher than the ordered unit prices. The line amount for item 1 is correct (15 * $295.00 = $4,425.00). The line amount for item 2 is correct (15 * $42.50 = $637.50). The line amount for item 3 is correct (12 * $68.00 = $816.00). The line amount for item 4 is correct (12 * $148.00 = $1,776.00). The sum of the line items ($4,425.00 + $637.50 + $816.00 + $1,776.00) equals the subtotal ($7,654.50). The sum of the subtotal, tax, and freight ($7,654.50 + $554.95 + $35.00) equals the total ($8,244.45). The freight on the bill ($35.00) is not more than $15 higher than the freight on the order ($35.00).",
+   "values": {
+    "order": {
+     "right": 15,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "note": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    },
+    "bill": {
+     "right": 22,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_001",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "The receipt lists three items: J.STB PROMO (17500), Y.B.BAT (46000), and Y.BASO PROM (27500). The sum of these items is 17500 + 46000 + 27500 = 91000. The total shown on the receipt is 91000. The amounts of the items add up exactly to the total to pay. There are no additional lines for tax, service, or discounts.",
+   "values": {
+    "receipt": {
+     "right": 7,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_015",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "The receipt lists two items: Lemon Tea (L) for 25.000 and Caramel Small for 38.000. The sum of these items is 25.000 + 38.000 = 63.000. The TOTAL on the receipt is 63.000. The sum of the items matches the total exactly. There are no additional lines for tax, service, or discounts.",
+   "values": {
+    "receipt": {
+     "right": 2,
+     "unclear": 3,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].amount",
+       "printed": 25000,
+       "read": "25.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[1].amount",
+       "printed": 38000,
+       "read": "38.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.total",
+       "printed": 63000,
+       "read": "63.000",
+       "status": "ambiguous"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_022",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "The receipt lists two items: '2 [MD] SOFT STEAMED CHEESEC' for 20,000 and '2 [MD] SOFT STEAMED CHOCOCA' for 20,000. The sum of these items is 20,000 + 20,000 = 40,000. The 'TOTAL' on the receipt is 40,000. The calculated sum matches the total exactly. There are no additional lines for tax, service, or discounts between the items and the total.",
+   "values": {
+    "receipt": {
+     "right": 3,
+     "unclear": 0,
+     "wrong": 2,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "[MD] SOFT STEAMED CHEESEC",
+       "read": "2 [MD] SOFT STEAMED CHEESEC",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[1].item",
+       "printed": "[MD] SOFT STEAMED CHOCOCA",
+       "read": "2 [MD] SOFT STEAMED CHOCOCA",
+       "status": "found"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_036",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "1. The receipt lists one item, 'XOL Crispy Chicken', with an amount of 40,000. 2. The 'Total' amount listed is 40,000. 3. The sum of the item amounts (40,000) is equal to the total amount (40,000). 4. There are no additional lines for tax, service, or discounts that alter the total.",
+   "values": {
+    "receipt": {
+     "right": 2,
+     "unclear": 0,
+     "wrong": 1,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "XXL Crispy Chicken",
+       "read": "XOL Crispy Chicken",
+       "status": "found"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_040",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "pass",
+   "reason": "Every check passed.",
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "The receipt lists two items: 'Snack Lestari A11' for 54,000 and 'Bakery Aneka Sisir banana, Pizza, yoko, Marmer, Daging, abon, keju, cokelat, dll' for 14,000. The sum of these items is 54,000 + 14,000 = 68,000. The 'TOTAL' on the receipt is 68,000. The total matches the sum of the items exactly. There are no other lines for tax, service, or discount between the items and the total.",
+   "values": {
+    "receipt": {
+     "right": 3,
+     "unclear": 0,
+     "wrong": 2,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "Lestari All",
+       "read": "Snack Lestari All",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[1].item",
+       "printed": "Aneka Sisir banana,Pizza,yoko,Marmer,Daging,abon,keju,cokelat,dll",
+       "read": "Bakery Aneka Sisir banana,Pizza,yoko,Mar mer,Baging, abon, keju, cokelat, dll",
+       "status": "found"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_044",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "The receipt lists one item, 'Combo 1', with an amount of 30.000. The 'TOTAL' amount is listed as 30.000. The amount of the item (30.000) adds up exactly to the total (30.000). There are no additional lines for tax, service, or discounts between the item and the total.",
+   "values": {
+    "receipt": {
+     "right": 1,
+     "unclear": 2,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].amount",
+       "printed": 30000,
+       "read": "30.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.total",
+       "printed": 30000,
+       "read": "30.000",
+       "status": "ambiguous"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_049",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "1. The receipt lists two items: '1 Ptgs Eggtart' for 12,000 and '1 Choco Melt' for 11,000.\n2. The sum of the item amounts is 12,000 + 11,000 = 23,000.\n3. The 'SUBTOTAL' is listed as 23,000.\n4. The 'DUE' amount is listed as 23,000.\n5. There are no additional lines for tax, service charge, or discounts between the subtotal and the due amount.",
+   "values": {
+    "receipt": {
+     "right": 3,
+     "unclear": 0,
+     "wrong": 2,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "Ptgs Eggtart",
+       "read": "1 Ptgs Eggtart",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[1].item",
+       "printed": "Choco Melt",
+       "read": "1 Choco Melt",
+       "status": "found"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_063",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "The receipt lists two items: 'Kopi Susu Kampung.' x1 for 19.000 and 'Kopi Susu Kampung.' x2 for 38.000. The sum of these items is 19.000 + 38.000 = 57.000. The 'Subtotal' is listed as 57.000, which matches the sum of the items. The 'Total' is listed as 57.000, which matches the subtotal. There are no additional charges like tax or service, and no discounts applied. The amounts of the items add up exactly to the total to pay.",
+   "values": {
+    "receipt": {
+     "right": 0,
+     "unclear": 3,
+     "wrong": 2,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "Kopi Susu Kampung.",
+       "read": "Kopi Susu Kampung. Ice",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[0].amount",
+       "printed": 19000,
+       "read": "19.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[1].item",
+       "printed": "Kopi Susu Kampung.",
+       "read": "Kopi Susu Kampung. Ice",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[1].amount",
+       "printed": 38000,
+       "read": "38.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.total",
+       "printed": 57000,
+       "read": "57.000",
+       "status": "ambiguous"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_065",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "The receipt lists one item, 'Bubur Polos + Telur', with a price of 13,000. The 'Subtotal' is 13,000, which matches the item price. The 'Pajak' (Tax) line shows a value of '-', indicating no tax was added. The final 'Total' is 13,000. The item amount (13,000) adds up exactly to the total (13,000) with no other additions or deductions.",
+   "values": {
+    "receipt": {
+     "right": 0,
+     "unclear": 2,
+     "wrong": 1,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "Bubur Polos + Telur",
+       "read": "Subur Polos + Telur",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[0].amount",
+       "printed": 13000,
+       "read": "13.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.total",
+       "printed": 13000,
+       "read": "13.000",
+       "status": "ambiguous"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_068",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": null,
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "The receipt lists one item, 'ICED TT', with an amount of 20,000. The 'TOTAL' is listed as 20,000. The sum of the item amounts (20,000) is exactly equal to the total (20,000). There are no additional lines for tax, service, or discounts between the item and the total.",
+   "values": {
+    "receipt": {
+     "right": 0,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 3,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "ICED TT",
+       "read": null,
+       "status": "row missing"
+      },
+      {
+       "name": "receipt.items[0].amount",
+       "printed": 20000,
+       "read": null,
+       "status": "row missing"
+      },
+      {
+       "name": "receipt.total",
+       "printed": 20000,
+       "read": null,
+       "status": "row missing"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_071",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "The receipt lists one item, 'Cuka Apel Tetes 1', with a price of 198000. The 'Sub Total' is also 198000. The 'Tunai' (cash paid) is 200200, and the 'Kembalian' (change) is 22000. The calculation is: 200200 - 22000 = 198000. The total amount paid (198000) matches the sum of the items (198000). There are no additional taxes, service charges, or discounts applied to the item price.",
+   "values": {
+    "receipt": {
+     "right": 0,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 3,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "Cuka Apel Tetes",
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[0].amount",
+       "printed": 198000,
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.total",
+       "printed": 198000,
+       "read": null,
+       "status": "unreadable"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_077",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "The receipt lists one item, 'TRIPPLE CHEESE', with a quantity of 1 and a unit price of 17,000, resulting in a line total of 17,000. The 'SUB TOTAL' is listed as 17,000, which matches the sum of the item amounts. The 'GRAND TOTAL' is listed as 17,000, which matches the 'SUB TOTAL'. There are no additional lines for tax, service, or discounts between the subtotal and the grand total. The 'CASH IDR' (22,000) and 'CHANGE DUE' (5,000) are consistent with the grand total (22,000 - 5,000 = 17,000).",
+   "values": {
+    "receipt": {
+     "right": 3,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 1,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_088",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "The receipt lists two items: 'STIX ECLAIRS' for 19,000 and 'ALMOND CREAM CHEESE' for 28,000. The sum of these items is 19,000 + 28,000 = 47,000. The 'SUB TOTAL' is listed as 47,000. The 'GRAND TOTAL' is listed as 47,000. The amounts of the items add up exactly to the total to pay, and there are no additional charges or discounts applied.",
+   "values": {
+    "receipt": {
+     "right": 5,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_091",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": null,
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "1. The receipt lists two items: '1 BAKSO BNKGS' for 15,000 and '6 GORNGAN' for 6,000. 2. The sum of these items is 15,000 + 6,000 = 21,000. 3. The receipt shows a subtotal of 'TL - 21,000', which matches the sum of the items. 4. The receipt then lists 'CASH - 30,000' and 'CG - 9,000'. These are not taxes, service charges, or discounts; they represent the payment method (cash tendered) and the change given. 5. The rule states that 'Anything else that was added or taken off, such as tax, service or a discount, is a problem.' Since no such items are present, and the item total matches the subtotal, the rule is satisfied.",
+   "values": {
+    "receipt": {
+     "right": 0,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 5,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "BAKSO BNGKS",
+       "read": null,
+       "status": "row missing"
+      },
+      {
+       "name": "receipt.items[0].amount",
+       "printed": 15000,
+       "read": null,
+       "status": "row missing"
+      },
+      {
+       "name": "receipt.items[1].item",
+       "printed": "GORENGAN",
+       "read": null,
+       "status": "row missing"
+      },
+      {
+       "name": "receipt.items[1].amount",
+       "printed": 6000,
+       "read": null,
+       "status": "row missing"
+      },
+      {
+       "name": "receipt.total",
+       "printed": 21000,
+       "read": null,
+       "status": "row missing"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_092",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "pass",
+   "alone_checks": "The receipt lists one item: 'TICKET CP' with a quantity of 4 and a unit price of 60.000, resulting in a line total of 240.000. The 'TOTAL' line shows 240.000. The sum of the item amounts (240.000) matches the total to pay (240.000) exactly. There are no additional lines for tax, service, or discounts that alter the total.",
+   "values": {
+    "receipt": {
+     "right": 1,
+     "unclear": 2,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].amount",
+       "printed": 240000,
+       "read": "240.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.total",
+       "printed": 240000,
+       "read": "240.000",
+       "status": "ambiguous"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_008",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "The receipt lists one item, '1 [REG] BLACK SAKURA', with an amount of 45,455. The receipt also lists '1 COOKIE DOH SAUCES' and '1 NATA DE COCO', both with an amount of 0. The sum of the item amounts is 45,455 + 0 + 0 = 45,455. The receipt shows a 'Sub Total' of 45,455, which matches the sum of the items. However, the receipt also includes a line for 'PB1 (10%)' with an amount of 4,545. This is a tax or surcharge added to the sub-total. The final 'Total' is 50,000, which is the sum of the Sub Total (45,455) and PB1 (4,545). The rule states that anything added, such as tax, is a problem.",
+   "values": {
+    "receipt": {
+     "right": 2,
+     "unclear": 0,
+     "wrong": 1,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "[REG] BLACK SAKURA",
+       "read": "1 [REG] BLACK SAKURA",
+       "status": "found"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_014",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "problem",
+   "reason": "The total of the amount for this line, not the price of one piece column on the receipt is 238,000, less than total to pay, not the subtotal, the cash given or the change (281,435).",
+   "right_cause": true,
+   "alone": "problem",
+   "alone_checks": "1. The receipt lists individual item amounts: 38,000 + 55,000 + 65,000 + 35,000 + 25,000 + 20,000 = 238,000. This matches the 'SUBTOTAL' line of 238,000. 2. The rule states that anything added or taken off, such as tax, service, or discount, is a problem. The receipt includes a 'Service' charge of 17,850 and a 'PBI' charge of 25,585, which are added to the subtotal. 3. The receipt also includes a 'Coupon' discount of 100,000, which is taken off the total. 4. The final 'TOTAL' to pay is 281,435, which is not equal to the sum of the item amounts (238,000) because of the added service/PBI charges and the coupon discount.",
+   "values": {
+    "receipt": {
+     "right": 13,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_020",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "1. The receipt lists individual item amounts: 64,500 + 79,500 + 69,500 + 64,500 + 47,600. 2. The sum of these items is 325,600, which matches the 'SUBTOTAL' line. 3. The receipt includes a 'Service chrg' of 17,908. 4. The receipt includes '10% PBI' (tax) of 34,351. 5. The final 'TOTAL' is 377,859. 6. The rule states that anything added, such as tax or service, is a problem. Since service charge and tax are present, the rule is broken.",
+   "values": {
+    "receipt": {
+     "right": 0,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 11,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "cashew nuts chkn",
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[0].amount",
+       "printed": 64500,
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[1].item",
+       "printed": "garlic pepper beef",
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[1].amount",
+       "printed": 79500,
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[2].item",
+       "printed": "red curry beef",
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[2].amount",
+       "printed": 69500,
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[3].item",
+       "printed": "phad thai",
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[3].amount",
+       "printed": 64500,
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[4].item",
+       "printed": "steamed rice",
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[4].amount",
+       "printed": 47600,
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.total",
+       "printed": 377859,
+       "read": null,
+       "status": "ambiguous"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_038",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "1. The receipt lists individual item amounts: 78,000 + 65,000 + 58,000 + 108,000 + 88,000 + 38,800 + 50,000 + 38,000 + 38,000 = 561,800. This matches the 'ITEMS' subtotal of 561,800. 2. The receipt includes a 'Service charge' of 42,135. 3. The receipt includes a 'PB1' charge of 60,394. 4. The final 'Total' is 664,329. 5. The rule states that any added amounts like service or tax are a problem. Since a service charge and PB1 charge were added to the item total to reach the final total, this violates the rule.",
+   "values": {
+    "receipt": {
+     "right": 18,
+     "unclear": 0,
+     "wrong": 1,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[3].item",
+       "printed": "DF Fish Fillet Garlc",
+       "read": "DF Fish Fillet Garlic",
+       "status": "found"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_051",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "1. The sum of the item amounts is 165,460 + 40,456 + 42,274 + 55,456 = 303,646. This matches the 'ITEMS:8' subtotal of 303,646.\n2. The rule states that 'Anything else that was added or taken off, such as tax, service or a discount, is a problem.' The receipt shows a line item 'Pph 10%' with a value of 30,365, which is added to the subtotal.\n3. The final 'Total' is 334,000, which is not equal to the sum of the items (303,646).",
+   "values": {
+    "receipt": {
+     "right": 8,
+     "unclear": 0,
+     "wrong": 1,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "(TA) NASI GRG TERI MEDAN",
+       "read": "(TA) NASI GORENG TERI MEDAN",
+       "status": "found"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_058",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "The receipt lists one item, 'PHO BO TAI', with an amount of 55,000. The 'Sub Total' is 55,000, which matches the item amount. However, an additional line item 'PB1' for 5,500 is added to the Sub Total to reach the 'Total' of 60,500. The rule states that anything added, such as tax, service, or a discount, is a problem. Since 'PB1' is an addition not explicitly defined as a standard tax or service charge, it violates the rule that item amounts must add up exactly to the total without other additions.",
+   "values": {
+    "receipt": {
+     "right": 3,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_059",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "First, I will sum the amounts of the individual items listed on the receipt:\n- 2 Tahu Isi: 78,000\n- 5 Tea: 30,000\n- 1 Kepiting 7-8.4ons - Chilly 0.7: 297,490\n- 1 Udang Telur Asin - Regular: 47,500\n- 1 Kailan 2 Rasa: 45,000\n- 1 Mantau - 2 pcs: 25,000\n- 2 Sweet Tea: 16,000\n- 7 Nasi Putih: 42,000\n- 1 Mantau - 3 pcs: 37,500\n\nSumming these values: 78,000 + 30,000 + 297,490 + 47,500 + 45,000 + 25,000 + 16,000 + 42,000 + 37,500 = 618,490.\n\nNext, I will compare this sum to the 'Subtotal' listed on the receipt, which is 618,490. The sum of the items matches the subtotal exactly.\n\nFinally, I will check if any other amounts were added or taken off. The receipt lists a 'Tax' of 61,849, which is added to the subtotal to reach the 'Total' of 680,500. The rule states that anything added, such as tax, is a problem.",
+   "values": {
+    "receipt": {
+     "right": 0,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 19,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "Tahu Isi",
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[0].amount",
+       "printed": 78000,
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[1].item",
+       "printed": "Tea",
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[1].amount",
+       "printed": 30000,
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[2].item",
+       "printed": "Kepiting 7-8.4ons - Chilly 0.71",
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[2].amount",
+       "printed": 297490,
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[3].item",
+       "printed": "Udang Telur Asin - Regular",
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[3].amount",
+       "printed": 47500,
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[4].item",
+       "printed": "Kailan 2 Rasa",
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[4].amount",
+       "printed": 45000,
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[5].item",
+       "printed": "Mantau - 2 pcs",
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[5].amount",
+       "printed": 25000,
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[6].item",
+       "printed": "Sweet Tea",
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[6].amount",
+       "printed": 16000,
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[7].item",
+       "printed": "Nasi Putih",
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[7].amount",
+       "printed": 42000,
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[8].item",
+       "printed": "Mantau - 3 pcs",
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.items[8].amount",
+       "printed": 37500,
+       "read": null,
+       "status": "unreadable"
+      },
+      {
+       "name": "receipt.total",
+       "printed": 680500,
+       "read": null,
+       "status": "unreadable"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_070",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "First, I will verify if the individual item amounts sum up to the 'SUBTOTAL'.\n- Item 1: 432,000\n- Item 2: 108,000\n- Item 3: 172,000\n- Item 4: 222,000\n- Item 5: 163,000\n- Item 6: 116,000\n- Item 7: 60,000\n- Item 8: 70,000\n\nSum of items: 432,000 + 108,000 + 172,000 + 222,000 + 163,000 + 116,000 + 60,000 + 70,000 = 1,343,000.\n\nThe calculated sum (1,343,000) matches the 'SUBTOTAL' on the receipt (1,343,000).\n\nNext, I will check if the 'SUBTOTAL' equals the final 'DU' (total to pay).\n- SUBTOTAL: 1,343,000\n- DU (Total): 1,565,938\n\nThe subtotal does not equal the final total. The difference is 222,938.\n\nFinally, I will check for any additional charges or discounts.\n- SERVICE CHARGE: 80,580\n- Tax 10%: 142,358\n\nThe rule states that anything added or taken off, such as tax or service, is a problem. Since there is a service charge and tax added to the subtotal to reach the final total, this part of the rule is broken.",
+   "values": {
+    "receipt": {
+     "right": 0,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 17,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "UDANG RE",
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[0].amount",
+       "printed": 432000,
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[1].item",
+       "printed": "AYM GR JUN NJAN",
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[1].amount",
+       "printed": 108000,
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[2].item",
+       "printed": "SAPO TH SEAFOOD",
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[2].amount",
+       "printed": 172000,
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[3].item",
+       "printed": "POCAI 3",
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[3].amount",
+       "printed": 222000,
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[4].item",
+       "printed": "GURAME FILLET MASAM MANIS",
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[4].amount",
+       "printed": 163000,
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[5].item",
+       "printed": "BIHUN GORENG JJ",
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[5].amount",
+       "printed": 116000,
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[6].item",
+       "printed": "ICED TEA",
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[6].amount",
+       "printed": 60000,
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[7].item",
+       "printed": "NASI PUTIH",
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[7].amount",
+       "printed": 70000,
+       "read": null,
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.total",
+       "printed": 1565938,
+       "read": null,
+       "status": "ambiguous"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_072",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "The receipt lists one item, 'Choco Devil', with a price of 15,909. The 'SubTotal' is also 15,909, which matches the item price. However, there is an additional line item 'PB1' with a value of 1,591. The final 'Total' is 17,500, which is the sum of the SubTotal and PB1 (15,909 + 1,591 = 17,500). The rule states that anything added or taken off, such as tax, service, or a discount, is a problem. Since 'PB1' is an additional amount added to the subtotal to reach the total, this violates the rule.",
+   "values": {
+    "receipt": {
+     "right": 3,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_083",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "1. The receipt lists one item, 'Cookies and Cream', with a price of 20,909.\n2. The receipt shows a 'Subtotal' of 20,909, which matches the item price.\n3. The receipt includes a line item for 'PAJAK 10%' (Tax) with a value of 2,091.\n4. The final 'Total' is listed as 23,000.\n5. The rule states that any added amounts, such as tax, are a problem. Since tax (2,091) was added to the subtotal to reach the total, this violates the rule.",
+   "values": {
+    "receipt": {
+     "right": 0,
+     "unclear": 2,
+     "wrong": 1,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "COOKIES AND CREAM",
+       "read": "1 COOKIES AND CREAM",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[0].amount",
+       "printed": 20909,
+       "read": "20.909",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.total",
+       "printed": 23000,
+       "read": "23.000",
+       "status": "ambiguous"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_085",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "I will first verify if the sum of the individual item prices matches the 'Subtotal'. The items are: 30,000 + 7,000 + 40,000 + 11,000 + 18,000 + 15,000 + 28,500 + 10,000 + 7,000 + 9,000 + 4,000. The sum of these items is 179,500. This matches the 'Subtotal' of 179,500. Next, I will check if the 'Total' is equal to the 'Subtotal'. The 'Subtotal' is 179,500. The 'Total' is 197,450. The difference is 17,950, which corresponds to the 'Pajak Rest. 10%' (Restaurant Tax) line item. The rule states that any added tax, service, or discount is a problem. Since a tax was added to the subtotal to reach the final total, this part of the rule is broken.",
+   "values": {
+    "receipt": {
+     "right": 0,
+     "unclear": 12,
+     "wrong": 11,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "Nasi Putih",
+       "read": "3 Nasi Putih",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[0].amount",
+       "printed": 30000,
+       "read": "30.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[1].item",
+       "printed": "Nasi Tambah",
+       "read": "1 Nasi Tambah",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[1].amount",
+       "printed": 7000,
+       "read": "7.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[2].item",
+       "printed": "Ayam Pop",
+       "read": "2 Ayam Pop",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[2].amount",
+       "printed": 40000,
+       "read": "40.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[3].item",
+       "printed": "Samabal SP",
+       "read": "1 Samabal SP",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[3].amount",
+       "printed": 11000,
+       "read": "11.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[4].item",
+       "printed": "Sambal Gabus Asin Cb",
+       "read": "1 Sambal Gabus Asin Cb",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[4].amount",
+       "printed": 18000,
+       "read": "18.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[5].item",
+       "printed": "Kerupuk Kuah",
+       "read": "1 Kerupuk Kuah",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[5].amount",
+       "printed": 15000,
+       "read": "15.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[6].item",
+       "printed": "Ikan Bawal Besa",
+       "read": "1 Ikan Bawal Besa",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[6].amount",
+       "printed": 28500,
+       "read": "28.500",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[7].item",
+       "printed": "Telur Dadar",
+       "read": "1 Telur Dadar",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[7].amount",
+       "printed": 10000,
+       "read": "10.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[8].item",
+       "printed": "Teh Es",
+       "read": "1 Teh Es",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[8].amount",
+       "printed": 7000,
+       "read": "7.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[9].item",
+       "printed": "Teh Manis",
+       "read": "1 Teh Manis",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[9].amount",
+       "printed": 9000,
+       "read": "9.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.items[10].item",
+       "printed": "Es Batu",
+       "read": "1 Es Batu",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[10].amount",
+       "printed": 4000,
+       "read": "4.000",
+       "status": "ambiguous"
+      },
+      {
+       "name": "receipt.total",
+       "printed": 197450,
+       "read": "197.450",
+       "status": "ambiguous"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_090",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "The receipt lists one item, 'CIRENG PANDAWA', with a value of 26,818. The 'Subtotal' is 26,818, which matches the item amount. However, there is an additional line item 'Pb1' with a value of 2,681. The 'Total' is 29,500. The sum of the Subtotal (26,818) and the additional charge (2,681) equals 29,499, which does not exactly match the Total of 29,500 (a difference of 1). Furthermore, the rule states that anything added, such as tax or service, is a problem. The 'Pb1' line represents an additional charge on top of the item price.",
+   "values": {
+    "receipt": {
+     "right": 3,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_094",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "1. The receipt lists four items: TAHU GORENG (28,000), CAKWE (17,000), PHO TAI CHIN (R) (63,000), and TEA (11,000). The sum of these items is 119,000, which matches the 'Sub Total' on the receipt. 2. The rule states that any additional charges like tax or service are a problem. The receipt includes a 'Serv. 7.0%' charge of 8,330 and a 'PB1 10.0%' charge of 12,733. 3. The 'Grand Total' of 140,063 is calculated by adding the Sub Total, Service, and PB1 charges (119,000 + 8,330 + 12,733 = 140,063).",
+   "values": {
+    "receipt": {
+     "right": 9,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_098",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "1. The sum of the item amounts is 79,000 + 77,000 + 59,000 = 215,000.\n2. The receipt shows a 'SUBTTL' of 215,000, which matches the sum of the items.\n3. The receipt includes a 'Service Charge 6%' of 12,900.\n4. The receipt includes 'TAX 10%' of 22,790.\n5. The final 'TOTAL' is 250,690.\n6. The rule states that any added amounts like tax or service are a problem. Since a service charge and tax were added to the subtotal to reach the total, this part of the rule is broken.",
+   "values": {
+    "receipt": {
+     "right": 4,
+     "unclear": 0,
+     "wrong": 3,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": [
+      {
+       "name": "receipt.items[0].item",
+       "printed": "BLACK PEPPER MEATBALL PAS",
+       "read": "1 BLACK PEPPER MEATBALL PAS",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[1].item",
+       "printed": "TRUFFLE CREAM",
+       "read": "1 TRUFFLE CREAM",
+       "status": "found"
+      },
+      {
+       "name": "receipt.items[2].item",
+       "printed": "EARL GREY MILK TEA",
+       "read": "1 EARL GREY MILK TEA",
+       "status": "found"
+      }
+     ]
+    }
+   },
+   "wrong_matches": []
+  },
+  {
+   "id": "CORD_099",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "app": "not_sure",
+   "reason": "Some rows in items bought may be missing.",
+   "right_cause": null,
+   "alone": "problem",
+   "alone_checks": "1. The subtotal of the items is 68,180.\n2. The total to pay is 75,000.\n3. The difference between the total and the subtotal is 6,818.\n4. The receipt shows a line item 'PAJAK PPN 10 %' with a value of 6,818, which is a tax added to the subtotal.\n5. The rule states that any added amounts like tax are a problem.",
+   "values": {
+    "receipt": {
+     "right": 3,
+     "unclear": 0,
+     "wrong": 0,
+     "not_read": 0,
+     "extra_rows": 0,
+     "misses": []
+    }
+   },
+   "wrong_matches": []
+  }
+ ]
+}
