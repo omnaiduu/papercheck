@@ -9,14 +9,50 @@ export type ScalarField = z.infer<typeof shape.ScalarField>
 export type TableField = z.infer<typeof shape.TableField>
 export type Field = ScalarField | TableField
 
+// Written by hand: inferred from the schema, these are too long for the compiler to write into declarations
 /** Values. The answer of one operation is the input of the next. */
-export type ValueExpr = z.infer<typeof shape.ValueExpr>
+export type ValueExpr =
+  | { const: string | number | boolean | string[] }
+  | { field: string }
+  | { col: string } // the current row, inside every / some / count.where / sum.where
+  | { today: true }
+  | { days: [ValueExpr, ValueExpr] } // whole days from the first date to the second
+  | { add: ValueExpr[] }
+  | { sub: [ValueExpr, ValueExpr] }
+  | { mul: ValueExpr[] }
+  | { div: [ValueExpr, ValueExpr] }
+  | { min: ValueExpr[] }
+  | { max: ValueExpr[] }
+  | { sum: { table: string; col: string; where?: Expr } }
+  | { count: { table: string; where?: Expr } }
+  /** Column of the row(s) in another table that name the same item as the current row. Several rows: numbers are added. */
+  | { matched: { table: string; col: string } }
 
 export type Tolerance = z.infer<typeof shape.Tolerance>
 export type CompareOp = "eq" | "ne" | "lt" | "le" | "gt" | "ge"
 
 /** Conditions. True means the papers pass. */
-export type Expr = z.infer<typeof shape.Expr>
+export type Expr =
+  | { and: Expr[] }
+  | { or: Expr[] }
+  | { not: Expr }
+  | { if: [Expr, Expr] } // if the first holds, the second must hold
+  | { eq: [ValueExpr, ValueExpr]; allow?: Tolerance }
+  | { ne: [ValueExpr, ValueExpr]; allow?: Tolerance }
+  | { lt: [ValueExpr, ValueExpr]; allow?: Tolerance }
+  | { le: [ValueExpr, ValueExpr]; allow?: Tolerance }
+  | { gt: [ValueExpr, ValueExpr]; allow?: Tolerance }
+  | { ge: [ValueExpr, ValueExpr]; allow?: Tolerance }
+  | { in: [ValueExpr, ValueExpr] }
+  | { contains: [ValueExpr, ValueExpr] }
+  | { present: { field: string } | { col: string } }
+  | { missing: { field: string } | { col: string } }
+  | { is_true: { field: string } | { col: string } }
+  | { every: { table: string; check: Expr } }
+  | { some: { table: string; check: Expr } }
+  | { has_match: { table: string } } // the current row names an item that is also in this table
+  /** A narrow yes/no question for the model, for what no fixed operation can decide. Labelled as an AI opinion. */
+  | { ask: { id: string; documents: string[]; question: string } }
 
 export type Verdict = z.infer<typeof shape.Verdict>
 
@@ -82,7 +118,8 @@ export type RunMode = "test" | "live"
 /** "workflow": started by the action of another run. */
 export type RunSource = "website" | "email" | "api" | "workflow"
 export type RunStatus = "queued" | "running" | "done" | "failed"
-export type StepKind = "prepare" | "sort" | "read" | "match" | "ask" | "decide" | "act"
+export type StepKind =
+  "prepare" | "sort" | "read" | "match" | "ask" | "decide" | "act"
 export interface RunStep {
   seq: number
   kind: StepKind
@@ -176,7 +213,14 @@ export interface Analytics {
   averageMs: number | null
   waitingForReview: number
   topReasons: { text: string; count: number }[]
-  tests: { total: number; right: number; wrong: number; unsure: number; failed: number; lastRunAt: string | null }
+  tests: {
+    total: number
+    right: number
+    wrong: number
+    unsure: number
+    failed: number
+    lastRunAt: string | null
+  }
   /** The last 12 times that all tests were run together and have ended, oldest first. */
   testRounds: TestRound[]
 }

@@ -3,6 +3,8 @@ import { HttpResponse, http } from "msw"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import type { RunDetail } from "@shared/types"
 import { api } from "@/lib/api"
+import { client } from "@/lib/trpc"
+import { mockCalls } from "@/mocks/trpc"
 import { open, server } from "./setup"
 
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }))
@@ -36,21 +38,25 @@ describe("the time zone", () => {
       http.post("/api/workflows/:id/runs", ({ request }) => {
         seen.push(request.headers.get("X-Time-Zone"))
         return HttpResponse.json({})
+      }),
+      ...mockCalls({
+        chat: () => ({ message: "What?", draft: null, explanation: [] }),
       })
     )
+    server.events.on("request:start", ({ request }) => {
+      if (request.url.includes("/api/trpc/chat"))
+        seen.push(request.headers.get("X-Time-Zone"))
+    })
     await api.startRun("w", [], "test", null, "key")
-    expect(seen).toEqual([HERE])
+    await api.chat([{ role: "user", content: "A form" }])
+    expect(seen).toEqual([HERE, HERE])
   })
   it("shows in a result as the day that was used, when the rule asks for today", async () => {
     const router = await open("/")
-    const get = (path: string) =>
-      fetch(new URL(path, window.location.origin)).then((r) => r.json())
-    const [{ id }] = (await get("/api/runs?review=1")) as RunDetail[]
-    const run = (await get(`/api/runs/${id}`)) as RunDetail
+    const [{ id }] = await client.runs.list.query({ review: true })
+    const run = await client.runs.get.query({ id })
     const show = async (name: string, over: Partial<RunDetail>) => {
-      server.use(
-        http.get("/api/runs/:id", () => HttpResponse.json({ ...run, ...over }))
-      )
+      server.use(...mockCalls({ runs: { get: () => ({ ...run, ...over }) } }))
       await act(() =>
         router.navigate({ to: "/runs/$id", params: { id: name } })
       )

@@ -17,6 +17,8 @@ import {
   newWorkflow,
   scripted,
   uploadForm,
+  query,
+  mutate,
 } from "./helpers"
 
 const DAY = 86_400_000
@@ -60,8 +62,8 @@ async function add(workflowId: string, rows: Row[]) {
     )
   )
 }
-const get = async (id: string, q = "") => {
-  const r = await asOwner(`/api/workflows/${id}/analytics${q}`)
+const get = async (id: string, days?: number) => {
+  const r = await asOwner(query("workflows.analytics", { id, days }))
   expect(r.status).toBe(200)
   return (await r.json()) as Analytics
 }
@@ -91,7 +93,7 @@ describe("analytics", () => {
       { status: "failed", ago: 2, ms: 2000, review: true },
       { verdict: "pass", ago: 40, ms: 2000 },
     ])
-    const a = await get(id, "?days=7")
+    const a = await get(id, 7)
     expect(a.live).toEqual({
       total: 6,
       pass: 2,
@@ -175,7 +177,7 @@ describe("analytics", () => {
     })
     expect(a.tests.lastRunAt!.slice(0, 10)).toBe(at(0).slice(0, 10))
     const list = (await (
-      await asOwner("/api/workflows")
+      await asOwner(query("workflows.list"))
     ).json()) as WorkflowSummary[]
     expect(list.find((x) => x.id === id)!.counts).toEqual(a.live)
   })
@@ -229,14 +231,14 @@ describe("analytics", () => {
       })
       tests.push(((await saved.json()) as TestCase).id)
     }
-    const press = async (path: string) => {
-      const r = await asOwner(path, { method: "POST" })
+    const press = async (button: ReturnType<typeof mutate>) => {
+      const r = await asOwner(...button)
       const started = [(await r.json()) as RunSummary | RunSummary[]].flat()
       for (const run of started) await finished(run.id)
     }
-    await press(`/api/tests/${tests[0]}/run`)
+    await press(mutate("tests.run", { id: tests[0] }))
     expect((await get(id)).testRounds).toEqual([])
-    await press(`/api/workflows/${id}/tests/run`)
+    await press(mutate("tests.runAll", { workflowId: id }))
     expect((await get(id)).testRounds).toMatchObject([
       { version: 1, right: 1, wrong: 1, unsure: 0, failed: 0 },
     ])
@@ -262,11 +264,9 @@ describe("analytics", () => {
       await env.DB.prepare("UPDATE runs SET created_at = ? WHERE id = ?")
         .bind(time, results[i].id)
         .run()
-    expect((await get(id, "?days=2")).days.map((d) => d.total)).toEqual([2, 0])
-    expect((await get(id, "?days=2")).live.total).toBe(2)
-    expect((await get(id, "?days=3")).days.map((d) => d.total)).toEqual([
-      1, 2, 0,
-    ])
+    expect((await get(id, 2)).days.map((d) => d.total)).toEqual([2, 0])
+    expect((await get(id, 2)).live.total).toBe(2)
+    expect((await get(id, 3)).days.map((d) => d.total)).toEqual([1, 2, 0])
   })
   it("is empty but complete for a new workflow", async () => {
     const { id } = await newWorkflow()
@@ -279,6 +279,9 @@ describe("analytics", () => {
       topReasons: [],
       tests: { total: 0, lastRunAt: null },
     })
-    await expectError(await call("/api/workflows/nothing/analytics"), 404)
+    await expectError(
+      await call(query("workflows.analytics", { id: "nothing" })),
+      404
+    )
   })
 })

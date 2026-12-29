@@ -33,6 +33,8 @@ import {
   scripted,
   today,
   type Upload,
+  query,
+  mutate,
 } from "./helpers"
 
 const start = (target: string, over: Partial<Action> = {}): Action => ({
@@ -44,11 +46,13 @@ const start = (target: string, over: Partial<Action> = {}): Action => ({
 })
 const named = (name: string, ...actions: Action[]) => formDef({ name, actions })
 const runsOf = async (id: string) =>
-  (await (await asOwner(`/api/workflows/${id}/runs`)).json()) as RunSummary[]
+  (await (
+    await asOwner(query("runs.list", { workflowId: id }))
+  ).json()) as RunSummary[]
 const remove = async (id: string) =>
-  expect(
-    (await asOwner(`/api/workflows/${id}`, { method: "DELETE" })).status
-  ).toBe(204)
+  expect((await asOwner(...mutate("workflows.delete", { id }))).status).toBe(
+    200
+  )
 const used = () =>
   env.DB.prepare("SELECT pages FROM usage WHERE day = ?")
     .bind(today())
@@ -113,7 +117,7 @@ describe("a workflow that starts another", () => {
     )
     expect(await used()).toBe(2)
     const a = (await (
-      await asOwner(`/api/workflows/${second.id}/analytics`)
+      await asOwner(query("workflows.analytics", { id: second.id }))
     ).json()) as Analytics
     expect(a.sources).toEqual({ website: 0, email: 0, api: 0, workflow: 1 })
   })
@@ -273,12 +277,12 @@ describe("what stops a chain", () => {
         { status: "failed", attempts: 1 },
       ])
       expect(parent.deliveries[0].response).toMatch(/not live/)
-      await asOwner(`/api/workflows/${second.id}/status`, {
-        json: { status: "live" },
-      })
-      await asOwner(`/api/deliveries/${parent.deliveries[0].id}/retry`, {
-        method: "POST",
-      })
+      await asOwner(
+        ...mutate("workflows.setStatus", { id: second.id, status: "live" })
+      )
+      await asOwner(
+        ...mutate("deliveries.retry", { id: parent.deliveries[0].id })
+      )
       expect((await delivered(parent.id)).run.started).toHaveLength(1)
     }
   )
@@ -323,10 +327,9 @@ describe("deleting", () => {
 
 describe("saving", () => {
   const save = (id: string, ...actions: Action[]) =>
-    asOwner(`/api/workflows/${id}`, {
-      method: "PUT",
-      json: { definition: formDef({ actions }) },
-    })
+    asOwner(
+      ...mutate("workflows.update", { id, definition: formDef({ actions }) })
+    )
   it("refuses what can never work", async () => {
     const { id } = await newWorkflow()
     const other = await newWorkflow()
@@ -378,12 +381,12 @@ describe("visitors", () => {
     })
     const seen = [
       await withKey.text(),
-      await see(`/api/runs/${parent.id}`),
-      await see(`/api/workflows/${first.id}`),
-      await see(`/api/workflows/${first.id}/runs`),
-      await see(`/api/workflows/${first.id}/analytics`),
-      await see("/api/workflows"),
-      await see("/api/runs"),
+      await see(query("runs.get", { id: parent.id })),
+      await see(query("workflows.get", { id: first.id })),
+      await see(query("runs.list", { workflowId: first.id })),
+      await see(query("workflows.analytics", { id: first.id })),
+      await see(query("workflows.list")),
+      await see(query("runs.list", {})),
     ]
     for (const text of seen) {
       expect(text).not.toMatch(/fraud\s+suspects/i)
@@ -391,11 +394,11 @@ describe("visitors", () => {
       expect(text).not.toContain(child.id)
     }
     expect(JSON.parse(seen[1])).toMatchObject({ verdict: "pass", started: [] })
-    expect((await call(`/api/runs/${child.id}`)).status).toBe(404)
+    expect((await call(query("runs.get", { id: child.id }))).status).toBe(404)
   })
   it("learn nothing of a private workflow that started a run", async () => {
     const { first, parent, child } = await pair("second")
-    const text = await see(`/api/runs/${child.id}`)
+    const text = await see(query("runs.get", { id: child.id }))
     expect(JSON.parse(text)).toMatchObject({ startedBy: null })
     expect(text).not.toMatch(/fraud/i)
     expect(text).not.toContain(first.id)
@@ -404,10 +407,10 @@ describe("visitors", () => {
   it("may follow the link when they may see both runs", async () => {
     const { parent, child } = await pair("both")
     expect(
-      JSON.parse(await see(`/api/runs/${parent.id}`)) as RunDetail
+      JSON.parse(await see(query("runs.get", { id: parent.id }))) as RunDetail
     ).toMatchObject({ started: [{ id: child.id, workflowName: "Second" }] })
     expect(
-      JSON.parse(await see(`/api/runs/${child.id}`)) as RunDetail
+      JSON.parse(await see(query("runs.get", { id: child.id }))) as RunDetail
     ).toMatchObject({ startedBy: { id: parent.id, workflowName: "First" } })
   })
 })

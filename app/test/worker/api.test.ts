@@ -31,6 +31,8 @@ import {
   webhook,
   WEBP,
   type Upload,
+  query,
+  mutate,
 } from "./helpers"
 
 beforeEach(fresh)
@@ -39,13 +41,13 @@ const json = async <T>(r: Response | Promise<Response>) =>
 
 describe("session", () => {
   it("knows visitors", async () => {
-    expect(await json<Session>(call("/api/session"))).toEqual({
+    expect(await json<Session>(call(query("session.get")))).toEqual({
       owner: false,
       pagesLeft: null,
     })
   })
   it("lets the owner in with a safe cookie, and out again", async () => {
-    const r = await call("/api/session", { json: { key: "test-owner-key" } })
+    const r = await call(...mutate("session.signIn", { key: "test-owner-key" }))
     expect(r.status).toBe(200)
     expect(await json<Session>(r.clone())).toMatchObject({ owner: true })
     const set = r.headers.get("Set-Cookie")!
@@ -54,10 +56,10 @@ describe("session", () => {
     expect(set).toMatch(/SameSite=(Lax|Strict)/i)
     expect(set).not.toContain("test-owner-key")
     const cookie = set.split(";")[0]
-    expect(await json<Session>(call("/api/session", { cookie }))).toMatchObject(
-      { owner: true }
-    )
-    const out = await call("/api/session", { method: "DELETE", cookie })
+    expect(
+      await json<Session>(call(query("session.get"), { cookie }))
+    ).toMatchObject({ owner: true })
+    const out = await call(...mutate("session.signOut", undefined, { cookie }))
     expect(out.ok).toBe(true)
     expect(out.headers.get("Set-Cookie")).toMatch(
       /Max-Age=0|Expires=Thu, 01 Jan 1970/i
@@ -72,26 +74,33 @@ describe("session", () => {
       `${name}=${v[0] === "a" ? "b" : "a"}${v.slice(1)}`,
     ])
       expect(
-        await json<Session>(call("/api/session", { cookie: forged }))
+        await json<Session>(call(query("session.get"), { cookie: forged }))
       ).toMatchObject({ owner: false })
   })
   it("refuses a wrong key, and every try after the fifth in a minute", async () => {
     const ip = "203.0.113.7"
     for (let i = 0; i < 5; i++) {
-      const r = await call("/api/session", { json: { key: `wrong-${i}` }, ip })
+      const r = await call(
+        ...mutate("session.signIn", { key: `wrong-${i}` }, { ip })
+      )
       await expectError(r, 401)
       expect(r.headers.get("Set-Cookie")).toBeNull()
     }
     await expectError(
-      await call("/api/session", { json: { key: "test-owner-key" }, ip }),
+      await call(
+        ...mutate("session.signIn", { key: "test-owner-key" }, { ip })
+      ),
       429
     )
     expect(
       (
-        await call("/api/session", {
-          json: { key: "test-owner-key" },
-          ip: "203.0.113.8",
-        })
+        await call(
+          ...mutate(
+            "session.signIn",
+            { key: "test-owner-key" },
+            { ip: "203.0.113.8" }
+          )
+        )
       ).status
     ).toBe(200)
   })
@@ -100,25 +109,22 @@ describe("session", () => {
 describe("visitors", () => {
   const id = "no-such-id"
   it.each([
-    ["PUT", `/api/workflows/${id}`, { definition: formDef() }],
-    ["DELETE", `/api/workflows/${id}`],
-    ["POST", `/api/workflows/${id}/status`, { status: "live" }],
-    ["POST", `/api/workflows/${id}/key`],
-    ["POST", `/api/workflows/${id}/tests`, "form"],
-    ["POST", `/api/workflows/${id}/tests/run`],
-    ["DELETE", `/api/tests/${id}`],
-    ["POST", `/api/tests/${id}/run`],
-    ["POST", `/api/runs/${id}/explain`],
-    ["POST", `/api/runs/${id}/review`, { verdict: "pass", note: "" }],
-    ["POST", `/api/deliveries/${id}/retry`],
-  ])("find nothing with %s %s", async (method, path, body?: unknown) => {
-    const init =
-      body === "form"
-        ? { body: uploadForm([{}], { mode: "live" }) }
-        : body
-          ? { json: body }
-          : {}
-    await expectError(await call(path, { method, ...init }), 404)
+    mutate("workflows.update", { id, definition: formDef() }),
+    mutate("workflows.delete", { id }),
+    mutate("workflows.setStatus", { id, status: "live" }),
+    mutate("workflows.createKey", { id }),
+    [
+      `/api/workflows/${id}/tests`,
+      { method: "POST", body: uploadForm([{}], { mode: "live" }) },
+    ] as const,
+    mutate("tests.runAll", { workflowId: id }),
+    mutate("tests.delete", { id }),
+    mutate("tests.run", { id }),
+    mutate("runs.explain", { id }),
+    mutate("runs.review", { id, verdict: "pass", note: "" }),
+    mutate("deliveries.retry", { id }),
+  ])("find nothing with %s", async (path, init) => {
+    await expectError(await call(path, init), 404)
   })
   it.each([
     [404, false],
@@ -126,17 +132,17 @@ describe("visitors", () => {
   ])("change nothing (%i when public is %s)", async (status, shown) => {
     const w = await newWorkflow(formDef(), "live", shown)
     await expectError(
-      await call(`/api/workflows/${w.id}`, { method: "DELETE" }),
+      await call(...mutate("workflows.delete", { id: w.id })),
       status
     )
     await expectError(
-      await call(`/api/workflows/${w.id}/status`, {
-        json: { status: "paused" },
-      }),
+      await call(
+        ...mutate("workflows.setStatus", { id: w.id, status: "paused" })
+      ),
       status
     )
     expect(
-      await json<Workflow>(asOwner(`/api/workflows/${w.id}`))
+      await json<Workflow>(asOwner(query("workflows.get", { id: w.id })))
     ).toMatchObject({ status: "live" })
   })
   it("see workflows without addresses", async () => {
@@ -156,7 +162,7 @@ describe("visitors", () => {
     expect(w.definition.actions.map((a) => a.target)).toEqual(
       actions.map((a) => a.target)
     )
-    const r = await call(`/api/workflows/${w.id}`)
+    const r = await call(query("workflows.get", { id: w.id }))
     expect(r.status).toBe(200)
     const body = await r.text()
     expect(JSON.parse(body)).toMatchObject({
@@ -176,7 +182,9 @@ describe("visitors", () => {
       w.emailAddress!,
     ]) {
       expect(body).not.toContain(secret)
-      expect(await (await call("/api/workflows")).text()).not.toContain(secret)
+      expect(await (await call(query("workflows.list"))).text()).not.toContain(
+        secret
+      )
     }
   })
   it("see runs without addresses", async () => {
@@ -204,7 +212,7 @@ describe("workflows", () => {
       definition: formDef(),
       explanation: explain(formDef()),
     })
-    const list = await json<WorkflowSummary[]>(asOwner("/api/workflows"))
+    const list = await json<WorkflowSummary[]>(asOwner(query("workflows.list")))
     expect(list).toContainEqual(
       expect.objectContaining({
         id: w.id,
@@ -220,10 +228,9 @@ describe("workflows", () => {
     const w = await newWorkflow()
     const run = await runToEnd(w.id, [{ document: "form" }])
     const next = formDef({ name: "Second name" })
-    const r = await asOwner(`/api/workflows/${w.id}`, {
-      method: "PUT",
-      json: { definition: next },
-    })
+    const r = await asOwner(
+      ...mutate("workflows.update", { id: w.id, definition: next })
+    )
     expect(r.status).toBe(200)
     expect(await json<Workflow>(r)).toMatchObject({
       id: w.id,
@@ -231,7 +238,9 @@ describe("workflows", () => {
       version: 2,
       definition: { name: "Second name" },
     })
-    expect(await json(asOwner(`/api/runs/${run.id}`))).toMatchObject({
+    expect(
+      await json(asOwner(query("runs.get", { id: run.id })))
+    ).toMatchObject({
       version: 1,
       definition: { name: "Form check" },
     })
@@ -241,15 +250,17 @@ describe("workflows", () => {
     expect(w.status).toBe("live")
     expect(
       await json(
-        asOwner(`/api/workflows/${w.id}/status`, { json: { status: "paused" } })
+        asOwner(
+          ...mutate("workflows.setStatus", { id: w.id, status: "paused" })
+        )
       )
     ).toMatchObject({ status: "paused" })
     expect(
-      (await asOwner(`/api/workflows/${w.id}`, { method: "DELETE" })).status
-    ).toBe(204)
-    await expectError(await call(`/api/workflows/${w.id}`), 404)
+      (await asOwner(...mutate("workflows.delete", { id: w.id }))).status
+    ).toBe(200)
+    await expectError(await call(query("workflows.get", { id: w.id })), 404)
     await expectError(
-      await asOwner(`/api/workflows/${w.id}`, { method: "DELETE" }),
+      await asOwner(...mutate("workflows.delete", { id: w.id })),
       404
     )
   })
@@ -261,15 +272,20 @@ describe("workflows", () => {
     ["a field that is not there", { definition: formDef({ fields: [] }) }],
     ["no definition", {}],
   ])("are refused with %s", async (_, body) => {
-    const before = (await json<unknown[]>(asOwner("/api/workflows"))).length
-    await expectError(await asOwner("/api/workflows", { json: body }), 400, 422)
-    expect(await json<unknown[]>(asOwner("/api/workflows"))).toHaveLength(
-      before
+    const before = (await json<unknown[]>(asOwner(query("workflows.list"))))
+      .length
+    await expectError(
+      await asOwner(...mutate("workflows.create", body)),
+      400,
+      422
     )
+    expect(
+      await json<unknown[]>(asOwner(query("workflows.list")))
+    ).toHaveLength(before)
   })
   it("answers bad requests with a plain error", async () => {
     await expectError(
-      await asOwner("/api/workflows", {
+      await asOwner("/api/trpc/workflows.create", {
         method: "POST",
         body: "{",
         headers: { "Content-Type": "application/json" },
@@ -278,27 +294,35 @@ describe("workflows", () => {
     )
     const w = await newWorkflow()
     await expectError(
-      await asOwner(`/api/workflows/${w.id}`, {
-        method: "PUT",
-        json: { definition: { name: "x" } },
-      }),
+      await asOwner(
+        ...mutate("workflows.update", { id: w.id, definition: { name: "x" } })
+      ),
       400,
       422
     )
     await expectError(
-      await asOwner(`/api/workflows/${w.id}/status`, {
-        json: { status: "flying" },
-      }),
+      await asOwner(
+        ...mutate("workflows.setStatus", { id: w.id, status: "flying" })
+      ),
       400,
       422
     )
-    expect(await json(asOwner(`/api/workflows/${w.id}`))).toMatchObject({
+    expect(
+      await json(asOwner(query("workflows.get", { id: w.id })))
+    ).toMatchObject({
       version: 1,
       status: "live",
     })
-    await expectError(await call("/api/workflows/nothing-here"), 404)
-    await expectError(await call("/api/runs/nothing-here"), 404)
+    await expectError(
+      await call(query("workflows.get", { id: "nothing-here" })),
+      404
+    )
+    await expectError(
+      await call(query("runs.get", { id: "nothing-here" })),
+      404
+    )
     await expectError(await call("/api/nothing-here"), 404)
+    await expectError(await call("/api/trpc/nothing.here"), 404)
   })
   it("store only a hash of the key", async () => {
     const w = await newWorkflow()
@@ -310,7 +334,7 @@ describe("workflows", () => {
     expect(row!.api_key_hash).toBeTruthy()
     expect(JSON.stringify(row)).not.toContain(key)
     expect(
-      await (await asOwner(`/api/workflows/${w.id}`)).text()
+      await (await asOwner(query("workflows.get", { id: w.id }))).text()
     ).not.toContain(key)
   })
   it("chat through the API", async () => {
@@ -321,9 +345,11 @@ describe("workflows", () => {
     )
     expect(
       await json<ChatReply>(
-        asOwner("/api/chat", {
-          json: { messages: [{ role: "user", content: "Check my form" }] },
-        })
+        asOwner(
+          ...mutate("chat", {
+            messages: [{ role: "user", content: "Check my form" }],
+          })
+        )
       )
     ).toMatchObject({ draft: { name: "Form check" } })
   })
@@ -366,9 +392,9 @@ describe("uploads", () => {
     const w = await newWorkflow()
     await expectError(await upload(w.id, files, extra), status)
     expect(
-      await json<unknown[]>(asOwner(`/api/workflows/${w.id}/runs`))
+      await json<unknown[]>(asOwner(query("runs.list", { workflowId: w.id })))
     ).toEqual([])
-    expect(await json<Session>(asOwner("/api/session"))).toMatchObject({
+    expect(await json<Session>(asOwner(query("session.get")))).toMatchObject({
       pagesLeft: Number(env.PAGES_PER_DAY),
     })
   })
@@ -432,15 +458,17 @@ describe("uploads", () => {
       mode: "test",
       expected: "pass",
     })
-    const ids = async (q: string) =>
+    const ids = async (filter: object = {}) =>
       (
-        await json<RunSummary[]>(asOwner(`/api/workflows/${w.id}/runs${q}`))
+        await json<RunSummary[]>(
+          asOwner(query("runs.list", { workflowId: w.id, ...filter }))
+        )
       ).map((r) => r.id)
-    expect((await ids("")).sort()).toEqual([live.id, test.id].sort())
-    expect(await ids("?mode=live")).toEqual([live.id])
-    expect(await ids("?mode=test")).toEqual([test.id])
-    expect((await ids("?verdict=pass")).length).toBe(2)
-    expect(await ids("?verdict=problem")).toEqual([])
+    expect((await ids()).sort()).toEqual([live.id, test.id].sort())
+    expect(await ids({ mode: "live" })).toEqual([live.id])
+    expect(await ids({ mode: "test" })).toEqual([test.id])
+    expect((await ids({ verdict: "pass" })).length).toBe(2)
+    expect(await ids({ verdict: "problem" })).toEqual([])
   })
 })
 
@@ -454,7 +482,7 @@ describe("the daily page limit", () => {
     setModelForTests(scripted({ read: goodForm }))
     const w = await newWorkflow()
     await runToEnd(w.id, [{ document: "form" }, { document: "form" }])
-    expect(await json<Session>(asOwner("/api/session"))).toMatchObject({
+    expect(await json<Session>(asOwner(query("session.get")))).toMatchObject({
       pagesLeft: limit - 2,
     })
   })
@@ -473,9 +501,9 @@ describe("the daily page limit", () => {
     )
     expect(error.code).toBe("daily_limit")
     expect(
-      await json<unknown[]>(asOwner(`/api/workflows/${w.id}/runs`))
+      await json<unknown[]>(asOwner(query("runs.list", { workflowId: w.id })))
     ).toEqual([])
-    expect(await json<Session>(asOwner("/api/session"))).toMatchObject({
+    expect(await json<Session>(asOwner(query("session.get")))).toMatchObject({
       pagesLeft: limit - used,
     })
   })

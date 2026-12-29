@@ -3,6 +3,7 @@
  * shared/validate.ts and worker/chat.ts their checks, and worker/schema.ts what a stored row must look like.
  */
 import { z } from "zod"
+import type { Expr as ExprType, ValueExpr as ValueExprType } from "./types"
 
 export const FieldType = z.enum(["text", "number", "money", "date", "boolean"])
 export const Verdict = z.enum(["pass", "problem", "not_sure"])
@@ -19,8 +20,7 @@ export const Tolerance = z.object({
   pct: z.number().optional(),
 })
 
-/** Values. The answer of one operation is the input of the next. */
-export const ValueExpr = z.union([
+const valueExpr = z.union([
   z.object({
     const: z.union([z.string(), z.number(), z.boolean(), z.array(z.string())]),
   }),
@@ -84,8 +84,7 @@ export const ValueExpr = z.union([
   z.object({ matched: z.object({ table: z.string(), col: z.string() }) }),
 ])
 
-/** Conditions. True means the papers pass. */
-export const Expr = z.union([
+const expr = z.union([
   z.object({
     get and() {
       return z.array(Expr)
@@ -183,6 +182,18 @@ export const Expr = z.union([
     }),
   }),
 ])
+
+/** These two do not compile when a type in types.ts and its schema here differ. */
+type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never
+export const ValueExpr: z.ZodType<ValueExprType> =
+  valueExpr satisfies z.ZodType<
+    Same<z.infer<typeof valueExpr>, ValueExprType> extends never
+      ? never
+      : unknown
+  >
+export const Expr: z.ZodType<ExprType> = expr satisfies z.ZodType<
+  Same<z.infer<typeof expr>, ExprType> extends never ? never : unknown
+>
 
 // ---------------------------------------------------------------- everything around it
 /** What a person or a model must keep to when they write a rule. */

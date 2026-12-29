@@ -32,6 +32,14 @@ async function api(method, path, body) {
   return text && JSON.parse(text)
 }
 
+// The calls of the website (tRPC). Only the upload of a test paper is a plain request
+const query = async (name, input) => {
+  const sent = input ? `?input=${encodeURIComponent(JSON.stringify(input))}` : ""
+  return (await api("GET", `/api/trpc/${name}${sent}`)).result.data
+}
+const mutate = async (name, input) =>
+  (await api("POST", `/api/trpc/${name}`, input)).result.data
+
 async function testForm({ name, expected, files }) {
   const form = new FormData()
   for (const file of Object.keys(files)) {
@@ -51,22 +59,28 @@ async function seed() {
   const { workflows } = JSON.parse(
     await readFile(new URL("samples.json", import.meta.url), "utf8")
   )
-  await api("POST", "/api/session", { key })
-  const existing = await api("GET", "/api/workflows")
+  await mutate("session.signIn", { key })
+  const existing = await query("workflows.list")
   for (const { definition, tests } of workflows) {
     const workflow =
       existing.find((w) => w.name === definition.name) ??
-      (await api("POST", "/api/workflows", { definition }))
+      (await mutate("workflows.create", { definition }))
     // Visitors may see the demo and try it with the sample papers
     if (workflow.status === "draft" || !workflow.public)
-      await api("POST", `/api/workflows/${workflow.id}/status`, {
+      await mutate("workflows.setStatus", {
+        id: workflow.id,
         status: workflow.status === "draft" ? "live" : workflow.status,
         public: true,
       })
-    const path = `/api/workflows/${workflow.id}/tests`
-    const have = new Set((await api("GET", path)).map((t) => t.name))
+    const listed = await query("tests.list", { workflowId: workflow.id })
+    const have = new Set(listed.map((t) => t.name))
     const missing = tests.filter((t) => !have.has(t.name))
-    for (const test of missing) await api("POST", path, await testForm(test))
+    for (const test of missing)
+      await api(
+        "POST",
+        `/api/workflows/${workflow.id}/tests`,
+        await testForm(test)
+      )
     console.log(`${definition.name}: ${missing.length} tests added`)
   }
 }

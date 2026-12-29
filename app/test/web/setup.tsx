@@ -2,7 +2,7 @@
 import { File } from "node:buffer"
 import { QueryClientProvider } from "@tanstack/react-query"
 import { RouterProvider, createMemoryHistory } from "@tanstack/react-router"
-import { cleanup, render } from "@testing-library/react"
+import { cleanup, configure, render } from "@testing-library/react"
 import { HttpResponse, http } from "msw"
 import { setupServer } from "msw/node"
 import { afterEach, vi } from "vitest"
@@ -10,6 +10,9 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { makeQueryClient } from "@/lib/queries"
 import { makeHandlers } from "@/mocks/handlers"
 import { makeRouter } from "@/router"
+
+// The first page loads its code on demand. On a busy computer that takes longer than the usual second.
+configure({ asyncUtilTimeout: 10_000 })
 
 // jsdom has no layout, so these browser parts are missing.
 vi.stubGlobal("matchMedia", (query: string) => ({

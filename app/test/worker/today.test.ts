@@ -19,10 +19,12 @@ import {
   formDef,
   fresh,
   getRun,
+  mutate,
   newKey,
   newWorkflow,
   page,
   png,
+  query,
   runToEnd,
   scripted,
   setting,
@@ -49,7 +51,10 @@ function browser(zone?: string) {
     const r = await call(path, {
       ...init,
       cookie,
-      headers: zone === undefined ? {} : { "X-Time-Zone": zone },
+      headers: {
+        ...(init.headers as Record<string, string> | undefined),
+        ...(zone === undefined ? {} : { "X-Time-Zone": zone }),
+      },
     })
     cookie = r.headers.get("Set-Cookie")?.split(";")[0] ?? cookie
     return r
@@ -57,9 +62,9 @@ function browser(zone?: string) {
 }
 type Browser = ReturnType<typeof browser>
 const make = async (send: Browser, definition = validToday()) => {
-  const r = await send("/api/workflows", { json: { definition } })
+  const r = await send(...mutate("workflows.create", { definition }))
   const { id } = (await r.json()) as { id: string }
-  await send(`/api/workflows/${id}/status`, { json: { status: "live" } })
+  await send(...mutate("workflows.setStatus", { id, status: "live" }))
   return id
 }
 const check = async (send: Browser, id: string) => {
@@ -165,7 +170,7 @@ describe("today for the owner", () => {
       })
     ).json()) as TestCase
     const again = (await (
-      await asOwner(`/api/tests/${test.id}/run`, { method: "POST" })
+      await asOwner(...mutate("tests.run", { id: test.id }))
     ).json()) as RunSummary
     expect((await finished(again.id)).verdict).toBe("problem")
   })
@@ -176,8 +181,8 @@ describe("today for the owner", () => {
     })
     setModelForTests(model)
     const json = { messages: [{ role: "user", content: "Valid today" }] }
-    await asOwner("/api/chat", { json })
-    await browser("America/New_York")("/api/chat", { json })
+    await asOwner(...mutate("chat", json))
+    await browser("America/New_York")(...mutate("chat", json))
     expect(
       model.calls.map((c) => /Today is (\S+)\./.exec(c.prompt)?.[1])
     ).toEqual(["2026-12-29", "2026-12-28"])
@@ -224,7 +229,7 @@ describe("today for a visitor", () => {
       body: uploadForm([CERTIFICATE], { name: "T", expected: "problem" }),
     })
     const [run] = (await (
-      await send(`/api/workflows/${id}/tests/run`, { method: "POST" })
+      await send(...mutate("tests.runAll", { workflowId: id }))
     ).json()) as RunSummary[]
     expect((await finished(run.id)).verdict).toBe("problem")
   })
@@ -248,11 +253,12 @@ describe("today for a visitor", () => {
 
 describe("the setting", () => {
   type Shown = { timeZone: string; approvedSenders: string[] }
-  const save = (json: unknown) =>
-    asOwner("/api/settings", { method: "PUT", json })
+  const save = (change: unknown) => asOwner(...mutate("settings.save", change))
   it("can be read and changed without touching the approved senders", async () => {
     await setting("approved_senders", '["boss@company.test"]')
-    const before = (await (await asOwner("/api/settings")).json()) as Shown
+    const before = (await (
+      await asOwner(query("settings.get"))
+    ).json()) as Shown
     expect(before.timeZone).toBe("UTC")
     const after = (await (await save({ timeZone: KOLKATA })).json()) as Shown
     expect(after).toMatchObject({
@@ -268,10 +274,7 @@ describe("the setting", () => {
         (await expectError(await save({ timeZone }), 422)).message
       ).toMatch(/time zone/)
     await expectError(
-      await call("/api/settings", {
-        method: "PUT",
-        json: { timeZone: KOLKATA },
-      }),
+      await call(...mutate("settings.save", { timeZone: KOLKATA })),
       401
     )
   })

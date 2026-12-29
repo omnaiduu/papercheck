@@ -18,9 +18,12 @@ import {
   fresh,
   getRun,
   goodForm,
+  mutate,
+  newKey,
   newWorkflow,
   pause,
   png,
+  query,
   runner,
   scripted,
   today,
@@ -207,9 +210,9 @@ describe("the timer", () => {
     await env.DB.prepare("DELETE FROM trash").run()
   })
   it("deletes the run of a visitor after 24 hours instead of starting it", async () => {
-    const made = await call("/api/workflows", {
-      json: { definition: formDef() },
-    })
+    const made = await call(
+      ...mutate("workflows.create", { definition: formDef() })
+    )
     const cookie = made.headers.get("Set-Cookie")!.split(";")[0]
     const { id: workflowId } = (await made.json()) as { id: string }
     const workflow = (await findWorkflow(env, workflowId))!
@@ -224,7 +227,7 @@ describe("the timer", () => {
     await age(id, 25 * HOUR)
     await cron()
     await pause(100)
-    expect((await call(`/api/runs/${id}`, { cookie })).status).toBe(404)
+    expect((await call(query("runs.get", { id }), { cookie })).status).toBe(404)
     expect(await env.FILES.head(`papers/${file}`)).toBeNull()
     expect(model.calls).toHaveLength(0)
   })
@@ -242,6 +245,16 @@ describe("looking at a run", () => {
     expect((await finished(id)).verdict).toBe("pass")
     expect(model.calls).toHaveLength(1)
   })
+  it("starts it also when a program looks with its key", async () => {
+    const w = await newWorkflow()
+    const id = await stored(w.id)
+    await age(id, 2 * 60_000)
+    const headers = { Authorization: `Bearer ${await newKey(w.id)}` }
+    expect((await call(`/api/runs/${id}`, { headers })).status).toBe(200)
+    for (let i = 0; i < 200 && !model.calls.length; i++) await pause(10)
+    expect(model.calls).toHaveLength(1)
+    await finished(id)
+  })
 })
 
 describe("Run all", () => {
@@ -256,10 +269,8 @@ describe("Run all", () => {
     vi.spyOn(RunRunner.prototype, "start").mockRejectedValueOnce(
       new Error("no room")
     )
-    const r = await asOwner(`/api/workflows/${w.id}/tests/run`, {
-      method: "POST",
-    })
-    expect(r.status).toBe(202)
+    const r = await asOwner(...mutate("tests.runAll", { workflowId: w.id }))
+    expect(r.status).toBe(200)
     const runs = (await r.json()) as RunSummary[]
     expect(runs).toHaveLength(3)
     const queued = async () => {

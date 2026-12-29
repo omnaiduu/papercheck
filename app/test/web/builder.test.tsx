@@ -48,8 +48,10 @@ describe("changing a rule", () => {
   it("works out the examples of a draft itself", async () => {
     let draft: WorkflowDefinition | null = null
     server.events.on("response:mocked", async ({ request, response }) => {
-      if (request.url.endsWith("/api/chat"))
-        draft = ((await response.clone().json()) as ChatReply).draft
+      if (request.url.endsWith("/api/trpc/chat"))
+        draft = (
+          (await response.clone().json()) as { result: { data: ChatReply } }
+        ).result.data.draft
     })
     await open("/workflows/new")
     say("Your rule", "Everything on the order must be on the delivery note.")
@@ -64,7 +66,7 @@ describe("changing a rule", () => {
   it("tells the chat what is on the screen, also what was changed by hand", async () => {
     const sent: { draft?: WorkflowDefinition }[] = []
     server.events.on("request:start", async ({ request }) => {
-      if (request.url.endsWith("/api/chat"))
+      if (request.url.endsWith("/api/trpc/chat"))
         sent.push((await request.clone().json()) as (typeof sent)[number])
     })
     await open("/workflows/new")

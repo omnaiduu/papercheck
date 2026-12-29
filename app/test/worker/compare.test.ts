@@ -12,6 +12,7 @@ import * as expireNow from "../../worker/expire"
 import * as analyticsOld from "../../worker/old/analytics"
 import * as old from "../../worker/old/db"
 import * as expireOld from "../../worker/old/expire"
+import { appRouter } from "../../worker/trpc/router"
 import { env, formDef, webhook } from "./helpers"
 
 // ---------------------------------------------------------------- the people
@@ -457,6 +458,89 @@ describe.each(VIEWERS)("%s sees the same as before", (_, viewer) => {
             )
         )
     }
+  })
+})
+
+describe.each(VIEWERS)("%s gets the same through the website", (_, viewer) => {
+  beforeAll(seed)
+  const c = {
+    env,
+    get: () => viewer,
+    executionCtx: { waitUntil: () => {} },
+    req: { header: () => undefined },
+  }
+  const call = () => appRouter.createCaller({ c } as never)
+  /** What the call gives, or "no" for a refusal of any kind. */
+  async function answer(work: () => unknown) {
+    const result = (await outcome(work)) as { ok?: unknown }
+    return "ok" in result ? result.ok : "no"
+  }
+  const agree = async (what: string, was: () => unknown, is: () => unknown) =>
+    expect(await answer(is), what).toEqual(await answer(was))
+
+  it("in lists, workflows, runs, tests and numbers", async () => {
+    await agree(
+      "workflows",
+      () => old.listWorkflows(env, viewer),
+      () => call().workflows.list()
+    )
+    for (const { id, guest } of [
+      ...WORKFLOWS,
+      { id: "no-such", guest: null },
+    ]) {
+      const found = () => old.visibleWorkflow(env, viewer, id)
+      await agree(
+        id,
+        async () =>
+          old.workflowFor(
+            env,
+            viewer,
+            await found(),
+            viewer.guest === B && id === "own-shown" ? "new-token" : null
+          ),
+        () => call().workflows.get({ id })
+      )
+      for (const review of [false, true])
+        await agree(
+          `runs ${id}`,
+          async () => {
+            await found()
+            return old.listRuns(env, viewer, {
+              workflowId: id,
+              review,
+              guests: guest ? "all" : false,
+            })
+          },
+          () => call().runs.list({ workflowId: id, review })
+        )
+      await agree(
+        `tests ${id}`,
+        async () => old.listTests(env, viewer, (await found()).id),
+        () => call().tests.list({ workflowId: id })
+      )
+      await agree(
+        `numbers ${id}`,
+        async () => analyticsOld.analytics(env, viewer, await found(), 30),
+        () => call().workflows.analytics({ id })
+      )
+    }
+    for (const guests of [false, true])
+      await agree(
+        "all runs",
+        () => old.listRuns(env, viewer, { guests }),
+        () => call().runs.list({ guests })
+      )
+    let opened = 0
+    for (const id of [...RUNS, "no-such"]) {
+      const was = async () => {
+        if (!(await old.runAccess(env, viewer, id))?.shown)
+          throw new Error("no")
+        return old.runDetail(env, viewer, id)
+      }
+      if ((await answer(was)) !== "no") opened++
+      await agree(id, was, () => call().runs.get({ id }))
+    }
+    expect(opened).toBeGreaterThan(1)
   })
 })
 
