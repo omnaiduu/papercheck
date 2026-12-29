@@ -3,6 +3,7 @@ import type {
   Analytics,
   Counts,
   Delivery,
+  EmailLog,
   RunDetail,
   RunMode,
   RunSource,
@@ -38,6 +39,14 @@ type StoredRun = Omit<
 }
 type Stored = Workflow & { source: MockWorkflow }
 
+const OWNERS = { madeBy: "owner", canEdit: true, expiresAt: null } as const
+const madeByVisitor = () =>
+  ({
+    madeBy: "visitor",
+    canEdit: true,
+    expiresAt: new Date(Date.now() + DAY).toISOString(),
+  }) as const
+
 const MINUTE = 60_000
 const DAY = 24 * 60 * MINUTE
 
@@ -65,6 +74,8 @@ export function makeHandlers({
   const flows: Stored[] = empty
     ? []
     : mockWorkflows.map((source, i) => ({
+        ...OWNERS,
+        emailOn: true,
         source,
         id: source.id,
         status: (["paused", "live", "draft", "live"] as const)[i]!,
@@ -93,6 +104,7 @@ export function makeHandlers({
     const mode = extra.mode ?? "live"
     const runId = id("run")
     return {
+      ...(isOwner ? OWNERS : madeByVisitor()),
       id: runId,
       workflowId: flow.id,
       workflowName: flow.definition.name,
@@ -341,8 +353,14 @@ export function makeHandlers({
       needsReview,
       createdAt,
       durationMs,
+      madeBy,
+      canEdit,
+      expiresAt,
     } = view(run)
     return {
+      madeBy,
+      canEdit,
+      expiresAt,
       id,
       workflowId,
       workflowName,
@@ -397,50 +415,38 @@ export function makeHandlers({
         unsure: unsure!,
         failed: 0,
       }))
-  const strip = ({
-    id,
-    status,
-    version,
-    definition,
-    explanation,
-    public: shared,
-    emailAddress,
-    createdAt,
-    updatedAt,
-  }: Stored): Workflow => {
-    const flow = {
-      id,
-      status,
-      version,
-      definition,
-      explanation,
-      public: shared,
-      emailAddress,
-      createdAt,
-      updatedAt,
+  const strip = ({ source, ...flow }: Stored): Workflow => {
+    void source
+    if (isOwner || flow.madeBy === "visitor") return flow
+    return {
+      ...flow,
+      canEdit: false,
+      emailAddress: addresses.get(flow.id) ?? null,
+      definition: {
+        ...flow.definition,
+        actions: flow.definition.actions.map((a) => ({
+          ...a,
+          target: "(hidden)",
+        })),
+      },
     }
-    return isOwner
-      ? flow
-      : {
-          ...flow,
-          emailAddress: null,
-          definition: {
-            ...flow.definition,
-            actions: flow.definition.actions.map((a) => ({
-              ...a,
-              target: "hidden",
-            })),
-          },
-        }
   }
+  /** The addresses this visitor asked for. */
+  const addresses = new Map<string, string>()
 
   const fail = (status: number, code: string, message: string) =>
     HttpResponse.json({ error: { code, message } }, { status })
-  const session = () => HttpResponse.json({ owner: isOwner, pagesLeft: 31 })
+  const session = () =>
+    HttpResponse.json({ owner: isOwner, pagesLeft: isOwner ? 31 : null })
   const missing = () => fail(404, "not_found", "We could not find that.")
   const closed = () =>
     isOwner ? null : fail(401, "sign_in", "Sign in as the owner to do that.")
-  const visible = (f: Stored) => isOwner || f.public
+  /** Null when this person may change it. */
+  const locked = (f: Stored) =>
+    isOwner || f.madeBy === "visitor"
+      ? null
+      : fail(403, "not_yours", "Only the person who made this can change it.")
+  const visible = (f: Stored) => isOwner || f.public || f.madeBy === "visitor"
   const flowOf = (flowId: unknown) =>
     flows.find((f) => f.id === flowId && visible(f))
 
@@ -482,6 +488,9 @@ export function makeHandlers({
     http.get("/api/workflows", () =>
       HttpResponse.json(
         flows.filter(visible).map((f): WorkflowSummary => ({
+          madeBy: f.madeBy,
+          canEdit: isOwner || f.madeBy === "visitor",
+          expiresAt: f.expiresAt,
           id: f.id,
           name: f.definition.name,
           sentence: f.definition.sentence,
@@ -496,13 +505,13 @@ export function makeHandlers({
     http.post<never, { definition: WorkflowDefinition }>(
       "/api/workflows",
       async ({ request }) => {
-        const refused = closed()
-        if (refused) return refused
         const { definition } = await request.json()
         const source =
           mockWorkflows.find((w) => w.definition.name === definition.name) ??
           mockWorkflows[0]!
         const flow: Stored = {
+          ...(isOwner ? OWNERS : madeByVisitor()),
+          emailOn: true,
           id: id("wf"),
           source,
           status: "draft",
@@ -533,11 +542,13 @@ export function makeHandlers({
           status: "draft",
           updatedAt: iso(Date.now()),
         })
-        return closed() ?? HttpResponse.json(strip(flow))
+        return locked(flow) ?? HttpResponse.json(strip(flow))
       }
     ),
     http.delete("/api/workflows/:id", ({ params }) => {
-      const refused = closed()
+      const flow = flowOf(params.id)
+      if (!flow) return missing()
+      const refused = locked(flow)
       if (refused) return refused
       flows.splice(
         flows.findIndex((f) => f.id === params.id),
@@ -550,23 +561,58 @@ export function makeHandlers({
       async ({ params, request }) => {
         const flow = flowOf(params.id)
         if (!flow) return missing()
-        const refused = closed()
+        const refused = locked(flow)
         if (refused) return refused
         Object.assign(flow, await request.json())
         return HttpResponse.json(strip(flow))
       }
     ),
-    http.post(
-      "/api/workflows/:id/key",
-      () =>
-        closed() ??
-        HttpResponse.json({ key: "pck_example_not_a_real_key_7Jm2" })
+    http.post("/api/workflows/:id/key", () =>
+      HttpResponse.json({ key: "pck_example_not_a_real_key_7Jm2" })
+    ),
+    http.post("/api/workflows/:id/address", ({ params }) => {
+      const flow = flowOf(params.id)
+      if (!flow) return missing()
+      const address = `check+${id("v")}@papers.papercheck.example`
+      if (flow.madeBy === "visitor") flow.emailAddress = address
+      else addresses.set(flow.id, address)
+      return HttpResponse.json(strip(flow))
+    }),
+    http.get("/api/emails", () =>
+      HttpResponse.json({
+        emails:
+          !isOwner || empty
+            ? []
+            : [
+                {
+                  id: "e2",
+                  workflowId: "wf_expenses",
+                  workflowName: "Expense claims",
+                  at: iso(now - 9 * MINUTE),
+                  runId: null,
+                  reason:
+                    "A photo was in the HEIC format. Send it as JPG or PDF.",
+                  reply: {
+                    status: "failed",
+                    attempts: 5,
+                    response: "The email could not be sent.",
+                  },
+                },
+              ],
+        refused: isOwner
+          ? [
+              {
+                reason: "The sender is not approved.",
+                count: 2,
+                lastAt: iso(now - DAY),
+              },
+            ]
+          : [],
+      } satisfies EmailLog)
     ),
     http.post<never, { messages: { content: string }[]; workflowId?: string }>(
       "/api/chat",
       async ({ request }) => {
-        const refused = closed()
-        if (refused) return refused
         const { messages, workflowId } = await request.json()
         await delay(wait * 4)
         const flow = flowOf(workflowId)
@@ -605,7 +651,9 @@ export function makeHandlers({
       const form = await request.formData()
       const run = start(
         flow,
-        isOwner ? (form.get("mode") as RunMode) : "test",
+        isOwner || flow.madeBy === "visitor"
+          ? (form.get("mode") as RunMode)
+          : "test",
         (form.get("expected") as Verdict | null) ?? "problem",
         (form.get("expected") as Verdict | null) ?? null
       )
@@ -662,7 +710,7 @@ export function makeHandlers({
           }
         : mockWorkflows.find((w) => w.id === flowOf(run.workflowId)?.source.id)!
             .scenarios[run.outcome].explanation
-      return closed() ?? HttpResponse.json(run.explanation)
+      return HttpResponse.json(run.explanation)
     }),
     http.post<
       { id: string },
@@ -670,8 +718,6 @@ export function makeHandlers({
     >("/api/runs/:id/review", async ({ params, request }) => {
       const run = runs.find((r) => r.id === params.id)
       if (!run) return missing()
-      const refused = closed()
-      if (refused) return refused
       const { verdict, note, corrections } = await request.json()
       run.readings = structuredClone(run.readings)
       for (const [ref, typed] of Object.entries(corrections ?? {})) {

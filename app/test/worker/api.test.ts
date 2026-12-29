@@ -41,7 +41,7 @@ describe("session", () => {
   it("knows visitors", async () => {
     expect(await json<Session>(call("/api/session"))).toEqual({
       owner: false,
-      pagesLeft: Number(env.PAGES_PER_DAY),
+      pagesLeft: null,
     })
   })
   it("lets the owner in with a safe cookie, and out again", async () => {
@@ -100,12 +100,10 @@ describe("session", () => {
 describe("visitors", () => {
   const id = "no-such-id"
   it.each([
-    ["POST", "/api/workflows", { definition: formDef() }],
     ["PUT", `/api/workflows/${id}`, { definition: formDef() }],
     ["DELETE", `/api/workflows/${id}`],
     ["POST", `/api/workflows/${id}/status`, { status: "live" }],
     ["POST", `/api/workflows/${id}/key`],
-    ["POST", "/api/chat", { messages: [{ role: "user", content: "hi" }] }],
     ["POST", `/api/workflows/${id}/tests`, "form"],
     ["POST", `/api/workflows/${id}/tests/run`],
     ["DELETE", `/api/tests/${id}`],
@@ -113,26 +111,29 @@ describe("visitors", () => {
     ["POST", `/api/runs/${id}/explain`],
     ["POST", `/api/runs/${id}/review`, { verdict: "pass", note: "" }],
     ["POST", `/api/deliveries/${id}/retry`],
-  ])("may not use %s %s", async (method, path, body?: unknown) => {
+  ])("find nothing with %s %s", async (method, path, body?: unknown) => {
     const init =
       body === "form"
         ? { body: uploadForm([{}], { mode: "live" }) }
         : body
           ? { json: body }
           : {}
-    await expectError(await call(path, { method, ...init }), 401)
+    await expectError(await call(path, { method, ...init }), 404)
   })
-  it("change nothing", async () => {
-    const w = await newWorkflow()
+  it.each([
+    [404, false],
+    [403, true],
+  ])("change nothing (%i when public is %s)", async (status, shown) => {
+    const w = await newWorkflow(formDef(), "live", shown)
     await expectError(
       await call(`/api/workflows/${w.id}`, { method: "DELETE" }),
-      401
+      status
     )
     await expectError(
       await call(`/api/workflows/${w.id}/status`, {
         json: { status: "paused" },
       }),
-      401
+      status
     )
     expect(
       await json<Workflow>(asOwner(`/api/workflows/${w.id}`))
@@ -453,7 +454,7 @@ describe("the daily page limit", () => {
     setModelForTests(scripted({ read: goodForm }))
     const w = await newWorkflow()
     await runToEnd(w.id, [{ document: "form" }, { document: "form" }])
-    expect(await json<Session>(call("/api/session"))).toMatchObject({
+    expect(await json<Session>(asOwner("/api/session"))).toMatchObject({
       pagesLeft: limit - 2,
     })
   })
@@ -474,7 +475,7 @@ describe("the daily page limit", () => {
     expect(
       await json<unknown[]>(asOwner(`/api/workflows/${w.id}/runs`))
     ).toEqual([])
-    expect(await json<Session>(call("/api/session"))).toMatchObject({
+    expect(await json<Session>(asOwner("/api/session"))).toMatchObject({
       pagesLeft: limit - used,
     })
   })

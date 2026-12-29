@@ -1,5 +1,11 @@
 /** The settings table, and the daily page limit. */
 import { Refusal } from "./errors"
+import {
+  freePlan,
+  releaseForGuest,
+  reserveForGuest,
+  type Counted,
+} from "./limits"
 
 export const readSetting = (env: Env, key: string) =>
   env.DB.prepare("SELECT value FROM settings WHERE key = ?")
@@ -47,17 +53,30 @@ export async function pagesLeft(env: Env): Promise<number> {
 }
 
 /** Counts pages before they are read. One statement, so that two runs can never take the same pages. */
-export async function reservePages(env: Env, pages: number): Promise<void> {
+export async function reservePages(
+  env: Env,
+  pages: number,
+  by?: Counted | null
+): Promise<void> {
+  if (by) await reserveForGuest(env, "pages", pages, by)
   const row = await env.DB.prepare(
     `INSERT INTO usage (day, pages) SELECT ?1, ?2 WHERE ?2 <= ?3
      ON CONFLICT (day) DO UPDATE SET pages = pages + ?2 WHERE pages + ?2 <= ?3 RETURNING pages`
   )
     .bind(utcDay(), pages, pageLimit(env))
     .first()
-  if (!row) throw new Refusal(429, "daily_limit", DAILY_LIMIT)
+  if (row) return
+  if (!by) throw new Refusal(429, "daily_limit", DAILY_LIMIT)
+  await releaseForGuest(env, "pages", pages, by)
+  throw freePlan()
 }
 
-export async function releasePages(env: Env, pages: number): Promise<void> {
+export async function releasePages(
+  env: Env,
+  pages: number,
+  by?: Counted | null
+): Promise<void> {
+  if (by) await releaseForGuest(env, "pages", pages, by)
   await env.DB.prepare(
     "UPDATE usage SET pages = max(0, pages - ?2) WHERE day = ?1"
   )

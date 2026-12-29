@@ -13,7 +13,7 @@ import type {
   TableField,
   WorkflowDefinition,
 } from "../shared/types"
-import { deliver } from "./actions"
+import { deliver, sendEmail } from "./actions"
 import {
   filesOfRun,
   findRun,
@@ -25,16 +25,11 @@ import {
   type RunFileRow,
   type RunResult,
   type RunRow,
+  type StoredWorkflow,
 } from "./db"
 import { asRefusal, type Refusal } from "./errors"
-import {
-  createRun,
-  papersFromEmail,
-  papersFromJson,
-  wishesOf,
-  type NewRun,
-} from "./intake"
-import { ModelError, modelFor, type Model } from "./model"
+import { createRun, papersFromJson, wishesOf, type NewRun } from "./intake"
+import { ModelError, type Model } from "./model"
 import {
   makePages,
   MAX_PAGES,
@@ -53,6 +48,9 @@ import {
   sortDocuments,
 } from "./reader"
 import { reservePages } from "./settings"
+import { modelOf, type Counted } from "./limits"
+import { papersFromEmail } from "./mail-papers"
+import { mayRetryReply, saveReply, type Answer } from "./mailbox"
 
 const STEPS: Record<StepKind, { seq: number; title: string; failed: string }> =
   {
@@ -116,7 +114,12 @@ class Again extends Error {
 
 export type Taken =
   { runId: string } | { refused: Pick<Refusal, "status" | "code" | "message"> }
-type Ask = { id: string; workflowId: string; source: RunSource }
+type Ask = {
+  id: string
+  workflowId: string
+  source: RunSource
+  by?: Counted | null
+}
 type Saved<T> = {
   tries: number
   done?: { value: T; ms: number; detail: string | null }
@@ -160,23 +163,24 @@ export class RunRunner extends DurableObject<Env> {
   }
 
   // -------------------------------------------------------------- bodies too heavy for a normal request
-  takeRequest(upload: Upload, o: Ask & Pick<NewRun, "visitor" | "dedupeKey">) {
-    return this.#take(o, async () => {
-      const { source, visitor = false, dedupeKey } = o
+  takeRequest(upload: Upload, o: Ask & Pick<NewRun, "dedupeKey">) {
+    return this.#take(o, async (workflow) => {
+      const { source, by, dedupeKey } = o
       if (source === "api" && !/^multipart\/form-data/i.test(upload.type))
         return { papers: await papersFromJson(upload.body), dedupeKey }
       const form = await readForm(upload)
       return {
         papers: papersOf(form),
         dedupeKey,
-        visitor,
-        ...(source === "website" && wishesOf(form, visitor)),
+        ...(source === "website" &&
+          wishesOf(form, Boolean(by && !workflow.guest))),
       }
     })
   }
   takeEmail(
     raw: ReadableStream<Uint8Array>,
-    o: { id: string; workflowId: string; sender: string }
+    /** The answer goes to the sender. Papers of a guest are answered in the app only. */
+    o: Omit<Ask, "source"> & { sender?: string }
   ) {
     return this.#take({ ...o, source: "email" }, async () => {
       const { papers, messageId } = await papersFromEmail(raw)
@@ -184,17 +188,20 @@ export class RunRunner extends DurableObject<Env> {
     })
   }
   async #take(
-    { id, workflowId, source }: Ask,
-    open: () => Promise<Partial<NewRun> & { papers: Paper[] }>
+    { id, workflowId, source, by }: Ask,
+    open: (
+      workflow: StoredWorkflow
+    ) => Promise<Partial<NewRun> & { papers: Paper[] }>
   ): Promise<Taken> {
     try {
-      const { papers, ...rest } = await open()
       const workflow = await getWorkflow(this.env, workflowId)
+      const { papers, ...rest } = await open(workflow)
       const runId = await createRun(this.env, papers, {
         id,
         workflow,
         mode: "live",
         source,
+        by,
         ...rest,
       })
       // Also when it is the first run of this key again: that one may have been cut off before its start
@@ -214,9 +221,36 @@ export class RunRunner extends DurableObject<Env> {
     }
   }
 
+  // -------------------------------------------------------------- the answer to an email whose papers were refused
+  async sendAnswer(answer: Answer): Promise<void> {
+    this.ctx.storage.kv.put("answer", answer)
+    // In case this object stops while it sends
+    await this.ctx.storage.setAlarm(Date.now() + DELIVER_AGAIN_MS[0])
+    await this.#answer(answer)
+  }
+  /** Like a delivery: the try is counted before it is made, and a sent email is never sent again. */
+  async #answer({ id, to, subject, text }: Answer) {
+    const { kv } = this.ctx.storage
+    const sent = kv.get<boolean>("answered") ?? false
+    const tries = (kv.get<number>("tries") ?? 0) + (sent ? 0 : 1)
+    kv.put("tries", tries)
+    const outcome = sent
+      ? { ok: true, response: "Sent." }
+      : await sendEmail(this.env, to, subject, text)
+    if (outcome.ok) kv.put("answered", true)
+    const again = !outcome.ok && !outcome.final && mayRetryReply(tries)
+    const status = outcome.ok ? "sent" : again ? "pending" : "failed"
+    await saveReply(this.env, id, status, tries, outcome.response)
+    if (again)
+      await this.ctx.storage.setAlarm(Date.now() + DELIVER_AGAIN_MS[tries - 1])
+    else await this.ctx.storage.deleteAll()
+  }
+
   // -------------------------------------------------------------- the work
   async alarm(): Promise<void> {
     const { kv } = this.ctx.storage
+    const answer = kv.get<Answer>("answer")
+    if (answer) return this.#answer(answer)
     const runId = kv.get<string>("run")
     if (!runId || this.#busy) return
     this.#busy = true
@@ -266,7 +300,7 @@ export class RunRunner extends DurableObject<Env> {
   async #check(run: RunRow): Promise<Evaluation> {
     const { env } = this
     const def = JSON.parse(run.definition) as WorkflowDefinition
-    const model = modelFor(env)
+    const model = modelOf(env, countedOf(run))
     await env.DB.prepare(
       "UPDATE runs SET status = 'running' WHERE id = ? AND status = 'queued'"
     )
@@ -378,7 +412,10 @@ export class RunRunner extends DurableObject<Env> {
     if (total > run.pages)
       await this.#once(
         "counted",
-        async () => (await reservePages(this.env, total - run.pages), true)
+        async () => (
+          await reservePages(this.env, total - run.pages, countedOf(run)),
+          true
+        )
       )
     return [files, plural(total, "page")]
   }
@@ -546,6 +583,8 @@ export class RunRunner extends DurableObject<Env> {
 }
 
 // ---------------------------------------------------------------- small helpers
+const countedOf = ({ counted }: RunRow) =>
+  counted ? (JSON.parse(counted) as Counted) : null
 const plural = (n: number, what: string) => `${n} ${what}${n === 1 ? "" : "s"}`
 
 /** A few at a time. After an error nothing new is begun, but what runs may finish and be remembered. */

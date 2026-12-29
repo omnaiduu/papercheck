@@ -10,18 +10,28 @@ export type ModelRequest = {
   /** What the request is for, such as "read:form". Used by the fake model and by tests. */
   tag: string
 }
+/** Tokens, as the service counted them. */
+export interface Usage {
+  input: number
+  output: number
+}
 export interface Model {
-  complete(r: ModelRequest): Promise<{ text: string; finish: string }>
+  complete(
+    r: ModelRequest
+  ): Promise<{ text: string; finish: string; usage?: Usage }>
 }
 
 export type ModelErrorCode = "daily_limit" | "busy" | "timeout" | "failed"
 /** The message is plain and safe to show to people. The original error is in `cause`. */
 export class ModelError extends Error {
   readonly code: ModelErrorCode
+  /** A call can fail after it was paid for. */
+  readonly usage: Usage | undefined
   constructor(code: ModelErrorCode, cause?: unknown) {
     super(MESSAGES[code], { cause })
     this.name = "ModelError"
     this.code = code
+    this.usage = usageOf(cause)
   }
 }
 const MESSAGES: Record<ModelErrorCode, string> = {
@@ -93,7 +103,8 @@ export function cloudflareModel(ai: Ai, timeoutMs = TIMEOUT_MS): Model {
         const answer = (ai.run as unknown as Run).call(ai, MODEL_NAME, input, {
           signal,
         })
-        return readAnswer(await Promise.race([answer, late]))
+        const got = await Promise.race([answer, late])
+        return { ...readAnswer(got), usage: usageOf(got) }
       } catch (error) {
         throw error instanceof ModelError
           ? error
@@ -119,6 +130,18 @@ function errorCode(error: unknown): ModelErrorCode {
   )
     return "timeout"
   return "failed"
+}
+
+/** Undefined when the service did not say. */
+function usageOf(answer: unknown): Usage | undefined {
+  const { usage, result } = (answer ?? {}) as {
+    usage?: { prompt_tokens?: unknown; completion_tokens?: unknown }
+    result?: unknown
+  }
+  const [input, output] = [usage?.prompt_tokens, usage?.completion_tokens]
+  if (typeof input === "number" && typeof output === "number")
+    return { input, output }
+  return result ? usageOf(result) : undefined
 }
 
 type Choice = {

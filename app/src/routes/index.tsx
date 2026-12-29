@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Counted, StatusLabel, VerdictBar } from "@/components/verdict"
 import { plural } from "@/lib/format"
 import { waitingQuery, workflowsQuery } from "@/lib/queries"
-import { hasSamples } from "@/lib/samples"
+import { canUse, hasSamples } from "@/lib/samples"
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
@@ -26,58 +26,86 @@ function Workflows() {
     ...waitingQuery,
     enabled: owner,
   })
-  if (workflows.length === 0) return <FirstWorkflow owner={owner} />
+  if (workflows.length === 0) return <FirstWorkflow />
   const rows = workflows
     .map((workflow) => ({
       workflow,
       waiting: waiting.filter((r) => r.workflowId === workflow.id).length,
     }))
     .sort((a, b) => b.waiting - a.waiting)
+  const mine = rows.filter(
+    ({ workflow: w }) => w.canEdit && w.madeBy !== "owner"
+  )
+  const visitors = rows.filter(({ workflow: w }) => w.madeBy === "visitor")
+  const others = owner ? visitors : visitors.filter((r) => !mine.includes(r))
+  const owners = rows.filter(({ workflow: w }) => w.madeBy === "owner")
   return (
     <Page>
-      {owner ? (
-        <PageHeader
-          title="Workflows"
-          description="Each one is a rule in your own words, and the papers it checks."
-          actions={
-            <Button size="lg" asChild>
-              <Link to="/workflows/new">
-                <PlusIcon data-icon="inline-start" />
-                New workflow
-              </Link>
-            </Button>
-          }
-        />
-      ) : (
-        <PageHeader
-          title="Check papers against a rule in plain English"
-          description="Pick a rule and try a sample paper. You see the answer, the reason, and what was read from the paper."
-        />
+      <PageHeader
+        title={
+          owner ? "Workflows" : "Check papers against a rule in plain English"
+        }
+        description={
+          owner
+            ? "Each one is a rule in your own words, and the papers it checks."
+            : "Pick a workflow and send it a paper, or write a rule of your own. No login needed. This demo runs on a free plan."
+        }
+        actions={
+          <Button size="lg" asChild>
+            <Link to="/workflows/new">
+              <PlusIcon data-icon="inline-start" />
+              New workflow
+            </Link>
+          </Button>
+        }
+      />
+      {!owner && <Rows title="Yours" rows={mine} />}
+      <Rows
+        title={owner || !visitors.length ? null : "Examples"}
+        rows={owners}
+      />
+      <Rows title="Made by visitors" rows={others} />
+    </Page>
+  )
+}
+
+function Rows({
+  title,
+  rows,
+}: {
+  title: string | null
+  rows: { workflow: WorkflowSummary; waiting: number }[]
+}) {
+  if (rows.length === 0) return null
+  return (
+    <section className="mt-8">
+      {title && (
+        <h2 className="mb-3 text-sm font-medium text-muted-foreground">
+          {title}
+        </h2>
       )}
-      <ul className="mt-8 divide-y rounded-xl border bg-card">
+      <ul className="divide-y rounded-xl border bg-card">
         {rows.map((row) => (
-          <Row key={row.workflow.id} {...row} owner={owner} />
+          <Row key={row.workflow.id} {...row} />
         ))}
       </ul>
-    </Page>
+    </section>
   )
 }
 
 function Row({
   workflow: w,
   waiting,
-  owner,
 }: {
   workflow: WorkflowSummary
   waiting: number
-  owner: boolean
 }) {
   return (
     // The name is the link for the whole row. Other links lie above it.
     <li className="relative grid items-center gap-x-10 gap-y-4 p-4 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-muted/40 sm:p-5 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h2 className="min-w-0 font-medium">
+          <h3 className="min-w-0 font-medium">
             <Link
               to="/workflows/$id"
               params={{ id: w.id }}
@@ -85,8 +113,10 @@ function Row({
             >
               {w.name}
             </Link>
-          </h2>
-          {owner && <StatusLabel status={w.status} />}
+          </h3>
+          {(w.canEdit || w.status !== "live") && (
+            <StatusLabel status={w.status} />
+          )}
           {waiting > 0 && (
             <Link
               to="/workflows/$id/runs"
@@ -103,13 +133,13 @@ function Row({
           {w.sentence}
         </p>
       </div>
-      {owner && w.counts.total > 0 ? (
+      {w.canEdit && w.counts.total > 0 ? (
         <div>
           <p className="sr-only">{plural(w.counts.total, "live run")}</p>
           <VerdictBar counts={w.counts} />
           <Counted counts={w.counts} className="mt-2.5" />
         </div>
-      ) : owner || (w.status === "live" && hasSamples(w.name)) ? (
+      ) : canUse(w) ? (
         <Button
           variant="outline"
           className="relative w-fit lg:justify-self-end"
@@ -138,8 +168,7 @@ const steps = [
     "Drop files here, or send them by email. Each one comes back as pass, problem or not sure.",
   ],
 ]
-function FirstWorkflow({ owner }: { owner: boolean }) {
-  const { signIn } = useOwner()
+function FirstWorkflow() {
   return (
     <Page className="max-w-3xl sm:py-16">
       <h1 className="text-3xl font-semibold tracking-tight">
@@ -160,18 +189,9 @@ function FirstWorkflow({ owner }: { owner: boolean }) {
           </li>
         ))}
       </ol>
-      {owner ? (
-        <Button size="lg" className="mt-10" asChild>
-          <Link to="/workflows/new">Write your first rule</Link>
-        </Button>
-      ) : (
-        <div className="mt-10 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-          <Button size="lg" onClick={signIn}>
-            Owner sign in
-          </Button>
-          Nothing has been opened to visitors yet.
-        </div>
-      )}
+      <Button size="lg" className="mt-10" asChild>
+        <Link to="/workflows/new">Write your first rule</Link>
+      </Button>
     </Page>
   )
 }

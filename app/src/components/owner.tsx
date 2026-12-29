@@ -3,7 +3,6 @@ import {
   use,
   useCallback,
   useMemo,
-  useRef,
   useState,
   type ReactNode,
 } from "react"
@@ -28,8 +27,6 @@ import { sessionQuery } from "@/lib/queries"
 
 interface Owner {
   owner: boolean
-  /** Runs the action for the owner. A visitor is asked to sign in first, and then it goes on. */
-  asOwner: (what: string, action: () => void) => void
   signIn: () => void
   signOut: () => void
   /** Shows a failed request in words, or the sign-in dialog when the session ended. */
@@ -46,26 +43,8 @@ export function OwnerProvider({ children }: { children: ReactNode }) {
   const client = useQueryClient()
   const { data: session } = useQuery(sessionQuery)
   const owner = session?.owner ?? false
-  const [asked, setAsked] = useState<{ what: string | null } | null>(null)
-  const waiting = useRef<(() => void) | null>(null)
-
-  const asOwner = useCallback(
-    async (what: string, action: () => void) => {
-      // A fast click can come before the session is known.
-      const known =
-        client.getQueryData(sessionQuery.queryKey) ??
-        (await client.ensureQueryData(sessionQuery).catch(() => null))
-      if (known?.owner) return action()
-      // Only the last request goes on, so clicking twice does not do it twice.
-      waiting.current = action
-      setAsked({ what })
-    },
-    [client]
-  )
-  const signIn = useCallback(() => {
-    waiting.current = null
-    setAsked({ what: null })
-  }, [])
+  const [asked, setAsked] = useState(false)
+  const signIn = useCallback(() => setAsked(true), [])
   const signOut = useCallback(async () => {
     try {
       await api.signOut()
@@ -78,34 +57,26 @@ export function OwnerProvider({ children }: { children: ReactNode }) {
   const report = useCallback(
     (error: Error) => {
       if (error instanceof ApiFailure && error.status === 401) {
-        waiting.current = null
-        setAsked({ what: "do that" })
+        setAsked(true)
         void client.invalidateQueries({ queryKey: sessionQuery.queryKey })
       } else toast.error(error.message)
     },
     [client]
   )
   const value = useMemo(
-    () => ({ owner, asOwner, signIn, signOut, report }),
-    [owner, asOwner, signIn, signOut, report]
+    () => ({ owner, signIn, signOut, report }),
+    [owner, signIn, signOut, report]
   )
 
   return (
     <OwnerContext value={value}>
       {children}
-      <Dialog
-        open={asked !== null}
-        onOpenChange={(open) => !open && setAsked(null)}
-      >
+      <Dialog open={asked} onOpenChange={setAsked}>
         <DialogContent>
           <SignInForm
-            what={asked?.what ?? null}
             done={() => {
-              setAsked(null)
+              setAsked(false)
               void client.invalidateQueries()
-              const next = waiting.current
-              waiting.current = null
-              next?.()
             }}
           />
         </DialogContent>
@@ -114,7 +85,7 @@ export function OwnerProvider({ children }: { children: ReactNode }) {
   )
 }
 
-function SignInForm({ what, done }: { what: string | null; done: () => void }) {
+function SignInForm({ done }: { done: () => void }) {
   const client = useQueryClient()
   const [refused, setRefused] = useState<string | null>(null)
   const form = useForm({
@@ -141,13 +112,10 @@ function SignInForm({ what, done }: { what: string | null; done: () => void }) {
       }}
     >
       <DialogHeader>
-        <DialogTitle>
-          {what ? "Only the owner can do that" : "Owner sign in"}
-        </DialogTitle>
+        <DialogTitle>Owner sign in</DialogTitle>
         <DialogDescription className="leading-relaxed">
-          {what
-            ? `You are visiting, so you can look around and try sample papers. To ${what}, sign in with the owner key.`
-            : "Visitors can look around and try sample papers. The owner can also change workflows and send their own papers."}
+          You don't need this to try the app. It is for the person who runs it:
+          settings, live email replies and webhooks.
         </DialogDescription>
       </DialogHeader>
       <form.Field name="key">

@@ -306,14 +306,12 @@ describe("a visitor's run", () => {
     })
     expect((await call(`/api/runs/${run.id}`)).status).toBe(200)
     expect([hooks, mail]).toEqual([[], []])
-    expect((await json<Session>(call("/api/session"))).pagesLeft).toBe(
+    expect((await json<Session>(asOwner("/api/session"))).pagesLeft).toBe(
       Number(env.PAGES_PER_DAY) - 1
     )
   })
-  it("is refused with any other paper, and when the workflow is not live", async () => {
+  it("is refused without papers, and when the workflow is not live", async () => {
     const id = await makePublic()
-    await expectError(await visit(id, [PRIVATE]), 403)
-    await expectError(await visit(id, [SAMPLE, PRIVATE]), 403)
     await expectError(await visit(id, []), 400)
     for (const status of ["draft", "paused"] as const)
       await expectError(
@@ -321,7 +319,7 @@ describe("a visitor's run", () => {
         409
       )
     expect(await json(asOwner(`/api/workflows/${id}/runs`))).toEqual([])
-    expect((await json<Session>(call("/api/session"))).pagesLeft).toBe(
+    expect((await json<Session>(asOwner("/api/session"))).pagesLeft).toBe(
       Number(env.PAGES_PER_DAY)
     )
   })
@@ -336,8 +334,12 @@ describe("a visitor's run", () => {
   it("may start five times a minute for each address; signing in is counted apart", async () => {
     const id = await makePublic()
     const ip = newIp()
-    for (let i = 0; i < 5; i++)
-      expect((await visit(id, [SAMPLE], {}, ip)).status).toBe(202)
+    for (let i = 0; i < 5; i++) {
+      const r = await visit(id, [SAMPLE], {}, ip)
+      expect(r.status).toBe(202)
+      // Or its reading is counted in the next test
+      await finished((await json<RunSummary>(r)).id)
+    }
     expect(
       (await expectError(await visit(id, [SAMPLE], {}, ip), 429)).code
     ).toBe("too_many_tries")
@@ -360,7 +362,7 @@ describe("a visitor's run", () => {
     const first = await start([SAMPLE])
     expect(await start([SAMPLE])).toBe(first)
     expect(model.calls).toHaveLength(1)
-    expect((await json<Session>(call("/api/session"))).pagesLeft).toBe(
+    expect((await json<Session>(asOwner("/api/session"))).pagesLeft).toBe(
       Number(env.PAGES_PER_DAY) - 1
     )
     expect(await start([OTHER_SAMPLE])).not.toBe(first)
@@ -412,7 +414,7 @@ describe("an Idempotency-Key from the website", () => {
     expect((await asOwnerWith(id, "click-1")).id).toBe(a.id)
     expect((await asOwnerWith(id, "click-2")).id).not.toBe(a.id)
     expect(await json(asOwner(`/api/workflows/${id}/runs`))).toHaveLength(2)
-    expect((await json<Session>(call("/api/session"))).pagesLeft).toBe(
+    expect((await json<Session>(asOwner("/api/session"))).pagesLeft).toBe(
       Number(env.PAGES_PER_DAY) - 2
     )
     expect(new Set(hooks.map((h) => h.headers.get("webhook-id"))).size).toBe(

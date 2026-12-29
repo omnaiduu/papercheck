@@ -1,6 +1,5 @@
 /** Makes runs from papers. Starting the work is up to the caller: `RunRunner.start`. */
 import { nanoid } from "nanoid"
-import PostalMime from "postal-mime"
 import { z } from "zod"
 import type { RunMode, RunSource, Verdict } from "../shared/types"
 import { sha256 } from "./auth"
@@ -14,6 +13,7 @@ import {
   type TestRow,
 } from "./db"
 import { choice, invalid, notLive, Refusal, VERDICTS } from "./errors"
+import type { Counted } from "./limits"
 import {
   checkPapers,
   dropPapers,
@@ -39,8 +39,8 @@ export interface NewRun {
   testRound?: string | null
   /** The same key gives the first run again. */
   dedupeKey?: string | null
-  /** Only sample papers, and an earlier reading of the same ones may be given again. */
-  visitor?: boolean
+  /** The guest who sends the papers. */
+  by?: Counted | null
   /** The approved sender who gets the result by email. */
   replyTo?: string
   /** The run whose action started this one, and the workflows before it in the chain. */
@@ -48,11 +48,14 @@ export interface NewRun {
   chain?: string[]
 }
 
-/** A visitor's key never gives a run of the owner, and the other way round. */
-const dedupeHash = (run: NewRun) =>
-  run.dedupeKey
-    ? sha256(`${run.visitor ? "visitor" : run.source}:${run.dedupeKey}`)
-    : null
+/** A key only finds runs of the same person. All visitors who send sample papers count as one: those runs are public. */
+const dedupeHash = (
+  { by, source, dedupeKey }: Omit<NewRun, "mode">,
+  samples: boolean
+) => {
+  const who = samples ? "visitor" : by ? `${by.guest}:${source}` : source
+  return dedupeKey ? sha256(`${who}:${dedupeKey}`) : null
+}
 const firstRun = (env: Env, workflowId: string, key: string) =>
   env.DB.prepare("SELECT id FROM runs WHERE workflow_id = ? AND dedupe_key = ?")
     .bind(workflowId, key)
@@ -62,33 +65,51 @@ const firstRun = (env: Env, workflowId: string, key: string) =>
 export async function createRun(
   env: Env,
   papers: Paper[],
-  run: NewRun
+  { mode: wished, ...run }: NewRun
 ): Promise<string> {
-  const key = await dedupeHash(run)
-  const first = key && (await firstRun(env, run.workflow.id, key))
+  const { workflow, by } = run
+  const def = workflow.definition
+  // Nothing that a guest sends may set off an action of the owner
+  const trial = Boolean(by && !workflow.guest)
+  const mode = trial ? "test" : wished
+  const early = trial ? await checkPapers(def, papers) : null
+  const samples = early && (await hashSamples(early))
+  const key = await dedupeHash(run, samples !== null)
+  const first = key && (await firstRun(env, workflow.id, key))
   if (first) return first
-  if (run.mode === "live" && run.workflow.status !== "live") throw notLive()
-  const checked = await checkPapers(run.workflow.definition, papers)
-  if (run.visitor) {
-    const hashes = await hashSamples(checked)
-    const known = await sameReading(env, run, checked, hashes)
+  const stranger = by && by.guest !== workflow.guest
+  if ((mode === "live" || stranger) && workflow.status !== "live")
+    throw notLive()
+  const checked = early ?? (await checkPapers(def, papers))
+  if (samples) {
+    const known = await sameReading(env, run, checked, samples)
     if (known) return known
     // Other visitors see this run, so it gets the names we know
-    checked.forEach((p, i) => (p.name = SAMPLES.get(hashes[i])!))
+    checked.forEach((p, i) => (p.name = SAMPLES.get(samples[i])!))
   }
-  await reservePages(env, checked.length)
+  const guest = by && !samples ? by.guest : null
+  await reservePages(env, checked.length, by)
   let stored: StoredPaper[] = []
   try {
     stored = await storePapers(env, checked)
     const id = run.id ?? nanoid()
     await env.DB.batch(
       insertRuns(env, [
-        { ...run, id, key, papers: stored, pages: stored.length, at: now() },
+        {
+          ...run,
+          mode,
+          guest,
+          id,
+          key,
+          papers: stored,
+          pages: stored.length,
+          at: now(),
+        },
       ])
     )
     return id
   } catch (error) {
-    await releasePages(env, checked.length)
+    await releasePages(env, checked.length, by)
     await dropPapers(
       env,
       stored.map((f) => f.id)
@@ -103,12 +124,12 @@ export async function createRun(
 /** A finished test of today with the same papers and rule. Not from another day: a rule may use the date. */
 const sameReading = (
   env: Env,
-  { workflow, expected }: NewRun,
+  { workflow, expected }: Omit<NewRun, "mode">,
   papers: Paper[],
   hashes: string[]
 ) =>
   env.DB.prepare(
-    `SELECT id FROM runs r WHERE workflow_id = ?1 AND version = ?2 AND mode = 'test' AND status = 'done' AND review IS NULL
+    `SELECT id FROM runs r WHERE workflow_id = ?1 AND version = ?2 AND mode = 'test' AND status = 'done' AND review IS NULL AND guest IS NULL
        AND expected IS ?3 AND created_at >= ?4 AND ?5 = (SELECT json_group_array(json_array(sha256, document)) FROM
          (SELECT f.sha256, rf.document FROM run_files rf JOIN files f ON f.id = rf.file_id WHERE rf.run_id = r.id ORDER BY rf.position))
      ORDER BY created_at DESC LIMIT 1`
@@ -143,13 +164,16 @@ export async function followUp(
   if (chain.length >= MAX_CHAIN)
     throw invalid(`A chain of workflows stops after ${MAX_CHAIN} runs.`)
   const workflow = await getWorkflow(env, workflowId)
+  if (workflow.guest !== before.workflow_guest)
+    throw invalid("That workflow belongs to somebody else.")
   if (workflow.status !== "live") throw invalid("That workflow is not live.")
 
   const [only, ...others] = workflow.definition.documents
   const document = others.length ? null : only.key
   const files = await filesOfRun(env, before.id)
   const pages = files.reduce((n, f) => n + (f.pages ?? 1), 0)
-  await reservePages(env, pages)
+  const by = before.counted ? (JSON.parse(before.counted) as Counted) : null
+  await reservePages(env, pages, by)
   const id = nanoid()
   try {
     await env.DB.batch(
@@ -163,6 +187,8 @@ export async function followUp(
           papers: files.map((f) => ({ id: f.id, name: f.name, document })),
           pages,
           at: now(),
+          by,
+          guest: before.guest,
           startedBy: before.id,
           chain,
         },
@@ -170,7 +196,7 @@ export async function followUp(
     )
     return id
   } catch (error) {
-    await releasePages(env, pages)
+    await releasePages(env, pages, by)
     throw error
   }
 }
@@ -180,7 +206,8 @@ export async function createTestRuns(
   env: Env,
   workflow: StoredWorkflow,
   tests: TestRow[],
-  asRound: boolean
+  asRound: boolean,
+  by: Counted | null
 ): Promise<string[]> {
   const files = tests.map(testFiles)
   const ids = JSON.stringify(files.flat().map((f) => f.id))
@@ -195,7 +222,7 @@ export async function createTestRuns(
   )
   const total = pages.reduce((a, b) => a + b, 0)
   if (!total) return []
-  await reservePages(env, total)
+  await reservePages(env, total, by)
 
   const kinds = new Set(workflow.definition.documents.map((d) => d.key))
   const start = Date.now()
@@ -208,6 +235,8 @@ export async function createTestRuns(
     expected: test.expected,
     testCaseId: test.id,
     testRound,
+    by,
+    guest: by?.guest ?? null,
     // The rule may have lost a kind of paper since the test was saved
     papers: files[i].map((f) => ({
       ...f,
@@ -220,13 +249,15 @@ export async function createTestRuns(
   try {
     await env.DB.batch(insertRuns(env, runs))
   } catch (error) {
-    await releasePages(env, total)
+    await releasePages(env, total, by)
     throw error
   }
   return runs.map((r) => r.id)
 }
 
 type ReadyRun = NewRun & {
+  /** Whose run it is. Not set on a public run of sample papers. */
+  guest: string | null
   id: string
   key?: string | null
   papers: StoredPaper[]
@@ -235,19 +266,20 @@ type ReadyRun = NewRun & {
 }
 /** The same few statements for one run and for many: the free plan allows 50 queries in one request. */
 function insertRuns(env: Env, runs: ReadyRun[]): D1PreparedStatement[] {
-  const rows = runs.map(({ workflow, chain = [], ...run }) => ({
+  const rows = runs.map(({ workflow, chain = [], by, ...run }) => ({
     ...run,
     chain: JSON.stringify(chain),
+    counted: by ? JSON.stringify(by) : null,
     workflowId: workflow.id,
     version: workflow.version,
     reply: nanoid(),
   }))
   return [
     `INSERT INTO runs (id, workflow_id, version, mode, source, expected, test_case_id, test_round, dedupe_key, pages, started_by, chain,
-       created_at)
+       guest, counted, created_at)
      SELECT value ->> 'id', value ->> 'workflowId', value ->> 'version', value ->> 'mode', value ->> 'source',
        value ->> 'expected', value ->> 'testCaseId', value ->> 'testRound', value ->> 'key', value ->> 'pages', value ->> 'startedBy',
-       value ->> 'chain', value ->> 'at' FROM json_each(?)`,
+       value ->> 'chain', value ->> 'guest', value ->> 'counted', value ->> 'at' FROM json_each(?)`,
     `INSERT INTO run_files (run_id, file_id, position, document)
      SELECT r.value ->> 'id', p.value ->> 'id', p.key, p.value ->> 'document'
      FROM json_each(?) r, json_each(r.value, '$.papers') p`,
@@ -257,9 +289,9 @@ function insertRuns(env: Env, runs: ReadyRun[]): D1PreparedStatement[] {
   ].map((sql) => env.DB.prepare(sql).bind(JSON.stringify(rows)))
 }
 
-/** What the person at the website chose. A visitor can only test. */
-export function wishesOf(form: FormData, visitor: boolean) {
-  const mode = visitor
+/** What the person at the website chose. On a workflow of the owner a guest can only test. */
+export function wishesOf(form: FormData, trial: boolean) {
+  const mode = trial
     ? "test"
     : choice(form.get("mode"), ["test", "live"], "mode")
   const expected = form.get("expected")
@@ -311,27 +343,5 @@ export async function papersFromJson(
       "bad_request",
       'Send JSON like { "files": [{ "name": "form.pdf", "base64": "...", "document": "form" }] }.'
     )
-  }
-}
-
-const MIN_INSIDE_TEXT = 10_000
-export async function papersFromEmail(
-  raw: ReadableStream<Uint8Array>
-): Promise<{ papers: Paper[]; messageId?: string }> {
-  const mail = await PostalMime.parse(raw)
-  const attached = mail.attachments.filter((a) => !a.related)
-  // Phones often put a photo inside the text. A small picture there is a logo in a signature, not a paper.
-  const papers = attached.length
-    ? attached
-    : mail.attachments.filter(
-        (a) => (a.content as ArrayBuffer).byteLength >= MIN_INSIDE_TEXT
-      )
-  return {
-    messageId: mail.messageId,
-    papers: papers.map((a) => ({
-      name: a.filename ?? "paper",
-      document: null,
-      file: new Blob([a.content as ArrayBuffer]),
-    })),
   }
 }

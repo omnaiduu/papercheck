@@ -70,7 +70,7 @@ function slowReader() {
   return { ...g, model }
 }
 const pagesLeft = async () =>
-  (await json<{ pagesLeft: number }>(call("/api/session"))).pagesLeft
+  (await json<{ pagesLeft: number }>(asOwner("/api/session"))).pagesLeft
 const objects = async (prefix: string) =>
   (await env.FILES.list({ prefix })).objects.map((o) => o.key)
 

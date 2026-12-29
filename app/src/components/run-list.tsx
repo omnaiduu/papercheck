@@ -7,6 +7,7 @@ import {
   WorkflowIcon,
 } from "lucide-react"
 import type { RunSource, RunSummary } from "@shared/types"
+import { useOwner } from "@/components/owner"
 import { RunBadge, verdicts } from "@/components/verdict"
 import { ago, duration, fullDate } from "@/lib/format"
 
@@ -24,6 +25,18 @@ export const sourceLook: Record<
   },
 }
 
+const noteOf = (run: RunSummary, owner: boolean, showWorkflow?: boolean) =>
+  [
+    showWorkflow && run.workflowName,
+    owner && run.madeBy === "visitor" && "Sent by a visitor",
+    run.mode === "test" &&
+      (run.expected
+        ? `Test, right answer: ${verdicts[run.expected].label.toLowerCase()}`
+        : "Test"),
+  ]
+    .filter(Boolean)
+    .join(", ")
+
 export function RunList({
   runs,
   showWorkflow,
@@ -34,6 +47,7 @@ export function RunList({
   /** Leaves out how long it took and how it was sent. */
   compact?: boolean
 }) {
+  const { owner } = useOwner()
   return (
     <ul className="@container divide-y overflow-hidden rounded-xl border bg-card">
       {runs.map((run) => {
@@ -53,14 +67,9 @@ export function RunList({
                       ? "The papers could not be checked."
                       : "Checking the papers now.")}
                 </span>
-                {(showWorkflow || run.mode === "test") && (
+                {noteOf(run, owner, showWorkflow) && (
                   <span className="mt-0.5 block text-xs text-muted-foreground">
-                    {showWorkflow && run.workflowName}
-                    {showWorkflow && run.mode === "test" && ", "}
-                    {run.mode === "test" &&
-                      (run.expected
-                        ? `Test, right answer: ${verdicts[run.expected].label.toLowerCase()}`
-                        : "Test")}
+                    {noteOf(run, owner, showWorkflow)}
                   </span>
                 )}
               </span>

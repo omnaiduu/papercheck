@@ -62,9 +62,11 @@ export function samplesFor({
   )
 }
 
-/** Visitors can only use a workflow that is live. */
-export const canTry = (workflow: Workflow, owner: boolean) =>
-  (owner || workflow.status === "live") && samplesFor(workflow).length > 0
+/** Who did not make a workflow can only use it while it is live. */
+export const canUse = (w: Pick<Workflow, "canEdit" | "status">) =>
+  w.canEdit || w.status === "live"
+export const canTry = (workflow: Workflow) =>
+  canUse(workflow) && samplesFor(workflow).length > 0
 
 /** The same bytes the server knows, so the practice answers match. */
 export async function loadSample(sample: Sample) {

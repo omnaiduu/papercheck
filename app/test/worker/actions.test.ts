@@ -254,7 +254,7 @@ describe("a webhook", () => {
     expect(delivery.status).toBe("failed")
     await expectError(
       await call(`/api/deliveries/${delivery.id}/retry`, { method: "POST" }),
-      401
+      404
     )
     const again = await asOwner(`/api/deliveries/${delivery.id}/retry`, {
       method: "POST",

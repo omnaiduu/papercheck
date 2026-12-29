@@ -95,7 +95,14 @@ export interface WorkflowDefinition {
   actions: Action[]
 }
 export type WorkflowStatus = "draft" | "live" | "paused"
-export interface Workflow {
+/** Who made it, and what this person may do with it. */
+export interface Made {
+  madeBy: "owner" | "visitor"
+  canEdit: boolean
+  /** Things that visitors made are deleted then. */
+  expiresAt: string | null
+}
+export interface Workflow extends Made {
   id: string
   /** Visitors may see it, with its runs of sample papers. */
   public: boolean
@@ -104,12 +111,14 @@ export interface Workflow {
   definition: WorkflowDefinition
   /** Written by code from the formula, never by the model. */
   explanation: string[]
-  /** Full address for sending papers by email, or null when email is not set up. */
+  /** This person's own address for sending papers by email, or null. */
   emailAddress: string | null
+  /** False when papers cannot come in by email on this server. */
+  emailOn: boolean
   createdAt: string
   updatedAt: string
 }
-export interface WorkflowSummary {
+export interface WorkflowSummary extends Made {
   id: string
   public: boolean
   name: string
@@ -215,7 +224,8 @@ export interface Review {
   note: string
   at: string
 }
-export interface RunSummary {
+/** `madeBy` says who sent the papers. */
+export interface RunSummary extends Made {
   id: string
   workflowId: string
   workflowName: string
@@ -315,8 +325,24 @@ export interface ChatReply {
 }
 export interface Session {
   owner: boolean
-  /** Pages the demo may still read today. */
-  pagesLeft: number
+  /** Pages the app may still read today. Null for visitors, who are not told numbers. */
+  pagesLeft: number | null
+}
+export interface EmailNote {
+  id: string
+  workflowId: string
+  workflowName: string
+  at: string
+  /** The run, or null when the papers were refused for the `reason`. */
+  runId: string | null
+  reason: string | null
+  /** How sending the answer went. Null when none is sent. */
+  reply: Pick<Delivery, "status" | "attempts" | "response"> | null
+}
+export interface EmailLog {
+  emails: EmailNote[]
+  /** For the owner: emails that got no answer because nobody proved who sent them, or the sender is not approved. */
+  refused: { reason: string; count: number; lastAt: string }[]
 }
 export interface ApiError {
   error: { code: string; message: string }

@@ -60,7 +60,9 @@ export function mergeActions(
 export function Builder({ workflow }: { workflow?: Workflow }) {
   const client = useQueryClient()
   const navigate = useNavigate()
-  const { asOwner } = useOwner()
+  const { owner } = useOwner()
+  /** Visitors' workflows cannot send emails or call webhooks. */
+  const demo = workflow ? workflow.madeBy === "visitor" : !owner
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [understood, setUnderstood] = useState<Understood | null>(() =>
     workflow
@@ -165,12 +167,7 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
         busy={chat.isPending}
         failed={chat.isError}
         editing={Boolean(workflow)}
-        say={(text, sent) =>
-          asOwner("write a rule", () => {
-            sent()
-            say(text)
-          })
-        }
+        say={say}
         retry={() => void chat.run(messages)}
       />
 
@@ -224,9 +221,14 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
                 </Block>
                 <Block
                   title="What happens next"
-                  hint="Optional. Send an email, call another system or start another workflow when an answer is ready."
+                  hint={
+                    demo
+                      ? "Optional. Start another workflow when an answer is ready."
+                      : "Optional. Send an email, call another system or start another workflow when an answer is ready."
+                  }
                 >
                   <ActionsEditor
+                    demo={demo}
                     workflowId={workflow?.id}
                     actions={definition.actions}
                     onChange={setActions}
@@ -254,7 +256,7 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
                       className="mt-0.5 text-xs/5 text-muted-foreground"
                     >
                       {turnOn
-                        ? "Once saved, papers from email, the API and this website are checked, and your actions are sent."
+                        ? "Once saved, papers from this website, email and the API are checked."
                         : "Saved as a draft. You can test it, but live papers are refused until you turn it on."}
                     </p>
                   </div>
@@ -268,9 +270,7 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
                     save.isPending ||
                     chat.isPending
                   }
-                  onClick={() =>
-                    asOwner("save this rule", () => void save.run(definition))
-                  }
+                  onClick={() => void save.run(definition)}
                 >
                   {save.isPending && <Spinner />}
                   Approve and save

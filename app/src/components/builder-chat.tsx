@@ -25,7 +25,7 @@ export function Chat({
   busy: boolean
   failed: boolean
   editing: boolean
-  say: (text: string, sent: () => void) => void
+  say: (text: string) => void
   retry: () => void
 }) {
   const [text, setText] = useState("")
@@ -37,8 +37,8 @@ export function Chat({
   const submit = () => {
     const clean = text.trim()
     if (!clean || busy) return
-    // The text stays in the box when a visitor is asked to sign in.
-    say(clean, () => setText(""))
+    setText("")
+    say(clean)
   }
   const count = messages.length
   useEffect(() => {

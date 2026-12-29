@@ -5,8 +5,9 @@ import type {
   TestRound,
   Verdict,
 } from "../shared/types"
-import { HAS_ENDED, masked, type StoredWorkflow } from "./db"
-import { runShown, testShown } from "./samples"
+import type { Viewer } from "./auth"
+import { HAS_ENDED, masked, mayEdit, type StoredWorkflow } from "./db"
+import { runListed, testShown } from "./samples"
 
 const DAY = 86_400_000
 const ROUNDS = 12
@@ -21,14 +22,16 @@ const noCounts = (): Counts => ({
 /** Days are UTC days. Only runs that have ended count. */
 export async function analytics(
   env: Env,
-  owner: boolean,
-  { id: workflowId, definition }: StoredWorkflow,
+  viewer: Viewer,
+  { id: workflowId, definition, guest }: StoredWorkflow,
   days: number
 ): Promise<Analytics> {
   const names = Array.from({ length: days }, (_, i) =>
     new Date(Date.now() - (days - 1 - i) * DAY).toISOString().slice(0, 10)
   )
-  const LIVE = `workflow_id = ?1 AND mode = 'live' AND ${runShown(owner)}`
+  // The owner sees who used a visitor's workflow, but keeps visitors out of the numbers of their own
+  const shown = runListed(viewer, guest ? "all" : false)
+  const LIVE = `workflow_id = ?1 AND mode = 'live' AND ${shown}`
   const [groups, reasons, waiting, tests, rounds] = (await env.DB.batch([
     env.DB.prepare(
       `SELECT substr(created_at, 1, 10) AS day, source, CASE status WHEN 'failed' THEN 'failed' ELSE verdict END AS result,
@@ -45,14 +48,14 @@ export async function analytics(
     ).bind(workflowId),
     env.DB.prepare(
       `SELECT t.expected, r.status, r.verdict, r.finished_at FROM test_cases t LEFT JOIN runs r ON r.id =
-         (SELECT id FROM runs WHERE test_case_id = t.id AND ${HAS_ENDED} ORDER BY created_at DESC LIMIT 1)
-       WHERE t.workflow_id = ?1 AND ${testShown(owner)}`
+         (SELECT r.id FROM runs r WHERE r.test_case_id = t.id AND r.${HAS_ENDED} AND ${shown} ORDER BY r.created_at DESC LIMIT 1)
+       WHERE t.workflow_id = ?1 AND ${testShown(viewer)}`
     ).bind(workflowId),
     env.DB.prepare(
       `SELECT test_round AS at, max(version) AS version, total(verdict = expected) AS right,
          total(verdict <> expected AND verdict <> 'not_sure') AS wrong,
          total(verdict <> expected AND verdict = 'not_sure') AS unsure, total(status = 'failed') AS failed
-       FROM runs r WHERE workflow_id = ?1 AND test_round IS NOT NULL AND ${runShown(owner)}
+       FROM runs r WHERE workflow_id = ?1 AND test_round IS NOT NULL AND ${shown}
        GROUP BY test_round HAVING min(${HAS_ENDED}) ORDER BY test_round DESC LIMIT ${ROUNDS}`
     ).bind(workflowId),
   ])) as [
@@ -108,7 +111,11 @@ export async function analytics(
     sources,
     averageMs: timed ? Math.round(ms / timed) : null,
     waitingForReview: waiting.results[0].n,
-    topReasons: masked(owner, reasons.results, definition.actions),
+    topReasons: masked(
+      mayEdit(viewer, guest),
+      reasons.results,
+      definition.actions
+    ),
     tests: {
       total: tests.results.length,
       right,

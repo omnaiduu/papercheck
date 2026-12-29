@@ -1,11 +1,13 @@
 import { useRef, useState } from "react"
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query"
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router"
+import { PauseIcon } from "lucide-react"
 import type { RunMode, Verdict, Workflow } from "@shared/types"
 import { useOwner } from "@/components/owner"
-import { OwnerOnly, Page, PageHeader, Section } from "@/components/page"
+import { Nothing, Page, PageHeader, Section } from "@/components/page"
 import { PaperPicker, usePapers } from "@/components/paper-picker"
 import { Samples } from "@/components/samples"
+import { ApiWay, EmailWay, useEmailWatch } from "@/components/send-ways"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -14,7 +16,7 @@ import { useAction } from "@/hooks/use-action"
 import { api } from "@/lib/api"
 import { plural } from "@/lib/format"
 import { refreshResults, workflowQuery } from "@/lib/queries"
-import { canTry } from "@/lib/samples"
+import { canTry, canUse } from "@/lib/samples"
 
 export const Route = createFileRoute("/workflows/$id_/check")({
   loader: async ({ context, params: { id } }) => {
@@ -40,39 +42,80 @@ function CheckPage() {
   const { id } = Route.useParams()
   const { owner } = useOwner()
   const { data: workflow } = useSuspenseQuery(workflowQuery(id))
-  const samples = canTry(workflow, owner)
+  useEmailWatch(workflow)
+  if (!canUse(workflow))
+    return (
+      <Page className="max-w-3xl">
+        <Nothing
+          isPage
+          icon={PauseIcon}
+          title="Not taking papers right now"
+          text="The person who made this workflow has turned it off."
+        >
+          <Button variant="outline" asChild>
+            <Link to="/">All workflows</Link>
+          </Button>
+        </Nothing>
+      </Page>
+    )
   return (
     <Page className="max-w-3xl">
       <PageHeader
-        title={owner ? "Check papers" : "Try a sample paper"}
+        title="Check papers"
         description={workflow.definition.sentence}
       />
       <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-10">
-        {owner && <CheckPapers key={id} workflow={workflow} />}
-        {samples ? (
-          <Section
-            title={owner ? "Or try a sample paper" : "Sample papers"}
-            description="Checked straight away, as a test. Nothing is sent."
-            className={owner ? "border-t pt-8" : undefined}
-          >
-            <Samples workflow={workflow} />
-          </Section>
-        ) : (
-          !owner && <OwnerOnly />
+        {canTry(workflow) && !owner && <SampleSection workflow={workflow} />}
+        <Section
+          title={
+            canTry(workflow) && !owner ? "Or send your own" : "Your papers"
+          }
+        >
+          <CheckPapers key={id} workflow={workflow} />
+        </Section>
+        {canTry(workflow) && owner && <SampleSection workflow={workflow} />}
+        {!owner && workflow.status === "live" && (
+          <>
+            {workflow.emailOn && (
+              <Section
+                title="Send papers by email"
+                description="Attach PDFs or photos. The address is yours alone and works for 24 hours."
+              >
+                <EmailWay workflow={workflow} />
+              </Section>
+            )}
+            <Section
+              title="Send papers from another program"
+              description="It waits for the answer, up to 90 seconds. The key is yours alone and works for 24 hours."
+            >
+              <ApiWay workflow={workflow} />
+            </Section>
+          </>
         )}
       </div>
     </Page>
   )
 }
+const SampleSection = ({ workflow }: { workflow: Workflow }) => (
+  <Section
+    title="Try a sample paper"
+    description="Checked straight away, as a test. Nothing is sent."
+  >
+    <Samples workflow={workflow} />
+  </Section>
+)
 
 /** Your own papers: drop them, say what kind of run it is, send them. */
 function CheckPapers({ workflow }: { workflow: Workflow }) {
   const { id, definition, status } = workflow
   const client = useQueryClient()
   const navigate = useNavigate()
+  const { owner } = useOwner()
   const live = status === "live"
+  /** What visitors send to a workflow of the owner is always a test. */
+  const onlyTest = !owner && workflow.madeBy === "owner"
   const papers = usePapers()
-  const [mode, setMode] = useState<RunMode>(live ? "live" : "test")
+  const [mode, setMode] = useState<RunMode>(live && !onlyTest ? "live" : "test")
   const [expected, setExpected] = useState<Verdict | null>(null)
 
   const sent = useRef<{ what: unknown[]; key: string } | null>(null)
@@ -130,7 +173,7 @@ function CheckPapers({ workflow }: { workflow: Workflow }) {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2 sm:gap-8">
-        <div>
+        <div hidden={onlyTest}>
           <p id="mode" className="mb-2 text-sm font-medium">
             Kind of run
           </p>

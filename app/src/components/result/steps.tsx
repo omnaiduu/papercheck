@@ -3,7 +3,6 @@ import { CheckIcon, ChevronDownIcon, LoaderIcon, XIcon } from "lucide-react"
 import { Link } from "@tanstack/react-router"
 import type { Delivery, RunDetail, RunStep } from "@shared/types"
 import { actionIcons } from "@/components/actions-editor"
-import { useOwner } from "@/components/owner"
 import { Section } from "@/components/page"
 import { Button } from "@/components/ui/button"
 import {
@@ -112,7 +111,6 @@ const workflowText: typeof messageText = {
 }
 export function Deliveries({ run }: { run: RunDetail }) {
   const client = useQueryClient()
-  const { owner } = useOwner()
   const nameOf = useTargetName()
   const retry = useAction({
     mutationFn: (id: string) => api.retryDelivery(id),
@@ -164,7 +162,7 @@ export function Deliveries({ run }: { run: RunDetail }) {
                 </p>
                 {d.reply && <Reply delivery={d} />}
               </div>
-              {owner && d.status === "failed" && (
+              {run.canEdit && d.status === "failed" && (
                 <Button
                   variant="outline"
                   size="sm"

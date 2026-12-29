@@ -12,6 +12,7 @@ import {
   Settings2Icon,
   SunIcon,
 } from "lucide-react"
+import type { WorkflowSummary } from "@shared/types"
 import { useOwner } from "@/components/owner"
 import { useTheme } from "@/components/theme-provider"
 import {
@@ -73,6 +74,11 @@ export function AppSidebar() {
   const path = useRouterState({ select: (s) => s.location.pathname })
   const { setOpenMobile } = useSidebar()
   const close = () => setOpenMobile(false)
+  // What this person made comes first, above what other visitors made
+  const isOurs = (w: WorkflowSummary) =>
+    w.madeBy === "owner" || (!owner && w.canEdit)
+  const ours = workflows?.filter(isOurs) ?? []
+  const theirs = workflows?.filter((w) => !isOurs(w)) ?? []
   return (
     <Sidebar>
       <SidebarHeader className="h-14 justify-center px-4">
@@ -128,16 +134,14 @@ export function AppSidebar() {
         </SidebarGroup>
         <SidebarGroup>
           <SidebarGroupLabel>
-            {owner ? "Your workflows" : "Rules to try"}
+            {owner ? "Your workflows" : "Workflows to try"}
           </SidebarGroupLabel>
-          {owner && (
-            <SidebarGroupAction asChild title="New workflow">
-              <Link to="/workflows/new" onClick={close}>
-                <PlusIcon />
-                <span className="sr-only">New workflow</span>
-              </Link>
-            </SidebarGroupAction>
-          )}
+          <SidebarGroupAction asChild title="New workflow">
+            <Link to="/workflows/new" onClick={close}>
+              <PlusIcon />
+              <span className="sr-only">New workflow</span>
+            </Link>
+          </SidebarGroupAction>
           <SidebarGroupContent>
             <SidebarMenu>
               {isPending &&
@@ -146,28 +150,8 @@ export function AppSidebar() {
                     <SidebarMenuSkeleton />
                   </SidebarMenuItem>
                 ))}
-              {workflows?.map((w) => (
-                <SidebarMenuItem key={w.id}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={path.split("/")[2] === w.id}
-                  >
-                    <Link
-                      to="/workflows/$id"
-                      params={{ id: w.id }}
-                      onClick={close}
-                    >
-                      {owner && (
-                        <span className="grid size-4 shrink-0 place-items-center">
-                          <StatusDot status={w.status} />
-                        </span>
-                      )}
-                      <span>{w.name}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-              {workflows?.length === 0 && (
+              {workflows && <WorkflowLinks list={ours} close={close} />}
+              {workflows && ours.length === 0 && (
                 <li className="px-2 py-1 text-sm text-muted-foreground">
                   None yet
                 </li>
@@ -175,12 +159,46 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        {theirs.length > 0 && (
+          <SidebarGroup>
+            <SidebarGroupLabel>Made by visitors</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                <WorkflowLinks list={theirs} close={close} />
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
       </SidebarContent>
       <SidebarFooter className="p-3">
         <AccountMenu />
       </SidebarFooter>
     </Sidebar>
   )
+}
+
+function WorkflowLinks({
+  list,
+  close,
+}: {
+  list: WorkflowSummary[]
+  close: () => void
+}) {
+  const path = useRouterState({ select: (s) => s.location.pathname })
+  return list.map((w) => (
+    <SidebarMenuItem key={w.id}>
+      <SidebarMenuButton asChild isActive={path.split("/")[2] === w.id}>
+        <Link to="/workflows/$id" params={{ id: w.id }} onClick={close}>
+          {w.canEdit && (
+            <span className="grid size-4 shrink-0 place-items-center">
+              <StatusDot status={w.status} />
+            </span>
+          )}
+          <span>{w.name}</span>
+        </Link>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
+  ))
 }
 
 function AccountMenu() {
@@ -196,9 +214,9 @@ function AccountMenu() {
               {owner ? "Owner" : "Visitor"}
             </span>
             <span className="truncate text-xs text-muted-foreground tabular-nums">
-              {session
+              {session?.pagesLeft != null
                 ? `${plural(session.pagesLeft, "page")} left today`
-                : "Account and theme"}
+                : "Demo on a free plan"}
             </span>
           </span>
           <ChevronsUpDownIcon className="text-muted-foreground" />

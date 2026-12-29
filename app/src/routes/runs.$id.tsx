@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute, useRouter } from "@tanstack/react-router"
-import { useOwner } from "@/components/owner"
 import { Page } from "@/components/page"
 import { Answer, Findings } from "@/components/result/answer"
 import { Items, itemTables } from "@/components/result/items"
@@ -46,7 +45,6 @@ function RunPage() {
 function Run({ id }: { id: string }) {
   const client = useQueryClient()
   const router = useRouter()
-  const { owner } = useOwner()
   const { data: run } = useSuspenseQuery(runQuery(id))
   const running = unfinished(run)
   const wasRunning = useRef(running)
@@ -97,7 +95,7 @@ function Run({ id }: { id: string }) {
         }),
     },
   }
-  const review = owner && !running && (
+  const review = run.canEdit && !running && (
     <Review
       run={run}
       editing={view.editing}

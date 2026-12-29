@@ -130,23 +130,35 @@ describe("writing a rule", () => {
 })
 
 describe("visitors", () => {
-  it("are asked to sign in, and then the action goes on", async () => {
-    await open("/workflows/new", { owner: false })
-    type("Your rule", "Both people must sign the leave form.")
+  it("write a rule, save it and get to its page without signing in", async () => {
+    const router = await open("/", { owner: false })
+    fireEvent.click(
+      within(screen.getByRole("main")).getByRole("link", {
+        name: "New workflow",
+      })
+    )
+    await screen.findByLabelText("Your rule")
+    type(
+      "Your rule",
+      "Everything on the purchase order must be on the delivery note."
+    )
     click("Send")
-    expect(await screen.findByText(/You are visiting/)).toBeTruthy()
-    type("Owner key", "wrong")
-    click("Sign in")
-    expect(await screen.findByText(/That key is not right/)).toBeTruthy()
-    type("Owner key", "owner")
-    click("Sign in")
-    expect(await screen.findByText(/One question/)).toBeTruthy()
+    await screen.findByText(/One question/)
+    type("Your answer", "Always a problem.")
+    click("Send")
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Approve and save" })
+    )
+    await waitFor(() =>
+      expect(router.state.location.pathname).toMatch(/^\/workflows\/wf_/)
+    )
+    expect(await screen.findByText(/Made by a visitor/)).toBeTruthy()
+    expect(screen.getByRole("link", { name: "Edit rule" })).toBeTruthy()
   })
-  it("see public workflows only, and can check a sample paper", async () => {
+  it("see public workflows only, and can check a sample paper or their own", async () => {
     const router = await open("/", { owner: false })
     const main = within(screen.getByRole("main"))
     expect(main.queryByText("Leave requests")).toBeNull()
-    expect(screen.queryByRole("link", { name: "New workflow" })).toBeNull()
     await router.navigate({
       to: "/workflows/$id/check",
       params: { id: "wf_expenses" },
@@ -154,12 +166,78 @@ describe("visitors", () => {
     const sample = await screen.findByRole("button", {
       name: /One amount blotted out/,
     })
-    expect(screen.queryByLabelText("Choose papers")).toBeNull()
+    expect(screen.getByLabelText("Choose papers")).toBeTruthy()
+    expect(screen.getByText(/deleted after 24 hours/)).toBeTruthy()
+    expect(screen.queryByText("Kind of run")?.closest("[hidden]")).toBeTruthy()
     fireEvent.click(sample)
     expect(
       await screen.findByRole("heading", { level: 1, name: "Checking" })
     ).toBeTruthy()
     expect(screen.getByText("Test run")).toBeTruthy()
+  })
+  it("cannot choose emails and webhooks, and read why", async () => {
+    await open("/workflows/new", { owner: false })
+    type("Your rule", "The rental agreement must be signed.")
+    click("Send")
+    await screen.findByText(/One question/)
+    type("Your answer", "Yes.")
+    click("Send")
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Add an action" })
+    )
+    for (const name of ["Send an email", "Call a webhook"])
+      expect(
+        (await screen.findByRole("radio", { name })).hasAttribute("disabled")
+      ).toBe(true)
+    expect(screen.getByText(/Off in this demo/)).toBeTruthy()
+  })
+  it("see an email result appear by itself, and are told it is not in their inbox", async () => {
+    await open("/workflows/wf_expenses/check", { owner: false })
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Get an email address" })
+    )
+    expect(await screen.findByText(/^check\+v_/)).toBeTruthy()
+    expect(screen.getByText(/not in your inbox/)).toBeTruthy()
+    expect(await screen.findByText(/Waiting for your first email/)).toBeTruthy()
+    server.use(
+      http.get("/api/emails", () =>
+        HttpResponse.json({
+          emails: [
+            {
+              id: "e",
+              workflowId: "wf_expenses",
+              workflowName: "Expense claims",
+              at: new Date().toISOString(),
+              runId: "run_1",
+              reason: null,
+              reply: null,
+            },
+          ],
+          refused: [],
+        })
+      )
+    )
+    const link = await screen.findByRole(
+      "link",
+      { name: "See the result" },
+      { timeout: 8_000 }
+    )
+    expect(link.getAttribute("href")).toBe("/runs/run_1")
+  }, 15_000)
+  it("are never told how many pages are left", async () => {
+    await open("/", { owner: false })
+    expect(await screen.findByText("Demo on a free plan")).toBeTruthy()
+    expect(document.body.textContent).not.toMatch(/left today|\d+ pages/)
+  })
+  it("the owner can still sign in with the key", async () => {
+    await open("/settings", { owner: false })
+    click("Owner sign in")
+    type("Owner key", "wrong")
+    click("Sign in")
+    expect(await screen.findByText(/That key is not right/)).toBeTruthy()
+    type("Owner key", "owner")
+    click("Sign in")
+    expect(await screen.findByLabelText("Email addresses")).toBeTruthy()
   })
 })
 
@@ -394,6 +472,12 @@ describe("settings", () => {
   it("are hidden from visitors", async () => {
     await open("/settings", { owner: false })
     expect(await screen.findByText("Only the owner sees this")).toBeTruthy()
+  })
+  it("show recent emails, why papers were refused and what became of the reply", async () => {
+    await open("/settings")
+    expect(await screen.findByText(/HEIC format/)).toBeTruthy()
+    expect(screen.getByText(/The reply was not sent/)).toBeTruthy()
+    expect(screen.getByText(/sender is not approved\. 2 times/)).toBeTruthy()
   })
   it("name the address that is wrong and save the rest once it is fixed", async () => {
     await open("/settings")

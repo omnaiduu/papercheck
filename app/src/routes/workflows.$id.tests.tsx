@@ -17,7 +17,6 @@ import {
 } from "lucide-react"
 import { toast } from "sonner"
 import type { TestCase } from "@shared/types"
-import { useOwner } from "@/components/owner"
 import {
   LoadError,
   Nothing,
@@ -91,8 +90,8 @@ const looks = {
 function Tests() {
   const { id } = Route.useParams()
   const client = useQueryClient()
-  const { owner } = useOwner()
   const { data: workflow } = useSuspenseQuery(workflowQuery(id))
+  const { canEdit } = workflow
   const { data: tests, error, refetch } = useQuery(testsQuery(id))
   const { data: analytics } = useQuery(analyticsQuery(id, 30))
   const [adding, setAdding] = useState(false)
@@ -149,7 +148,7 @@ function Tests() {
         }
         description="Papers you already know the answer to. Run them after every change to the rule."
         action={
-          owner &&
+          canEdit &&
           tests &&
           tests.length > 0 && (
             <div className="flex shrink-0 gap-2">
@@ -178,9 +177,13 @@ function Tests() {
           <Nothing
             icon={FlaskConicalIcon}
             title="No tests yet"
-            text="Save a few papers with the right answer: one good, one with a mistake, one hard to read."
+            text={
+              canEdit
+                ? "Save a few papers with the right answer: one good, one with a mistake, one hard to read."
+                : "Only the person who made this workflow can add test papers."
+            }
           >
-            {owner && add}
+            {canEdit && add}
           </Nothing>
         ) : (
           <ul className="divide-y rounded-xl border bg-card">
@@ -242,7 +245,7 @@ function Tests() {
                       </Link>
                     )}
                   </div>
-                  {owner && (
+                  {canEdit && (
                     <div className="order-4 flex justify-end gap-1 md:order-none">
                       <Button
                         variant="ghost"

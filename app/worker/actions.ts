@@ -18,7 +18,7 @@ import { followUp, REPLY } from "./intake"
 import { runnerOf } from "./run"
 import { readSetting, webhookSecret } from "./settings"
 
-const MAX_TRIES = 5
+export const MAX_TRIES = 5
 const TIMEOUT_MS = 10_000
 const REPLY_CHARS = 1000
 
@@ -292,14 +292,35 @@ export async function sendEmail(
 ): Promise<Outcome> {
   if (!env.EMAIL_DOMAIN)
     return { ok: false, final: true, response: "Email is not set up." }
-  await (testEmail ?? env.EMAIL).send({
-    from: { email: `papercheck@${env.EMAIL_DOMAIN}`, name: "Papercheck" },
-    to,
-    subject: subject
-      .replace(/\p{C}+/gu, " ")
-      .trim()
-      .slice(0, 200),
-    text,
-  })
+  try {
+    await (testEmail ?? env.EMAIL).send({
+      from: { email: `papercheck@${env.EMAIL_DOMAIN}`, name: "Papercheck" },
+      to,
+      subject: subject
+        .replace(/\p{C}+/gu, " ")
+        .trim()
+        .slice(0, 200),
+      text,
+    })
+  } catch (error) {
+    console.error("email not sent", error)
+    return notSent(error)
+  }
   return { ok: true, response: "Sent." }
+}
+/** Cloudflare says why in a code. Only what can change by itself is tried again. */
+const NEVER: Record<string, string> = {
+  E_RECIPIENT_PLAN_RESTRICTED:
+    "The free plan of Cloudflare sends only to addresses that were verified there, and this one was not.",
+  E_RECIPIENT_NOT_ALLOWED: "Cloudflare may not send to this address.",
+  E_RECIPIENT_SUPPRESSED:
+    "Cloudflare does not send to this address any more, because earlier emails came back.",
+}
+function notSent(error: unknown): Outcome {
+  const { code } = (error ?? {}) as { code?: unknown }
+  if (typeof code !== "string" || !/^E_\w{1,60}$/.test(code))
+    return { ok: false, response: NO_ANSWER.email }
+  return Object.hasOwn(NEVER, code)
+    ? { ok: false, final: true, response: NEVER[code] }
+    : { ok: false, response: `${NO_ANSWER.email} (${code})` }
 }

@@ -69,40 +69,74 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 
 ## API
 
-Errors: `{ error: { code, message } }` with a plain message. Owner = signed cookie from `POST /api/session`.
+Errors: `{ error: { code, message } }` with a plain message.
 
-**Visitors** are everyone else. Papers are private by default:
+**Three kinds of people.** The *owner* has the signed cookie from `POST /api/session`. A *visitor* is anybody else. A visitor whose browser has made or sent something is a *guest*.
 
-- A workflow has `public` (default false). For a visitor anything of a workflow that is not public answers 404, and lists leave it out.
-- On a public workflow visitors see only runs and tests whose files are all sample papers (SHA-256 in `seed/samples.json`). Every other run, its files and its text stay hidden, also in counts, analytics and top reasons.
-- Addresses that results go to are replaced by "(hidden)" wherever they appear. So are the ids of workflows that an action starts, and their names in the rule sentence.
+**Guests** use the whole demo without a login.
+
+- The first write gives the browser a random id (32 bytes) in the cookie `papercheck_guest` (HttpOnly, Secure, SameSite=Lax, one day, renewed by each write). The server stores only its SHA-256.
+- Everyone sees the workflows that guests made, marked `madeBy: "visitor"`. Only the maker or the owner may change or delete one. For another guest that is 403 `not_yours`.
+- Anyone may send papers to any workflow they can see, when it is live: on the website, with a key, or by email.
+- **A run belongs to the guest who sent the papers.** For everyone else but the owner it answers 404 on every route: page images, runs by id, explain, review, deliveries, chains, lists and analytics. This is also true for the maker of the workflow. Test papers belong to the maker of the workflow.
+- On a workflow of the owner a guest's run is always mode `test`, so it never sends anything. A run of only sample papers there stays public, and may be given again.
+- `POST /api/workflows/:id/key` gives a guest a key of their own for that workflow, and `POST /api/workflows/:id/address` an email address of their own. Runs that come in there belong to that guest. Both stop working after 24 hours. Guests never see the key or address of the owner.
+- A visitor address takes papers from any sender: whoever knows it may use it. No reply is ever sent. The sender is neither stored nor shown.
+- No outgoing emails and webhooks on a guest workflow: refused when saving (403 `not_in_demo`), and the chat leaves them out and says so. An action may start another workflow of the same maker.
+- The owner's lists of runs, counts and analytics leave out runs of guests. `GET /api/runs?guests=1` and `GET /api/workflows/:id/runs?guests=1` show only those.
+- `canEdit` on workflows and runs says whether this person may change it. `expiresAt` is set on everything a guest made.
+
+**Limits of guests** are in `worker/limits.ts`, for each UTC day, counted in one database statement so that parallel requests cannot pass them. Each kind is counted three times: per guest, per network address (stored as a keyed hash that changes every day) and for all guests together. An email counts for the network that asked for the address.
+
+| Kind | One guest | One network | All guests |
+|---|---|---|---|
+| `pages`: pages read. They also count in `PAGES_PER_DAY`, so the rest of it is only for the owner | 8 | 16 | 24 |
+| `requests`: requests to the AI model for chat, reading, matching, questions and explaining, also second tries | 20 | 40 | 80 |
+| `saves`: rules saved, keys and addresses made | 20 | 40 | 200 |
+| `tests`: files stored as test papers | 5 | 10 | 20 |
+
+**AI use** has one daily total for everybody, in neurons: 10,000 are free each day, and guests together may take 6,000 of them. `modelOf` in `worker/limits.ts` is the only way to the model, so reading, sorting, matching, questions, chat, explanations, second tries and failed calls all count. It reserves a guess before the call, in one statement, and puts it right with the `usage` in the reply. Without `usage` the guess stays. The tokens of one answer are only guessed before, so the last few calls of a day can pass the limit a little.
+
+A guest's chat may have 12,000 characters, and a rule 32,000.
+
+Visitors are never told numbers. Over any limit they get 429 `daily_limit`, or a run that stops, with: "The free plan is used up for now. Please try again tomorrow." The owner sees the pages that are left.
+
+**Deleting.** Every 15 minutes a cron trigger deletes guest workflows, runs, keys, addresses and email notes that are 24 hours old, with their tests, database rows and R2 files. A run also goes when its workflow goes, so it may live shorter. Papers that nothing uses any more are deleted too. The ids of files wait in the table `trash` until R2 has deleted them, so a fault only delays it. D1 keeps backups for up to 30 days (Time Travel), so values that were read can be in a backup that long. Pictures and PDFs cannot.
+
+**What visitors see of the owner's things**
+
+- A workflow has `public` (default false). For a visitor anything of an owner's workflow that is not public answers 404, and lists leave it out.
+- On a public workflow visitors see only runs and tests whose files are all sample papers (SHA-256 in `seed/samples.json`), and their own runs. Every other run, its files and its text stay hidden, also in counts, analytics and top reasons.
+- Addresses that results go to are replaced by "(hidden)" wherever they appear. So are the ids of workflows that an action starts, and their names in the rule sentence. This also holds for workflows of other guests.
 - `startedBy` and `started` of a run hold only runs that the visitor may see. The source of a run stays "workflow".
-- A visitor may start a run on a public, live workflow when every file is a sample paper (else 403 `samples_only`). It is always mode `test`, sends nothing, counts in the daily page limit, and is limited to 5 a minute for each address (429 `too_many_tries`). A finished test of the same day, version, papers and `expected` may be given again; then no pages are counted.
+- A visitor starts at most 5 runs a minute for each address (429 `too_many_tries`). A finished test of the same day, version, sample papers and `expected` may be given again; then no pages are counted.
 
 | Route | Who | Answer |
 |---|---|---|
 | `GET /api/health` | any | `{ ok, fake }` |
-| `GET /api/session` | any | `Session` |
+| `GET /api/session` | any | `Session`; `pagesLeft` is null for visitors |
 | `POST /api/session` `{ key }`, `DELETE` | any | `Session`; wrong key 401, 5 tries a minute |
 | `GET /api/workflows` | any | `WorkflowSummary[]` |
-| `POST /api/workflows` `{ definition, public? }` | owner | `Workflow` 201, draft; at most 10 actions, 3 of them of type `workflow` |
-| `GET /api/workflows/:id` | any | `Workflow` (visitors see action targets masked, no email address) |
-| `PUT /api/workflows/:id` `{ definition }` | owner | `Workflow`, new version, back to draft |
-| `DELETE /api/workflows/:id` | owner | 204 |
-| `POST /api/workflows/:id/status` `{ status, public? }` | owner | `Workflow` |
-| `POST /api/workflows/:id/key` | owner | `{ key }` shown once; only its hash is stored |
-| `POST /api/chat` `{ messages, workflowId? }` | owner | `ChatReply` |
-| `POST /api/workflows/:id/runs` multipart: `files[]`, `documents` (JSON list, key or null per file), `mode`, `expected?`, optional `Idempotency-Key` header | owner, visitor (see above) | `RunSummary` 202 |
+| `POST /api/workflows` `{ definition, public? }` | any | `Workflow` 201, draft; at most 10 actions, 3 of them of type `workflow` |
+| `GET /api/workflows/:id` | any | `Workflow` (who may not edit it sees action targets masked; `emailAddress` is the one of this person, or null) |
+| `PUT /api/workflows/:id` `{ definition }` | maker, owner | `Workflow`, new version, back to draft |
+| `DELETE /api/workflows/:id` | maker, owner | 204 |
+| `POST /api/workflows/:id/status` `{ status, public? }` | maker, owner | `Workflow` |
+| `POST /api/workflows/:id/key` | any | `{ key }` shown once; only its hash is stored. Each person has their own |
+| `POST /api/workflows/:id/address` | visitor | `Workflow` with their `emailAddress`; asking again gives the same one |
+| `POST /api/chat` `{ messages, workflowId? }` | any (`workflowId`: maker, owner) | `ChatReply` |
+| `POST /api/workflows/:id/runs` multipart: `files[]`, `documents` (JSON list, key or null per file), `mode`, `expected?`, optional `Idempotency-Key` header | any | `RunSummary` 202 |
 | `GET /api/workflows/:id/runs?mode=&verdict=&review=&before=` | any | `RunSummary[]`, 50 a page |
-| `GET /api/runs/:id` | any, or `Authorization: Bearer <key of the workflow>` | `RunDetail` (with a key: as a visitor sees it, for every run of that workflow) |
-| `POST /api/runs/:id/explain` | owner | `Explanation`, stored |
-| `POST /api/runs/:id/review` `{ verdict, note, corrections? }` | owner | `RunDetail`; the first readings and verdict are kept |
+| `GET /api/runs/:id` | any, or `Authorization: Bearer <key of the workflow>` | `RunDetail` (with a key: as a visitor sees it, for the runs of the person who has the key) |
+| `POST /api/runs/:id/explain` | sender, owner | `Explanation`, stored |
+| `POST /api/runs/:id/review` `{ verdict, note, corrections? }` | sender, owner | `RunDetail`; the first readings and verdict are kept |
 | `GET /api/files/:id/:page` | any (visitors: pages of runs and tests they may see) | the page image |
-| `GET/POST /api/workflows/:id/tests`, `DELETE /api/tests/:id` | any/owner | `TestCase[]` / `TestCase` (multipart like runs, with `name`, `expected`) |
-| `POST /api/tests/:id/run`, `POST /api/workflows/:id/tests/run` | owner | `RunSummary` / `RunSummary[]` |
+| `GET/POST /api/workflows/:id/tests`, `DELETE /api/tests/:id` | any / maker, owner | `TestCase[]` / `TestCase` (multipart like runs, with `name`, `expected`) |
+| `POST /api/tests/:id/run`, `POST /api/workflows/:id/tests/run` | maker, owner | `RunSummary` / `RunSummary[]` |
 | `GET /api/workflows/:id/analytics?days=30` | any | `Analytics` |
-| `POST /api/deliveries/:id/retry` | owner | `Delivery` |
+| `POST /api/deliveries/:id/retry` | sender, owner | `Delivery` |
 | `GET /api/settings`, `PUT /api/settings` `{ approvedSenders: string[] }` | owner | `{ approvedSenders, webhookSecret, emailDomain }`; the secret is created on first use |
+| `GET /api/emails` | any | `EmailLog`. Owner: the last 50 emails of approved senders, and counts of refused strangers. Guest: the last 10 to their own addresses |
 | `POST /workflows/:id/run` multipart or JSON `{ files: [{ name, mime, base64, document? }] }`, `Authorization: Bearer <key>`, optional `Idempotency-Key` | key | waits up to 90 s: 200 `{ runId, status, verdict, reason, findings, readings }`, else 202 `{ runId, status, url }`. Only live workflows (409 otherwise) |
 
 Limits: 10 files, 10 MB each, 40 MB in one form, 20 pages a run, PDF/JPG/PNG/WebP checked by content, not name. Over the daily page limit: 429 `daily_limit`.
@@ -111,7 +145,7 @@ Limits: 10 files, 10 MB each, 40 MB in one form, 20 pages a run, PDF/JPG/PNG/Web
 
 Steps in order: prepare, sort (only when a file has no document and there is more than one kind), read, match, ask, decide, act. Each is saved in `run_steps`. A crashed run continues from the last finished step. Three failed tries of a step make the run `failed` with a plain message, never a pass. `needs_review` is set for not_sure and failed live runs until a person reviews.
 Test runs never send anything: deliveries are saved as `skipped_test`.
-The same dedupe key (Idempotency-Key, or the email Message-ID) returns the first run of the same workflow, also when both requests arrive at the same moment. The website sends an Idempotency-Key for each click. Keys of the owner, of visitors and of API callers never meet.
+The same dedupe key (Idempotency-Key, or the email Message-ID) returns the first run of the same workflow, also when both requests arrive at the same moment. The website sends an Idempotency-Key for each click. Keys of the owner, of each guest and of API callers never meet. Visitors who send only sample papers share theirs.
 
 Each press of "Run all" is one round (`runs.test_round`); a test run by itself is none. `Analytics.testRounds` counts the last 12 rounds that have ended. The website draws a chart from 3 rounds on, and plain numbers below that.
 
@@ -125,7 +159,11 @@ Each press of "Run all" is one round (`runs.test_round`); a test run by itself i
   - Deleting either workflow leaves the runs and papers of the other one.
   - The chat gets the names and ids of the other workflows, and may use one only when the person wrote its name or the rule starts it already.
 - Email: `env.EMAIL.send`. Text from papers never changes the recipient.
-- Incoming email: address `check+<token>@EMAIL_DOMAIN`. One routing rule for `check@EMAIL_DOMAIN` serves every workflow, because subdomains have no catch-all rule; subaddressing must be on for the zone. Accept only senders listed in the settings row `approved_senders`, and only when the mail provider's DMARC result passed (read the first Authentication-Results header from mx.cloudflare.net; refuse it when it holds quotes or a second result). Attachments PDF/JPG/PNG/WebP only. Reply to the sender with the result.
+- Incoming email to the owner's address: `check+<token>@EMAIL_DOMAIN`. One routing rule for `check@EMAIL_DOMAIN` serves every workflow, because subdomains have no catch-all rule; subaddressing must be on for the zone. Accept only senders listed in the settings row `approved_senders`, and only when the mail provider's DMARC result passed (read the first Authentication-Results header from mx.cloudflare.net; refuse it when it holds quotes or a second result). Reply to the sender with the result. For the addresses of guests see above.
+  - Papers in it: every attached file, whatever its type or name says; the first bytes decide. Forwarded messages are opened, up to 3 inside each other. Calendar entries, contact cards and signatures of the mail program are left out. Pictures inside the text count from 10 kB, and only when everything is inside the text. PDFs always count.
+  - A kind that cannot be read (HEIC photo, `winmail.dat`, Word file) refuses the email, and the reply says what to send instead.
+  - The table `emails` keeps the last 50 emails of approved senders: time, workflow, the run or the reason, and how sending the reply went. It holds no address, file name or text. Emails from anyone else only add to a count for each reason. Emails to a guest's address are kept for that guest, without a reply.
+  - The reply to a refused email is sent by the Durable Object that took it, up to 5 tries with the gaps of other deliveries.
 
 ## Sample data
 

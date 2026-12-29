@@ -6,6 +6,7 @@ import type {
   Delivery,
   Evaluation,
   Explanation,
+  Made,
   Readings,
   Review,
   RunDetail,
@@ -22,13 +23,29 @@ import type {
   WorkflowStatus,
   WorkflowSummary,
 } from "../shared/types"
+import type { Viewer } from "./auth"
 import { notFound } from "./errors"
-import { runShown, testShown } from "./samples"
+import { GUEST_HOURS } from "./limits"
+import { runListed, runShown, testShown } from "./samples"
 
 export const now = () => new Date().toISOString()
 export const HAS_ENDED = "status IN ('done', 'failed')"
 export const hasEnded = (status: RunStatus) =>
   status === "done" || status === "failed"
+
+/** Only the maker and the owner may change a thing. `guest` is the hash of the maker, null for the owner. */
+export const mayEdit = (viewer: Viewer, guest: string | null) =>
+  viewer.owner || (guest !== null && guest === viewer.guest)
+const madeOf = (
+  viewer: Viewer,
+  { guest, created_at }: { guest: string | null; created_at: string }
+): Made => ({
+  madeBy: guest ? "visitor" : "owner",
+  canEdit: mayEdit(viewer, guest),
+  expiresAt: guest
+    ? new Date(Date.parse(created_at) + GUEST_HOURS * 3_600_000).toISOString()
+    : null,
+})
 
 // ---------------------------------------------------------------- what visitors may see
 const HIDDEN = "(hidden)"
@@ -42,9 +59,9 @@ export const wholePhrase = (name: string) =>
     `(?<![\\p{L}\\p{N}])${name.trim().split(/\s+/).map(literal).join("\\s+")}(?![\\p{L}\\p{N}])`,
     "giu"
   )
-/** Nobody but the owner learns where results are sent, also when a rule or a reason names the address. */
-export function masked<T>(owner: boolean, value: T, actions: Action[]): T {
-  if (owner || !actions.length) return value
+/** Nobody but who may edit a workflow learns where results are sent, also when a rule or a reason names the address. */
+export function masked<T>(all: boolean, value: T, actions: Action[]): T {
+  if (all || !actions.length) return value
   const targets = actions.map((a) =>
     addressPattern(JSON.stringify(a.target).slice(1, -1))
   )
@@ -71,9 +88,9 @@ function forVisitor(def: WorkflowDefinition): WorkflowDefinition {
     actions
   )
 }
-const seenBy = (owner: boolean, json: string) => {
+const seenBy = (all: boolean, json: string) => {
   const def = JSON.parse(json) as WorkflowDefinition
-  return owner ? def : forVisitor(def)
+  return all ? def : forVisitor(def)
 }
 
 // ---------------------------------------------------------------- workflows
@@ -85,6 +102,8 @@ interface WorkflowRow {
   definition: string
   email_token: string
   api_key_hash: string | null
+  /** The guest who made it, null for the owner. */
+  guest: string | null
   created_at: string
   updated_at: string
 }
@@ -118,20 +137,27 @@ export async function getWorkflow(
   return workflow
 }
 
-/** For a visitor a workflow that is not public does not exist. */
-export async function visibleWorkflow(env: Env, owner: boolean, id: string) {
+/** For a visitor a workflow of the owner that is not public does not exist. */
+export async function visibleWorkflow(env: Env, viewer: Viewer, id: string) {
   const workflow = await getWorkflow(env, id)
-  if (!owner && !workflow.public) throw notFound("workflow")
+  if (!viewer.owner && !workflow.guest && !workflow.public)
+    throw notFound("workflow")
   return workflow
 }
 
 export function workflowFor(
   env: Env,
-  owner: boolean,
-  w: StoredWorkflow
+  viewer: Viewer,
+  w: StoredWorkflow,
+  /** The end of this visitor's own address, if they asked for one. */
+  token: string | null
 ): Workflow {
-  const definition = owner ? w.definition : forVisitor(w.definition)
+  const definition = mayEdit(viewer, w.guest)
+    ? w.definition
+    : forVisitor(w.definition)
+  const address = viewer.owner ? (w.guest ? null : w.email_token) : token
   return {
+    ...madeOf(viewer, w),
     id: w.id,
     public: w.public === 1,
     status: w.status,
@@ -139,31 +165,34 @@ export function workflowFor(
     definition,
     explanation: explain(definition),
     emailAddress:
-      owner && env.EMAIL_DOMAIN
-        ? `check+${w.email_token}@${env.EMAIL_DOMAIN}`
+      address && env.EMAIL_DOMAIN
+        ? `check+${address}@${env.EMAIL_DOMAIN}`
         : null,
+    emailOn: Boolean(env.EMAIL_DOMAIN),
     createdAt: w.created_at,
     updatedAt: w.updated_at,
   }
 }
 
+/** The owner's first, then those of visitors. */
 export async function listWorkflows(
   env: Env,
-  owner: boolean
+  viewer: Viewer
 ): Promise<WorkflowSummary[]> {
   const { results } = await env.DB.prepare(
-    `SELECT w.id, w.public, w.status, w.version, w.definition, w.updated_at, count(r.id) AS total,
+    `SELECT w.id, w.public, w.status, w.version, w.definition, w.guest, w.created_at, w.updated_at, count(r.id) AS total,
        total(r.status = 'done' AND r.verdict = 'pass') AS pass,
        total(r.status = 'done' AND r.verdict = 'problem') AS problem,
        total(r.status = 'done' AND r.verdict = 'not_sure') AS not_sure,
        total(r.status = 'failed') AS failed
-     FROM workflows w LEFT JOIN runs r ON r.workflow_id = w.id AND r.mode = 'live' AND r.${HAS_ENDED} AND ${runShown(owner)}
-     ${owner ? "" : "WHERE w.public = 1"} GROUP BY w.id ORDER BY w.updated_at DESC`
+     FROM workflows w LEFT JOIN runs r ON r.workflow_id = w.id AND r.mode = 'live' AND r.${HAS_ENDED} AND (${runListed(viewer)} OR (${Number(viewer.owner)} AND w.guest IS NOT NULL))
+     ${viewer.owner ? "" : "WHERE w.public = 1 OR w.guest IS NOT NULL"} GROUP BY w.id ORDER BY w.guest IS NOT NULL, w.updated_at DESC`
   ).all<WorkflowRow & Counts>()
   return results.map((w) => {
-    const { name, sentence } = seenBy(owner, w.definition)
+    const { name, sentence } = seenBy(mayEdit(viewer, w.guest), w.definition)
     const { total, pass, problem, not_sure, failed } = w
     return {
+      ...madeOf(viewer, w),
       id: w.id,
       public: w.public === 1,
       name,
@@ -176,12 +205,14 @@ export async function listWorkflows(
   })
 }
 
-/** For choosing the workflow that comes next. The one changed last comes first. */
-export const workflowNames = async (env: Env) =>
+/** For choosing the workflow that comes next: only those of the same maker. The one changed last comes first. */
+export const workflowNames = async (env: Env, guest: string | null) =>
   (
     await env.DB.prepare(
-      "SELECT id, json_extract(definition, '$.name') AS name FROM workflows ORDER BY updated_at DESC"
-    ).all<{ id: string; name: string }>()
+      "SELECT id, json_extract(definition, '$.name') AS name FROM workflows WHERE guest IS ? ORDER BY updated_at DESC"
+    )
+      .bind(guest)
+      .all<{ id: string; name: string }>()
   ).results
 
 // ---------------------------------------------------------------- runs
@@ -196,6 +227,9 @@ interface SummaryRow {
   id: string
   workflow_id: string
   workflow_name: string
+  /** Who made the workflow, and who sent the papers. */
+  workflow_guest: string | null
+  guest: string | null
   /** JSON, for hiding the addresses. */
   actions: string
   version: number
@@ -218,20 +252,29 @@ export interface RunRow extends SummaryRow {
   error: string | null
   finished_at: string | null
   pages: number
+  /** JSON of `Counted`: the guest whose limits it counts in. */
+  counted: string | null
   /** The run whose action started this one. */
   started_by: string | null
   /** JSON list of the workflows that ran before this one in the chain. */
   chain: string
 }
-const SUMMARY = `SELECT r.id, r.workflow_id, json_extract(v.definition, '$.name') AS workflow_name,
+const MAKER =
+  "(SELECT guest FROM workflows WHERE id = r.workflow_id) AS workflow_guest"
+const SUMMARY = `SELECT r.id, r.workflow_id, r.guest, ${MAKER}, json_extract(v.definition, '$.name') AS workflow_name,
   json_extract(v.definition, '$.actions') AS actions, r.version, r.mode,
   r.source, r.status, r.verdict, r.reason, r.expected, r.test_case_id, r.needs_review, r.created_at, r.duration_ms
   FROM runs r JOIN workflow_versions v ON v.workflow_id = r.workflow_id AND v.version = r.version`
 
 const actionsOf = (r: SummaryRow) => JSON.parse(r.actions) as Action[]
-const summary = (owner: boolean, r: SummaryRow): RunSummary =>
-  masked(owner, plainSummary(r), actionsOf(r))
-const plainSummary = (r: SummaryRow): RunSummary => ({
+const summary = (viewer: Viewer, r: SummaryRow): RunSummary =>
+  masked(
+    mayEdit(viewer, r.workflow_guest),
+    plainSummary(viewer, r),
+    actionsOf(r)
+  )
+const plainSummary = (viewer: Viewer, r: SummaryRow): RunSummary => ({
+  ...madeOf(viewer, r),
   id: r.id,
   workflowId: r.workflow_id,
   workflowName: r.workflow_name,
@@ -253,10 +296,12 @@ export interface RunFilter {
   verdict?: Verdict
   review?: boolean
   before?: string
+  /** Only for the owner: the runs of guests instead, or everybody's. */
+  guests?: boolean | "all"
 }
 export async function listRuns(
   env: Env,
-  owner: boolean,
+  viewer: Viewer,
   f: RunFilter
 ): Promise<RunSummary[]> {
   const parts: [string, unknown][] = []
@@ -265,19 +310,22 @@ export async function listRuns(
   if (f.verdict) parts.push(["r.verdict = ?", f.verdict])
   if (f.review) parts.push(["r.needs_review = ?", 1])
   if (f.before) parts.push(["r.created_at < ?", f.before])
-  const where = [runShown(owner), ...parts.map(([sql]) => sql)].join(" AND ")
+  const where = [
+    runListed(viewer, f.guests),
+    ...parts.map(([sql]) => sql),
+  ].join(" AND ")
   const { results } = await env.DB.prepare(
     `${SUMMARY} WHERE ${where} ORDER BY r.created_at DESC, r.id LIMIT 50`
   )
     .bind(...parts.map(([, value]) => value))
     .all<SummaryRow>()
-  return results.map((r) => summary(owner, r))
+  return results.map((r) => summary(viewer, r))
 }
 
 /** In the order of the ids. */
 export async function summaries(
   env: Env,
-  owner: boolean,
+  viewer: Viewer,
   ids: string[]
 ): Promise<RunSummary[]> {
   const { results } = await env.DB.prepare(
@@ -285,13 +333,13 @@ export async function summaries(
   )
     .bind(JSON.stringify(ids))
     .all<SummaryRow>()
-  const found = new Map(results.map((r) => [r.id, summary(owner, r)]))
+  const found = new Map(results.map((r) => [r.id, summary(viewer, r)]))
   return ids.flatMap((id) => found.get(id) ?? [])
 }
 
 export const findRun = (env: Env, id: string) =>
   env.DB.prepare(
-    `SELECT r.*, v.definition, json_extract(v.definition, '$.name') AS workflow_name,
+    `SELECT r.*, ${MAKER}, v.definition, json_extract(v.definition, '$.name') AS workflow_name,
        json_extract(v.definition, '$.actions') AS actions
      FROM runs r JOIN workflow_versions v ON v.workflow_id = r.workflow_id AND v.version = r.version WHERE r.id = ?`
   )
@@ -336,41 +384,41 @@ export interface DeliveryRow {
   reply: string | null
   updated_at: string
 }
-export const deliveryFor = (owner: boolean, d: DeliveryRow): Delivery => ({
+export const deliveryFor = (all: boolean, d: DeliveryRow): Delivery => ({
   id: d.id,
   type: d.type,
-  target: owner ? d.target : HIDDEN,
+  target: all ? d.target : HIDDEN,
   status: d.status,
   attempts: d.attempts,
-  response: owner ? d.response : null,
-  reply: owner ? d.reply : null,
+  response: all ? d.response : null,
+  reply: all ? d.reply : null,
   updatedAt: d.updated_at,
 })
 
-/** What decides whether a visitor may see a run. */
-export const runAccess = (env: Env, id: string) =>
+/** What decides whether this person may see a run and change it. */
+export const runAccess = (env: Env, viewer: Viewer, id: string) =>
   env.DB.prepare(
-    `SELECT ${runShown(false)} AS shown, w.api_key_hash FROM runs r JOIN workflows w ON w.id = r.workflow_id WHERE r.id = ?`
+    `SELECT ${runShown(viewer)} AS shown, r.guest, r.workflow_id FROM runs r WHERE r.id = ?`
   )
     .bind(id)
-    .first<{ shown: number; api_key_hash: string | null }>()
+    .first<{ shown: number; guest: string | null; workflow_id: string }>()
 /** A page is shown with a run or a test that is shown. */
-export const fileShown = async (env: Env, id: string) =>
+export const fileShown = async (env: Env, viewer: Viewer, id: string) =>
   Boolean(
     await env.DB.prepare(
-      `SELECT 1 FROM run_files rf JOIN runs r ON r.id = rf.run_id WHERE rf.file_id = ?1 AND ${runShown(false)}
-       UNION ALL SELECT 1 FROM test_cases t, json_each(t.files) f WHERE f.value ->> 'id' = ?1 AND ${testShown(false)} LIMIT 1`
+      `SELECT 1 FROM run_files rf JOIN runs r ON r.id = rf.run_id WHERE rf.file_id = ?1 AND ${runShown(viewer)}
+       UNION ALL SELECT 1 FROM test_cases t, json_each(t.files) f WHERE f.value ->> 'id' = ?1 AND ${testShown(viewer)} LIMIT 1`
     )
       .bind(id)
       .first()
   )
 
 /** The runs before and after this one, as far as this person may see them. */
-async function linksOf(env: Env, owner: boolean, run: RunRow) {
+async function linksOf(env: Env, viewer: Viewer, run: RunRow) {
   const { results } = await env.DB.prepare(
     `SELECT r.id, r.workflow_id AS workflowId, json_extract(v.definition, '$.name') AS workflowName
      FROM runs r JOIN workflow_versions v ON v.workflow_id = r.workflow_id AND v.version = r.version
-     WHERE (r.id = ?1 OR r.started_by = ?2) AND ${runShown(owner)} ORDER BY r.created_at`
+     WHERE (r.id = ?1 OR r.started_by = ?2) AND ${runShown(viewer)} ORDER BY r.created_at`
   )
     .bind(run.started_by, run.id)
     .all<RunLink>()
@@ -382,7 +430,7 @@ async function linksOf(env: Env, owner: boolean, run: RunRow) {
 
 export async function runDetail(
   env: Env,
-  owner: boolean,
+  viewer: Viewer,
   id: string
 ): Promise<RunDetail> {
   const run = await getRun(env, id)
@@ -396,11 +444,12 @@ export async function runDetail(
     env.DB.prepare("SELECT * FROM deliveries WHERE run_id = ? ORDER BY rowid")
       .bind(id)
       .all<DeliveryRow>(),
-    linksOf(env, owner, run),
+    linksOf(env, viewer, run),
   ])
-  const definition = seenBy(owner, run.definition)
+  const all = mayEdit(viewer, run.workflow_guest)
+  const definition = seenBy(all, run.definition)
   const detail = {
-    ...plainSummary(run),
+    ...plainSummary(viewer, run),
     definition,
     files: files.map(({ pages, ...f }) => ({
       ...f,
@@ -411,14 +460,14 @@ export async function runDetail(
     })),
     steps: steps.results,
     ...resultOf(run),
-    deliveries: deliveries.results.map((d) => deliveryFor(owner, d)),
+    deliveries: deliveries.results.map((d) => deliveryFor(all, d)),
     review: run.review ? (JSON.parse(run.review) as Review) : null,
     error: run.error,
     explanation: run.explanation
       ? (JSON.parse(run.explanation) as Explanation)
       : null,
   }
-  return { ...masked(owner, detail, actionsOf(run)), ...links }
+  return { ...masked(all, detail, actionsOf(run)), ...links }
 }
 
 // ---------------------------------------------------------------- test cases
@@ -438,10 +487,10 @@ export async function getTest(env: Env, id: string): Promise<TestRow> {
   if (!test) throw notFound("test")
   return test
 }
-export const testRows = async (env: Env, owner: boolean, workflowId: string) =>
+export const testRows = async (env: Env, viewer: Viewer, workflowId: string) =>
   (
     await env.DB.prepare(
-      `SELECT * FROM test_cases t WHERE workflow_id = ? AND ${testShown(owner)} ORDER BY created_at, rowid`
+      `SELECT * FROM test_cases t WHERE workflow_id = ? AND ${testShown(viewer)} ORDER BY created_at, rowid`
     )
       .bind(workflowId)
       .all<TestRow>()
@@ -449,20 +498,20 @@ export const testRows = async (env: Env, owner: boolean, workflowId: string) =>
 
 export async function listTests(
   env: Env,
-  owner: boolean,
+  viewer: Viewer,
   workflowId: string
 ): Promise<TestCase[]> {
   const [tests, runs] = await Promise.all([
-    testRows(env, owner, workflowId),
+    testRows(env, viewer, workflowId),
     env.DB.prepare(
       `${SUMMARY} JOIN test_cases t ON t.id = r.test_case_id
-       WHERE t.workflow_id = ? AND r.id = (SELECT id FROM runs WHERE test_case_id = t.id ORDER BY created_at DESC LIMIT 1)`
+       WHERE t.workflow_id = ? AND r.id = (SELECT r.id FROM runs r WHERE r.test_case_id = t.id AND ${runShown(viewer)} ORDER BY r.created_at DESC LIMIT 1)`
     )
       .bind(workflowId)
       .all<SummaryRow>(),
   ])
   const last = new Map(
-    runs.results.map((r) => [r.test_case_id, summary(owner, r)])
+    runs.results.map((r) => [r.test_case_id, summary(viewer, r)])
   )
   return tests.map((t) => ({
     id: t.id,

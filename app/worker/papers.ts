@@ -50,15 +50,9 @@ export async function checkPapers(
       const name = cleanName(paper.name)
       if (file.size > MAX_BYTES)
         throw new Refusal(413, "too_large", `"${name}" is larger than 10 MB.`)
-      const mime = sniff(
-        new Uint8Array(await file.slice(0, 1024).arrayBuffer())
-      )
-      if (!mime)
-        throw new Refusal(
-          415,
-          "wrong_type",
-          `"${name}" is not a PDF, JPG, PNG or WebP file.`
-        )
+      const start = new Uint8Array(await file.slice(0, 1024).arrayBuffer())
+      const mime = sniff(start)
+      if (!mime) throw wrongType(name, start)
       if (
         paper.document !== null &&
         !def.documents.some((d) => d.key === paper.document)
@@ -70,17 +64,33 @@ export async function checkPapers(
     })
   )
 }
-/** The hash of each paper. Refuses every paper that is not a sample. */
-export async function hashSamples(papers: Paper[]): Promise<string[]> {
+/** Says what to send instead. HEIC is what an iPhone takes, and Outlook may pack everything into one file of its own. */
+function wrongType(name: string, start: Uint8Array): Refusal {
+  const head = Buffer.from(start.slice(0, 12))
+  if (/^ftyp(hei|hev|mif1|msf1|avif)/.test(head.toString("latin1", 4)))
+    return new Refusal(
+      415,
+      "heic",
+      `"${name}" is a photo in the HEIC format, which cannot be read here. Send it as JPG or PDF.`
+    )
+  if (head.toString("hex", 0, 4) === "789f3e22")
+    return new Refusal(
+      415,
+      "outlook",
+      `Outlook packed the papers into "${name}", which cannot be opened here. Send them as PDF, or write the email in HTML format.`
+    )
+  return new Refusal(
+    415,
+    "wrong_type",
+    `"${name}" is not a PDF, JPG, PNG or WebP file. Send it as PDF or JPG.`
+  )
+}
+/** The hash of each paper when all of them are samples, else null. */
+export async function hashSamples(papers: Paper[]): Promise<string[] | null> {
   const hashes: string[] = []
   for (const { file } of papers) {
     const hash = await sha256(await file.arrayBuffer())
-    if (!SAMPLES.has(hash))
-      throw new Refusal(
-        403,
-        "samples_only",
-        "Visitors can check only the sample papers. Sign in as the owner to check others."
-      )
+    if (!SAMPLES.has(hash)) return null
     hashes.push(hash)
   }
   return hashes
@@ -92,53 +102,66 @@ export async function storePapers(
   env: Env,
   papers: CheckedPaper[]
 ): Promise<StoredPaper[]> {
-  const stored: StoredPaper[] = []
-  const rows: object[] = []
+  const stored = papers.map((p) => ({ ...p, id: nanoid() }))
   try {
     // One after the other, so that only one file is in memory twice
-    for (const { name, mime, document, file } of papers) {
-      const id = nanoid()
+    for (const { id, name, mime, file } of stored) {
       const bytes = await file.arrayBuffer()
-      stored.push({ id, name, document })
-      rows.push({
-        id,
-        sha256: await sha256(bytes),
-        name,
-        mime,
-        size: bytes.byteLength,
-      })
+      // The row comes first: what the database knows is found again and deleted, whatever happens now
+      await env.DB.prepare(
+        "INSERT INTO files (id, sha256, name, mime, size, created_at) VALUES (?, ?, ?, ?, ?, ?)"
+      )
+        .bind(id, await sha256(bytes), name, mime, bytes.byteLength, now())
+        .run()
       await env.FILES.put(originalKey(id), bytes)
     }
-    await env.DB.prepare(
-      `INSERT INTO files (id, sha256, name, mime, size, created_at)
-     SELECT value ->> 'id', value ->> 'sha256', value ->> 'name', value ->> 'mime', value ->> 'size', ?2 FROM json_each(?1)`
-    )
-      .bind(JSON.stringify(rows), now())
-      .run()
   } catch (error) {
-    // No row knows these papers, so nothing else would ever delete them
-    await env.FILES.delete(stored.map((f) => originalKey(f.id)))
+    await dropPapers(
+      env,
+      stored.map((f) => f.id)
+    )
     throw error
   }
-  return stored
+  return stored.map(({ id, name, document }) => ({ id, name, document }))
 }
 
+/** SQL: no run and no test uses the file with this id. */
+export const UNUSED = (id: string) =>
+  `NOT EXISTS (SELECT 1 FROM run_files WHERE file_id = ${id})
+   AND NOT EXISTS (SELECT 1 FROM test_cases t, json_each(t.files) f WHERE f.value ->> 'id' = ${id})`
 /** Deletes papers that no run and no test uses any more. */
 export async function dropPapers(env: Env, ids: string[]): Promise<void> {
-  const { results } = await env.DB.prepare(
-    `DELETE FROM files WHERE id IN (SELECT value FROM json_each(?))
-       AND NOT EXISTS (SELECT 1 FROM run_files WHERE file_id = files.id)
-       AND NOT EXISTS (SELECT 1 FROM test_cases t, json_each(t.files) f WHERE f.value ->> 'id' = files.id)
-     RETURNING id, pages`
-  )
-    .bind(JSON.stringify(ids))
-    .all<{ id: string; pages: number | null }>()
-  const keys = results.flatMap(({ id, pages }) => [
-    originalKey(id),
-    ...Array.from({ length: pages ?? 0 }, (_, i) => pageKey(id, i + 1)),
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT OR IGNORE INTO trash SELECT id FROM files WHERE id IN (SELECT value FROM json_each(?)) AND ${UNUSED("files.id")}`
+    ).bind(JSON.stringify(ids)),
+    env.DB.prepare("DELETE FROM files WHERE id IN (SELECT id FROM trash)"),
   ])
-  for (let i = 0; i < keys.length; i += 1000)
-    await env.FILES.delete(keys.slice(i, i + 1000))
+  await emptyTrash(env)
+}
+/** Each has its own file and up to 20 page images, and R2 deletes 1,000 in one go. */
+const AT_ONCE = 40
+/** What R2 did not delete stays in the list for the next time. */
+export async function emptyTrash(env: Env): Promise<void> {
+  for (let round = 0; round < 10; round++) {
+    const { results } = await env.DB.prepare("SELECT id FROM trash LIMIT ?")
+      .bind(AT_ONCE)
+      .all<{ id: string }>()
+    if (!results.length) return
+    const ids = results.map((f) => f.id)
+    // Not from the number of pages: a crash may have stored pages before they were counted
+    await env.FILES.delete(
+      ids.flatMap((id) => [
+        originalKey(id),
+        ...Array.from({ length: MAX_PAGES }, (_, i) => pageKey(id, i + 1)),
+      ])
+    )
+    await env.DB.prepare(
+      "DELETE FROM trash WHERE id IN (SELECT value FROM json_each(?))"
+    )
+      .bind(JSON.stringify(ids))
+      .run()
+  }
 }
 
 /** Slow: only for the Durable Object. Gives the number of pages. Throws `PdfError`. */
@@ -156,7 +179,10 @@ export async function makePages(env: Env, file: RunFileRow): Promise<number> {
     .run()
   if (!saved.meta.changes) {
     // Deleted while it was drawn
-    await env.FILES.delete(pages.map((_, i) => pageKey(file.id, i + 1)))
+    await env.DB.prepare("INSERT OR IGNORE INTO trash VALUES (?)")
+      .bind(file.id)
+      .run()
+    await emptyTrash(env)
     throw new Error(`paper ${file.id} was deleted`)
   }
   return pages.length

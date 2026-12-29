@@ -3,8 +3,14 @@ import type { Context } from "hono"
 import { getCookie, setCookie } from "hono/cookie"
 import { createMiddleware } from "hono/factory"
 import { Refusal } from "./errors"
+import { readGuest } from "./guests"
 
-export type App = { Bindings: Env; Variables: { owner: boolean } }
+/** Who is looking. `guest` is the hash of a visitor's browser. */
+export interface Viewer {
+  owner: boolean
+  guest: string | null
+}
+export type App = { Bindings: Env; Variables: { viewer: Viewer } }
 
 const COOKIE = "papercheck_session"
 const DAYS = 7
@@ -25,14 +31,17 @@ export const sha256 = async (data: Data) =>
 async function sameText(a: string, b: string): Promise<boolean> {
   return crypto.subtle.timingSafeEqual(await hash(a), await hash(b))
 }
-/** True when the request carries the key of the workflow with this hash. */
-export async function hasKey(c: Context<App>, keyHash: string | null) {
-  const sent = /^Bearer (\S{1,200})$/i.exec(
-    c.req.header("Authorization") ?? ""
-  )?.[1]
-  return Boolean(
-    sent && keyHash && (await sameText(await sha256(sent), keyHash))
+/** The key of a workflow that came with the request. */
+export const bearer = (c: Context<App>) =>
+  /^Bearer (\S{1,200})$/i.exec(c.req.header("Authorization") ?? "")?.[1]
+/** Nobody can guess what was hashed without the key of the owner. */
+export async function keyedHash(env: Env, text: string) {
+  const signed = await crypto.subtle.sign(
+    "HMAC",
+    await sessionKey(env),
+    encoder.encode(text)
   )
+  return Buffer.from(signed).toString("hex")
 }
 
 const sessionKey = (env: Env) =>
@@ -119,11 +128,11 @@ export async function countTry(c: Context<App>, what: "login" | "run") {
 }
 
 export const readSession = createMiddleware<App>(async (c, next) => {
-  c.set("owner", await isOwner(c))
+  c.set("viewer", { owner: await isOwner(c), guest: await readGuest(c) })
   await next()
 })
 export const ownerOnly = createMiddleware<App>(async (c, next) => {
-  if (!c.get("owner"))
+  if (!c.get("viewer").owner)
     throw new Refusal(
       401,
       "owner_only",

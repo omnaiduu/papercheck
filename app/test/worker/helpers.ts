@@ -317,7 +317,8 @@ export function scripted(
       if (!handler) throw new Error(`the test has no answer for tag ${r.tag}`)
       const answer = handler(r, before)
       const { text, finish } = answer instanceof Raw ? answer : new Raw(answer)
-      return { text, finish }
+      // Free, so that long tests do not use up the day
+      return { text, finish, usage: { input: 0, output: 0 } }
     },
   } satisfies Model & Record<string, unknown>
 }
@@ -412,7 +413,9 @@ export async function fresh() {
     throw new Error("no webhook expected in this test")
   })
   catchMail()
-  await env.DB.prepare("DELETE FROM usage").run()
+  await env.DB.batch(
+    ["usage", "day_use"].map((t) => env.DB.prepare(`DELETE FROM ${t}`))
+  )
 }
 export async function setting(key: string, value: string) {
   await env.DB.prepare(

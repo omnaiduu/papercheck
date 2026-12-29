@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
-import { createFileRoute } from "@tanstack/react-router"
+import { Link, createFileRoute } from "@tanstack/react-router"
 import { EyeIcon, EyeOffIcon } from "lucide-react"
 import { toast } from "sonner"
 import { z } from "zod"
@@ -9,6 +9,7 @@ import { CopyButton } from "@/components/copy-button"
 import { useOwner } from "@/components/owner"
 import {
   ErrorState,
+  LoadError,
   Page,
   PageHeader,
   OwnerOnly,
@@ -26,7 +27,8 @@ import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { useAction } from "@/hooks/use-action"
 import { api, type Settings } from "@/lib/api"
-import { sessionQuery, settingsQuery } from "@/lib/queries"
+import { ago, plural } from "@/lib/format"
+import { emailsQuery, sessionQuery, settingsQuery } from "@/lib/queries"
 
 export const Route = createFileRoute("/settings")({
   loader: () => ({ crumbs: [{ label: "Settings", to: "/settings" }] }),
@@ -58,9 +60,15 @@ function SettingsPage() {
           <div className="divide-y">
             <SettingRow
               title="Approved senders"
-              text="Papers sent by email are only checked when they come from one of these addresses."
+              text="Papers sent to your own workflow addresses are only checked when they come from one of these people. Visitors have addresses of their own."
             >
               <Senders settings={data} />
+            </SettingRow>
+            <SettingRow
+              title="Recent emails"
+              text="The last 50 from approved senders, and what became of them."
+            >
+              <Emails />
             </SettingRow>
             <SettingRow
               title="Email domain"
@@ -84,6 +92,77 @@ function SettingsPage() {
         )}
       </div>
     </Page>
+  )
+}
+
+const replies = {
+  sent: "Reply sent.",
+  pending: "The reply is on its way.",
+  failed: "The reply was not sent.",
+  skipped_test: "",
+}
+function Emails() {
+  const { data, error, refetch } = useQuery(emailsQuery)
+  if (error && !data)
+    return <LoadError error={error} retry={() => void refetch()} />
+  if (!data) return <RowsSkeleton rows={2} />
+  const { emails, refused } = data
+  return (
+    <div className="grid gap-4 text-sm/6">
+      {emails.length === 0 ? (
+        <p className="text-muted-foreground">No email has arrived yet.</p>
+      ) : (
+        <ul className="max-h-96 divide-y overflow-y-auto rounded-xl border bg-card">
+          {emails.map((e) => (
+            <li key={e.id} className="px-4 py-3">
+              <p className="flex flex-wrap justify-between gap-x-4">
+                <span className="font-medium">{e.workflowName}</span>
+                <time dateTime={e.at} className="text-muted-foreground">
+                  {ago(e.at)}
+                </time>
+              </p>
+              <p>
+                {e.runId ? (
+                  <Link
+                    to="/runs/$id"
+                    params={{ id: e.runId }}
+                    className="underline underline-offset-4"
+                  >
+                    See the result
+                  </Link>
+                ) : (
+                  <>Not checked. {e.reason}</>
+                )}
+              </p>
+              {e.reply && (
+                <p
+                  className={
+                    e.reply.status === "failed"
+                      ? "text-problem"
+                      : "text-muted-foreground"
+                  }
+                >
+                  {replies[e.reply.status]}
+                  {e.reply.status !== "sent" && ` ${e.reply.response ?? ""}`}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {refused.length > 0 && (
+        <div className="text-muted-foreground">
+          <p>Left without an answer:</p>
+          <ul className="list-disc pl-5">
+            {refused.map((r) => (
+              <li key={r.reason}>
+                {r.reason} {plural(r.count, "time")}, last {ago(r.lastAt)}.
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
   )
 }
 

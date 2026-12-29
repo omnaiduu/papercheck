@@ -1,11 +1,10 @@
-import { useState } from "react"
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query"
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router"
 import { toast } from "sonner"
 import { ActionRow } from "@/components/actions-editor"
-import { CopyButton } from "@/components/copy-button"
 import { useOwner } from "@/components/owner"
 import { OwnerOnly, SettingRow as Row } from "@/components/page"
+import { ApiWay, EmailWay } from "@/components/send-ways"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -18,7 +17,6 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
-import { Spinner } from "@/components/ui/spinner"
 import { Switch } from "@/components/ui/switch"
 import { useAction } from "@/hooks/use-action"
 import { useChangeStatus } from "@/hooks/use-change-status"
@@ -31,29 +29,15 @@ export const Route = createFileRoute("/workflows/$id/settings")({
   component: Settings,
 })
 
-const Code = ({ children }: { children: string }) => (
-  <pre
-    tabIndex={0}
-    className="overflow-x-auto rounded-lg border bg-card p-3.5 font-mono text-xs/5"
-  >
-    {children}
-  </pre>
-)
-
 function Settings() {
   const { id } = Route.useParams()
   const client = useQueryClient()
   const navigate = useNavigate()
   const { owner } = useOwner()
   const { data: workflow } = useSuspenseQuery(workflowQuery(id))
-  const { status, definition, emailAddress } = workflow
+  const { status, definition } = workflow
+  const demo = workflow.madeBy === "visitor"
   const change = useChangeStatus(id)
-  const [key, setKey] = useState<string | null>(null)
-
-  const createKey = useAction({
-    mutationFn: () => api.createKey(id),
-    onSuccess: (made) => setKey(made.key),
-  })
   const remove = useAction({
     mutationFn: () => api.deleteWorkflow(id),
     onSuccess: async () => {
@@ -63,17 +47,12 @@ function Settings() {
       void client.invalidateQueries({ queryKey: workflowsQuery.queryKey })
     },
   })
-  const curl = `curl ${window.location.origin}/workflows/${id}/run \\
-  -H "Authorization: Bearer ${key ?? "YOUR_KEY"}" \\
-  -F "files[]=@paper.pdf" \\
-  -F 'documents=[${definition.documents.length === 1 ? `"${definition.documents[0]!.key}"` : "null"}]'`
-
-  if (!owner) return <OwnerOnly />
+  if (!workflow.canEdit) return <OwnerOnly />
   return (
     <div className="divide-y">
       <Row
         title="Status"
-        text="While it is on, papers from email, the API and this website are checked and the actions are sent."
+        text="While it is on, papers from this website, email and the API are checked."
       >
         <div className="flex items-center gap-3 text-sm">
           <Switch
@@ -95,53 +74,48 @@ function Settings() {
         </div>
       </Row>
 
-      <Row
-        title="Visitors"
-        text="People who open this website without the owner key. They only see runs of sample papers, and never where answers are sent."
-      >
-        <div className="flex items-center gap-3 text-sm">
-          <Switch
-            id="public"
-            aria-label="Show this workflow to visitors"
-            checked={workflow.public}
-            disabled={change.isPending}
-            onCheckedChange={(on) => void change.run({ status, public: on })}
-          />
-          <label htmlFor="public">
-            {workflow.public
-              ? "Public, visitors can read the rule and try its sample papers"
-              : "Private, only you can see it"}
-          </label>
-        </div>
-      </Row>
+      {!demo && (
+        <Row
+          title="Visitors"
+          text="People who open this website without the owner key. They can send papers to it, and see only their own and the sample papers. They never see where answers are sent."
+        >
+          <div className="flex items-center gap-3 text-sm">
+            <Switch
+              id="public"
+              aria-label="Show this workflow to visitors"
+              checked={workflow.public}
+              disabled={change.isPending}
+              onCheckedChange={(on) => void change.run({ status, public: on })}
+            />
+            <label htmlFor="public">
+              {workflow.public
+                ? "Public, visitors can read the rule and use it"
+                : "Private, only you can see it"}
+            </label>
+          </div>
+        </Row>
+      )}
 
       <Row
         title="Send papers by email"
         text={
-          <>
-            Attach PDFs or photos. The answer comes back as a reply. Only{" "}
-            <Link
-              to="/settings"
-              className="text-foreground underline underline-offset-4"
-            >
-              approved senders
-            </Link>{" "}
-            are accepted.
-          </>
+          owner && !demo ? (
+            <>
+              Attach PDFs or photos. The answer comes back as a reply. Only{" "}
+              <Link
+                to="/settings"
+                className="text-foreground underline underline-offset-4"
+              >
+                approved senders
+              </Link>{" "}
+              are accepted.
+            </>
+          ) : (
+            "Attach PDFs or photos. The address is yours alone and works for 24 hours."
+          )
         }
       >
-        {emailAddress ? (
-          <div className="flex flex-wrap items-center gap-2">
-            <code className="min-w-0 rounded-lg border bg-card px-3 py-1.5 font-mono text-xs/5 break-all">
-              {emailAddress}
-            </code>
-            <CopyButton text={emailAddress} />
-          </div>
-        ) : (
-          <p className="text-sm/6 text-muted-foreground">
-            Email is not set up on this server yet.
-          </p>
-        )}
+        <EmailWay workflow={workflow} />
       </Row>
 
       <Row
@@ -169,55 +143,7 @@ function Settings() {
         title="API"
         text="Send papers from another program. It waits for the answer, up to 90 seconds."
       >
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
-          {key ? (
-            <div className="enter rounded-lg border border-primary/30 bg-primary/5 p-3.5">
-              <p className="text-sm font-medium">
-                Copy the key now. It is not shown again.
-              </p>
-              <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                <code className="min-w-0 font-mono text-xs/5 break-all">
-                  {key}
-                </code>
-                <CopyButton text={key} label="Copy key" />
-              </div>
-            </div>
-          ) : (
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="w-fit"
-                  disabled={createKey.isPending}
-                >
-                  {createKey.isPending && <Spinner />}Make a new key
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>Make a new key?</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    If this workflow already has a key, that one stops working.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel>Cancel</AlertDialogCancel>
-                  <AlertDialogAction onClick={() => void createKey.run()}>
-                    Make key
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
-          )}
-          <div>
-            <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-sm text-muted-foreground">Example</h3>
-              <CopyButton text={curl} />
-            </div>
-            <Code>{curl}</Code>
-          </div>
-        </div>
+        <ApiWay workflow={workflow} />
       </Row>
 
       <Row

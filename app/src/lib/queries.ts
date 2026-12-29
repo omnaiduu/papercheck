@@ -83,6 +83,10 @@ export const settingsQuery = queryOptions({
   queryKey: ["settings"],
   queryFn: api.settings,
 })
+export const emailsQuery = queryOptions({
+  queryKey: ["emails"],
+  queryFn: api.emails,
+})
 /** After anything that changes the results of a workflow. */
 export const refreshResults = (client: QueryClient, workflowId: string) =>
   Promise.all(

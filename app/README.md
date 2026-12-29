@@ -6,6 +6,17 @@ The model reads values from the papers, matches item names and answers narrow ye
 
 Papers come in through the website, by email, or through `POST /workflows/{id}/run`. Results can go out as an email or a signed webhook.
 
+## Visitors
+
+Nobody needs a login to try it. A visitor can write a rule, save it, send papers to any workflow on the site, run tests and see the results. They can also get an email address and an API key of their own.
+
+- Everyone sees the workflows that visitors make. Papers and results are only for the browser that sent them, and for the owner.
+- Visitors' things are deleted after 24 hours, by a cron trigger every 15 minutes.
+- Visitors cannot send emails or call webhooks. Results of papers they email in appear in the app, because Cloudflare's free plan only sends to verified addresses.
+- What they may use in a day is set in `worker/limits.ts`. The whole app stops at the 10,000 free neurons of Workers AI, and visitors at 6,000 of them. Other apps in the same Cloudflare account use the same 10,000, and this app cannot see that.
+
+The owner signs in with `OWNER_KEY` for settings, email replies, webhooks and private workflows.
+
 ## Run it on your computer
 
 You need Node.js 22 or newer. No Cloudflare account is needed.
@@ -37,21 +48,21 @@ npm run lint
 
 ## Deploy
 
-Tried once, on 29 December 2026. Steps 1 to 4 worked; email (step 5) has not been set up.
+Done on 29 December 2026, with email. Later versions may bring new files in `migrations/`: apply them (step 3) before you deploy.
 
 1. In `cloudflare.config.ts`, set `PAGES_PER_DAY` and, for email, `EMAIL_DOMAIN`. Values in `.dev.vars` do not override these two.
 2. Put `OWNER_KEY=...` in a file outside the repository and run `npm run deploy -- --secrets-file <file>`.
 3. Create the tables: `npx cf d1 migrations apply <database id>`.
 4. Load the demo: `npm run seed -- --url <address of the app> --key <OWNER_KEY>`.
-5. For email, set up sending for the domain, turn on subaddressing, and route `check@<domain>` to this Worker. Workflow addresses look like `check+abc@<domain>`, so one rule serves all. Then add approved senders on the Settings page.
+5. For email, set up sending for the domain, turn on subaddressing, and route `check@<domain>` to this Worker. Workflow addresses look like `check+abc@<domain>`, so one rule serves all. Then add approved senders on the Settings page. On the free plan, replies reach only addresses that are verified in Cloudflare under Email Routing. The Settings page lists the last emails and what became of the replies.
 
 ## Limits
 
 - 10 files, 10 MB each and 20 pages a run. By default 40 pages a day for the whole app.
-- One owner, with one key. There are no user accounts.
+- One owner, with one key. There are no user accounts: a visitor who clears the cookies loses sight of their things.
 - A rule sees only the papers of one run and today's date. It cannot compare with earlier runs.
 - An action can send an email or a webhook, or start another workflow. A chain stops after three runs.
-- Not proven yet: accuracy on real photos and new papers, real email, and behaviour with many people at once.
+- Not proven yet: accuracy on real photos and new papers, email from programs other than Gmail, and behaviour with many people at once.
 
 ## Where things are
 

@@ -1,13 +1,13 @@
 import { useSuspenseQuery } from "@tanstack/react-query"
-import { Link, Outlet, createFileRoute, useMatch } from "@tanstack/react-router"
+import { Link, Outlet, createFileRoute } from "@tanstack/react-router"
 import { FileUpIcon, PencilIcon } from "lucide-react"
-import { useOwner } from "@/components/owner"
 import { Page, PageHeader } from "@/components/page"
 import { Button } from "@/components/ui/button"
+import { useEmailWatch } from "@/components/send-ways"
 import { StatusLabel } from "@/components/verdict"
 import { useChangeStatus } from "@/hooks/use-change-status"
 import { workflowQuery } from "@/lib/queries"
-import { canTry } from "@/lib/samples"
+import { canUse } from "@/lib/samples"
 
 export const Route = createFileRoute("/workflows/$id")({
   loader: async ({ context, params: { id } }) => {
@@ -33,7 +33,7 @@ const tabs = [
   { to: "/workflows/$id/runs", label: "Runs" },
   { to: "/workflows/$id/tests", label: "Tests" },
 ] as const
-const ownerTabs = [
+const makerTabs = [
   ...tabs,
   { to: "/workflows/$id/settings", label: "Settings" },
 ] as const
@@ -41,55 +41,50 @@ const ownerTabs = [
 function WorkflowLayout() {
   const { id } = Route.useParams()
   const { data: workflow } = useSuspenseQuery(workflowQuery(id))
-  const { owner } = useOwner()
-  // The overview shows the sample papers to visitors, so it needs no button to them.
-  const atOverview = useMatch({
-    from: "/workflows/$id/",
-    shouldThrow: false,
-  })
+  const { canEdit } = workflow
+  useEmailWatch(workflow)
   const change = useChangeStatus(id)
   return (
     <Page>
       <PageHeader
         above={
-          owner && <StatusLabel status={workflow.status} className="mb-1.5" />
+          <span className="mb-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground empty:hidden">
+            {(canEdit || workflow.status !== "live") && (
+              <StatusLabel status={workflow.status} />
+            )}
+            {workflow.madeBy === "visitor" &&
+              "Made by a visitor. Deleted 24 hours after it was made."}
+          </span>
         }
         title={workflow.definition.name}
         description={workflow.definition.sentence}
         actions={
-          owner ? (
-            <>
+          <>
+            {canEdit && (
               <Button variant="outline" size="lg" asChild>
                 <Link to="/workflows/$id/edit" params={{ id }}>
                   <PencilIcon data-icon="inline-start" />
                   Edit rule
                 </Link>
               </Button>
+            )}
+            {canUse(workflow) && (
               <Button size="lg" asChild>
                 <Link to="/workflows/$id/check" params={{ id }}>
                   <FileUpIcon data-icon="inline-start" />
                   Check papers
                 </Link>
               </Button>
-            </>
-          ) : (
-            !atOverview &&
-            canTry(workflow, owner) && (
-              <Button size="lg" asChild>
-                <Link to="/workflows/$id/check" params={{ id }}>
-                  Try a sample paper
-                </Link>
-              </Button>
-            )
-          )
+            )}
+          </>
         }
       />
-      {owner && workflow.status !== "live" && (
+      {canEdit && workflow.status !== "live" && (
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card px-4 py-3 text-sm">
           <p>
             {workflow.status === "draft"
               ? "This is a draft. Try some papers as a test, then turn it on."
-              : "Paused. Papers sent by email or API are not accepted."}
+              : "Paused. New papers are not accepted, except as a test."}
           </p>
           <Button
             size="sm"
@@ -105,7 +100,7 @@ function WorkflowLayout() {
         aria-label="Workflow"
         className="mt-7 flex gap-6 overflow-x-auto border-b text-sm"
       >
-        {(owner ? ownerTabs : tabs).map((tab) => (
+        {(canEdit ? makerTabs : tabs).map((tab) => (
           <Link
             key={tab.to}
             to={tab.to}

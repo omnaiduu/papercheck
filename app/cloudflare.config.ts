@@ -1,4 +1,4 @@
-import { bindings, defineConfig, exports } from "cf/config"
+import { bindings, defineConfig, exports, triggers } from "cf/config"
 import * as entrypoint from "./worker/index.ts" with { type: "cf-worker" }
 
 export default defineConfig(({ mode }) => ({
@@ -12,6 +12,8 @@ export default defineConfig(({ mode }) => ({
       notFoundHandling: "single-page-application",
       runWorkerFirst: ["/api/*", "/workflows/*/run"],
     },
+    /** Deletes what visitors made after 24 hours. */
+    triggers: [triggers.scheduled({ schedule: "*/15 * * * *" })],
     env: {
       DB: bindings.d1({ name: "papercheck" }),
       FILES: bindings.r2({ name: "papercheck-files" }),

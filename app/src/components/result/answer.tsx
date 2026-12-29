@@ -9,7 +9,6 @@ import {
   XIcon,
 } from "lucide-react"
 import type { Finding, RunDetail, RunLink } from "@shared/types"
-import { useOwner } from "@/components/owner"
 import { Panel, Section } from "@/components/page"
 import { sourceLook } from "@/components/run-list"
 import { Button } from "@/components/ui/button"
@@ -151,7 +150,6 @@ const RunLinkText = ({ before, run }: { before: string; run: RunLink }) => (
 
 function Explain({ run }: { run: RunDetail }) {
   const client = useQueryClient()
-  const { owner } = useOwner()
   const explain = useAction({
     mutationFn: () => api.explainRun(run.id),
     onSuccess: (explanation) =>
@@ -161,7 +159,7 @@ function Explain({ run }: { run: RunDetail }) {
       ),
   })
   const wrongTest = run.expected !== null && run.expected !== run.verdict
-  if (!owner || unfinished(run) || (run.verdict === "pass" && !wrongTest))
+  if (!run.canEdit || unfinished(run) || (run.verdict === "pass" && !wrongTest))
     return null
   return (
     <Button

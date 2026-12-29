@@ -84,10 +84,13 @@ export function ActionRow({
 }
 
 export function ActionsEditor({
+  demo,
   workflowId,
   actions,
   onChange,
 }: {
+  /** Only another workflow can be started: this is a visitor's workflow. */
+  demo: boolean
   /** The workflow these actions belong to, when it is saved already. */
   workflowId?: string
   actions: Action[]
@@ -132,6 +135,7 @@ export function ActionsEditor({
         <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
           {editing && (
             <ActionForm
+              demo={demo}
               action={editing === "new" ? null : editing}
               taken={[
                 workflowId,
@@ -179,10 +183,12 @@ const shape = z
   })
 
 function ActionForm({
+  demo,
   action,
   taken,
   save,
 }: {
+  demo: boolean
   action: Action | null
   /** Ids of workflows that cannot be chosen, among other targets. */
   taken: (string | undefined)[]
@@ -190,7 +196,7 @@ function ActionForm({
 }) {
   const form = useForm({
     defaultValues: {
-      type: action?.type ?? "email",
+      type: action?.type ?? (demo ? "workflow" : "email"),
       target: action?.target ?? "",
       when: action?.when ?? ["problem"],
       subject: action?.subject ?? "{{workflow}}: {{verdict}}",
@@ -241,11 +247,19 @@ function ActionForm({
               }}
               className="w-full max-sm:flex-col max-sm:items-stretch"
             >
-              <ToggleGroupItem value="email" className="sm:flex-1">
+              <ToggleGroupItem
+                value="email"
+                disabled={demo}
+                className="sm:flex-1"
+              >
                 <MailIcon />
                 Send an email
               </ToggleGroupItem>
-              <ToggleGroupItem value="webhook" className="sm:flex-1">
+              <ToggleGroupItem
+                value="webhook"
+                disabled={demo}
+                className="sm:flex-1"
+              >
                 <WebhookIcon />
                 Call a webhook
               </ToggleGroupItem>
@@ -254,6 +268,12 @@ function ActionForm({
                 Start a workflow
               </ToggleGroupItem>
             </ToggleGroup>
+            {demo && (
+              <FieldDescription>
+                Off in this demo: the free plan can't email unverified
+                addresses, and webhooks are for the owner only.
+              </FieldDescription>
+            )}
           </Field>
         )}
       </form.Field>
@@ -295,6 +315,7 @@ function ActionForm({
               {(field) =>
                 type === "workflow" ? (
                   <NextWorkflow
+                    demo={demo}
                     value={field.state.value}
                     onChange={field.handleChange}
                     errors={field.state.meta.errors}
@@ -371,18 +392,23 @@ function ActionForm({
 }
 
 function NextWorkflow({
+  demo,
   value,
   onChange,
   errors,
   taken,
 }: {
+  demo: boolean
   value: string
   onChange: (id: string) => void
   errors: React.ComponentProps<typeof FieldError>["errors"]
   taken: (string | undefined)[]
 }) {
   const { data = [], isSuccess } = useQuery(workflowsQuery)
-  const choices = data.filter((w) => !taken.includes(w.id))
+  const choices = data.filter(
+    (w) =>
+      w.canEdit && (w.madeBy === "visitor") === demo && !taken.includes(w.id)
+  )
   const invalid = Boolean(errors?.length)
   return (
     <Field data-invalid={invalid}>
@@ -415,8 +441,8 @@ function NextWorkflow({
       </Select>
       <FieldError errors={errors} />
       <FieldDescription>
-        It checks the same papers with its own rule, if it is live. Its pages
-        count too. A chain stops after 3 runs.
+        It checks the same papers with its own rule, if it is live. A chain
+        stops after 3 runs.
       </FieldDescription>
     </Field>
   )

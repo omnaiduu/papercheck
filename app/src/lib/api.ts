@@ -4,6 +4,7 @@ import type {
   ChatMessage,
   ChatReply,
   Delivery,
+  EmailLog,
   Explanation,
   RunDetail,
   RunMode,
@@ -88,6 +89,8 @@ export interface RunFilters {
   mode?: RunMode
   verdict?: Verdict
   review?: boolean
+  /** For the owner: what visitors sent, which is left out otherwise. */
+  guests?: boolean
 }
 
 export interface Settings {
@@ -116,6 +119,9 @@ export const api = {
   ) => send<Workflow>("POST", `/api/workflows/${id}/status`, change),
   createKey: (id: string) =>
     send<{ key: string }>("POST", `/api/workflows/${id}/key`),
+  giveAddress: (id: string) =>
+    send<Workflow>("POST", `/api/workflows/${id}/address`),
+  emails: () => call<EmailLog>("/api/emails"),
   chat: (messages: ChatMessage[], workflowId?: string) =>
     send<ChatReply>("POST", "/api/chat", { messages, workflowId }),
 
@@ -124,6 +130,7 @@ export const api = {
     if (filters.mode) q.set("mode", filters.mode)
     if (filters.verdict) q.set("verdict", filters.verdict)
     if (filters.review) q.set("review", "1")
+    if (filters.guests) q.set("guests", "1")
     if (before) q.set("before", before)
     const query = q.size ? `?${q}` : ""
     return call<RunSummary[]>(`/api/workflows/${workflowId}/runs${query}`)

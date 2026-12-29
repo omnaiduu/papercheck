@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { FileUpIcon, RotateCwIcon, Trash2Icon, XIcon } from "lucide-react"
 import type { DocumentKind } from "@shared/types"
+import { useOwner } from "@/components/owner"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import {
@@ -160,6 +161,7 @@ export function PaperPicker({
   const input = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
   const { papers, working } = state
+  const { owner } = useOwner()
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
       <button
@@ -201,6 +203,12 @@ export function PaperPicker({
           PDF, JPG, PNG or WebP. Up to {MAX_FILES} files and {MAX_PAGES} pages.
         </span>
       </button>
+      {!owner && (
+        <p className="text-sm text-muted-foreground">
+          Demo: papers are deleted after 24 hours. Please don't upload private
+          ones.
+        </p>
+      )}
       <input
         ref={input}
         type="file"

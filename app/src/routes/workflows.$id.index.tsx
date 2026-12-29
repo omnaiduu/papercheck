@@ -8,7 +8,6 @@ import { Link, createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon, FileUpIcon, InboxIcon } from "lucide-react"
 import { z } from "zod"
 import type { Analytics, Workflow } from "@shared/types"
-import { useOwner } from "@/components/owner"
 import { LoadError, Nothing, Panel, Section } from "@/components/page"
 import { Formula, RuleLines } from "@/components/rule"
 import { RunList, sourceLook } from "@/components/run-list"
@@ -53,12 +52,12 @@ const series = [
 function Overview() {
   const { id } = Route.useParams()
   const { days = 30 } = Route.useSearch()
-  const { owner } = useOwner()
   const { data: workflow } = useSuspenseQuery(workflowQuery(id))
   const { data, error, refetch, isPlaceholderData } = useQuery(
     analyticsQuery(id, days)
   )
-  const samples = canTry(workflow, owner) && (
+  const { canEdit } = workflow
+  const samples = canTry(workflow) && (
     <Section
       title="Try a sample paper"
       description="Choose one, and it is checked against the rule. Nothing is sent."
@@ -69,8 +68,8 @@ function Overview() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-10 xl:grid-cols-[minmax(0,1fr)_21rem]">
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10">
-        {!owner && samples}
-        {(owner || Boolean(data?.live.total)) && (
+        {!canEdit && samples}
+        {(canEdit || !samples || Boolean(data?.live.total)) && (
           <Section title="Live results" action={<Period days={days} />}>
             {error && !data ? (
               <LoadError error={error} retry={() => void refetch()} />
@@ -92,6 +91,7 @@ function Overview() {
               <Results
                 id={id}
                 data={data}
+                canEdit={canEdit}
                 className={cn(
                   "transition-opacity",
                   isPlaceholderData && "opacity-60"
@@ -100,12 +100,12 @@ function Overview() {
             )}
           </Section>
         )}
-        {owner && data?.live.total === 0 && samples}
+        {canEdit && data?.live.total === 0 && samples}
         <Latest id={id} />
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:max-xl:grid-cols-2">
         <Rule workflow={workflow} />
-        {data && <TestScore id={id} data={data} />}
+        {data && <TestScore id={id} data={data} canEdit={canEdit} />}
         {data && data.live.total > 0 && <Sources data={data} />}
       </div>
     </div>
@@ -142,13 +142,14 @@ function Period({ days }: { days: number }) {
 function Results({
   id,
   data: { live, days, topReasons, waitingForReview },
+  canEdit,
   className,
 }: {
   id: string
   data: Analytics
+  canEdit: boolean
   className?: string
 }) {
-  const { owner } = useOwner()
   const [asTable, setAsTable] = useState(false)
   const chart = days.filter((d) => d.total > 0).length >= DAYS_FOR_CHART
   return (
@@ -183,7 +184,7 @@ function Results({
         </dl>
         <VerdictBar counts={live} className="mt-5 h-2" />
       </div>
-      {owner && waitingForReview > 0 && (
+      {canEdit && waitingForReview > 0 && (
         <Link
           to="/workflows/$id/runs"
           params={{ id }}
@@ -323,13 +324,14 @@ function Sources({ data }: { data: Analytics }) {
 function TestScore({
   id,
   data: { tests, testRounds },
+  canEdit,
 }: {
   id: string
   data: Analytics
+  canEdit: boolean
 }) {
-  const { owner } = useOwner()
   const ran = tests.right + tests.wrong + tests.unsure + tests.failed
-  if (tests.total === 0 && !owner) return null
+  if (tests.total === 0 && !canEdit) return null
   const details = [
     tests.wrong && `${tests.wrong} wrong`,
     tests.unsure && `${tests.unsure} not sure`,

@@ -1,4 +1,4 @@
-import { useInfiniteQuery } from "@tanstack/react-query"
+import { useInfiniteQuery, useSuspenseQuery } from "@tanstack/react-query"
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { FileUpIcon, ListFilterIcon } from "lucide-react"
 import { z } from "zod"
@@ -16,14 +16,16 @@ import {
 import { Spinner } from "@/components/ui/spinner"
 import { verdictList, verdicts } from "@/components/verdict"
 import type { RunFilters } from "@/lib/api"
-import { runsQuery } from "@/lib/queries"
+import { runsQuery, workflowQuery } from "@/lib/queries"
 import { tabTitle } from "@/lib/title"
 
 const show = ["review", ...verdictList] as const
+const from = ["visitors"] as const
 export const Route = createFileRoute("/workflows/$id/runs")({
   validateSearch: z.object({
     show: z.enum(show).optional().catch(undefined),
     mode: z.enum(["live", "test"]).optional().catch(undefined),
+    from: z.enum(from).optional().catch(undefined),
   }),
   loaderDeps: ({ search }) => search,
   loader: ({ context, params, deps }) =>
@@ -36,8 +38,10 @@ export const Route = createFileRoute("/workflows/$id/runs")({
 const filters = (s: {
   show?: (typeof show)[number]
   mode?: "live" | "test"
+  from?: (typeof from)[number]
 }): RunFilters => ({
   ...(s.mode ? { mode: s.mode } : {}),
+  ...(s.from ? { guests: true } : {}),
   ...(s.show === "review"
     ? { review: true }
     : s.show
@@ -48,12 +52,13 @@ const filters = (s: {
 function Runs() {
   const { id } = Route.useParams()
   const { owner } = useOwner()
+  const { data: workflow } = useSuspenseQuery(workflowQuery(id))
   const search = Route.useSearch()
   const navigate = Route.useNavigate()
   const query = useInfiniteQuery(runsQuery(id, filters(search)))
   const runs = query.data?.pages.flat()
-  const filtered = Boolean(search.show ?? search.mode)
-  const pick = (key: "show" | "mode") => (value: string) =>
+  const filtered = Boolean(search.show ?? search.mode ?? search.from)
+  const pick = (key: "show" | "mode" | "from") => (value: string) =>
     void navigate({
       search: { ...search, [key]: value === "all" ? undefined : value },
       replace: true,
@@ -72,7 +77,7 @@ function Runs() {
                 {verdicts[v].label}
               </SelectItem>
             ))}
-            {owner && (
+            {workflow.canEdit && (
               <SelectItem value="review">Waiting for review</SelectItem>
             )}
           </SelectContent>
@@ -87,6 +92,17 @@ function Runs() {
             <SelectItem value="test">Test only</SelectItem>
           </SelectContent>
         </Select>
+        {owner && workflow.madeBy === "owner" && (
+          <Select value={search.from ?? "all"} onValueChange={pick("from")}>
+            <SelectTrigger aria-label="Who sent them" className="w-44">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent position="popper">
+              <SelectItem value="all">Without visitors</SelectItem>
+              <SelectItem value="visitors">Sent by visitors</SelectItem>
+            </SelectContent>
+          </Select>
+        )}
       </div>
       {query.error && !runs ? (
         <LoadError error={query.error} retry={() => void query.refetch()} />
@@ -112,7 +128,7 @@ function Runs() {
           ) : (
             <Button variant="outline" asChild>
               <Link to="/workflows/$id/check" params={{ id }}>
-                {owner ? "Check papers" : "Try a sample paper"}
+                Check papers
               </Link>
             </Button>
           )}
