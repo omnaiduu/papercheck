@@ -87,7 +87,7 @@ function CheckPapers({ workflow }: { workflow: Workflow }) {
       const answer = mode === "test" ? expected : null
       return api.startRun(
         id,
-        papers.files(),
+        papers.files,
         mode,
         answer,
         keyFor([papers.papers, mode, answer])
@@ -200,6 +200,7 @@ function CheckPapers({ workflow }: { workflow: Workflow }) {
         disabled={
           papers.papers.length === 0 ||
           papers.working !== null ||
+          papers.blocked !== null ||
           start.isPending
         }
         onClick={() => void start.run()}
