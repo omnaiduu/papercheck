@@ -305,13 +305,16 @@ export async function listRuns(
   f: RunFilter
 ): Promise<RunSummary[]> {
   const parts: [string, unknown][] = []
-  if (f.workflowId) parts.push(["r.workflow_id = ?", f.workflowId])
+  // The plus keeps SQLite from going through all runs of the workflow for the few that wait
+  if (f.workflowId)
+    parts.push([`${f.review ? "+" : ""}r.workflow_id = ?`, f.workflowId])
   if (f.mode) parts.push(["r.mode = ?", f.mode])
   if (f.verdict) parts.push(["r.verdict = ?", f.verdict])
-  if (f.review) parts.push(["r.needs_review = ?", 1])
   if (f.before) parts.push(["r.created_at < ?", f.before])
   const where = [
     runListed(viewer, f.guests),
+    // Written out: with a bound value the index of these runs is not used
+    ...(f.review ? ["r.needs_review = 1"] : []),
     ...parts.map(([sql]) => sql),
   ].join(" AND ")
   const { results } = await env.DB.prepare(
