@@ -18,7 +18,6 @@ import {
   filesOfRun,
   findRun,
   getWorkflow,
-  HAS_ENDED,
   hasEnded,
   now,
   type DeliveryRow,
@@ -299,8 +298,8 @@ export class RunRunner extends DurableObject<Env> {
 
   async #check(run: RunRow): Promise<Evaluation> {
     const { env } = this
-    const def = JSON.parse(run.definition) as WorkflowDefinition
-    const model = modelOf(env, countedOf(run))
+    const def = run.definition
+    const model = modelOf(env, run.counted)
     await env.DB.prepare(
       "UPDATE runs SET status = 'running' WHERE id = ? AND status = 'queued'"
     )
@@ -413,7 +412,7 @@ export class RunRunner extends DurableObject<Env> {
       await this.#once(
         "counted",
         async () => (
-          await reservePages(this.env, total - run.pages, countedOf(run)),
+          await reservePages(this.env, total - run.pages, run.counted),
           true
         )
       )
@@ -530,7 +529,7 @@ export class RunRunner extends DurableObject<Env> {
     await this.env.DB.prepare(
       `UPDATE runs SET status = ?2, verdict = ?3, reason = ?4, error = ?5, result = ?6, needs_review = (mode = 'live' AND ?7),
          finished_at = ?8, duration_ms = max(0, ?9 - CAST(round((julianday(created_at) - 2440587.5) * 86400000) AS INTEGER))
-       WHERE id = ?1 AND NOT ${HAS_ENDED}`
+       WHERE id = ?1 AND status NOT IN ('done', 'failed')`
     )
       .bind(
         runId,
@@ -583,8 +582,6 @@ export class RunRunner extends DurableObject<Env> {
 }
 
 // ---------------------------------------------------------------- small helpers
-const countedOf = ({ counted }: RunRow) =>
-  counted ? (JSON.parse(counted) as Counted) : null
 const plural = (n: number, what: string) => `${n} ${what}${n === 1 ? "" : "s"}`
 
 /** A few at a time. After an error nothing new is begun, but what runs may finish and be remembered. */

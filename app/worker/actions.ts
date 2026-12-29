@@ -117,7 +117,7 @@ const save = (
     .run()
 
 async function send(env: Env, run: RunRow, d: DeliveryRow): Promise<Outcome> {
-  const def = JSON.parse(run.definition) as WorkflowDefinition
+  const def = run.definition
   if (d.type === "webhook") return sendWebhook(env, run, def, d)
   if (d.type === "workflow") return startNext(env, run, d.target)
   const texts = await textsOf(env, run, def)

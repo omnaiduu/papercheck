@@ -156,7 +156,7 @@ export async function followUp(
   const key = await sha256(`${source}:${before.id}`)
   const first = await firstRun(env, workflowId, key)
   if (first) return first
-  const chain = [...(JSON.parse(before.chain) as string[]), before.workflow_id]
+  const chain = [...before.chain, before.workflow_id]
   if (chain.includes(workflowId))
     throw invalid(
       "That workflow has already checked these papers, and none runs twice in one chain."
@@ -172,7 +172,7 @@ export async function followUp(
   const document = others.length ? null : only.key
   const files = await filesOfRun(env, before.id)
   const pages = files.reduce((n, f) => n + (f.pages ?? 1), 0)
-  const by = before.counted ? (JSON.parse(before.counted) as Counted) : null
+  const by = before.counted
   await reservePages(env, pages, by)
   const id = nanoid()
   try {

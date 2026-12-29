@@ -6,8 +6,10 @@ import type {
   Verdict,
 } from "../shared/types"
 import type { Viewer } from "./auth"
-import { HAS_ENDED, masked, mayEdit, type StoredWorkflow } from "./db"
-import { runListed, testShown } from "./samples"
+import { masked, mayEdit, type StoredWorkflow } from "./db"
+// Not moved to Drizzle yet: these are the old conditions as text
+import { HAS_ENDED } from "./old/db"
+import { runListed, testShown } from "./old/samples"
 
 const DAY = 86_400_000
 const ROUNDS = 12

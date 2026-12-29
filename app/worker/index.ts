@@ -419,7 +419,7 @@ app.post("/api/runs/:id/review", JSON_LIMIT, async (c) => {
     result.readings = applyCorrections(
       result.readings,
       corrections,
-      JSON.parse(run.definition) as WorkflowDefinition
+      run.definition
     )
   }
   await c.env.DB.prepare(
