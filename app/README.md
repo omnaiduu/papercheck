@@ -37,7 +37,7 @@ npm run lint
 
 ## Deploy
 
-These steps have not been tried yet.
+Tried once, on 29 December 2026. Steps 1 to 4 worked; email (step 5) has not been set up.
 
 1. In `cloudflare.config.ts`, set `PAGES_PER_DAY` and, for email, `EMAIL_DOMAIN`. Values in `.dev.vars` do not override these two.
 2. Put `OWNER_KEY=...` in a file outside the repository and run `npm run deploy -- --secrets-file <file>`.
@@ -50,8 +50,8 @@ These steps have not been tried yet.
 - 10 files, 10 MB each and 20 pages a run. By default 40 pages a day for the whole app.
 - One owner, with one key. There are no user accounts.
 - A rule sees only the papers of one run and today's date. It cannot compare with earlier runs.
-- An action can send an email or a webhook. It cannot start another workflow yet.
-- Not proven yet: accuracy with the real model inside the app, real email, and whether Cloudflare's free plan has enough processing time for PDFs.
+- An action can send an email or a webhook, or start another workflow. A chain stops after three runs.
+- Not proven yet: accuracy on real photos and new papers, real email, and behaviour with many people at once.
 
 ## Where things are
 

@@ -5,9 +5,9 @@ For the next person or agent. Last updated 29 December 2026.
 ## Where things stand
 
 - **Goal:** an app that checks papers against rules written in plain English. First example: an order, a delivery note and a bill.
-- **Done:** the model test, and version 1 of the app in [`app/`](../app/README.md). It runs locally with saved answers in place of the model.
-- **Not proven yet:** real Qwen reading papers inside the app, real email, and Cloudflare's free limits.
-- **Next:** put the app online and test it there. Read the end of the [engineering log](ENGINEERING_LOG.md) for the latest state.
+- **Done:** the model test, and version 1 of the app in [`app/`](../app/README.md). It is online at https://papercheck.cloudcreatr2879.workers.dev with four sample workflows and real Qwen on Cloudflare.
+- **Not proven yet:** accuracy on new papers and real photos, and real email.
+- **Next:** set up email, then the final test on new papers. Read the end of the [engineering log](ENGINEERING_LOG.md) for the latest state.
 
 ## Latest follow-up, 29 December 2026
 

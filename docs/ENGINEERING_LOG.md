@@ -379,3 +379,15 @@ Also added: a chart of test results by round, the reply text of webhooks, and wo
 889 tests pass. Two existing tests changed because the contract changed: up to five worked examples instead of four, and a new source of runs called "workflow".
 
 **Still not online.** The owner has to approve a Cloudflare sign-in. Real Qwen reading papers in the app, real email and the free limits stay untested until then.
+
+## 29 December 2026 — Online, with real Qwen
+
+**Live** at https://papercheck.cloudcreatr2879.workers.dev as a new app. Nothing else in the account was changed.
+
+**First check with the real model.** The seven sample tests ran online with Qwen3.8-27B on Cloudflare. All seven answers were right, including "not sure" for the blotted amount. We compared every value the app asked for with the known answers: 107 of 107 matched. The first version of our comparison showed 11 differences. They were ordered quantities, which that rule does not use, so the app had not asked for them.
+
+**PDF.** One PDF sent through the live API became an image in about 0.5 seconds and gave the right answer. We do not know which Cloudflare plan the account has, so this does not settle the free-plan question for others.
+
+**Speed.** 5 to 50 seconds for a run while seven ran together. The slowest was the set of three papers.
+
+**What this does not show.** These are clean, invented papers that we have used before, and only nine pages. The final test needs new papers and real photos. Real email is not set up.
