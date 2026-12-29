@@ -146,7 +146,11 @@ function Tests() {
                 ? `${right} of ${ran} right`
                 : `${plural(tests.length, "test")}, not run yet`
         }
-        description="Papers you already know the answer to. Run them after every change to the rule."
+        description={
+          canEdit
+            ? "Papers you already know the answer to. Run them after every change to the rule."
+            : "Papers where we know the right answer. They show how often the app is right."
+        }
         action={
           canEdit &&
           tests &&

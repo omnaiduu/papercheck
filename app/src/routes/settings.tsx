@@ -60,7 +60,7 @@ function SettingsPage() {
           <div className="divide-y">
             <SettingRow
               title="Approved senders"
-              text="Papers sent to your own workflow addresses are only checked when they come from one of these people. Visitors have addresses of their own."
+              text="Papers sent to the email addresses of your own workflows are only checked when they come from one of these people. Visitors have addresses of their own."
             >
               <Senders settings={data} />
             </SettingRow>
@@ -69,18 +69,6 @@ function SettingsPage() {
               text="The last 50 from approved senders, and what became of them."
             >
               <Emails />
-            </SettingRow>
-            <SettingRow
-              title="Email domain"
-              text="Each workflow has its own address there. You find it in the settings of the workflow."
-            >
-              {data.emailDomain ? (
-                <code className="font-mono text-sm">{data.emailDomain}</code>
-              ) : (
-                <p className="text-sm text-muted-foreground">
-                  Email is not set up on this server yet.
-                </p>
-              )}
             </SettingRow>
             <SettingRow
               title="Webhook secret"

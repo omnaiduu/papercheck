@@ -3,7 +3,9 @@ import { CheckIcon, ChevronDownIcon, LoaderIcon, XIcon } from "lucide-react"
 import { Link } from "@tanstack/react-router"
 import type { Delivery, RunDetail, RunStep } from "@shared/types"
 import { actionIcons } from "@/components/actions-editor"
+import { useOwner } from "@/components/owner"
 import { Section } from "@/components/page"
+import { sourceLook } from "@/components/run-list"
 import { Button } from "@/components/ui/button"
 import {
   Collapsible,
@@ -17,6 +19,7 @@ import { api } from "@/lib/api"
 import { duration, plural } from "@/lib/format"
 import { runQuery, unfinished } from "@/lib/queries"
 import { cn } from "@/lib/utils"
+import { stepNow } from "./view"
 
 /** Open while the run works or when it stopped. After an answer the steps are only a detail. */
 export function Steps({ run }: { run: RunDetail }) {
@@ -43,8 +46,23 @@ export function Steps({ run }: { run: RunDetail }) {
       </CollapsibleTrigger>
       <CollapsibleContent className="pt-3">
         <StepList steps={run.steps} running={false} />
+        <Origin run={run} />
       </CollapsibleContent>
     </Collapsible>
+  )
+}
+
+/** Where the papers came from. Versions and tests are the business of the owner. */
+function Origin({ run }: { run: RunDetail }) {
+  const { owner } = useOwner()
+  const parts = [
+    sourceLook[run.source].how,
+    ...(owner
+      ? [run.mode === "test" ? "Test" : "Real", `Rule version ${run.version}`]
+      : []),
+  ]
+  return (
+    <p className="mt-4 text-xs text-muted-foreground">{parts.join(" · ")}</p>
   )
 }
 
@@ -80,7 +98,7 @@ function StepList({ steps, running }: { steps: RunStep[]; running: boolean }) {
               aria-label={label}
             />
             <span className="min-w-0 break-words">
-              {s.title}
+              {s.status === "running" ? stepNow[s.kind] : s.title}
               {s.detail && (
                 <span className="block text-xs/5 text-muted-foreground">
                   {s.detail}

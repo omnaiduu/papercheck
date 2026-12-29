@@ -7,17 +7,17 @@ import {
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon, FileUpIcon, InboxIcon } from "lucide-react"
 import { z } from "zod"
-import type { Analytics, Workflow } from "@shared/types"
+import type { Analytics, RunSummary, Workflow } from "@shared/types"
 import { LoadError, Nothing, Panel, Section } from "@/components/page"
 import { Formula, RuleLines } from "@/components/rule"
 import { RunList, sourceLook } from "@/components/run-list"
 import { Samples } from "@/components/samples"
-import { TestRounds } from "@/components/test-rounds"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { VerdictBar, parts } from "@/components/verdict"
 import { ago, day, duration, plural } from "@/lib/format"
+import type { RunFilters } from "@/lib/api"
 import { analyticsQuery, runsQuery, workflowQuery } from "@/lib/queries"
 import { canTry } from "@/lib/samples"
 import { cn } from "@/lib/utils"
@@ -30,10 +30,8 @@ export const Route = createFileRoute("/workflows/$id/")({
       .catch(undefined),
   }),
   loaderDeps: ({ search }) => ({ days: search.days ?? 30 }),
-  loader: ({ context: { queryClient }, params, deps }) => {
-    void queryClient.prefetchQuery(analyticsQuery(params.id, deps.days))
-    void queryClient.prefetchInfiniteQuery(runsQuery(params.id, {}))
-  },
+  loader: ({ context: { queryClient }, params, deps }) =>
+    void queryClient.prefetchQuery(analyticsQuery(params.id, deps.days)),
   component: Overview,
 })
 
@@ -49,6 +47,10 @@ const series = [
   { key: "failed", label: "Stopped", color: "var(--fill-failed)", rare: true },
 ]
 
+/** Tests have a tab of their own. What visitors send to a workflow of the owner is always a test, so they see all. */
+const latestOf = ({ canEdit }: Workflow): RunFilters =>
+  canEdit ? { mode: "live" } : {}
+
 function Overview() {
   const { id } = Route.useParams()
   const { days = 30 } = Route.useSearch()
@@ -57,10 +59,12 @@ function Overview() {
     analyticsQuery(id, days)
   )
   const { canEdit } = workflow
+  const latest = useInfiniteQuery(runsQuery(id, latestOf(workflow))).data
+    ?.pages[0]
   const samples = canTry(workflow) && (
     <Section
-      title="Try a sample paper"
-      description="Choose one, and it is checked against the rule. Nothing is sent."
+      title="Try a sample"
+      description="Choose one, and it is checked against the rule."
     >
       <Samples workflow={workflow} />
     </Section>
@@ -70,7 +74,15 @@ function Overview() {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10">
         {!canEdit && samples}
         {(canEdit || !samples || Boolean(data?.live.total)) && (
-          <Section title="Live results" action={<Period days={days} />}>
+          <Section
+            title="Results"
+            action={
+              // Without any result there is nothing to choose a period for
+              Boolean(latest?.length || data?.live.total) && (
+                <Period days={days} />
+              )
+            }
+          >
             {error && !data ? (
               <LoadError error={error} retry={() => void refetch()} />
             ) : !data ? (
@@ -78,12 +90,20 @@ function Overview() {
             ) : data.live.total === 0 ? (
               <Nothing
                 icon={FileUpIcon}
-                title={`No live runs in the last ${days} days`}
-                text="Results appear here after the first papers are checked."
+                title={
+                  latest?.length
+                    ? `No results in the last ${days} days`
+                    : "No results yet"
+                }
+                text={
+                  latest?.length
+                    ? "Choose a longer period, or send a paper."
+                    : "Send your first paper to see how it does."
+                }
               >
                 <Button variant="outline" asChild>
                   <Link to="/workflows/$id/check" params={{ id }}>
-                    Check papers
+                    Send papers
                   </Link>
                 </Button>
               </Nothing>
@@ -101,7 +121,7 @@ function Overview() {
           </Section>
         )}
         {canEdit && data?.live.total === 0 && samples}
-        <Latest id={id} />
+        <Latest id={id} runs={latest?.slice(0, 5) ?? []} />
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:max-xl:grid-cols-2">
         <Rule workflow={workflow} />
@@ -157,7 +177,7 @@ function Results({
       <div className="p-4 sm:p-6">
         <dl className="flex flex-wrap items-end gap-x-9 gap-y-4">
           <div>
-            <dt className="text-sm text-muted-foreground">Papers checked</dt>
+            <dt className="text-sm text-muted-foreground">Checks done</dt>
             <dd className="mt-1 text-4xl font-semibold tracking-tight tabular-nums">
               {live.total.toLocaleString("en")}
             </dd>
@@ -202,7 +222,7 @@ function Results({
       {chart && (
         <div className="p-4 sm:p-6">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm text-muted-foreground">Runs each day</h3>
+            <h3 className="text-sm text-muted-foreground">Checks each day</h3>
             <Button
               variant="ghost"
               size="sm"
@@ -230,7 +250,7 @@ function Results({
       {topReasons.length > 0 && (
         <div className="p-4 sm:p-6">
           <h3 className="text-sm text-muted-foreground">
-            What stood in the way of a pass
+            Most common problems
           </h3>
           <ul className="mt-2.5 grid gap-2 text-sm/6">
             {topReasons.slice(0, 5).map((r) => (
@@ -250,13 +270,11 @@ function Results({
   )
 }
 
-function Latest({ id }: { id: string }) {
-  const { data } = useInfiniteQuery(runsQuery(id, {}))
-  const runs = data?.pages[0]?.slice(0, 5) ?? []
+function Latest({ id, runs }: { id: string; runs: RunSummary[] }) {
   if (runs.length === 0) return null
   return (
     <Section
-      title="Latest runs"
+      title="Latest results"
       action={
         <Button
           variant="ghost"
@@ -265,7 +283,7 @@ function Latest({ id }: { id: string }) {
           asChild
         >
           <Link to="/workflows/$id/runs" params={{ id }}>
-            All runs
+            All results
             <ArrowRightIcon data-icon="inline-end" />
           </Link>
         </Button>
@@ -280,9 +298,11 @@ const Rule = ({ workflow }: { workflow: Workflow }) => (
   <Section
     title="The rule"
     action={
-      <span className="text-xs text-muted-foreground">
-        Version {workflow.version}
-      </span>
+      workflow.canEdit && (
+        <span className="text-xs text-muted-foreground">
+          Version {workflow.version}
+        </span>
+      )
     }
   >
     <RuleLines lines={workflow.explanation} />
@@ -293,12 +313,11 @@ const Rule = ({ workflow }: { workflow: Workflow }) => (
 )
 
 function Sources({ data }: { data: Analytics }) {
-  const sources = Object.entries(data.sources) as [
-    keyof Analytics["sources"],
-    number,
-  ][]
+  const sources = (
+    Object.entries(data.sources) as [keyof Analytics["sources"], number][]
+  ).filter(([, n]) => n > 0)
   return (
-    <Section title="Live papers">
+    <Section title="How papers came in">
       <dl className="grid gap-2.5 text-sm">
         {sources.map(([key, n]) => {
           const { how, icon: Icon } = sourceLook[key]
@@ -323,7 +342,7 @@ function Sources({ data }: { data: Analytics }) {
 
 function TestScore({
   id,
-  data: { tests, testRounds },
+  data: { tests },
   canEdit,
 }: {
   id: string
@@ -331,7 +350,7 @@ function TestScore({
   canEdit: boolean
 }) {
   const ran = tests.right + tests.wrong + tests.unsure + tests.failed
-  if (tests.total === 0 && !canEdit) return null
+  if (!ran && !canEdit) return null
   const details = [
     tests.wrong && `${tests.wrong} wrong`,
     tests.unsure && `${tests.unsure} not sure`,
@@ -374,14 +393,6 @@ function TestScore({
             {details.length > 0 && `${details.join(", ")}. `}
             {tests.lastRunAt && `Last run ${ago(tests.lastRunAt)}.`}
           </p>
-          {/* A single round would only repeat the numbers above. */}
-          {testRounds.length > 1 && (
-            <TestRounds
-              rounds={testRounds}
-              className="mt-4"
-              chartClassName="h-44"
-            />
-          )}
         </>
       )}
     </Section>

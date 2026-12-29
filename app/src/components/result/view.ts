@@ -1,4 +1,10 @@
-import type { Cell, FieldType, RunDetail, Verdict } from "@shared/types"
+import type {
+  Cell,
+  FieldType,
+  RunDetail,
+  StepKind,
+  Verdict,
+} from "@shared/types"
 import { cellText } from "@/lib/format"
 
 export interface Editing {
@@ -19,6 +25,17 @@ export interface ResultView {
   shown: string | null
   /** Turns to the page of a value, and scrolls to it unless `scroll` is false. */
   show: (ref: string, scroll?: boolean) => void
+}
+
+/** What the app is doing, while a step runs. */
+export const stepNow: Record<StepKind, string> = {
+  prepare: "Preparing the pages",
+  sort: "Sorting the papers",
+  read: "Reading the papers",
+  match: "Matching the items",
+  ask: "Asking the AI question",
+  decide: "Applying your rule",
+  act: "Sending the result",
 }
 
 /** Problems first, then doubts, then what passed. */

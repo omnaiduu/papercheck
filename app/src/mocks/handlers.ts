@@ -78,7 +78,7 @@ export function makeHandlers({
         emailOn: true,
         source,
         id: source.id,
-        status: (["paused", "live", "draft", "live"] as const)[i]!,
+        status: (["paused", "live", "live", "live"] as const)[i]!,
         version: [3, 2, 1, 5][i]!,
         definition: structuredClone(source.definition),
         explanation: explain(source.definition),

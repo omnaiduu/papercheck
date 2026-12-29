@@ -19,7 +19,7 @@ export function useChangeStatus(id: string) {
             ? "Public. Visitors can see it."
             : "Private. Only you can see it."
           : saved.status === "live"
-            ? "Live. Papers are now checked."
+            ? "On. Papers are now checked."
             : "Paused. New papers are not accepted."
       )
     },

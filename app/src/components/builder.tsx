@@ -1,6 +1,7 @@
 import { useRef, useState } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useBlocker, useNavigate } from "@tanstack/react-router"
+import { ChevronDownIcon } from "lucide-react"
 import { toast } from "sonner"
 import { examples } from "@shared/explain"
 import type {
@@ -24,6 +25,11 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Spinner } from "@/components/ui/spinner"
@@ -149,16 +155,22 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
     onSuccess: async ({ saved, on }) => {
       client.setQueryData(workflowQuery(saved.id).queryKey, saved)
       void client.invalidateQueries({ queryKey: workflowsQuery.queryKey })
+      // A new rule that is on leads straight to the place where it gets its first paper
+      const first = on && !workflow
       if (turnOn && !on)
         toast.warning(
           "The rule is saved, but it could not be turned on. Turn it on from its page."
         )
       else
         toast.success(
-          on ? "Approved and live." : "Approved and saved as a draft."
+          first
+            ? "Saved. Now send a paper."
+            : on
+              ? "Saved."
+              : "Saved. It is not on yet."
         )
       await navigate({
-        to: "/workflows/$id",
+        to: first ? "/workflows/$id/check" : "/workflows/$id",
         params: { id: saved.id },
         ignoreBlocker: true,
       })
@@ -224,60 +236,83 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
                     {understood.definition.sentence}
                   </blockquote>
                 </div>
-                <Block title="What we understood">
+                <Block title="What the app understood">
                   <RuleLines lines={understood.explanation} />
                 </Block>
                 <Block
                   title="How it would answer"
-                  hint="Worked out by code from the rule. Check that you agree."
+                  hint="Made-up examples. Do you agree with these answers?"
                 >
                   <Examples examples={understood.examples} />
                 </Block>
-                <Block title="Papers and values it reads">
-                  <Documents definition={understood.definition} />
-                </Block>
-                <Block
-                  title="What happens next"
-                  hint={
-                    demo
-                      ? "Optional. Start another workflow when an answer is ready."
-                      : "Optional. Send an email, call another system or start another workflow when an answer is ready."
-                  }
-                >
-                  <ActionsEditor
-                    demo={demo}
-                    workflowId={workflow?.id}
-                    actions={definition.actions}
-                    onChange={setActions}
-                  />
-                </Block>
-                <Formula definition={understood.definition} />
+                <Collapsible>
+                  <CollapsibleTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="group -ml-2 text-muted-foreground"
+                    >
+                      <ChevronDownIcon
+                        data-icon="inline-start"
+                        className="transition-transform group-data-[state=closed]:-rotate-90"
+                      />
+                      More details
+                    </Button>
+                  </CollapsibleTrigger>
+                  <CollapsibleContent className="grid grid-cols-[minmax(0,1fr)] gap-9 pt-5">
+                    <Block title="Papers and values it reads">
+                      <Documents definition={understood.definition} />
+                    </Block>
+                    <Block
+                      title="What happens next"
+                      hint={
+                        demo
+                          ? "Optional. Start another workflow when an answer is ready."
+                          : "Optional. Send an email, call a webhook or start another workflow when an answer is ready."
+                      }
+                    >
+                      <ActionsEditor
+                        demo={demo}
+                        workflowId={workflow?.id}
+                        actions={definition.actions}
+                        onChange={setActions}
+                      />
+                    </Block>
+                    <Formula definition={understood.definition} />
+                  </CollapsibleContent>
+                </Collapsible>
               </div>
             </div>
             <div className="sticky bottom-0 border-t bg-background px-4 py-3 sm:px-6 lg:px-8">
               <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-6 gap-y-3">
-                <div className="flex min-w-0 flex-1 basis-64 items-start gap-3">
-                  <Switch
-                    id="turn-on"
-                    aria-describedby="turn-on-hint"
-                    className="mt-0.5"
-                    checked={turnOn}
-                    onCheckedChange={setTurnOn}
-                  />
-                  <div>
-                    <Label htmlFor="turn-on">
-                      Accept live papers right away
-                    </Label>
-                    <p
-                      id="turn-on-hint"
-                      className="mt-0.5 text-xs/5 text-muted-foreground"
-                    >
-                      {turnOn
-                        ? "Once saved, papers from this website, email and the API are checked."
-                        : "Saved as a draft. You can test it, but live papers are refused until you turn it on."}
-                    </p>
+                {owner ? (
+                  <div className="flex min-w-0 flex-1 basis-64 items-start gap-3">
+                    <Switch
+                      id="turn-on"
+                      aria-describedby="turn-on-hint"
+                      className="mt-0.5"
+                      checked={turnOn}
+                      onCheckedChange={setTurnOn}
+                    />
+                    <div>
+                      <Label htmlFor="turn-on">Start using it now</Label>
+                      <p
+                        id="turn-on-hint"
+                        className="mt-0.5 text-xs/5 text-muted-foreground"
+                      >
+                        {turnOn
+                          ? "You can send papers as soon as it is saved."
+                          : "It is saved, but takes papers only as a test until you turn it on."}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <p className="flex-1 basis-40 text-sm text-muted-foreground max-sm:hidden">
+                    {turnOn
+                      ? "You can send papers as soon as it is saved."
+                      : "This workflow is off and stays off."}
+                  </p>
+                )}
                 <Button
                   size="lg"
                   className="max-sm:w-full"
@@ -290,7 +325,7 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
                   onClick={() => void save.run(definition)}
                 >
                   {save.isPending && <Spinner />}
-                  Approve and save
+                  Looks right, save it
                 </Button>
               </div>
             </div>
@@ -349,15 +384,14 @@ function Blank({ busy }: { busy: boolean }) {
         <p className="font-medium">
           {busy
             ? "Working out the rule"
-            : "What the app understands appears here"}
+            : "What the app understood shows up here"}
         </p>
         <ul className="mt-3 grid gap-2 text-sm/6 text-muted-foreground">
-          <li>The rule in short, plain lines</li>
-          <li>Worked examples with their answers</li>
-          <li>The papers and values it will read</li>
+          <li>Your rule in short, plain lines</li>
+          <li>Made-up examples with their answers</li>
         </ul>
         <p className="mt-4 text-sm/6 text-muted-foreground">
-          Nothing runs until you approve it.
+          Nothing is checked until you save it.
         </p>
       </div>
     </div>

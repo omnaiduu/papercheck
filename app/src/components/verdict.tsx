@@ -179,7 +179,7 @@ export function VerdictBar({
       aria-label={
         shown.length
           ? shown.map((p) => `${p.label} ${p.n}`).join(", ")
-          : "No runs yet"
+          : "No results yet"
       }
       className={cn(
         "flex h-1.5 w-full gap-0.5 overflow-hidden rounded-full",

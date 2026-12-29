@@ -1,5 +1,10 @@
 import { useSuspenseQuery } from "@tanstack/react-query"
-import { Link, Outlet, createFileRoute } from "@tanstack/react-router"
+import {
+  Link,
+  Outlet,
+  createFileRoute,
+  useMatchRoute,
+} from "@tanstack/react-router"
 import { FileUpIcon, PencilIcon } from "lucide-react"
 import { Page, PageHeader } from "@/components/page"
 import { Button } from "@/components/ui/button"
@@ -30,7 +35,8 @@ export const Route = createFileRoute("/workflows/$id")({
 
 const tabs = [
   { to: "/workflows/$id", label: "Overview" },
-  { to: "/workflows/$id/runs", label: "Runs" },
+  { to: "/workflows/$id/check", label: "Send papers" },
+  { to: "/workflows/$id/runs", label: "Results" },
   { to: "/workflows/$id/tests", label: "Tests" },
 ] as const
 const makerTabs = [
@@ -44,6 +50,10 @@ function WorkflowLayout() {
   const { canEdit } = workflow
   useEmailWatch(workflow)
   const change = useChangeStatus(id)
+  const sending = useMatchRoute()({
+    to: "/workflows/$id/check",
+    params: { id },
+  })
   return (
     <Page>
       <PageHeader
@@ -68,11 +78,11 @@ function WorkflowLayout() {
                 </Link>
               </Button>
             )}
-            {canUse(workflow) && (
+            {canUse(workflow) && !sending && (
               <Button size="lg" asChild>
                 <Link to="/workflows/$id/check" params={{ id }}>
                   <FileUpIcon data-icon="inline-start" />
-                  Check papers
+                  Send papers
                 </Link>
               </Button>
             )}

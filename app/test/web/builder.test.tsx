@@ -35,7 +35,7 @@ describe("actions from the chat", () => {
 
 describe("changing a rule", () => {
   const turnOn = () =>
-    screen.findByRole("switch", { name: "Accept live papers right away" })
+    screen.findByRole("switch", { name: "Start using it now" })
   it("leaves a paused workflow off unless the person turns it on", async () => {
     await open("/workflows/wf_leave/edit")
     expect((await turnOn()).getAttribute("aria-checked")).toBe("false")

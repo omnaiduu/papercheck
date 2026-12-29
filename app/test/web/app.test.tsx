@@ -1,7 +1,23 @@
-import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
+import {
+  act,
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react"
 import { http, HttpResponse } from "msw"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import type { RunDetail, RunSummary, WorkflowDefinition } from "@shared/types"
+import { evaluate } from "@shared/engine"
+import type {
+  AskAnswer,
+  RunDetail,
+  RunSummary,
+  ScalarField,
+  WorkflowDefinition,
+} from "@shared/types"
+import { parseCell } from "@shared/values"
+import { SHOWN } from "@/components/first-look"
 import { mergeActions } from "@/components/builder"
 import { ruleParts } from "@/components/rule"
 import { toSend } from "@/components/paper-picker"
@@ -9,6 +25,7 @@ import { duration, cellText } from "@/lib/format"
 import { isPlainImage, pageName, refusal } from "@/lib/papers"
 import { samplesFor } from "@/lib/samples"
 import { outcomeOf } from "@/routes/workflows.$id.tests"
+import seed from "../../seed/samples.json"
 import { open, server } from "./setup"
 
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }))
@@ -76,7 +93,7 @@ describe("writing a rule", () => {
         ).definition
     })
     expect(
-      screen.queryByRole("button", { name: "Approve and save" })
+      screen.queryByRole("button", { name: "Looks right, save it" })
     ).toBeNull()
     type(
       "Your rule",
@@ -85,13 +102,13 @@ describe("writing a rule", () => {
     click("Send")
     await screen.findByText(/One question/)
     expect(
-      screen.queryByRole("button", { name: "Approve and save" })
+      screen.queryByRole("button", { name: "Looks right, save it" })
     ).toBeNull()
     type("Your answer", "Always a problem.")
     click("Send")
     await screen.findByText(/^The same, but the purchase order lists/)
     type("Name", "Goods in")
-    click("Approve and save")
+    click("Looks right, save it")
     await waitFor(() =>
       expect(router.state.location.pathname).toMatch(/^\/workflows\/wf_/)
     )
@@ -102,6 +119,7 @@ describe("writing a rule", () => {
   })
   it("refuses a webhook that is not https", async () => {
     await open("/workflows/wf_rental/edit")
+    fireEvent.click(await screen.findByRole("button", { name: "More details" }))
     fireEvent.click(
       await screen.findByRole("button", { name: "Add an action" })
     )
@@ -134,7 +152,7 @@ describe("visitors", () => {
     const router = await open("/", { owner: false })
     fireEvent.click(
       within(screen.getByRole("main")).getByRole("link", {
-        name: "New workflow",
+        name: "Write your own rule",
       })
     )
     await screen.findByLabelText("Your rule")
@@ -147,7 +165,7 @@ describe("visitors", () => {
     type("Your answer", "Always a problem.")
     click("Send")
     fireEvent.click(
-      await screen.findByRole("button", { name: "Approve and save" })
+      await screen.findByRole("button", { name: "Looks right, save it" })
     )
     await waitFor(() =>
       expect(router.state.location.pathname).toMatch(/^\/workflows\/wf_/)
@@ -155,41 +173,105 @@ describe("visitors", () => {
     expect(await screen.findByText(/Made by a visitor/)).toBeTruthy()
     expect(screen.getByRole("link", { name: "Edit rule" })).toBeTruthy()
   })
-  it("see public workflows only, and can check a sample paper or their own", async () => {
-    const router = await open("/", { owner: false })
+  it("see public workflows only, the easiest first, and what the app does", async () => {
+    await open("/", { owner: false })
     const main = within(screen.getByRole("main"))
+    expect(
+      main.getByRole("heading", {
+        level: 1,
+        name: "Write a rule. Send a paper. See if it passes.",
+      })
+    ).toBeTruthy()
+    expect(main.getByText(/Ordinary code checks your rule/)).toBeTruthy()
     expect(main.queryByText("Leave requests")).toBeNull()
-    await router.navigate({
-      to: "/workflows/$id/check",
-      params: { id: "wf_expenses" },
+  })
+  it("get their first result with one click", async () => {
+    await open("/", { owner: false })
+    const sent: { path: string; form: FormData }[] = []
+    server.events.on("request:start", async ({ request }) => {
+      if (request.method === "POST")
+        sent.push({
+          path: new URL(request.url).pathname,
+          form: await request.clone().formData(),
+        })
     })
-    const sample = await screen.findByRole("button", {
-      name: /One amount blotted out/,
-    })
-    expect(screen.getByLabelText("Choose papers")).toBeTruthy()
-    expect(screen.getByText(/deleted after 24 hours/)).toBeTruthy()
-    expect(screen.queryByText("Kind of run")?.closest("[hidden]")).toBeTruthy()
-    fireEvent.click(sample)
+    click("Try a sample")
     expect(
       await screen.findByRole("heading", { level: 1, name: "Checking" })
     ).toBeTruthy()
-    expect(screen.getByText("Test run")).toBeTruthy()
+    expect(sent.map((x) => x.path)).toEqual(["/api/workflows/wf_rental/runs"])
+    expect((sent[0]!.form.get("files[]") as File).name).toBe(
+      "rental-high-deposit.png"
+    )
+    expect(sent[0]!.form.get("mode")).toBe("test")
   })
-  it("cannot choose emails and webhooks, and read why", async () => {
+  it("are not asked whether their paper is a test, and find email and API beside the upload", async () => {
+    await open("/workflows/wf_expenses/check", { owner: false })
+    expect(await screen.findByLabelText("Choose papers")).toBeTruthy()
+    expect(screen.getByText(/deleted after 24 hours/)).toBeTruthy()
+    expect(screen.queryByText(/only a test/)).toBeNull()
+    expect(screen.queryByText(/Right answer/)).toBeNull()
+    for (const name of ["Upload", "Email", "API"])
+      expect(screen.getByRole("heading", { level: 2, name })).toBeTruthy()
+    expect(screen.getByText(/waits up to 90 seconds/)).toBeTruthy()
+  })
+  it("check a sample from the page of the workflow, and always have a next step", async () => {
+    await open("/workflows/wf_expenses", { owner: false })
+    fireEvent.click(
+      await screen.findByRole("button", { name: /One amount blotted out/ })
+    )
+    expect(
+      await screen.findByRole(
+        "heading",
+        { level: 1, name: "Checking" },
+        { timeout: 10_000 }
+      )
+    ).toBeTruthy()
+    expect(screen.getByText("This can take a minute.")).toBeTruthy()
+    expect(
+      await screen.findByRole(
+        "link",
+        { name: "Try another sample" },
+        { timeout: 15_000 }
+      )
+    ).toBeTruthy()
+    const main = screen.getByRole("main")
+    expect(
+      within(main).getByRole("link", { name: "Write your own rule" })
+    ).toBeTruthy()
+    click(/How it was checked/)
+    expect(main.textContent).toContain("Sent by website")
+    expect(main.textContent).not.toMatch(/version \d/i)
+    expect(screen.queryByText("Test")).toBeNull()
+  }, 20_000)
+  it("are told when they get an earlier result again", async () => {
+    const run = { ...(await firstRun()), expected: "pass", verdict: "pass" }
+    cleanup()
+    await open("/workflows/wf_expenses", { owner: false })
+    server.use(
+      http.post("/api/workflows/:id/runs", () => HttpResponse.json(run)),
+      http.get("/api/runs/:id", () => HttpResponse.json(run))
+    )
+    fireEvent.click(await screen.findByRole("button", { name: /Adds up/ }))
+    expect(await screen.findByText(/checked earlier today/)).toBeTruthy()
+  })
+  it("are not offered emails and webhooks", async () => {
     await open("/workflows/new", { owner: false })
     type("Your rule", "The rental agreement must be signed.")
     click("Send")
     await screen.findByText(/One question/)
     type("Your answer", "Yes.")
     click("Send")
+    fireEvent.click(await screen.findByRole("button", { name: "More details" }))
+    expect(screen.queryByRole("switch")).toBeNull()
     fireEvent.click(
-      await screen.findByRole("button", { name: "Add an action" })
+      await screen.findByRole("button", { name: "Start another workflow" })
     )
-    for (const name of ["Send an email", "Call a webhook"])
-      expect(
-        (await screen.findByRole("radio", { name })).hasAttribute("disabled")
-      ).toBe(true)
-    expect(screen.getByText(/Off in this demo/)).toBeTruthy()
+    const dialog = await screen.findByRole("dialog")
+    expect(
+      within(dialog).getByRole("combobox", { name: "Workflow" })
+    ).toBeTruthy()
+    expect(document.body.textContent).not.toMatch(/webhook|send an email/i)
   })
   it("see an email result appear by itself, and are told it is not in their inbox", async () => {
     await open("/workflows/wf_expenses/check", { owner: false })
@@ -335,7 +417,7 @@ describe("a result", () => {
   })
   it("explains what went wrong on request", async () => {
     await openWaiting()
-    click("Explain what went wrong")
+    click("Explain in simple words")
     expect(
       await screen.findByText(/Something covers the line manager/)
     ).toBeTruthy()
@@ -355,14 +437,70 @@ describe("a result", () => {
         )
       )
     )
-    click("Explain what went wrong")
+    click("Explain in simple words")
     expect(await screen.findByText("The daily limit is reached.")).toBeTruthy()
+  })
+})
+
+describe("the example on the home page", () => {
+  it("says what the engine really answers for that sample", () => {
+    const { definition } = seed.workflows.find((w) => w.key === "rental")!
+    const file = seed.files["rental-high-deposit.png"]
+    const { fields } = definition as WorkflowDefinition
+    const printed = file.readings as Record<string, { source: string }>
+    const cells = Object.fromEntries(
+      fields.map((f) => [
+        f.name,
+        parseCell(
+          (f as ScalarField).type,
+          "found",
+          printed[f.name]!.source,
+          "dot"
+        ),
+      ])
+    )
+    const got = evaluate(definition as WorkflowDefinition, {
+      readings: { cells, tables: {}, missingDocuments: [] },
+      matches: [],
+      answers: [
+        {
+          id: "sublet",
+          ...seed.answers["rental-high-deposit.png"].sublet,
+        } as AskAnswer,
+      ],
+      today: "2026-12-29",
+    })
+    expect(got.verdict).toBe("problem")
+    expect(got.reason).toBe(SHOWN.reason)
+    for (const [name, value] of SHOWN.read) {
+      const field = fields.find((f) => f.description === name)!
+      expect(cellText(cells[field.name]!.value, "money")).toBe(value)
+    }
+  })
+})
+
+describe("a check that stopped", () => {
+  it("is not called wrong: there was no answer", async () => {
+    const run = {
+      ...(await firstRun()),
+      mode: "test",
+      status: "failed",
+      verdict: null,
+      reason: null,
+      review: null,
+      expected: "problem",
+      error: "The papers could not be read.",
+    }
+    server.use(http.get("/api/runs/:id", () => HttpResponse.json(run)))
+    await openRun(run.id)
+    await screen.findByRole("heading", { level: 1, name: /Stopped/ })
+    expect(screen.queryByText(/looks wrong/)).toBeNull()
   })
 })
 
 describe("the API key", () => {
   it("is shown once, also inside the example", async () => {
-    await open("/workflows/wf_expenses/settings")
+    await open("/workflows/wf_expenses/check")
     fireEvent.click(
       await screen.findByRole("button", { name: "Make a new key" })
     )
@@ -472,7 +610,9 @@ describe("photos that can be sent as they are", () => {
 describe("settings", () => {
   it("are hidden from visitors", async () => {
     await open("/settings", { owner: false })
-    expect(await screen.findByText("Only the owner sees this")).toBeTruthy()
+    expect(
+      await screen.findByText("This part is only for the owner")
+    ).toBeTruthy()
   })
   it("show recent emails, why papers were refused and what became of the reply", async () => {
     await open("/settings")
@@ -544,6 +684,7 @@ describe("rounds of tests", () => {
 describe("an action that starts another workflow", () => {
   it("lets the owner choose one of the others", async () => {
     await open("/workflows/wf_rental/edit")
+    fireEvent.click(await screen.findByRole("button", { name: "More details" }))
     fireEvent.click(
       await screen.findByRole("button", { name: "Add an action" })
     )
