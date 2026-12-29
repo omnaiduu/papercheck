@@ -184,6 +184,42 @@ describe("a webhook", () => {
       attempts: 2,
     })
   })
+  it("keeps the status and the first 1,000 characters of the reply, for the owner only", async () => {
+    catchWebhooks(
+      () => new Response(`<b>Got it</b>\u0000\n${"é".repeat(5000)}`)
+    )
+    const { delivery } = await run()
+    expect(delivery.response).toBe("The address answered 200.")
+    expect(delivery.reply).toBe(`<b>Got it</b>\n${"é".repeat(986)}`)
+    expect([...delivery.reply!]).toHaveLength(1000)
+  })
+  it("shows no reply when there was none, and the last one after a failure", async () => {
+    catchWebhooks((n) => new Response(n < 4 ? "busy" : "", { status: 503 }))
+    expect((await run()).delivery).toMatchObject({
+      status: "failed",
+      response: "The address answered 503.",
+      reply: null,
+    })
+    catchWebhooks(() => new Response("no such hook", { status: 404 }))
+    expect((await run()).delivery.reply).toBe("no such hook")
+  })
+  it("counts as sent when the reply breaks off", async () => {
+    let n = 0
+    const body = () =>
+      new ReadableStream<Uint8Array>({
+        pull(c) {
+          if (n++) c.error(new Error("connection lost"))
+          else c.enqueue(new TextEncoder().encode("Thank y"))
+        },
+      })
+    const sent = catchWebhooks(() => new Response(body()))
+    expect((await run()).delivery).toMatchObject({
+      status: "sent",
+      attempts: 1,
+      reply: "Thank y",
+    })
+    expect(sent).toHaveLength(1)
+  })
   it("does not follow a redirect", async () => {
     const sent = catchWebhooks(
       () =>

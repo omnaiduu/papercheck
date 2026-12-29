@@ -4,8 +4,16 @@ import PostalMime from "postal-mime"
 import { z } from "zod"
 import type { RunMode, RunSource, Verdict } from "../shared/types"
 import { sha256 } from "./auth"
-import { now, testFiles, type StoredWorkflow, type TestRow } from "./db"
-import { choice, notLive, Refusal, VERDICTS } from "./errors"
+import {
+  filesOfRun,
+  getWorkflow,
+  now,
+  testFiles,
+  type RunRow,
+  type StoredWorkflow,
+  type TestRow,
+} from "./db"
+import { choice, invalid, notLive, Refusal, VERDICTS } from "./errors"
 import {
   checkPapers,
   dropPapers,
@@ -27,12 +35,17 @@ export interface NewRun {
   source: RunSource
   expected?: Verdict | null
   testCaseId?: string
+  /** When all tests were started together: they are counted as one round. */
+  testRound?: string | null
   /** The same key gives the first run again. */
   dedupeKey?: string | null
   /** Only sample papers, and an earlier reading of the same ones may be given again. */
   visitor?: boolean
   /** The approved sender who gets the result by email. */
   replyTo?: string
+  /** The run whose action started this one, and the workflows before it in the chain. */
+  startedBy?: string
+  chain?: string[]
 }
 
 /** A visitor's key never gives a run of the owner, and the other way round. */
@@ -109,11 +122,65 @@ const sameReading = (
     )
     .first<string>("id")
 
+/** With loops ruled out as well, one paper can never lead to more than a few runs. */
+const MAX_CHAIN = 3
+
+/** Runs the papers of a finished run through another workflow. Gives the same run again when it was made before. */
+export async function followUp(
+  env: Env,
+  before: RunRow,
+  workflowId: string
+): Promise<string> {
+  const source = "workflow"
+  const key = await sha256(`${source}:${before.id}`)
+  const first = await firstRun(env, workflowId, key)
+  if (first) return first
+  const chain = [...(JSON.parse(before.chain) as string[]), before.workflow_id]
+  if (chain.includes(workflowId))
+    throw invalid(
+      "That workflow has already checked these papers, and none runs twice in one chain."
+    )
+  if (chain.length >= MAX_CHAIN)
+    throw invalid(`A chain of workflows stops after ${MAX_CHAIN} runs.`)
+  const workflow = await getWorkflow(env, workflowId)
+  if (workflow.status !== "live") throw invalid("That workflow is not live.")
+
+  const [only, ...others] = workflow.definition.documents
+  const document = others.length ? null : only.key
+  const files = await filesOfRun(env, before.id)
+  const pages = files.reduce((n, f) => n + (f.pages ?? 1), 0)
+  await reservePages(env, pages)
+  const id = nanoid()
+  try {
+    await env.DB.batch(
+      insertRuns(env, [
+        {
+          id,
+          workflow,
+          mode: "live",
+          source,
+          key,
+          papers: files.map((f) => ({ id: f.id, name: f.name, document })),
+          pages,
+          at: now(),
+          startedBy: before.id,
+          chain,
+        },
+      ])
+    )
+    return id
+  } catch (error) {
+    await releasePages(env, pages)
+    throw error
+  }
+}
+
 /** Runs saved test papers with the current rule: all of them, or none when the daily limit is too low. */
 export async function createTestRuns(
   env: Env,
   workflow: StoredWorkflow,
-  tests: TestRow[]
+  tests: TestRow[],
+  asRound: boolean
 ): Promise<string[]> {
   const files = tests.map(testFiles)
   const ids = JSON.stringify(files.flat().map((f) => f.id))
@@ -132,6 +199,7 @@ export async function createTestRuns(
 
   const kinds = new Set(workflow.definition.documents.map((d) => d.key))
   const start = Date.now()
+  const testRound = asRound ? new Date(start).toISOString() : null
   const runs = tests.map((test, i) => ({
     id: nanoid(),
     workflow,
@@ -139,6 +207,7 @@ export async function createTestRuns(
     source: "website" as const,
     expected: test.expected,
     testCaseId: test.id,
+    testRound,
     // The rule may have lost a kind of paper since the test was saved
     papers: files[i].map((f) => ({
       ...f,
@@ -166,16 +235,19 @@ type ReadyRun = NewRun & {
 }
 /** The same few statements for one run and for many: the free plan allows 50 queries in one request. */
 function insertRuns(env: Env, runs: ReadyRun[]): D1PreparedStatement[] {
-  const rows = runs.map(({ workflow, ...run }) => ({
+  const rows = runs.map(({ workflow, chain = [], ...run }) => ({
     ...run,
+    chain: JSON.stringify(chain),
     workflowId: workflow.id,
     version: workflow.version,
     reply: nanoid(),
   }))
   return [
-    `INSERT INTO runs (id, workflow_id, version, mode, source, expected, test_case_id, dedupe_key, pages, created_at)
+    `INSERT INTO runs (id, workflow_id, version, mode, source, expected, test_case_id, test_round, dedupe_key, pages, started_by, chain,
+       created_at)
      SELECT value ->> 'id', value ->> 'workflowId', value ->> 'version', value ->> 'mode', value ->> 'source',
-       value ->> 'expected', value ->> 'testCaseId', value ->> 'key', value ->> 'pages', value ->> 'at' FROM json_each(?)`,
+       value ->> 'expected', value ->> 'testCaseId', value ->> 'testRound', value ->> 'key', value ->> 'pages', value ->> 'startedBy',
+       value ->> 'chain', value ->> 'at' FROM json_each(?)`,
     `INSERT INTO run_files (run_id, file_id, position, document)
      SELECT r.value ->> 'id', p.value ->> 'id', p.key, p.value ->> 'document'
      FROM json_each(?) r, json_each(r.value, '$.papers') p`,

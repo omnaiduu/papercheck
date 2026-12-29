@@ -36,7 +36,7 @@ DEFINITION
   Single value: {"name": "<document key>.<name>", "type": "text"|"number"|"money"|"date"|"boolean", "description"}. Use boolean for signatures, stamps and tick boxes, with a description such as "Manager signature is there".
   Table: {"name": "<document key>.<name>", "type": "table", "description", "itemColumn": the column that names the row, "columns": [{"name", "type", "description"}]}.
   Descriptions are short, plain words for what is printed, such as "Total amount to pay".
-- actions: [] unless the person asked for a message to be sent AND gave the email address or https address. If they asked but gave no address, ask for it. {"id": "a1", "when": list of "pass"|"problem"|"not_sure", "type": "email"|"webhook", "target", "subject", "body"}. subject and body are for email only and may use {{workflow}}, {{verdict}}, {{reason}}, {{link}}.
+- actions: [] unless the person asked for a message to be sent AND gave the email address or https address, or asked to check the papers with another workflow too AND named it. If they asked but gave no address or name, ask for it. {"id": "a1", "when": list of "pass"|"problem"|"not_sure", "type": "email"|"webhook"|"workflow", "target", "subject", "body"}. For "workflow", target is the id from WORKFLOWS THAT EXIST. If the named one is not in that list, ask which one they mean. subject and body are for email only and may use {{workflow}}, {{verdict}}, {{reason}}, {{link}}.
 
 FORMULA
 It must be TRUE when the papers are fine and FALSE when there is a problem. Each object holds one operation, and only these exist.

@@ -357,7 +357,7 @@ export class RunRunner extends DurableObject<Env> {
           null,
           run.mode === "test"
             ? "Not sent: this is a test."
-            : plural(actions.length, "message"),
+            : plural(actions.length, "action"),
         ]
       })
     return evaluation

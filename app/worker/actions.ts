@@ -1,5 +1,11 @@
-/** Sends results out: signed webhooks and emails. Used only inside the Durable Object. */
-import type { Action, Cell, Verdict, WorkflowDefinition } from "../shared/types"
+/** Sends results out: signed webhooks, emails, and the papers to the next workflow. Used only inside the Durable Object. */
+import type {
+  Action,
+  ActionType,
+  Cell,
+  Verdict,
+  WorkflowDefinition,
+} from "../shared/types"
 import {
   now,
   resultOf,
@@ -7,11 +13,14 @@ import {
   type RunResult,
   type RunRow,
 } from "./db"
-import { REPLY } from "./intake"
+import { asRefusal } from "./errors"
+import { followUp, REPLY } from "./intake"
+import { runnerOf } from "./run"
 import { readSetting, webhookSecret } from "./settings"
 
 const MAX_TRIES = 5
 const TIMEOUT_MS = 10_000
+const REPLY_CHARS = 1000
 
 type Fetch = (input: string, init: RequestInit) => Promise<Response>
 type Sender = { send(mail: EmailMessageBuilder): Promise<unknown> }
@@ -45,7 +54,19 @@ export function checkWebhookAddress(address: string): string | null {
   return null
 }
 
-type Outcome = { ok: boolean; response: string; final?: boolean }
+type Outcome = {
+  ok: boolean
+  response: string
+  /** What a webhook address wrote back. */
+  reply?: string | null
+  final?: boolean
+}
+
+const NO_ANSWER: Record<ActionType, string> = {
+  webhook: "The address did not answer.",
+  email: "The email could not be sent.",
+  workflow: "The other workflow could not be started.",
+}
 
 /** One try of one delivery. The try is counted before it is made, so a crash can never lead to endless sending. */
 export async function deliver(
@@ -56,12 +77,12 @@ export async function deliver(
   sent: { has(id: string): boolean; add(id: string): void }
 ): Promise<{ again: boolean; tries: number }> {
   if (sent.has(d.id)) {
-    await save(env, d.id, "sent", "Sent.")
+    await save(env, d.id, "sent", { response: "Sent." })
     return { again: false, tries: d.attempts }
   }
   const tries = d.attempts + 1
   if (tries > MAX_TRIES) {
-    await save(env, d.id, "failed", "Stopped while sending.")
+    await save(env, d.id, "failed", { response: "Stopped while sending." })
     return { again: false, tries }
   }
   await env.DB.prepare(
@@ -71,13 +92,7 @@ export async function deliver(
     .run()
   const outcome = await send(env, run, d).catch((error: unknown): Outcome => {
     console.error("delivery failed", d.id, error)
-    return {
-      ok: false,
-      response:
-        d.type === "webhook"
-          ? "The address did not answer."
-          : "The email could not be sent.",
-    }
+    return { ok: false, response: NO_ANSWER[d.type] }
   })
   if (outcome.ok) sent.add(d.id)
   const again = !outcome.ok && !outcome.final && tries < MAX_TRIES
@@ -85,7 +100,7 @@ export async function deliver(
     env,
     d.id,
     outcome.ok ? "sent" : again ? "pending" : "failed",
-    outcome.response
+    outcome
   )
   return { again, tries }
 }
@@ -93,17 +108,18 @@ const save = (
   env: Env,
   id: string,
   status: DeliveryRow["status"],
-  response: string
+  { response, reply = null }: Pick<Outcome, "response" | "reply">
 ) =>
   env.DB.prepare(
-    "UPDATE deliveries SET status = ?, response = ?, updated_at = ? WHERE id = ?"
+    "UPDATE deliveries SET status = ?, response = ?, reply = ?, updated_at = ? WHERE id = ?"
   )
-    .bind(status, response, now(), id)
+    .bind(status, response, reply, now(), id)
     .run()
 
 async function send(env: Env, run: RunRow, d: DeliveryRow): Promise<Outcome> {
   const def = JSON.parse(run.definition) as WorkflowDefinition
   if (d.type === "webhook") return sendWebhook(env, run, def, d)
+  if (d.type === "workflow") return startNext(env, run, d.target)
   const texts = await textsOf(env, run, def)
   if (d.action_id === REPLY)
     return sendEmail(
@@ -120,6 +136,24 @@ async function send(env: Env, run: RunRow, d: DeliveryRow): Promise<Outcome> {
     fill(action.subject || "{{workflow}}: {{verdict}}", texts),
     fill(action.body || "{{reason}}\n\n{{link}}", texts)
   )
+}
+
+/** What cannot work now is not tried again by itself. The owner may do so. */
+async function startNext(
+  env: Env,
+  run: RunRow,
+  workflowId: string
+): Promise<Outcome> {
+  try {
+    const id = await followUp(env, run, workflowId)
+    // Also when it was made before: that try may have been cut off before the start
+    await runnerOf(id).start(id)
+    return { ok: true, response: "Started." }
+  } catch (error) {
+    const refusal = asRefusal(error)
+    if (!refusal) throw error
+    return { ok: false, final: true, response: refusal.message }
+  }
 }
 
 // ---------------------------------------------------------------- webhooks
@@ -160,11 +194,28 @@ async function sendWebhook(
   const response = await (testFetch
     ? testFetch(d.target, init)
     : fetch(d.target, init))
-  await response.body?.cancel()
   return {
     ok: response.ok,
     response: `The address answered ${response.status}.`,
+    reply: await startOf(response),
   }
+}
+
+/** The first characters of a reply, or null. The status has already decided, so a reply that breaks off changes nothing. */
+async function startOf({ body }: Response): Promise<string | null> {
+  const decoder = new TextDecoder()
+  let text = ""
+  try {
+    // Leaving the loop cancels the rest
+    for await (const chunk of body ?? []) {
+      text += decoder.decode(chunk as Uint8Array, { stream: true })
+      if (text.length > 2 * REPLY_CHARS) break
+    }
+  } catch (error) {
+    console.error("the reply of a webhook broke off", error)
+  }
+  const plain = text.replace(/[^\P{C}\n\t]/gu, "").trim()
+  return [...plain].slice(0, REPLY_CHARS).join("") || null
 }
 
 /** Standard Webhooks: HMAC-SHA256 with the bytes behind "whsec_". */

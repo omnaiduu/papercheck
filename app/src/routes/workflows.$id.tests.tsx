@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   useQuery,
   useQueryClient,
@@ -18,7 +18,13 @@ import {
 import { toast } from "sonner"
 import type { TestCase } from "@shared/types"
 import { useOwner } from "@/components/owner"
-import { LoadError, Nothing, RowsSkeleton, Section } from "@/components/page"
+import {
+  LoadError,
+  Nothing,
+  Panel,
+  RowsSkeleton,
+  Section,
+} from "@/components/page"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -33,17 +39,25 @@ import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { Spinner } from "@/components/ui/spinner"
 import { VerdictBadge } from "@/components/verdict"
+import { TestRounds } from "@/components/test-rounds"
 import { useAction } from "@/hooks/use-action"
 import { api } from "@/lib/api"
 import { ago, plural } from "@/lib/format"
-import { testsQuery, unfinished, workflowQuery } from "@/lib/queries"
+import {
+  analyticsQuery,
+  testsQuery,
+  unfinished,
+  workflowQuery,
+} from "@/lib/queries"
 import { cn } from "@/lib/utils"
 import { tabTitle } from "@/lib/title"
 import { AddTest } from "@/components/add-test"
 
 export const Route = createFileRoute("/workflows/$id/tests")({
-  loader: ({ context, params }) =>
-    void context.queryClient.prefetchQuery(testsQuery(params.id)),
+  loader: ({ context: { queryClient }, params: { id } }) => {
+    void queryClient.prefetchQuery(testsQuery(id))
+    void queryClient.prefetchQuery(analyticsQuery(id, 30))
+  },
   head: ({ matches }) => tabTitle("Tests", matches),
   component: Tests,
 })
@@ -80,6 +94,7 @@ function Tests() {
   const { owner } = useOwner()
   const { data: workflow } = useSuspenseQuery(workflowQuery(id))
   const { data: tests, error, refetch } = useQuery(testsQuery(id))
+  const { data: analytics } = useQuery(analyticsQuery(id, 30))
   const [adding, setAdding] = useState(false)
   const [deleting, setDeleting] = useState<TestCase | null>(null)
   const refresh = () => client.invalidateQueries({ queryKey: ["workflow", id] })
@@ -112,6 +127,13 @@ function Tests() {
     (o) => o === "right" || o === "wrong" || o === "stopped"
   ).length
   const running = outcomes.includes("running")
+  const wasRunning = useRef(running)
+  useEffect(() => {
+    // The round counts from the moment that its last test ends.
+    if (wasRunning.current && !running)
+      void client.invalidateQueries({ queryKey: ["workflow", id] })
+    wasRunning.current = running
+  }, [running, client, id])
 
   return (
     <>
@@ -247,6 +269,11 @@ function Tests() {
           </ul>
         )}
       </Section>
+      {analytics && analytics.testRounds.length > 0 && (
+        <Panel className="mt-6 p-4 sm:p-6">
+          <TestRounds rounds={analytics.testRounds} chartClassName="h-48" />
+        </Panel>
+      )}
 
       <Dialog open={adding} onOpenChange={setAdding}>
         <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-xl">

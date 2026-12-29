@@ -13,11 +13,12 @@ import { LoadError, Nothing, Panel, Section } from "@/components/page"
 import { Formula, RuleLines } from "@/components/rule"
 import { RunList, sourceLook } from "@/components/run-list"
 import { Samples } from "@/components/samples"
+import { TestRounds } from "@/components/test-rounds"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { VerdictBar, parts } from "@/components/verdict"
-import { ago, duration, plural } from "@/lib/format"
+import { ago, day, duration, plural } from "@/lib/format"
 import { analyticsQuery, runsQuery, workflowQuery } from "@/lib/queries"
 import { canTry } from "@/lib/samples"
 import { cn } from "@/lib/utils"
@@ -38,10 +39,16 @@ export const Route = createFileRoute("/workflows/$id/")({
 })
 
 // The chart library is large, and a workflow with little data does not need it.
-const Daily = lazy(() => import("@/components/daily-chart"))
+const StackedChart = lazy(() => import("@/components/stacked-chart"))
 
 /** Fewer days than this say more as a list of runs than as a chart. */
 const DAYS_FOR_CHART = 3
+const series = [
+  { key: "pass", label: "Pass", color: "var(--fill-pass)" },
+  { key: "not_sure", label: "Not sure", color: "var(--fill-unsure)" },
+  { key: "problem", label: "Problem", color: "var(--fill-problem)" },
+  { key: "failed", label: "Stopped", color: "var(--fill-failed)", rare: true },
+]
 
 function Overview() {
   const { id } = Route.useParams()
@@ -98,7 +105,7 @@ function Overview() {
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:max-xl:grid-cols-2">
         <Rule workflow={workflow} />
-        {data && <TestScore id={id} tests={data.tests} />}
+        {data && <TestScore id={id} data={data} />}
         {data && data.live.total > 0 && <Sources data={data} />}
       </div>
     </div>
@@ -205,7 +212,17 @@ function Results({
             </Button>
           </div>
           <Suspense fallback={<Skeleton className="mt-3 h-60" />}>
-            <Daily days={days} asTable={asTable} />
+            <StackedChart
+              title="Day"
+              rows={days.map(({ day: key, ...values }) => ({
+                key,
+                short: day(key),
+                long: day(key, true),
+                values,
+              }))}
+              series={series}
+              asTable={asTable}
+            />
           </Suspense>
         </div>
       )}
@@ -283,12 +300,12 @@ function Sources({ data }: { data: Analytics }) {
     <Section title="Live papers">
       <dl className="grid gap-2.5 text-sm">
         {sources.map(([key, n]) => {
-          const { label, icon: Icon } = sourceLook[key]
+          const { how, icon: Icon } = sourceLook[key]
           return (
             <div key={key} className="flex justify-between">
               <dt className="flex items-center gap-2 text-muted-foreground">
                 <Icon className="size-3.5" aria-hidden />
-                Sent by {key === "api" ? label : label.toLowerCase()}
+                {how}
               </dt>
               <dd className="tabular-nums">{n}</dd>
             </div>
@@ -303,7 +320,13 @@ function Sources({ data }: { data: Analytics }) {
   )
 }
 
-function TestScore({ id, tests }: { id: string; tests: Analytics["tests"] }) {
+function TestScore({
+  id,
+  data: { tests, testRounds },
+}: {
+  id: string
+  data: Analytics
+}) {
   const { owner } = useOwner()
   const ran = tests.right + tests.wrong + tests.unsure + tests.failed
   if (tests.total === 0 && !owner) return null
@@ -349,6 +372,14 @@ function TestScore({ id, tests }: { id: string; tests: Analytics["tests"] }) {
             {details.length > 0 && `${details.join(", ")}. `}
             {tests.lastRunAt && `Last run ${ago(tests.lastRunAt)}.`}
           </p>
+          {/* A single round would only repeat the numbers above. */}
+          {testRounds.length > 1 && (
+            <TestRounds
+              rounds={testRounds}
+              className="mt-4"
+              chartClassName="h-44"
+            />
+          )}
         </>
       )}
     </Section>

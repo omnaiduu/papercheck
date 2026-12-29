@@ -10,7 +10,7 @@ import {
   type Kind,
 } from "./derive"
 import { dayNumber } from "./values"
-import type { Expr, ValueExpr, WorkflowDefinition } from "./types"
+import type { ActionType, Expr, ValueExpr, WorkflowDefinition } from "./types"
 
 // ---------------------------------------------------------------- everything around the formula
 const text = z.string().refine((s) => s.trim() !== "", "must not be empty")
@@ -63,8 +63,9 @@ const shape = z.object({
       when: z
         .array(z.enum(["pass", "problem", "not_sure"]))
         .min(1, "needs at least one answer to act on"),
-      type: z.enum(["email", "webhook"]),
+      type: z.enum(["email", "webhook", "workflow"]),
       target: z.string(),
+      name: z.string().optional(),
       subject: z.string().optional(),
       body: z.string().optional(),
     })
@@ -135,15 +136,9 @@ function checkNames(def: WorkflowDefinition): string[] {
 
 // ---------------------------------------------------------------- actions
 function checkActions(def: WorkflowDefinition): string[] {
-  return def.actions.flatMap((a) => {
-    const ok =
-      a.type === "email" ? isEmailAddress(a.target) : isWebhookAddress(a.target)
-    if (ok) return []
-    return a.type === "email"
-      ? [`The action "${a.id}" needs one email address.`]
-      : [
-          `The action "${a.id}" needs a public https address, without a port, a password or an IP address.`,
-        ]
+  return def.actions.flatMap(({ id, type, target }) => {
+    const [isOk, needs] = TARGETS[type]
+    return isOk(target) ? [] : [`The action "${id}" needs ${needs}.`]
   })
 }
 
@@ -165,6 +160,19 @@ function isWebhookAddress(target: string): boolean {
     !host.startsWith("[") &&
     !/\.(local|localhost|internal)$/.test(host)
   )
+}
+
+const TARGETS: Record<
+  ActionType,
+  [isOk: (target: string) => boolean, needs: string]
+> = {
+  email: [isEmailAddress, "one email address"],
+  webhook: [
+    isWebhookAddress,
+    "a public https address, without a port, a password or an IP address",
+  ],
+  // Whether it exists is known only to the server
+  workflow: [(id) => /^[\w-]{1,64}$/.test(id), "the id of a workflow"],
 }
 
 // ---------------------------------------------------------------- the formula

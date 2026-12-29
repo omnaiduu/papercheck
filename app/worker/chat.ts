@@ -6,7 +6,7 @@ import type {
   WorkflowDefinition,
 } from "../shared/types"
 import { validateDefinition } from "../shared/validate"
-import { addressPattern } from "./db"
+import { addressPattern, wholePhrase } from "./db"
 import {
   listOf,
   object,
@@ -22,6 +22,15 @@ type Answer = {
   kind: "question" | "draft" | "cannot"
   message: string
   draft: unknown
+}
+type Named = { id: string; name: string }
+/** Enough for one owner, and short enough for the model. */
+const MAX_NAMED = 100
+/** What the answer is checked against. */
+type Talk = {
+  messages: ChatMessage[]
+  current?: WorkflowDefinition
+  workflows: Named[]
 }
 type Checked = { reply: ChatReply } | { errors: string[] }
 
@@ -55,7 +64,7 @@ const SCHEMA = object({
         some(["id", "when", "type", "target"], {
           id: TEXT,
           when: listOf(oneOf("pass", "problem", "not_sure")),
-          type: oneOf("email", "webhook"),
+          type: oneOf("email", "webhook", "workflow"),
           target: TEXT,
           subject: TEXT,
           body: TEXT,
@@ -78,11 +87,14 @@ const GIVE_UP =
 export async function chat(
   model: Model,
   messages: ChatMessage[],
-  current?: WorkflowDefinition
+  current?: WorkflowDefinition,
+  /** Other workflows of the owner, which an action may start. */
+  workflows: Named[] = []
 ): Promise<ChatReply> {
   const prompt = [
     CHAT,
     `Today is ${new Date().toISOString().slice(0, 10)}.`,
+    `WORKFLOWS THAT EXIST, as JSON:\n${JSON.stringify(workflows.slice(0, MAX_NAMED).map(({ id, name }) => ({ id, name })))}`,
     current &&
       `The person is changing this workflow. Keep everything they did not ask to change and give the whole definition:\n${JSON.stringify(current)}`,
     `${writeTalk(messages)}\n\nAnswer the last message with the JSON only.`,
@@ -101,7 +113,7 @@ export async function chat(
     })
     const checked: Checked =
       finish === "stop"
-        ? check(parseJson(text), messages, current)
+        ? check(parseJson(text), { messages, current, workflows })
         : {
             errors: [
               "The answer was too long and was cut off. Make it shorter.",
@@ -113,11 +125,7 @@ export async function chat(
   return say(GIVE_UP)
 }
 
-function check(
-  answer: unknown,
-  messages: ChatMessage[],
-  current?: WorkflowDefinition
-): Checked {
+function check(answer: unknown, talk: Talk): Checked {
   const { kind, message, draft } = (answer ?? {}) as Partial<Answer>
   const words = typeof message === "string" ? message.trim() : ""
   if (kind === "cannot") return { reply: say(cannot(words)) }
@@ -135,7 +143,7 @@ function check(
   const result = validateDefinition(draft)
   if (!result.ok) return { errors: result.errors }
   const { definition } = result
-  const errors = inventedTargets(definition, messages, current)
+  const errors = inventedTargets(definition, talk)
   if (errors.length) return { errors }
   return {
     reply: {
@@ -152,26 +160,34 @@ function cannot(what: string) {
   return `I can't check this yet. ${what}`.trim()
 }
 
-/** Papers may be sent only to an address that the person typed. */
+/** Papers may be sent only to an address that the person typed, or to a workflow that they named. */
 function inventedTargets(
   def: WorkflowDefinition,
-  messages: ChatMessage[],
-  current?: WorkflowDefinition
+  { messages, current, workflows }: Talk
 ) {
-  const typed = [
-    ...messages.filter((m) => m.role === "user").map((m) => m.content),
-    ...(current?.actions ?? []).map((a) => a.target),
-  ].join("\n")
+  const before = (current?.actions ?? []).map((a) => a.target)
+  const said = messages.filter((m) => m.role === "user").map((m) => m.content)
+  const typed = [...said, ...before].join("\n")
+  const wasNamed = (id: string) =>
+    before.includes(id) ||
+    workflows.some((w) => w.id === id && wholePhrase(w.name).test(typed))
   // The whole address, not a part of a longer one
   const wasTyped = (target: string) =>
     new RegExp(
       `(?<![\\w.+%@-])${addressPattern(target)}(?![\\w@%-]|[./?#:=&][\\w%?#=&])`,
       "i"
     ).test(typed)
-  return def.actions
-    .filter((a) => !wasTyped(a.target))
-    .map(
-      (a) =>
-        `The person never gave the address ${a.target}. Leave the action out, or ask for the address.`
-    )
+  return def.actions.flatMap(({ type, target }) => {
+    if (type === "workflow")
+      return wasNamed(target)
+        ? []
+        : [
+            `The person never named the workflow ${target}, or it does not exist. Leave the action out, or ask which workflow they mean.`,
+          ]
+    return wasTyped(target)
+      ? []
+      : [
+          `The person never gave the address ${target}. Leave the action out, or ask for the address.`,
+        ]
+  })
 }

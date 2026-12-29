@@ -212,6 +212,28 @@ describe("a public workflow", () => {
       (await json<Analytics>(call(`/api/workflows/${id}/analytics`))).tests
         .total
     ).toBe(1)
+    await env.DB.batch(
+      [open, secret].map((test) =>
+        env.DB.prepare(
+          `INSERT INTO runs (id, workflow_id, version, mode, source, status, verdict, expected, test_round, created_at)
+           VALUES (?1, ?2, 1, 'test', 'website', 'done', 'pass', 'pass', 'now', 'now')`
+        ).bind(`round-${test.id}`, id)
+      )
+    )
+    await env.DB.prepare(
+      "INSERT INTO run_files (run_id, file_id, position) VALUES (?, ?, 0), (?, ?, 0)"
+    )
+      .bind(
+        `round-${open.id}`,
+        open.files[0].id,
+        `round-${secret.id}`,
+        secret.files[0].id
+      )
+      .run()
+    const rounds = async (as: typeof call) =>
+      (await json<Analytics>(as(`/api/workflows/${id}/analytics`))).testRounds
+    expect(await rounds(call)).toMatchObject([{ right: 1 }])
+    expect(await rounds(asOwner)).toMatchObject([{ right: 2 }])
     expect(
       (await json<Analytics>(asOwner(`/api/workflows/${id}/analytics`))).tests
         .total

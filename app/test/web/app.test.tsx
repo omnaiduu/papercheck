@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
 import { http, HttpResponse } from "msw"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import type { RunSummary, WorkflowDefinition } from "@shared/types"
+import type { RunDetail, RunSummary, WorkflowDefinition } from "@shared/types"
 import { mergeActions } from "@/components/builder"
 import { ruleParts } from "@/components/rule"
 import { toSend } from "@/components/paper-picker"
@@ -433,3 +433,124 @@ describe("small texts", () => {
     expect(duration(61_000)).toBe("1 min 1 s")
   })
 })
+
+describe("rounds of tests", () => {
+  it("shows plain numbers for one or two rounds", async () => {
+    await open("/workflows/wf_rental/tests")
+    const rounds = await screen.findByRole("region", { name: "Last rounds" })
+    const lines = within(rounds).getAllByRole("listitem")
+    expect(lines).toHaveLength(2)
+    expect(lines[0]!.textContent).toMatch(/3 right.*1 not sure/)
+    expect(lines[1]!.textContent).toMatch(/3 right.*1 wrong/)
+  })
+  it("shows a chart for more, and the same numbers as a table", async () => {
+    await open("/workflows/wf_expenses/tests")
+    const rounds = await screen.findByRole("region", { name: "Last rounds" })
+    expect(within(rounds).queryAllByRole("listitem")).toEqual([])
+    fireEvent.click(
+      within(rounds).getByRole("button", { name: "Show as table" })
+    )
+    const rows = await within(rounds).findAllByRole("row")
+    expect(rows).toHaveLength(6)
+    expect(rows[1]!.textContent).toMatch(/Version \d+/)
+  })
+})
+
+describe("an action that starts another workflow", () => {
+  it("lets the owner choose one of the others", async () => {
+    await open("/workflows/wf_rental/edit")
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Add an action" })
+    )
+    fireEvent.click(
+      await screen.findByRole("radio", { name: "Start a workflow" })
+    )
+    click("Add action")
+    expect(await screen.findByText("Choose a workflow.")).toBeTruthy()
+    fireEvent.keyDown(screen.getByRole("combobox", { name: "Workflow" }), {
+      key: "Enter",
+    })
+    const options = await screen.findAllByRole("option")
+    const names = options.map((o) => o.textContent)
+    expect(names).toContain("Expense claims")
+    expect(names.join()).not.toContain("Rental")
+    fireEvent.keyDown(
+      options.find((o) => o.textContent === "Expense claims")!,
+      { key: "Enter" }
+    )
+    click("Add action")
+    expect(await screen.findByText("Start Expense claims")).toBeTruthy()
+  })
+  it("links the runs both ways", async () => {
+    const run = {
+      ...(await firstRun()),
+      source: "workflow",
+      startedBy: { id: "r0", workflowId: "w0", workflowName: "Intake" },
+      started: [{ id: "r2", workflowId: "wf_leave", workflowName: "Leave" }],
+      deliveries: [
+        { ...delivery, id: "d1", target: "wf_leave", status: "sent" },
+        {
+          ...delivery,
+          id: "d2",
+          target: "wf_gone",
+          status: "failed",
+          response: "This workflow does not exist.",
+        },
+      ],
+    }
+    server.use(http.get("/api/runs/:id", () => HttpResponse.json(run)))
+    await openRun(run.id)
+    const link = (name: string) =>
+      screen.getAllByRole("link", { name }).map((a) => a.getAttribute("href"))
+    expect(link("Intake")).toEqual(["/runs/r0"])
+    expect(link("Leave")).toEqual(["/runs/r2"])
+    expect(await screen.findByText("a workflow that was deleted")).toBeTruthy()
+    expect(
+      screen.getByText("Not started. This workflow does not exist.")
+    ).toBeTruthy()
+  })
+  const delivery = {
+    type: "workflow",
+    attempts: 1,
+    response: null,
+    reply: null,
+    updatedAt: new Date().toISOString(),
+  }
+})
+
+describe("the reply of a webhook", () => {
+  it("is shown to the owner as plain text", async () => {
+    const run = {
+      ...(await firstRun()),
+      deliveries: [
+        {
+          id: "d",
+          type: "webhook",
+          target: "https://hooks.example.com/x",
+          status: "sent",
+          attempts: 1,
+          response: "The address answered 200.",
+          reply: "<b>Got it</b>",
+          updatedAt: new Date().toISOString(),
+        },
+      ],
+    }
+    server.use(http.get("/api/runs/:id", () => HttpResponse.json(run)))
+    await openRun(run.id)
+    click("What it answered")
+    expect(await screen.findByText("<b>Got it</b>")).toBeTruthy()
+    expect(screen.getByText("The address answered 200.")).toBeTruthy()
+  })
+})
+
+let router: Awaited<ReturnType<typeof open>>
+/** One of the made-up runs, to be changed by a test. */
+async function firstRun() {
+  router = await open("/workflows/wf_expenses")
+  const get = async (path: string): Promise<unknown> =>
+    (await fetch(new URL(path, location.origin))).json()
+  const [run] = (await get("/api/workflows/wf_expenses/runs")) as RunSummary[]
+  return (await get(`/api/runs/${run!.id}`)) as RunDetail
+}
+const openRun = (id: string) =>
+  router.navigate({ to: "/runs/$id", params: { id } })

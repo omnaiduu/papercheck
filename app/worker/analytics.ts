@@ -1,8 +1,15 @@
-import type { Analytics, Counts, RunSource, Verdict } from "../shared/types"
+import type {
+  Analytics,
+  Counts,
+  RunSource,
+  TestRound,
+  Verdict,
+} from "../shared/types"
 import { HAS_ENDED, masked, type StoredWorkflow } from "./db"
 import { runShown, testShown } from "./samples"
 
 const DAY = 86_400_000
+const ROUNDS = 12
 const noCounts = (): Counts => ({
   total: 0,
   pass: 0,
@@ -22,7 +29,7 @@ export async function analytics(
     new Date(Date.now() - (days - 1 - i) * DAY).toISOString().slice(0, 10)
   )
   const LIVE = `workflow_id = ?1 AND mode = 'live' AND ${runShown(owner)}`
-  const [groups, reasons, waiting, tests] = (await env.DB.batch([
+  const [groups, reasons, waiting, tests, rounds] = (await env.DB.batch([
     env.DB.prepare(
       `SELECT substr(created_at, 1, 10) AS day, source, CASE status WHEN 'failed' THEN 'failed' ELSE verdict END AS result,
          count(*) AS n, count(duration_ms) AS timed, total(duration_ms) AS ms
@@ -41,6 +48,13 @@ export async function analytics(
          (SELECT id FROM runs WHERE test_case_id = t.id AND ${HAS_ENDED} ORDER BY created_at DESC LIMIT 1)
        WHERE t.workflow_id = ?1 AND ${testShown(owner)}`
     ).bind(workflowId),
+    env.DB.prepare(
+      `SELECT test_round AS at, max(version) AS version, total(verdict = expected) AS right,
+         total(verdict <> expected AND verdict <> 'not_sure') AS wrong,
+         total(verdict <> expected AND verdict = 'not_sure') AS unsure, total(status = 'failed') AS failed
+       FROM runs r WHERE workflow_id = ?1 AND test_round IS NOT NULL AND ${runShown(owner)}
+       GROUP BY test_round HAVING min(${HAS_ENDED}) ORDER BY test_round DESC LIMIT ${ROUNDS}`
+    ).bind(workflowId),
   ])) as [
     D1Result<{
       day: string
@@ -58,11 +72,17 @@ export async function analytics(
       verdict: Verdict | null
       finished_at: string | null
     }>,
+    D1Result<TestRound>,
   ]
 
   const live = noCounts()
   const byDay = new Map(names.map((day) => [day, { day, ...noCounts() }]))
-  const sources: Analytics["sources"] = { website: 0, email: 0, api: 0 }
+  const sources: Analytics["sources"] = {
+    website: 0,
+    email: 0,
+    api: 0,
+    workflow: 0,
+  }
   let ms = 0
   let timed = 0
   for (const g of groups.results) {
@@ -101,5 +121,6 @@ export async function analytics(
           .sort()
           .at(-1) || null,
     },
+    testRounds: rounds.results.reverse(),
   }
 }

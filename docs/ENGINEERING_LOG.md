@@ -369,3 +369,13 @@ The plan is in the [handoff](HANDOFF.md) and waits for the owner's yes. Email in
 **Real Qwen, rule chat.** We sent six rules it had not seen to Qwen3.8-27B on Cloudflare, with our chat prompt (one of its examples left out). It wrote four sensible formulas, for a freezer log, a training certificate, an expense claim and a bill against a quote. It asked one question about "stayed too long", and it refused "the signature must be genuine". We judged the formulas by reading them. Six is a small number, so this is encouraging and not a score. In the earlier big test the same model got 23 of 30 rules right, so people must still approve the worked examples.
 
 **Not tested.** Reading papers with real Qwen inside the app, real email, and the limits of the free plan. These need a deployment, which waits for the owner to approve a sign-in.
+
+## 29 December 2026 — Checked against the plan, and the missing feature added
+
+An agent that wrote none of the code compared the running app with the owner's plan. One decided feature was missing: a workflow that triggers another workflow. It now exists. The same papers go to the second workflow. A chain stops after three runs, and no workflow appears twice in one. We tried two workflows that trigger each other: each ran once, and the second said why it stopped.
+
+Also added: a chart of test results by round, the reply text of webhooks, and worked examples that show the failing side of every "if". Fixed: the explanation of a problem said "Nothing went wrong", and "-18.5 °C" could not be read.
+
+889 tests pass. Two existing tests changed because the contract changed: up to five worked examples instead of four, and a new source of runs called "workflow".
+
+**Still not online.** The owner has to approve a Cloudflare sign-in. Real Qwen reading papers in the app, real email and the free limits stay untested until then.

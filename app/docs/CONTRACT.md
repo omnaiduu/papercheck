@@ -11,13 +11,13 @@ The design is the owner's: a person's sentence becomes a **formula** of small op
 | `shared/engine.ts` | `evaluate(def, input: EvaluationInput) => Evaluation`, `applyCorrections(readings, corrections: Record<string, string>, def) => Readings` |
 | `shared/validate.ts` | `validateDefinition(unknown) => { ok: true, definition } \| { ok: false, errors: string[] }` |
 | `shared/derive.ts` | `fieldsUsed(def) => Field[]` (only the fields, columns and item columns the formula needs), `matchesNeeded(def) => {from,to}[]`, `asksNeeded(def)` |
-| `shared/explain.ts` | `explain(def) => string[]` (plain sentences), `examples(def) => WorkedExample[]` (2 to 4, verdicts computed by `evaluate`) |
+| `shared/explain.ts` | `explain(def) => string[]` (plain sentences), `examples(def) => WorkedExample[]` (2 to 5, verdicts computed by `evaluate`; each `if` gets one where its condition holds and its consequence fails, as far as 5 allow) |
 | `worker/model.ts` | `interface Model { complete(r: { prompt; images: {mime, bytes}[]; schema; maxTokens; tag }): Promise<{ text; finish: string }> }`, `modelFor(env): Model` |
 | `worker/reader.ts` | `sortDocuments`, `readPage`, `mergePages`, `matchRows`, `answerAsk` |
-| `worker/chat.ts` | `chat(model, messages, current?) => ChatReply` |
+| `worker/chat.ts` | `chat(model, messages, current?, workflows?: { id, name }[]) => ChatReply` |
 | `worker/pdf.ts` | `pdfToImages(bytes) => Promise<{ mime, bytes }[]>` |
 | `worker/run.ts` | Durable Object `RunRunner`: `start(runId)`, runs the steps, survives restarts through alarms |
-| `worker/actions.ts` | `deliver(...)`, webhook signing, address checks |
+| `worker/actions.ts` | `deliver(...)`, webhook signing, address checks, starting the next workflow |
 | `worker/email.ts` | `email()` handler for incoming papers |
 | `worker/index.ts` | Hono routes, `email`, the Durable Object export |
 
@@ -75,7 +75,8 @@ Errors: `{ error: { code, message } }` with a plain message. Owner = signed cook
 
 - A workflow has `public` (default false). For a visitor anything of a workflow that is not public answers 404, and lists leave it out.
 - On a public workflow visitors see only runs and tests whose files are all sample papers (SHA-256 in `seed/samples.json`). Every other run, its files and its text stay hidden, also in counts, analytics and top reasons.
-- Addresses that results go to are replaced by "(hidden)" wherever they appear.
+- Addresses that results go to are replaced by "(hidden)" wherever they appear. So are the ids of workflows that an action starts, and their names in the rule sentence.
+- `startedBy` and `started` of a run hold only runs that the visitor may see. The source of a run stays "workflow".
 - A visitor may start a run on a public, live workflow when every file is a sample paper (else 403 `samples_only`). It is always mode `test`, sends nothing, counts in the daily page limit, and is limited to 5 a minute for each address (429 `too_many_tries`). A finished test of the same day, version, papers and `expected` may be given again; then no pages are counted.
 
 | Route | Who | Answer |
@@ -84,7 +85,7 @@ Errors: `{ error: { code, message } }` with a plain message. Owner = signed cook
 | `GET /api/session` | any | `Session` |
 | `POST /api/session` `{ key }`, `DELETE` | any | `Session`; wrong key 401, 5 tries a minute |
 | `GET /api/workflows` | any | `WorkflowSummary[]` |
-| `POST /api/workflows` `{ definition, public? }` | owner | `Workflow` 201, draft; at most 10 actions |
+| `POST /api/workflows` `{ definition, public? }` | owner | `Workflow` 201, draft; at most 10 actions, 3 of them of type `workflow` |
 | `GET /api/workflows/:id` | any | `Workflow` (visitors see action targets masked, no email address) |
 | `PUT /api/workflows/:id` `{ definition }` | owner | `Workflow`, new version, back to draft |
 | `DELETE /api/workflows/:id` | owner | 204 |
@@ -112,9 +113,17 @@ Steps in order: prepare, sort (only when a file has no document and there is mor
 Test runs never send anything: deliveries are saved as `skipped_test`.
 The same dedupe key (Idempotency-Key, or the email Message-ID) returns the first run of the same workflow, also when both requests arrive at the same moment. The website sends an Idempotency-Key for each click. Keys of the owner, of visitors and of API callers never meet.
 
+Each press of "Run all" is one round (`runs.test_round`); a test run by itself is none. `Analytics.testRounds` counts the last 12 rounds that have ended. The website draws a chart from 3 rounds on, and plain numbers below that.
+
 ## Actions
 
-- Webhook: https only; refuse IP addresses, localhost, `.local`, `.internal` and ports other than 443; do not follow redirects. JSON body `{ id, type: "run.finished", timestamp, data: { workflow, runId, verdict, reason, values } }`. Sign as Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature: v1,...`). The id and the values stay the same on every retry, also after a review. 2xx = sent. Otherwise up to 5 tries with growing gaps, then failed.
+- Webhook: https only; refuse IP addresses, localhost, `.local`, `.internal` and ports other than 443; do not follow redirects. JSON body `{ id, type: "run.finished", timestamp, data: { workflow, runId, verdict, reason, values } }`. Sign as Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature: v1,...`). The id and the values stay the same on every retry, also after a review. 2xx = sent. Otherwise up to 5 tries with growing gaps, then failed. The first 1,000 characters of the reply are kept in `Delivery.reply`, without control characters, and shown as plain text to the owner only. A reply that breaks off changes nothing: the status decides.
+- Workflow: `target` is the id of another workflow. The same stored papers get a new live run there, with source "workflow", linked both ways. With one kind of paper they get that kind, else that workflow sorts them itself. Its pages count.
+  - Refused when saving: an unknown workflow, itself, the same one in two actions. The server keeps the name of the target in `name`.
+  - Not started, with the reason in `Delivery.response` and no further tries: not live, deleted, daily limit used up, already in this chain, or the chain has 3 runs (`runs.chain` holds the workflows before a run). The owner can try again.
+  - The dedupe key of the new run is made from the id of the first one, so a retry or a restart gives the same run.
+  - Deleting either workflow leaves the runs and papers of the other one.
+  - The chat gets the names and ids of the other workflows, and may use one only when the person wrote its name or the rule starts it already.
 - Email: `env.EMAIL.send`. Text from papers never changes the recipient.
 - Incoming email: address `check-<token>@EMAIL_DOMAIN`. Accept only senders listed in the settings row `approved_senders`, and only when the mail provider's DMARC result passed (read the first Authentication-Results header from mx.cloudflare.net; refuse it when it holds quotes or a second result). Attachments PDF/JPG/PNG/WebP only. Reply to the sender with the result.
 

@@ -71,12 +71,15 @@ export type Expr =
 
 export type Verdict = "pass" | "problem" | "not_sure"
 
+export type ActionType = "email" | "webhook" | "workflow"
 export interface Action {
   id: string
   when: Verdict[]
-  type: "email" | "webhook"
-  /** Email address, or https URL. */
+  type: ActionType
+  /** Email address, https URL, or the id of another workflow that gets the same papers. */
   target: string
+  /** Workflow only: what that workflow was called when this was saved. Set by the server. */
+  name?: string
   /** Email only. May use {{workflow}}, {{verdict}}, {{reason}}, {{link}}. */
   subject?: string
   body?: string
@@ -177,7 +180,8 @@ export interface Evaluation {
 
 // ---------------------------------------------------------------- runs
 export type RunMode = "test" | "live"
-export type RunSource = "website" | "email" | "api"
+/** "workflow": started by the action of another run. */
+export type RunSource = "website" | "email" | "api" | "workflow"
 export type RunStatus = "queued" | "running" | "done" | "failed"
 export type StepKind = "prepare" | "sort" | "read" | "match" | "ask" | "decide" | "act"
 export interface RunStep {
@@ -197,11 +201,13 @@ export interface RunFile {
 }
 export interface Delivery {
   id: string
-  type: "email" | "webhook"
+  type: ActionType
   target: string
   status: "pending" | "sent" | "failed" | "skipped_test"
   attempts: number
   response: string | null
+  /** Webhooks only: the first 1,000 characters of what the address answered. Plain text from outside, for the owner. */
+  reply: string | null
   updatedAt: string
 }
 export interface Review {
@@ -225,6 +231,11 @@ export interface RunSummary {
   createdAt: string
   durationMs: number | null
 }
+export interface RunLink {
+  id: string
+  workflowId: string
+  workflowName: string
+}
 export interface RunDetail extends RunSummary {
   definition: WorkflowDefinition
   files: RunFile[]
@@ -234,6 +245,9 @@ export interface RunDetail extends RunSummary {
   answers: AskAnswer[]
   evaluation: Evaluation | null
   deliveries: Delivery[]
+  /** Runs linked by an action of type "workflow". Visitors get only links to runs they may see. */
+  startedBy: RunLink | null
+  started: RunLink[]
   review: Review | null
   error: string | null
   explanation: Explanation | null
@@ -270,6 +284,16 @@ export interface Analytics {
   waitingForReview: number
   topReasons: { text: string; count: number }[]
   tests: { total: number; right: number; wrong: number; unsure: number; failed: number; lastRunAt: string | null }
+  /** The last 12 times that all tests were run together and have ended, oldest first. */
+  testRounds: TestRound[]
+}
+export interface TestRound {
+  at: string
+  version: number
+  right: number
+  wrong: number
+  unsure: number
+  failed: number
 }
 
 // ---------------------------------------------------------------- chat

@@ -8,7 +8,7 @@ import {
   SparklesIcon,
   XIcon,
 } from "lucide-react"
-import type { Finding, RunDetail } from "@shared/types"
+import type { Finding, RunDetail, RunLink } from "@shared/types"
 import { useOwner } from "@/components/owner"
 import { Panel, Section } from "@/components/page"
 import { sourceLook } from "@/components/run-list"
@@ -74,7 +74,6 @@ export function Answer({ run }: { run: RunDetail }) {
 
 function Facts({ run, running }: { run: RunDetail; running: boolean }) {
   const right = run.verdict === run.expected
-  const source = sourceLook[run.source].label
   const facts: [string, React.ReactNode][] = [
     [
       "Workflow",
@@ -90,7 +89,18 @@ function Facts({ run, running }: { run: RunDetail; running: boolean }) {
       </>,
     ],
     ["Kind", run.mode === "test" ? "Test run" : "Live run"],
-    ["Sent", `Sent by ${run.source === "api" ? source : source.toLowerCase()}`],
+    [
+      "Sent",
+      run.startedBy ? (
+        <RunLinkText before="Started by" run={run.startedBy} />
+      ) : (
+        sourceLook[run.source].how
+      ),
+    ],
+    ...run.started.map((next): [string, React.ReactNode] => [
+      "Next workflow",
+      <RunLinkText before="Started" run={next} />,
+    ]),
     ["Started", fullDate(run.createdAt)],
     ...(run.durationMs === null
       ? []
@@ -115,8 +125,8 @@ function Facts({ run, running }: { run: RunDetail; running: boolean }) {
         </p>
       )}
       <dl className="mt-3 flex flex-wrap gap-x-4 gap-y-1 px-1 text-xs text-muted-foreground tabular-nums">
-        {facts.map(([name, value]) => (
-          <div key={name} className="wrap-anywhere">
+        {facts.map(([name, value], i) => (
+          <div key={i} className="wrap-anywhere">
             <dt className="sr-only">{name}</dt>
             <dd>{value}</dd>
           </div>
@@ -125,6 +135,19 @@ function Facts({ run, running }: { run: RunDetail; running: boolean }) {
     </>
   )
 }
+
+const RunLinkText = ({ before, run }: { before: string; run: RunLink }) => (
+  <>
+    {before}{" "}
+    <Link
+      to="/runs/$id"
+      params={{ id: run.id }}
+      className="text-foreground underline-offset-4 hover:underline"
+    >
+      {run.workflowName}
+    </Link>
+  </>
+)
 
 function Explain({ run }: { run: RunDetail }) {
   const client = useQueryClient()

@@ -4,6 +4,7 @@ import { nanoid } from "nanoid"
 import { z } from "zod"
 import { applyCorrections } from "../shared/engine"
 import type {
+  Action,
   RunMode,
   Session,
   TestCase,
@@ -44,6 +45,7 @@ import {
   testRows,
   visibleWorkflow,
   workflowFor,
+  workflowNames,
   type DeliveryRow,
   type RunFilter,
   type TestRow,
@@ -84,6 +86,8 @@ export { RunRunner } from "./run"
 
 type C = Context<App>
 const MAX_ACTIONS = 10
+/** Starting a workflow needs more queries than sending a message. */
+const MAX_NEXT = 3
 const app = new Hono<App>()
 
 app.onError((error, c) => {
@@ -165,7 +169,7 @@ app.get("/api/workflows/:id", async (c) =>
 )
 app.put("/api/workflows/:id", ownerOnly, JSON_LIMIT, async (c) => {
   const id = c.req.param("id")
-  const definition = JSON.stringify((await definitionIn(c)).definition)
+  const definition = JSON.stringify((await definitionIn(c, id)).definition)
   const [changed] = await c.env.DB.batch([
     c.env.DB.prepare(
       "UPDATE workflows SET version = version + 1, status = 'draft', definition = ?, updated_at = ? WHERE id = ?"
@@ -252,7 +256,8 @@ app.post("/api/chat", ownerOnly, JSON_LIMIT, async (c) => {
   const current = workflowId
     ? (await getWorkflow(c.env, workflowId)).definition
     : undefined
-  return c.json(await chat(modelFor(c.env), messages, current))
+  const others = (await workflowNames(c.env)).filter((w) => w.id !== workflowId)
+  return c.json(await chat(modelFor(c.env), messages, current, others))
 })
 
 // ---------------------------------------------------------------- runs
@@ -392,17 +397,22 @@ app.delete("/api/tests/:id", ownerOnly, async (c) => {
 })
 app.post("/api/tests/:id/run", ownerOnly, async (c) => {
   const test = await getTest(c.env, c.req.param("id"))
-  return c.json((await runTests(c, test.workflow_id, [test]))[0], 202)
+  return c.json((await runTests(c, test.workflow_id, [test], false))[0], 202)
 })
 app.post("/api/workflows/:id/tests/run", ownerOnly, async (c) => {
   const { id } = await getWorkflow(c.env, c.req.param("id"))
-  return c.json(await runTests(c, id, await testRows(c.env, true, id)), 202)
+  const tests = await testRows(c.env, true, id)
+  return c.json(await runTests(c, id, tests, true), 202)
 })
-const runTests = async (c: C, workflowId: string, tests: TestRow[]) =>
-  startAll(
-    c,
-    await createTestRuns(c.env, await getWorkflow(c.env, workflowId), tests)
-  )
+async function runTests(
+  c: C,
+  workflowId: string,
+  tests: TestRow[],
+  asRound: boolean
+) {
+  const found = await getWorkflow(c.env, workflowId)
+  return startAll(c, await createTestRuns(c.env, found, tests, asRound))
+}
 
 // ---------------------------------------------------------------- deliveries and settings
 app.post("/api/deliveries/:id/retry", ownerOnly, async (c) => {
@@ -452,7 +462,9 @@ async function body<T>(c: C, shape: z.ZodType<T>): Promise<T> {
   throw invalid(`${path.length ? `"${path.join(".")}": ` : ""}${message}.`)
 }
 async function definitionIn(
-  c: C
+  c: C,
+  /** The workflow that is changed. */
+  id?: string
 ): Promise<{ definition: WorkflowDefinition; public: boolean }> {
   const { definition, ...rest } = await body(
     c,
@@ -467,7 +479,31 @@ async function definitionIn(
   // Each needs up to three queries, and the free plan allows 50 in one go
   if (checked.definition.actions.length > MAX_ACTIONS)
     throw invalid(`One workflow can send at most ${MAX_ACTIONS} messages.`)
-  return { definition: checked.definition, ...rest }
+  const actions = await withNames(c.env, checked.definition.actions, id)
+  return { definition: { ...checked.definition, actions }, ...rest }
+}
+/** Checks which workflows come next, and keeps their names: visitors must not read them in the rule. */
+async function withNames(env: Env, actions: Action[], self?: string) {
+  const targets = actions.flatMap((a) =>
+    a.type === "workflow" ? [a.target] : []
+  )
+  if (!targets.length) return actions
+  if (self && targets.includes(self))
+    throw invalid("A workflow cannot start itself.")
+  if (new Set(targets).size < targets.length)
+    throw invalid("Two actions start the same workflow twice. Use one action.")
+  if (targets.length > MAX_NEXT)
+    throw invalid(`One workflow can start at most ${MAX_NEXT} others.`)
+  const names = new Map(
+    (await workflowNames(env)).map((w) => [w.id, w.name] as const)
+  )
+  if (!targets.every((id) => names.has(id)))
+    throw invalid(
+      "An action starts a workflow that does not exist any more. Remove that action."
+    )
+  return actions.map((a) =>
+    a.type === "workflow" ? { ...a, name: names.get(a.target) } : a
+  )
 }
 function filterIn(c: C): RunFilter {
   const { mode, verdict, review, before } = c.req.query()

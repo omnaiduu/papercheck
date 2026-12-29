@@ -117,6 +117,7 @@ describe("actions", () => {
     ["an https webhook", {}],
     ["an https webhook that writes port 443", { target: "https://hooks.example.com:443/x" }],
     ["an email", { type: "email", target: "owner@example.com", subject: "{{workflow}}: {{verdict}}", body: "{{reason}} {{link}}" }],
+    ["the id of another workflow", { type: "workflow", target: "V1StGXR8_Z5jdHi6B-myT", name: "Second check" }],
   ])("accepts %s", (_name, a) => accepts(withAction(a)))
   test.each<[string, Partial<Action>]>([
     ["http", { target: "http://hooks.example.com/x" }],
@@ -132,6 +133,8 @@ describe("actions", () => {
     ["an email without @", { type: "email", target: "owner.example.com" }],
     ["an email with a hidden second line", { type: "email", target: "owner@example.com\nBcc: all@example.com" }],
     ["an email action with a web address", { type: "email", target: "https://hooks.example.com/x" }],
+    ["a workflow action with a web address", { type: "workflow" }],
+    ["a workflow action without a target", { type: "workflow", target: "" }],
     ["an unknown type", { type: "sms" as Action["type"] }],
     ["an unknown verdict", { when: ["maybe" as "pass"] }],
   ])("refuses %s", (_name, a) => refuses(withAction(a)))

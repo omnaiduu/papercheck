@@ -224,9 +224,10 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
                 </Block>
                 <Block
                   title="What happens next"
-                  hint="Optional. Send an email or call another system when an answer is ready."
+                  hint="Optional. Send an email, call another system or start another workflow when an answer is ready."
                 >
                   <ActionsEditor
+                    workflowId={workflow?.id}
                     actions={definition.actions}
                     onChange={setActions}
                   />

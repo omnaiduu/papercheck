@@ -1,6 +1,23 @@
 import { beforeEach, describe, expect, it } from "vitest"
-import type { Analytics, WorkflowSummary } from "../../shared/types"
-import { asOwner, call, env, expectError, fresh, newWorkflow } from "./helpers"
+import type {
+  Analytics,
+  RunSummary,
+  TestCase,
+  WorkflowSummary,
+} from "../../shared/types"
+import { setModelForTests } from "../../worker/model"
+import {
+  asOwner,
+  call,
+  env,
+  expectError,
+  finished,
+  fresh,
+  goodForm,
+  newWorkflow,
+  scripted,
+  uploadForm,
+} from "./helpers"
 
 const DAY = 86_400_000
 const at = (daysAgo: number) =>
@@ -13,7 +30,8 @@ type Row = Partial<
     | "verdict"
     | "reason"
     | "expected"
-    | "test_case_id",
+    | "test_case_id"
+    | "test_round",
     string
   >
 > & { ago?: number; ms?: number; review?: boolean }
@@ -21,8 +39,8 @@ async function add(workflowId: string, rows: Row[]) {
   await env.DB.batch(
     rows.map((r) =>
       env.DB.prepare(
-        `INSERT INTO runs (id, workflow_id, version, mode, source, status, verdict, reason, expected, test_case_id, needs_review,
-      created_at, finished_at, duration_ms) VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        `INSERT INTO runs (id, workflow_id, version, mode, source, status, verdict, reason, expected, test_case_id, test_round,
+      needs_review, created_at, finished_at, duration_ms) VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       ).bind(
         crypto.randomUUID(),
         workflowId,
@@ -33,6 +51,7 @@ async function add(workflowId: string, rows: Row[]) {
         r.reason ?? null,
         r.expected ?? null,
         r.test_case_id ?? null,
+        r.test_round ?? null,
         r.review ? 1 : 0,
         at(r.ago ?? 0),
         at(r.ago ?? 0),
@@ -80,7 +99,12 @@ describe("analytics", () => {
       not_sure: 1,
       failed: 1,
     })
-    expect(a.sources).toEqual({ website: 4, email: 1, api: 1 })
+    expect(a.sources).toEqual({
+      website: 4,
+      email: 1,
+      api: 1,
+      workflow: 0,
+    })
     expect(a.averageMs).toBe(2000)
     expect(a.waitingForReview).toBe(2)
     expect(a.topReasons[0]).toEqual({ text: "Too much was billed.", count: 2 })
@@ -154,6 +178,68 @@ describe("analytics", () => {
       await asOwner("/api/workflows")
     ).json()) as WorkflowSummary[]
     expect(list.find((x) => x.id === id)!.counts).toEqual(a.live)
+  })
+  it("counts each round of tests, oldest first, without what still runs", async () => {
+    const { id } = await newWorkflow()
+    const test = { mode: "test", expected: "pass", test_case_id: `${id}-1` }
+    const [first, second, third] = [at(2), at(1), at(0)]
+    await add(id, [
+      { ...test, test_round: second, verdict: "pass" },
+      { ...test, test_round: second, verdict: "problem" },
+      { ...test, test_round: second, verdict: "not_sure" },
+      { ...test, test_round: second, status: "failed" },
+      { ...test, test_round: first, verdict: "pass", ago: 2 },
+      { ...test, test_round: third, verdict: "pass" },
+      { ...test, test_round: third, status: "running" },
+      // One test run by itself, and a live run
+      { ...test, verdict: "pass" },
+      { verdict: "pass" },
+    ])
+    const none = { right: 0, wrong: 0, unsure: 0, failed: 0 }
+    expect((await get(id)).testRounds).toEqual([
+      { at: first, version: 1, ...none, right: 1 },
+      { at: second, version: 1, right: 1, wrong: 1, unsure: 1, failed: 1 },
+    ])
+  })
+  it("keeps the last rounds only, and counts not sure as right when it was the right answer", async () => {
+    const { id } = await newWorkflow()
+    const rounds = Array.from({ length: 14 }, (_, i) => at(20 - i))
+    await add(
+      id,
+      rounds.map((test_round) => ({
+        mode: "test",
+        expected: "not_sure",
+        verdict: "not_sure",
+        test_round,
+      }))
+    )
+    const { testRounds } = await get(id)
+    expect(testRounds.map((r) => r.at)).toEqual(rounds.slice(-12))
+    expect(testRounds.every((r) => r.right === 1 && r.unsure === 0)).toBe(true)
+  })
+  it("makes one round of all tests that are run together, and none of a single one", async () => {
+    setModelForTests(scripted({ read: goodForm }))
+    const { id } = await newWorkflow()
+    const tests: string[] = []
+    for (const expected of ["pass", "problem"]) {
+      const form = uploadForm([{ document: "form" }], { name: "T", expected })
+      const saved = await asOwner(`/api/workflows/${id}/tests`, {
+        method: "POST",
+        body: form,
+      })
+      tests.push(((await saved.json()) as TestCase).id)
+    }
+    const press = async (path: string) => {
+      const r = await asOwner(path, { method: "POST" })
+      const started = [(await r.json()) as RunSummary | RunSummary[]].flat()
+      for (const run of started) await finished(run.id)
+    }
+    await press(`/api/tests/${tests[0]}/run`)
+    expect((await get(id)).testRounds).toEqual([])
+    await press(`/api/workflows/${id}/tests/run`)
+    expect((await get(id)).testRounds).toMatchObject([
+      { version: 1, right: 1, wrong: 1, unsure: 0, failed: 0 },
+    ])
   })
   it("cuts days at midnight UTC", async () => {
     const { id } = await newWorkflow()

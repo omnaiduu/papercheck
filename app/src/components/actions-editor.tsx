@@ -1,14 +1,16 @@
 import { useState } from "react"
 import { useForm } from "@tanstack/react-form"
+import { useQuery } from "@tanstack/react-query"
 import {
   MailIcon,
   PencilIcon,
   PlusIcon,
   Trash2Icon,
   WebhookIcon,
+  WorkflowIcon,
 } from "lucide-react"
 import { z } from "zod"
-import type { Action, Verdict } from "@shared/types"
+import type { Action, ActionType, Verdict } from "@shared/types"
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
@@ -28,10 +30,30 @@ import {
   FieldSet,
 } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { verdictList, verdicts } from "@/components/verdict"
+import { useTargetName } from "@/hooks/use-target-name"
+import { workflowsQuery } from "@/lib/queries"
 import { cn } from "@/lib/utils"
+
+export const actionIcons: Record<ActionType, typeof MailIcon> = {
+  email: MailIcon,
+  webhook: WebhookIcon,
+  workflow: WorkflowIcon,
+}
+const verbs: Record<ActionType, string> = {
+  email: "Email",
+  webhook: "Call",
+  workflow: "Start",
+}
 
 const whenText = (when: Verdict[]) =>
   when.length === 3
@@ -45,13 +67,14 @@ export function ActionRow({
   action: Action
   children?: React.ReactNode
 }) {
-  const Icon = action.type === "email" ? MailIcon : WebhookIcon
+  const Icon = actionIcons[action.type]
+  const nameOf = useTargetName()
   return (
     <li className="flex items-center gap-3 px-3.5 py-3 text-sm">
       <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
       <div className="min-w-0 flex-1">
         <p className="truncate">
-          {action.type === "email" ? "Email" : "Call"} {action.target}
+          {verbs[action.type]} {nameOf(action)}
         </p>
         <p className="text-xs text-muted-foreground">{whenText(action.when)}</p>
       </div>
@@ -61,13 +84,17 @@ export function ActionRow({
 }
 
 export function ActionsEditor({
+  workflowId,
   actions,
   onChange,
 }: {
+  /** The workflow these actions belong to, when it is saved already. */
+  workflowId?: string
   actions: Action[]
   onChange: (actions: Action[]) => void
 }) {
   const [editing, setEditing] = useState<Action | "new" | null>(null)
+  const nameOf = useTargetName()
   return (
     <div>
       {actions.length > 0 && (
@@ -77,7 +104,7 @@ export function ActionsEditor({
               <Button
                 variant="ghost"
                 size="icon-sm"
-                aria-label={`Edit ${a.target}`}
+                aria-label={`Edit ${nameOf(a)}`}
                 onClick={() => setEditing(a)}
               >
                 <PencilIcon />
@@ -85,7 +112,7 @@ export function ActionsEditor({
               <Button
                 variant="ghost"
                 size="icon-sm"
-                aria-label={`Remove ${a.target}`}
+                aria-label={`Remove ${nameOf(a)}`}
                 onClick={() => onChange(actions.filter((x) => x.id !== a.id))}
               >
                 <Trash2Icon />
@@ -102,10 +129,14 @@ export function ActionsEditor({
         open={editing !== null}
         onOpenChange={(open) => !open && setEditing(null)}
       >
-        <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-md">
+        <DialogContent className="max-h-[90svh] overflow-y-auto sm:max-w-lg">
           {editing && (
             <ActionForm
               action={editing === "new" ? null : editing}
+              taken={[
+                workflowId,
+                ...actions.filter((a) => a !== editing).map((a) => a.target),
+              ]}
               save={(saved) => {
                 onChange(
                   editing === "new"
@@ -122,35 +153,39 @@ export function ActionsEditor({
   )
 }
 
+const targetRules: Record<ActionType, [(target: string) => boolean, string]> = {
+  email: [
+    (target) => z.email().safeParse(target).success,
+    "Type a full email address.",
+  ],
+  webhook: [
+    (target) => /^https:\/\/[^\s/]+\.[^\s/]+/.test(target),
+    "Type a full address that starts with https://.",
+  ],
+  workflow: [(target) => target !== "", "Choose a workflow."],
+}
 const shape = z
   .object({
-    type: z.enum(["email", "webhook"]),
+    type: z.enum(["email", "webhook", "workflow"]),
     target: z.string().trim(),
     when: z.array(z.enum(verdictList)).min(1, "Choose at least one answer."),
     subject: z.string(),
     body: z.string(),
   })
   .superRefine((a, ctx) => {
-    const ok =
-      a.type === "email"
-        ? z.email().safeParse(a.target).success
-        : /^https:\/\/[^\s/]+\.[^\s/]+/.test(a.target)
-    if (!ok)
-      ctx.addIssue({
-        code: "custom",
-        path: ["target"],
-        message:
-          a.type === "email"
-            ? "Type a full email address."
-            : "Type a full address that starts with https://.",
-      })
+    const [ok, message] = targetRules[a.type]
+    if (!ok(a.target))
+      ctx.addIssue({ code: "custom", path: ["target"], message })
   })
 
 function ActionForm({
   action,
+  taken,
   save,
 }: {
   action: Action | null
+  /** Ids of workflows that cannot be chosen, among other targets. */
+  taken: (string | undefined)[]
   save: (action: Action) => void
 }) {
   const form = useForm({
@@ -197,18 +232,26 @@ function ActionForm({
               variant="outline"
               aria-labelledby="action-type"
               value={field.state.value}
-              onValueChange={(v) =>
-                v && field.handleChange(v as Action["type"])
-              }
-              className="w-full"
+              onValueChange={(v) => {
+                if (!v) return
+                // An address is no workflow, and the other way round
+                if (v === "workflow" || field.state.value === "workflow")
+                  form.setFieldValue("target", "")
+                field.handleChange(v as ActionType)
+              }}
+              className="w-full max-sm:flex-col max-sm:items-stretch"
             >
-              <ToggleGroupItem value="email" className="flex-1">
+              <ToggleGroupItem value="email" className="sm:flex-1">
                 <MailIcon />
                 Send an email
               </ToggleGroupItem>
-              <ToggleGroupItem value="webhook" className="flex-1">
+              <ToggleGroupItem value="webhook" className="sm:flex-1">
                 <WebhookIcon />
                 Call a webhook
+              </ToggleGroupItem>
+              <ToggleGroupItem value="workflow" className="sm:flex-1">
+                <WorkflowIcon />
+                Start a workflow
               </ToggleGroupItem>
             </ToggleGroup>
           </Field>
@@ -249,31 +292,40 @@ function ActionForm({
         {(type) => (
           <>
             <form.Field name="target">
-              {(field) => (
-                <Field data-invalid={field.state.meta.errors.length > 0}>
-                  <FieldLabel htmlFor="action-target">
-                    {type === "email" ? "Send to" : "Address"}
-                  </FieldLabel>
-                  <Input
-                    id="action-target"
-                    inputMode={type === "email" ? "email" : "url"}
-                    autoComplete="off"
-                    placeholder={
-                      type === "email" ? "name@company.com" : "https://"
-                    }
-                    aria-invalid={field.state.meta.errors.length > 0}
+              {(field) =>
+                type === "workflow" ? (
+                  <NextWorkflow
                     value={field.state.value}
-                    onChange={(e) => field.handleChange(e.target.value)}
+                    onChange={field.handleChange}
+                    errors={field.state.meta.errors}
+                    taken={taken}
                   />
-                  <FieldError errors={field.state.meta.errors} />
-                  {type === "webhook" && (
-                    <FieldDescription>
-                      We send the answer and the values as signed JSON, and try
-                      up to 5 times.
-                    </FieldDescription>
-                  )}
-                </Field>
-              )}
+                ) : (
+                  <Field data-invalid={field.state.meta.errors.length > 0}>
+                    <FieldLabel htmlFor="action-target">
+                      {type === "email" ? "Send to" : "Address"}
+                    </FieldLabel>
+                    <Input
+                      id="action-target"
+                      inputMode={type === "email" ? "email" : "url"}
+                      autoComplete="off"
+                      placeholder={
+                        type === "email" ? "name@company.com" : "https://"
+                      }
+                      aria-invalid={field.state.meta.errors.length > 0}
+                      value={field.state.value}
+                      onChange={(e) => field.handleChange(e.target.value)}
+                    />
+                    <FieldError errors={field.state.meta.errors} />
+                    {type === "webhook" && (
+                      <FieldDescription>
+                        We send the answer and the values as signed JSON, and
+                        try up to 5 times.
+                      </FieldDescription>
+                    )}
+                  </Field>
+                )
+              }
             </form.Field>
             {type === "email" && (
               <>
@@ -315,5 +367,57 @@ function ActionForm({
         <Button type="submit">{action ? "Save action" : "Add action"}</Button>
       </DialogFooter>
     </form>
+  )
+}
+
+function NextWorkflow({
+  value,
+  onChange,
+  errors,
+  taken,
+}: {
+  value: string
+  onChange: (id: string) => void
+  errors: React.ComponentProps<typeof FieldError>["errors"]
+  taken: (string | undefined)[]
+}) {
+  const { data = [], isSuccess } = useQuery(workflowsQuery)
+  const choices = data.filter((w) => !taken.includes(w.id))
+  const invalid = Boolean(errors?.length)
+  return (
+    <Field data-invalid={invalid}>
+      <FieldLabel htmlFor="action-target">Workflow</FieldLabel>
+      <Select value={value} onValueChange={onChange}>
+        <SelectTrigger
+          id="action-target"
+          className="w-full"
+          aria-invalid={invalid}
+          disabled={choices.length === 0}
+        >
+          <SelectValue
+            placeholder={
+              isSuccess && choices.length === 0
+                ? "There is no other workflow yet"
+                : "Choose a workflow"
+            }
+          />
+        </SelectTrigger>
+        <SelectContent position="popper">
+          {choices.map((w) => (
+            <SelectItem key={w.id} value={w.id}>
+              {w.name}
+              {w.status !== "live" && (
+                <span className="text-muted-foreground">not live</span>
+              )}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <FieldError errors={errors} />
+      <FieldDescription>
+        It checks the same papers with its own rule, if it is live. Its pages
+        count too. A chain stops after 3 runs.
+      </FieldDescription>
+    </Field>
   )
 }

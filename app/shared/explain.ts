@@ -60,6 +60,9 @@ export function explain(def: WorkflowDefinition): string[] {
 const TODAY = "2026-06-01"
 /** More rows than this would make an example unreadable. */
 const MAX_ROWS = 8
+const MAX_EXAMPLES = 5
+/** Beside the good papers. */
+const MAX_CASES = MAX_EXAMPLES - 1
 type Plain = string | number | boolean
 
 const USUAL: Record<FieldType, Plain> = {
@@ -97,18 +100,45 @@ export function examples(def: WorkflowDefinition): WorkedExample[] {
     return { description, verdict: evaluate(def, input).verdict }
   }
 
-  const broken = parts.flatMap(
-    (part) => variation(solve(def, good, parts, part)) ?? []
-  )
-  const problems = broken.filter((x) => x.verdict === "problem")
+  /** One part does not hold, and the others do. */
+  const breaking = (part: Expr) =>
+    cases(part).flatMap((broken) => {
+      const others = parts.filter((p) => p !== part)
+      const example = variation(solve(def, good, others, broken))
+      return example ? [{ example, isCase: "if" in inRow(broken) }] : []
+    })
+  const broken = parts.flatMap(breaking)
+  const problems = broken.filter((x) => x.example.verdict === "problem")
   const hidden = hideOne(good).flatMap((input) => variation(input) ?? [])
+  // Each "if" first, because a good paper may never show it
+  const picked = new Set(problems.filter((x) => x.isCase).slice(0, MAX_CASES))
+  // The first and the last part of a rule are usually about different things
+  for (const x of [...problems.slice(0, 1), ...problems.slice(-1)])
+    if (picked.size < 2) picked.add(x)
   results.push(
-    // The first and the last part of a rule are usually about different things
-    ...new Set([...problems.slice(0, 1), ...problems.slice(-1)]),
+    ...problems.filter((x) => picked.has(x)).map((x) => x.example),
     ...hidden.filter((x) => x.verdict === "not_sure").slice(0, 1)
   )
-  if (results.length < 2) results.push(...[...broken, ...hidden].slice(0, 1))
-  return results
+  if (results.length < 2)
+    results.push(...[...broken.map((x) => x.example), ...hidden].slice(0, 1))
+  return results.slice(0, MAX_EXAMPLES)
+}
+
+/** The condition itself, also when it is about every row of a table. */
+const inRow = (e: Expr): Expr => ("every" in e ? inRow(e.every.check) : e)
+
+/** The ways to break a part. An "if" inside the second half of another "if" is a case of its own. */
+function cases(part: Expr): Expr[] {
+  if ("every" in part)
+    return cases(part.every.check).map((check) => ({
+      every: { table: part.every.table, check },
+    }))
+  if (!("if" in part)) return [part]
+  const [when, then] = part.if
+  const inner = clauses(then)
+    .filter((e) => "if" in inRow(e))
+    .flatMap(cases)
+  return [part, ...inner.map((e): Expr => ({ if: [when, e] }))]
 }
 
 /** One copy for each value or AI answer, with that one not known. */
@@ -215,17 +245,16 @@ const WAYS: Way[] = both.flatMap((down) =>
 )
 
 /**
- * Changes the papers until every part holds, except `broken`, which must not hold.
+ * Changes the papers until the `others` hold, and `broken` does not.
  * Of all ways it takes the one that looks most like real papers.
  * This is only a good guess: the verdict of an example always comes from evaluate().
  */
 function solve(
   def: WorkflowDefinition,
   start: EvaluationInput,
-  parts: Expr[],
+  others: Expr[],
   broken: Expr | null
 ): EvaluationInput {
-  const others = parts.filter((p) => p !== broken)
   let best = start
   let lowest = Infinity
   for (const way of WAYS) {

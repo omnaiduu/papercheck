@@ -1,12 +1,10 @@
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
-import type { Analytics } from "@shared/types"
 import {
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
-  type ChartConfig,
 } from "@/components/ui/chart"
 import {
   Table,
@@ -16,47 +14,63 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import { day } from "@/lib/format"
+import { cn } from "@/lib/utils"
 
-const series = [
-  { key: "pass", label: "Pass", color: "var(--fill-pass)" },
-  { key: "not_sure", label: "Not sure", color: "var(--fill-unsure)" },
-  { key: "problem", label: "Problem", color: "var(--fill-problem)" },
-  { key: "failed", label: "Stopped", color: "var(--fill-failed)" },
-] as const
-const config = Object.fromEntries(
-  series.map(({ key, label, color }) => [key, { label, color }])
-) satisfies ChartConfig
-
-export default function Daily({
-  days,
-  asTable,
-}: {
-  days: Analytics["days"]
-  asTable: boolean
-}) {
-  return asTable ? <DailyTable days={days} /> : <DailyChart days={days} />
+export interface Series {
+  key: string
+  label: string
+  color: string
+  /** Left out of the chart while every row has 0 of it. */
+  rare?: boolean
+}
+export interface Row {
+  key: string
+  /** Under the bar. */
+  short: string
+  long: string
+  values: Record<string, number>
 }
 
-function DailyChart({ days }: { days: Analytics["days"] }) {
+/** Stacked bars, or the same numbers as a table. */
+export default function StackedChart({
+  title,
+  rows,
+  series,
+  asTable,
+  className,
+}: {
+  /** What one row is, such as "Day". */
+  title: string
+  rows: Row[]
+  series: Series[]
+  asTable: boolean
+  className?: string
+}) {
+  if (asTable) return <Numbers title={title} rows={rows} series={series} />
   const shown = series.filter(
-    (s) => s.key !== "failed" || days.some((d) => d.failed > 0)
+    (s) => !s.rare || rows.some((r) => r.values[s.key]! > 0)
   )
+  const byKey = new Map(rows.map((r) => [r.key, r]))
   return (
-    <ChartContainer config={config} className="mt-3 aspect-auto h-60 w-full">
+    <ChartContainer
+      config={Object.fromEntries(
+        series.map(({ key, label, color }) => [key, { label, color }])
+      )}
+      className={cn("mt-3 aspect-auto h-60 w-full", className)}
+    >
       <BarChart
-        data={days}
+        data={rows.map(({ key, values }) => ({ key, ...values }))}
         accessibilityLayer
         margin={{ left: 0, right: 0, top: 8 }}
       >
         <CartesianGrid vertical={false} />
         <XAxis
-          dataKey="day"
+          dataKey="key"
           tickLine={false}
           axisLine={false}
           tickMargin={8}
           minTickGap={28}
-          tickFormatter={(d: string) => day(d)}
+          tickFormatter={(key: string) => byKey.get(key)?.short ?? ""}
         />
         <YAxis
           allowDecimals={false}
@@ -67,7 +81,9 @@ function DailyChart({ days }: { days: Analytics["days"] }) {
         />
         <ChartTooltip
           content={
-            <ChartTooltipContent labelFormatter={(d) => day(String(d), true)} />
+            <ChartTooltipContent
+              labelFormatter={(key) => byKey.get(String(key))?.long}
+            />
           }
         />
         <ChartLegend
@@ -78,7 +94,7 @@ function DailyChart({ days }: { days: Analytics["days"] }) {
           <Bar
             key={s.key}
             dataKey={s.key}
-            stackId="day"
+            stackId="all"
             fill={`var(--color-${s.key})`}
             stroke="var(--card)"
             strokeWidth={1.5}
@@ -92,13 +108,21 @@ function DailyChart({ days }: { days: Analytics["days"] }) {
   )
 }
 
-function DailyTable({ days }: { days: Analytics["days"] }) {
+function Numbers({
+  title,
+  rows,
+  series,
+}: {
+  title: string
+  rows: Row[]
+  series: Series[]
+}) {
   return (
     <div className="mt-3 max-h-72 overflow-y-auto rounded-lg border">
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Day</TableHead>
+            <TableHead>{title}</TableHead>
             {series.map((s) => (
               <TableHead key={s.key} className="text-right">
                 {s.label}
@@ -107,15 +131,15 @@ function DailyTable({ days }: { days: Analytics["days"] }) {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {days
-            .filter((d) => d.total > 0)
+          {rows
+            .filter((r) => Object.values(r.values).some((n) => n > 0))
             .reverse()
-            .map((d) => (
-              <TableRow key={d.day} className="tabular-nums">
-                <TableCell>{day(d.day, true)}</TableCell>
+            .map((r) => (
+              <TableRow key={r.key} className="tabular-nums">
+                <TableCell>{r.long}</TableCell>
                 {series.map((s) => (
                   <TableCell key={s.key} className="text-right">
-                    {d[s.key]}
+                    {r.values[s.key]}
                   </TableCell>
                 ))}
               </TableRow>

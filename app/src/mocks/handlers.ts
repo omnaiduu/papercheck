@@ -10,6 +10,7 @@ import type {
   RunStep,
   RunSummary,
   TestCase,
+  TestRound,
   Verdict,
   Workflow,
   WorkflowDefinition,
@@ -21,7 +22,14 @@ import { drawPaper } from "./paper"
 
 type StoredRun = Omit<
   RunDetail,
-  "steps" | "status" | "verdict" | "reason" | "durationMs" | "needsReview"
+  | "steps"
+  | "status"
+  | "verdict"
+  | "reason"
+  | "durationMs"
+  | "needsReview"
+  | "startedBy"
+  | "started"
 > & {
   outcome: Verdict
   broken: boolean
@@ -125,6 +133,12 @@ export function makeHandlers({
                   : a.type === "email"
                     ? "Accepted"
                     : "200 OK",
+            reply:
+              mode === "live" && a.type === "webhook"
+                ? failed
+                  ? "The stock system is being updated. Try again at 14:00."
+                  : '{ "received": true }'
+                : null,
             updatedAt: iso(started + 9000),
           }
         }),
@@ -308,6 +322,8 @@ export function makeHandlers({
       answers: visible ? run.answers : [],
       evaluation: visible ? run.evaluation : null,
       deliveries: visible ? run.deliveries : [],
+      startedBy: null,
+      started: [],
     }
   }
   function summary(run: StoredRun): RunSummary {
@@ -363,6 +379,24 @@ export function makeHandlers({
     const run = runs.find((r) => r.id === runId)
     return { id, name, expected, files, lastRun: run ? summary(run) : null }
   }
+  /** The rule got better with each version. The rental rule was tested only twice. */
+  const testRounds = (flow: Stored): TestRound[] =>
+    [
+      [1, 1, 2],
+      [2, 1, 1],
+      [2, 2, 0],
+      [3, 1, 0],
+      [3, 0, 1],
+    ]
+      .slice(flow.id === "wf_rental" ? 3 : 0)
+      .map(([right, wrong, unsure], i, all) => ({
+        at: iso(now - (all.length - i) * 2 * DAY),
+        version: Math.max(1, flow.version - all.length + 1 + i),
+        right: right!,
+        wrong: wrong!,
+        unsure: unsure!,
+        failed: 0,
+      }))
   const strip = ({
     id,
     status,
@@ -726,6 +760,8 @@ export function makeHandlers({
       return new HttpResponse(null, { status: 204 })
     }),
     http.get("/api/workflows/:id/analytics", ({ params, request }) => {
+      const flow = flowOf(params.id)
+      if (!flow) return missing()
       const days = Number(new URL(request.url).searchParams.get("days") ?? 30)
       const live = of(String(params.id), "live").filter(
         (r) => Date.parse(r.createdAt) > Date.now() - days * DAY
@@ -756,6 +792,7 @@ export function makeHandlers({
           website: live.filter((r) => r.source === "website").length,
           email: live.filter((r) => r.source === "email").length,
           api: live.filter((r) => r.source === "api").length,
+          workflow: live.filter((r) => r.source === "workflow").length,
         },
         averageMs: times.length
           ? times.reduce((a, b) => a + b, 0) / times.length
@@ -776,6 +813,7 @@ export function makeHandlers({
           failed: 0,
           lastRunAt: ran[0]?.createdAt ?? null,
         },
+        testRounds: testRounds(flow),
       }
       return HttpResponse.json(answer)
     }),

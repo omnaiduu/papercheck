@@ -4,6 +4,7 @@ import {
   CodeXmlIcon,
   GlobeIcon,
   MailIcon,
+  WorkflowIcon,
 } from "lucide-react"
 import type { RunSource, RunSummary } from "@shared/types"
 import { RunBadge, verdicts } from "@/components/verdict"
@@ -11,11 +12,16 @@ import { ago, duration, fullDate } from "@/lib/format"
 
 export const sourceLook: Record<
   RunSource,
-  { label: string; icon: typeof MailIcon }
+  { label: string; how: string; icon: typeof MailIcon }
 > = {
-  website: { label: "Website", icon: GlobeIcon },
-  email: { label: "Email", icon: MailIcon },
-  api: { label: "API", icon: CodeXmlIcon },
+  website: { label: "Website", how: "Sent by website", icon: GlobeIcon },
+  email: { label: "Email", how: "Sent by email", icon: MailIcon },
+  api: { label: "API", how: "Sent by API", icon: CodeXmlIcon },
+  workflow: {
+    label: "Workflow",
+    how: "Started by another workflow",
+    icon: WorkflowIcon,
+  },
 }
 
 export function RunList({

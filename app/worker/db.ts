@@ -9,6 +9,7 @@ import type {
   Readings,
   Review,
   RunDetail,
+  RunLink,
   RunMode,
   RunSource,
   RunStatus,
@@ -31,11 +32,16 @@ export const hasEnded = (status: RunStatus) =>
 
 // ---------------------------------------------------------------- what visitors may see
 const HIDDEN = "(hidden)"
+const literal = (text: string) => text.replace(/[\\^$.*+?()[\]{}|]/g, "\\$&")
 /** For finding an address in a text, however its start and end are written. */
 export const addressPattern = (address: string) =>
-  address
-    .replace(/^https:\/\/|\/+$/gi, "")
-    .replace(/[\\^$.*+?()[\]{}|]/g, "\\$&")
+  literal(address.replace(/^https:\/\/|\/+$/gi, ""))
+/** For finding a name in a text: not inside a longer word, and with any spaces and capitals. */
+export const wholePhrase = (name: string) =>
+  new RegExp(
+    `(?<![\\p{L}\\p{N}])${name.trim().split(/\s+/).map(literal).join("\\s+")}(?![\\p{L}\\p{N}])`,
+    "giu"
+  )
 /** Nobody but the owner learns where results are sent, also when a rule or a reason names the address. */
 export function masked<T>(owner: boolean, value: T, actions: Action[]): T {
   if (owner || !actions.length) return value
@@ -45,6 +51,13 @@ export function masked<T>(owner: boolean, value: T, actions: Action[]): T {
   const any = new RegExp(`(?:https://)?(?:${targets.join("|")})`, "gi")
   return JSON.parse(JSON.stringify(value).replace(any, HIDDEN)) as T
 }
+/** The person may have written the name of the workflow that comes next. */
+function withoutNames({ sentence, actions }: WorkflowDefinition): string {
+  const names = actions.flatMap((a) =>
+    a.type === "workflow" && a.name ? [wholePhrase(a.name)] : []
+  )
+  return names.reduce((text, name) => text.replace(name, HIDDEN), sentence)
+}
 function forVisitor(def: WorkflowDefinition): WorkflowDefinition {
   const actions = def.actions.map(({ id, when, type, target }) => ({
     id,
@@ -52,7 +65,11 @@ function forVisitor(def: WorkflowDefinition): WorkflowDefinition {
     type,
     target,
   }))
-  return masked(false, { ...def, actions }, actions)
+  return masked(
+    false,
+    { ...def, sentence: withoutNames(def), actions },
+    actions
+  )
 }
 const seenBy = (owner: boolean, json: string) => {
   const def = JSON.parse(json) as WorkflowDefinition
@@ -159,6 +176,14 @@ export async function listWorkflows(
   })
 }
 
+/** For choosing the workflow that comes next. The one changed last comes first. */
+export const workflowNames = async (env: Env) =>
+  (
+    await env.DB.prepare(
+      "SELECT id, json_extract(definition, '$.name') AS name FROM workflows ORDER BY updated_at DESC"
+    ).all<{ id: string; name: string }>()
+  ).results
+
 // ---------------------------------------------------------------- runs
 /** What a run found, stored as one JSON text. */
 export interface RunResult {
@@ -193,6 +218,10 @@ export interface RunRow extends SummaryRow {
   error: string | null
   finished_at: string | null
   pages: number
+  /** The run whose action started this one. */
+  started_by: string | null
+  /** JSON list of the workflows that ran before this one in the chain. */
+  chain: string
 }
 const SUMMARY = `SELECT r.id, r.workflow_id, json_extract(v.definition, '$.name') AS workflow_name,
   json_extract(v.definition, '$.actions') AS actions, r.version, r.mode,
@@ -304,6 +333,7 @@ export interface DeliveryRow {
   status: Delivery["status"]
   attempts: number
   response: string | null
+  reply: string | null
   updated_at: string
 }
 export const deliveryFor = (owner: boolean, d: DeliveryRow): Delivery => ({
@@ -313,6 +343,7 @@ export const deliveryFor = (owner: boolean, d: DeliveryRow): Delivery => ({
   status: d.status,
   attempts: d.attempts,
   response: owner ? d.response : null,
+  reply: owner ? d.reply : null,
   updatedAt: d.updated_at,
 })
 
@@ -334,13 +365,28 @@ export const fileShown = async (env: Env, id: string) =>
       .first()
   )
 
+/** The runs before and after this one, as far as this person may see them. */
+async function linksOf(env: Env, owner: boolean, run: RunRow) {
+  const { results } = await env.DB.prepare(
+    `SELECT r.id, r.workflow_id AS workflowId, json_extract(v.definition, '$.name') AS workflowName
+     FROM runs r JOIN workflow_versions v ON v.workflow_id = r.workflow_id AND v.version = r.version
+     WHERE (r.id = ?1 OR r.started_by = ?2) AND ${runShown(owner)} ORDER BY r.created_at`
+  )
+    .bind(run.started_by, run.id)
+    .all<RunLink>()
+  return {
+    startedBy: results.find((r) => r.id === run.started_by) ?? null,
+    started: results.filter((r) => r.id !== run.started_by),
+  }
+}
+
 export async function runDetail(
   env: Env,
   owner: boolean,
   id: string
 ): Promise<RunDetail> {
   const run = await getRun(env, id)
-  const [files, steps, deliveries] = await Promise.all([
+  const [files, steps, deliveries, links] = await Promise.all([
     filesOfRun(env, id),
     env.DB.prepare(
       "SELECT seq, kind, title, status, ms, detail FROM run_steps WHERE run_id = ? ORDER BY seq"
@@ -350,9 +396,10 @@ export async function runDetail(
     env.DB.prepare("SELECT * FROM deliveries WHERE run_id = ? ORDER BY rowid")
       .bind(id)
       .all<DeliveryRow>(),
+    linksOf(env, owner, run),
   ])
   const definition = seenBy(owner, run.definition)
-  const detail: RunDetail = {
+  const detail = {
     ...plainSummary(run),
     definition,
     files: files.map(({ pages, ...f }) => ({
@@ -371,7 +418,7 @@ export async function runDetail(
       ? (JSON.parse(run.explanation) as Explanation)
       : null,
   }
-  return masked(owner, detail, actionsOf(run))
+  return { ...masked(owner, detail, actionsOf(run)), ...links }
 }
 
 // ---------------------------------------------------------------- test cases

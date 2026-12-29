@@ -1,13 +1,8 @@
 import { useQueryClient } from "@tanstack/react-query"
-import {
-  CheckIcon,
-  ChevronDownIcon,
-  LoaderIcon,
-  MailIcon,
-  WebhookIcon,
-  XIcon,
-} from "lucide-react"
+import { CheckIcon, ChevronDownIcon, LoaderIcon, XIcon } from "lucide-react"
+import { Link } from "@tanstack/react-router"
 import type { Delivery, RunDetail, RunStep } from "@shared/types"
+import { actionIcons } from "@/components/actions-editor"
 import { useOwner } from "@/components/owner"
 import { Section } from "@/components/page"
 import { Button } from "@/components/ui/button"
@@ -18,6 +13,7 @@ import {
 } from "@/components/ui/collapsible"
 import { Spinner } from "@/components/ui/spinner"
 import { useAction } from "@/hooks/use-action"
+import { useTargetName } from "@/hooks/use-target-name"
 import { api } from "@/lib/api"
 import { duration, plural } from "@/lib/format"
 import { runQuery, unfinished } from "@/lib/queries"
@@ -102,15 +98,22 @@ function StepList({ steps, running }: { steps: RunStep[]; running: boolean }) {
   )
 }
 
-const deliveryText: Record<Delivery["status"], string> = {
+const messageText: Record<Delivery["status"], string> = {
   pending: "Sending",
   sent: "Sent",
   failed: "Not delivered",
   skipped_test: "Not sent, this was a test",
 }
+const workflowText: typeof messageText = {
+  pending: "Starting",
+  sent: "Started",
+  failed: "Not started",
+  skipped_test: "Not started, this was a test",
+}
 export function Deliveries({ run }: { run: RunDetail }) {
   const client = useQueryClient()
   const { owner } = useOwner()
+  const nameOf = useTargetName()
   const retry = useAction({
     mutationFn: (id: string) => api.retryDelivery(id),
     onSuccess: () =>
@@ -121,7 +124,10 @@ export function Deliveries({ run }: { run: RunDetail }) {
     <Section title="Actions">
       <ul className="divide-y rounded-xl border bg-card">
         {run.deliveries.map((d) => {
-          const Icon = d.type === "email" ? MailIcon : WebhookIcon
+          const Icon = actionIcons[d.type]
+          const next = d.type === "workflow"
+          const started =
+            next && run.started.find((r) => r.workflowId === d.target)
           return (
             <li
               key={d.id}
@@ -132,18 +138,31 @@ export function Deliveries({ run }: { run: RunDetail }) {
                 aria-hidden
               />
               <div className="min-w-0 flex-1">
-                <p className="break-all">{d.target}</p>
+                <p className="wrap-anywhere">
+                  {started ? (
+                    <Link
+                      to="/runs/$id"
+                      params={{ id: started.id }}
+                      className="underline underline-offset-4"
+                    >
+                      {nameOf(d)}
+                    </Link>
+                  ) : (
+                    nameOf(d)
+                  )}
+                </p>
                 <p
                   className={cn(
                     "text-xs/5 text-muted-foreground",
                     d.status === "failed" && "text-problem"
                   )}
                 >
-                  {deliveryText[d.status]}
+                  {(next ? workflowText : messageText)[d.status]}
                   {d.attempts > 1 &&
                     ` after ${plural(d.attempts, "try", "tries")}`}
                   {d.status === "failed" && d.response && `. ${d.response}`}
                 </p>
+                {d.reply && <Reply delivery={d} />}
               </div>
               {owner && d.status === "failed" && (
                 <Button
@@ -152,7 +171,8 @@ export function Deliveries({ run }: { run: RunDetail }) {
                   disabled={retry.isPending}
                   onClick={() => void retry.run(d.id)}
                 >
-                  {retry.isPending && <Spinner />}Send again
+                  {retry.isPending && <Spinner />}
+                  {next ? "Try again" : "Send again"}
                 </Button>
               )}
             </li>
@@ -162,3 +182,27 @@ export function Deliveries({ run }: { run: RunDetail }) {
     </Section>
   )
 }
+
+/** What the address wrote back. Text from outside, so it is never shown as a page. */
+const Reply = ({ delivery }: { delivery: Delivery }) => (
+  <Collapsible>
+    <CollapsibleTrigger className="group flex items-center gap-1 rounded-sm text-xs/5 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+      <ChevronDownIcon
+        className="size-3 transition-transform group-data-[state=closed]:-rotate-90"
+        aria-hidden
+      />
+      What it answered
+    </CollapsibleTrigger>
+    <CollapsibleContent>
+      <p className="mt-1.5 text-xs/5 text-muted-foreground">
+        {delivery.response}
+      </p>
+      <pre
+        tabIndex={0}
+        className="mt-1.5 max-h-48 overflow-auto rounded-lg border bg-background p-2.5 font-mono text-xs/5 wrap-anywhere whitespace-pre-wrap"
+      >
+        {delivery.reply}
+      </pre>
+    </CollapsibleContent>
+  </Collapsible>
+)
