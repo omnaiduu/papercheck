@@ -314,19 +314,24 @@ export async function papersFromJson(
   }
 }
 
+const MIN_INSIDE_TEXT = 10_000
 export async function papersFromEmail(
   raw: ReadableStream<Uint8Array>
 ): Promise<{ papers: Paper[]; messageId?: string }> {
   const mail = await PostalMime.parse(raw)
+  const attached = mail.attachments.filter((a) => !a.related)
+  // Phones often put a photo inside the text. A small picture there is a logo in a signature, not a paper.
+  const papers = attached.length
+    ? attached
+    : mail.attachments.filter(
+        (a) => (a.content as ArrayBuffer).byteLength >= MIN_INSIDE_TEXT
+      )
   return {
     messageId: mail.messageId,
-    // Pictures shown inside the text, such as a logo in a signature, are not papers
-    papers: mail.attachments
-      .filter((a) => !a.related)
-      .map((a) => ({
-        name: a.filename ?? "paper",
-        document: null,
-        file: new Blob([a.content as ArrayBuffer]),
-      })),
+    papers: papers.map((a) => ({
+      name: a.filename ?? "paper",
+      document: null,
+      file: new Blob([a.content as ArrayBuffer]),
+    })),
   }
 }

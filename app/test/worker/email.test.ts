@@ -48,6 +48,10 @@ interface Options {
   auth?: string[]
   id?: string
   file?: { name: string; mime: string; bytes: Uint8Array }
+  /** Pictures inside the text, the way phones and signatures add them. */
+  inside?: Uint8Array[]
+  /** No ordinary attachment. */
+  bare?: boolean
 }
 async function receive(o: Options = {}) {
   const {
@@ -72,15 +76,40 @@ async function receive(o: Options = {}) {
       ...head.map(([k, v]) => `${k}: ${v}`),
       "",
       "--b1",
-      "Content-Type: text/plain; charset=utf-8",
-      "",
-      "Please check this.",
-      "--b1",
-      `Content-Type: ${file.mime}; name="${file.name}"`,
-      `Content-Disposition: attachment; filename="${file.name}"`,
-      "Content-Transfer-Encoding: base64",
-      "",
-      base64(file.bytes),
+      ...(o.inside
+        ? [
+            'Content-Type: multipart/related; boundary="b2"',
+            "",
+            "--b2",
+            "Content-Type: text/html; charset=utf-8",
+            "",
+            o.inside.map((_, i) => `<img src="cid:p${i}">`).join(""),
+            ...o.inside.flatMap((bytes, i) => [
+              "--b2",
+              `Content-Type: image/png; name="image${i}.png"`,
+              `Content-ID: <p${i}>`,
+              `Content-Disposition: inline; filename="image${i}.png"`,
+              "Content-Transfer-Encoding: base64",
+              "",
+              base64(bytes),
+            ]),
+            "--b2--",
+          ]
+        : [
+            "Content-Type: text/plain; charset=utf-8",
+            "",
+            "Please check this.",
+          ]),
+      ...(o.bare
+        ? []
+        : [
+            "--b1",
+            `Content-Type: ${file.mime}; name="${file.name}"`,
+            `Content-Disposition: attachment; filename="${file.name}"`,
+            "Content-Transfer-Encoding: base64",
+            "",
+            base64(file.bytes),
+          ]),
       "--b1--",
       "",
     ].join("\r\n")
@@ -243,6 +272,26 @@ describe("incoming email", () => {
     expect(await runs()).toHaveLength(1)
     await receive({ id: "<other@company.test>" })
     expect(await runs()).toHaveLength(2)
+  })
+  const photo = () => {
+    const bytes = new Uint8Array(20_000)
+    bytes.set(png(7))
+    return bytes
+  }
+  const papersOfRun = async () => (await getRun((await runs())[0].id)).files
+  it("takes a photo that the phone put inside the text, but not a small logo", async () => {
+    await receive({ inside: [png(8), photo()], bare: true })
+    expect(await runs()).toHaveLength(1)
+    expect((await papersOfRun()).map((f) => f.name)).toEqual(["image1.png"])
+  })
+  it("ignores pictures in the text when a paper is attached", async () => {
+    await receive({ inside: [photo()] })
+    expect((await papersOfRun()).map((f) => f.name)).toEqual(["form.png"])
+  })
+  it("says so when there is no paper at all", async () => {
+    await receive({ inside: [png(8)], bare: true })
+    expect(await runs()).toEqual([])
+    expect(outbox.filter((m) => recipients(m).includes(OWNER))).toHaveLength(1)
   })
   it("starts nothing for an attachment of the wrong type", async () => {
     await receive({

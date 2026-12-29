@@ -415,3 +415,7 @@ Each workflow gets its own address at `papers.omnaidu.com`. Cloudflare's "every 
 **Fix.** The app now reads the first result header from the raw message, as Cloudflare advises, and requires exactly one DMARC result in it. A test with the format of a real Gmail message fails on the old code and passes on the new one. The forgery tests still pass, with one more added. Refusals are now written to the log with a reason and without any address.
 
 **Lesson.** Simulated input proves only what we already imagined.
+
+## 29 December 2026 — The second real email: accepted sender, refused paper
+
+The sender check now worked, but the app found no paper in the message. It ignores pictures inside the text, because those are usually logos. Phones often put a photo there. That is the likely cause; we could not see the message itself. If nothing is attached, the app now takes pictures inside the text from 10 kB up. A paper that is attached still wins. Refusals of papers are logged with their reason too. The reply that should have told the sender did not appear in Cloudflare's sending records within a minute, so that is being looked into.

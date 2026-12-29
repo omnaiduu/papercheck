@@ -41,8 +41,9 @@ export async function email(
     workflowId: workflow.id,
     sender,
   })
-  if ("refused" in taken)
-    await answer(`Your papers were not checked. ${taken.refused.message}`)
+  if (!("refused" in taken)) return
+  refuse(`the papers were not accepted (${taken.refused.code})`)
+  await answer(`Your papers were not checked. ${taken.refused.message}`)
 }
 
 /** check+<token>@domain: one routing rule for check@domain then serves every workflow. */
