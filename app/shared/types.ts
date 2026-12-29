@@ -1,99 +1,29 @@
-/** The one source of truth for every shape shared by the engine, the Worker and the website. */
+/** The one source of truth for every shape shared by the engine, the Worker and the website. Those that are also checked are written in shape.ts. */
+import type { z } from "zod"
+import type * as shape from "./shape"
 
 // ---------------------------------------------------------------- workflow
-export type FieldType = "text" | "number" | "money" | "date" | "boolean"
-export interface DocumentKind {
-  /** Short key used as the prefix of field names, such as "form" or "bill". Lowercase letters, digits, underscore. */
-  key: string
-  label: string
-  /** How to recognise this paper. Used when nobody said which file is which. */
-  description: string
-}
-export interface ScalarField {
-  /** "<document key>.<name>", such as "form.start_date". */
-  name: string
-  type: FieldType
-  description: string
-}
-export interface TableField {
-  name: string
-  type: "table"
-  description: string
-  columns: { name: string; type: FieldType; description: string }[]
-  /** The column that names the item. Needed when rows are matched with another paper. */
-  itemColumn?: string
-}
+export type FieldType = z.infer<typeof shape.FieldType>
+export type DocumentKind = z.infer<typeof shape.DocumentKind>
+export type ScalarField = z.infer<typeof shape.ScalarField>
+export type TableField = z.infer<typeof shape.TableField>
 export type Field = ScalarField | TableField
 
 /** Values. The answer of one operation is the input of the next. */
-export type ValueExpr =
-  | { const: string | number | boolean | string[] }
-  | { field: string }
-  | { col: string } // the current row, inside every / some / count.where / sum.where
-  | { today: true }
-  | { days: [ValueExpr, ValueExpr] } // whole days from the first date to the second
-  | { add: ValueExpr[] }
-  | { sub: [ValueExpr, ValueExpr] }
-  | { mul: ValueExpr[] }
-  | { div: [ValueExpr, ValueExpr] }
-  | { min: ValueExpr[] }
-  | { max: ValueExpr[] }
-  | { sum: { table: string; col: string; where?: Expr } }
-  | { count: { table: string; where?: Expr } }
-  /** Column of the row(s) in another table that name the same item as the current row. Several rows: numbers are added. */
-  | { matched: { table: string; col: string } }
+export type ValueExpr = z.infer<typeof shape.ValueExpr>
 
-export type Tolerance = { abs?: number; pct?: number }
+export type Tolerance = z.infer<typeof shape.Tolerance>
 export type CompareOp = "eq" | "ne" | "lt" | "le" | "gt" | "ge"
 
 /** Conditions. True means the papers pass. */
-export type Expr =
-  | { and: Expr[] }
-  | { or: Expr[] }
-  | { not: Expr }
-  | { if: [Expr, Expr] } // if the first holds, the second must hold
-  | { eq: [ValueExpr, ValueExpr]; allow?: Tolerance }
-  | { ne: [ValueExpr, ValueExpr]; allow?: Tolerance }
-  | { lt: [ValueExpr, ValueExpr]; allow?: Tolerance }
-  | { le: [ValueExpr, ValueExpr]; allow?: Tolerance }
-  | { gt: [ValueExpr, ValueExpr]; allow?: Tolerance }
-  | { ge: [ValueExpr, ValueExpr]; allow?: Tolerance }
-  | { in: [ValueExpr, ValueExpr] }
-  | { contains: [ValueExpr, ValueExpr] }
-  | { present: { field: string } | { col: string } }
-  | { missing: { field: string } | { col: string } }
-  | { is_true: { field: string } | { col: string } }
-  | { every: { table: string; check: Expr } }
-  | { some: { table: string; check: Expr } }
-  | { has_match: { table: string } } // the current row names an item that is also in this table
-  /** A narrow yes/no question for the model, for what no fixed operation can decide. Labelled as an AI opinion. */
-  | { ask: { id: string; documents: string[]; question: string } }
+export type Expr = z.infer<typeof shape.Expr>
 
-export type Verdict = "pass" | "problem" | "not_sure"
+export type Verdict = z.infer<typeof shape.Verdict>
 
-export type ActionType = "email" | "webhook" | "workflow"
-export interface Action {
-  id: string
-  when: Verdict[]
-  type: ActionType
-  /** Email address, https URL, or the id of another workflow that gets the same papers. */
-  target: string
-  /** Workflow only: what that workflow was called when this was saved. Set by the server. */
-  name?: string
-  /** Email only. May use {{workflow}}, {{verdict}}, {{reason}}, {{link}}. */
-  subject?: string
-  body?: string
-}
+export type ActionType = z.infer<typeof shape.ActionType>
+export type Action = z.infer<typeof shape.Action>
 
-export interface WorkflowDefinition {
-  name: string
-  /** The rule in the person's own words, after the questions were answered. */
-  sentence: string
-  documents: DocumentKind[]
-  fields: Field[]
-  formula: Expr
-  actions: Action[]
-}
+export type WorkflowDefinition = z.infer<typeof shape.WorkflowDefinition>
 export type WorkflowStatus = "draft" | "live" | "paused"
 /** Who made it, and what this person may do with it. */
 export interface Made {
@@ -130,42 +60,13 @@ export interface WorkflowSummary extends Made {
 }
 
 // ---------------------------------------------------------------- readings
-export type CellStatus = "found" | "missing" | "unreadable" | "ambiguous"
-export interface Cell {
-  status: CellStatus
-  /** Parsed value: number for number/money, YYYY-MM-DD for date. Null unless status is "found". */
-  value: string | number | boolean | null
-  /** The text exactly as printed, or null. */
-  source: string | null
-  page?: number
-  /** Set when a person typed the value. The first reading stays in `original`. */
-  correctedBy?: "person"
-  original?: { status: CellStatus; value: string | number | boolean | null; source: string | null }
-}
-export interface TableReading {
-  rows: Record<string, Cell>[]
-  /** False when a page may be cut off, covered or repeated. An incomplete table can never prove that something is absent. */
-  complete: boolean
-  note?: string
-}
-export interface Readings {
-  /** Keys are field names. A document that was not sent has every field missing and is listed in missingDocuments. */
-  cells: Record<string, Cell>
-  tables: Record<string, TableReading>
-  missingDocuments: string[]
-}
+export type CellStatus = z.infer<typeof shape.CellStatus>
+export type Cell = z.infer<typeof shape.Cell>
+export type TableReading = z.infer<typeof shape.TableReading>
+export type Readings = z.infer<typeof shape.Readings>
 /** Rows of one table joined to rows of another. Row numbers start at 0. */
-export interface MatchSet {
-  from: string
-  to: string
-  pairs: { from: number; to: number[]; sure: boolean }[]
-}
-export interface AskAnswer {
-  id: string
-  answer: "yes" | "no" | "not_sure"
-  reason: string
-  evidence: string
-}
+export type MatchSet = z.infer<typeof shape.MatchSet>
+export type AskAnswer = z.infer<typeof shape.AskAnswer>
 export interface EvaluationInput {
   readings: Readings
   matches: MatchSet[]
@@ -173,19 +74,8 @@ export interface EvaluationInput {
   /** YYYY-MM-DD */
   today: string
 }
-export interface Finding {
-  verdict: Verdict
-  /** One plain sentence, such as "Cement bag: billed 100, delivered 90." */
-  text: string
-  /** Field names or "table[row].col" that led to it. */
-  refs: string[]
-  opinion?: boolean
-}
-export interface Evaluation {
-  verdict: Verdict
-  reason: string
-  findings: Finding[]
-}
+export type Finding = z.infer<typeof shape.Finding>
+export type Evaluation = z.infer<typeof shape.Evaluation>
 
 // ---------------------------------------------------------------- runs
 export type RunMode = "test" | "live"
@@ -219,11 +109,7 @@ export interface Delivery {
   reply: string | null
   updatedAt: string
 }
-export interface Review {
-  verdict: Verdict
-  note: string
-  at: string
-}
+export type Review = z.infer<typeof shape.Review>
 /** `madeBy` says who sent the papers. */
 export interface RunSummary extends Made {
   id: string
@@ -262,13 +148,8 @@ export interface RunDetail extends RunSummary {
   error: string | null
   explanation: Explanation | null
 }
-/** Code finds the kind of failure. The model only puts it into words. */
-export type FailureKind = "none" | "reading" | "matching" | "rule" | "judgement" | "unreadable" | "missing_document" | "system"
-export interface Explanation {
-  kind: FailureKind
-  summary: string
-  suggestion: string
-}
+export type FailureKind = z.infer<typeof shape.FailureKind>
+export type Explanation = z.infer<typeof shape.Explanation>
 export interface TestCase {
   id: string
   name: string

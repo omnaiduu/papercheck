@@ -1,5 +1,7 @@
 /** Turns a person's sentence into a workflow, or asks one question. Code checks every draft and writes the explanation. */
+import { z } from "zod"
 import { examples, explain } from "../shared/explain"
+import * as shape from "../shared/shape"
 import type {
   ChatMessage,
   ChatReply,
@@ -8,7 +10,6 @@ import type {
 import { validateDefinition } from "../shared/validate"
 import { addressPattern, wholePhrase } from "./db"
 import {
-  listOf,
   object,
   oneOf,
   parseJson,
@@ -34,45 +35,28 @@ type Talk = {
 }
 type Checked = { reply: ChatReply } | { errors: string[] }
 
-const FIELD_TYPE = oneOf("text", "number", "money", "date", "boolean")
-const some = (required: string[], properties: Record<string, JsonSchema>) => ({
-  ...object(properties),
-  required,
+/** The workflow as the model writes it: one shape for both kinds of field, and no names, because the server sets those. */
+const Draft = shape.WorkflowDefinition.extend({
+  fields: z.array(
+    shape.ScalarField.extend({
+      type: z.enum([...shape.FieldType.options, "table"]),
+      itemColumn: shape.TableField.shape.itemColumn,
+      columns: shape.TableField.shape.columns.optional(),
+    })
+  ),
+  // Operations sit inside each other to any depth. validateDefinition checks them.
+  formula: z.unknown().meta({ type: "object", additionalProperties: true }),
+  actions: z.array(shape.Action.omit({ name: true })),
 })
+/** Lengths are left to validateDefinition too, which says in words what is missing. */
+const draft = z.toJSONSchema(Draft, {
+  override: ({ jsonSchema }) => void delete jsonSchema.minItems,
+})
+delete draft.$schema
 const SCHEMA = object({
   kind: oneOf("question", "draft", "cannot"),
   message: TEXT,
-  draft: {
-    ...object({
-      name: TEXT,
-      sentence: TEXT,
-      documents: listOf(object({ key: TEXT, label: TEXT, description: TEXT })),
-      fields: listOf(
-        some(["name", "type", "description"], {
-          name: TEXT,
-          type: oneOf("text", "number", "money", "date", "boolean", "table"),
-          description: TEXT,
-          itemColumn: TEXT,
-          columns: listOf(
-            object({ name: TEXT, type: FIELD_TYPE, description: TEXT })
-          ),
-        })
-      ),
-      // Operations sit inside each other to any depth. validateDefinition checks them.
-      formula: { type: "object", additionalProperties: true },
-      actions: listOf(
-        some(["id", "when", "type", "target"], {
-          id: TEXT,
-          when: listOf(oneOf("pass", "problem", "not_sure")),
-          type: oneOf("email", "webhook", "workflow"),
-          target: TEXT,
-          subject: TEXT,
-          body: TEXT,
-        })
-      ),
-    }),
-    type: ["object", "null"],
-  },
+  draft: { ...(draft as JsonSchema), type: ["object", "null"] },
 })
 
 const say = (message: string): ChatReply => ({
