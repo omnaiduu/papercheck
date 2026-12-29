@@ -7,7 +7,7 @@ The design is the owner's: a person's sentence becomes a **formula** of small op
 
 | File | Exports |
 |---|---|
-| `shared/values.ts` | `parseCell(type, status, source, style?) => Cell`, `numberStyle(sources: string[]) => "dot"\|"comma"\|null`, `formatValue(v, type)` |
+| `shared/values.ts` | `parseCell(type, status, source, style?) => Cell`, `numberStyle(sources: string[]) => "dot"\|"comma"\|"mixed"\|null`, `unitOf(source) => Unit \| null`, `sharedUnit(a, b) => Unit \| null`, `formatValue(v, type)` |
 | `shared/engine.ts` | `evaluate(def, input: EvaluationInput) => Evaluation`, `applyCorrections(readings, corrections: Record<string, string>, def) => Readings` |
 | `shared/validate.ts` | `validateDefinition(unknown) => { ok: true, definition } \| { ok: false, errors: string[] }` |
 | `shared/derive.ts` | `fieldsUsed(def) => Field[]` (only the fields, columns and item columns the formula needs), `matchesNeeded(def) => {from,to}[]`, `asksNeeded(def)` |
@@ -34,6 +34,7 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 - `present`: found is true, missing is false, unreadable or ambiguous is unknown. `missing` is the opposite. `is_true` needs a found boolean.
 - `present` and `missing` are not for boolean fields: "not signed" is a value that was found. The validator refuses them. In a rule saved earlier, a found "no" is unknown, never there.
 - A document that was not sent: `present` on its fields is false and `missing` is true; every other use of its fields or tables is unknown. Findings name the paper. A part of the rule that does not depend on it still decides: "over 3 days needs a certificate" passes for 2 days without one.
+- Units are read from the printed text beside a number (`unitOf`). Numbers with different ones are never compared, added or put in one `min` or `max`: the answer is unknown. That holds for currencies (100 USD and ₹100), sizes (1 kg and 1000 g: nothing is converted) and words (10 bags and 10 boxes). "$" fits any dollar, "Rs" any rupee, and "nos", "pcs" and "units" are the same. A number without a visible unit fits all, and so does a number in the rule. A product or quotient keeps only the currency of its one amount of money.
 - `days`: whole days. Division by zero is unknown.
 - Tables: with no rows, or `complete: false`, `sum`, `count` and an `every` with no false row are unknown. `every` is false as soon as one row is false. `some` is true as soon as one row is true.
 - A row that may be a repeat of the one before it (no readable column differs) makes the table incomplete. Capitals, full stops and commas at the end of a word are no difference.
@@ -48,6 +49,8 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 ## Parsing printed text
 
 - Numbers: strip currency signs, letters around the number, spaces, and grouping (including Indian 1,00,000). "(50)" is -50. "18%" is 18.
+- A scale is never dropped: "5 lakh", "1.5M", "2b" and "5 doz" are `ambiguous`. "15MM" and "2 m" are sizes.
+- A number unlike the rest of its paper is `ambiguous`: "12,50" where others say "1,250.00". `numberStyle` answers "mixed" when a paper has clear numbers of both kinds; then only numbers with two separators ("1,250.00", "1,234,567") or none count. "1,2345" needs another number that shows a decimal comma.
 - "26.250" or "1,250" can be read two ways. Use the `style` found from other numbers on the same document; with no evidence, a single group of three digits after "," is grouping, after "." is `ambiguous`.
 - Dates: 2026-12-29, 29/12/2026, 29-12-2026, 29.12.2026, 29 Dec 2026, December 29, 2026. "03/04/2026" is `ambiguous`; "15/04/2026" is not. Impossible dates are `ambiguous`.
 - Booleans: yes/no, true/false, signed/unsigned, checked/unchecked, present/absent.

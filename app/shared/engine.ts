@@ -11,6 +11,7 @@ import {
   documentOf,
   isThere,
   kindOfType,
+  list,
   paperName,
   placeOf,
   sentence,
@@ -28,7 +29,10 @@ import {
   parseCell,
   round,
   sameText,
+  sharedUnit,
   toExact,
+  unitOf,
+  type Unit,
 } from "./values"
 import type {
   Cell,
@@ -155,7 +159,8 @@ function tableDoubt(ctx: Context, table: string): Fact | null {
   const { rows, complete } = reading
   if (rows.length === 0)
     return doubt(`could not read any row in ${name}`, [table])
-  if (!complete) return doubt(`some rows in ${name} may be missing or read twice`, [table])
+  if (!complete)
+    return doubt(`some rows in ${name} may be missing or read twice`, [table])
   if (rows.some((r, i) => i > 0 && sameRow(rows[i - 1]!, r)))
     return doubt(
       `the same row appears twice in a row in ${name}, so it may have been read twice`,
@@ -188,7 +193,8 @@ function cellDoubt(ctx: Context, place: Place): Fact {
 
 // ---------------------------------------------------------------- values
 type Value =
-  | { kind: "number"; n: bigint; money: boolean }
+  /** `unit`: what is printed beside it. None can be seen beside most numbers, and a number in the rule has none. */
+  | { kind: "number"; n: bigint; money: boolean; unit?: Unit | null }
   | { kind: "date"; day: number }
   | { kind: "text"; text: string }
   | { kind: "boolean"; yes: boolean }
@@ -249,8 +255,25 @@ function fromCell(ctx: Context, place: Place): Got {
     cell?.status === "found" && name && wasSent(ctx, name)
       ? typed(cell.value, type)
       : null
-  return value ? known(value, [ref], item) : unknown(cellDoubt(ctx, place))
+  if (!value) return unknown(cellDoubt(ctx, place))
+  if (value.kind === "number") value.unit = unitOf(cell?.source ?? "")
+  return known(value, [ref], item)
 }
+
+type Units = (Unit | null | undefined)[]
+/** The unit that all of these share, or the first two that differ. Numbers without one are left out. */
+function commonUnit(units: Units): { unit: Unit | null } | { differ: string } {
+  let unit: Unit | null = null
+  for (const next of units) {
+    if (!next) continue
+    const both: Unit | null = unit ? sharedUnit(unit, next) : next
+    if (!both) return { differ: `in ${unit!.shown} and in ${next.shown}` }
+    unit = both
+  }
+  return { unit }
+}
+const unitIn = ({ value }: Got) =>
+  value?.kind === "number" ? value.unit : null
 
 export function valueOf(v: ValueExpr, ctx: Context): Got {
   if ("field" in v || "col" in v) return fromCell(ctx, locate(ctx, v))
@@ -276,7 +299,8 @@ export function valueOf(v: ValueExpr, ctx: Context): Got {
   }
   if ("add" in v) return calculate(v.add, ctx, (a, b) => a + b)
   if ("sub" in v) return calculate(v.sub, ctx, (a, b) => a - b)
-  if ("mul" in v) return calculate(v.mul, ctx, (a, b) => (a * b) / ONE)
+  if ("mul" in v)
+    return calculate(v.mul, ctx, (a, b) => (a * b) / ONE, amountUnit)
   if ("min" in v) return calculate(v.min, ctx, (a, b) => (a < b ? a : b))
   if ("max" in v) return calculate(v.max, ctx, (a, b) => (a > b ? a : b))
   if ("div" in v) {
@@ -289,7 +313,12 @@ export function valueOf(v: ValueExpr, ctx: Context): Got {
           by.item
         )
       )
-    return calculate(v.div, ctx, (a, b) => (a * ONE) / b)
+    return calculate(
+      v.div,
+      ctx,
+      (a, b) => (a * ONE) / b,
+      ([a, ...by]) => (by.some((u) => u?.money) ? null : amountUnit([a]))
+    )
   }
   if ("sum" in v) return total(ctx, v.sum.table, v.sum.where, v.sum.col)
   if ("count" in v) return total(ctx, v.count.table, v.count.where)
@@ -300,8 +329,19 @@ export function valueOf(v: ValueExpr, ctx: Context): Got {
 const describe = (v: ValueExpr, ctx: Context) =>
   describeValue(ctx.def, v, ctx.row?.table ?? null)
 
-const combined = (parts: Got[], n: bigint, money: boolean): Got => ({
-  ...known({ kind: "number", n, money }, [
+/** A price times a number of bags is an amount of money. Of other units nobody knows what comes out. */
+function amountUnit(units: Units): Unit | null {
+  const money = units.filter((u) => u?.money)
+  return money.length === 1 ? money[0]! : null
+}
+
+const combined = (
+  parts: Got[],
+  n: bigint,
+  money: boolean,
+  unit?: Unit | null
+): Got => ({
+  ...known({ kind: "number", n, money, unit }, [
     ...new Set(parts.flatMap((p) => p.refs)),
   ]),
   item: parts.find((p) => p.item)?.item,
@@ -332,7 +372,9 @@ const doubtsOf = (
 function calculate(
   parts: ValueExpr[],
   ctx: Context,
-  step: (a: bigint, b: bigint) => bigint
+  step: (a: bigint, b: bigint) => bigint,
+  /** For multiplying and dividing. Otherwise all parts must have the same unit. */
+  unitAfter?: (units: Units) => Unit | null
 ): Got {
   const got = parts.map((p) => valueOf(p, ctx))
   const numbers = got.flatMap((g) =>
@@ -342,10 +384,21 @@ function calculate(
     return unknown(...doubtsOf(got, parts, "number", ctx))
   if (numbers.length === 0)
     return unknown(doubt("the rule has a calculation with nothing in it"))
+  const units = numbers.map((x) => x.unit)
+  const common = unitAfter ? { unit: unitAfter(units) } : commonUnit(units)
+  if ("differ" in common)
+    return unknown(
+      doubt(
+        `cannot calculate with ${list(parts.map((p) => describe(p, ctx)))}, because they are ${common.differ}`,
+        got.flatMap((g) => g.refs),
+        got.find((g) => g.item)?.item
+      )
+    )
   return combined(
     got,
     numbers.map((x) => x.n).reduce(step),
-    numbers.some((x) => x.money)
+    numbers.some((x) => x.money),
+    common.unit
   )
 }
 
@@ -376,7 +429,15 @@ function total(ctx: Context, table: string, where?: Expr, col?: string): Got {
   if (doubts.length) return unknown(...doubts)
   const money =
     col !== undefined && declared(ctx.def, { col }, table)?.type === "money"
-  const sum = combined(parts, n, money)
+  const common = commonUnit(parts.map(unitIn))
+  if ("differ" in common)
+    return unknown(
+      doubt(
+        `cannot add up ${describeValue(ctx.def, { col: col! }, table)}, because some rows are ${common.differ}`,
+        [table]
+      )
+    )
+  const sum = combined(parts, n, money, common.unit)
   return { ...sum, refs: [table, ...sum.refs], item: undefined }
 }
 
@@ -454,7 +515,16 @@ function matchedValue(
   const first = got[0]!.value!
   if (first.kind === "number") {
     const n = got.reduce((s, g) => s + (g.value as typeof first).n, 0n)
-    return known({ ...first, n }, refs, item)
+    const common = commonUnit(got.map(unitIn))
+    if ("differ" in common)
+      return unknown(
+        doubt(
+          `the matching rows ${placeOf(ctx.def, table, ctx.row?.table ?? null)} are ${common.differ}`,
+          refs,
+          item
+        )
+      )
+    return known({ ...first, n, unit: common.unit }, refs, item)
   }
   if (got.every((g) => compare("eq", first, g.value!) === true))
     return known(first, refs, item)
@@ -528,6 +598,15 @@ function evalComparison(
   const refs = [...new Set([...a.refs, ...b.refs])]
   if (!a.value || !b.value)
     return { truth: null, facts: [...a.doubts, ...b.doubts] }
+  const common = commonUnit([unitIn(a), unitIn(b)])
+  if ("differ" in common)
+    return single(
+      doubt(
+        `cannot compare ${describe(sides[0], ctx)} (${show(a.value)}) with ${describe(sides[1], ctx)} (${show(b.value)}), because they are ${common.differ}`,
+        refs,
+        item
+      )
+    )
   const truth = compare(op, a.value, b.value, allow)
   if (truth === null)
     return single(

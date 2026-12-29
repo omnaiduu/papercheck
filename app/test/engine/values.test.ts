@@ -1,5 +1,5 @@
 import { describe, expect, it, test } from "vitest"
-import { formatValue, numberStyle, parseCell } from "@shared/values"
+import { formatValue, numberStyle, parseCell, sharedUnit, unitOf } from "@shared/values"
 
 describe("numbers and money: one clear reading", () => {
   test.each<[string, number]>([
@@ -43,7 +43,7 @@ it("reads an area as a number, but not as money", () => {
 })
 
 describe("numbers: the style of the document settles two readings", () => {
-  test.each<[string, "dot" | "comma" | undefined, number | "ambiguous"]>([
+  test.each<[string, "dot" | "comma" | "mixed" | undefined, number | "ambiguous"]>([
     ["26.250", undefined, "ambiguous"],
     ["26.250", "dot", 26.25],
     ["26.250", "comma", 26250],
@@ -51,14 +51,52 @@ describe("numbers: the style of the document settles two readings", () => {
     ["1,250", "dot", 1250],
     ["1,250", "comma", 1.25],
     ["1250,50", "comma", 1250.5],
+    // Most likely 1,250 or 12,500 with a digit lost
+    ["12,50", "dot", "ambiguous"],
+    ["12.50", "comma", "ambiguous"],
+    ["12,50", undefined, 12.5],
+    ["12,50", "mixed", "ambiguous"],
+    ["12.50", "mixed", "ambiguous"],
+    ["1,250", "mixed", "ambiguous"],
+    ["1,250.00", "mixed", 1250],
+    ["1,234,567", "mixed", 1234567],
+    ["42", "mixed", 42],
+    ["$1,2345", undefined, "ambiguous"],
+    ["1,2345", "comma", 1.2345],
+    ["1.2345", undefined, 1.2345],
   ])("%j with style %s is %s", (source, style, want) => {
     const cell = parseCell("number", "found", source, style)
     expect(cell).toMatchObject(want === "ambiguous" ? { status: "ambiguous", value: null } : { status: "found", value: want })
   })
 })
 
+describe("a number with its scale is never read without it", () => {
+  test.each(["1.5M", "2 M", "2b", "2 B", "5 doz", "5 dz", "5 doz.", "5 mln", "$2M", "₹2L", "4k"])("%j", (source) => {
+    for (const type of ["number", "money"] as const)
+      expect(parseCell(type, "found", source), type).toMatchObject({ status: "ambiguous", value: null })
+  })
+  test.each([["2 m", 2], ["5 L", 5], ["40 mm", 40], ["15MM", 15]] as const)("%j is a size", (source, value) => {
+    expect(parseCell("number", "found", source).value).toBe(value)
+  })
+})
+
+describe("units", () => {
+  test.each<[string, string, boolean]>([
+    ["USD 100", "₹100", false], ["$100", "€100", false], ["100 kg", "100 g", false], ["100 kg", "₹100", false],
+    ["10 bags", "10 boxes", false], ["18%", "18 kg", false], ["US$ 5", "A$5", false], ["-18 °C", "0 °F", false],
+    ["Rs. 500", "₹500", true], ["INR 500", "500 rupees", true], ["$5", "USD 5", true], ["$5", "C$5", true],
+    ["5 Ltr", "5 litres", true], ["10 bags", "10 Bag", true], ["10 nos", "10 pcs.", true], ["3 days", "3 Day", true],
+    ["5 kg", "5 KGS", true], ["30 days from today", "30 days", true], ["5 working days", "5 days", false], ["15MM", "15 mm", true], ["18 %", "18%", true], ["-18°", "-18 °C", true],
+    // Only one unit is visible, or a word that is no unit
+    ["100", "₹100", true], ["100 kg", "100", true], ["Rs. 500 only", "₹500/-", true], ["Total 500", "Rs 500", true],
+  ])("%j and %j may be compared: %s", (a, b, may) => {
+    const [x, y] = [unitOf(a), unitOf(b)]
+    expect(!x || !y || sharedUnit(x, y) !== null).toBe(may)
+  })
+})
+
 describe("numberStyle", () => {
-  test.each<[string, string[], "dot" | "comma" | null]>([
+  test.each<[string, string[], "dot" | "comma" | "mixed" | null]>([
     ["decimal point after grouping", ["1,250.50"], "dot"],
     ["two decimals after a point", ["100", "26.25"], "dot"],
     ["decimal comma after grouping", ["1.250,50"], "comma"],
@@ -69,7 +107,10 @@ describe("numberStyle", () => {
     ["only a number that reads both ways", ["26.250"], null],
     ["a date is not evidence", ["29.12.2026"], null],
     ["words are ignored", ["Cement bag", "1,250.50"], "dot"],
-    ["evidence for both styles settles nothing", ["1,250.50", "1.250,50"], null],
+    ["both styles beyond doubt", ["1,250.50", "1.250,50"], "mixed"],
+    ["both styles, neither beyond doubt", ["26.25", "12,50"], "mixed"],
+    ["a number with both signs counts more than one that lost a digit", ["1,250.50", "12,50"], "dot"],
+    ["grouping that is broken is no evidence", ["1,2345"], null],
   ])("%s", (_name, sources, want) => {
     expect(numberStyle(sources)).toBe(want)
   })
