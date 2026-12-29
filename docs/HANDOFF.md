@@ -77,7 +77,7 @@ The app was built around these. Automated tests cover the code with saved answer
 1. Get the owner's yes to deploy. Claude suggests putting the receipts change online too.
 2. Apply migration 0006, then deploy.
 3. Set the owner's time zone on the Settings page. Then the live check as a visitor: save a rule, upload a paper, send one by email.
-4. Blog draft for the owner to read, with the receipts results in it. Nothing is published without their yes.
+4. Blog draft for the owner to read. All tests, failures and causes are in [`blog/TEST_STORY.md`](blog/TEST_STORY.md); how to write it is in [`blog/HOW_TO_WRITE_IT.md`](blog/HOW_TO_WRITE_IT.md). Nothing is published without the owner's yes.
 5. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
 
 Decided by the owner, not done: tracing without paper contents ([report](reviews/2026-12-29-type-safety.md)).
@@ -89,6 +89,7 @@ Waiting for the owner's answer: remembering the readings of sample papers, click
 | What | Where |
 |---|---|
 | Everything done, and why | [`ENGINEERING_LOG.md`](ENGINEERING_LOG.md) |
+| The story of all tests, for the blog | [`blog`](blog/TEST_STORY.md) |
 | Scores and raw answers | [`eval/results/big_test`](../eval/results/big_test/README.md) |
 | Prompts and scoring | [`eval/evalkit`](../eval/evalkit/README.md) |
 | Renting and deleting the machine | [`eval/runner`](../eval/runner/README.md) |

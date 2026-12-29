@@ -16,7 +16,7 @@ Plan and marks: `eval/field_doubt/PLAN.md`, pushed before the run (4f42d78). `re
 
 - **Covered row, 3 wrong passes** (V19, R93, R184). A cut-off top, a fold and a finger. The model wrote no doubt at all. All three are from the 20 pages where we added a row and covered it, so that the rows in sight still equal the total. On an honest receipt the sum would not match.
 - **Covered total, 3 wrong passes** (V42, V72, R98). The model took the same amount from the line "subtotal" or a similar one, although it was told not to. The number is right and printed, but it is not the total. The plan named this weakness before the run.
-- **Clear receipts, 16 not answered.** In 14 the model suspected hidden rows above the first item or below the last: blurred lines or our finger near the list. One receipt (two pages) had another reason.
+- **Clear receipts, 16 not answered.** In 14 the model suspected hidden rows: 8 times because of the dataset's own blur above the first item, 6 times because of a cover we had drawn elsewhere, twice even below the total. On the other 2 pages, both of receipt R190, an item name printed on two lines was read as two items, the second without a price. Each page is described in [`docs/blog/TEST_STORY.md`](../../../docs/blog/TEST_STORY.md).
 - With the old reader 3 requests timed out, with the new one 1. These count as "not sure".
 
 ## Limits

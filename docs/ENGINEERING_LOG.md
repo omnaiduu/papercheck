@@ -469,3 +469,11 @@ A researching agent tried tRPC, Drizzle and other tools on a copy of the app and
 **A wrong pass found by random tests.** A delivery row whose name cannot be read was left out of the comparison, although it may be the same item. No review had seen it. It is fixed now: such a row counts as "could be this item", and the answer is "not sure" only when it could change the answer. The full check passes with 1,369 tests. Known gap: when part of a table is hidden and held a second claim on a row, an "at least one row" rule can still be sure.
 
 **Tools for coding agents.** `npm run check` in `app/` runs the build, the type check, two linters and all tests. GitHub runs it on every push and pull request, with no secrets. The linters catch a forgotten `await` and a delete without `where`, and fast-check tries the rules on random cases. [`AGENTS.md`](../AGENTS.md) tells an agent how to work here, and `CLAUDE.md` points to it.
+
+## 29 December 2026 — The whole test story in one place
+
+The owner asked for every test, failure and conclusion to be written down for the blog: [`blog/TEST_STORY.md`](blog/TEST_STORY.md), with [notes for the writer](blog/HOW_TO_WRITE_IT.md). Going back to the raw answers corrected and added a few things:
+
+- We looked at all 16 clear receipts that got no answer. Nothing that mattered was hidden on any of them. Eight doubts came from the dataset's blur above the items and six from a cover drawn elsewhere, twice even below the total. The last two are one receipt whose item name is printed on two lines and was read as two items. It was not a missed price, as first thought.
+- The old reader's caution was partly luck. With the total covered it also took a number from another line, on 5 of 20 pages, and four of those were stopped only by the blurred shop name.
+- The page question went into the app 27 minutes after a test had shown that such a question caught nothing extra. We had not used our own result.
