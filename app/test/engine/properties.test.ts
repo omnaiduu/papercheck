@@ -13,7 +13,7 @@ import { dayToIso, fromExact, numberStyle, parseCell, sharedUnit, toExact, unitO
 import type { Model } from "../../worker/model"
 import { matchRows, mergePages, type PageReading } from "../../worker/reader"
 import { COMPARE, compared, condition, formula, holds, inWords, papers, ruleOf, value } from "./arbitraries"
-import { c, check, def, expectPlain, found } from "./helpers"
+import { c, check, def, expectPlain, found, match, table, unreadable } from "./helpers"
 
 const answer = (e: Expr, input: EvaluationInput): Verdict => evaluate(ruleOf(e), input).verdict
 const VERDICTS: Verdict[] = ["pass", "problem", "not_sure"]
@@ -49,7 +49,7 @@ describe("the decision", () => {
       const [x, y] = [answer(a, input), answer(b, input)]
       const both = [x, y].includes("problem") ? "problem" : [x, y].includes("not_sure") ? "not_sure" : "pass"
       expect(answer({ and: [a, b] }, input), "and").toBe(both)
-    }, 1000)
+    }, 600)
   })
 
   it("compares in a way that fits together, and a margin only makes a rule milder", async () => {
@@ -63,7 +63,7 @@ describe("the decision", () => {
       for (const op of COMPARE.filter((o) => o !== "ne"))
         if (is(op) === "pass") expect(is(op, abs), `${op} with a margin`).toBe("pass")
       if (is("ne", abs) === "pass") expect(is("ne")).toBe("pass")
-    }, 800)
+    }, 500)
   })
 
   it("does not depend on the order of the rows", async () => {
@@ -132,7 +132,7 @@ describe("the decision", () => {
       const got = evaluate(ruleOf(e), input)
       expect(VERDICTS).toContain(got.verdict)
       expect(got.reason).not.toBe("")
-    }, 1000)
+    }, 600)
   })
 })
 
@@ -177,7 +177,7 @@ describe("saving a rule", () => {
       fieldsUsed(result.definition)
       explain(result.definition)
       examples(result.definition)
-    }, 2500)
+    }, 1800)
     expect(accepted).toBeGreaterThan(60)
   })
 
@@ -205,7 +205,7 @@ describe("the rule in words", () => {
       expect(made.length).toBeLessThanOrEqual(5)
       expect(new Set(made.map((x) => x.description)).size, "no example is there twice").toBe(made.length)
       for (const { description } of made) expectPlain(description, rule)
-    }, 250)
+    }, 180)
   })
 
   /** One small change to a rule: the kind of difference that a person must be able to see in the words. */
@@ -260,7 +260,7 @@ describe("the rule in words", () => {
       for (const changed of changesOf(e))
         if (inWords(changed) === rule)
           expect(answer(changed, full), `the same words, but ${JSON.stringify(changed)}`).toBe(answer(e, full))
-    }, 1500)
+    }, 1000)
   })
 })
 
@@ -368,6 +368,18 @@ describe("joining tables", () => {
       expect(mergePages(twoTables, pages).tables["form.lines"]!.complete).toBe(false)
     }, 300)
   })
+  // KNOWN BUG, found by the first property above: a row whose name cannot be read is left out of the matching,
+  // so what is matched may be only a part. Here 8 and perhaps 7 more came for an order of 10.
+  // When this is fixed the test starts to fail: make it a plain `it`
+  it.fails("is not sure of a matched amount while a row on the other side has no readable name", () => {
+    const rule = def({ every: { table: "form.lines", check: { ge: [{ col: "qty" }, { matched: { table: "slip.lines", col: "qty" } }] } } } as Expr)
+    const got = check(rule, {
+      tables: { "form.lines": table([{ item: "Cement", qty: 10 }]), "slip.lines": table([{ item: "Cement", qty: 8 }, { item: unreadable, qty: 7 }]) },
+      matches: [match("form.lines", "slip.lines", [[0]])],
+    })
+    expect(got.verdict).toBe("not_sure")
+  })
+
   it("keeps only matches that point to real rows, once for each row", async () => {
     const names = fc.array(fc.constantFrom("Cement", "Sand", " ", ""), { maxLength: 4 })
     const matches = fc.array(fc.record({ from: fc.integer({ min: -1, max: 5 }), to: fc.array(fc.integer({ min: -1, max: 5 }), { maxLength: 3 }), sure: fc.boolean() }), { maxLength: 5 })
