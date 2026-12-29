@@ -38,12 +38,15 @@ class Edge:
         req.add_header("Authorization", "Bearer " + self.key)
         req.add_header("User-Agent", "eval-runner")
         req.add_header("Content-Type", "application/json")
+        req.add_header("Accept", "application/json")
+        server = ""
         try:
             try:
                 with self.opener.open(req, timeout=timeout or self.timeout) as r:
                     code, body = r.status, r.read()
             except urllib.error.HTTPError as e:
                 code, body = e.code, e.read(4000)
+                server = "server=%s request-id=%s " % (e.headers.get("server"), e.headers.get("x-request-id"))
         except (OSError, http.client.HTTPException) as e:
             text = str(getattr(e, "reason", e)) or type(e).__name__
             if "Tunnel connection failed: 403" in text or "Tunnel connection failed: 407" in text:
@@ -54,7 +57,7 @@ class Edge:
             ours = data.get("pc_gateway") == 1
         except (ValueError, AttributeError):
             data, ours = None, False
-        text = "HTTP %d %s" % (code, body[:200].decode(errors="replace").replace(self.key, "***"))
+        text = "HTTP %d %s%s" % (code, server, body[:200].decode(errors="replace").replace(self.key, "***"))
         if ours:
             if code == 200:
                 self.last_ok = time.time()

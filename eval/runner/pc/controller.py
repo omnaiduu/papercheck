@@ -861,7 +861,7 @@ def watch_direct(brev, cfg, state):
                     text = "%s: %s" % (kind, str(data)[:200])
                     if kind == direct.WRONG_KEY:
                         why = "the machine rejected this run's key"
-                    elif kind == direct.AUTH_WALL:
+                    elif kind in (direct.AUTH_WALL, direct.HTTP_FORBIDDEN):
                         wall_since = wall_since or now
                         if now - wall_since >= cfg["auth_wall_limit_s"]:
                             why = "%s: %s" % (kind, str(data)[:200])

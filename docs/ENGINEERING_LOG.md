@@ -297,3 +297,11 @@ The big test is in the section above. This table is the small first run: 20 prac
 **Checked.** Ten offline tests passed. All 45 rebuilt images match the saved hashes. The runner accepted all 90 requests in its free planning mode.
 
 **Not known.** No model has answered any of the 90 requests. The earlier connection failure is still being investigated.
+
+## 29 December 2026 — Second attempt started, with an earlier stop
+
+**What we checked.** Brev's public address range answers from this environment, through an access gateway. The repository's own gateway never sends a 403. The likeliest source of the earlier refusal is Brev's access layer, but that is not proven. SSH does not work from here, so the command-line tool's `exec` and `copy` are not available.
+
+**What changed.** The runner now stops on a steady 403 after a set limit instead of waiting out the full reachability limit. It also records which server refused the request. This was tried against a simulated 403. The full runner test suite has not been run with this change.
+
+**Running now.** One approved attempt of the 90 requests on an L40S from the provider that worked on 28 December, capped at $1.90. The H100 had no capacity. The GPU differs from the original test, so small differences in answers are possible. There is no result yet.
