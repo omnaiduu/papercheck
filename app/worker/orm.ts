@@ -26,6 +26,10 @@ export const isValue = (column: SQLiteColumn, value: string | null) =>
 export const listed = (values: string[]) =>
   sql`(SELECT value FROM json_each(${JSON.stringify(values)}))`
 
+/** `json_each` for a stored list: one row that is not JSON would otherwise fail the whole query. */
+export const eachIn = (column: SQLiteColumn | SQL) =>
+  sql`json_each(CASE WHEN json_valid(${column}) THEN ${column} ELSE '[]' END)`
+
 /** Any number of rows in one statement with one value, for the same reason. Every row has the same keys. */
 export function insertRows<T extends SQLiteTable>(
   env: Pick<Env, "DB">,

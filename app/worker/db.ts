@@ -35,7 +35,7 @@ import type {
 import type { Viewer } from "./auth"
 import { notFound } from "./errors"
 import { GUEST_HOURS } from "./limits"
-import { isValue, listed, orm } from "./orm"
+import { eachIn, isValue, listed, orm } from "./orm"
 import { r, runListed, runShown, t, testShown } from "./samples"
 import {
   deliveries,
@@ -449,7 +449,7 @@ export const fileShown = async (env: Env, viewer: Viewer, id: string) =>
     await orm(env).get(
       sql`SELECT 1 FROM ${run_files} JOIN ${runs} r ON ${r.id} = ${run_files.run_id}
             WHERE ${run_files.file_id} = ${id} AND ${runShown(viewer)}
-          UNION ALL SELECT 1 FROM ${test_cases} t, json_each(${t.files}) f
+          UNION ALL SELECT 1 FROM ${test_cases} t, ${eachIn(t.files)} f
             WHERE f.value ->> 'id' = ${id} AND ${testShown(viewer)} LIMIT 1`
     )
   )
