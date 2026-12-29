@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => ({
       /** "cloudflare" calls Workers AI. "fake" replays known answers for the sample papers, for local work and tests. */
       MODEL: bindings.text((mode === "development" ? "fake" : "cloudflare") as string),
       PAGES_PER_DAY: bindings.text("40" as string),
-      EMAIL_DOMAIN: bindings.text("" as string),
+      EMAIL_DOMAIN: bindings.text((mode === "production" ? "papers.omnaidu.com" : "") as string),
       OWNER_KEY: bindings.secret(),
     },
     exports: { RunRunner: exports.durableObject({ storage: "sqlite" }) },

@@ -403,3 +403,7 @@ Each workflow gets its own address at `papers.omnaidu.com`. Cloudflare's "every 
 **After it.** A blog draft for the owner to read. Nothing is published without his yes.
 
 **Email.** The owner chose `papers.omnaidu.com`. It stays off until he allows the Cloudflare tool in the session and says which addresses may send papers.
+
+## 29 December 2026 — Real email is switched on
+
+`papers.omnaidu.com` can now receive and send mail through Cloudflare. We added settings for that subdomain, one rule that hands `check@…` to the app, and turned on plus addresses for the zone. The mail rules of the main domain were listed before and after and did not change. The app is deployed with the new address, and only one sender is approved. No real email has gone through yet. The first test needs a person to send one.
