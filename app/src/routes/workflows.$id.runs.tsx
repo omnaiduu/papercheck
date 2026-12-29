@@ -1,4 +1,4 @@
-import { useInfiniteQuery, useSuspenseQuery } from "@tanstack/react-query"
+import { noop, useInfiniteQuery, useSuspenseQuery } from "@tanstack/react-query"
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { FileUpIcon, ListFilterIcon } from "lucide-react"
 import { z } from "zod"
@@ -29,9 +29,9 @@ export const Route = createFileRoute("/workflows/$id/runs")({
   }),
   loaderDeps: ({ search }) => search,
   loader: ({ context, params, deps }) =>
-    void context.queryClient.prefetchInfiniteQuery(
-      runsQuery(params.id, filters(deps))
-    ),
+    void context.queryClient
+      .infiniteQuery(runsQuery(params.id, filters(deps)))
+      .catch(noop),
   head: ({ matches }) => tabTitle("Runs", matches),
   component: Runs,
 })

@@ -12,6 +12,7 @@ import { canUse, hasSamples } from "@/lib/samples"
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
+    // oxlint-disable-next-line typescript/no-deprecated -- the new call would keep the data "static"
     await context.queryClient.ensureQueryData(workflowsQuery)
     return { crumbs: [{ label: "Workflows", to: "/" }] }
   },

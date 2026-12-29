@@ -8,6 +8,7 @@ import { waitingQuery } from "@/lib/queries"
 
 export const Route = createFileRoute("/review")({
   loader: async ({ context }) => {
+    // oxlint-disable-next-line typescript/no-deprecated -- the new call would keep the data "static"
     await context.queryClient.ensureQueryData(waitingQuery)
     return { crumbs: [{ label: "Needs review", to: "/review" }] }
   },

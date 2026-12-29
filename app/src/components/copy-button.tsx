@@ -15,11 +15,13 @@ export function CopyButton({
       type="button"
       variant="outline"
       size="sm"
-      onClick={async () => {
-        await navigator.clipboard.writeText(text)
-        setCopied(true)
-        setTimeout(() => setCopied(false), 1600)
-      }}
+      onClick={() =>
+        void (async () => {
+          await navigator.clipboard.writeText(text)
+          setCopied(true)
+          setTimeout(() => setCopied(false), 1600)
+        })()
+      }
     >
       {copied ? (
         <CheckIcon data-icon="inline-start" />

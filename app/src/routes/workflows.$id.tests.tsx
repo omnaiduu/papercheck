@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import {
+  noop,
   useQuery,
   useQueryClient,
   useSuspenseQuery,
@@ -54,8 +55,8 @@ import { AddTest } from "@/components/add-test"
 
 export const Route = createFileRoute("/workflows/$id/tests")({
   loader: ({ context: { queryClient }, params: { id } }) => {
-    void queryClient.prefetchQuery(testsQuery(id))
-    void queryClient.prefetchQuery(analyticsQuery(id, 30))
+    void queryClient.query(testsQuery(id)).catch(noop)
+    void queryClient.query(analyticsQuery(id, 30)).catch(noop)
   },
   head: ({ matches }) => tabTitle("Tests", matches),
   component: Tests,
