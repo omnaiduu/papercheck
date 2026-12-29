@@ -12,15 +12,16 @@ export async function email(
   message: ForwardableEmailMessage,
   env: Env
 ): Promise<void> {
+  // Nobody is told why, but the owner can find it in the logs. No address is written there.
+  const refuse = (why: string) => console.warn(`email refused: ${why}`)
   const workflow = await workflowAt(env, message.to)
-  if (!workflow) return
-  const sender = provenSender(message.headers)
-  if (
-    !sender ||
-    !(await approvedSenders(env)).includes(sender) ||
-    isAutomatic(message.headers)
-  )
-    return
+  if (!workflow) return refuse("no workflow has this address")
+  const [head, raw] = message.raw.tee()
+  const sender = provenSender(message.headers, await firstResult(head))
+  if (!sender) return refuse("the sender is not proven by DMARC")
+  if (!(await approvedSenders(env)).includes(sender))
+    return refuse("the sender is not approved")
+  if (isAutomatic(message.headers)) return refuse("it is an automatic message")
 
   const answer = (text: string) =>
     sendEmail(env, sender, `Papercheck: ${workflow.definition.name}`, text)
@@ -35,7 +36,7 @@ export async function email(
 
   // Taking a large email apart needs more CPU time than this handler has
   const id = nanoid()
-  const taken = await runnerOf(id).takeEmail(message.raw, {
+  const taken = await runnerOf(id).takeEmail(raw, {
     id,
     workflowId: workflow.id,
     sender,
@@ -54,32 +55,49 @@ async function workflowAt(env: Env, to: string) {
 }
 
 /** The address in the From line, in lower case, when DMARC has proven it. */
-function provenSender(headers: Headers): string | null {
+function provenSender(headers: Headers, result: string): string | null {
   const from = addressParser(headers.get("From") ?? "")
   const address = from.length === 1 ? from[0].address?.toLowerCase() : undefined
   const domain = address?.split("@")[1]
-  return address &&
-    domain &&
-    dmarcPassed(headers.get("Authentication-Results") ?? "", domain)
-    ? address
-    : null
+  return address && domain && dmarcPassed(result, domain) ? address : null
+}
+
+const MAX_HEAD = 64 * 1024
+/**
+ * The first Authentication-Results field of the raw message. Cloudflare puts its own on top; those below may be forged.
+ * `message.headers` joins them all, so it cannot tell where the first one ends.
+ */
+async function firstResult(raw: ReadableStream<Uint8Array>): Promise<string> {
+  const reader = raw.getReader()
+  const decoder = new TextDecoder("latin1")
+  let head = ""
+  while (!/\r?\n\r?\n/.test(head) && head.length < MAX_HEAD) {
+    const { done, value } = await reader.read()
+    if (done) break
+    head += decoder.decode(value, { stream: true })
+  }
+  // Not awaited: the other half of the message has not been read yet
+  void reader.cancel()
+  const fields = head
+    .split(/\r?\n\r?\n/)[0]
+    .replace(/\r?\n[ \t]+/g, " ")
+    .split(/\r?\n/)
+  const name = /^authentication-results\s*:/i
+  return fields.find((f) => name.test(f))?.replace(name, "").trim() ?? ""
 }
 
 /**
- * Cloudflare puts its own header on top; the ones below it may be forged by the sender. `Headers` joins them all with
- * commas, so everything after the first comma is ignored. The header repeats words chosen by the sender, such as the
- * envelope address, so quotes and a second DMARC result are refused. Anything odd means no.
+ * The field repeats words chosen by the sender, such as the envelope address. Cloudflare's own DMARC result is always
+ * in it, so a second one anywhere, also inside quotes, means that somebody tried to add theirs.
  */
-function dmarcPassed(results: string, domain: string): boolean {
-  const own = results.split(",")[0].toLowerCase()
-  if (own.includes('"') || own.match(/(?<!policy\.)dmarc\s*=/g)?.length !== 1)
-    return false
-  const [server, ...checks] = own.split(";").map((part) => part.trim())
-  const dmarc = checks.find((c) => c.startsWith("dmarc=")) ?? ""
+function dmarcPassed(result: string, domain: string): boolean {
+  const own = result.toLowerCase()
+  const found = own.match(/(?<!policy\.)dmarc\s*=/g)
+  const passed = /;\s*dmarc=pass\s+header\.from=([^\s;]+)/.exec(own)
   return (
-    server === "mx.cloudflare.net" &&
-    /^dmarc=pass(\s|$)/.test(dmarc) &&
-    dmarc.split(/\s+/).includes(`header.from=${domain}`)
+    /^mx\.cloudflare\.net\s*;/.test(own) &&
+    found?.length === 1 &&
+    passed?.[1] === domain
   )
 }
 

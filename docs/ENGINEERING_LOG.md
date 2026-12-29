@@ -407,3 +407,11 @@ Each workflow gets its own address at `papers.omnaidu.com`. Cloudflare's "every 
 ## 29 December 2026 — Real email is switched on
 
 `papers.omnaidu.com` can now receive and send mail through Cloudflare. We added settings for that subdomain, one rule that hands `check@…` to the app, and turned on plus addresses for the zone. The mail rules of the main domain were listed before and after and did not change. The app is deployed with the new address, and only one sender is approved. No real email has gone through yet. The first test needs a person to send one.
+
+## 29 December 2026 — The first real email was refused, and why
+
+**What happened.** The owner sent a sample paper from an approved Gmail address. Cloudflare delivered it to the app, and the app dropped it without a word. Our check that proves the sender refused any header with quotation marks, as protection against forged results. Real mail always has some: Cloudflare writes `smtp.remote-ip="…"`. We had tested only with headers we wrote ourselves.
+
+**Fix.** The app now reads the first result header from the raw message, as Cloudflare advises, and requires exactly one DMARC result in it. A test with the format of a real Gmail message fails on the old code and passes on the new one. The forgery tests still pass, with one more added. Refusals are now written to the log with a reason and without any address.
+
+**Lesson.** Simulated input proves only what we already imagined.

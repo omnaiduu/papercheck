@@ -86,7 +86,8 @@ async function receive(o: Options = {}) {
     ].join("\r\n")
   )
   const headers = new Headers()
-  for (const [k, v] of head) headers.append(k, v)
+  // Long lines are folded in the raw message only
+  for (const [k, v] of head) headers.append(k, v.replace(/\r\n\s+/g, " "))
   const replies: Mail[] = []
   const message = {
     from: envelope,
@@ -149,6 +150,22 @@ describe("incoming email", () => {
     })
     expect(await runs()).toHaveLength(1)
   })
+  it("accepts the header of a real Gmail message, folded and with quotes", async () => {
+    await receive({
+      auth: [
+        [
+          "mx.cloudflare.net; dkim=pass header.d=company.test header.s=20251104 header.b=LZOq2czn;",
+          "\tdmarc=pass header.from=company.test policy.dmarc=none;",
+          "\tspf=none (mx.cloudflare.net: no SPF records found for postmaster@mail-ed1.company.test) smtp.helo=mail-ed1.company.test;",
+          "\tspf=pass (mx.cloudflare.net: domain of anna@company.test designates 2a00:1450:4864:20::535 as permitted sender)",
+          "\tsmtp.mailfrom=anna@company.test;",
+          '\tarc=pass smtp.remote-ip="2a00:1450:4864:20::535"',
+        ].join("\r\n"),
+        "mx.google.com; dkim=pass header.i=@company.test, dmarc=pass header.from=company.test",
+      ],
+    })
+    expect(await runs()).toHaveLength(1)
+  })
   it("compares the sender without case", async () => {
     await receive({ from: OWNER.toUpperCase() })
     expect(await runs()).toHaveLength(1)
@@ -182,6 +199,14 @@ describe("incoming email", () => {
       },
     ],
     ["a second, forged result after the real one", { auth: [FAIL, PASS] }],
+    [
+      "a comma in the envelope address that hides the real result",
+      {
+        auth: [
+          `mx.cloudflare.net; spf=pass smtp.mailfrom="; dmarc=pass header.from=company.test, "@evil.test; dmarc=fail header.from=company.test`,
+        ],
+      },
+    ],
     [
       "a result written by someone else",
       { auth: [PASS.replace("mx.cloudflare.net", "mx.evil.test")] },
