@@ -31,8 +31,8 @@ const pageOf = (file: string, document: string): PageReading => {
   } as PageReading
 }
 
-export const cases = seed.workflows.flatMap((w) =>
-  w.tests.map((t) => ({ name: `${w.definition.name}: ${t.name}`, definition: w.definition as unknown as WorkflowDefinition, ...t }))
+const cases = seed.workflows.flatMap((w) =>
+  w.tests.map((t) => ({ ...t, name: `${w.definition.name}: ${t.name}`, definition: w.definition as unknown as WorkflowDefinition }))
 )
 test.each(cases.map((c) => [c.name, c] as const))("%s", (_name, { definition, files, expected }) => {
   expect(validateDefinition(definition)).toMatchObject({ ok: true })
