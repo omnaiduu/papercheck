@@ -317,3 +317,7 @@ The big test is in the section above. This table is the small first run: 20 prac
 **A new risk.** One delivery note with a single row of 67 was read as two rows. If code added them up, it would see 134 delivered and could miss a short delivery. The app should read the printed row number and item name, and answer "not sure" when a row looks repeated.
 
 **What this means for the app.** Ask for a status with every value, and read one page at a time. The separate question caught nothing extra here, so it is optional until harder pages show a need. Accept commas in code. Small sample, simulated damage: this does not prove the app is safe.
+
+## 29 December 2026 — Version 1 plan written down
+
+The plan is in the [handoff](HANDOFF.md) and waits for the owner's yes. Email in and out moved into version 1. For Cloudflare, one connector covers the account, the documentation and the API: [Cloudflare's own MCP server](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/). The older product-specific servers for Workers storage, builds and logs are marked deprecated. Nothing is connected or built yet.

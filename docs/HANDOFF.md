@@ -17,6 +17,14 @@ The rented machine is confirmed deleted. Any new paid run needs separate approva
 
 **Next decision.** The owner approves the version 1 plan, then the build starts with tests for the decision code.
 
+## Version 1 plan, waiting for the owner's yes
+
+- **In:** rule chat, website upload, email in and out, `POST /workflows/{id}/run`, results with the numbers read, fixing a number by hand, history.
+- **Right after:** a chart of passed and failed test papers, an AI summary of failures, then webhooks.
+- **Build order, tests first each time:** decision code, safe number reading, whole-paper checks, replay of saved answers, API, rule chat, website, email, live Qwen, final test on new papers.
+- **Proposed stack:** TypeScript on Cloudflare Workers.
+- **Check early:** Groq's published limit is 8,000 tokens a minute and a typical check with the current prompt used about 8,500. Free Workers allow little processing time, which may be too little to turn PDFs into images. Sending email to unverified addresses needs the paid plan.
+
 ## How the app will work
 
 1. A chat agent turns a plain-English rule into a formula (JSON). It asks questions when the rule is vague.
