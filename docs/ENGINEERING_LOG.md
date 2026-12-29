@@ -361,3 +361,11 @@ The plan is in the [handoff](HANDOFF.md) and waits for the owner's yes. Email in
 **Tests.** 560 for the engine and 256 for the server, all passing.
 
 **Still unproven.** Real Qwen inside the app, real email, and Cloudflare's free limits for processing and memory. A crash at the exact moment of sending can still send twice.
+
+## 29 December 2026 — The joined app, walked through twice, and real Qwen writing rules
+
+**Joined.** All 842 tests pass together. In a second walk through the real browser, both earlier bugs stayed fixed: three clicks in the same moment gave one run, and a visitor got "not found" for a private workflow. Correcting an unreadable number by hand kept the first reading. The API with a key answered in one request, and the same request key gave the same run.
+
+**Real Qwen, rule chat.** We sent six rules it had not seen to Qwen3.8-27B on Cloudflare, with our chat prompt (one of its examples left out). It wrote four sensible formulas, for a freezer log, a training certificate, an expense claim and a bill against a quote. It asked one question about "stayed too long", and it refused "the signature must be genuine". We judged the formulas by reading them. Six is a small number, so this is encouraging and not a score. In the earlier big test the same model got 23 of 30 rules right, so people must still approve the worked examples.
+
+**Not tested.** Reading papers with real Qwen inside the app, real email, and the limits of the free plan. These need a deployment, which waits for the owner to approve a sign-in.
