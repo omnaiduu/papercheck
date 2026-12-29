@@ -79,7 +79,7 @@ The app was built around these. Automated tests cover the code with saved answer
 1. Finish the live check as a visitor: save a rule, upload a paper, send one by email.
 2. Receipts: ask per table whether rows are hidden, instead of once for the whole page. Test it on **other** receipts, and check that hidden rows are still caught.
 3. Fix code review bugs 4, 5, 7, 8 and 14, then its cleanups ([report](reviews/2026-12-29-code.md)). 1, 2, 3, 6, 9 to 13 and 15 are fixed.
-4. Move to tRPC and Drizzle, and describe the workflow once in Zod (decided by the owner). Turn on tracing without paper contents (also decided). A list of more libraries that catch mistakes is being made for the owner to choose from.
+4. Move to tRPC and Drizzle, and describe the workflow once in Zod (decided by the owner). Turn on tracing without paper contents (also decided). Plan, traps and a list of more tools for the owner to choose from: [report](reviews/2026-12-29-type-safety.md).
 5. Make the screens and wording clearer ([report](reviews/2026-12-29-ui.md)). Two changes to its advice: visitors have no webhooks either, and the API text keeps "up to 90 seconds".
 6. Blog draft for the owner to read, with the receipts failure in it.
 7. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.

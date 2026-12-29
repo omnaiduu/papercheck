@@ -453,3 +453,7 @@ Orders reached all marks. Receipts missed two: too many "not sure", and 59% of v
 **Checks.** 1,082 tests pass, with type check and build. Migration 0005 is applied and the app is deployed. On the live site a visitor's sentence became the right rule with real Qwen. Not checked there: saving that rule, uploading to it, a visitor's email, and the timed deletion.
 
 **Decided by the owner for the next rework:** tRPC, Drizzle and one Zod description of a workflow, because agents write most of this code and wrong code should fail to compile. The research had advised against tRPC and Drizzle. The aim was theirs to set, and the counts support it: 79 handwritten database calls and about 80 type casts.
+
+## 29 December 2026 — How to make agents' mistakes fail early
+
+A researching agent tried tRPC, Drizzle and other tools on a copy of the app and made real mistakes to see what each tool says. [Report](reviews/2026-12-29-type-safety.md), with trial code beside it. tRPC and Drizzle work on this stack, with four traps: a helper that loses the visitor's cookie, forgotten `await`s that the usual rule misses, D1's limit of 100 values in a query, and a Drizzle command that forgets indexes. Of seven earlier bugs, fast-check would have found two and types none. Types stop wrong names and shapes, not wrong decisions. The extra tools wait for the owner's choice.
