@@ -1,0 +1,64 @@
+{
+ "orders": {
+  "name": "Order, delivery note and bill",
+  "sentence": "The order number and the supplier on the bill must be the same as on the order, and the delivery note must be for that order. Every billed item must be on the order and on the delivery note. Never bill more than was ordered or accepted, or at a higher price than ordered. The amount of each line must be quantity times price, the lines must add up to the subtotal, and subtotal, tax and freight must add up to the total. The freight may be at most 15 more than on the order.",
+  "documents": [
+   {"key": "order", "label": "Order", "description": "A purchase order sent to a supplier"},
+   {"key": "note", "label": "Delivery note", "description": "A warehouse receipt that lists the goods that arrived and were accepted, without prices"},
+   {"key": "bill", "label": "Bill", "description": "An invoice asking for payment"}
+  ],
+  "fields": [
+   {"name": "order.number", "type": "text", "description": "Order number (PO number)"},
+   {"name": "order.supplier", "type": "text", "description": "Name of the supplier (vendor)"},
+   {"name": "order.freight", "type": "money", "description": "Freight or shipping cost"},
+   {"name": "order.items", "type": "table", "description": "Items ordered", "itemColumn": "item", "columns": [
+    {"name": "item", "type": "text", "description": "Item description, without the item code"},
+    {"name": "qty", "type": "number", "description": "Quantity ordered"},
+    {"name": "price", "type": "money", "description": "Price per unit"}]},
+   {"name": "note.order_number", "type": "text", "description": "Number of the order this delivery belongs to (PO reference)"},
+   {"name": "note.items", "type": "table", "description": "Items delivered", "itemColumn": "item", "columns": [
+    {"name": "item", "type": "text", "description": "Item description, without the item code"},
+    {"name": "accepted", "type": "number", "description": "Quantity accepted"}]},
+   {"name": "bill.order_number", "type": "text", "description": "Number of the order that is billed (PO reference)"},
+   {"name": "bill.supplier", "type": "text", "description": "Name of the company that sends the bill"},
+   {"name": "bill.items", "type": "table", "description": "Items billed", "itemColumn": "item", "columns": [
+    {"name": "item", "type": "text", "description": "Item description, without the item code"},
+    {"name": "qty", "type": "number", "description": "Quantity billed"},
+    {"name": "price", "type": "money", "description": "Price per unit"},
+    {"name": "amount", "type": "money", "description": "Amount of the line"}]},
+   {"name": "bill.subtotal", "type": "money", "description": "Subtotal before tax and freight"},
+   {"name": "bill.tax", "type": "money", "description": "Tax amount"},
+   {"name": "bill.freight", "type": "money", "description": "Freight or shipping cost"},
+   {"name": "bill.total", "type": "money", "description": "Total amount due"}
+  ],
+  "formula": {"and": [
+   {"eq": [{"field": "bill.order_number"}, {"field": "order.number"}]},
+   {"eq": [{"field": "bill.supplier"}, {"field": "order.supplier"}]},
+   {"eq": [{"field": "note.order_number"}, {"field": "order.number"}]},
+   {"every": {"table": "bill.items", "check": {"and": [
+    {"has_match": {"table": "order.items"}},
+    {"has_match": {"table": "note.items"}},
+    {"le": [{"col": "qty"}, {"matched": {"table": "order.items", "col": "qty"}}]},
+    {"le": [{"col": "qty"}, {"matched": {"table": "note.items", "col": "accepted"}}]},
+    {"le": [{"col": "price"}, {"matched": {"table": "order.items", "col": "price"}}]},
+    {"eq": [{"col": "amount"}, {"mul": [{"col": "qty"}, {"col": "price"}]}]}]}}},
+   {"eq": [{"sum": {"table": "bill.items", "col": "amount"}}, {"field": "bill.subtotal"}]},
+   {"eq": [{"add": [{"field": "bill.subtotal"}, {"field": "bill.tax"}, {"field": "bill.freight"}]}, {"field": "bill.total"}]},
+   {"le": [{"field": "bill.freight"}, {"field": "order.freight"}], "allow": {"abs": 15}}
+  ]},
+  "actions": []
+ },
+ "receipts": {
+  "name": "Receipt adds up",
+  "sentence": "The amounts of the items must add up exactly to the total to pay. Anything else that was added or taken off, such as tax, service or a discount, is a problem.",
+  "documents": [{"key": "receipt", "label": "Receipt", "description": "A receipt from a shop or restaurant"}],
+  "fields": [
+   {"name": "receipt.items", "type": "table", "description": "Items bought", "itemColumn": "item", "columns": [
+    {"name": "item", "type": "text", "description": "Name of the item"},
+    {"name": "amount", "type": "money", "description": "Amount for this line, not the price of one piece"}]},
+   {"name": "receipt.total", "type": "money", "description": "Total to pay, not the subtotal, the cash given or the change"}
+  ],
+  "formula": {"eq": [{"sum": {"table": "receipt.items", "col": "amount"}}, {"field": "receipt.total"}]},
+  "actions": []
+ }
+}

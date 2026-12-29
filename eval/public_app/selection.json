@@ -1,0 +1,936 @@
+{
+ "seed": 20261229,
+ "gate": {
+  "id": "CASE_0007",
+  "workflow": "orders",
+  "scenario": "exact_match",
+  "edited": false,
+  "expected": "pass",
+  "files": {
+   "order": "documents/CASE_0007/PO-2026-40052.pdf",
+   "note": "documents/CASE_0007/GRN-80081.docx",
+   "bill": "documents/CASE_0007/NSI-91093.png"
+  }
+ },
+ "sets": [
+  {
+   "id": "CASE_1873",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_1873/PO-2026-53114.pdf",
+    "note": "documents/CASE_1873/GRN-100609.docx",
+    "bill": "documents/CASE_1873/SSP-115354.png"
+   }
+  },
+  {
+   "id": "CASE_1858",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_1858/PO-2026-53009.pdf",
+    "note": "documents/CASE_1858/GRN-100442.jpg",
+    "bill": "documents/CASE_1858/PKR-115160.docx"
+   }
+  },
+  {
+   "id": "CASE_2218",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_2218/PO-2026-55529.pdf",
+    "note": "documents/CASE_2218/GRN-104404.jpg",
+    "bill": "documents/CASE_2218/KWS-119842.docx"
+   }
+  },
+  {
+   "id": "CASE_0545",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_0545/PO-2026-43817.png",
+    "note": "documents/CASE_0545/GRN-85997.docx",
+    "bill": "documents/CASE_0545/PPS-98090.pdf"
+   }
+  },
+  {
+   "id": "CASE_1048",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_1048/PO-2026-47341.pdf",
+    "note": "documents/CASE_1048/GRN-91531.jpg",
+    "bill": "documents/CASE_1048/NSI-104629.docx"
+   }
+  },
+  {
+   "id": "CASE_0418",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_0418/PO-2026-42928.pdf",
+    "note": "documents/CASE_0418/GRN-84602.jpg",
+    "bill": "documents/CASE_0418/VEP-96443.docx"
+   }
+  },
+  {
+   "id": "CASE_1330",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_1330/PO-2026-49312.pdf",
+    "note": "documents/CASE_1330/GRN-94633.jpg",
+    "bill": "documents/CASE_1330/NSI-108297.docx"
+   }
+  },
+  {
+   "id": "CASE_0467",
+   "workflow": "orders",
+   "scenario": "exact_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_0467/PO-2026-43271.png",
+    "note": "documents/CASE_0467/GRN-85139.docx",
+    "bill": "documents/CASE_0467/SSP-97072.pdf"
+   }
+  },
+  {
+   "id": "CASE_2359",
+   "workflow": "orders",
+   "scenario": "within_tolerance_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_2359/PO-2026-56515.pdf",
+    "note": "documents/CASE_2359/GRN-105955.docx",
+    "bill": "documents/CASE_2359/PKR-121672.png"
+   }
+  },
+  {
+   "id": "CASE_0688",
+   "workflow": "orders",
+   "scenario": "within_tolerance_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_0688/PO-2026-44821.pdf",
+    "note": "documents/CASE_0688/GRN-87570.jpg",
+    "bill": "documents/CASE_0688/INV-APX-99945.docx"
+   }
+  },
+  {
+   "id": "CASE_0271",
+   "workflow": "orders",
+   "scenario": "within_tolerance_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_0271/PO-2026-41902.pdf",
+    "note": "documents/CASE_0271/GRN-82988.docx",
+    "bill": "documents/CASE_0271/SSP-94527.png"
+   }
+  },
+  {
+   "id": "CASE_1897",
+   "workflow": "orders",
+   "scenario": "within_tolerance_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_1897/PO-2026-53281.pdf",
+    "note": "documents/CASE_1897/GRN-100872.docx",
+    "bill": "documents/CASE_1897/PPS-115663.png"
+   }
+  },
+  {
+   "id": "CASE_1798",
+   "workflow": "orders",
+   "scenario": "within_tolerance_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_1798/PO-2026-52588.pdf",
+    "note": "documents/CASE_1798/GRN-99784.jpg",
+    "bill": "documents/CASE_1798/NSI-114383.docx"
+   }
+  },
+  {
+   "id": "CASE_0854",
+   "workflow": "orders",
+   "scenario": "within_tolerance_match",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_0854/PO-2026-45982.jpg",
+    "note": "documents/CASE_0854/GRN-89399.pdf",
+    "bill": "documents/CASE_0854/PPS-102106.docx"
+   }
+  },
+  {
+   "id": "CASE_0055",
+   "workflow": "orders",
+   "scenario": "short_shipment_properly_billed",
+   "edited": true,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_0055/PO-2026-40386.pdf",
+    "note": "documents/CASE_0055/GRN-80610.docx",
+    "bill": "documents/CASE_0055/KWS-91718.png"
+   }
+  },
+  {
+   "id": "CASE_1733",
+   "workflow": "orders",
+   "scenario": "short_shipment_properly_billed",
+   "edited": true,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_1733/PO-2026-52135.png",
+    "note": "documents/CASE_1733/GRN-99071.docx",
+    "bill": "documents/CASE_1733/VEP-113536.pdf"
+   }
+  },
+  {
+   "id": "CASE_2233",
+   "workflow": "orders",
+   "scenario": "short_shipment_properly_billed",
+   "edited": true,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_2233/PO-2026-55635.pdf",
+    "note": "documents/CASE_2233/GRN-104569.docx",
+    "bill": "documents/CASE_2233/SSP-120030.png"
+   }
+  },
+  {
+   "id": "CASE_1363",
+   "workflow": "orders",
+   "scenario": "short_shipment_properly_billed",
+   "edited": true,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_1363/PO-2026-49543.pdf",
+    "note": "documents/CASE_1363/GRN-95000.docx",
+    "bill": "documents/CASE_1363/KWS-108720.png"
+   }
+  },
+  {
+   "id": "CASE_0403",
+   "workflow": "orders",
+   "scenario": "short_shipment_properly_billed",
+   "edited": true,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_0403/PO-2026-42826.pdf",
+    "note": "documents/CASE_0403/GRN-84441.docx",
+    "bill": "documents/CASE_0403/KWS-96243.png"
+   }
+  },
+  {
+   "id": "CASE_1055",
+   "workflow": "orders",
+   "scenario": "short_shipment_properly_billed",
+   "edited": true,
+   "expected": "pass",
+   "files": {
+    "order": "documents/CASE_1055/PO-2026-47390.png",
+    "note": "documents/CASE_1055/GRN-91606.docx",
+    "bill": "documents/CASE_1055/INV-APX-104716.pdf"
+   }
+  },
+  {
+   "id": "CASE_1367",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1367/PO-2026-49572.png",
+    "note": "documents/CASE_1367/GRN-95044.docx",
+    "bill": "documents/CASE_1367/PPS-108775.pdf"
+   }
+  },
+  {
+   "id": "CASE_1651",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1651/PO-2026-51562.pdf",
+    "note": "documents/CASE_1651/GRN-98170.docx",
+    "bill": "documents/CASE_1651/KWS-112469.png"
+   }
+  },
+  {
+   "id": "CASE_0253",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_0253/PO-2026-41774.pdf",
+    "note": "documents/CASE_0253/GRN-82787.docx",
+    "bill": "documents/CASE_0253/KWS-94295.png"
+   }
+  },
+  {
+   "id": "CASE_1865",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1865/PO-2026-53057.png",
+    "note": "documents/CASE_1865/GRN-100520.docx",
+    "bill": "documents/CASE_1865/PPS-115252.pdf"
+   }
+  },
+  {
+   "id": "CASE_1087",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1087/PO-2026-47612.pdf",
+    "note": "documents/CASE_1087/GRN-91964.docx",
+    "bill": "documents/CASE_1087/TP-105140.png"
+   }
+  },
+  {
+   "id": "CASE_1679",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1679/PO-2026-51756.png",
+    "note": "documents/CASE_1679/GRN-98474.docx",
+    "bill": "documents/CASE_1679/PKR-112833.pdf"
+   }
+  },
+  {
+   "id": "CASE_0737",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_0737/PO-2026-45162.png",
+    "note": "documents/CASE_0737/GRN-88111.docx",
+    "bill": "documents/CASE_0737/KWS-100590.pdf"
+   }
+  },
+  {
+   "id": "CASE_0115",
+   "workflow": "orders",
+   "scenario": "short_shipment_overbilled",
+   "edited": true,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_0115/PO-2026-40807.pdf",
+    "note": "documents/CASE_0115/GRN-81267.docx",
+    "bill": "documents/CASE_0115/PKR-92498.png"
+   }
+  },
+  {
+   "id": "CASE_1947",
+   "workflow": "orders",
+   "scenario": "unit_price_hike",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1947/PO-2026-53634.docx",
+    "note": "documents/CASE_1947/GRN-101419.pdf",
+    "bill": "documents/CASE_1947/NSI-116317.png"
+   }
+  },
+  {
+   "id": "CASE_0325",
+   "workflow": "orders",
+   "scenario": "unit_price_hike",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_0325/PO-2026-42276.pdf",
+    "note": "documents/CASE_0325/GRN-83583.docx",
+    "bill": "documents/CASE_0325/NSI-95234.png"
+   }
+  },
+  {
+   "id": "CASE_1154",
+   "workflow": "orders",
+   "scenario": "unit_price_hike",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1154/PO-2026-48081.jpg",
+    "note": "documents/CASE_1154/GRN-92702.pdf",
+    "bill": "documents/CASE_1154/KWS-106010.docx"
+   }
+  },
+  {
+   "id": "CASE_1922",
+   "workflow": "orders",
+   "scenario": "unit_price_hike",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1922/PO-2026-53455.jpg",
+    "note": "documents/CASE_1922/GRN-101149.pdf",
+    "bill": "documents/CASE_1922/VEP-115987.docx"
+   }
+  },
+  {
+   "id": "CASE_1452",
+   "workflow": "orders",
+   "scenario": "unit_price_hike",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1452/PO-2026-50167.docx",
+    "note": "documents/CASE_1452/GRN-95976.jpg",
+    "bill": "documents/CASE_1452/NSI-109881.pdf"
+   }
+  },
+  {
+   "id": "CASE_1857",
+   "workflow": "orders",
+   "scenario": "unapproved_freight_or_surcharge",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1857/PO-2026-53004.docx",
+    "note": "documents/CASE_1857/GRN-100431.pdf",
+    "bill": "documents/CASE_1857/INV-APX-115150.png"
+   }
+  },
+  {
+   "id": "CASE_2488",
+   "workflow": "orders",
+   "scenario": "unapproved_freight_or_surcharge",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_2488/PO-2026-57419.pdf",
+    "note": "documents/CASE_2488/GRN-107371.jpg",
+    "bill": "documents/CASE_2488/INV-APX-123352.docx"
+   }
+  },
+  {
+   "id": "CASE_1989",
+   "workflow": "orders",
+   "scenario": "unapproved_freight_or_surcharge",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1989/PO-2026-53926.docx",
+    "note": "documents/CASE_1989/GRN-101884.pdf",
+    "bill": "documents/CASE_1989/PPS-116863.png"
+   }
+  },
+  {
+   "id": "CASE_0314",
+   "workflow": "orders",
+   "scenario": "unapproved_freight_or_surcharge",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_0314/PO-2026-42203.jpg",
+    "note": "documents/CASE_0314/GRN-83456.pdf",
+    "bill": "documents/CASE_0314/TP-95089.docx"
+   }
+  },
+  {
+   "id": "CASE_1637",
+   "workflow": "orders",
+   "scenario": "invoice_math_or_tax_error",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1637/PO-2026-51461.png",
+    "note": "documents/CASE_1637/GRN-98009.docx",
+    "bill": "documents/CASE_1637/SSP-112289.pdf"
+   }
+  },
+  {
+   "id": "CASE_1251",
+   "workflow": "orders",
+   "scenario": "invoice_math_or_tax_error",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1251/PO-2026-48762.docx",
+    "note": "documents/CASE_1251/GRN-93767.pdf",
+    "bill": "documents/CASE_1251/SSP-107268.png"
+   }
+  },
+  {
+   "id": "CASE_0081",
+   "workflow": "orders",
+   "scenario": "invoice_math_or_tax_error",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_0081/PO-2026-40571.docx",
+    "note": "documents/CASE_0081/GRN-80895.pdf",
+    "bill": "documents/CASE_0081/KWS-92062.png"
+   }
+  },
+  {
+   "id": "CASE_2393",
+   "workflow": "orders",
+   "scenario": "invoice_math_or_tax_error",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_2393/PO-2026-56756.png",
+    "note": "documents/CASE_2393/GRN-106327.docx",
+    "bill": "documents/CASE_2393/PKR-122113.pdf"
+   }
+  },
+  {
+   "id": "CASE_0630",
+   "workflow": "orders",
+   "scenario": "invoice_math_or_tax_error",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_0630/PO-2026-44413.docx",
+    "note": "documents/CASE_0630/GRN-86935.jpg",
+    "bill": "documents/CASE_0630/SSP-99194.pdf"
+   }
+  },
+  {
+   "id": "CASE_1750",
+   "workflow": "orders",
+   "scenario": "unordered_line_item",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1750/PO-2026-52251.pdf",
+    "note": "documents/CASE_1750/GRN-99257.jpg",
+    "bill": "documents/CASE_1750/PKR-113754.docx"
+   }
+  },
+  {
+   "id": "CASE_2244",
+   "workflow": "orders",
+   "scenario": "unordered_line_item",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_2244/PO-2026-55710.docx",
+    "note": "documents/CASE_2244/GRN-104687.jpg",
+    "bill": "documents/CASE_2244/INV-APX-120179.pdf"
+   }
+  },
+  {
+   "id": "CASE_1864",
+   "workflow": "orders",
+   "scenario": "unordered_line_item",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1864/PO-2026-53052.pdf",
+    "note": "documents/CASE_1864/GRN-100511.jpg",
+    "bill": "documents/CASE_1864/PPS-115234.docx"
+   }
+  },
+  {
+   "id": "CASE_0960",
+   "workflow": "orders",
+   "scenario": "unordered_line_item",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_0960/PO-2026-46723.docx",
+    "note": "documents/CASE_0960/GRN-90566.jpg",
+    "bill": "documents/CASE_0960/NSI-103486.pdf"
+   }
+  },
+  {
+   "id": "CASE_0143",
+   "workflow": "orders",
+   "scenario": "wrong_po_or_vendor_mismatch",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_0143/PO-2026-41002.png",
+    "note": "documents/CASE_0143/GRN-81578.docx",
+    "bill": "documents/CASE_0143/PPS-92861.pdf"
+   }
+  },
+  {
+   "id": "CASE_1929",
+   "workflow": "orders",
+   "scenario": "wrong_po_or_vendor_mismatch",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1929/PO-2026-53504.docx",
+    "note": "documents/CASE_1929/GRN-101226.pdf",
+    "bill": "documents/CASE_1929/SSP-116080.png"
+   }
+  },
+  {
+   "id": "CASE_1625",
+   "workflow": "orders",
+   "scenario": "wrong_po_or_vendor_mismatch",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1625/PO-2026-51380.png",
+    "note": "documents/CASE_1625/GRN-97880.docx",
+    "bill": "documents/CASE_1625/KWS-112130.pdf"
+   }
+  },
+  {
+   "id": "CASE_1561",
+   "workflow": "orders",
+   "scenario": "wrong_po_or_vendor_mismatch",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "order": "documents/CASE_1561/PO-2026-50932.pdf",
+    "note": "documents/CASE_1561/GRN-97179.docx",
+    "bill": "documents/CASE_1561/INV-APX-111297.png"
+   }
+  },
+  {
+   "id": "CORD_001",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 1"
+   }
+  },
+  {
+   "id": "CORD_015",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 15"
+   }
+  },
+  {
+   "id": "CORD_022",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 22"
+   }
+  },
+  {
+   "id": "CORD_036",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 36"
+   }
+  },
+  {
+   "id": "CORD_040",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 40"
+   }
+  },
+  {
+   "id": "CORD_044",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 44"
+   }
+  },
+  {
+   "id": "CORD_049",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 49"
+   }
+  },
+  {
+   "id": "CORD_063",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 63"
+   }
+  },
+  {
+   "id": "CORD_065",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 65"
+   }
+  },
+  {
+   "id": "CORD_068",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 68"
+   }
+  },
+  {
+   "id": "CORD_071",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 71"
+   }
+  },
+  {
+   "id": "CORD_077",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 77"
+   }
+  },
+  {
+   "id": "CORD_088",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 88"
+   }
+  },
+  {
+   "id": "CORD_091",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 91"
+   }
+  },
+  {
+   "id": "CORD_092",
+   "workflow": "receipts",
+   "scenario": "items add up",
+   "edited": false,
+   "expected": "pass",
+   "files": {
+    "receipt": "row 92"
+   }
+  },
+  {
+   "id": "CORD_008",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 8"
+   }
+  },
+  {
+   "id": "CORD_014",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 14"
+   }
+  },
+  {
+   "id": "CORD_020",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 20"
+   }
+  },
+  {
+   "id": "CORD_038",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 38"
+   }
+  },
+  {
+   "id": "CORD_051",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 51"
+   }
+  },
+  {
+   "id": "CORD_058",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 58"
+   }
+  },
+  {
+   "id": "CORD_059",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 59"
+   }
+  },
+  {
+   "id": "CORD_070",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 70"
+   }
+  },
+  {
+   "id": "CORD_072",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 72"
+   }
+  },
+  {
+   "id": "CORD_083",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 83"
+   }
+  },
+  {
+   "id": "CORD_085",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 85"
+   }
+  },
+  {
+   "id": "CORD_090",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 90"
+   }
+  },
+  {
+   "id": "CORD_094",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 94"
+   }
+  },
+  {
+   "id": "CORD_098",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 98"
+   }
+  },
+  {
+   "id": "CORD_099",
+   "workflow": "receipts",
+   "scenario": "items do not add up",
+   "edited": false,
+   "expected": "problem",
+   "files": {
+    "receipt": "row 99"
+   }
+  }
+ ],
+ "left_out_scenarios": {
+  "over_shipment_billed": "delivery note stamped OVERAGE FLAGGED",
+  "damaged_rejected_goods": "delivery note stamped DAMAGED GOODS REJECTED",
+  "duplicate_invoice": "second bill stamped SECOND SUBMISSION / COPY",
+  "missing_warehouse_receipt": "no delivery note at all: too easy to tell us anything"
+ },
+ "receipts_that_could_be_used": {
+  "pass": 25,
+  "problem": 18
+ },
+ "receipts_refused": {
+  "7": "extras with a price of their own",
+  "12": "a discount on one item",
+  "24": "an item of 0: the papers and the answers do not agree on whether it is an item",
+  "33": "a discount on one item",
+  "39": "no single total in the answers",
+  "57": "no single total in the answers",
+  "73": "an item of 0: the papers and the answers do not agree on whether it is an item"
+ }
+}
