@@ -42,7 +42,10 @@ interface Understood {
 const same = (a: Action, b: Action) =>
   a.type === b.type && a.target === b.target
 
-/** Actions edited by hand survive a new draft from the chat. Only actions the last draft did not have are added. */
+/**
+ * Actions edited by hand survive a new draft from the chat. Only actions the last draft did not have are added.
+ * They get new ids, because each draft starts again at "a1".
+ */
 export function mergeActions(
   edited: Action[],
   lastDraft: Action[],
@@ -50,10 +53,12 @@ export function mergeActions(
 ) {
   return [
     ...edited,
-    ...newDraft.filter(
-      (n) =>
-        !lastDraft.some((o) => same(o, n)) && !edited.some((e) => same(e, n))
-    ),
+    ...newDraft
+      .filter(
+        (n) =>
+          !lastDraft.some((o) => same(o, n)) && !edited.some((e) => same(e, n))
+      )
+      .map((n) => ({ ...n, id: crypto.randomUUID().slice(0, 8) })),
   ]
 }
 
@@ -74,11 +79,28 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
   )
   const [actions, setActions] = useState<Action[] | null>(null)
   const [name, setName] = useState<string | null>(null)
-  const [turnOn, setTurnOn] = useState(true)
+  // A changed rule stays off when the workflow was off
+  const [turnOn, setTurnOn] = useState(!workflow || workflow.status === "live")
   const draftPanel = useRef<HTMLDivElement>(null)
 
+  const definition = understood && {
+    ...understood.definition,
+    name: (name ?? understood.definition.name).trim(),
+    actions: actions ?? understood.definition.actions,
+  }
+
   const chat = useAction({
-    mutationFn: (all: ChatMessage[]) => api.chat(all, workflow?.id),
+    mutationFn: (all: ChatMessage[]) =>
+      api.chat(
+        all,
+        workflow?.id,
+        // A name that is being typed anew is empty for a moment, and no rule may be
+        (definition && {
+          ...definition,
+          name: definition.name || understood!.definition.name,
+        }) ??
+          undefined
+      ),
     onSuccess: (reply) => {
       setMessages((m) => [...m, { role: "assistant", content: reply.message }])
       const draft = reply.draft
@@ -141,11 +163,6 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
     },
   })
 
-  const definition = understood && {
-    ...understood.definition,
-    name: (name ?? understood.definition.name).trim(),
-    actions: actions ?? understood.definition.actions,
-  }
   const changed =
     definition !== null &&
     (!workflow ||

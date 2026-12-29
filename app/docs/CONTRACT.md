@@ -96,7 +96,7 @@ Errors: `{ error: { code, message } }` with a plain message. Owner = signed cook
 | `DELETE /api/workflows/:id` | owner | 204 |
 | `POST /api/workflows/:id/status` `{ status, public? }` | owner | `Workflow` |
 | `POST /api/workflows/:id/key` | owner | `{ key }` shown once; only its hash is stored |
-| `POST /api/chat` `{ messages, workflowId? }` | owner | `ChatReply` |
+| `POST /api/chat` `{ messages, workflowId?, draft? }` | owner | `ChatReply`. `draft` is the rule on the screen, not saved yet; the model changes that one. When it is missing or not valid, the stored rule is used |
 | `POST /api/workflows/:id/runs` multipart: `files[]`, `documents` (JSON list, key or null per file), `mode`, `expected?`, optional `Idempotency-Key` header | owner, visitor (see above) | `RunSummary` 202 |
 | `GET /api/workflows/:id/runs?mode=&verdict=&review=&before=` | any | `RunSummary[]`, 50 a page |
 | `GET /api/runs/:id` | any, or `Authorization: Bearer <key of the workflow>` | `RunDetail` (with a key: as a visitor sees it, for every run of that workflow) |

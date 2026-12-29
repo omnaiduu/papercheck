@@ -116,8 +116,12 @@ export const api = {
   ) => send<Workflow>("POST", `/api/workflows/${id}/status`, change),
   createKey: (id: string) =>
     send<{ key: string }>("POST", `/api/workflows/${id}/key`),
-  chat: (messages: ChatMessage[], workflowId?: string) =>
-    send<ChatReply>("POST", "/api/chat", { messages, workflowId }),
+  chat: (
+    messages: ChatMessage[],
+    workflowId?: string,
+    /** The rule on the screen, so that the next answer changes only what was asked. */
+    draft?: WorkflowDefinition
+  ) => send<ChatReply>("POST", "/api/chat", { messages, workflowId, draft }),
 
   runs: (workflowId: string, filters: RunFilters = {}, before?: string) => {
     const q = new URLSearchParams()

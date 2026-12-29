@@ -250,12 +250,16 @@ const Talk = z.object({
     .min(1)
     .max(60),
   workflowId: z.string().optional(),
+  /** What the person sees now: the last draft with their own changes. Not saved yet. */
+  draft: z.unknown().optional(),
 })
 app.post("/api/chat", ownerOnly, JSON_LIMIT, async (c) => {
-  const { messages, workflowId } = await body(c, Talk)
-  const current = workflowId
+  const { messages, workflowId, draft } = await body(c, Talk)
+  const stored = workflowId
     ? (await getWorkflow(c.env, workflowId)).definition
     : undefined
+  const shown = validateDefinition(draft)
+  const current = shown.ok ? shown.definition : stored
   const others = (await workflowNames(c.env)).filter((w) => w.id !== workflowId)
   return c.json(await chat(modelFor(c.env), messages, current, others))
 })
