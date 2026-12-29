@@ -9,6 +9,7 @@ import {
   describeTolerance,
   describeValue,
   documentOf,
+  isComparison,
   isThere,
   kindOfType,
   list,
@@ -19,6 +20,7 @@ import {
   tableName,
   tableOf,
   yesNo,
+  type Step,
 } from "./derive"
 import {
   dayNumber,
@@ -323,6 +325,8 @@ export function valueOf(v: ValueExpr, ctx: Context): Got {
   if ("sum" in v) return total(ctx, v.sum.table, v.sum.where, v.sum.col)
   if ("count" in v) return total(ctx, v.count.table, v.count.where)
   if ("matched" in v) return matchedValue(v.matched, ctx)
+  // Every operation is above. A rule that was saved wrongly must still get an answer
+  v satisfies never
   return unknown(doubt("the rule has a step that is not known"))
 }
 
@@ -737,8 +741,7 @@ function onlyIf(condition: Result, needed: Result): Result {
 }
 
 export function evalExpr(e: Expr, ctx: Context): Result {
-  const compared = comparison(e)
-  if (compared) return evalComparison(compared, ctx)
+  if (isComparison(e)) return evalComparison(comparison(e), ctx)
   if ("and" in e && e.and.length)
     return both(e.and.map((x) => evalExpr(x, ctx)))
   if ("or" in e && e.or.length) return either(e.or.map((x) => evalExpr(x, ctx)))
@@ -776,6 +779,8 @@ export function evalExpr(e: Expr, ctx: Context): Result {
     })
   }
   if ("ask" in e) return evalAsk(e.ask, ctx)
+  // Every operation is above. Only an empty "and" or "or" can still come here
+  e satisfies Step<"and" | "or">
   return single(doubt("the rule has a step that is empty or not known"))
 }
 

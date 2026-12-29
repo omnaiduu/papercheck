@@ -30,8 +30,14 @@ import { runListed, runShown, testShown } from "./samples"
 
 export const now = () => new Date().toISOString()
 export const HAS_ENDED = "status IN ('done', 'failed')"
-export const hasEnded = (status: RunStatus) =>
-  status === "done" || status === "failed"
+/** The same in code. A new status does not compile until it is decided here whether a run is over then. */
+const ENDED: Record<RunStatus, boolean> = {
+  queued: false,
+  running: false,
+  done: true,
+  failed: true,
+}
+export const hasEnded = (status: RunStatus) => ENDED[status]
 
 /** Only the maker and the owner may change a thing. `guest` is the hash of the maker, null for the owner. */
 export const mayEdit = (viewer: Viewer, guest: string | null) =>

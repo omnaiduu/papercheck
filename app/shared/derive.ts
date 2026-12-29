@@ -19,19 +19,42 @@ type Row = string | null
 type Ref = { field: string } | { col: string }
 type Ask = Extract<Expr, { ask: unknown }>["ask"]
 
-export const COMPARE_OPS: CompareOp[] = ["eq", "ne", "lt", "le", "gt", "ge"]
+type KeyOf<T> = T extends unknown ? keyof T : never
+export type ValueOp = KeyOf<ValueExpr>
+export type ConditionOp = Exclude<KeyOf<Expr>, "allow">
+/**
+ * The steps with one of these operations. Every long "if" over the operations ends with `satisfies never`,
+ * or with `satisfies Step<...>` that names what needs nothing there. So an operation added to
+ * types.ts does not compile until each of those places says what it does.
+ */
+export type Step<Op extends ValueOp | ConditionOp> = Op extends unknown
+  ? Extract<Expr | ValueExpr, Record<Op, unknown>>
+  : never
+
+export const COMPARE_OPS = Object.keys({
+  eq: true,
+  ne: true,
+  lt: true,
+  le: true,
+  gt: true,
+  ge: true,
+} satisfies Record<CompareOp, true>) as CompareOp[]
 type Comparison = {
   op: CompareOp
   sides: [ValueExpr, ValueExpr]
   allow?: Tolerance
 }
 /** Reads any of the six comparisons in the same way, or gives null for another operation. */
+export function comparison(e: Step<CompareOp>): Comparison
+export function comparison(e: Expr): Comparison | null
 export function comparison(e: Expr): Comparison | null {
   const op = COMPARE_OPS.find((o) => o in e)
   if (!op) return null
   const sides = (e as Record<string, unknown>)[op] as Comparison["sides"]
   return { op, sides, allow: (e as { allow?: Tolerance }).allow }
 }
+export const isComparison = (e: Expr): e is Step<CompareOp> =>
+  COMPARE_OPS.some((o) => o in e)
 
 // ---------------------------------------------------------------- looking things up
 export const documentOf = (fieldName: string) => fieldName.split(".")[0]!
@@ -67,12 +90,57 @@ export function kindOf(def: Def, v: ValueExpr, row: Row): Kind | null {
   if ("field" in v || "col" in v) type = declared(def, v, row)?.type
   else if ("matched" in v)
     type = declared(def, { col: v.matched.col }, v.matched.table)?.type
-  else return "number"
+  else {
+    v satisfies Step<
+      "days" | "add" | "sub" | "mul" | "div" | "min" | "max" | "sum" | "count"
+    >
+    return "number"
+  }
   return type ? kindOfType(type) : null
 }
 
 // ---------------------------------------------------------------- what a formula needs
 type Node = Expr | ValueExpr
+
+/** Whether an operation holds other steps for the same row. Those that go through a table are in `children`. */
+const HOLDS_STEPS: Record<ValueOp | ConditionOp, boolean> = {
+  not: true,
+  and: true,
+  or: true,
+  if: true,
+  days: true,
+  add: true,
+  sub: true,
+  mul: true,
+  div: true,
+  min: true,
+  max: true,
+  in: true,
+  contains: true,
+  eq: true,
+  ne: true,
+  lt: true,
+  le: true,
+  gt: true,
+  ge: true,
+  every: false,
+  some: false,
+  sum: false,
+  count: false,
+  const: false,
+  field: false,
+  col: false,
+  today: false,
+  matched: false,
+  present: false,
+  missing: false,
+  is_true: false,
+  has_match: false,
+  ask: false,
+}
+const HOLDERS = Object.entries(HOLDS_STEPS).flatMap(([op, holds]) =>
+  holds ? [op] : []
+)
 
 function children(node: Node, row: Row): [Node, Row][] {
   if ("every" in node) return [[node.every.check, node.every.table]]
@@ -80,22 +148,7 @@ function children(node: Node, row: Row): [Node, Row][] {
   const total =
     "sum" in node ? node.sum : "count" in node ? node.count : undefined
   if (total) return total.where ? [[total.where, total.table]] : []
-  for (const op of [
-    "not",
-    "and",
-    "or",
-    "if",
-    "days",
-    "add",
-    "sub",
-    "mul",
-    "div",
-    "min",
-    "max",
-    "in",
-    "contains",
-    ...COMPARE_OPS,
-  ]) {
+  for (const op of HOLDERS) {
     const inner = (node as Record<string, unknown>)[op] as
       Node | Node[] | undefined
     if (inner) return [inner].flat().map((n) => [n, row])
@@ -134,6 +187,13 @@ export function fieldsUsed(def: Def): Field[] {
     else if ("sum" in n) use(n.sum.table, n.sum.col)
     else if ("matched" in n) use(n.matched.table, n.matched.col)
     else if ("has_match" in n) use(n.has_match.table)
+    // These name nothing on the papers themselves. The steps inside them are seen on their own
+    else
+      n satisfies Step<
+        | ("const" | "today" | "days" | "add" | "sub" | "mul" | "div")
+        | ("min" | "max" | "and" | "or" | "not" | "if" | "in" | "contains")
+        | (CompareOp | "ask")
+      >
   })
   return def.fields.flatMap((f): Field[] => {
     const cols = used.get(f.name)
@@ -218,10 +278,14 @@ export const isThere = (description: string, there: boolean) =>
 
 // ---------------------------------------------------------------- wording: values
 /** Values in several words, which need a comma or brackets next to other words. */
-const isLong = (v: ValueExpr) =>
-  ["days", "add", "sub", "mul", "div", "min", "max"].some((op) => op in v) ||
-  ("sum" in v && v.sum.where !== undefined) ||
-  ("count" in v && v.count.where !== undefined)
+function isLong(v: ValueExpr): boolean {
+  if ("sum" in v) return v.sum.where !== undefined
+  if ("count" in v) return v.count.where !== undefined
+  if ("const" in v || "field" in v || "col" in v) return false
+  if ("today" in v || "matched" in v) return false
+  v satisfies Step<"days" | "add" | "sub" | "mul" | "div" | "min" | "max">
+  return true
+}
 
 export function describeValue(def: Def, v: ValueExpr, row: Row): string {
   const say = (x: ValueExpr) => describeValue(def, x, row)
@@ -262,6 +326,7 @@ export function describeValue(def: Def, v: ValueExpr, row: Row): string {
     const { table, col } = v.matched
     return `${describeValue(def, { col }, table)} ${placeOf(def, table, row)}`
   }
+  v satisfies never
   return "a value"
 }
 
@@ -320,7 +385,12 @@ export function describeCondition(
     if ("not" in x) return isWide(x.not)
     if ("and" in x) return x.and.length > 1 || isWide(x.and[0]!)
     if ("or" in x) return x.or.length > 1 || isWide(x.or[0]!)
-    return "if" in x || "every" in x || "some" in x
+    if ("if" in x || "every" in x || "some" in x) return true
+    x satisfies Step<
+      | (CompareOp | "in" | "contains" | "present" | "missing")
+      | ("is_true" | "has_match" | "ask")
+    >
+    return false
   }
   const part = (x: Expr) => (isWide(x) ? `(${say(x)})` : say(x))
 
@@ -332,9 +402,8 @@ export function describeCondition(
     return `if ${part(e.if[0])}, then ${part(e.if[1])}`
   }
 
-  const compare = comparison(e)
-  if (compare) {
-    const { op, sides, allow } = compare
+  if (isComparison(e)) {
+    const { op, sides, allow } = comparison(e)
     const kinds = sides.map((v) => kindOf(def, v, row))
     const dates = kinds.includes("date")
     const margin = allow && describeTolerance(allow, dates)
@@ -374,5 +443,6 @@ export function describeCondition(
     return `the item is ${no ? "not" : "also"} ${placeOf(def, e.has_match.table, row)}`
   if ("ask" in e)
     return `AI answers ${no ? "no" : "yes"} to “${e.ask.question}”`
+  e satisfies never
   return "an unknown check holds"
 }

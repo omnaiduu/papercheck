@@ -85,9 +85,17 @@ export function RunBadge({
       )}
     >
       <Icon className={cn("size-3.5", !failed && "animate-spin")} aria-hidden />
-      {failed ? "Stopped" : run.status === "queued" ? "Waiting" : "Reading"}
+      {progress[run.status]}
     </span>
   )
+}
+
+/** "done" is only seen here for a moment, before the answer is there. */
+const progress: Record<RunSummary["status"], string> = {
+  queued: "Waiting",
+  running: "Reading",
+  done: "Reading",
+  failed: "Stopped",
 }
 
 const statuses: Record<WorkflowStatus, { label: string; dot: string }> = {

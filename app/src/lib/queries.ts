@@ -25,8 +25,14 @@ export function makeQueryClient() {
   })
 }
 
+const UNFINISHED: Record<RunSummary["status"], boolean> = {
+  queued: true,
+  running: true,
+  done: false,
+  failed: false,
+}
 export const unfinished = (run: Pick<RunSummary, "status">) =>
-  run.status === "queued" || run.status === "running"
+  UNFINISHED[run.status]
 
 const SELDOM = 15_000
 /** A run that waited or worked for longer than this is not about to change. */

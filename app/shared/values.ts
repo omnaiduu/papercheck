@@ -379,6 +379,7 @@ function parseValue(
     case "boolean":
       return parseBoolean(source)
     default:
+      void (type satisfies "text")
       // An empty line such as "____", a dash or "N/A" is not proof that something was filled in
       return /^[\s\-−–—_.…/]*$/.test(source) ||
         /^\s*(n\s*[./]?\s*a\.?|not applicable)\s*$/i.test(source)
