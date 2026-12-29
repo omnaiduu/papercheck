@@ -151,7 +151,7 @@ describe("visitors", () => {
       },
     ]
     const w = await newWorkflow(formDef({ actions }), "live", true)
-    expect(w.emailAddress).toMatch(/^check-[^@\s]+@example\.test$/)
+    expect(w.emailAddress).toMatch(/^check\+[^@\s]+@example\.test$/)
     expect(w.definition.actions.map((a) => a.target)).toEqual(
       actions.map((a) => a.target)
     )

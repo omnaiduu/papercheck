@@ -140,7 +140,7 @@ export function workflowFor(
     explanation: explain(definition),
     emailAddress:
       owner && env.EMAIL_DOMAIN
-        ? `check-${w.email_token}@${env.EMAIL_DOMAIN}`
+        ? `check+${w.email_token}@${env.EMAIL_DOMAIN}`
         : null,
     createdAt: w.created_at,
     updatedAt: w.updated_at,

@@ -240,7 +240,7 @@ describe("incoming email", () => {
     const count = () =>
       env.DB.prepare("SELECT count(*) AS n FROM runs").first<number>("n")
     const before = await count()
-    await receive({ to: "check-0000000000@example.test" })
+    await receive({ to: "check+0000000000@example.test" })
     await receive({ to: "hello@example.test" })
     expect(await count()).toBe(before)
   })

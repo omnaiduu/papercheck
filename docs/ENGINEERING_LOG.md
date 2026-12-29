@@ -391,3 +391,7 @@ Also added: a chart of test results by round, the reply text of webhooks, and wo
 **Speed.** 5 to 50 seconds for a run while seven ran together. The slowest was the set of three papers.
 
 **What this does not show.** These are clean, invented papers that we have used before, and only nine pages. The final test needs new papers and real photos. Real email is not set up.
+
+## 29 December 2026 — Preparing real email
+
+Each workflow gets its own address at `papers.omnaidu.com`. Cloudflare's "every address" rule works only on a main domain and not on a subdomain, so the addresses are now `check+<token>@…`. One rule for `check@…` serves all of them. This is tested against simulated email only. Nothing has been changed in the domain's settings yet.

@@ -125,7 +125,7 @@ Each press of "Run all" is one round (`runs.test_round`); a test run by itself i
   - Deleting either workflow leaves the runs and papers of the other one.
   - The chat gets the names and ids of the other workflows, and may use one only when the person wrote its name or the rule starts it already.
 - Email: `env.EMAIL.send`. Text from papers never changes the recipient.
-- Incoming email: address `check-<token>@EMAIL_DOMAIN`. Accept only senders listed in the settings row `approved_senders`, and only when the mail provider's DMARC result passed (read the first Authentication-Results header from mx.cloudflare.net; refuse it when it holds quotes or a second result). Attachments PDF/JPG/PNG/WebP only. Reply to the sender with the result.
+- Incoming email: address `check+<token>@EMAIL_DOMAIN`. One routing rule for `check@EMAIL_DOMAIN` serves every workflow, because subdomains have no catch-all rule; subaddressing must be on for the zone. Accept only senders listed in the settings row `approved_senders`, and only when the mail provider's DMARC result passed (read the first Authentication-Results header from mx.cloudflare.net; refuse it when it holds quotes or a second result). Attachments PDF/JPG/PNG/WebP only. Reply to the sender with the result.
 
 ## Sample data
 

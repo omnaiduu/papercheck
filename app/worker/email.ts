@@ -44,9 +44,10 @@ export async function email(
     await answer(`Your papers were not checked. ${taken.refused.message}`)
 }
 
+/** check+<token>@domain: one routing rule for check@domain then serves every workflow. */
 async function workflowAt(env: Env, to: string) {
   const [, token, domain] =
-    /^check-([a-z0-9]+)@(.+)$/.exec(to.toLowerCase()) ?? []
+    /^check\+([a-z0-9]+)@(.+)$/.exec(to.toLowerCase()) ?? []
   return token && domain === env.EMAIL_DOMAIN.toLowerCase()
     ? findWorkflowByToken(env, token)
     : null

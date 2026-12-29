@@ -72,7 +72,7 @@ export function makeHandlers({
         definition: structuredClone(source.definition),
         explanation: explain(source.definition),
         public: i !== 0,
-        emailAddress: `check-${source.id.slice(3)}4f9a@papers.papercheck.example`,
+        emailAddress: `check+${source.id.slice(3)}4f9a@papers.papercheck.example`,
         createdAt: iso(now - (60 - i * 9) * DAY),
         updatedAt: iso(now - (i * 3 + 1) * DAY),
       }))
