@@ -5,11 +5,12 @@ For the next person or agent. Last updated 29 December 2026.
 ## Where things stand
 
 - **Goal:** an app that checks papers against rules written in plain English. First example: an order, a delivery note and a bill.
-- **Done:** the model test, and version 1 of the app in [`app/`](../app/README.md). It is online at https://papercheck.cloudcreatr2879.workers.dev with four sample workflows and real Qwen on Cloudflare.
-- **Visitors use it without a login:** make a workflow, run any public one, send papers by website, email or API. What they make is deleted after 24 hours.
+- **Online:** an earlier state of version 1 of the app in [`app/`](../app/README.md), at https://papercheck.cloudcreatr2879.workers.dev, with four sample workflows and real Qwen on Cloudflare. Visitors use it without a login, and what they make is deleted after 24 hours.
+- **Done since, in the code only:** the last five review bugs, tRPC, Drizzle, one Zod description of a workflow, clearer screens, tools for coding agents (`npm run check`, the GitHub check, [`AGENTS.md`](../AGENTS.md)), and a doubt for each value and list instead of the whole page. 1,369 automated tests pass.
+- **Not online:** all of the above waits for the owner's yes to deploy.
 - **Real email works** for the owner, tried with one real photo.
-- **Not proven yet:** accuracy on new papers and real photos. Online, a visitor's rule chat was tried with real Qwen; saving that rule, uploading a paper to it and a visitor's email were not.
-- **Next:** see [Steps left](#steps-left). The end of the [engineering log](ENGINEERING_LOG.md) has the latest state.
+- **Not proven:** accuracy on new papers and real photos. The new receipts reader missed three of five marks. Online, a visitor's rule chat was tried with real Qwen; saving that rule, uploading to it and a visitor's email were not.
+- **Known gap:** when part of a table is hidden and held a second claim on a row, an "at least one row" rule can still be sure.
 
 ## Email
 
@@ -17,16 +18,13 @@ For the next person or agent. Last updated 29 December 2026.
 - The owner's workflows take papers only from approved senders and answer by email. A visitor's address takes papers from anyone, and the result shows only in the app.
 - Sending is free only to addresses verified in Cloudflare. Anyone else needs the paid plan, $5 a month.
 
-## Public test
+## Tests with real Qwen, 29 December 2026
 
-- One test on public papers, for the blog. It ran on 29 December ($0.77, machine deleted). Orders reached all marks; receipts missed two. See `eval/results/public_app/README.md`.
-- After it comes a blog draft for the owner to read. Nothing is published without their yes.
+All rented machines are confirmed deleted; $2.16 of credit is left.
 
-## Hidden-number test, 29 December 2026
-
-The hidden-number test ran. On 20 damaged pages Qwen gave no value for any of the 64 hidden numbers. On 25 rough but readable pages it got 20 fully right, below the goal of 23; two of the misses were only commas in correct numbers. One delivery note with a single row was read as two identical rows, and nothing flagged it. See the [results and limits](../eval/results/visibility/README.md) and the [engineering log](ENGINEERING_LOG.md).
-
-The rented machine is confirmed deleted. Any paid run beyond the public test above needs separate approval.
+- **Public test** ($0.77): orders reached all marks, receipts missed two. [Results](../eval/results/public_app/README.md).
+- **Doubt on each value and list** ($0.69, plus $0.19 for a failed start): of 60 clear receipts 44 were answered right (old reader: 5) and none wrong. With a covered item row 3 of 40 passed (old: 1), with a covered total 3 of 20 (old: 1). Three of five marks missed. [Results](../eval/results/field_doubt/README.md).
+- **Hidden numbers:** no value for any of 64 hidden ones, but 20 of 25 readable pages fully right (goal 23). [Results](../eval/results/visibility/README.md).
 
 ## Version 1 plan, approved and built on 29 December 2026
 
@@ -68,7 +66,7 @@ The app was built around these. Automated tests cover the code with saved answer
 - The model reads and code decides. Never use a verdict from the model alone for order sets.
 - The model reads rows; code adds them up. Never ask the model for a total that is not printed.
 - Code checks that order numbers and suppliers match, that no paper is missing, and that sums are right.
-- Ask for a status with every value, one page at a time. This caught all 20 damaged pages in a small test. Harder and real pages are untested.
+- Ask for a status with every value and list, one page at a time. A status with every value caught all 20 damaged pages in a small test. Covered rows and totals can still pass (see the tests above).
 - Answer "not sure" when a row looks repeated. One row was read twice.
 - Tell the model which number style a paper uses. "26.250" was read as 26.25.
 - Code decides when to answer "not sure". The model rarely says it by itself.
@@ -76,13 +74,13 @@ The app was built around these. Automated tests cover the code with saved answer
 
 ## Steps left
 
-1. Finish the live check as a visitor: save a rule, upload a paper, send one by email.
-2. Receipts: ask per table whether rows are hidden, instead of once for the whole page. Test it on **other** receipts, and check that hidden rows are still caught.
-3. Fix code review bugs 4, 5, 7, 8 and 14, then its cleanups ([report](reviews/2026-12-29-code.md)). 1, 2, 3, 6, 9 to 13 and 15 are fixed.
-4. Move to tRPC and Drizzle, and describe the workflow once in Zod (decided by the owner). Turn on tracing without paper contents (also decided). Plan, traps and a list of more tools for the owner to choose from: [report](reviews/2026-12-29-type-safety.md).
-5. Make the screens and wording clearer ([report](reviews/2026-12-29-ui.md)). Two changes to its advice: visitors have no webhooks either, and the API text keeps "up to 90 seconds".
-6. Blog draft for the owner to read, with the receipts failure in it.
-7. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
+1. Get the owner's yes to deploy. Claude suggests putting the receipts change online too.
+2. Apply migration 0006, then deploy.
+3. Set the owner's time zone on the Settings page. Then the live check as a visitor: save a rule, upload a paper, send one by email.
+4. Blog draft for the owner to read, with the receipts results in it. Nothing is published without their yes.
+5. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
+
+Decided by the owner, not done: tracing without paper contents ([report](reviews/2026-12-29-type-safety.md)).
 
 Waiting for the owner's answer: remembering the readings of sample papers, clicking a problem to see the spot on the paper, and using Qwen's own probabilities to say "not sure" ([report](reviews/2026-12-29-architecture.md)).
 
@@ -96,6 +94,7 @@ Waiting for the owner's answer: remembering the readings of sample papers, click
 | Renting and deleting the machine | [`eval/runner`](../eval/runner/README.md) |
 | Reviews of screens, code and architecture | [`reviews`](reviews) |
 | Public test: plan, scorer, results | [`eval/public_app`](../eval/public_app/PLAN.md), [`eval/results/public_app`](../eval/results/public_app/README.md) |
+| Receipts test with covered rows | [`eval/field_doubt`](../eval/field_doubt/PLAN.md), [`eval/results/field_doubt`](../eval/results/field_doubt/README.md) |
 | Test papers | the `eval/data*` folders |
 
 ## Rules
