@@ -308,7 +308,8 @@ export class RunRunner extends DurableObject<Env> {
       .run()
 
     let files = await this.#step(run, "prepare", () => this.#prepare(run))
-    if (def.documents.length > 1 && files.some((f) => f.document === null))
+    // Also with one kind: papers from another workflow may be of no kind that this one knows
+    if (files.some((f) => f.document === null))
       files = await this.#step(run, "sort", () =>
         this.#sort(run, def, model, files)
       )
@@ -368,7 +369,7 @@ export class RunRunner extends DurableObject<Env> {
     const evaluation = await this.#step(run, "decide", async () => {
       const today = run.created_at.slice(0, 10)
       const result = evaluate(def, { readings, matches, answers, today })
-      return [withStrangers(result, readings, files), null]
+      return [withStrangers(result, readings, files, def), null]
     })
     const actions = def.actions.filter((a) =>
       a.when.includes(evaluation.verdict)
@@ -649,7 +650,8 @@ async function matchTables(
 function withStrangers(
   result: Evaluation,
   readings: Readings,
-  files: RunFileRow[]
+  files: RunFileRow[],
+  { documents }: WorkflowDefinition
 ): Evaluation {
   const stranger = files.find((f) => f.document === null)
   if (
@@ -657,7 +659,10 @@ function withStrangers(
     (result.verdict === "problem" && !readings.missingDocuments.length)
   )
     return result
-  const text = `It is not clear what kind of paper "${stranger.name}" is.`
+  const text =
+    documents.length > 1
+      ? `It is not clear what kind of paper "${stranger.name}" is.`
+      : `"${stranger.name}" could not be recognised as "${documents[0].label}", the only kind of paper this workflow checks, so it was not read.`
   return {
     verdict: "not_sure",
     reason: text,

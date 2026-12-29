@@ -1,7 +1,13 @@
 /** Makes runs from papers. Starting the work is up to the caller: `RunRunner.start`. */
 import { nanoid } from "nanoid"
 import { z } from "zod"
-import type { RunMode, RunSource, Verdict } from "../shared/types"
+import type {
+  RunMode,
+  RunSource,
+  Verdict,
+  WorkflowDefinition,
+} from "../shared/types"
+import { sameText } from "../shared/values"
 import { sha256 } from "./auth"
 import {
   filesOfRun,
@@ -168,8 +174,7 @@ export async function followUp(
     throw invalid("That workflow belongs to somebody else.")
   if (workflow.status !== "live") throw invalid("That workflow is not live.")
 
-  const [only, ...others] = workflow.definition.documents
-  const document = others.length ? null : only.key
+  const known = knownKinds(before, workflow.definition)
   const files = await filesOfRun(env, before.id)
   const pages = files.reduce((n, f) => n + (f.pages ?? 1), 0)
   const by = before.counted ? (JSON.parse(before.counted) as Counted) : null
@@ -184,7 +189,12 @@ export async function followUp(
           mode: "live",
           source,
           key,
-          papers: files.map((f) => ({ id: f.id, name: f.name, document })),
+          papers: files.map((f) => ({
+            id: f.id,
+            name: f.name,
+            document:
+              f.document !== null && known.has(f.document) ? f.document : null,
+          })),
           pages,
           at: now(),
           by,
@@ -199,6 +209,22 @@ export async function followUp(
     await releasePages(env, pages, by)
     throw error
   }
+}
+
+/**
+ * Kinds that need no sorting again: the next workflow knows one kind, and the first one knew the same. The key alone
+ * proves nothing, because many workflows call their paper "form". Any other paper may be of any kind.
+ */
+function knownKinds(before: RunRow, next: WorkflowDefinition): Set<string> {
+  const [only, ...others] = next.documents
+  const { documents } = JSON.parse(before.definition) as WorkflowDefinition
+  const same = documents.some(
+    (d) =>
+      d.key === only.key &&
+      sameText(d.label) === sameText(only.label) &&
+      sameText(d.description) === sameText(only.description)
+  )
+  return new Set(same && !others.length ? [only.key] : [])
 }
 
 /** Runs saved test papers with the current rule: all of them, or none when the daily limit is too low. */

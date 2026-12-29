@@ -148,7 +148,7 @@ Limits: 10 files, 10 MB each, 40 MB in one form, 20 pages a run, PDF/JPG/PNG/Web
 
 ## Runs
 
-Steps in order: prepare, sort (only when a file has no document and there is more than one kind), read, match, ask, decide, act. Each is saved in `run_steps`. A crashed run continues from the last finished step. Three failed tries of a step make the run `failed` with a plain message, never a pass. `needs_review` is set for not_sure and failed live runs until a person reviews.
+Steps in order: prepare, sort (only when a file has no document; papers sent straight to a workflow with one kind get that kind), read, match, ask, decide, act. Each is saved in `run_steps`. A crashed run continues from the last finished step. Three failed tries of a step make the run `failed` with a plain message, never a pass. `needs_review` is set for not_sure and failed live runs until a person reviews.
 Test runs never send anything: deliveries are saved as `skipped_test`.
 The same dedupe key (Idempotency-Key, or the email Message-ID) returns the first run of the same workflow, also when both requests arrive at the same moment. The website sends an Idempotency-Key for each click. Keys of the owner, of each guest and of API callers never meet. Visitors who send only sample papers share theirs.
 
@@ -157,7 +157,7 @@ Each press of "Run all" is one round (`runs.test_round`); a test run by itself i
 ## Actions
 
 - Webhook: https only; refuse IP addresses, localhost, `.local`, `.internal` and ports other than 443; do not follow redirects. JSON body `{ id, type: "run.finished", timestamp, data: { workflow, runId, verdict, reason, values } }`. Sign as Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature: v1,...`). The id and the values stay the same on every retry, also after a review. 2xx = sent. Otherwise up to 5 tries with growing gaps, then failed. The first 1,000 characters of the reply are kept in `Delivery.reply`, without control characters, and shown as plain text to the owner only. A reply that breaks off changes nothing: the status decides.
-- Workflow: `target` is the id of another workflow. The same stored papers get a new live run there, with source "workflow", linked both ways. With one kind of paper they get that kind, else that workflow sorts them itself. Its pages count.
+- Workflow: `target` is the id of another workflow. The same stored papers get a new live run there, with source "workflow", linked both ways. That workflow sorts them itself, also when it knows only one kind of paper: a paper that is not clearly of that kind is not read, and the answer is not sure, with the name of the paper. No sorting is needed when it knows one kind and the first workflow read the paper as the same kind (same key, label and description). Its pages count.
   - Refused when saving: an unknown workflow, itself, the same one in two actions. The server keeps the name of the target in `name`.
   - Not started, with the reason in `Delivery.response` and no further tries: not live, deleted, daily limit used up, already in this chain, or the chain has 3 runs (`runs.chain` holds the workflows before a run). The owner can try again.
   - The dedupe key of the new run is made from the id of the first one, so a retry or a restart gives the same run.
