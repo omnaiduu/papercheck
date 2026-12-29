@@ -439,3 +439,17 @@ Orders reached all marks. Receipts missed two: too many "not sure", and 59% of v
 **Why.** The public receipts hide the shop name with blur. The model then says the page is not complete, although we ask only about the items and the total. The app takes that as "rows may be missing" and refuses to decide. This was the only obstacle on 14 receipts. On 7 more, "26.250" could also mean two things. No amount was read as a wrong number.
 
 **Next (idea, untested).** Ask per table whether rows are hidden, instead of once for the page, and let a workflow set its number style. Both need a test on other receipts, plus a check that hidden rows are still caught. Details: `eval/results/public_app/README.md`.
+
+## 29 December 2026 — The demo is open to everyone, and ten bugs are fixed
+
+**Decided by the owner.** A demo behind a login is no demo. Visitors use everything without one, may trigger any public workflow, and may send papers by email, but get results only in the app. They are told that it runs on a free plan, not what the limits are. Their work goes after 24 hours. Papers and results stay visible only to the sender and the owner, and webhooks stay with the owner; those two were our choice.
+
+**Three reviews** of the last commit, each by another agent: [screens and wording](reviews/2026-12-29-ui.md), [code](reviews/2026-12-29-code.md), [libraries and architecture](reviews/2026-12-29-architecture.md).
+
+**Worst findings.** `present` on a yes/no value passed an unsigned paper, because the answer "no" is also an answer. Overlapping photos of one table counted rows twice. Two questions with one id were asked once. The model was right in the first case; our code was wrong. Ten of the 15 bugs are fixed, each with a test that failed before. Numbers with different visible units are now "not sure" instead of being compared.
+
+**Counting.** The app counted pages, while the free plan limits AI use. Every model call now counts in Cloudflare's own unit, and visitors together get 6,000 of the 10,000 a day.
+
+**Checks.** 1,082 tests pass, with type check and build. Migration 0005 is applied and the app is deployed. On the live site a visitor's sentence became the right rule with real Qwen. Not checked there: saving that rule, uploading to it, a visitor's email, and the timed deletion.
+
+**Decided by the owner for the next rework:** tRPC, Drizzle and one Zod description of a workflow, because agents write most of this code and wrong code should fail to compile. The research had advised against tRPC and Drizzle. The aim was theirs to set, and the counts support it: 79 handwritten database calls and about 80 type casts.

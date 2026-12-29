@@ -6,19 +6,21 @@ For the next person or agent. Last updated 29 December 2026.
 
 - **Goal:** an app that checks papers against rules written in plain English. First example: an order, a delivery note and a bill.
 - **Done:** the model test, and version 1 of the app in [`app/`](../app/README.md). It is online at https://papercheck.cloudcreatr2879.workers.dev with four sample workflows and real Qwen on Cloudflare.
-- **Not proven yet:** accuracy on new papers and real photos, and real email.
-- **Next:** fix the receipt problem the public test found, write the blog draft, then the final test on new papers. Read the end of the [engineering log](ENGINEERING_LOG.md) for the latest state.
+- **Visitors use it without a login:** make a workflow, run any public one, send papers by website, email or API. What they make is deleted after 24 hours.
+- **Real email works** for the owner, tried with one real photo.
+- **Not proven yet:** accuracy on new papers and real photos. Online, a visitor's rule chat was tried with real Qwen; saving that rule, uploading a paper to it and a visitor's email were not.
+- **Next:** see [Steps left](#steps-left). The end of the [engineering log](ENGINEERING_LOG.md) has the latest state.
 
-## Email plan
+## Email
 
-- Address: `papers.omnaidu.com`, decided by the owner. Each workflow gets its own, like `check+abc@papers.omnaidu.com`, and one mail rule for `check@` serves them all.
-- Not switched on. It waits for the owner to allow the Cloudflare tool in the session and to say which addresses may send papers.
+- Domain: `papers.omnaidu.com`. Each workflow has its own address, `check+<token>@…`; one mail rule for `check@` serves them all.
+- The owner's workflows take papers only from approved senders and answer by email. A visitor's address takes papers from anyone, and the result shows only in the app.
 - Sending is free only to addresses verified in Cloudflare. Anyone else needs the paid plan, $5 a month.
 
-## Public test plan
+## Public test
 
-- One test on public papers, for the blog. The owner approved up to $2 of Brev credit for it. It ran on 29 December ($0.77, machine deleted). Orders reached all marks; receipts missed two. See `eval/results/public_app/README.md`.
-- After it comes a blog draft for the owner to read. Nothing is published without his yes.
+- One test on public papers, for the blog. It ran on 29 December ($0.77, machine deleted). Orders reached all marks; receipts missed two. See `eval/results/public_app/README.md`.
+- After it comes a blog draft for the owner to read. Nothing is published without their yes.
 
 ## Hidden-number test, 29 December 2026
 
@@ -74,12 +76,15 @@ The app was built around these. Automated tests cover the code with saved answer
 
 ## Steps left
 
-Done: the first version is built, and the demo is online.
+1. Finish the live check as a visitor: save a rule, upload a paper, send one by email.
+2. Receipts: ask per table whether rows are hidden, instead of once for the whole page. Test it on **other** receipts, and check that hidden rows are still caught.
+3. Fix code review bugs 4, 5, 7, 8 and 14, then its cleanups ([report](reviews/2026-12-29-code.md)). 1, 2, 3, 6, 9 to 13 and 15 are fixed.
+4. Move to tRPC and Drizzle, and describe the workflow once in Zod (decided by the owner). Turn on tracing without paper contents (also decided). A list of more libraries that catch mistakes is being made for the owner to choose from.
+5. Make the screens and wording clearer ([report](reviews/2026-12-29-ui.md)). Two changes to its advice: visitors have no webhooks either, and the API text keeps "up to 90 seconds".
+6. Blog draft for the owner to read, with the receipts failure in it.
+7. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
 
-1. Switch on real email.
-2. Write the blog draft from the public test. Fix the page-complete problem on receipts and test it on other receipts.
-3. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
-4. Check about 20 sets on the live host, because its copy of the model may behave differently. So far only nine clean pages were checked there.
+Waiting for the owner's answer: remembering the readings of sample papers, clicking a problem to see the spot on the paper, and using Qwen's own probabilities to say "not sure" ([report](reviews/2026-12-29-architecture.md)).
 
 ## Where things are
 
@@ -89,6 +94,8 @@ Done: the first version is built, and the demo is online.
 | Scores and raw answers | [`eval/results/big_test`](../eval/results/big_test/README.md) |
 | Prompts and scoring | [`eval/evalkit`](../eval/evalkit/README.md) |
 | Renting and deleting the machine | [`eval/runner`](../eval/runner/README.md) |
+| Reviews of screens, code and architecture | [`reviews`](reviews) |
+| Public test: plan, scorer, results | [`eval/public_app`](../eval/public_app/PLAN.md), [`eval/results/public_app`](../eval/results/public_app/README.md) |
 | Test papers | the `eval/data*` folders |
 
 ## Rules
