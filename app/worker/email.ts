@@ -66,27 +66,19 @@ function provenSender(headers: Headers): string | null {
 
 /**
  * Cloudflare puts its own header on top; the ones below it may be forged by the sender. `Headers` joins them all with
- * commas, so everything after the first comma is ignored. Quoted text and comments can hold words of the sender, so
- * they are removed first, and the first result in the plain text must be a pass too. Anything odd means no.
+ * commas, so everything after the first comma is ignored. The header repeats words chosen by the sender, such as the
+ * envelope address, so quotes and a second DMARC result are refused. Anything odd means no.
  */
 function dmarcPassed(results: string, domain: string): boolean {
-  const own = results
-    .replace(/"(?:[^"\\]|\\.)*"/g, "")
-    .replace(/\([^()]*\)/g, "")
-    .split(",")[0]
-    .toLowerCase()
-  if (
-    /["()]/.test(own) ||
-    !/^pass\b/.test(results.toLowerCase().split("dmarc=")[1] ?? "")
-  )
+  const own = results.split(",")[0].toLowerCase()
+  if (own.includes('"') || own.match(/(?<!policy\.)dmarc\s*=/g)?.length !== 1)
     return false
   const [server, ...checks] = own.split(";").map((part) => part.trim())
-  const dmarc = checks.filter((c) => /^dmarc\s*=/.test(c))
+  const dmarc = checks.find((c) => c.startsWith("dmarc=")) ?? ""
   return (
     server === "mx.cloudflare.net" &&
-    dmarc.length === 1 &&
-    /^dmarc=pass(\s|$)/.test(dmarc[0]) &&
-    dmarc[0].split(/\s+/).includes(`header.from=${domain}`)
+    /^dmarc=pass(\s|$)/.test(dmarc) &&
+    dmarc.split(/\s+/).includes(`header.from=${domain}`)
   )
 }
 

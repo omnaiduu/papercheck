@@ -351,3 +351,13 @@ The plan is in the [handoff](HANDOFF.md) and waits for the owner's yes. Email in
 **A design mistake.** Our own contract let any visitor open any run, including papers sent by email. Workflows will be private unless the owner makes them public, and visitors will only see runs of the sample papers.
 
 **Working now.** Three agents review code they did not write: the engine, the server and the look of the website.
+
+## 29 December 2026 — Two reviews of code by agents who did not write it
+
+**Engine.** The review found ways a paper could pass wrongly, all fixed with their own tests: "$2M" read as 2, "minus 50" read as 50, an empty line "____" counted as a signature, "N/A" counted as filled in, and a repeated row counted twice when one of its values was unreadable. Against the older Python engine it agrees on 147 of 150 test cases. The other three now say "not sure", because the new engine cannot compare with a list printed on a paper.
+
+**Server.** Workflows are private unless the owner makes them public. Visitors see only runs of the sample papers. Also fixed: a value that was "missing" on a half-covered page counted as proof, an email could be sent again after a database failure, a forged header could pass the sender check, and uploads without a declared size had no limit. The same request key now gives the first run again, so a double click cannot make two.
+
+**Tests.** 560 for the engine and 256 for the server, all passing.
+
+**Still unproven.** Real Qwen inside the app, real email, and Cloudflare's free limits for processing and memory. A crash at the exact moment of sending can still send twice.

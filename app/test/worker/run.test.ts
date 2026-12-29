@@ -13,7 +13,6 @@ import {
   badForm,
   billDef,
   blurredForm,
-  call,
   catchMail,
   catchWebhooks,
   delivered,
@@ -91,7 +90,7 @@ describe("a run", () => {
         title: expect.stringMatching(/\S/),
       })
   })
-  it("serves the page image to anyone", async () => {
+  it("serves the page image", async () => {
     setModelForTests(scripted({ read: goodForm }))
     const w = await newWorkflow()
     const run = await runToEnd(w.id, [{ document: "form", bytes: png(77) }])
@@ -99,7 +98,7 @@ describe("a run", () => {
       { name: "paper-1.png", document: "form", mime: "image/png" },
     ])
     expect(run.files[0].pages).toHaveLength(1)
-    const r = await call(
+    const r = await asOwner(
       new URL(run.files[0].pages[0].url, "https://papercheck.test").pathname
     )
     expect(r.headers.get("Content-Type")).toContain("image/png")
@@ -330,7 +329,7 @@ describe("test runs", () => {
       verdict: "problem",
     })
     const list = (await (
-      await call(`/api/workflows/${w.id}/tests`)
+      await asOwner(`/api/workflows/${w.id}/tests`)
     ).json()) as TestCase[]
     expect(list).toMatchObject([
       { id: saved.id, lastRun: { id: one.id, verdict: "problem" } },
@@ -345,9 +344,9 @@ describe("test runs", () => {
     expect(
       (await asOwner(`/api/tests/${saved.id}`, { method: "DELETE" })).ok
     ).toBe(true)
-    expect(await (await call(`/api/workflows/${w.id}/tests`)).json()).toEqual(
-      []
-    )
+    expect(
+      await (await asOwner(`/api/workflows/${w.id}/tests`)).json()
+    ).toEqual([])
   })
 })
 

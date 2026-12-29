@@ -14,6 +14,8 @@ import { validateDefinition } from "../shared/validate"
 import { checkWebhookAddress } from "./actions"
 import { analytics } from "./analytics"
 import {
+  countTry,
+  hasKey,
   logIn,
   logOut,
   ownerOnly,
@@ -25,6 +27,7 @@ import {
 import { chat } from "./chat"
 import {
   deliveryFor,
+  fileShown,
   getRun,
   getTest,
   getWorkflow,
@@ -34,28 +37,40 @@ import {
   listWorkflows,
   now,
   resultOf,
+  runAccess,
   runDetail,
   summaries,
   testFiles,
   testRows,
+  visibleWorkflow,
   workflowFor,
   type DeliveryRow,
   type RunFilter,
   type TestRow,
 } from "./db"
 import { email } from "./email"
-import { asRefusal, invalid, notFound, Refusal } from "./errors"
+import {
+  asRefusal,
+  choice,
+  invalid,
+  notFound,
+  notLive,
+  Refusal,
+  VERDICTS,
+} from "./errors"
 import { explainRun } from "./explain-run"
-import { readForm, runFromOutside } from "./external"
+import { idempotencyKey, runFromOutside, takeUpload } from "./external"
 import { failureKind } from "./failure"
-import { createRun, createTestRuns } from "./intake"
+import { createTestRuns } from "./intake"
 import { modelFor } from "./model"
 import {
   checkPapers,
   dropPapers,
   papersOf,
+  readForm,
   servePage,
   storePapers,
+  uploadOf,
 } from "./papers"
 import { runnerOf } from "./run"
 import {
@@ -68,7 +83,7 @@ import {
 export { RunRunner } from "./run"
 
 type C = Context<App>
-const VERDICTS = ["pass", "problem", "not_sure"] as const
+const MAX_ACTIONS = 10
 const app = new Hono<App>()
 
 app.onError((error, c) => {
@@ -131,13 +146,14 @@ app.get("/api/workflows", async (c) =>
   c.json(await listWorkflows(c.env, c.get("owner")))
 )
 app.post("/api/workflows", ownerOnly, JSON_LIMIT, async (c) => {
-  const definition = JSON.stringify(await definitionIn(c))
+  const read = await definitionIn(c)
+  const definition = JSON.stringify(read.definition)
   const id = nanoid()
   const at = now()
   await c.env.DB.batch([
     c.env.DB.prepare(
-      "INSERT INTO workflows (id, definition, email_token, created_at, updated_at) VALUES (?, ?, ?, ?, ?)"
-    ).bind(id, definition, emailToken(), at, at),
+      "INSERT INTO workflows (id, public, definition, email_token, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)"
+    ).bind(id, Number(read.public), definition, emailToken(), at, at),
     c.env.DB.prepare(
       "INSERT INTO workflow_versions (workflow_id, version, definition, created_at) VALUES (?, 1, ?, ?)"
     ).bind(id, definition, at),
@@ -149,7 +165,7 @@ app.get("/api/workflows/:id", async (c) =>
 )
 app.put("/api/workflows/:id", ownerOnly, JSON_LIMIT, async (c) => {
   const id = c.req.param("id")
-  const definition = JSON.stringify(await definitionIn(c))
+  const definition = JSON.stringify((await definitionIn(c)).definition)
   const [changed] = await c.env.DB.batch([
     c.env.DB.prepare(
       "UPDATE workflows SET version = version + 1, status = 'draft', definition = ?, updated_at = ? WHERE id = ?"
@@ -164,18 +180,17 @@ app.put("/api/workflows/:id", ownerOnly, JSON_LIMIT, async (c) => {
 })
 app.delete("/api/workflows/:id", ownerOnly, async (c) => {
   const id = c.req.param("id")
-  const papers = await c.env.DB.prepare(
-    `SELECT rf.file_id AS id FROM run_files rf JOIN runs r ON r.id = rf.run_id WHERE r.workflow_id = ?1
+  // Together, so that no run can come in between and lose track of its papers
+  const [papers, deleted] = await c.env.DB.batch<{ id: string }>([
+    c.env.DB.prepare(
+      `SELECT rf.file_id AS id FROM run_files rf JOIN runs r ON r.id = rf.run_id WHERE r.workflow_id = ?1
      UNION SELECT f.value ->> 'id' FROM test_cases t, json_each(t.files) f WHERE t.workflow_id = ?1`
-  )
-    .bind(id)
-    .all<{ id: string }>()
-  const deleted = await c.env.DB.prepare(
-    "DELETE FROM workflows WHERE id = ? RETURNING id"
-  )
-    .bind(id)
-    .first()
-  if (!deleted) throw notFound("workflow")
+    ).bind(id),
+    c.env.DB.prepare("DELETE FROM workflows WHERE id = ? RETURNING id").bind(
+      id
+    ),
+  ])
+  if (!deleted.results.length) throw notFound("workflow")
   c.executionCtx.waitUntil(
     dropPapers(
       c.env,
@@ -185,14 +200,22 @@ app.delete("/api/workflows/:id", ownerOnly, async (c) => {
   return c.body(null, 204)
 })
 app.post("/api/workflows/:id/status", ownerOnly, async (c) => {
-  const { status } = await body(
+  const read = await body(
     c,
-    z.object({ status: z.enum(["draft", "live", "paused"]) })
+    z.object({
+      status: z.enum(["draft", "live", "paused"]),
+      public: z.boolean().optional(),
+    })
   )
   await c.env.DB.prepare(
-    "UPDATE workflows SET status = ?, updated_at = ? WHERE id = ?"
+    "UPDATE workflows SET status = ?, public = coalesce(?, public), updated_at = ? WHERE id = ?"
   )
-    .bind(status, now(), c.req.param("id"))
+    .bind(
+      read.status,
+      read.public === undefined ? null : Number(read.public),
+      now(),
+      c.req.param("id")
+    )
     .run()
   return c.json(await workflow(c, c.req.param("id")))
 })
@@ -205,11 +228,11 @@ app.post("/api/workflows/:id/key", ownerOnly, async (c) => {
   return c.json({ key })
 })
 app.get("/api/workflows/:id/analytics", async (c) => {
-  const { id } = await getWorkflow(c.env, c.req.param("id"))
+  const found = await visible(c, c.req.param("id"))
   const days = Number(c.req.query("days") ?? 30)
   if (!Number.isInteger(days) || days < 1 || days > 365)
     throw invalid("Choose between 1 and 365 days.")
-  return c.json(await analytics(c.env, id, days))
+  return c.json(await analytics(c.env, c.get("owner"), found, days))
 })
 
 const Talk = z.object({
@@ -233,35 +256,41 @@ app.post("/api/chat", ownerOnly, JSON_LIMIT, async (c) => {
 })
 
 // ---------------------------------------------------------------- runs
-app.get("/api/runs", async (c) => c.json(await listRuns(c.env, filterIn(c))))
-app.get("/api/workflows/:id/runs", async (c) => {
-  const { id } = await getWorkflow(c.env, c.req.param("id"))
-  return c.json(await listRuns(c.env, { ...filterIn(c), workflowId: id }))
-})
-app.post("/api/workflows/:id/runs", ownerOnly, async (c) => {
-  const found = await getWorkflow(c.env, c.req.param("id"))
-  const form = await readForm(c)
-  const mode = choice(form.get("mode"), ["test", "live"] as const, "mode")
-  const expected = form.get("expected")
-    ? choice(form.get("expected"), VERDICTS, "expected")
-    : null
-  if (mode === "live" && found.status !== "live")
-    throw new Refusal(
-      409,
-      "not_live",
-      "This workflow is not live. Turn it on, or make a test run."
-    )
-  const id = await createRun(c.env, papersOf(form), {
-    workflow: found,
-    mode,
-    source: "website",
-    expected: mode === "test" ? expected : null,
-  })
-  return c.json((await startAll(c, [id]))[0], 202)
-})
-app.get("/api/runs/:id", async (c) =>
-  c.json(await runDetail(c.env, c.get("owner"), c.req.param("id")))
+app.get("/api/runs", async (c) =>
+  c.json(await listRuns(c.env, c.get("owner"), filterIn(c)))
 )
+app.get("/api/workflows/:id/runs", async (c) => {
+  const { id } = await visible(c, c.req.param("id"))
+  return c.json(
+    await listRuns(c.env, c.get("owner"), { ...filterIn(c), workflowId: id })
+  )
+})
+app.post("/api/workflows/:id/runs", async (c) => {
+  const visitor = !c.get("owner")
+  const found = await visible(c, c.req.param("id"))
+  const dedupeKey = idempotencyKey(c)
+  if (visitor) {
+    await countTry(c, "run")
+    if (found.status !== "live") throw notLive()
+  }
+  const id = await takeUpload(c, {
+    workflowId: found.id,
+    source: "website",
+    visitor,
+    dedupeKey,
+  })
+  return c.json((await summaries(c.env, !visitor, [id]))[0], 202)
+})
+app.get("/api/runs/:id", async (c) => {
+  const id = c.req.param("id")
+  if (!c.get("owner")) {
+    // A program that got no answer in time comes back here with the key of the workflow
+    const access = await runAccess(c.env, id)
+    if (!access?.shown && !(await hasKey(c, access?.api_key_hash ?? null)))
+      throw notFound("run")
+  }
+  return c.json(await runDetail(c.env, c.get("owner"), id))
+})
 app.post("/api/runs/:id/explain", ownerOnly, async (c) => {
   const run = await runDetail(c.env, true, c.req.param("id"))
   if (!hasEnded(run.status)) throw stillRunning()
@@ -304,21 +333,23 @@ app.post("/api/runs/:id/review", ownerOnly, JSON_LIMIT, async (c) => {
     .run()
   return c.json(await runDetail(c.env, true, run.id))
 })
-app.get("/api/files/:id/:page", (c) =>
-  servePage(c.env, c.req.param("id"), c.req.param("page"))
-)
+app.get("/api/files/:id/:page", async (c) => {
+  const { id, page } = c.req.param()
+  if (!c.get("owner") && !(await fileShown(c.env, id))) throw notFound("page")
+  return servePage(c.env, id, page)
+})
 
 // ---------------------------------------------------------------- test papers
 app.get("/api/workflows/:id/tests", async (c) => {
-  const { id } = await getWorkflow(c.env, c.req.param("id"))
-  return c.json(await listTests(c.env, id))
+  const { id } = await visible(c, c.req.param("id"))
+  return c.json(await listTests(c.env, c.get("owner"), id))
 })
 app.post("/api/workflows/:id/tests", ownerOnly, async (c) => {
   const { id: workflowId, definition } = await getWorkflow(
     c.env,
     c.req.param("id")
   )
-  const form = await readForm(c)
+  const form = await readForm(uploadOf(c))
   const name = form.get("name")
   if (typeof name !== "string" || !name.trim() || name.length > 200)
     throw invalid("Give the test a short name.")
@@ -365,7 +396,7 @@ app.post("/api/tests/:id/run", ownerOnly, async (c) => {
 })
 app.post("/api/workflows/:id/tests/run", ownerOnly, async (c) => {
   const { id } = await getWorkflow(c.env, c.req.param("id"))
-  return c.json(await runTests(c, id, await testRows(c.env, id)), 202)
+  return c.json(await runTests(c, id, await testRows(c.env, true, id)), 202)
 })
 const runTests = async (c: C, workflowId: string, tests: TestRow[]) =>
   startAll(
@@ -420,24 +451,23 @@ async function body<T>(c: C, shape: z.ZodType<T>): Promise<T> {
   const { path, message } = read.error.issues[0]
   throw invalid(`${path.length ? `"${path.join(".")}": ` : ""}${message}.`)
 }
-async function definitionIn(c: C): Promise<WorkflowDefinition> {
-  const { definition } = await body(c, z.object({ definition: z.unknown() }))
+async function definitionIn(
+  c: C
+): Promise<{ definition: WorkflowDefinition; public: boolean }> {
+  const { definition, ...rest } = await body(
+    c,
+    z.object({ definition: z.unknown(), public: z.boolean().default(false) })
+  )
   const checked = validateDefinition(definition)
   if (!checked.ok) throw invalid(checked.errors.join(" "))
   for (const a of checked.definition.actions) {
     const refused = a.type === "webhook" && checkWebhookAddress(a.target)
     if (refused) throw invalid(refused)
   }
-  return checked.definition
-}
-function choice<const T extends string>(
-  value: unknown,
-  allowed: readonly T[],
-  name: string
-): T {
-  const found = allowed.find((a) => a === value)
-  if (!found) throw invalid(`"${name}" must be one of: ${allowed.join(", ")}.`)
-  return found
+  // Each needs up to three queries, and the free plan allows 50 in one go
+  if (checked.definition.actions.length > MAX_ACTIONS)
+    throw invalid(`One workflow can send at most ${MAX_ACTIONS} messages.`)
+  return { definition: checked.definition, ...rest }
 }
 function filterIn(c: C): RunFilter {
   const { mode, verdict, review, before } = c.req.query()
@@ -451,11 +481,12 @@ function filterIn(c: C): RunFilter {
   }
 }
 
+const visible = (c: C, id: string) => visibleWorkflow(c.env, c.get("owner"), id)
 const workflow = async (c: C, id: string) =>
-  workflowFor(c.env, c.get("owner"), await getWorkflow(c.env, id))
+  workflowFor(c.env, c.get("owner"), await visible(c, id))
 async function startAll(c: C, ids: string[]) {
   await Promise.all(ids.map((id) => runnerOf(id).start(id)))
-  return summaries(c.env, ids)
+  return summaries(c.env, c.get("owner"), ids)
 }
 const stillRunning = () =>
   new Refusal(409, "still_running", "This run has not ended yet.")

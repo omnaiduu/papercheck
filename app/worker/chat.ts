@@ -6,6 +6,7 @@ import type {
   WorkflowDefinition,
 } from "../shared/types"
 import { validateDefinition } from "../shared/validate"
+import { addressPattern } from "./db"
 import {
   listOf,
   object,
@@ -160,16 +161,15 @@ function inventedTargets(
   const typed = [
     ...messages.filter((m) => m.role === "user").map((m) => m.content),
     ...(current?.actions ?? []).map((a) => a.target),
-  ]
-    .join("\n")
-    .toLowerCase()
-  const bare = (target: string) =>
-    target
-      .toLowerCase()
-      .replace(/^https:\/\//, "")
-      .replace(/\/$/, "")
+  ].join("\n")
+  // The whole address, not a part of a longer one
+  const wasTyped = (target: string) =>
+    new RegExp(
+      `(?<![\\w.+%@-])${addressPattern(target)}(?![\\w@%-]|[./?#:=&][\\w%?#=&])`,
+      "i"
+    ).test(typed)
   return def.actions
-    .filter((a) => !typed.includes(bare(a.target)))
+    .filter((a) => !wasTyped(a.target))
     .map(
       (a) =>
         `The person never gave the address ${a.target}. Leave the action out, or ask for the address.`

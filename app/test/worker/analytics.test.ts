@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest"
 import type { Analytics, WorkflowSummary } from "../../shared/types"
-import { call, env, expectError, fresh, newWorkflow } from "./helpers"
+import { asOwner, call, env, expectError, fresh, newWorkflow } from "./helpers"
 
 const DAY = 86_400_000
 const at = (daysAgo: number) =>
@@ -42,7 +42,7 @@ async function add(workflowId: string, rows: Row[]) {
   )
 }
 const get = async (id: string, q = "") => {
-  const r = await call(`/api/workflows/${id}/analytics${q}`)
+  const r = await asOwner(`/api/workflows/${id}/analytics${q}`)
   expect(r.status).toBe(200)
   return (await r.json()) as Analytics
 }
@@ -151,9 +151,36 @@ describe("analytics", () => {
     })
     expect(a.tests.lastRunAt!.slice(0, 10)).toBe(at(0).slice(0, 10))
     const list = (await (
-      await call("/api/workflows")
+      await asOwner("/api/workflows")
     ).json()) as WorkflowSummary[]
     expect(list.find((x) => x.id === id)!.counts).toEqual(a.live)
+  })
+  it("cuts days at midnight UTC", async () => {
+    const { id } = await newWorkflow()
+    await add(id, [
+      { verdict: "pass" },
+      { verdict: "pass" },
+      { verdict: "pass" },
+    ])
+    const { results } = await env.DB.prepare(
+      "SELECT id FROM runs WHERE workflow_id = ?"
+    )
+      .bind(id)
+      .all<{ id: string }>()
+    const times = [
+      `${at(2).slice(0, 10)}T23:59:59.999Z`,
+      `${at(1).slice(0, 10)}T00:00:00.000Z`,
+      `${at(1).slice(0, 10)}T23:59:59.999Z`,
+    ]
+    for (const [i, time] of times.entries())
+      await env.DB.prepare("UPDATE runs SET created_at = ? WHERE id = ?")
+        .bind(time, results[i].id)
+        .run()
+    expect((await get(id, "?days=2")).days.map((d) => d.total)).toEqual([2, 0])
+    expect((await get(id, "?days=2")).live.total).toBe(2)
+    expect((await get(id, "?days=3")).days.map((d) => d.total)).toEqual([
+      1, 2, 0,
+    ])
   })
   it("is empty but complete for a new workflow", async () => {
     const { id } = await newWorkflow()

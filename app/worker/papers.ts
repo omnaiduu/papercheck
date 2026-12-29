@@ -1,13 +1,15 @@
 /** Papers people send: checking them, keeping them in R2 and turning them into page images. */
+import type { Context } from "hono"
 import type { WorkflowDefinition } from "../shared/types"
-import type { RunFileRow } from "./db"
-import { now } from "./db"
+import { sha256 } from "./auth"
+import { now, type RunFileRow } from "./db"
 import { invalid, Refusal } from "./errors"
 import { nanoid } from "nanoid"
 import type { Image } from "./model"
 import { PdfError, pdfToImages, sniff, uprightAndResize } from "./pdf"
+import { SAMPLES } from "./samples"
 
-export const MAX_FILES = 10
+const MAX_FILES = 10
 export const MAX_PAGES = 20
 const MAX_BYTES = 10 * 1024 * 1024
 
@@ -68,6 +70,21 @@ export async function checkPapers(
     })
   )
 }
+/** The hash of each paper. Refuses every paper that is not a sample. */
+export async function hashSamples(papers: Paper[]): Promise<string[]> {
+  const hashes: string[] = []
+  for (const { file } of papers) {
+    const hash = await sha256(await file.arrayBuffer())
+    if (!SAMPLES.has(hash))
+      throw new Refusal(
+        403,
+        "samples_only",
+        "Visitors can check only the sample papers. Sign in as the owner to check others."
+      )
+    hashes.push(hash)
+  }
+  return hashes
+}
 const cleanName = (name: string) =>
   name.replace(/\p{C}/gu, " ").trim().slice(0, 150) || "paper"
 
@@ -77,23 +94,32 @@ export async function storePapers(
 ): Promise<StoredPaper[]> {
   const stored: StoredPaper[] = []
   const rows: object[] = []
-  // One after the other, so that only one file is in memory twice
-  for (const { name, mime, document, file } of papers) {
-    const id = nanoid()
-    const bytes = await file.arrayBuffer()
-    const sha256 = Buffer.from(
-      await crypto.subtle.digest("SHA-256", bytes)
-    ).toString("hex")
-    await env.FILES.put(originalKey(id), bytes)
-    stored.push({ id, name, document })
-    rows.push({ id, sha256, name, mime, size: bytes.byteLength })
-  }
-  await env.DB.prepare(
-    `INSERT INTO files (id, sha256, name, mime, size, created_at)
+  try {
+    // One after the other, so that only one file is in memory twice
+    for (const { name, mime, document, file } of papers) {
+      const id = nanoid()
+      const bytes = await file.arrayBuffer()
+      stored.push({ id, name, document })
+      rows.push({
+        id,
+        sha256: await sha256(bytes),
+        name,
+        mime,
+        size: bytes.byteLength,
+      })
+      await env.FILES.put(originalKey(id), bytes)
+    }
+    await env.DB.prepare(
+      `INSERT INTO files (id, sha256, name, mime, size, created_at)
      SELECT value ->> 'id', value ->> 'sha256', value ->> 'name', value ->> 'mime', value ->> 'size', ?2 FROM json_each(?1)`
-  )
-    .bind(JSON.stringify(rows), now())
-    .run()
+    )
+      .bind(JSON.stringify(rows), now())
+      .run()
+  } catch (error) {
+    // No row knows these papers, so nothing else would ever delete them
+    await env.FILES.delete(stored.map((f) => originalKey(f.id)))
+    throw error
+  }
   return stored
 }
 
@@ -125,9 +151,14 @@ export async function makePages(env: Env, file: RunFileRow): Promise<number> {
     await env.FILES.put(pageKey(file.id, i + 1), page.bytes, {
       httpMetadata: { contentType: page.mime },
     })
-  await env.DB.prepare("UPDATE files SET pages = ? WHERE id = ?")
+  const saved = await env.DB.prepare("UPDATE files SET pages = ? WHERE id = ?")
     .bind(pages.length, file.id)
     .run()
+  if (!saved.meta.changes) {
+    // Deleted while it was drawn
+    await env.FILES.delete(pages.map((_, i) => pageKey(file.id, i + 1)))
+    throw new Error(`paper ${file.id} was deleted`)
+  }
   return pages.length
 }
 async function draw(
@@ -182,6 +213,48 @@ export async function servePage(
 }
 
 // ---------------------------------------------------------------- multipart
+/** A form is held in memory twice while it is taken apart, and a Worker has 128 MB. */
+const MAX_FORM = 40 * 1024 * 1024
+export interface Upload {
+  body: ReadableStream<Uint8Array>
+  type: string
+}
+export function uploadOf(c: Context): Upload {
+  if (Number(c.req.header("Content-Length") ?? 0) > MAX_FORM) throw tooLarge()
+  return {
+    body: c.req.raw.body ?? new Blob([]).stream(),
+    type: c.req.header("Content-Type") ?? "",
+  }
+}
+const tooLarge = () =>
+  new Refusal(
+    413,
+    "too_large",
+    "These files are too large together. Send at most 40 MB at once."
+  )
+export async function readForm({ body, type }: Upload): Promise<FormData> {
+  let size = 0
+  const counted = body.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, out) {
+        size += chunk.byteLength
+        // Not every request says how large it is
+        if (size > MAX_FORM) throw tooLarge()
+        out.enqueue(chunk)
+      },
+    })
+  )
+  return new Response(counted, { headers: { "Content-Type": type } })
+    .formData()
+    .catch(() => {
+      if (size > MAX_FORM) throw tooLarge()
+      throw new Refusal(
+        400,
+        "bad_request",
+        "Send the papers as multipart form data."
+      )
+    })
+}
 export function papersOf(form: FormData): Paper[] {
   const files = form.getAll("files[]")
   const list = form.get("documents")

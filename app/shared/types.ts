@@ -94,6 +94,8 @@ export interface WorkflowDefinition {
 export type WorkflowStatus = "draft" | "live" | "paused"
 export interface Workflow {
   id: string
+  /** Visitors may see it, with its runs of sample papers. */
+  public: boolean
   status: WorkflowStatus
   version: number
   definition: WorkflowDefinition
@@ -106,6 +108,7 @@ export interface Workflow {
 }
 export interface WorkflowSummary {
   id: string
+  public: boolean
   name: string
   sentence: string
   status: WorkflowStatus

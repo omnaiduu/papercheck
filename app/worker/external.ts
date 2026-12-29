@@ -1,69 +1,31 @@
-/** POST /workflows/:id/run: other programs send papers with the key of a workflow and wait for the answer. */
+/** POST /workflows/:id/run: other programs send papers with the key of a workflow and wait for the answer. The website sends them here too. */
 import type { Context } from "hono"
 import { nanoid } from "nanoid"
-import { sameText, sha256, type App } from "./auth"
+import { hasKey, type App } from "./auth"
 import { findWorkflow, getRun, hasEnded, resultOf } from "./db"
-import { Refusal } from "./errors"
-import { createRun } from "./intake"
-import { papersOf } from "./papers"
-import { runnerOf, type Taken } from "./run"
+import { notLive, Refusal } from "./errors"
+import { uploadOf } from "./papers"
+import { runnerOf, type RunRunner } from "./run"
 
 const WAIT_MS = 90_000
 
 export async function runFromOutside(c: Context<App>) {
   const { env } = c
   const workflow = await findWorkflow(env, c.req.param("id") ?? "")
-  const key = /^Bearer (\S{1,200})$/i.exec(
-    c.req.header("Authorization") ?? ""
-  )?.[1]
-  if (
-    !workflow?.api_key_hash ||
-    !key ||
-    !(await sameText(await sha256(key), workflow.api_key_hash))
-  )
+  if (!workflow || !(await hasKey(c, workflow.api_key_hash)))
     throw new Refusal(
       401,
       "wrong_key",
       "The key of this workflow is missing or not right."
     )
-  if (workflow.status !== "live")
-    throw new Refusal(409, "not_live", "This workflow is not live.")
-  const dedupeKey = c.req.header("Idempotency-Key")?.trim() || null
-  if (dedupeKey && dedupeKey.length > 200)
-    throw new Refusal(
-      400,
-      "bad_request",
-      "The Idempotency-Key may have at most 200 characters."
-    )
+  if (workflow.status !== "live") throw notLive()
+  const dedupeKey = idempotencyKey(c)
 
-  const id = nanoid()
-  let taken: Taken
-  if (/^multipart\/form-data/i.test(c.req.header("Content-Type") ?? "")) {
-    const papers = papersOf(await readForm(c))
-    const runId = await createRun(env, papers, {
-      id,
-      workflow,
-      mode: "live",
-      source: "api",
-      dedupeKey,
-    })
-    if (runId === id) await runnerOf(id).start(id)
-    taken = { runId }
-  } else {
-    // Decoding base64 takes more CPU time than this request has, so the Durable Object reads the body
-    const body = c.req.raw.body ?? new Blob([]).stream()
-    taken = await runnerOf(id).takeJson(body, {
-      id,
-      workflowId: workflow.id,
-      dedupeKey,
-    })
-  }
-  if ("refused" in taken) {
-    const { status, code, message } = taken.refused
-    throw new Refusal(status, code, message)
-  }
-
-  const { runId } = taken
+  const runId = await takeUpload(c, {
+    workflowId: workflow.id,
+    source: "api",
+    dedupeKey,
+  })
   // When the object restarts while we wait, the caller gets the 202 and asks again later
   await runnerOf(runId)
     .ended(runId, WAIT_MS)
@@ -89,20 +51,25 @@ export async function runFromOutside(c: Context<App>) {
   })
 }
 
-const MAX_FORM = 60 * 1024 * 1024
-export async function readForm(c: Context<App>): Promise<FormData> {
-  // A form is held in memory, and a Worker has 128 MB
-  if (Number(c.req.header("Content-Length") ?? 0) > MAX_FORM)
-    throw new Refusal(
-      413,
-      "too_large",
-      "These files are too large together. Send at most 60 MB at once."
-    )
-  return c.req.formData().catch(() => {
+/** Hashing files and decoding base64 take more CPU time than a request has, so the Durable Object reads the body. */
+export async function takeUpload(
+  c: Context<App>,
+  o: Omit<Parameters<RunRunner["takeRequest"]>[1], "id">
+): Promise<string> {
+  const id = nanoid()
+  const taken = await runnerOf(id).takeRequest(uploadOf(c), { id, ...o })
+  if ("runId" in taken) return taken.runId
+  const { status, code, message } = taken.refused
+  throw new Refusal(status, code, message)
+}
+
+export function idempotencyKey(c: Context<App>): string | null {
+  const key = c.req.header("Idempotency-Key")?.trim() || null
+  if (key && key.length > 200)
     throw new Refusal(
       400,
       "bad_request",
-      "Send the papers as multipart form data."
+      "The Idempotency-Key may have at most 200 characters."
     )
-  })
+  return key
 }

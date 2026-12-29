@@ -51,8 +51,14 @@ type Outcome = { ok: boolean; response: string; final?: boolean }
 export async function deliver(
   env: Env,
   run: RunRow,
-  d: DeliveryRow
+  d: DeliveryRow,
+  /** Remembers what was sent, in case the database does not answer right after it. */
+  sent: { has(id: string): boolean; add(id: string): void }
 ): Promise<{ again: boolean; tries: number }> {
+  if (sent.has(d.id)) {
+    await save(env, d.id, "sent", "Sent.")
+    return { again: false, tries: d.attempts }
+  }
   const tries = d.attempts + 1
   if (tries > MAX_TRIES) {
     await save(env, d.id, "failed", "Stopped while sending.")
@@ -73,6 +79,7 @@ export async function deliver(
           : "The email could not be sent.",
     }
   })
+  if (outcome.ok) sent.add(d.id)
   const again = !outcome.ok && !outcome.final && tries < MAX_TRIES
   await save(
     env,
@@ -177,7 +184,11 @@ async function sign(secret: string, text: string): Promise<string> {
 function plainValues({ readings }: RunResult) {
   const plain = (cells: Record<string, Cell>) =>
     Object.fromEntries(
-      Object.entries(cells).map(([name, cell]) => [name, cell.value])
+      // The first reading: a review changes nothing that is sent
+      Object.entries(cells).map(([name, cell]) => [
+        name,
+        (cell.original ?? cell).value,
+      ])
     )
   return {
     ...plain(readings?.cells ?? {}),

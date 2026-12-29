@@ -57,9 +57,11 @@ async function seed() {
     const workflow =
       existing.find((w) => w.name === definition.name) ??
       (await api("POST", "/api/workflows", { definition }))
-    if (workflow.status === "draft")
+    // Visitors may see the demo and try it with the sample papers
+    if (workflow.status === "draft" || !workflow.public)
       await api("POST", `/api/workflows/${workflow.id}/status`, {
-        status: "live",
+        status: workflow.status === "draft" ? "live" : workflow.status,
+        public: true,
       })
     const path = `/api/workflows/${workflow.id}/tests`
     const have = new Set((await api("GET", path)).map((t) => t.name))

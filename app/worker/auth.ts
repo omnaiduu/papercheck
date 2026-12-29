@@ -11,13 +11,28 @@ const DAYS = 7
 const TRIES_A_MINUTE = 5
 const encoder = new TextEncoder()
 
-const hash = (text: string) =>
-  crypto.subtle.digest("SHA-256", encoder.encode(text))
-export const sha256 = async (text: string) =>
-  Buffer.from(await hash(text)).toString("hex")
+type Data = string | ArrayBuffer | Uint8Array
+const hash = (data: Data) =>
+  crypto.subtle.digest(
+    "SHA-256",
+    typeof data === "string"
+      ? encoder.encode(data)
+      : (data as Uint8Array<ArrayBuffer>)
+  )
+export const sha256 = async (data: Data) =>
+  Buffer.from(await hash(data)).toString("hex")
 /** Takes the same time wherever the first difference is, and does not tell the length. */
-export async function sameText(a: string, b: string): Promise<boolean> {
+async function sameText(a: string, b: string): Promise<boolean> {
   return crypto.subtle.timingSafeEqual(await hash(a), await hash(b))
+}
+/** True when the request carries the key of the workflow with this hash. */
+export async function hasKey(c: Context<App>, keyHash: string | null) {
+  const sent = /^Bearer (\S{1,200})$/i.exec(
+    c.req.header("Authorization") ?? ""
+  )?.[1]
+  return Boolean(
+    sent && keyHash && (await sameText(await sha256(sent), keyHash))
+  )
 }
 
 const sessionKey = (env: Env) =>
@@ -51,7 +66,7 @@ const cookieOptions = {
 } as const
 
 export async function logIn(c: Context<App>, key: string) {
-  await countTry(c)
+  await countTry(c, "login")
   if (!c.env.OWNER_KEY || !(await sameText(key, c.env.OWNER_KEY)))
     throw new Refusal(401, "wrong_key", "This key is not right.")
   const end = String(Date.now() + DAYS * 86_400_000)
@@ -73,10 +88,18 @@ export async function logIn(c: Context<App>, key: string) {
 export const logOut = (c: Context<App>) =>
   setCookie(c, COOKIE, "", { ...cookieOptions, maxAge: 0 })
 
-/** Five tries a minute for each address. One IPv6 home has many addresses, so only its network part counts. */
-async function countTry(c: Context<App>) {
-  const ip = c.req.header("CF-Connecting-IP") ?? "unknown"
-  const address = ip.includes(":") ? ip.split(":").slice(0, 4).join(":") : ip
+/** One IPv6 home has many addresses, so only its network part counts: the first four of eight groups. */
+export function networkOf(ip: string): string {
+  if (!ip.includes(":")) return ip
+  const [head, tail] = ip.split("::").map((s) => (s ? s.split(":") : []))
+  const zeros = tail
+    ? Array<string>(Math.max(0, 8 - head.length - tail.length)).fill("0")
+    : []
+  return [...head, ...zeros, ...(tail ?? [])].slice(0, 4).join(":")
+}
+/** Five tries a minute for each address and each kind of request. */
+export async function countTry(c: Context<App>, what: "login" | "run") {
+  const address = `${what} ${networkOf(c.req.header("CF-Connecting-IP") ?? "unknown")}`
   const now = Date.now()
   const [, counted] = await c.env.DB.batch<{ tries: number }>([
     c.env.DB.prepare("DELETE FROM login_tries WHERE started_at < ?").bind(

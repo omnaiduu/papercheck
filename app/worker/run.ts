@@ -8,6 +8,7 @@ import type {
   Evaluation,
   MatchSet,
   Readings,
+  RunSource,
   StepKind,
   TableField,
   WorkflowDefinition,
@@ -26,9 +27,23 @@ import {
   type RunRow,
 } from "./db"
 import { asRefusal, type Refusal } from "./errors"
-import { createRun, papersFromEmail, papersFromJson } from "./intake"
+import {
+  createRun,
+  papersFromEmail,
+  papersFromJson,
+  wishesOf,
+  type NewRun,
+} from "./intake"
 import { ModelError, modelFor, type Model } from "./model"
-import { makePages, MAX_PAGES, readPageImage } from "./papers"
+import {
+  makePages,
+  MAX_PAGES,
+  papersOf,
+  readForm,
+  readPageImage,
+  type Paper,
+  type Upload,
+} from "./papers"
 import { PdfError } from "./pdf"
 import {
   answerAsk,
@@ -101,6 +116,7 @@ class Again extends Error {
 
 export type Taken =
   { runId: string } | { refused: Pick<Refusal, "status" | "code" | "message"> }
+type Ask = { id: string; workflowId: string; source: RunSource }
 type Saved<T> = {
   tries: number
   done?: { value: T; ms: number; detail: string | null }
@@ -144,32 +160,32 @@ export class RunRunner extends DurableObject<Env> {
   }
 
   // -------------------------------------------------------------- bodies too heavy for a normal request
-  takeJson(
-    body: ReadableStream<Uint8Array>,
-    o: { id: string; workflowId: string; dedupeKey: string | null }
-  ) {
-    return this.#take(o, "api", async () => ({
-      papers: await papersFromJson(body),
-      dedupeKey: o.dedupeKey,
-    }))
+  takeRequest(upload: Upload, o: Ask & Pick<NewRun, "visitor" | "dedupeKey">) {
+    return this.#take(o, async () => {
+      const { source, visitor = false, dedupeKey } = o
+      if (source === "api" && !/^multipart\/form-data/i.test(upload.type))
+        return { papers: await papersFromJson(upload.body), dedupeKey }
+      const form = await readForm(upload)
+      return {
+        papers: papersOf(form),
+        dedupeKey,
+        visitor,
+        ...(source === "website" && wishesOf(form, visitor)),
+      }
+    })
   }
   takeEmail(
     raw: ReadableStream<Uint8Array>,
     o: { id: string; workflowId: string; sender: string }
   ) {
-    return this.#take(o, "email", async () => {
+    return this.#take({ ...o, source: "email" }, async () => {
       const { papers, messageId } = await papersFromEmail(raw)
       return { papers, dedupeKey: messageId, replyTo: o.sender }
     })
   }
   async #take(
-    { id, workflowId }: { id: string; workflowId: string },
-    source: "api" | "email",
-    open: () => Promise<{
-      papers: Parameters<typeof createRun>[1]
-      dedupeKey?: string | null
-      replyTo?: string
-    }>
+    { id, workflowId, source }: Ask,
+    open: () => Promise<Partial<NewRun> & { papers: Paper[] }>
   ): Promise<Taken> {
     try {
       const { papers, ...rest } = await open()
@@ -181,7 +197,8 @@ export class RunRunner extends DurableObject<Env> {
         source,
         ...rest,
       })
-      if (runId === id) await this.start(id)
+      // Also when it is the first run of this key again: that one may have been cut off before its start
+      await (runId === id ? this.start(id) : runnerOf(runId).start(runId))
       return { runId }
     } catch (error) {
       // Classes do not survive the way back to the caller
@@ -209,9 +226,11 @@ export class RunRunner extends DurableObject<Env> {
       console.error("run", runId, error)
       const trouble = (kv.get<number>("trouble") ?? 0) + 1
       kv.put("trouble", trouble)
-      if (trouble > MAX_TROUBLE)
+      // Goes on after the run was given up, so that the sender of an email hears about it
+      if (trouble < 2 * MAX_TROUBLE)
+        await this.ctx.storage.setAlarm(Date.now() + TROUBLE_MS)
+      if (trouble >= MAX_TROUBLE)
         await this.#finish(runId, { status: "failed", error: SYSTEM })
-      else await this.ctx.storage.setAlarm(Date.now() + TROUBLE_MS)
     } finally {
       this.#busy = false
     }
@@ -221,7 +240,7 @@ export class RunRunner extends DurableObject<Env> {
     const run = await findRun(this.env, runId)
     // The workflow was deleted
     if (!run) return this.ctx.storage.deleteAll()
-    if (!hasEnded(run.status))
+    if (!hasEnded(run.status)) {
       try {
         const { verdict, reason } = await this.#check(run)
         await this.#finish(runId, {
@@ -236,9 +255,12 @@ export class RunRunner extends DurableObject<Env> {
         if (!(error instanceof Stop)) throw error
         await this.#finish(runId, { status: "failed", error: error.message })
       }
-    this.#ended = true
-    for (const done of this.#waiting) done()
-    await this.#send(runId)
+      this.#ended = true
+      for (const done of this.#waiting) done()
+      // Sending gets a turn of its own: the free plan allows 50 queries and 50 outgoing requests in each
+      return this.ctx.storage.setAlarm(Date.now())
+    }
+    await this.#send(run)
   }
 
   async #check(run: RunRow): Promise<Evaluation> {
@@ -320,14 +342,17 @@ export class RunRunner extends DurableObject<Env> {
     if (actions.length)
       await this.#step(run, "act", async () => {
         const status = run.mode === "test" ? "skipped_test" : "pending"
-        await env.DB.batch(
-          actions.map((a) =>
-            env.DB.prepare(
-              `INSERT OR IGNORE INTO deliveries (id, run_id, action_id, type, target, status, updated_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?)`
-            ).bind(nanoid(), run.id, a.id, a.type, a.target, status, now())
-          )
+        await env.DB.prepare(
+          `INSERT OR IGNORE INTO deliveries (id, run_id, action_id, type, target, status, updated_at)
+           SELECT value ->> 'key', ?1, value ->> 'id', value ->> 'type', value ->> 'target', ?2, ?3 FROM json_each(?4)`
         )
+          .bind(
+            run.id,
+            status,
+            now(),
+            JSON.stringify(actions.map((a) => ({ ...a, key: nanoid() })))
+          )
+          .run()
         return [
           null,
           run.mode === "test"
@@ -369,13 +394,15 @@ export class RunRunner extends DurableObject<Env> {
       open.map(async (f) => [await readPageImage(this.env, f.id, 1)])
     )
     const found = await sortDocuments(model, def.documents, first)
-    await this.env.DB.batch(
-      open.map((f, i) =>
-        this.env.DB.prepare(
-          "UPDATE run_files SET document = ? WHERE run_id = ? AND file_id = ?"
-        ).bind(found[i], run.id, f.id)
-      )
+    await this.env.DB.prepare(
+      `UPDATE run_files SET document = s.value ->> 'document' FROM json_each(?2) s
+       WHERE run_id = ?1 AND file_id = s.value ->> 'id'`
     )
+      .bind(
+        run.id,
+        JSON.stringify(open.map((f, i) => ({ id: f.id, document: found[i] })))
+      )
+      .run()
     return [
       files.map((f) =>
         f.document === null ? { ...f, document: found[open.indexOf(f)] } : f
@@ -493,16 +520,22 @@ export class RunRunner extends DurableObject<Env> {
     }
   }
 
-  async #send(runId: string) {
-    const run = await findRun(this.env, runId)
+  async #send(run: RunRow) {
+    const { kv } = this.ctx.storage
+    const sentBefore = {
+      has: (id: string) => kv.get(`sent:${id}`) === true,
+      add: (id: string) => kv.put(`sent:${id}`, true),
+    }
     const { results } = await this.env.DB.prepare(
       "SELECT * FROM deliveries WHERE run_id = ? AND status = 'pending'"
     )
-      .bind(runId)
+      .bind(run.id)
       .all<DeliveryRow>()
-    const sent = run
-      ? await inParallel(results, (d) => deliver(this.env, run, d))
-      : []
+    const sent = await inParallel(results, (d) =>
+      deliver(this.env, run, d, sentBefore)
+    )
+    // The owner asked to send something again meanwhile: that alarm looks at everything once more
+    if ((await this.ctx.storage.getAlarm()) !== null) return
     const open = sent
       .filter((s) => s.again)
       .map((s) => DELIVER_AGAIN_MS[s.tries - 1])

@@ -9,6 +9,7 @@ import {
   catchMail,
   catchWebhooks,
   delivered,
+  env,
   expectError,
   formDef,
   fresh,
@@ -83,6 +84,15 @@ describe("webhook addresses", () => {
     "https://0x7f.1/",
     "https://[::1]/",
     "https://[::ffff:10.0.0.1]/",
+    "https://127.0.0.1./",
+    "https://0177.0.0.1/",
+    "https://127.1/",
+    "https://user:password@hooks.example.com/",
+    "https://hooks.example.com@127.0.0.1/",
+    "https://127.0.0.1\\@hooks.example.com/",
+    "https://\uff4cocalhost/",
+    "https://127\u30020\u30020\u30021/",
+    "https://a.localhost/",
     "https://localhost/",
     "https://LOCALHOST/",
     "https://localhost./",
@@ -96,22 +106,25 @@ describe("webhook addresses", () => {
   ])("refuses %s", (url) => {
     expect(checkWebhookAddress(url)).toMatch(/\S/)
   })
-  it("never calls a refused address, wherever it is stopped", async () => {
+  it("never calls a refused address, not even one that got into the database", async () => {
     const sent = catchWebhooks()
-    const made = await asOwner("/api/workflows", {
-      json: {
-        definition: formDef({
-          actions: [webhook({ target: "https://169.254.169.254/latest" })],
-        }),
-      },
+    const definition = formDef({
+      actions: [webhook({ target: "https://169.254.169.254/latest" })],
     })
-    if (made.status !== 201) return void (await expectError(made, 400, 422))
-    const { id } = (await made.json()) as { id: string }
-    await asOwner(`/api/workflows/${id}/status`, { json: { status: "live" } })
+    await expectError(
+      await asOwner("/api/workflows", { json: { definition } }),
+      422
+    )
+    const { id } = await newWorkflow()
+    await env.DB.prepare(
+      "UPDATE workflow_versions SET definition = ? WHERE workflow_id = ?"
+    )
+      .bind(JSON.stringify(definition), id)
+      .run()
     const { delivery } = await delivered(
       (await runToEnd(id, [{ document: "form" }])).id
     )
-    expect(delivery.status).toBe("failed")
+    expect(delivery).toMatchObject({ status: "failed", attempts: 1 })
     expect(sent).toEqual([])
   })
 })

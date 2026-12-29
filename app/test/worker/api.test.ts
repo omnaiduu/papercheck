@@ -106,7 +106,6 @@ describe("visitors", () => {
     ["POST", `/api/workflows/${id}/status`, { status: "live" }],
     ["POST", `/api/workflows/${id}/key`],
     ["POST", "/api/chat", { messages: [{ role: "user", content: "hi" }] }],
-    ["POST", `/api/workflows/${id}/runs`, "form"],
     ["POST", `/api/workflows/${id}/tests`, "form"],
     ["POST", `/api/workflows/${id}/tests/run`],
     ["DELETE", `/api/tests/${id}`],
@@ -151,7 +150,7 @@ describe("visitors", () => {
         body: "{{reason}}",
       },
     ]
-    const w = await newWorkflow(formDef({ actions }))
+    const w = await newWorkflow(formDef({ actions }), "live", true)
     expect(w.emailAddress).toMatch(/^check-[^@\s]+@example\.test$/)
     expect(w.definition.actions.map((a) => a.target)).toEqual(
       actions.map((a) => a.target)
@@ -187,7 +186,9 @@ describe("visitors", () => {
       expected: "pass",
     })
     expect(JSON.stringify(run)).toContain("secret-path-123")
-    const r = await call(`/api/runs/${run.id}`)
+    const r = await call(`/api/runs/${run.id}`, {
+      headers: { Authorization: `Bearer ${await newKey(w.id)}` },
+    })
     expect(r.status).toBe(200)
     expect(await r.text()).not.toContain("secret-path-123")
   })
@@ -202,7 +203,7 @@ describe("workflows", () => {
       definition: formDef(),
       explanation: explain(formDef()),
     })
-    const list = await json<WorkflowSummary[]>(call("/api/workflows"))
+    const list = await json<WorkflowSummary[]>(asOwner("/api/workflows"))
     expect(list).toContainEqual(
       expect.objectContaining({
         id: w.id,
@@ -259,9 +260,11 @@ describe("workflows", () => {
     ["a field that is not there", { definition: formDef({ fields: [] }) }],
     ["no definition", {}],
   ])("are refused with %s", async (_, body) => {
-    const before = (await json<unknown[]>(call("/api/workflows"))).length
+    const before = (await json<unknown[]>(asOwner("/api/workflows"))).length
     await expectError(await asOwner("/api/workflows", { json: body }), 400, 422)
-    expect(await json<unknown[]>(call("/api/workflows"))).toHaveLength(before)
+    expect(await json<unknown[]>(asOwner("/api/workflows"))).toHaveLength(
+      before
+    )
   })
   it("answers bad requests with a plain error", async () => {
     await expectError(
@@ -331,32 +334,39 @@ describe("uploads", () => {
     b.set(png())
     return b
   }
-  it.each<[string, Upload[], Record<string, string>?]>([
+  it.each<[string, number, Upload[], Record<string, string>?]>([
     [
       "text that calls itself a PNG",
+      415,
       [{ bytes: text("hello, I am not a picture") }],
     ],
     [
       "a program that calls itself a PDF",
+      415,
       [{ bytes: text("MZ program"), name: "a.pdf", mime: "application/pdf" }],
     ],
     [
       "a GIF",
+      415,
       [{ bytes: text("GIF89a......"), name: "a.gif", mime: "image/gif" }],
     ],
-    ["one bad file among good ones", [{}, { bytes: text("nope") }]],
-    ["an empty file", [{ bytes: new Uint8Array(0) }]],
-    ["no file", []],
-    ["11 files", Array.from({ length: 11 }, () => ({}))],
-    ["more than 10 MB", [{ bytes: big(10 * 1024 * 1024 + 1) }]],
-    ["a kind of paper the workflow does not have", [{ document: "passport" }]],
-    ["an unknown mode", [{}], { mode: "pretend" }],
-  ])("refuses %s and starts no run", async (_, files, extra) => {
+    ["one bad file among good ones", 415, [{}, { bytes: text("nope") }]],
+    ["an empty file", 415, [{ bytes: new Uint8Array(0) }]],
+    ["no file", 400, []],
+    ["11 files", 413, Array.from({ length: 11 }, () => ({}))],
+    ["more than 10 MB", 413, [{ bytes: big(10 * 1024 * 1024 + 1) }]],
+    [
+      "a kind of paper the workflow does not have",
+      422,
+      [{ document: "passport" }],
+    ],
+    ["an unknown mode", 422, [{}], { mode: "pretend" }],
+  ])("refuses %s and starts no run", async (_, status, files, extra) => {
     const w = await newWorkflow()
-    await expectError(await upload(w.id, files, extra), 400, 413, 415, 422)
-    expect(await json<unknown[]>(call(`/api/workflows/${w.id}/runs`))).toEqual(
-      []
-    )
+    await expectError(await upload(w.id, files, extra), status)
+    expect(
+      await json<unknown[]>(asOwner(`/api/workflows/${w.id}/runs`))
+    ).toEqual([])
     expect(await json<Session>(asOwner("/api/session"))).toMatchObject({
       pagesLeft: Number(env.PAGES_PER_DAY),
     })
@@ -406,10 +416,11 @@ describe("uploads", () => {
         document: "form",
       },
     ])
-    if (r.status !== 202) return void (await expectError(r, 400, 413, 422))
+    expect(r.status).toBe(202)
     expect(await finished((await json<RunSummary>(r)).id)).toMatchObject({
       status: "failed",
       verdict: null,
+      error: expect.stringContaining("21 pages"),
     })
   })
   it("lists runs by mode and verdict", async () => {
@@ -421,9 +432,9 @@ describe("uploads", () => {
       expected: "pass",
     })
     const ids = async (q: string) =>
-      (await json<RunSummary[]>(call(`/api/workflows/${w.id}/runs${q}`))).map(
-        (r) => r.id
-      )
+      (
+        await json<RunSummary[]>(asOwner(`/api/workflows/${w.id}/runs${q}`))
+      ).map((r) => r.id)
     expect((await ids("")).sort()).toEqual([live.id, test.id].sort())
     expect(await ids("?mode=live")).toEqual([live.id])
     expect(await ids("?mode=test")).toEqual([test.id])
@@ -460,9 +471,9 @@ describe("the daily page limit", () => {
       429
     )
     expect(error.code).toBe("daily_limit")
-    expect(await json<unknown[]>(call(`/api/workflows/${w.id}/runs`))).toEqual(
-      []
-    )
+    expect(
+      await json<unknown[]>(asOwner(`/api/workflows/${w.id}/runs`))
+    ).toEqual([])
     expect(await json<Session>(call("/api/session"))).toMatchObject({
       pagesLeft: limit - used,
     })

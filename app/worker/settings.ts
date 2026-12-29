@@ -35,8 +35,8 @@ export async function webhookSecret(env: Env): Promise<string> {
 
 // ---------------------------------------------------------------- the daily page limit
 const utcDay = () => new Date().toISOString().slice(0, 10)
-export const pageLimit = (env: Env) => Number(env.PAGES_PER_DAY) || 0
-export const DAILY_LIMIT =
+const pageLimit = (env: Env) => Number(env.PAGES_PER_DAY) || 0
+const DAILY_LIMIT =
   "The daily page limit of this app is used up. It starts again at midnight UTC."
 
 export async function pagesLeft(env: Env): Promise<number> {

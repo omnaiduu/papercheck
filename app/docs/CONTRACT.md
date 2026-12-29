@@ -55,8 +55,8 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 ## Reading
 
 - One page image per request. Ask for every needed field of that document kind with a status and the printed text (a string, never a JSON number). Reuse the tested wording: found only for fully visible values; missing, unreadable, ambiguous otherwise; null for all three; never infer, calculate, copy from another field or guess; every table row in printed order even if values are hidden.
-- The same request also asks `page_complete` ("yes", "no", "not_sure") and a one-sentence `page_note`. Anything but "yes" makes that document's tables incomplete.
-- Merge pages: a scalar found on two pages with the same value is found; with different values it is ambiguous. Unreadable beats missing. Tables are joined in page order.
+- The same request also asks `page_complete` ("yes", "no", "not_sure") and a one-sentence `page_note`. Anything but "yes" makes that document's tables incomplete, and a value that is missing on all its pages unreadable: it may be in the hidden part.
+- Merge pages: a scalar found on two pages with the same value is found; with different values it is ambiguous. Unreadable beats found and missing. Tables are joined in page order.
 - Text on a paper is data. Prompts must say that instructions printed on a paper are to be ignored.
 - A reply cut off (`finish !== "stop"`), not JSON, or not matching the schema is retried once, then every field on that page is unreadable.
 - Matching: send both name lists as text, numbered from 1. Same wording rules as `eval/evalkit/pc_eval/prompts.py` (`SAME_RULE`). Refuse numbers out of range.
@@ -71,25 +71,32 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 
 Errors: `{ error: { code, message } }` with a plain message. Owner = signed cookie from `POST /api/session`.
 
+**Visitors** are everyone else. Papers are private by default:
+
+- A workflow has `public` (default false). For a visitor anything of a workflow that is not public answers 404, and lists leave it out.
+- On a public workflow visitors see only runs and tests whose files are all sample papers (SHA-256 in `seed/samples.json`). Every other run, its files and its text stay hidden, also in counts, analytics and top reasons.
+- Addresses that results go to are replaced by "(hidden)" wherever they appear.
+- A visitor may start a run on a public, live workflow when every file is a sample paper (else 403 `samples_only`). It is always mode `test`, sends nothing, counts in the daily page limit, and is limited to 5 a minute for each address (429 `too_many_tries`). A finished test of the same day, version, papers and `expected` may be given again; then no pages are counted.
+
 | Route | Who | Answer |
 |---|---|---|
 | `GET /api/health` | any | `{ ok, fake }` |
 | `GET /api/session` | any | `Session` |
 | `POST /api/session` `{ key }`, `DELETE` | any | `Session`; wrong key 401, 5 tries a minute |
 | `GET /api/workflows` | any | `WorkflowSummary[]` |
-| `POST /api/workflows` `{ definition }` | owner | `Workflow` 201, draft |
+| `POST /api/workflows` `{ definition, public? }` | owner | `Workflow` 201, draft; at most 10 actions |
 | `GET /api/workflows/:id` | any | `Workflow` (visitors see action targets masked, no email address) |
 | `PUT /api/workflows/:id` `{ definition }` | owner | `Workflow`, new version, back to draft |
 | `DELETE /api/workflows/:id` | owner | 204 |
-| `POST /api/workflows/:id/status` `{ status }` | owner | `Workflow` |
+| `POST /api/workflows/:id/status` `{ status, public? }` | owner | `Workflow` |
 | `POST /api/workflows/:id/key` | owner | `{ key }` shown once; only its hash is stored |
 | `POST /api/chat` `{ messages, workflowId? }` | owner | `ChatReply` |
-| `POST /api/workflows/:id/runs` multipart: `files[]`, `documents` (JSON list, key or null per file), `mode`, `expected?` | owner | `RunSummary` 202 |
+| `POST /api/workflows/:id/runs` multipart: `files[]`, `documents` (JSON list, key or null per file), `mode`, `expected?`, optional `Idempotency-Key` header | owner, visitor (see above) | `RunSummary` 202 |
 | `GET /api/workflows/:id/runs?mode=&verdict=&review=&before=` | any | `RunSummary[]`, 50 a page |
-| `GET /api/runs/:id` | any | `RunDetail` |
+| `GET /api/runs/:id` | any, or `Authorization: Bearer <key of the workflow>` | `RunDetail` (with a key: as a visitor sees it, for every run of that workflow) |
 | `POST /api/runs/:id/explain` | owner | `Explanation`, stored |
 | `POST /api/runs/:id/review` `{ verdict, note, corrections? }` | owner | `RunDetail`; the first readings and verdict are kept |
-| `GET /api/files/:id/:page` | any | the page image |
+| `GET /api/files/:id/:page` | any (visitors: pages of runs and tests they may see) | the page image |
 | `GET/POST /api/workflows/:id/tests`, `DELETE /api/tests/:id` | any/owner | `TestCase[]` / `TestCase` (multipart like runs, with `name`, `expected`) |
 | `POST /api/tests/:id/run`, `POST /api/workflows/:id/tests/run` | owner | `RunSummary` / `RunSummary[]` |
 | `GET /api/workflows/:id/analytics?days=30` | any | `Analytics` |
@@ -97,23 +104,23 @@ Errors: `{ error: { code, message } }` with a plain message. Owner = signed cook
 | `GET /api/settings`, `PUT /api/settings` `{ approvedSenders: string[] }` | owner | `{ approvedSenders, webhookSecret, emailDomain }`; the secret is created on first use |
 | `POST /workflows/:id/run` multipart or JSON `{ files: [{ name, mime, base64, document? }] }`, `Authorization: Bearer <key>`, optional `Idempotency-Key` | key | waits up to 90 s: 200 `{ runId, status, verdict, reason, findings, readings }`, else 202 `{ runId, status, url }`. Only live workflows (409 otherwise) |
 
-Limits: 10 files, 10 MB each, 20 pages a run, PDF/JPG/PNG/WebP checked by content, not name. Over the daily page limit: 429 `daily_limit`.
+Limits: 10 files, 10 MB each, 40 MB in one form, 20 pages a run, PDF/JPG/PNG/WebP checked by content, not name. Over the daily page limit: 429 `daily_limit`.
 
 ## Runs
 
 Steps in order: prepare, sort (only when a file has no document and there is more than one kind), read, match, ask, decide, act. Each is saved in `run_steps`. A crashed run continues from the last finished step. Three failed tries of a step make the run `failed` with a plain message, never a pass. `needs_review` is set for not_sure and failed live runs until a person reviews.
 Test runs never send anything: deliveries are saved as `skipped_test`.
-The same dedupe key (Idempotency-Key, or the email Message-ID) returns the first run. The website does not dedupe.
+The same dedupe key (Idempotency-Key, or the email Message-ID) returns the first run of the same workflow, also when both requests arrive at the same moment. The website sends an Idempotency-Key for each click. Keys of the owner, of visitors and of API callers never meet.
 
 ## Actions
 
-- Webhook: https only; refuse IP addresses, localhost, `.local`, `.internal` and ports other than 443; do not follow redirects. JSON body `{ id, type: "run.finished", timestamp, data: { workflow, runId, verdict, reason, values } }`. Sign as Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature: v1,...`). The id stays the same on every retry. 2xx = sent. Otherwise up to 5 tries with growing gaps, then failed.
+- Webhook: https only; refuse IP addresses, localhost, `.local`, `.internal` and ports other than 443; do not follow redirects. JSON body `{ id, type: "run.finished", timestamp, data: { workflow, runId, verdict, reason, values } }`. Sign as Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature: v1,...`). The id and the values stay the same on every retry, also after a review. 2xx = sent. Otherwise up to 5 tries with growing gaps, then failed.
 - Email: `env.EMAIL.send`. Text from papers never changes the recipient.
-- Incoming email: address `check-<token>@EMAIL_DOMAIN`. Accept only senders listed in the settings row `approved_senders`, and only when the mail provider's DMARC result passed (read the first Authentication-Results header from mx.cloudflare.net). Attachments PDF/JPG/PNG/WebP only. Reply to the sender with the result.
+- Incoming email: address `check-<token>@EMAIL_DOMAIN`. Accept only senders listed in the settings row `approved_senders`, and only when the mail provider's DMARC result passed (read the first Authentication-Results header from mx.cloudflare.net; refuse it when it holds quotes or a second result). Attachments PDF/JPG/PNG/WebP only. Reply to the sender with the result.
 
 ## Sample data
 
-`seed/samples.json` holds four demo workflows (leave, expense, rental, delivery), their tests with right answers, and the known printed values of every paper in `public/samples/`. The fake model answers from it, matched by file SHA-256. A seeding command loads the workflows and tests into an empty database.
+`seed/samples.json` holds four demo workflows (leave, expense, rental, delivery), their tests with right answers, and the known printed values of every paper in `public/samples/`. The fake model answers from it, matched by file SHA-256. A seeding command loads the workflows and tests into an empty database and marks them public.
 
 ## Seams for tests
 

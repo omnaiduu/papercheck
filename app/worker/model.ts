@@ -134,7 +134,7 @@ type Answer = {
 }
 
 /** The usual shape is OpenAI's. Older models answer with `response`, and the REST API wraps both in `result`. */
-export function readAnswer(answer: unknown): { text: string; finish: string } {
+function readAnswer(answer: unknown): { text: string; finish: string } {
   const a = (answer ?? {}) as Answer
   if (a.result) return readAnswer(a.result)
   const choice = a.choices?.[0]
@@ -189,7 +189,7 @@ function typeOf(value: unknown) {
   return Number.isInteger(value) ? "integer" : typeof value
 }
 /** Extra keys are allowed: nobody reads them. */
-export function conforms(schema: JsonSchema, value: unknown): boolean {
+function conforms(schema: JsonSchema, value: unknown): boolean {
   if (schema.type && ![schema.type].flat().includes(typeOf(value))) return false
   if (schema.enum && !schema.enum.includes(value as string)) return false
   if (Array.isArray(value))

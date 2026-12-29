@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest"
 import type { Finding, RunSummary } from "../../shared/types"
 import { setModelForTests } from "../../worker/model"
 import {
+  asOwner,
   badForm,
   base64,
   call,
@@ -41,7 +42,7 @@ const post = (
     ...(body instanceof FormData ? { body } : { json: body }),
   })
 const runs = async (id: string) =>
-  (await (await call(`/api/workflows/${id}/runs`)).json()) as RunSummary[]
+  (await (await asOwner(`/api/workflows/${id}/runs`)).json()) as RunSummary[]
 
 describe("POST /workflows/:id/run", () => {
   it.each([

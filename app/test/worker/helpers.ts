@@ -425,9 +425,12 @@ export async function setting(key: string, value: string) {
 // ---------------------------------------------------------------- workflows and runs
 export async function newWorkflow(
   definition = formDef(),
-  status: "draft" | "live" | "paused" = "live"
+  status: "draft" | "live" | "paused" = "live",
+  shown = false
 ): Promise<Workflow> {
-  const r = await asOwner("/api/workflows", { json: { definition } })
+  const r = await asOwner("/api/workflows", {
+    json: { definition, public: shown },
+  })
   expect(r.status, await r.clone().text()).toBe(201)
   const made = (await r.json()) as Workflow
   if (status === "draft") return made

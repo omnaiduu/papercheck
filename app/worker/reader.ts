@@ -187,13 +187,18 @@ export function mergePages(
     })
     for (const f of needed) {
       if (isTable(f)) readings.tables[f.name] = mergeTable(f, own, parse)
-      else
-        readings.cells[f.name] = mergeCells(
+      else {
+        const cell = mergeCells(
           f.type,
           own.map((p) =>
             parse(f.type, p.answer?.fields[f.name] ?? UNREADABLE, p.page)
           )
         )
+        // Nobody can say that a value is missing while a part of the paper is hidden
+        const hidden = own.some((p) => p.answer?.page_complete !== "yes")
+        if (cell.status === "missing" && hidden) cell.status = "unreadable"
+        readings.cells[f.name] = cell
+      }
     }
   }
   return readings
@@ -219,7 +224,7 @@ function numbersOn({ answer }: PageReading, needed: Field[]): string[] {
     )
 }
 
-/** Doubt on any page wins over a value, except when another page simply could not be read. */
+/** Doubt on any page wins over a value: the other page may say something else. */
 function mergeCells(type: FieldType, cells: Cell[]): Cell {
   const first = (status: CellStatus) => cells.find((c) => c.status === status)
   const found = cells.filter((c) => c.status === "found")
@@ -233,8 +238,8 @@ function mergeCells(type: FieldType, cells: Cell[]): Cell {
     }
   return (
     first("ambiguous") ??
-    found[0] ??
     first("unreadable") ??
+    found[0] ??
     first("missing") ?? { status: "missing", value: null, source: null }
   )
 }

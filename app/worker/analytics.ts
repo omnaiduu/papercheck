@@ -1,5 +1,6 @@
 import type { Analytics, Counts, RunSource, Verdict } from "../shared/types"
-import { HAS_ENDED } from "./db"
+import { HAS_ENDED, masked, type StoredWorkflow } from "./db"
+import { runShown, testShown } from "./samples"
 
 const DAY = 86_400_000
 const noCounts = (): Counts => ({
@@ -13,31 +14,32 @@ const noCounts = (): Counts => ({
 /** Days are UTC days. Only runs that have ended count. */
 export async function analytics(
   env: Env,
-  workflowId: string,
+  owner: boolean,
+  { id: workflowId, definition }: StoredWorkflow,
   days: number
 ): Promise<Analytics> {
   const names = Array.from({ length: days }, (_, i) =>
     new Date(Date.now() - (days - 1 - i) * DAY).toISOString().slice(0, 10)
   )
-  const LIVE = `workflow_id = ?1 AND mode = 'live'`
+  const LIVE = `workflow_id = ?1 AND mode = 'live' AND ${runShown(owner)}`
   const [groups, reasons, waiting, tests] = (await env.DB.batch([
     env.DB.prepare(
       `SELECT substr(created_at, 1, 10) AS day, source, CASE status WHEN 'failed' THEN 'failed' ELSE verdict END AS result,
          count(*) AS n, count(duration_ms) AS timed, total(duration_ms) AS ms
-       FROM runs WHERE ${LIVE} AND ${HAS_ENDED} AND created_at >= ?2 GROUP BY 1, 2, 3`
+       FROM runs r WHERE ${LIVE} AND ${HAS_ENDED} AND created_at >= ?2 GROUP BY 1, 2, 3`
     ).bind(workflowId, names[0]),
     env.DB.prepare(
-      `SELECT reason AS text, count(*) AS count FROM runs
+      `SELECT reason AS text, count(*) AS count FROM runs r
        WHERE ${LIVE} AND status = 'done' AND verdict <> 'pass' AND reason IS NOT NULL AND created_at >= ?2
        GROUP BY reason ORDER BY count DESC, text LIMIT 5`
     ).bind(workflowId, names[0]),
     env.DB.prepare(
-      `SELECT count(*) AS n FROM runs WHERE ${LIVE} AND needs_review = 1`
+      `SELECT count(*) AS n FROM runs r WHERE ${LIVE} AND needs_review = 1`
     ).bind(workflowId),
     env.DB.prepare(
       `SELECT t.expected, r.status, r.verdict, r.finished_at FROM test_cases t LEFT JOIN runs r ON r.id =
          (SELECT id FROM runs WHERE test_case_id = t.id AND ${HAS_ENDED} ORDER BY created_at DESC LIMIT 1)
-       WHERE t.workflow_id = ?1`
+       WHERE t.workflow_id = ?1 AND ${testShown(owner)}`
     ).bind(workflowId),
   ])) as [
     D1Result<{
@@ -86,7 +88,7 @@ export async function analytics(
     sources,
     averageMs: timed ? Math.round(ms / timed) : null,
     waitingForReview: waiting.results[0].n,
-    topReasons: reasons.results,
+    topReasons: masked(owner, reasons.results, definition.actions),
     tests: {
       total: tests.results.length,
       right,

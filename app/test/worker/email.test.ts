@@ -4,9 +4,9 @@ import type { RunSummary, Workflow } from "../../shared/types"
 import worker from "../../worker/index"
 import { setModelForTests } from "../../worker/model"
 import {
+  asOwner,
   badForm,
   base64,
-  call,
   catchMail,
   env,
   finished,
@@ -117,7 +117,7 @@ async function receive(o: Options = {}) {
   outbox.push(...replies)
 }
 const runs = async () =>
-  (await (await call(`/api/workflows/${w.id}/runs`)).json()) as RunSummary[]
+  (await (await asOwner(`/api/workflows/${w.id}/runs`)).json()) as RunSummary[]
 
 describe("incoming email", () => {
   it("from an approved sender starts a live run and gets the result back", async () => {
@@ -140,6 +140,15 @@ describe("incoming email", () => {
     for (let i = 0; i < 100 && !answered(); i++) await pause(20)
     expect(answered()).toBe(true)
   })
+  it("reads the real header of Cloudflare, with its comments", async () => {
+    await receive({
+      auth: [
+        "mx.cloudflare.net; dkim=pass header.d=company.test header.s=s1 header.b=abc; dmarc=pass header.from=company.test policy.dmarc=none; spf=none (mx.cloudflare.net: no SPF records found for postmaster@mail.company.test) smtp.helo=mail.company.test; spf=pass (mx.cloudflare.net: domain of anna@company.test designates 192.0.2.1 as permitted sender) smtp.mailfrom=anna@company.test; arc=none smtp.remote-ip=192.0.2.1",
+        FAIL,
+      ],
+    })
+    expect(await runs()).toHaveLength(1)
+  })
   it("compares the sender without case", async () => {
     await receive({ from: OWNER.toUpperCase() })
     expect(await runs()).toHaveLength(1)
@@ -152,6 +161,26 @@ describe("incoming email", () => {
       { auth: ["mx.cloudflare.net; spf=pass smtp.mailfrom=company.test"] },
     ],
     ["no result at all", { auth: [] }],
+    [
+      "a quote that hides the real result and ends in a second header",
+      {
+        auth: [
+          PASS.replace(
+            "dmarc=pass",
+            'dkim=fail header.s=dmarc=pass; dmarc=pass header.from=company.test "; dmarc=fail'
+          ),
+          '" x',
+        ],
+      },
+    ],
+    [
+      "a second result inside the real header",
+      {
+        auth: [
+          `${FAIL.replace("dmarc=fail", 'x=dmarc=pass"; dmarc=fail')}; spf=pass smtp.mailfrom="; dmarc=pass header.from=company.test x\\""@evil.test`,
+        ],
+      },
+    ],
     ["a second, forged result after the real one", { auth: [FAIL, PASS] }],
     [
       "a result written by someone else",

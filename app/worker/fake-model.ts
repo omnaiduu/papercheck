@@ -3,15 +3,14 @@
  * It knows only the sample papers, by their SHA-256. Every other paper has all values missing and may be incomplete.
  */
 import samples from "../seed/samples.json"
+import { sha256 } from "./auth"
 import type { JsonSchema, Model, ModelRequest } from "./model"
 import { numbered, readTalk } from "./prompts"
+import { SAMPLES } from "./samples"
 
 type Known = { status: string; source: string | null }
 type Paper = Record<string, Known | Record<string, Known>[]>
 
-const names = new Map(
-  Object.entries(samples.files).map(([name, f]) => [f.sha256, name])
-)
 const papers = Object.fromEntries(
   Object.entries(samples.files).map(([name, f]) => [
     name,
@@ -26,7 +25,7 @@ const tests: { files: object }[] = samples.workflows.flatMap(
 export const fakeModel: Model = {
   async complete(r) {
     const [kind, ...rest] = r.tag.split(":")
-    const file = r.images[0] && names.get(await sha256(r.images[0].bytes))
+    const file = r.images[0] && SAMPLES.get(await sha256(r.images[0].bytes))
     const answer = {
       sort: () => sort(r, file),
       read: () => read(r, file),
@@ -44,14 +43,6 @@ export const fakeModel: Model = {
     if (!answer) throw new Error(`The fake model has no answer for ${r.tag}.`)
     return { text: JSON.stringify(answer()), finish: "stop" }
   },
-}
-
-async function sha256(bytes: Uint8Array) {
-  const hash = await crypto.subtle.digest(
-    "SHA-256",
-    bytes as Uint8Array<ArrayBuffer>
-  )
-  return Buffer.from(hash).toString("hex")
 }
 
 const part = (schema: object | undefined, key: string) =>
