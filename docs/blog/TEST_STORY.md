@@ -244,6 +244,8 @@ For the three rows, the model wrote no doubt at all and called the list complete
 
 For the three totals, the number was right but taken from another line, although the prompt says "not the subtotal, the cash given".
 
+**A second look found the cause of the total mistakes.** Six of the 20 covered-total pages print a subtotal. The model used another line on all six, and on none of the 14 others. Three were stopped only by a doubt about the list, so with a rule about the total alone 6 of 20 pass, not 3. The amount was right each time only because subtotal and total were equal. With tax on top it would be wrong; we have not tested that. A replay also showed that "trust the list if it adds up" would clear 4 needless doubts and create 12 wrong passes. Details: [`eval/results/field_doubt`](../../eval/results/field_doubt/README.md).
+
 ### Was the old reader really safer?
 
 It passed 1 and 1 where the new one passed 3 and 3. That is too few to prove a difference. And part of its safety was luck:

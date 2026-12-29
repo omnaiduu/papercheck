@@ -19,6 +19,16 @@ Plan and marks: `eval/field_doubt/PLAN.md`, pushed before the run (4f42d78). `re
 - **Clear receipts, 16 not answered.** In 14 the model suspected hidden rows: 8 times because of the dataset's own blur above the first item, 6 times because of a cover we had drawn elsewhere, twice even below the total. On the other 2 pages, both of receipt R190, an item name printed on two lines was read as two items, the second without a price. Each page is described in [`docs/blog/TEST_STORY.md`](../../../docs/blog/TEST_STORY.md).
 - With the old reader 3 requests timed out, with the new one 1. These count as "not sure".
 
+## A second look, without new model calls (29 December)
+
+The saved answers were replayed through the app's current code: the same verdicts on all 120 pages.
+
+- **Covered total: the cause is a printed subtotal.** Of the 20 pages, 6 print a subtotal. The model took a number from another line on **6 of 6**, and on 0 of the 14 without one, although the cash line of T46 and R69 shows the same amount.
+- **3 of 20 is too kind.** Three of the six were stopped only by a doubt about the item list. Replayed with a rule about the total alone ("at most 1,000,000"), **6 of 20 pass**. This uses the same readings; the prompt for such a rule is shorter and was not tried.
+- **The amount was right all six times only because subtotal and total were equal** on all six. No page had a covered total with tax added on top. There the same mistake would give a wrong number, and "items add up to the total" would pass because items add up to the subtotal.
+- **Covered row: 0 of 20 missed where a real row was hidden, 3 of 20 where we added a row** so that the rest still added up. Too few to say that the difference is real.
+- **"Trust the list if it adds up" is a bad fix.** It would clear 4 of the 16 needless "not sure" and turn 12 covered pages (10 rows, 2 totals) into wrong passes.
+
 ## Limits
 
 3 against 1 is too few to say that the new reader misses more covered rows. 40 receipts make all 120 pages. The covers are drawn. This ran on a rented copy of the model, not on Cloudflare. These receipts are now seen and cannot prove a further change.

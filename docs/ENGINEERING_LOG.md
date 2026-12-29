@@ -485,3 +485,15 @@ With the owner's yes, migration 0006 was applied and the app deployed at about 1
 **Checked live, as a visitor, with real Qwen.** Typed a leave rule, answered one question from the chat, saved it and uploaded the sample leave form: "problem", 2 days asked and 1 left, in 4.3 seconds. A second browser could not open the result. The owner's time zone is set, so "today" in a rule is their day.
 
 **Not checked live:** a visitor's email, and the deletion after 24 hours.
+
+## 29 December 2026 — Why a covered total can pass
+
+The owner asked to look into the weak spots. No new model calls: the saved answers of the 120 doubt pages were replayed through the current code, with the same verdicts.
+
+- **Cause found.** When the total is covered and a subtotal is printed, the model took a number from another line, 6 times of 6. Without a printed subtotal: 0 of 14.
+- **Worse than we wrote.** 3 of 20 passed, but 3 more were stopped only by a doubt about the item list. With a rule about the total alone, 6 of 20 pass.
+- **Not tested yet:** a covered total with tax on top. There the number itself would be wrong.
+- **Covered rows:** all three misses are pages where we added a row to keep the sum right. Where a real row was hidden, 0 of 20 were missed.
+- **An idea rejected:** trusting a list because it adds up would clear 4 needless doubts and make 12 wrong passes.
+
+Suggested, not built: the model also returns the words printed beside a single value, such as "SUB TOTAL", and the app checks that they fit what was asked. [Details](../eval/results/field_doubt/README.md).
