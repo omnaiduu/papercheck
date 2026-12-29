@@ -136,6 +136,35 @@ export const parts = (counts: Counts) => [
     fill: "bg-(--fill-failed)",
   },
 ]
+/** The same counts in words: icon, answer, number. */
+export function Counted({
+  counts,
+  className,
+}: {
+  counts: Counts
+  className?: string
+}) {
+  return (
+    <ul
+      className={cn(
+        "flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-muted-foreground tabular-nums",
+        className
+      )}
+    >
+      {parts(counts)
+        .filter((p) => p.key !== "failed" || p.n > 0)
+        .map((p) => (
+          <li key={p.key} className="flex items-center gap-1.5">
+            <p.icon className={cn("size-3.5", p.text)} aria-hidden />
+            {p.label}{" "}
+            <span className="font-medium text-foreground">
+              {p.n.toLocaleString("en")}
+            </span>
+          </li>
+        ))}
+    </ul>
+  )
+}
 export function VerdictBar({
   counts,
   className,

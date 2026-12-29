@@ -33,7 +33,7 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { verdictList, verdicts } from "@/components/verdict"
 import { cn } from "@/lib/utils"
 
-export const whenText = (when: Verdict[]) =>
+const whenText = (when: Verdict[]) =>
   when.length === 3
     ? "After every run"
     : `When the answer is ${when.map((v) => verdicts[v].label.toLowerCase()).join(" or ")}`

@@ -12,10 +12,10 @@ import { healthQuery, sessionQuery } from "@/lib/queries"
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   {
-    // Not awaited: no page has to wait for these.
-    loader: ({ context }) => {
-      void context.queryClient.prefetchQuery(sessionQuery)
+    // Runs beside the loader of the page. Owners and visitors see different pages, so the session is awaited.
+    loader: async ({ context }) => {
       void context.queryClient.prefetchQuery(healthQuery)
+      await context.queryClient.prefetchQuery(sessionQuery)
     },
     head: () => ({ meta: [{ title: "Papercheck" }] }),
     component: () => (

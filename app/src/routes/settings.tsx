@@ -2,28 +2,20 @@ import { useState } from "react"
 import { useForm } from "@tanstack/react-form"
 import { useQuery, useQueryClient } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
-import { EyeIcon, EyeOffIcon, LockIcon } from "lucide-react"
+import { EyeIcon, EyeOffIcon } from "lucide-react"
 import { toast } from "sonner"
 import { z } from "zod"
+import { CopyButton } from "@/components/copy-button"
 import { useOwner } from "@/components/owner"
 import {
   ErrorState,
   Page,
   PageHeader,
-  Panel,
+  OwnerOnly,
   RowsSkeleton,
   SettingRow,
 } from "@/components/page"
-import { CopyButton } from "@/components/understood"
 import { Button } from "@/components/ui/button"
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty"
 import {
   Field,
   FieldDescription,
@@ -32,6 +24,7 @@ import {
 } from "@/components/ui/field"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
+import { useAction } from "@/hooks/use-action"
 import { api, type Settings } from "@/lib/api"
 import { sessionQuery, settingsQuery } from "@/lib/queries"
 
@@ -42,7 +35,7 @@ export const Route = createFileRoute("/settings")({
 })
 
 function SettingsPage() {
-  const { owner, signIn } = useOwner()
+  const { owner } = useOwner()
   const session = useQuery(sessionQuery)
   const { data, error, refetch } = useQuery({
     ...settingsQuery,
@@ -56,25 +49,7 @@ function SettingsPage() {
       />
       <div className="mt-8">
         {!owner && !session.isPending ? (
-          <Panel>
-            <Empty className="py-14">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <LockIcon />
-                </EmptyMedia>
-                <EmptyTitle>Only the owner sees these</EmptyTitle>
-                <EmptyDescription>
-                  They hold email addresses and a secret. Everything else is
-                  open for you to look at.
-                </EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>
-                <Button variant="outline" onClick={signIn}>
-                  Owner sign in
-                </Button>
-              </EmptyContent>
-            </Empty>
-          </Panel>
+          <OwnerOnly />
         ) : error && !data ? (
           <ErrorState error={error} retry={() => void refetch()} />
         ) : !data ? (
@@ -122,7 +97,13 @@ const split = (text: string) => [
 ]
 function Senders({ settings }: { settings: Settings }) {
   const client = useQueryClient()
-  const { report } = useOwner()
+  const save = useAction({
+    mutationFn: api.saveSettings,
+    onSuccess: (saved) => {
+      client.setQueryData(settingsQuery.queryKey, saved)
+      toast.success("Approved senders saved.")
+    },
+  })
   const form = useForm({
     defaultValues: { senders: settings.approvedSenders.join("\n") },
     validators: {
@@ -139,17 +120,7 @@ function Senders({ settings }: { settings: Settings }) {
         }),
       }),
     },
-    onSubmit: async ({ value }) => {
-      try {
-        client.setQueryData(
-          settingsQuery.queryKey,
-          await api.saveSettings(split(value.senders))
-        )
-        toast.success("Approved senders saved.")
-      } catch (error) {
-        report(error as Error)
-      }
-    },
+    onSubmit: ({ value }) => save.run(split(value.senders)),
   })
   return (
     <form
@@ -180,13 +151,14 @@ function Senders({ settings }: { settings: Settings }) {
           </Field>
         )}
       </form.Field>
-      <form.Subscribe selector={(s) => s.isSubmitting}>
-        {(busy) => (
-          <Button type="submit" size="sm" className="w-fit" disabled={busy}>
-            {busy && <Spinner />}Save senders
-          </Button>
-        )}
-      </form.Subscribe>
+      <Button
+        type="submit"
+        size="sm"
+        className="w-fit"
+        disabled={save.isPending}
+      >
+        {save.isPending && <Spinner />}Save senders
+      </Button>
     </form>
   )
 }

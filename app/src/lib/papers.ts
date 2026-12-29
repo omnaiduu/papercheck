@@ -1,7 +1,7 @@
 /** Turns whatever a person drops into upright page images. */
 export const MAX_FILES = 10
 export const MAX_PAGES = 20
-export const MAX_BYTES = 10 * 1024 * 1024
+const MAX_BYTES = 10 * 1024 * 1024
 export const ACCEPT = ".pdf,.jpg,.jpeg,.png,.webp"
 const PAGE_WIDTH = 1240
 const LONGEST_SIDE = 1754
@@ -9,7 +9,7 @@ const LONGEST_SIDE = 1754
 const FINE_SIDE = 1800
 const FINE_BYTES = 2 * 1024 * 1024
 
-export class PaperError extends Error {}
+class PaperError extends Error {}
 
 const isPdf = (file: File) =>
   file.type === "application/pdf" || /\.pdf$/i.test(file.name)

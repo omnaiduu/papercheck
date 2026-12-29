@@ -9,7 +9,6 @@ import type {
   AskAnswer,
   TableReading,
   Verdict,
-  WorkedExample,
   WorkflowDefinition,
 } from "@shared/types"
 import type { Paper } from "./paper"
@@ -41,7 +40,7 @@ const table = (
   ),
 })
 
-export interface Scenario {
+interface Scenario {
   files: { name: string; document: string; paper: Paper }[]
   readings: Readings
   matches?: MatchSet[]
@@ -52,8 +51,6 @@ export interface Scenario {
 export interface MockWorkflow {
   id: string
   definition: WorkflowDefinition
-  explanation: string[]
-  examples: WorkedExample[]
   scenarios: Record<Verdict, Scenario>
 }
 
@@ -179,29 +176,6 @@ const leave: MockWorkflow = {
       },
     ],
   },
-  explanation: [
-    "Days asked for must equal the number of days from the first day to the last day, counting both.",
-    "The employee must have signed.",
-    "The line manager must have signed.",
-    "If any of these cannot be read, the answer is not sure.",
-  ],
-  examples: [
-    {
-      description:
-        "9 to 13 February, 5 days asked for, both signatures present.",
-      verdict: "pass",
-    },
-    {
-      description:
-        "9 to 13 February, 6 days asked for, both signatures present.",
-      verdict: "problem",
-    },
-    {
-      description:
-        "Dates and days agree, but the manager's signature line is covered.",
-      verdict: "not_sure",
-    },
-  ],
   scenarios: {
     pass: {
       files: leaveFiles(leavePaper("5", "R. Adeyemi")),
@@ -411,25 +385,6 @@ const claims: MockWorkflow = {
       },
     ],
   },
-  explanation: [
-    "The claimed items must add up to the total claimed, give or take 0.01.",
-    "Every claimed item must also be on the receipts.",
-    "For every claimed item, the amount claimed must be no more than the amount paid.",
-  ],
-  examples: [
-    {
-      description: "Three items, three receipts, amounts equal, total correct.",
-      verdict: "pass",
-    },
-    {
-      description: "Dinner claimed at 48.20, receipt shows 38.20.",
-      verdict: "problem",
-    },
-    {
-      description: "One receipt is cut off at the edge of the photo.",
-      verdict: "not_sure",
-    },
-  ],
   scenarios: {
     pass: {
       files: expenseFiles([
@@ -658,26 +613,6 @@ const rental: MockWorkflow = {
     },
     actions: [],
   },
-  explanation: [
-    "The landlord and the tenant must both be named.",
-    "The deposit must be no more than 2 times the monthly rent.",
-    "The tenant must have signed.",
-    "AI opinion: must the landlord give notice before entering? The answer has to be yes.",
-  ],
-  examples: [
-    {
-      description: "Rent 1,000, deposit 2,000, signed, 24 hours notice.",
-      verdict: "pass",
-    },
-    {
-      description: "Rent 1,000, deposit 2,500, signed, 24 hours notice.",
-      verdict: "problem",
-    },
-    {
-      description: "Everything agrees, but nothing is said about entering.",
-      verdict: "not_sure",
-    },
-  ],
   scenarios: {
     pass: {
       files: rentFiles("2,300.00"),
@@ -887,24 +822,6 @@ const delivery: MockWorkflow = {
       },
     ],
   },
-  explanation: [
-    "The order number on the delivery note must be the same as on the purchase order.",
-    "For every ordered item, the delivered quantity must equal the ordered quantity.",
-  ],
-  examples: [
-    {
-      description: "Same order number, every quantity equal.",
-      verdict: "pass",
-    },
-    {
-      description: "100 cement bags ordered, 90 delivered.",
-      verdict: "problem",
-    },
-    {
-      description: "A quantity on the delivery note is covered by a stain.",
-      verdict: "not_sure",
-    },
-  ],
   scenarios: {
     pass: {
       files: deliveryFiles([

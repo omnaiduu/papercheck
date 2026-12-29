@@ -56,6 +56,7 @@ export function OwnerProvider({ children }: { children: ReactNode }) {
         client.getQueryData(sessionQuery.queryKey) ??
         (await client.ensureQueryData(sessionQuery).catch(() => null))
       if (known?.owner) return action()
+      // Only the last request goes on, so clicking twice does not do it twice.
       waiting.current = action
       setAsked({ what })
     },
@@ -102,8 +103,9 @@ export function OwnerProvider({ children }: { children: ReactNode }) {
             done={() => {
               setAsked(null)
               void client.invalidateQueries()
-              waiting.current?.()
+              const next = waiting.current
               waiting.current = null
+              next?.()
             }}
           />
         </DialogContent>
@@ -144,8 +146,8 @@ function SignInForm({ what, done }: { what: string | null; done: () => void }) {
         </DialogTitle>
         <DialogDescription className="leading-relaxed">
           {what
-            ? `You are visiting, so you can look at everything here. To ${what}, sign in with the owner key.`
-            : "Visitors can look at everything. The owner can also change workflows and send papers."}
+            ? `You are visiting, so you can look around and try sample papers. To ${what}, sign in with the owner key.`
+            : "Visitors can look around and try sample papers. The owner can also change workflows and send their own papers."}
         </DialogDescription>
       </DialogHeader>
       <form.Field name="key">

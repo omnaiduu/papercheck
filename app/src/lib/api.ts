@@ -81,8 +81,8 @@ function papers(files: PaperFile[]) {
   form.append("documents", JSON.stringify(files.map((f) => f.document)))
   return form
 }
-const post = <T>(path: string, form: FormData) =>
-  call<T>(path, { method: "POST", body: form })
+const post = <T>(path: string, form: FormData, headers?: HeadersInit) =>
+  call<T>(path, { method: "POST", body: form, headers })
 
 export interface RunFilters {
   mode?: RunMode
@@ -110,8 +110,10 @@ export const api = {
   updateWorkflow: (id: string, definition: WorkflowDefinition) =>
     send<Workflow>("PUT", `/api/workflows/${id}`, { definition }),
   deleteWorkflow: (id: string) => send<void>("DELETE", `/api/workflows/${id}`),
-  setStatus: (id: string, status: WorkflowStatus) =>
-    send<Workflow>("POST", `/api/workflows/${id}/status`, { status }),
+  setStatus: (
+    id: string,
+    change: { status: WorkflowStatus; public?: boolean }
+  ) => send<Workflow>("POST", `/api/workflows/${id}/status`, change),
   createKey: (id: string) =>
     send<{ key: string }>("POST", `/api/workflows/${id}/key`),
   chat: (messages: ChatMessage[], workflowId?: string) =>
@@ -130,12 +132,16 @@ export const api = {
     workflowId: string,
     files: PaperFile[],
     mode: RunMode,
-    expected?: Verdict
+    expected: Verdict | null,
+    /** The same key never starts a second run. */
+    key: string
   ) => {
     const form = papers(files)
     form.append("mode", mode)
     if (expected) form.append("expected", expected)
-    return post<RunSummary>(`/api/workflows/${workflowId}/runs`, form)
+    return post<RunSummary>(`/api/workflows/${workflowId}/runs`, form, {
+      "Idempotency-Key": key,
+    })
   },
   run: (id: string) => call<RunDetail>(`/api/runs/${id}`),
   explainRun: (id: string) =>

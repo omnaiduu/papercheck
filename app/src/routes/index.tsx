@@ -1,95 +1,126 @@
-import { useSuspenseQuery } from "@tanstack/react-query"
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query"
 import { Link, createFileRoute } from "@tanstack/react-router"
-import { ArrowRightIcon, PlusIcon } from "lucide-react"
+import { InboxIcon, PlusIcon } from "lucide-react"
 import type { WorkflowSummary } from "@shared/types"
+import { useOwner } from "@/components/owner"
 import { Page, PageHeader } from "@/components/page"
 import { Button } from "@/components/ui/button"
-import { StatusLabel, VerdictBar, parts } from "@/components/verdict"
+import { Counted, StatusLabel, VerdictBar } from "@/components/verdict"
 import { plural } from "@/lib/format"
-import { workflowsQuery } from "@/lib/queries"
+import { waitingQuery, workflowsQuery } from "@/lib/queries"
+import { hasSamples } from "@/lib/samples"
 
 export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
     await context.queryClient.ensureQueryData(workflowsQuery)
     return { crumbs: [{ label: "Workflows", to: "/" }] }
   },
+  head: () => ({ meta: [{ title: "Workflows · Papercheck" }] }),
   component: Workflows,
 })
 
 function Workflows() {
+  const { owner } = useOwner()
   const { data: workflows } = useSuspenseQuery(workflowsQuery)
-  if (workflows.length === 0) return <FirstWorkflow />
+  const { data: waiting = [] } = useQuery({
+    ...waitingQuery,
+    enabled: owner,
+  })
+  if (workflows.length === 0) return <FirstWorkflow owner={owner} />
+  const rows = workflows
+    .map((workflow) => ({
+      workflow,
+      waiting: waiting.filter((r) => r.workflowId === workflow.id).length,
+    }))
+    .sort((a, b) => b.waiting - a.waiting)
   return (
     <Page>
-      <PageHeader
-        title="Workflows"
-        description="Each one is a rule in your own words, and the papers it checks."
-        actions={
-          <Button size="lg" asChild>
-            <Link to="/workflows/new">
-              <PlusIcon data-icon="inline-start" />
-              New workflow
-            </Link>
-          </Button>
-        }
-      />
-      <ul className="mt-8 grid gap-3">
-        {workflows.map((w) => (
-          <li key={w.id}>
-            <WorkflowRow workflow={w} />
-          </li>
+      {owner ? (
+        <PageHeader
+          title="Workflows"
+          description="Each one is a rule in your own words, and the papers it checks."
+          actions={
+            <Button size="lg" asChild>
+              <Link to="/workflows/new">
+                <PlusIcon data-icon="inline-start" />
+                New workflow
+              </Link>
+            </Button>
+          }
+        />
+      ) : (
+        <PageHeader
+          title="Check papers against a rule in plain English"
+          description="Pick a rule and try a sample paper. You see the answer, the reason, and what was read from the paper."
+        />
+      )}
+      <ul className="mt-8 divide-y rounded-xl border bg-card">
+        {rows.map((row) => (
+          <Row key={row.workflow.id} {...row} owner={owner} />
         ))}
       </ul>
     </Page>
   )
 }
 
-function WorkflowRow({ workflow: w }: { workflow: WorkflowSummary }) {
+function Row({
+  workflow: w,
+  waiting,
+  owner,
+}: {
+  workflow: WorkflowSummary
+  waiting: number
+  owner: boolean
+}) {
   return (
-    <Link
-      to="/workflows/$id"
-      params={{ id: w.id }}
-      className="group grid gap-4 rounded-xl border bg-card p-4 transition-colors outline-none hover:border-foreground/20 focus-visible:ring-2 focus-visible:ring-ring sm:p-5 md:grid-cols-[1fr_23rem] md:gap-10"
-    >
+    // The name is the link for the whole row. Other links lie above it.
+    <li className="relative grid items-center gap-x-10 gap-y-4 p-4 transition-colors first:rounded-t-xl last:rounded-b-xl hover:bg-muted/40 sm:p-5 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <h2 className="font-medium">{w.name}</h2>
-          <StatusLabel status={w.status} />
+          <h2 className="min-w-0 font-medium">
+            <Link
+              to="/workflows/$id"
+              params={{ id: w.id }}
+              className="block break-words outline-none after:absolute after:inset-0 after:rounded-[inherit] focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
+            >
+              {w.name}
+            </Link>
+          </h2>
+          {owner && <StatusLabel status={w.status} />}
+          {waiting > 0 && (
+            <Link
+              to="/workflows/$id/runs"
+              params={{ id: w.id }}
+              search={{ show: "review" }}
+              className="relative inline-flex h-6 items-center gap-1.5 rounded-full border border-unsure/25 bg-unsure/10 px-2 text-xs font-medium text-unsure outline-none hover:border-unsure/50 focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <InboxIcon className="size-3.5" aria-hidden />
+              {waiting} {waiting === 1 ? "needs" : "need"} review
+            </Link>
+          )}
         </div>
-        <p className="mt-1.5 line-clamp-2 max-w-[62ch] text-sm/6 text-muted-foreground">
+        <p className="mt-1 line-clamp-3 max-w-[68ch] text-sm/6 text-muted-foreground sm:line-clamp-2">
           {w.sentence}
         </p>
       </div>
-      <div className="flex flex-col justify-center gap-2.5">
-        {w.counts.total === 0 ? (
-          <span className="flex items-center gap-1.5 text-sm text-muted-foreground group-hover:text-foreground">
-            No papers checked yet
-            <ArrowRightIcon
-              className="size-3.5 transition-transform group-hover:translate-x-0.5"
-              aria-hidden
-            />
-          </span>
-        ) : (
-          <>
-            <VerdictBar counts={w.counts} />
-            <div className="flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-muted-foreground tabular-nums">
-              {parts(w.counts)
-                .filter((p) => p.key !== "failed" || p.n > 0)
-                .map((p) => (
-                  <span key={p.key} className="flex items-center gap-1.5">
-                    <p.icon className={`size-3.5 ${p.text}`} aria-hidden />
-                    {p.label}{" "}
-                    <span className="font-medium text-foreground">{p.n}</span>
-                  </span>
-                ))}
-            </div>
-            <span className="sr-only">
-              {plural(w.counts.total, "live run")}
-            </span>
-          </>
-        )}
-      </div>
-    </Link>
+      {owner && w.counts.total > 0 ? (
+        <div>
+          <p className="sr-only">{plural(w.counts.total, "live run")}</p>
+          <VerdictBar counts={w.counts} />
+          <Counted counts={w.counts} className="mt-2.5" />
+        </div>
+      ) : owner || (w.status === "live" && hasSamples(w.name)) ? (
+        <Button
+          variant="outline"
+          className="relative w-fit lg:justify-self-end"
+          asChild
+        >
+          <Link to="/workflows/$id/check" params={{ id: w.id }}>
+            {hasSamples(w.name) ? "Try a sample paper" : "Check papers"}
+          </Link>
+        </Button>
+      ) : null}
+    </li>
   )
 }
 
@@ -107,10 +138,11 @@ const steps = [
     "Drop files here, or send them by email. Each one comes back as pass, problem or not sure.",
   ],
 ]
-function FirstWorkflow() {
+function FirstWorkflow({ owner }: { owner: boolean }) {
+  const { signIn } = useOwner()
   return (
     <Page className="max-w-3xl sm:py-16">
-      <h1 className="text-3xl font-semibold tracking-tight text-balance">
+      <h1 className="text-3xl font-semibold tracking-tight">
         Check papers against a rule you write yourself
       </h1>
       <ol className="mt-10 grid gap-7">
@@ -128,9 +160,18 @@ function FirstWorkflow() {
           </li>
         ))}
       </ol>
-      <Button size="lg" className="mt-10" asChild>
-        <Link to="/workflows/new">Write your first rule</Link>
-      </Button>
+      {owner ? (
+        <Button size="lg" className="mt-10" asChild>
+          <Link to="/workflows/new">Write your first rule</Link>
+        </Button>
+      ) : (
+        <div className="mt-10 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+          <Button size="lg" onClick={signIn}>
+            Owner sign in
+          </Button>
+          Nothing has been opened to visitors yet.
+        </div>
+      )}
     </Page>
   )
 }

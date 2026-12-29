@@ -1,6 +1,12 @@
 import type { ReactNode } from "react"
 import { Link } from "@tanstack/react-router"
-import { CloudOffIcon, FileQuestionIcon } from "lucide-react"
+import {
+  CloudOffIcon,
+  FileQuestionIcon,
+  LockIcon,
+  type LucideIcon,
+} from "lucide-react"
+import { useOwner } from "@/components/owner"
 import { Button } from "@/components/ui/button"
 import {
   Empty,
@@ -47,9 +53,11 @@ export function PageHeader({
     <header className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div className="min-w-0">
         {above}
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight wrap-anywhere">
+          {title}
+        </h1>
         {description && (
-          <div className="mt-1.5 max-w-[62ch] text-sm/6 text-muted-foreground">
+          <div className="mt-1.5 max-w-[62ch] text-sm/6 wrap-anywhere text-muted-foreground">
             {description}
           </div>
         )}
@@ -79,7 +87,7 @@ export function Section({
   return (
     <section className={className}>
       <div className="mb-3 flex min-h-7 flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0 flex-1 basis-40">
           <h2 className="text-sm font-medium">{title}</h2>
           {description && (
             <p className="mt-0.5 text-sm text-muted-foreground">
@@ -139,53 +147,109 @@ export function RowsSkeleton({ rows = 5 }: { rows?: number }) {
   )
 }
 
-export function ErrorState({
+/** A place with nothing in it: what it is, and what to do next. */
+export function Nothing({
+  icon: Icon,
+  title,
+  text,
+  children,
+  isPage,
+  ...props
+}: {
+  icon: LucideIcon
+  title: string
+  text: ReactNode
+  children?: ReactNode
+  /** The whole page is this, so the title is its main heading. */
+  isPage?: boolean
+  role?: "alert"
+}) {
+  return (
+    <Panel>
+      <Empty className="py-14" {...props}>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <Icon />
+          </EmptyMedia>
+          <EmptyTitle role="heading" aria-level={isPage ? 1 : 2}>
+            {title}
+          </EmptyTitle>
+          <EmptyDescription>{text}</EmptyDescription>
+        </EmptyHeader>
+        {children && (
+          <EmptyContent className="flex-row flex-wrap justify-center">
+            {children}
+          </EmptyContent>
+        )}
+      </Empty>
+    </Panel>
+  )
+}
+
+export const LoadError = ({
   error,
   retry,
+  isPage,
 }: {
   error: Error
   retry: () => void
-}) {
+  isPage?: boolean
+}) => (
+  <Nothing
+    isPage={isPage}
+    role="alert"
+    icon={CloudOffIcon}
+    title="This could not be loaded"
+    text={error.message}
+  >
+    <Button onClick={retry}>Try again</Button>
+  </Nothing>
+)
+export const ErrorState = (props: Parameters<typeof LoadError>[0]) => (
+  <Page>
+    <LoadError {...props} isPage />
+  </Page>
+)
+export function NotFoundState() {
+  const { owner, signIn } = useOwner()
   return (
     <Page>
-      <Empty role="alert" className="min-h-80">
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <CloudOffIcon />
-          </EmptyMedia>
-          <EmptyTitle>This page could not be loaded</EmptyTitle>
-          <EmptyDescription>{error.message}</EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent className="flex-row justify-center">
-          <Button onClick={retry}>Try again</Button>
-          <Button variant="outline" asChild>
-            <Link to="/">All workflows</Link>
+      <title>Not found · Papercheck</title>
+      <Nothing
+        isPage
+        role="alert"
+        icon={FileQuestionIcon}
+        title="There is nothing here"
+        text={
+          owner
+            ? "It may have been deleted, or the address may be wrong."
+            : "The address may be wrong, or only the owner can see it."
+        }
+      >
+        <Button variant="outline" asChild>
+          <Link to="/">All workflows</Link>
+        </Button>
+        {!owner && (
+          <Button variant="ghost" onClick={signIn}>
+            Owner sign in
           </Button>
-        </EmptyContent>
-      </Empty>
+        )}
+      </Nothing>
     </Page>
   )
 }
-export function NotFoundState() {
+export function OwnerOnly() {
+  const { signIn } = useOwner()
   return (
-    <Page>
-      <Empty className="min-h-80">
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <FileQuestionIcon />
-          </EmptyMedia>
-          <EmptyTitle>There is nothing here</EmptyTitle>
-          <EmptyDescription>
-            It may have been deleted, or the address may be wrong.
-          </EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
-          <Button variant="outline" asChild>
-            <Link to="/">All workflows</Link>
-          </Button>
-        </EmptyContent>
-      </Empty>
-    </Page>
+    <Nothing
+      icon={LockIcon}
+      title="Only the owner sees this"
+      text="It holds email addresses, live papers or a secret."
+    >
+      <Button variant="outline" onClick={signIn}>
+        Owner sign in
+      </Button>
+    </Nothing>
   )
 }
 

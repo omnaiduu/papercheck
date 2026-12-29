@@ -1,18 +1,11 @@
 import { useInfiniteQuery } from "@tanstack/react-query"
 import { Link, createFileRoute } from "@tanstack/react-router"
-import { ListFilterIcon } from "lucide-react"
+import { FileUpIcon, ListFilterIcon } from "lucide-react"
 import { z } from "zod"
-import { ErrorState, Panel, RowsSkeleton } from "@/components/page"
+import { useOwner } from "@/components/owner"
+import { LoadError, Nothing, RowsSkeleton } from "@/components/page"
 import { RunList } from "@/components/run-list"
 import { Button } from "@/components/ui/button"
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty"
 import {
   Select,
   SelectContent,
@@ -24,6 +17,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { verdictList, verdicts } from "@/components/verdict"
 import type { RunFilters } from "@/lib/api"
 import { runsQuery } from "@/lib/queries"
+import { tabTitle } from "@/lib/title"
 
 const show = ["review", ...verdictList] as const
 export const Route = createFileRoute("/workflows/$id/runs")({
@@ -36,6 +30,7 @@ export const Route = createFileRoute("/workflows/$id/runs")({
     void context.queryClient.prefetchInfiniteQuery(
       runsQuery(params.id, filters(deps))
     ),
+  head: ({ matches }) => tabTitle("Runs", matches),
   component: Runs,
 })
 const filters = (s: {
@@ -52,6 +47,7 @@ const filters = (s: {
 
 function Runs() {
   const { id } = Route.useParams()
+  const { owner } = useOwner()
   const search = Route.useSearch()
   const navigate = Route.useNavigate()
   const query = useInfiniteQuery(runsQuery(id, filters(search)))
@@ -76,7 +72,9 @@ function Runs() {
                 {verdicts[v].label}
               </SelectItem>
             ))}
-            <SelectItem value="review">Waiting for review</SelectItem>
+            {owner && (
+              <SelectItem value="review">Waiting for review</SelectItem>
+            )}
           </SelectContent>
         </Select>
         <Select value={search.mode ?? "all"} onValueChange={pick("mode")}>
@@ -91,43 +89,34 @@ function Runs() {
         </Select>
       </div>
       {query.error && !runs ? (
-        <ErrorState error={query.error} retry={() => void query.refetch()} />
+        <LoadError error={query.error} retry={() => void query.refetch()} />
       ) : !runs ? (
         <RowsSkeleton rows={7} />
       ) : runs.length === 0 ? (
-        <Panel>
-          <Empty className="py-14">
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <ListFilterIcon />
-              </EmptyMedia>
-              <EmptyTitle>
-                {filtered ? "No runs match" : "No runs yet"}
-              </EmptyTitle>
-              <EmptyDescription>
-                {filtered
-                  ? "Try a wider choice."
-                  : "Every set of papers you send appears here with its answer."}
-              </EmptyDescription>
-            </EmptyHeader>
-            <EmptyContent>
-              {filtered ? (
-                <Button
-                  variant="outline"
-                  onClick={() => void navigate({ search: {} })}
-                >
-                  Show all runs
-                </Button>
-              ) : (
-                <Button asChild>
-                  <Link to="/workflows/$id/check" params={{ id }}>
-                    Check papers
-                  </Link>
-                </Button>
-              )}
-            </EmptyContent>
-          </Empty>
-        </Panel>
+        <Nothing
+          icon={filtered ? ListFilterIcon : FileUpIcon}
+          title={filtered ? "No runs match" : "No runs yet"}
+          text={
+            filtered
+              ? "Try a wider choice."
+              : "Every set of papers you send appears here with its answer."
+          }
+        >
+          {filtered ? (
+            <Button
+              variant="outline"
+              onClick={() => void navigate({ search: {} })}
+            >
+              Show all runs
+            </Button>
+          ) : (
+            <Button variant="outline" asChild>
+              <Link to="/workflows/$id/check" params={{ id }}>
+                {owner ? "Check papers" : "Try a sample paper"}
+              </Link>
+            </Button>
+          )}
+        </Nothing>
       ) : (
         <>
           <RunList runs={runs} />

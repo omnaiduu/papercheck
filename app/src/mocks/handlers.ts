@@ -15,6 +15,7 @@ import type {
   WorkflowDefinition,
   WorkflowSummary,
 } from "@shared/types"
+import { examples, explain } from "@shared/explain"
 import { mockWorkflows, type MockWorkflow } from "./data"
 import { drawPaper } from "./paper"
 
@@ -61,7 +62,8 @@ export function makeHandlers({
         status: (["paused", "live", "draft", "live"] as const)[i]!,
         version: [3, 2, 1, 5][i]!,
         definition: structuredClone(source.definition),
-        explanation: source.explanation,
+        explanation: explain(source.definition),
+        public: i !== 0,
         emailAddress: `check-${source.id.slice(3)}4f9a@papers.papercheck.example`,
         createdAt: iso(now - (60 - i * 9) * DAY),
         updatedAt: iso(now - (i * 3 + 1) * DAY),
@@ -367,6 +369,7 @@ export function makeHandlers({
     version,
     definition,
     explanation,
+    public: shared,
     emailAddress,
     createdAt,
     updatedAt,
@@ -377,6 +380,7 @@ export function makeHandlers({
       version,
       definition,
       explanation,
+      public: shared,
       emailAddress,
       createdAt,
       updatedAt,
@@ -402,7 +406,9 @@ export function makeHandlers({
   const missing = () => fail(404, "not_found", "We could not find that.")
   const closed = () =>
     isOwner ? null : fail(401, "sign_in", "Sign in as the owner to do that.")
-  const flowOf = (flowId: unknown) => flows.find((f) => f.id === flowId)
+  const visible = (f: Stored) => isOwner || f.public
+  const flowOf = (flowId: unknown) =>
+    flows.find((f) => f.id === flowId && visible(f))
 
   function start(
     flow: Stored,
@@ -441,12 +447,13 @@ export function makeHandlers({
     }),
     http.get("/api/workflows", () =>
       HttpResponse.json(
-        flows.map((f): WorkflowSummary => ({
+        flows.filter(visible).map((f): WorkflowSummary => ({
           id: f.id,
           name: f.definition.name,
           sentence: f.definition.sentence,
           status: f.status,
           version: f.version,
+          public: f.public,
           updatedAt: f.updatedAt,
           counts: count(of(f.id, "live")),
         }))
@@ -467,7 +474,8 @@ export function makeHandlers({
           status: "draft",
           version: 1,
           definition,
-          explanation: source.explanation,
+          explanation: explain(definition),
+          public: false,
           emailAddress: null,
           createdAt: iso(Date.now()),
           updatedAt: iso(Date.now()),
@@ -503,14 +511,14 @@ export function makeHandlers({
       )
       return new HttpResponse(null, { status: 204 })
     }),
-    http.post<{ id: string }, { status: Workflow["status"] }>(
+    http.post<{ id: string }, Partial<Pick<Workflow, "status" | "public">>>(
       "/api/workflows/:id/status",
       async ({ params, request }) => {
         const flow = flowOf(params.id)
         if (!flow) return missing()
         const refused = closed()
         if (refused) return refused
-        flow.status = (await request.json()).status
+        Object.assign(flow, await request.json())
         return HttpResponse.json(strip(flow))
       }
     ),
@@ -552,8 +560,8 @@ export function makeHandlers({
           message:
             "Here is what I understood. Check the examples. If they match what you expect, approve it.",
           draft: flow?.definition ?? source.definition,
-          explanation: source.explanation,
-          examples: source.examples,
+          explanation: explain(source.definition),
+          examples: examples(source.definition),
         })
       }
     ),
@@ -563,11 +571,11 @@ export function makeHandlers({
       const form = await request.formData()
       const run = start(
         flow,
-        form.get("mode") as RunMode,
-        "problem",
+        isOwner ? (form.get("mode") as RunMode) : "test",
+        (form.get("expected") as Verdict | null) ?? "problem",
         (form.get("expected") as Verdict | null) ?? null
       )
-      return closed() ?? HttpResponse.json(summary(run), { status: 202 })
+      return HttpResponse.json(summary(run), { status: 202 })
     }),
     http.get("/api/workflows/:id/runs", ({ params, request }) => {
       const q = new URL(request.url).searchParams

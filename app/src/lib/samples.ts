@@ -1,4 +1,4 @@
-import type { Verdict, WorkflowDefinition } from "@shared/types"
+import type { Verdict, Workflow } from "@shared/types"
 
 export interface Sample {
   name: string
@@ -50,15 +50,21 @@ const samples: Record<string, Sample[]> = {
   ],
 }
 
+/** For lists, where the kinds of paper are not known. */
+export const hasSamples = (workflowName: string) => workflowName in samples
+
 export function samplesFor({
-  name,
-  documents,
-}: Pick<WorkflowDefinition, "name" | "documents">) {
+  definition: { name, documents },
+}: Pick<Workflow, "definition">) {
   const known = new Set(documents.map((d) => d.key))
   return (samples[name] ?? []).filter((s) =>
     s.files.every((f) => known.has(f.document))
   )
 }
+
+/** Visitors can only use a workflow that is live. */
+export const canTry = (workflow: Workflow, owner: boolean) =>
+  (owner || workflow.status === "live") && samplesFor(workflow).length > 0
 
 /** The same bytes the server knows, so the practice answers match. */
 export async function loadSample(sample: Sample) {

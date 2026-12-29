@@ -1,7 +1,5 @@
 import { useState } from "react"
-import { useForm } from "@tanstack/react-form"
 import {
-  useMutation,
   useQuery,
   useQueryClient,
   useSuspenseQuery,
@@ -18,11 +16,9 @@ import {
   XIcon,
 } from "lucide-react"
 import { toast } from "sonner"
-import { z } from "zod"
-import type { DocumentKind, TestCase, Verdict } from "@shared/types"
+import type { TestCase } from "@shared/types"
 import { useOwner } from "@/components/owner"
-import { ErrorState, Panel, RowsSkeleton, Section } from "@/components/page"
-import { PaperPicker, usePapers } from "@/components/paper-picker"
+import { LoadError, Nothing, RowsSkeleton, Section } from "@/components/page"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -34,39 +30,25 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty"
-import { Field, FieldError, FieldLabel } from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
+import { Dialog, DialogContent } from "@/components/ui/dialog"
 import { Spinner } from "@/components/ui/spinner"
 import { VerdictBadge } from "@/components/verdict"
-import { VerdictChoice } from "@/components/verdict-choice"
+import { useAction } from "@/hooks/use-action"
 import { api } from "@/lib/api"
 import { ago, plural } from "@/lib/format"
 import { testsQuery, unfinished, workflowQuery } from "@/lib/queries"
 import { cn } from "@/lib/utils"
+import { tabTitle } from "@/lib/title"
+import { AddTest } from "@/components/add-test"
 
 export const Route = createFileRoute("/workflows/$id/tests")({
   loader: ({ context, params }) =>
     void context.queryClient.prefetchQuery(testsQuery(params.id)),
+  head: ({ matches }) => tabTitle("Tests", matches),
   component: Tests,
 })
 
-export type Outcome = "right" | "wrong" | "stopped" | "running" | "never"
+type Outcome = "right" | "wrong" | "stopped" | "running" | "never"
 export function outcomeOf({
   lastRun,
   expected,
@@ -95,38 +77,31 @@ const looks = {
 function Tests() {
   const { id } = Route.useParams()
   const client = useQueryClient()
-  const { asOwner, report } = useOwner()
+  const { owner } = useOwner()
   const { data: workflow } = useSuspenseQuery(workflowQuery(id))
   const { data: tests, error, refetch } = useQuery(testsQuery(id))
   const [adding, setAdding] = useState(false)
   const [deleting, setDeleting] = useState<TestCase | null>(null)
   const refresh = () => client.invalidateQueries({ queryKey: ["workflow", id] })
 
-  const runAll = useMutation({
+  const runAll = useAction({
     mutationFn: () => api.runTests(id),
     onSuccess: refresh,
-    onError: report,
   })
-  const runOne = useMutation({
+  const runOne = useAction({
     mutationFn: (test: string) => api.runTest(test),
     onSuccess: refresh,
-    onError: report,
   })
-  const remove = useMutation({
+  const remove = useAction({
     mutationFn: (test: string) => api.deleteTest(test),
     onSuccess: () => {
       toast("Test deleted.")
       return refresh()
     },
-    onError: report,
   })
 
   const add = (
-    <Button
-      size="sm"
-      variant="outline"
-      onClick={() => asOwner("add a test", () => setAdding(true))}
-    >
+    <Button size="sm" variant="outline" onClick={() => setAdding(true)}>
       <PlusIcon data-icon="inline-start" />
       Add a test
     </Button>
@@ -152,6 +127,7 @@ function Tests() {
         }
         description="Papers you already know the answer to. Run them after every change to the rule."
         action={
+          owner &&
           tests &&
           tests.length > 0 && (
             <div className="flex shrink-0 gap-2">
@@ -159,7 +135,7 @@ function Tests() {
               <Button
                 size="sm"
                 disabled={running || runAll.isPending}
-                onClick={() => asOwner("run the tests", () => runAll.mutate())}
+                onClick={() => void runAll.run()}
               >
                 {running || runAll.isPending ? (
                   <Spinner />
@@ -173,25 +149,17 @@ function Tests() {
         }
       >
         {error && !tests ? (
-          <ErrorState error={error} retry={() => void refetch()} />
+          <LoadError error={error} retry={() => void refetch()} />
         ) : !tests ? (
           <RowsSkeleton rows={4} />
         ) : tests.length === 0 ? (
-          <Panel>
-            <Empty className="py-14">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <FlaskConicalIcon />
-                </EmptyMedia>
-                <EmptyTitle>No tests yet</EmptyTitle>
-                <EmptyDescription>
-                  Save a few papers with the right answer: one good, one with a
-                  mistake, one hard to read.
-                </EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>{add}</EmptyContent>
-            </Empty>
-          </Panel>
+          <Nothing
+            icon={FlaskConicalIcon}
+            title="No tests yet"
+            text="Save a few papers with the right answer: one good, one with a mistake, one hard to read."
+          >
+            {owner && add}
+          </Nothing>
         ) : (
           <ul className="divide-y rounded-xl border bg-card">
             {tests.map((test) => {
@@ -210,7 +178,7 @@ function Tests() {
                       {test.files.map((f) => f.name).join(", ")}
                     </p>
                   </div>
-                  <dl className="order-3 col-span-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground md:order-none md:col-span-1">
+                  <dl className="order-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground md:order-none">
                     <div className="flex items-center gap-2">
                       <dt>Right answer</dt>
                       <dd>
@@ -252,32 +220,27 @@ function Tests() {
                       </Link>
                     )}
                   </div>
-                  <div className="order-4 col-span-2 flex justify-end gap-1 md:order-none md:col-span-1">
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={`Run ${test.name}`}
-                      disabled={
-                        outcome === "running" ||
-                        (runOne.isPending && runOne.variables === test.id)
-                      }
-                      onClick={() =>
-                        asOwner("run a test", () => runOne.mutate(test.id))
-                      }
-                    >
-                      <PlayIcon />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon-sm"
-                      aria-label={`Delete ${test.name}`}
-                      onClick={() =>
-                        asOwner("delete a test", () => setDeleting(test))
-                      }
-                    >
-                      <Trash2Icon />
-                    </Button>
-                  </div>
+                  {owner && (
+                    <div className="order-4 flex justify-end gap-1 md:order-none">
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={`Run ${test.name}`}
+                        disabled={outcome === "running" || runOne.isPending}
+                        onClick={() => void runOne.run(test.id)}
+                      >
+                        <PlayIcon />
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        aria-label={`Delete ${test.name}`}
+                        onClick={() => setDeleting(test)}
+                      >
+                        <Trash2Icon />
+                      </Button>
+                    </div>
+                  )}
                 </li>
               )
             })}
@@ -312,7 +275,7 @@ function Tests() {
             <AlertDialogCancel>Keep it</AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
-              onClick={() => deleting && remove.mutate(deleting.id)}
+              onClick={() => deleting && void remove.run(deleting.id)}
             >
               Delete test
             </AlertDialogAction>
@@ -320,108 +283,5 @@ function Tests() {
         </AlertDialogContent>
       </AlertDialog>
     </>
-  )
-}
-
-function AddTest({
-  id,
-  documents,
-  done,
-}: {
-  id: string
-  documents: DocumentKind[]
-  done: () => void
-}) {
-  const { report } = useOwner()
-  const papers = usePapers()
-  const [noPapers, setNoPapers] = useState(false)
-  const form = useForm({
-    defaultValues: { name: "", expected: null as Verdict | null },
-    validators: {
-      onSubmit: z.object({
-        name: z.string().trim().min(1, "Give the test a name."),
-        expected: z
-          .enum(["pass", "problem", "not_sure"], "Choose the right answer.")
-          .nullable()
-          .refine((v) => v !== null, "Choose the right answer."),
-      }),
-    },
-    onSubmitInvalid: () => setNoPapers(papers.papers.length === 0),
-    onSubmit: async ({ value }) => {
-      setNoPapers(papers.papers.length === 0)
-      if (papers.papers.length === 0) return
-      try {
-        await api.addTest(
-          id,
-          value.name.trim(),
-          value.expected!,
-          papers.files()
-        )
-        toast.success("Test saved.")
-        done()
-      } catch (error) {
-        report(error as Error)
-      }
-    },
-  })
-  return (
-    <form
-      className="grid grid-cols-[minmax(0,1fr)] gap-5"
-      onSubmit={(e) => {
-        e.preventDefault()
-        void form.handleSubmit()
-      }}
-    >
-      <DialogHeader>
-        <DialogTitle>Add a test</DialogTitle>
-        <DialogDescription>
-          Choose papers you have checked by hand, and say what the right answer
-          is.
-        </DialogDescription>
-      </DialogHeader>
-      <form.Field name="name">
-        {(field) => (
-          <Field data-invalid={field.state.meta.errors.length > 0}>
-            <FieldLabel htmlFor="test-name">Name</FieldLabel>
-            <Input
-              id="test-name"
-              placeholder="Form with one missing signature"
-              aria-invalid={field.state.meta.errors.length > 0}
-              value={field.state.value}
-              onChange={(e) => field.handleChange(e.target.value)}
-            />
-            <FieldError errors={field.state.meta.errors} />
-          </Field>
-        )}
-      </form.Field>
-      <div>
-        <PaperPicker state={papers} documents={documents} />
-        {noPapers && papers.papers.length === 0 && (
-          <FieldError className="mt-2">Add at least one paper.</FieldError>
-        )}
-      </div>
-      <form.Field name="expected">
-        {(field) => (
-          <Field data-invalid={field.state.meta.errors.length > 0}>
-            <FieldLabel id="test-expected">Right answer</FieldLabel>
-            <VerdictChoice
-              labelledBy="test-expected"
-              value={field.state.value}
-              onChange={field.handleChange}
-            />
-            <FieldError errors={field.state.meta.errors} />
-          </Field>
-        )}
-      </form.Field>
-      <DialogFooter>
-        <form.Subscribe selector={(s) => s.isSubmitting}>
-          {(busy) => (
-            <Button type="submit" disabled={busy || papers.working !== null}>
-              {busy && <Spinner />}Save test
-            </Button>
-          )}
-        </form.Subscribe>
-      </DialogFooter>
-    </form>
   )
 }

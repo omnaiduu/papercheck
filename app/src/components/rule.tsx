@@ -1,12 +1,7 @@
-/** What the app understood from the sentence: shown while writing a rule and on the workflow page. */
-import { useState } from "react"
-import {
-  CheckIcon,
-  ChevronDownIcon,
-  CopyIcon,
-  FileTextIcon,
-} from "lucide-react"
+/** What a rule means, in words: shown while writing it and on the workflow page. */
+import { ChevronDownIcon, CircleHelpIcon, FileTextIcon } from "lucide-react"
 import type { WorkedExample, WorkflowDefinition } from "@shared/types"
+import { CopyButton } from "@/components/copy-button"
 import { Button } from "@/components/ui/button"
 import {
   Collapsible,
@@ -16,18 +11,55 @@ import {
 import { VerdictBadge } from "@/components/verdict"
 import { typeLabel } from "@/lib/format"
 
+/**
+ * The first line introduces the conditions and the last one is a note. A rule with one condition
+ * has it in the first line, after a colon.
+ */
+export function ruleParts(lines: string[]) {
+  const note = lines.at(-1)
+  const [first = "", ...conditions] = lines.slice(0, -1)
+  if (conditions.length) return { intro: first, conditions, note }
+  const [intro, ...rest] = first.split(": ")
+  const only = rest.join(": ")
+  return only
+    ? {
+        intro: `${intro}.`,
+        conditions: [only[0]!.toUpperCase() + only.slice(1)],
+        note,
+      }
+    : { intro: null, conditions: [first], note }
+}
+
 export function RuleLines({ lines }: { lines: string[] }) {
+  const { intro, conditions, note } = ruleParts(lines)
   return (
-    <ol className="grid gap-2.5">
-      {lines.map((line, i) => (
-        <li key={line} className="grid grid-cols-[1.5rem_1fr] text-sm/6">
-          <span className="text-faint tabular-nums" aria-hidden>
-            {i + 1}
-          </span>
-          <span className="max-w-[64ch]">{line}</span>
-        </li>
-      ))}
-    </ol>
+    <div className="text-sm/6">
+      {intro && <p className="text-muted-foreground">{intro}</p>}
+      <ol className="mt-2 divide-y border-y">
+        {conditions.map((line, i) => (
+          <li key={line} className="flex gap-3 py-2">
+            {conditions.length > 1 && (
+              <span
+                className="w-3 shrink-0 text-faint tabular-nums"
+                aria-hidden
+              >
+                {i + 1}
+              </span>
+            )}
+            <span>{line}</span>
+          </li>
+        ))}
+      </ol>
+      {note && (
+        <p className="mt-2.5 flex gap-2 text-xs/5 text-muted-foreground">
+          <CircleHelpIcon
+            className="mt-[3px] size-3.5 shrink-0 text-unsure"
+            aria-hidden
+          />
+          {note}
+        </p>
+      )}
+    </div>
   )
 }
 
@@ -100,35 +132,6 @@ export function Documents({ definition }: { definition: WorkflowDefinition }) {
         )
       })}
     </ul>
-  )
-}
-
-export function CopyButton({
-  text,
-  label = "Copy",
-}: {
-  text: string
-  label?: string
-}) {
-  const [copied, setCopied] = useState(false)
-  return (
-    <Button
-      type="button"
-      variant="outline"
-      size="sm"
-      onClick={async () => {
-        await navigator.clipboard.writeText(text)
-        setCopied(true)
-        setTimeout(() => setCopied(false), 1600)
-      }}
-    >
-      {copied ? (
-        <CheckIcon data-icon="inline-start" />
-      ) : (
-        <CopyIcon data-icon="inline-start" />
-      )}
-      <span aria-live="polite">{copied ? "Copied" : label}</span>
-    </Button>
   )
 }
 

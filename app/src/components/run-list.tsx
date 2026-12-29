@@ -21,12 +21,15 @@ export const sourceLook: Record<
 export function RunList({
   runs,
   showWorkflow,
+  compact,
 }: {
   runs: RunSummary[]
   showWorkflow?: boolean
+  /** Leaves out how long it took and how it was sent. */
+  compact?: boolean
 }) {
   return (
-    <ul className="divide-y overflow-hidden rounded-xl border bg-card">
+    <ul className="@container divide-y overflow-hidden rounded-xl border bg-card">
       {runs.map((run) => {
         const { label, icon: Icon } = sourceLook[run.source]
         return (
@@ -34,11 +37,11 @@ export function RunList({
             <Link
               to="/runs/$id"
               params={{ id: run.id }}
-              className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-4 py-3 text-sm transition-colors outline-none hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:grid-cols-[6.5rem_1fr_auto_1rem]"
+              className="group grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 px-4 py-3 text-sm transition-colors outline-none hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset @xl:grid-cols-[6.5rem_1fr_auto_1rem]"
             >
               <RunBadge run={run} className="w-fit" />
-              <span className="order-3 col-span-2 min-w-0 sm:order-none sm:col-span-1">
-                <span className="line-clamp-2 sm:line-clamp-1">
+              <span className="order-3 col-span-2 min-w-0 @xl:order-none @xl:col-span-1">
+                <span className="line-clamp-2 wrap-anywhere @xl:line-clamp-1">
                   {run.reason ??
                     (run.status === "failed"
                       ? "The papers could not be checked."
@@ -47,6 +50,7 @@ export function RunList({
                 {(showWorkflow || run.mode === "test") && (
                   <span className="mt-0.5 block text-xs text-muted-foreground">
                     {showWorkflow && run.workflowName}
+                    {showWorkflow && run.mode === "test" && ", "}
                     {run.mode === "test" &&
                       (run.expected
                         ? `Test, right answer: ${verdicts[run.expected].label.toLowerCase()}`
@@ -55,24 +59,28 @@ export function RunList({
                 )}
               </span>
               <span className="flex items-center gap-3 text-xs text-muted-foreground tabular-nums">
-                <span className="hidden w-14 text-right lg:block">
-                  {duration(run.durationMs)}
-                </span>
-                <span className="flex items-center gap-1.5 lg:w-20">
-                  <Icon className="size-3.5" aria-hidden />
-                  <span className="max-sm:sr-only">{label}</span>
-                </span>
+                {!compact && (
+                  <>
+                    <span className="hidden w-14 text-right @4xl:block">
+                      {duration(run.durationMs)}
+                    </span>
+                    <span className="flex items-center gap-1.5 @4xl:w-20">
+                      <Icon className="size-3.5" aria-hidden />
+                      <span className="@max-xl:sr-only">{label}</span>
+                    </span>
+                  </>
+                )}
                 <time
                   dateTime={run.createdAt}
                   title={fullDate(run.createdAt)}
-                  className="text-right sm:w-24"
+                  className="text-right @xl:w-24"
                 >
                   {ago(run.createdAt)}
                 </time>
               </span>
               <ChevronRightIcon
                 aria-hidden
-                className="hidden size-4 text-faint transition-transform group-hover:translate-x-0.5 sm:block"
+                className="hidden size-4 text-faint transition-transform group-hover:translate-x-0.5 @xl:block"
               />
             </Link>
           </li>

@@ -28,7 +28,17 @@ const config = Object.fromEntries(
   series.map(({ key, label, color }) => [key, { label, color }])
 ) satisfies ChartConfig
 
-export function DailyChart({ days }: { days: Analytics["days"] }) {
+export default function Daily({
+  days,
+  asTable,
+}: {
+  days: Analytics["days"]
+  asTable: boolean
+}) {
+  return asTable ? <DailyTable days={days} /> : <DailyChart days={days} />
+}
+
+function DailyChart({ days }: { days: Analytics["days"] }) {
   const shown = series.filter(
     (s) => s.key !== "failed" || days.some((d) => d.failed > 0)
   )
@@ -82,7 +92,7 @@ export function DailyChart({ days }: { days: Analytics["days"] }) {
   )
 }
 
-export function DailyTable({ days }: { days: Analytics["days"] }) {
+function DailyTable({ days }: { days: Analytics["days"] }) {
   return (
     <div className="mt-3 max-h-72 overflow-y-auto rounded-lg border">
       <Table>

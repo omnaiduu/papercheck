@@ -1,6 +1,9 @@
+// @ts-expect-error The types of Node are left out of the website on purpose.
+import { File } from "node:buffer"
 import { QueryClientProvider } from "@tanstack/react-query"
 import { RouterProvider, createMemoryHistory } from "@tanstack/react-router"
 import { cleanup, render } from "@testing-library/react"
+import { HttpResponse, http } from "msw"
 import { setupServer } from "msw/node"
 import { afterEach, vi } from "vitest"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -23,6 +26,10 @@ vi.stubGlobal(
     disconnect() {}
   }
 )
+// Requests are made by Node, which does not know the forms and files of jsdom.
+const form = await new Response(new URLSearchParams()).formData()
+vi.stubGlobal("FormData", form.constructor)
+vi.stubGlobal("File", File)
 vi.stubGlobal("scrollTo", () => {})
 Element.prototype.scrollIntoView = () => {}
 Element.prototype.hasPointerCapture = () => false
@@ -33,6 +40,7 @@ afterEach(() => {
   cleanup()
   clean()
   server.resetHandlers()
+  server.events.removeAllListeners()
   localStorage.clear()
 })
 
@@ -41,7 +49,12 @@ export async function open(
   path: string,
   options: Parameters<typeof makeHandlers>[0] = {}
 ) {
-  server.use(...makeHandlers({ wait: 0, ...options }))
+  server.use(
+    ...makeHandlers({ wait: 0, ...options }),
+    http.get("/samples/:name", () =>
+      HttpResponse.arrayBuffer(new ArrayBuffer(8))
+    )
+  )
   const queryClient = makeQueryClient()
   clean = () => queryClient.clear()
   const router = makeRouter(

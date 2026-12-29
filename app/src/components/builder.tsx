@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useRef, useState } from "react"
+import { useQueryClient } from "@tanstack/react-query"
 import { useBlocker, useNavigate } from "@tanstack/react-router"
-import { ArrowUpIcon, SparklesIcon } from "lucide-react"
 import { toast } from "sonner"
+import { examples } from "@shared/explain"
 import type {
   Action,
   ChatMessage,
@@ -12,12 +12,7 @@ import type {
 } from "@shared/types"
 import { ActionsEditor } from "@/components/actions-editor"
 import { useOwner } from "@/components/owner"
-import {
-  Documents,
-  Examples,
-  Formula,
-  RuleLines,
-} from "@/components/understood"
+import { Documents, Examples, Formula, RuleLines } from "@/components/rule"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -33,16 +28,12 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Spinner } from "@/components/ui/spinner"
 import { Switch } from "@/components/ui/switch"
-import { Textarea } from "@/components/ui/textarea"
+import { useAction } from "@/hooks/use-action"
 import { api } from "@/lib/api"
 import { workflowQuery, workflowsQuery } from "@/lib/queries"
 import { cn } from "@/lib/utils"
+import { Chat } from "@/components/builder-chat"
 
-const ideas = [
-  "A leave form passes when the days asked for match the dates and both the employee and the manager have signed.",
-  "Everything on our purchase order must be on the delivery note, in the same quantity.",
-  "A rental agreement passes when the deposit is no more than two months' rent and the tenant has signed.",
-]
 interface Understood {
   definition: WorkflowDefinition
   explanation: string[]
@@ -69,14 +60,15 @@ export function mergeActions(
 export function Builder({ workflow }: { workflow?: Workflow }) {
   const client = useQueryClient()
   const navigate = useNavigate()
-  const { asOwner, report } = useOwner()
+  const { asOwner } = useOwner()
   const [messages, setMessages] = useState<ChatMessage[]>([])
-  const [understood, setUnderstood] = useState<Understood | null>(
+  const [understood, setUnderstood] = useState<Understood | null>(() =>
     workflow
       ? {
           definition: workflow.definition,
           explanation: workflow.explanation,
-          examples: [],
+          // Worked out here by the same code as on the server.
+          examples: examples(workflow.definition),
         }
       : null
   )
@@ -85,7 +77,7 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
   const [turnOn, setTurnOn] = useState(true)
   const draftPanel = useRef<HTMLDivElement>(null)
 
-  const chat = useMutation({
+  const chat = useAction({
     mutationFn: (all: ChatMessage[]) => api.chat(all, workflow?.id),
     onSuccess: (reply) => {
       setMessages((m) => [...m, { role: "assistant", content: reply.message }])
@@ -111,22 +103,21 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
           block: "start",
         })
     },
-    onError: report,
   })
   const say = (text: string) => {
     const all = [...messages, { role: "user" as const, content: text }]
     setMessages(all)
-    chat.mutate(all)
+    void chat.run(all)
   }
 
-  const save = useMutation({
+  const save = useAction({
     mutationFn: async (definition: WorkflowDefinition) => {
       const saved = workflow
         ? await api.updateWorkflow(workflow.id, definition)
         : await api.createWorkflow(definition)
       if (!turnOn) return { saved, on: false }
       // The rule is stored by now, so a failure here must not look like a lost rule.
-      return api.setStatus(saved.id, "live").then(
+      return api.setStatus(saved.id, { status: "live" }).then(
         (live) => ({ saved: live, on: true }),
         () => ({ saved, on: false })
       )
@@ -148,7 +139,6 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
         ignoreBlocker: true,
       })
     },
-    onError: report,
   })
 
   const definition = understood && {
@@ -169,7 +159,7 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
   })
 
   return (
-    <div className="grid flex-1 grid-cols-[minmax(0,1fr)] content-start lg:h-[calc(100svh-var(--top-height))] lg:flex-none lg:grid-cols-[minmax(20rem,5fr)_minmax(0,7fr)] lg:grid-rows-[minmax(0,1fr)] lg:content-stretch">
+    <div className="grid flex-1 grid-cols-[minmax(0,1fr)] content-start lg:h-[calc(100svh-3.5rem)] lg:flex-none lg:grid-cols-[minmax(20rem,5fr)_minmax(0,7fr)] lg:grid-rows-[minmax(0,1fr)] lg:content-stretch">
       <Chat
         messages={messages}
         busy={chat.isPending}
@@ -181,7 +171,7 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
             say(text)
           })
         }
-        retry={() => chat.mutate(messages)}
+        retry={() => void chat.run(messages)}
       />
 
       <div
@@ -227,13 +217,7 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
                   title="How it would answer"
                   hint="Worked out by code from the rule. Check that you agree."
                 >
-                  {understood.examples.length ? (
-                    <Examples examples={understood.examples} />
-                  ) : (
-                    <p className="text-sm text-muted-foreground">
-                      Ask for a change in the chat to see new examples.
-                    </p>
-                  )}
+                  <Examples examples={understood.examples} />
                 </Block>
                 <Block title="Papers and values it reads">
                   <Documents definition={understood.definition} />
@@ -252,15 +236,27 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
             </div>
             <div className="sticky bottom-0 border-t bg-background px-4 py-3 sm:px-6 lg:px-8">
               <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-6 gap-y-3">
-                <div className="flex items-center gap-2.5">
+                <div className="flex min-w-0 flex-1 basis-64 items-start gap-3">
                   <Switch
                     id="turn-on"
+                    aria-describedby="turn-on-hint"
+                    className="mt-0.5"
                     checked={turnOn}
                     onCheckedChange={setTurnOn}
                   />
-                  <Label htmlFor="turn-on" className="font-normal">
-                    Accept live papers right away
-                  </Label>
+                  <div>
+                    <Label htmlFor="turn-on">
+                      Accept live papers right away
+                    </Label>
+                    <p
+                      id="turn-on-hint"
+                      className="mt-0.5 text-xs/5 text-muted-foreground"
+                    >
+                      {turnOn
+                        ? "Once saved, papers from email, the API and this website are checked, and your actions are sent."
+                        : "Saved as a draft. You can test it, but live papers are refused until you turn it on."}
+                    </p>
+                  </div>
                 </div>
                 <Button
                   size="lg"
@@ -272,7 +268,7 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
                     chat.isPending
                   }
                   onClick={() =>
-                    asOwner("save this rule", () => save.mutate(definition))
+                    asOwner("save this rule", () => void save.run(definition))
                   }
                 >
                   {save.isPending && <Spinner />}
@@ -347,168 +343,5 @@ function Blank({ busy }: { busy: boolean }) {
         </p>
       </div>
     </div>
-  )
-}
-
-function Chat({
-  messages,
-  busy,
-  failed,
-  editing,
-  say,
-  retry,
-}: {
-  messages: ChatMessage[]
-  busy: boolean
-  failed: boolean
-  editing: boolean
-  say: (text: string, sent: () => void) => void
-  retry: () => void
-}) {
-  const [text, setText] = useState("")
-  const end = useRef<HTMLDivElement>(null)
-  const box = useRef<HTMLTextAreaElement>(null)
-  useEffect(() => {
-    if (messages.length) end.current?.scrollIntoView?.({ block: "nearest" })
-  }, [messages.length, busy])
-  const submit = () => {
-    const clean = text.trim()
-    if (!clean || busy) return
-    // The text stays in the box when a visitor is asked to sign in.
-    say(clean, () => setText(""))
-  }
-  const count = messages.length
-  useEffect(() => {
-    if (count === 0) box.current?.focus({ preventScroll: true })
-  }, [count])
-
-  return (
-    <section aria-label="Write the rule" className="flex min-h-0 flex-col">
-      <div
-        className="flex-1 px-4 py-6 sm:px-6 lg:overflow-y-auto"
-        role="log"
-        aria-live="polite"
-      >
-        {messages.length === 0 ? (
-          <div className="max-w-md">
-            <h1 className="text-2xl font-semibold tracking-tight">
-              {editing
-                ? "What should change?"
-                : "What should be true of the papers?"}
-            </h1>
-            <p className="mt-2 text-sm/6 text-muted-foreground">
-              {editing
-                ? "Say it in plain English. The rule on file stays in use until you approve the new one."
-                : "Write it the way you would explain it to a new colleague. If something is unclear, you will be asked."}
-            </p>
-            {!editing && (
-              <div className="mt-8">
-                <p className="mb-2 text-xs font-medium text-muted-foreground">
-                  Start from an example
-                </p>
-                <ul className="grid gap-2">
-                  {ideas.map((idea) => (
-                    <li key={idea}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setText(idea)
-                          box.current?.focus()
-                        }}
-                        className="w-full rounded-lg border px-3.5 py-2.5 text-left text-sm/6 text-muted-foreground transition-colors outline-none hover:border-foreground/20 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        {idea}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-        ) : (
-          <ul className="grid gap-5">
-            {messages.map((m, i) => (
-              <li
-                key={i}
-                className={cn(
-                  "enter text-sm/6 whitespace-pre-wrap",
-                  m.role === "user"
-                    ? "ml-auto max-w-[88%] rounded-2xl rounded-br-md bg-secondary px-3.5 py-2.5"
-                    : "grid max-w-[92%] grid-cols-[1.5rem_1fr]"
-                )}
-              >
-                {m.role === "assistant" && (
-                  <SparklesIcon
-                    className="mt-1 size-4 text-primary"
-                    aria-hidden
-                  />
-                )}
-                <span>
-                  <span className="sr-only">
-                    {m.role === "user" ? "You: " : "Papercheck: "}
-                  </span>
-                  {m.content}
-                </span>
-              </li>
-            ))}
-            {busy && (
-              <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Spinner className="size-3.5" />
-                Reading your rule
-              </li>
-            )}
-            {failed && !busy && (
-              <li className="flex items-center gap-3 text-sm text-problem">
-                No answer came back.
-                <Button size="sm" variant="outline" onClick={retry}>
-                  Try again
-                </Button>
-              </li>
-            )}
-          </ul>
-        )}
-        <div ref={end} />
-      </div>
-      <form
-        className="px-4 pb-4 sm:px-6"
-        onSubmit={(e) => {
-          e.preventDefault()
-          submit()
-        }}
-      >
-        <div className="flex items-end gap-2 rounded-xl border border-input bg-card p-2 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30">
-          <Textarea
-            ref={box}
-            aria-label={messages.length ? "Your answer" : "Your rule"}
-            placeholder={
-              messages.length
-                ? "Answer, or ask for a change"
-                : "A form passes when…"
-            }
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => {
-              if (
-                e.key === "Enter" &&
-                !e.shiftKey &&
-                !e.nativeEvent.isComposing
-              ) {
-                e.preventDefault()
-                submit()
-              }
-            }}
-            className="max-h-48 min-h-14 resize-none border-0 bg-transparent px-1.5 py-1 shadow-none focus-visible:ring-0 dark:bg-transparent"
-          />
-          <Button
-            type="submit"
-            size="icon-lg"
-            aria-label="Send"
-            disabled={!text.trim() || busy}
-          >
-            <ArrowUpIcon />
-          </Button>
-        </div>
-      </form>
-    </section>
   )
 }

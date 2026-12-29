@@ -1,8 +1,9 @@
-import { fireEvent, screen, waitFor, within } from "@testing-library/react"
+import { act, fireEvent, screen, waitFor, within } from "@testing-library/react"
 import { http, HttpResponse } from "msw"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import type { RunSummary, WorkflowDefinition } from "@shared/types"
 import { mergeActions } from "@/components/builder"
+import { ruleParts } from "@/components/rule"
 import { toSend } from "@/components/paper-picker"
 import { duration, cellText } from "@/lib/format"
 import { isPlainImage, pageName, refusal } from "@/lib/papers"
@@ -22,7 +23,7 @@ describe("workflows", () => {
     await open("/")
     const row = (
       await screen.findByRole("heading", { name: "Expense claims" })
-    ).closest("a")!
+    ).closest("li")!
     expect(within(row).getByText(/needs a receipt/)).toBeTruthy()
     expect(
       within(row).getByRole("img", { name: /^Pass \d+, Problem \d+/ })
@@ -34,11 +35,33 @@ describe("workflows", () => {
       await screen.findByRole("link", { name: "Write your first rule" })
     ).toBeTruthy()
   })
-  it("shows the server's message when loading fails", async () => {
+  it("says so when an address leads nowhere", async () => {
     await open("/workflows/unknown")
-    expect((await screen.findByRole("alert")).textContent).toContain(
-      "We could not find that."
+    expect(
+      await screen.findByRole("heading", { name: "There is nothing here" })
+    ).toBeTruthy()
+  })
+  it("loads the page again when a person tries again", async () => {
+    const router = await open("/settings")
+    server.use(
+      http.get(
+        "/api/workflows/:id",
+        () =>
+          HttpResponse.json(
+            { error: { code: "busy", message: "Too many requests." } },
+            { status: 429 }
+          ),
+        { once: true }
+      )
     )
+    await router.navigate({ to: "/workflows/$id", params: { id: "wf_leave" } })
+    expect((await screen.findByRole("alert")).textContent).toContain(
+      "Too many requests."
+    )
+    click("Try again")
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Leave requests" })
+    ).toBeTruthy()
   })
 })
 
@@ -66,7 +89,7 @@ describe("writing a rule", () => {
     ).toBeNull()
     type("Your answer", "Always a problem.")
     click("Send")
-    await screen.findByText("100 cement bags ordered, 90 delivered.")
+    await screen.findByText(/^The same, but the purchase order lists/)
     type("Name", "Goods in")
     click("Approve and save")
     await waitFor(() =>
@@ -108,34 +131,108 @@ describe("writing a rule", () => {
 
 describe("visitors", () => {
   it("are asked to sign in, and then the action goes on", async () => {
-    await open("/workflows/wf_leave", { owner: false })
-    fireEvent.click(await screen.findByRole("button", { name: "Turn on" }))
+    await open("/workflows/new", { owner: false })
+    type("Your rule", "Both people must sign the leave form.")
+    click("Send")
     expect(await screen.findByText(/You are visiting/)).toBeTruthy()
     type("Owner key", "wrong")
     click("Sign in")
     expect(await screen.findByText(/That key is not right/)).toBeTruthy()
     type("Owner key", "owner")
     click("Sign in")
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
-    await waitFor(() =>
-      expect(screen.queryByRole("button", { name: "Turn on" })).toBeNull()
+    expect(await screen.findByText(/One question/)).toBeTruthy()
+  })
+  it("see public workflows only, and can check a sample paper", async () => {
+    const router = await open("/", { owner: false })
+    const main = within(screen.getByRole("main"))
+    expect(main.queryByText("Leave requests")).toBeNull()
+    expect(screen.queryByRole("link", { name: "New workflow" })).toBeNull()
+    await router.navigate({
+      to: "/workflows/$id/check",
+      params: { id: "wf_expenses" },
+    })
+    const sample = await screen.findByRole("button", {
+      name: /One amount blotted out/,
+    })
+    expect(screen.queryByLabelText("Choose papers")).toBeNull()
+    fireEvent.click(sample)
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Checking" })
+    ).toBeTruthy()
+    expect(screen.getByText("Test run")).toBeTruthy()
+  })
+})
+
+describe("two clicks in the same tick", () => {
+  const posts = (path: RegExp) => {
+    const seen: Request[] = []
+    server.events.on("request:start", ({ request }) => {
+      if (request.method === "POST" && path.test(new URL(request.url).pathname))
+        seen.push(request)
+    })
+    return seen
+  }
+  const twice = (button: HTMLElement) =>
+    act(() => {
+      button.click()
+      button.click()
+    })
+  it("start one run, with a key that a repeat would share", async () => {
+    await open("/workflows/wf_expenses/check")
+    const sent = posts(/\/runs$/)
+    twice(await screen.findByRole("button", { name: /Adds up/ }))
+    await screen.findByRole("heading", { level: 1, name: "Checking" })
+    expect(sent).toHaveLength(1)
+    expect(sent[0]!.headers.get("Idempotency-Key")).toMatch(/^[\w-]{36}$/)
+  })
+  it("save one review", async () => {
+    await openWaiting()
+    const sent = posts(/\/review$/)
+    fireEvent.click(
+      within(screen.getByRole("region", { name: "Review" })).getByRole(
+        "radio",
+        { name: "Pass" }
+      )
     )
-    expect(screen.getByRole("link", { name: "Check papers" })).toBeTruthy()
+    twice(screen.getByRole("button", { name: "Save review" }))
+    await screen.findByRole("heading", { level: 1, name: "Pass" })
+    expect(sent).toHaveLength(1)
+  })
+})
+
+async function openWaiting() {
+  const router = await open("/review")
+  const [link] = await screen.findAllByRole("link", {
+    name: /line manager's signature/,
+  })
+  await router.navigate({ to: link!.getAttribute("href")! })
+  await screen.findByRole("heading", { level: 1, name: "Not sure" })
+}
+
+describe("the rule in lines", () => {
+  const note = "If it cannot be read, the answer is “not sure”."
+  it("keeps the introduction and the note apart from the conditions", () => {
+    expect(
+      ruleParts(["All of these.", "A is there.", "B is there.", note])
+    ).toEqual({
+      intro: "All of these.",
+      conditions: ["A is there.", "B is there."],
+      note,
+    })
+    expect(
+      ruleParts(["The papers pass when this is true: a: b.", note])
+    ).toEqual({
+      intro: "The papers pass when this is true.",
+      conditions: ["A: b."],
+      note,
+    })
   })
 })
 
 describe("a result", () => {
-  async function openWaiting() {
-    const router = await open("/review")
-    const [link] = await screen.findAllByRole("link", {
-      name: /line manager's signature/,
-    })
-    await router.navigate({ to: link!.getAttribute("href")! })
-    await screen.findByRole("heading", { level: 1, name: "Not sure" })
-  }
   it("keeps the first reading and the first answer after a correction", async () => {
     await openWaiting()
-    click("Correct")
+    click("Correct a value")
     type("Right value for Signed by the line manager", "yes")
     expect(screen.getByText("1 value corrected")).toBeTruthy()
     fireEvent.click(
@@ -283,19 +380,20 @@ describe("photos that can be sent as they are", () => {
     ).toBe(false)
   })
   it("samples are offered only for the demo rule they belong to", () => {
-    const documents = [{ key: "form", label: "", description: "" }]
-    expect(samplesFor({ name: "Leave requests", documents })).toHaveLength(2)
-    expect(samplesFor({ name: "Leave requests", documents: [] })).toHaveLength(
-      0
-    )
-    expect(samplesFor({ name: "My own rule", documents })).toHaveLength(0)
+    const rule = (
+      name: string,
+      documents = [{ key: "form", label: "", description: "" }]
+    ) => ({ definition: { name, documents } as WorkflowDefinition })
+    expect(samplesFor(rule("Leave requests"))).toHaveLength(2)
+    expect(samplesFor(rule("Leave requests", []))).toHaveLength(0)
+    expect(samplesFor(rule("My own rule"))).toHaveLength(0)
   })
 })
 
 describe("settings", () => {
   it("are hidden from visitors", async () => {
     await open("/settings", { owner: false })
-    expect(await screen.findByText("Only the owner sees these")).toBeTruthy()
+    expect(await screen.findByText("Only the owner sees this")).toBeTruthy()
   })
   it("name the address that is wrong and save the rest once it is fixed", async () => {
     await open("/settings")

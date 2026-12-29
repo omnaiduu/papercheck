@@ -68,7 +68,7 @@
     --secondary-foreground: #17181b;
     --muted: #f2f3f5;
     --muted-foreground: #5d6168;
-    --faint: #73777f;
+    --faint: #696d75;
     --accent: #eef0f3;
     --accent-foreground: #17181b;
     --destructive: #c22f3c;
@@ -77,12 +77,12 @@
     --ring: #1f62d6;
     --pass: #0b7a57;
     --problem: #c22f3c;
-    --unsure: #9a6200;
+    --unsure: #8d5900;
     --chart-1: #0b7a57;
-    --chart-2: #9a6200;
+    --chart-2: #8d5900;
     --chart-3: #c22f3c;
     --chart-4: #5d6168;
-    --chart-5: #73777f;
+    --chart-5: #696d75;
     --sidebar: #f5f6f7;
     --sidebar-foreground: #17181b;
     --sidebar-primary: #1f62d6;
@@ -142,6 +142,12 @@
   body { @apply bg-background text-foreground antialiased; }
   h1, h2, h3 { text-wrap: balance; }
   button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
+}
+
+/* White paper glares on a dark page. Everything on it is dimmed together, so no detail is lost. */
+@utility paper {
+  background: #fff;
+  .dark & { filter: brightness(0.84); }
 }
 
 @utility enter {

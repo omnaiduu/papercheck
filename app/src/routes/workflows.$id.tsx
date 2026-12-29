@@ -1,18 +1,13 @@
-import {
-  useMutation,
-  useQueryClient,
-  useSuspenseQuery,
-} from "@tanstack/react-query"
-import { Link, Outlet, createFileRoute } from "@tanstack/react-router"
+import { useSuspenseQuery } from "@tanstack/react-query"
+import { Link, Outlet, createFileRoute, useMatch } from "@tanstack/react-router"
 import { FileUpIcon, PencilIcon } from "lucide-react"
-import { toast } from "sonner"
-import type { WorkflowStatus } from "@shared/types"
 import { useOwner } from "@/components/owner"
 import { Page, PageHeader } from "@/components/page"
 import { Button } from "@/components/ui/button"
 import { StatusLabel } from "@/components/verdict"
-import { api } from "@/lib/api"
-import { workflowQuery, workflowsQuery } from "@/lib/queries"
+import { useChangeStatus } from "@/hooks/use-change-status"
+import { workflowQuery } from "@/lib/queries"
+import { canTry } from "@/lib/samples"
 
 export const Route = createFileRoute("/workflows/$id")({
   loader: async ({ context, params: { id } }) => {
@@ -37,56 +32,59 @@ const tabs = [
   { to: "/workflows/$id", label: "Overview" },
   { to: "/workflows/$id/runs", label: "Runs" },
   { to: "/workflows/$id/tests", label: "Tests" },
+] as const
+const ownerTabs = [
+  ...tabs,
   { to: "/workflows/$id/settings", label: "Settings" },
 ] as const
-
-export function useSetStatus(id: string) {
-  const client = useQueryClient()
-  const { report } = useOwner()
-  return useMutation({
-    mutationFn: (status: WorkflowStatus) => api.setStatus(id, status),
-    onSuccess: (saved) => {
-      client.setQueryData(workflowQuery(id).queryKey, saved)
-      void client.invalidateQueries({ queryKey: workflowsQuery.queryKey })
-      toast.success(
-        saved.status === "live"
-          ? "Live. Papers are now checked."
-          : "Paused. New papers are not accepted."
-      )
-    },
-    onError: report,
-  })
-}
 
 function WorkflowLayout() {
   const { id } = Route.useParams()
   const { data: workflow } = useSuspenseQuery(workflowQuery(id))
-  const { asOwner } = useOwner()
-  const setStatus = useSetStatus(id)
+  const { owner } = useOwner()
+  // The overview shows the sample papers to visitors, so it needs no button to them.
+  const atOverview = useMatch({
+    from: "/workflows/$id/",
+    shouldThrow: false,
+  })
+  const change = useChangeStatus(id)
   return (
     <Page>
       <PageHeader
-        above={<StatusLabel status={workflow.status} className="mb-1.5" />}
+        above={
+          owner && <StatusLabel status={workflow.status} className="mb-1.5" />
+        }
         title={workflow.definition.name}
         description={workflow.definition.sentence}
         actions={
-          <>
-            <Button variant="outline" size="lg" asChild>
-              <Link to="/workflows/$id/edit" params={{ id }}>
-                <PencilIcon data-icon="inline-start" />
-                Edit rule
-              </Link>
-            </Button>
-            <Button size="lg" asChild>
-              <Link to="/workflows/$id/check" params={{ id }}>
-                <FileUpIcon data-icon="inline-start" />
-                Check papers
-              </Link>
-            </Button>
-          </>
+          owner ? (
+            <>
+              <Button variant="outline" size="lg" asChild>
+                <Link to="/workflows/$id/edit" params={{ id }}>
+                  <PencilIcon data-icon="inline-start" />
+                  Edit rule
+                </Link>
+              </Button>
+              <Button size="lg" asChild>
+                <Link to="/workflows/$id/check" params={{ id }}>
+                  <FileUpIcon data-icon="inline-start" />
+                  Check papers
+                </Link>
+              </Button>
+            </>
+          ) : (
+            !atOverview &&
+            canTry(workflow, owner) && (
+              <Button size="lg" asChild>
+                <Link to="/workflows/$id/check" params={{ id }}>
+                  Try a sample paper
+                </Link>
+              </Button>
+            )
+          )
         }
       />
-      {workflow.status !== "live" && (
+      {owner && workflow.status !== "live" && (
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card px-4 py-3 text-sm">
           <p>
             {workflow.status === "draft"
@@ -96,10 +94,8 @@ function WorkflowLayout() {
           <Button
             size="sm"
             variant="secondary"
-            disabled={setStatus.isPending}
-            onClick={() =>
-              asOwner("turn this on", () => setStatus.mutate("live"))
-            }
+            disabled={change.isPending}
+            onClick={() => void change.run({ status: "live" })}
           >
             Turn on
           </Button>
@@ -109,7 +105,7 @@ function WorkflowLayout() {
         aria-label="Workflow"
         className="mt-7 flex gap-6 overflow-x-auto border-b text-sm"
       >
-        {tabs.map((tab) => (
+        {(owner ? ownerTabs : tabs).map((tab) => (
           <Link
             key={tab.to}
             to={tab.to}

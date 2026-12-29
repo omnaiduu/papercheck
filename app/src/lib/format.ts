@@ -19,7 +19,7 @@ export function ago(iso: string, now = Date.now()) {
     return relative.format(Math.round(seconds / 86_400), "day")
   return shortDate(iso)
 }
-export const shortDate = (iso: string) =>
+const shortDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" })
 export const fullDate = (iso: string) =>
   new Date(iso).toLocaleString("en-GB", {

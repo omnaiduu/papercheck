@@ -1,15 +1,11 @@
 import { useState } from "react"
-import {
-  useMutation,
-  useQueryClient,
-  useSuspenseQuery,
-} from "@tanstack/react-query"
+import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query"
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router"
 import { toast } from "sonner"
 import { ActionRow } from "@/components/actions-editor"
+import { CopyButton } from "@/components/copy-button"
 import { useOwner } from "@/components/owner"
-import { SettingRow as Row } from "@/components/page"
-import { CopyButton } from "@/components/understood"
+import { OwnerOnly, SettingRow as Row } from "@/components/page"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -24,11 +20,14 @@ import {
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { Switch } from "@/components/ui/switch"
+import { useAction } from "@/hooks/use-action"
+import { useChangeStatus } from "@/hooks/use-change-status"
 import { api } from "@/lib/api"
 import { workflowQuery, workflowsQuery } from "@/lib/queries"
-import { useSetStatus } from "./workflows.$id"
+import { tabTitle } from "@/lib/title"
 
 export const Route = createFileRoute("/workflows/$id/settings")({
+  head: ({ matches }) => tabTitle("Settings", matches),
   component: Settings,
 })
 
@@ -45,19 +44,17 @@ function Settings() {
   const { id } = Route.useParams()
   const client = useQueryClient()
   const navigate = useNavigate()
-  const { owner, asOwner, signIn, report } = useOwner()
+  const { owner } = useOwner()
   const { data: workflow } = useSuspenseQuery(workflowQuery(id))
   const { status, definition, emailAddress } = workflow
-  const setStatus = useSetStatus(id)
+  const change = useChangeStatus(id)
   const [key, setKey] = useState<string | null>(null)
-  const [confirmDelete, setConfirmDelete] = useState(false)
 
-  const createKey = useMutation({
+  const createKey = useAction({
     mutationFn: () => api.createKey(id),
     onSuccess: (made) => setKey(made.key),
-    onError: report,
   })
-  const remove = useMutation({
+  const remove = useAction({
     mutationFn: () => api.deleteWorkflow(id),
     onSuccess: async () => {
       toast(`${definition.name} was deleted.`)
@@ -65,13 +62,13 @@ function Settings() {
       client.removeQueries({ queryKey: ["workflow", id] })
       void client.invalidateQueries({ queryKey: workflowsQuery.queryKey })
     },
-    onError: report,
   })
   const curl = `curl ${window.location.origin}/workflows/${id}/run \\
   -H "Authorization: Bearer ${key ?? "YOUR_KEY"}" \\
   -F "files[]=@paper.pdf" \\
   -F 'documents=[${definition.documents.length === 1 ? `"${definition.documents[0]!.key}"` : "null"}]'`
 
+  if (!owner) return <OwnerOnly />
   return (
     <div className="divide-y">
       <Row
@@ -83,11 +80,9 @@ function Settings() {
             id="live"
             aria-label="Accept live papers"
             checked={status === "live"}
-            disabled={setStatus.isPending}
+            disabled={change.isPending}
             onCheckedChange={(on) =>
-              asOwner("change the status", () =>
-                setStatus.mutate(on ? "live" : "paused")
-              )
+              void change.run({ status: on ? "live" : "paused" })
             }
           />
           <label htmlFor="live">
@@ -96,6 +91,26 @@ function Settings() {
               : status === "draft"
                 ? "Draft, not accepting live papers yet"
                 : "Paused, not accepting live papers"}
+          </label>
+        </div>
+      </Row>
+
+      <Row
+        title="Visitors"
+        text="People who open this website without the owner key. They only see runs of sample papers, and never where answers are sent."
+      >
+        <div className="flex items-center gap-3 text-sm">
+          <Switch
+            id="public"
+            aria-label="Show this workflow to visitors"
+            checked={workflow.public}
+            disabled={change.isPending}
+            onCheckedChange={(on) => void change.run({ status, public: on })}
+          />
+          <label htmlFor="public">
+            {workflow.public
+              ? "Public, visitors can read the rule and try its sample papers"
+              : "Private, only you can see it"}
           </label>
         </div>
       </Row>
@@ -122,16 +137,9 @@ function Settings() {
             </code>
             <CopyButton text={emailAddress} />
           </div>
-        ) : owner ? (
-          <p className="text-sm/6 text-muted-foreground">
-            Email is not set up on this server yet.
-          </p>
         ) : (
           <p className="text-sm/6 text-muted-foreground">
-            The address is only shown to the owner.{" "}
-            <Button variant="link" className="h-auto p-0" onClick={signIn}>
-              Sign in
-            </Button>
+            Email is not set up on this server yet.
           </p>
         )}
       </Row>
@@ -195,11 +203,7 @@ function Settings() {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancel</AlertDialogCancel>
-                  <AlertDialogAction
-                    onClick={() =>
-                      asOwner("make a key", () => createKey.mutate())
-                    }
-                  >
+                  <AlertDialogAction onClick={() => void createKey.run()}>
                     Make key
                   </AlertDialogAction>
                 </AlertDialogFooter>
@@ -220,16 +224,12 @@ function Settings() {
         title="Delete"
         text="Removes the rule, its runs, its tests and all papers. This cannot be undone."
       >
-        <Button
-          variant="destructive"
-          size="sm"
-          onClick={() =>
-            asOwner("delete this workflow", () => setConfirmDelete(true))
-          }
-        >
-          Delete workflow
-        </Button>
-        <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button variant="destructive" size="sm" disabled={remove.isPending}>
+              Delete workflow
+            </Button>
+          </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>Delete {definition.name}?</AlertDialogTitle>
@@ -242,7 +242,7 @@ function Settings() {
               <AlertDialogCancel>Keep it</AlertDialogCancel>
               <AlertDialogAction
                 variant="destructive"
-                onClick={() => remove.mutate()}
+                onClick={() => void remove.run()}
               >
                 Delete workflow
               </AlertDialogAction>

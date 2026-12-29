@@ -1,15 +1,9 @@
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
 import { CheckCheckIcon } from "lucide-react"
-import { Page, PageHeader, Panel } from "@/components/page"
+import { useOwner } from "@/components/owner"
+import { Nothing, OwnerOnly, Page, PageHeader } from "@/components/page"
 import { RunList } from "@/components/run-list"
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty"
 import { waitingQuery } from "@/lib/queries"
 
 export const Route = createFileRoute("/review")({
@@ -22,6 +16,7 @@ export const Route = createFileRoute("/review")({
 })
 
 function Review() {
+  const { owner } = useOwner()
   const { data: runs } = useSuspenseQuery(waitingQuery)
   return (
     <Page>
@@ -30,22 +25,16 @@ function Review() {
         description="Live papers where the app was not sure, or had to stop. Open one, look at the paper, and set the answer."
       />
       <div className="mt-8">
-        {runs.length > 0 ? (
+        {!owner ? (
+          <OwnerOnly />
+        ) : runs.length > 0 ? (
           <RunList runs={runs} showWorkflow />
         ) : (
-          <Panel>
-            <Empty className="py-16">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <CheckCheckIcon />
-                </EmptyMedia>
-                <EmptyTitle>Nothing is waiting</EmptyTitle>
-                <EmptyDescription>
-                  When the app is not sure about a paper, it waits here for you.
-                </EmptyDescription>
-              </EmptyHeader>
-            </Empty>
-          </Panel>
+          <Nothing
+            icon={CheckCheckIcon}
+            title="Nothing is waiting"
+            text="When the app is not sure about a paper, it waits here for you."
+          />
         )}
       </div>
     </Page>

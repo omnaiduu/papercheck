@@ -1,27 +1,25 @@
-import { useState } from "react"
-import { useQuery, useSuspenseQuery } from "@tanstack/react-query"
+import { Suspense, lazy, useState } from "react"
+import {
+  useInfiniteQuery,
+  useQuery,
+  useSuspenseQuery,
+} from "@tanstack/react-query"
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon, FileUpIcon, InboxIcon } from "lucide-react"
 import { z } from "zod"
-import type { Analytics } from "@shared/types"
-import { DailyChart, DailyTable } from "@/components/daily-chart"
-import { ErrorState, Panel, Section } from "@/components/page"
-import { sourceLook } from "@/components/run-list"
-import { Formula, RuleLines } from "@/components/understood"
+import type { Analytics, Workflow } from "@shared/types"
+import { useOwner } from "@/components/owner"
+import { LoadError, Nothing, Panel, Section } from "@/components/page"
+import { Formula, RuleLines } from "@/components/rule"
+import { RunList, sourceLook } from "@/components/run-list"
+import { Samples } from "@/components/samples"
 import { Button } from "@/components/ui/button"
-import {
-  Empty,
-  EmptyContent,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@/components/ui/empty"
 import { Skeleton } from "@/components/ui/skeleton"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { VerdictBar, parts } from "@/components/verdict"
 import { ago, duration, plural } from "@/lib/format"
-import { analyticsQuery, workflowQuery } from "@/lib/queries"
+import { analyticsQuery, runsQuery, workflowQuery } from "@/lib/queries"
+import { canTry } from "@/lib/samples"
 import { cn } from "@/lib/utils"
 
 export const Route = createFileRoute("/workflows/$id/")({
@@ -32,271 +30,327 @@ export const Route = createFileRoute("/workflows/$id/")({
       .catch(undefined),
   }),
   loaderDeps: ({ search }) => ({ days: search.days ?? 30 }),
-  loader: ({ context, params, deps }) =>
-    void context.queryClient.prefetchQuery(
-      analyticsQuery(params.id, deps.days)
-    ),
+  loader: ({ context: { queryClient }, params, deps }) => {
+    void queryClient.prefetchQuery(analyticsQuery(params.id, deps.days))
+    void queryClient.prefetchInfiniteQuery(runsQuery(params.id, {}))
+  },
   component: Overview,
 })
+
+// The chart library is large, and a workflow with little data does not need it.
+const Daily = lazy(() => import("@/components/daily-chart"))
+
+/** Fewer days than this say more as a list of runs than as a chart. */
+const DAYS_FOR_CHART = 3
 
 function Overview() {
   const { id } = Route.useParams()
   const { days = 30 } = Route.useSearch()
-  const navigate = Route.useNavigate()
+  const { owner } = useOwner()
   const { data: workflow } = useSuspenseQuery(workflowQuery(id))
   const { data, error, refetch, isPlaceholderData } = useQuery(
     analyticsQuery(id, days)
   )
+  const samples = canTry(workflow, owner) && (
+    <Section
+      title="Try a sample paper"
+      description="Choose one, and it is checked against the rule. Nothing is sent."
+    >
+      <Samples workflow={workflow} />
+    </Section>
+  )
   return (
-    <div className="grid gap-10">
-      <Section
-        title="Live results"
-        action={
-          <ToggleGroup
-            type="single"
-            size="sm"
-            variant="outline"
-            spacing={0}
-            aria-label="Period"
-            value={String(days)}
-            onValueChange={(v) =>
-              v &&
-              void navigate({
-                search: { days: Number(v) as 7 | 30 | 90 },
-                replace: true,
-              })
-            }
-          >
-            {[7, 30, 90].map((d) => (
-              <ToggleGroupItem
-                key={d}
-                value={String(d)}
-                className="tabular-nums"
+    <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-10 xl:grid-cols-[minmax(0,1fr)_21rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10">
+        {!owner && samples}
+        {(owner || Boolean(data?.live.total)) && (
+          <Section title="Live results" action={<Period days={days} />}>
+            {error && !data ? (
+              <LoadError error={error} retry={() => void refetch()} />
+            ) : !data ? (
+              <Skeleton className="h-96 rounded-xl" />
+            ) : data.live.total === 0 ? (
+              <Nothing
+                icon={FileUpIcon}
+                title={`No live runs in the last ${days} days`}
+                text="Results appear here after the first papers are checked."
               >
-                {d} days
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        }
-      >
-        {error && !data ? (
-          <ErrorState error={error} retry={() => void refetch()} />
-        ) : !data ? (
-          <Skeleton className="h-96 rounded-xl" />
-        ) : data.live.total === 0 ? (
-          <Panel>
-            <Empty className="py-12">
-              <EmptyHeader>
-                <EmptyMedia variant="icon">
-                  <FileUpIcon />
-                </EmptyMedia>
-                <EmptyTitle>No live runs in the last {days} days</EmptyTitle>
-                <EmptyDescription>
-                  Results appear here after the first papers are checked. Test
-                  runs are counted further down.
-                </EmptyDescription>
-              </EmptyHeader>
-              <EmptyContent>
                 <Button variant="outline" asChild>
                   <Link to="/workflows/$id/check" params={{ id }}>
                     Check papers
                   </Link>
                 </Button>
-              </EmptyContent>
-            </Empty>
-          </Panel>
-        ) : (
-          <div
-            className={cn(
-              "transition-opacity",
-              isPlaceholderData && "opacity-60"
+              </Nothing>
+            ) : (
+              <Results
+                id={id}
+                data={data}
+                className={cn(
+                  "transition-opacity",
+                  isPlaceholderData && "opacity-60"
+                )}
+              />
             )}
-          >
-            <Results id={id} data={data} />
-          </div>
+          </Section>
         )}
-      </Section>
-
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-8">
+        {owner && data?.live.total === 0 && samples}
+        <Latest id={id} />
+      </div>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:max-xl:grid-cols-2">
+        <Rule workflow={workflow} />
         {data && <TestScore id={id} tests={data.tests} />}
-        <Section title="The rule" description={`Version ${workflow.version}`}>
-          <Panel className="p-4 sm:p-5">
-            <RuleLines lines={workflow.explanation} />
-            <div className="mt-3">
-              <Formula definition={workflow.definition} />
-            </div>
-          </Panel>
-        </Section>
+        {data && data.live.total > 0 && <Sources data={data} />}
       </div>
     </div>
   )
 }
 
-function Results({ id, data }: { id: string; data: Analytics }) {
+function Period({ days }: { days: number }) {
+  const navigate = Route.useNavigate()
+  return (
+    <ToggleGroup
+      type="single"
+      size="sm"
+      variant="outline"
+      spacing={0}
+      aria-label="Period"
+      value={String(days)}
+      onValueChange={(v) =>
+        v &&
+        void navigate({
+          search: { days: Number(v) as 7 | 30 | 90 },
+          replace: true,
+        })
+      }
+    >
+      {[7, 30, 90].map((d) => (
+        <ToggleGroupItem key={d} value={String(d)} className="tabular-nums">
+          {d} days
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
+  )
+}
+
+function Results({
+  id,
+  data: { live, days, topReasons, waitingForReview },
+  className,
+}: {
+  id: string
+  data: Analytics
+  className?: string
+}) {
+  const { owner } = useOwner()
   const [asTable, setAsTable] = useState(false)
-  const { live } = data
+  const chart = days.filter((d) => d.total > 0).length >= DAYS_FOR_CHART
+  return (
+    <Panel className={cn("divide-y overflow-hidden", className)}>
+      <div className="p-4 sm:p-6">
+        <dl className="flex flex-wrap items-end gap-x-9 gap-y-4">
+          <div>
+            <dt className="text-sm text-muted-foreground">Papers checked</dt>
+            <dd className="mt-1 text-4xl font-semibold tracking-tight tabular-nums">
+              {live.total.toLocaleString("en")}
+            </dd>
+          </div>
+          {parts(live)
+            .filter((p) => p.key !== "failed" || p.n > 0)
+            .map((p) => (
+              <div key={p.key}>
+                <dt className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <p.icon className={cn("size-3.5", p.text)} aria-hidden />
+                  {p.label}
+                </dt>
+                <dd className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">
+                  {p.n.toLocaleString("en")}
+                  {/* A percentage of a handful of papers says nothing. */}
+                  {live.total >= 10 && (
+                    <span className="ml-1.5 text-sm font-normal text-muted-foreground">
+                      {Math.round((p.n / live.total) * 100)}%
+                    </span>
+                  )}
+                </dd>
+              </div>
+            ))}
+        </dl>
+        <VerdictBar counts={live} className="mt-5 h-2" />
+      </div>
+      {owner && waitingForReview > 0 && (
+        <Link
+          to="/workflows/$id/runs"
+          params={{ id }}
+          search={{ show: "review" }}
+          className="group flex items-center gap-2.5 bg-unsure/8 px-4 py-3 text-sm outline-none hover:bg-unsure/12 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset sm:px-6"
+        >
+          <InboxIcon className="size-4 text-unsure" aria-hidden />
+          {plural(waitingForReview, "result waits", "results wait")} for you
+          <ArrowRightIcon
+            className="ml-auto size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5"
+            aria-hidden
+          />
+        </Link>
+      )}
+      {chart && (
+        <div className="p-4 sm:p-6">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm text-muted-foreground">Runs each day</h3>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="-mr-2 text-muted-foreground"
+              onClick={() => setAsTable(!asTable)}
+            >
+              {asTable ? "Show as chart" : "Show as table"}
+            </Button>
+          </div>
+          <Suspense fallback={<Skeleton className="mt-3 h-60" />}>
+            <Daily days={days} asTable={asTable} />
+          </Suspense>
+        </div>
+      )}
+      {topReasons.length > 0 && (
+        <div className="p-4 sm:p-6">
+          <h3 className="text-sm text-muted-foreground">
+            What stood in the way of a pass
+          </h3>
+          <ul className="mt-2.5 grid gap-2 text-sm/6">
+            {topReasons.slice(0, 5).map((r) => (
+              <li key={r.text} className="flex justify-between gap-6">
+                <span className="min-w-0 text-pretty wrap-anywhere">
+                  {r.text}
+                </span>
+                <span className="shrink-0 text-muted-foreground tabular-nums">
+                  {plural(r.count, "time")}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </Panel>
+  )
+}
+
+function Latest({ id }: { id: string }) {
+  const { data } = useInfiniteQuery(runsQuery(id, {}))
+  const runs = data?.pages[0]?.slice(0, 5) ?? []
+  if (runs.length === 0) return null
+  return (
+    <Section
+      title="Latest runs"
+      action={
+        <Button
+          variant="ghost"
+          size="sm"
+          className="-mr-2 text-muted-foreground"
+          asChild
+        >
+          <Link to="/workflows/$id/runs" params={{ id }}>
+            All runs
+            <ArrowRightIcon data-icon="inline-end" />
+          </Link>
+        </Button>
+      }
+    >
+      <RunList runs={runs} compact />
+    </Section>
+  )
+}
+
+const Rule = ({ workflow }: { workflow: Workflow }) => (
+  <Section
+    title="The rule"
+    action={
+      <span className="text-xs text-muted-foreground">
+        Version {workflow.version}
+      </span>
+    }
+  >
+    <RuleLines lines={workflow.explanation} />
+    <div className="mt-2">
+      <Formula definition={workflow.definition} />
+    </div>
+  </Section>
+)
+
+function Sources({ data }: { data: Analytics }) {
   const sources = Object.entries(data.sources) as [
     keyof Analytics["sources"],
     number,
   ][]
   return (
-    <Panel className="overflow-hidden">
-      <div className="p-4 sm:p-6">
-        <dl className="flex flex-wrap items-end gap-x-10 gap-y-5">
-          <div>
-            <dt className="text-sm text-muted-foreground">Papers checked</dt>
-            <dd className="mt-1 text-4xl font-semibold tracking-tight tabular-nums">
-              {live.total}
-            </dd>
-          </div>
-          {parts(live)
-            .filter((p) => p.key !== "failed" || p.n > 0)
-            .map((p) => {
-              return (
-                <div key={p.key}>
-                  <dt className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <p.icon className={cn("size-3.5", p.text)} aria-hidden />
-                    {p.label}
-                  </dt>
-                  <dd className="mt-1 text-2xl font-semibold tracking-tight tabular-nums">
-                    {p.n}{" "}
-                    <span className="text-sm font-normal text-muted-foreground">
-                      {Math.round((p.n / live.total) * 100)}%
-                    </span>
-                  </dd>
-                </div>
-              )
-            })}
-        </dl>
-        <VerdictBar counts={live} className="mt-5 h-2" />
-        <div className="mt-8 flex items-center justify-between">
-          <h3 className="text-sm text-muted-foreground">Runs each day</h3>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="-mr-2 text-muted-foreground"
-            onClick={() => setAsTable(!asTable)}
-          >
-            {asTable ? "Show as chart" : "Show as table"}
-          </Button>
-        </div>
-        {asTable ? (
-          <DailyTable days={data.days} />
-        ) : (
-          <DailyChart days={data.days} />
-        )}
-      </div>
-
-      <div className="grid border-t max-md:divide-y md:grid-cols-[1fr_1.4fr] md:divide-x">
-        <dl className="grid content-start gap-3.5 p-4 text-sm sm:p-6">
-          {data.waitingForReview > 0 ? (
-            <Link
-              to="/workflows/$id/runs"
-              params={{ id }}
-              search={{ show: "review" }}
-              className="group flex items-center justify-between rounded-lg border border-unsure/25 bg-unsure/8 px-3 py-2.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <dt className="flex items-center gap-2">
-                <InboxIcon className="size-4 text-unsure" aria-hidden />
-                Waiting for review
+    <Section title="Live papers">
+      <dl className="grid gap-2.5 text-sm">
+        {sources.map(([key, n]) => {
+          const { label, icon: Icon } = sourceLook[key]
+          return (
+            <div key={key} className="flex justify-between">
+              <dt className="flex items-center gap-2 text-muted-foreground">
+                <Icon className="size-3.5" aria-hidden />
+                Sent by {key === "api" ? label : label.toLowerCase()}
               </dt>
-              <dd className="flex items-center gap-2 font-medium tabular-nums">
-                {data.waitingForReview}
-                <ArrowRightIcon
-                  className="size-3.5 transition-transform group-hover:translate-x-0.5"
-                  aria-hidden
-                />
-              </dd>
-            </Link>
-          ) : (
-            <div className="flex justify-between">
-              <dt className="text-muted-foreground">Waiting for review</dt>
-              <dd>None</dd>
+              <dd className="tabular-nums">{n}</dd>
             </div>
-          )}
-          <div className="flex justify-between">
-            <dt className="text-muted-foreground">Average time</dt>
-            <dd className="font-medium tabular-nums">
-              {duration(data.averageMs)}
-            </dd>
-          </div>
-          {sources.map(([key, n]) => {
-            const { label, icon: Icon } = sourceLook[key]
-            return (
-              <div key={key} className="flex justify-between">
-                <dt className="flex items-center gap-2 text-muted-foreground">
-                  <Icon className="size-3.5" aria-hidden />
-                  Sent by {key === "api" ? "API" : label.toLowerCase()}
-                </dt>
-                <dd className="font-medium tabular-nums">{n}</dd>
-              </div>
-            )
-          })}
-        </dl>
-        <div className="p-4 sm:p-6">
-          <h3 className="text-sm text-muted-foreground">Most common reasons</h3>
-          {data.topReasons.length === 0 ? (
-            <p className="mt-3 text-sm">Nothing stood in the way of a pass.</p>
-          ) : (
-            <ul className="mt-3 grid gap-3">
-              {data.topReasons.slice(0, 5).map((r) => (
-                <li
-                  key={r.text}
-                  className="grid grid-cols-[2.25rem_1fr] text-sm/6"
-                >
-                  <span className="font-medium tabular-nums">{r.count}</span>
-                  <span className="text-pretty">{r.text}</span>
-                </li>
-              ))}
-            </ul>
-          )}
+          )
+        })}
+        <div className="flex justify-between">
+          <dt className="text-muted-foreground">Average time</dt>
+          <dd className="tabular-nums">{duration(data.averageMs)}</dd>
         </div>
-      </div>
-    </Panel>
+      </dl>
+    </Section>
   )
 }
 
 function TestScore({ id, tests }: { id: string; tests: Analytics["tests"] }) {
+  const { owner } = useOwner()
   const ran = tests.right + tests.wrong + tests.unsure + tests.failed
+  if (tests.total === 0 && !owner) return null
+  const details = [
+    tests.wrong && `${tests.wrong} wrong`,
+    tests.unsure && `${tests.unsure} not sure`,
+    tests.failed && `${tests.failed} stopped`,
+    tests.total > ran && `${plural(tests.total - ran, "test")} not run yet`,
+  ].filter(Boolean)
   return (
     <Section
-      title="Test accuracy"
-      description="From your saved test papers only. Not part of the live results."
+      title="Tests"
+      action={
+        <Button
+          variant="ghost"
+          size="sm"
+          className="-mr-2 text-muted-foreground"
+          asChild
+        >
+          <Link to="/workflows/$id/tests" params={{ id }}>
+            {tests.total ? "All tests" : "Add a test"}
+            <ArrowRightIcon data-icon="inline-end" />
+          </Link>
+        </Button>
+      }
     >
-      <Panel className="p-4 sm:p-5">
-        {tests.total === 0 ? (
-          <p className="text-sm/6 text-muted-foreground">
-            No test papers yet. Save a few with the right answer, and see how
-            often the rule agrees.
-          </p>
-        ) : (
-          <>
-            <p className="text-3xl font-semibold tracking-tight tabular-nums">
+      {tests.total === 0 ? (
+        <p className="text-sm/6 text-muted-foreground">
+          Save a few papers with the right answer, and see how often the rule
+          agrees.
+        </p>
+      ) : (
+        <>
+          {ran > 0 && (
+            <p className="text-2xl font-semibold tracking-tight tabular-nums">
               {tests.right}{" "}
-              <span className="text-base font-normal text-muted-foreground">
+              <span className="text-sm font-normal text-muted-foreground">
                 of {ran} right
               </span>
             </p>
-            <p className="mt-2 text-sm/6 text-muted-foreground tabular-nums">
-              {[
-                tests.wrong && `${tests.wrong} wrong`,
-                tests.unsure && `${tests.unsure} not sure`,
-                tests.failed && `${tests.failed} stopped`,
-                tests.total > ran &&
-                  `${plural(tests.total - ran, "case")} not run yet`,
-              ]
-                .filter(Boolean)
-                .join(", ") || "Every case agrees with you"}
-              {tests.lastRunAt && `. Last run ${ago(tests.lastRunAt)}`}.
-            </p>
-          </>
-        )}
-        <Button variant="outline" size="sm" className="mt-4" asChild>
-          <Link to="/workflows/$id/tests" params={{ id }}>
-            {tests.total ? "Open tests" : "Add a test"}
-          </Link>
-        </Button>
-      </Panel>
+          )}
+          <p className="mt-1 text-sm/6 text-muted-foreground tabular-nums">
+            {details.length > 0 && `${details.join(", ")}. `}
+            {tests.lastRunAt && `Last run ${ago(tests.lastRunAt)}.`}
+          </p>
+        </>
+      )}
     </Section>
   )
 }

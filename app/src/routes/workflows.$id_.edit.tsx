@@ -9,6 +9,7 @@ export const Route = createFileRoute("/workflows/$id_/edit")({
       workflowQuery(id)
     )
     return {
+      name: definition.name,
       crumbs: [
         { label: "Workflows", to: "/" },
         { label: definition.name, to: `/workflows/${id}` },
@@ -16,6 +17,9 @@ export const Route = createFileRoute("/workflows/$id_/edit")({
       ],
     }
   },
+  head: ({ loaderData }) => ({
+    meta: [{ title: `Edit rule · ${loaderData?.name} · Papercheck` }],
+  }),
   component: Edit,
 })
 function Edit() {
