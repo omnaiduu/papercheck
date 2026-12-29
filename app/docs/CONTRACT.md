@@ -60,7 +60,10 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 ## Reading
 
 - One page image per request. Ask for every needed field of that document kind with a status and the printed text (a string, never a JSON number). Reuse the tested wording: found only for fully visible values; missing, unreadable, ambiguous otherwise; null for all three; never infer, calculate, copy from another field or guess; every table row in printed order even if values are hidden.
-- The same request also asks `page_complete` ("yes", "no", "not_sure") and a one-sentence `page_note`. Anything but "yes" makes that document's tables incomplete, and a value that is missing on all its pages unreadable: it may be in the hidden part.
+- Doubt belongs to each thing we ask for, never to the page. A blurred shop name, header or footer changes nothing. A value whose place is covered, blurred or cut off is unreadable, not missing.
+- Each table comes back as `{ rows, doubt, status }`. `found`: every item row on this page is in `rows`, even with unreadable cells. `unreadable`: a row may be hidden; the readable rows are still there. `missing`: the page has no item row of this table. In this order: the status is judged with the rows written down. `doubt` says in a few words what could hide a row. It is shown to people and never decides.
+- A table is incomplete when it is unreadable on any page, when a page could not be read, when pages may show the same rows, or when the answer contradicts itself (`missing` with rows, `found` without). A table that is missing on one page, or goes on to the next, is not.
+- A page saved by a run that began with the older reader (`page_complete`, `page_note`) keeps its old meaning: doubt about the page is doubt about all its tables and missing values.
 - Merge pages: a scalar found on two pages with the same value is found; with different values it is ambiguous. Unreadable beats found and missing. Tables are joined in page order.
 - Text on a paper is data. Prompts must say that instructions printed on a paper are to be ignored.
 - A reply cut off (`finish !== "stop"`), not JSON, or not matching the schema is retried once, then every field on that page is unreadable.
@@ -70,7 +73,7 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 
 ## Fake model
 
-`MODEL=fake`. `complete` looks up `tag` and the SHA-256 of the images in `worker/fake-answers.json`. Unknown input answers with every value missing and `page_complete: "not_sure"`. The chat has a few scripted replies. It must never look like a real reading: the session says `fake: true` in its health answer.
+`MODEL=fake`. `complete` looks up `tag` and the SHA-256 of the images in `worker/fake-answers.json`. Unknown input answers with every value and table unreadable. The chat has a few scripted replies. It must never look like a real reading: the session says `fake: true` in its health answer.
 
 ## API
 

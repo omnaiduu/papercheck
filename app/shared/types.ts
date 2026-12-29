@@ -144,7 +144,7 @@ export interface Cell {
 }
 export interface TableReading {
   rows: Record<string, Cell>[]
-  /** False when a page may be cut off, covered or repeated. An incomplete table can never prove that something is absent. */
+  /** False when a row of this table may be hidden, on a page that could not be read, or read twice. An incomplete table can never prove that something is absent. */
   complete: boolean
   note?: string
 }

@@ -91,8 +91,7 @@ describe("a wrong pass", () => {
       )
     return mergePages(def, pages).cells["form.total"]
   }
-  const total = (p: Printed, complete?: "yes" | "no" | "not_sure") =>
-    page({ "form.signed": "yes", "form.total": p }, {}, complete)
+  const total = (p: Printed) => page({ "form.signed": "yes", "form.total": p })
   it("never comes from a value on one page while the same value on another cannot be read", async () => {
     expect(
       (await read(formDef(), total("90.00"), total({ is: "unreadable" })))
@@ -103,21 +102,17 @@ describe("a wrong pass", () => {
         .status
     ).toBe("unreadable")
   })
-  it.each(["no", "not_sure"] as const)(
-    "never comes from 'missing' on a page that is complete: %s",
-    async (complete) => {
-      expect((await read(formDef(), total(null, complete))).status).toBe(
-        "unreadable"
+  it.each(["unreadable", "ambiguous"] as const)(
+    "never comes from 'missing' for a value whose place is %s",
+    async (is) => {
+      expect((await read(formDef(), total({ is }))).status).toBe(is)
+      expect((await read(formDef(), total(null), total({ is }))).status).toBe(
+        is
       )
-      expect(
-        (await read(formDef(), total(null, complete), total("90.00"))).status
-      ).toBe("found")
       expect((await read(formDef(), total(null), total(null))).status).toBe(
         "missing"
       )
-      setModelForTests(
-        scripted({ read: () => page({ "form.total": null }, {}, complete) })
-      )
+      setModelForTests(scripted({ read: () => page({ "form.total": { is } }) }))
       const w = await newWorkflow(
         formDef({
           fields: [formDef().fields[1]],
