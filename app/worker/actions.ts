@@ -1,0 +1,243 @@
+/** Sends results out: signed webhooks and emails. Used only inside the Durable Object. */
+import type { Action, Cell, Verdict, WorkflowDefinition } from "../shared/types"
+import {
+  now,
+  resultOf,
+  type DeliveryRow,
+  type RunResult,
+  type RunRow,
+} from "./db"
+import { REPLY } from "./intake"
+import { readSetting, webhookSecret } from "./settings"
+
+const MAX_TRIES = 5
+const TIMEOUT_MS = 10_000
+
+type Fetch = (input: string, init: RequestInit) => Promise<Response>
+type Sender = { send(mail: EmailMessageBuilder): Promise<unknown> }
+let testFetch: Fetch | null = null
+let testEmail: Sender | null = null
+export function setFetchForTests(
+  f:
+    ((input: RequestInfo | URL, init?: RequestInit) => Promise<Response>) | null
+) {
+  testFetch = f
+}
+export function setEmailForTests(
+  sender: { send(mail: unknown): Promise<unknown> } | null
+) {
+  testEmail = sender
+}
+
+/** Null when we may call this address, else a plain reason. */
+export function checkWebhookAddress(address: string): string | null {
+  if (!URL.canParse(address)) return "This is not a web address."
+  // The parsed host is used: 2130706433 and 0x7f.1 are other ways to write 127.0.0.1
+  const { protocol, hostname, port, username, password } = new URL(address)
+  const host = hostname.replace(/\.+$/, "").toLowerCase()
+  if (protocol !== "https:") return "The address must start with https://."
+  if (port) return "The address must not name a port."
+  if (username || password) return "The address must not hold a password."
+  if (host.startsWith("[") || /^[\d.]+$/.test(host))
+    return "The address must have a name, not an IP address."
+  if (!host.includes(".") || /\.(local|localhost|internal)$/.test(host))
+    return "The address must be public."
+  return null
+}
+
+type Outcome = { ok: boolean; response: string; final?: boolean }
+
+/** One try of one delivery. The try is counted before it is made, so a crash can never lead to endless sending. */
+export async function deliver(
+  env: Env,
+  run: RunRow,
+  d: DeliveryRow
+): Promise<{ again: boolean; tries: number }> {
+  const tries = d.attempts + 1
+  if (tries > MAX_TRIES) {
+    await save(env, d.id, "failed", "Stopped while sending.")
+    return { again: false, tries }
+  }
+  await env.DB.prepare(
+    "UPDATE deliveries SET attempts = ?, updated_at = ? WHERE id = ?"
+  )
+    .bind(tries, now(), d.id)
+    .run()
+  const outcome = await send(env, run, d).catch((error: unknown): Outcome => {
+    console.error("delivery failed", d.id, error)
+    return {
+      ok: false,
+      response:
+        d.type === "webhook"
+          ? "The address did not answer."
+          : "The email could not be sent.",
+    }
+  })
+  const again = !outcome.ok && !outcome.final && tries < MAX_TRIES
+  await save(
+    env,
+    d.id,
+    outcome.ok ? "sent" : again ? "pending" : "failed",
+    outcome.response
+  )
+  return { again, tries }
+}
+const save = (
+  env: Env,
+  id: string,
+  status: DeliveryRow["status"],
+  response: string
+) =>
+  env.DB.prepare(
+    "UPDATE deliveries SET status = ?, response = ?, updated_at = ? WHERE id = ?"
+  )
+    .bind(status, response, now(), id)
+    .run()
+
+async function send(env: Env, run: RunRow, d: DeliveryRow): Promise<Outcome> {
+  const def = JSON.parse(run.definition) as WorkflowDefinition
+  if (d.type === "webhook") return sendWebhook(env, run, def, d)
+  const texts = await textsOf(env, run, def)
+  if (d.action_id === REPLY)
+    return sendEmail(
+      env,
+      d.target,
+      `Papercheck: ${texts.workflow}`,
+      replyText(run, texts)
+    )
+  const action: Partial<Action> =
+    def.actions.find((a) => a.id === d.action_id) ?? {}
+  return sendEmail(
+    env,
+    d.target,
+    fill(action.subject || "{{workflow}}: {{verdict}}", texts),
+    fill(action.body || "{{reason}}\n\n{{link}}", texts)
+  )
+}
+
+// ---------------------------------------------------------------- webhooks
+async function sendWebhook(
+  env: Env,
+  run: RunRow,
+  def: WorkflowDefinition,
+  d: DeliveryRow
+): Promise<Outcome> {
+  const refused = checkWebhookAddress(d.target)
+  if (refused) return { ok: false, final: true, response: refused }
+  const body = JSON.stringify({
+    id: d.id,
+    type: "run.finished",
+    timestamp: run.finished_at,
+    data: {
+      workflow: { id: run.workflow_id, name: def.name, version: run.version },
+      runId: run.id,
+      verdict: run.verdict,
+      reason: run.reason,
+      values: plainValues(resultOf(run)),
+    },
+  })
+  const time = String(Math.floor(Date.now() / 1000))
+  const init: RequestInit = {
+    method: "POST",
+    redirect: "manual",
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+    headers: {
+      "Content-Type": "application/json",
+      "User-Agent": "Papercheck",
+      "webhook-id": d.id,
+      "webhook-timestamp": time,
+      "webhook-signature": `v1,${await sign(await webhookSecret(env), `${d.id}.${time}.${body}`)}`,
+    },
+    body,
+  }
+  const response = await (testFetch
+    ? testFetch(d.target, init)
+    : fetch(d.target, init))
+  await response.body?.cancel()
+  return {
+    ok: response.ok,
+    response: `The address answered ${response.status}.`,
+  }
+}
+
+/** Standard Webhooks: HMAC-SHA256 with the bytes behind "whsec_". */
+async function sign(secret: string, text: string): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    Buffer.from(secret.replace(/^whsec_/, ""), "base64"),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  )
+  return Buffer.from(
+    await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(text))
+  ).toString("base64")
+}
+
+function plainValues({ readings }: RunResult) {
+  const plain = (cells: Record<string, Cell>) =>
+    Object.fromEntries(
+      Object.entries(cells).map(([name, cell]) => [name, cell.value])
+    )
+  return {
+    ...plain(readings?.cells ?? {}),
+    ...Object.fromEntries(
+      Object.entries(readings?.tables ?? {}).map(([name, t]) => [
+        name,
+        t.rows.map(plain),
+      ])
+    ),
+  }
+}
+
+// ---------------------------------------------------------------- emails
+const RESULT: Record<Verdict, string> = {
+  pass: "Pass",
+  problem: "Problem",
+  not_sure: "Not sure",
+}
+type Texts = Record<"workflow" | "verdict" | "reason" | "link", string>
+
+async function textsOf(
+  env: Env,
+  run: RunRow,
+  def: WorkflowDefinition
+): Promise<Texts> {
+  return {
+    workflow: def.name,
+    verdict: run.verdict ? RESULT[run.verdict] : "Not checked",
+    reason: run.reason ?? run.error ?? "",
+    // The address of this app, saved when the owner signs in
+    link: `${(await readSetting(env, "site_url")) ?? ""}/runs/${run.id}`,
+  }
+}
+/** Fills the blanks in one pass, so text from a paper is never filled in again. */
+const fill = (template: string, texts: Texts) =>
+  template.replace(/\{\{\s*(\w+)\s*\}\}/g, (blank, name: string) =>
+    name in texts ? texts[name as keyof Texts] : blank
+  )
+const replyText = (run: RunRow, t: Texts) =>
+  run.verdict
+    ? `Result: ${t.verdict}\n\n${t.reason}\n\n${t.link}`
+    : `Your papers could not be checked. ${t.reason}\n\n${t.link}`
+
+/** The recipient comes from the workflow or is an approved sender, never from a paper. */
+export async function sendEmail(
+  env: Env,
+  to: string,
+  subject: string,
+  text: string
+): Promise<Outcome> {
+  if (!env.EMAIL_DOMAIN)
+    return { ok: false, final: true, response: "Email is not set up." }
+  await (testEmail ?? env.EMAIL).send({
+    from: { email: `papercheck@${env.EMAIL_DOMAIN}`, name: "Papercheck" },
+    to,
+    subject: subject
+      .replace(/\p{C}+/gu, " ")
+      .trim()
+      .slice(0, 200),
+    text,
+  })
+  return { ok: true, response: "Sent." }
+}

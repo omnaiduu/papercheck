@@ -1,0 +1,129 @@
+/** Who is asking: the owner's cookie, the login, and the key of a workflow. */
+import type { Context } from "hono"
+import { getCookie, setCookie } from "hono/cookie"
+import { createMiddleware } from "hono/factory"
+import { Refusal } from "./errors"
+
+export type App = { Bindings: Env; Variables: { owner: boolean } }
+
+const COOKIE = "papercheck_session"
+const DAYS = 7
+const TRIES_A_MINUTE = 5
+const encoder = new TextEncoder()
+
+const hash = (text: string) =>
+  crypto.subtle.digest("SHA-256", encoder.encode(text))
+export const sha256 = async (text: string) =>
+  Buffer.from(await hash(text)).toString("hex")
+/** Takes the same time wherever the first difference is, and does not tell the length. */
+export async function sameText(a: string, b: string): Promise<boolean> {
+  return crypto.subtle.timingSafeEqual(await hash(a), await hash(b))
+}
+
+const sessionKey = (env: Env) =>
+  crypto.subtle.importKey(
+    "raw",
+    encoder.encode(`papercheck session ${env.OWNER_KEY}`),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign", "verify"]
+  )
+
+/** The cookie is "<end in ms>.<HMAC of it>". A new OWNER_KEY ends every session. */
+async function isOwner(c: Context<App>): Promise<boolean> {
+  const [, end, signature] =
+    /^(\d{1,15})\.([\w-]{43})$/.exec(getCookie(c, COOKIE) ?? "") ?? []
+  if (!end || !signature || !c.env.OWNER_KEY || Number(end) < Date.now())
+    return false
+  return crypto.subtle.verify(
+    "HMAC",
+    await sessionKey(c.env),
+    Buffer.from(signature, "base64url"),
+    encoder.encode(end)
+  )
+}
+
+const cookieOptions = {
+  httpOnly: true,
+  secure: true,
+  sameSite: "Lax",
+  path: "/",
+} as const
+
+export async function logIn(c: Context<App>, key: string) {
+  await countTry(c)
+  if (!c.env.OWNER_KEY || !(await sameText(key, c.env.OWNER_KEY)))
+    throw new Refusal(401, "wrong_key", "This key is not right.")
+  const end = String(Date.now() + DAYS * 86_400_000)
+  const signature = await crypto.subtle.sign(
+    "HMAC",
+    await sessionKey(c.env),
+    encoder.encode(end)
+  )
+  setCookie(
+    c,
+    COOKIE,
+    `${end}.${Buffer.from(signature).toString("base64url")}`,
+    {
+      ...cookieOptions,
+      maxAge: DAYS * 86_400,
+    }
+  )
+}
+export const logOut = (c: Context<App>) =>
+  setCookie(c, COOKIE, "", { ...cookieOptions, maxAge: 0 })
+
+/** Five tries a minute for each address. One IPv6 home has many addresses, so only its network part counts. */
+async function countTry(c: Context<App>) {
+  const ip = c.req.header("CF-Connecting-IP") ?? "unknown"
+  const address = ip.includes(":") ? ip.split(":").slice(0, 4).join(":") : ip
+  const now = Date.now()
+  const [, counted] = await c.env.DB.batch<{ tries: number }>([
+    c.env.DB.prepare("DELETE FROM login_tries WHERE started_at < ?").bind(
+      now - 60_000
+    ),
+    c.env.DB.prepare(
+      `INSERT INTO login_tries (address, started_at, tries) VALUES (?, ?, 1)
+       ON CONFLICT (address) DO UPDATE SET tries = tries + 1 RETURNING tries`
+    ).bind(address, now),
+  ])
+  if (counted.results[0].tries > TRIES_A_MINUTE)
+    throw new Refusal(
+      429,
+      "too_many_tries",
+      "Too many tries. Wait a minute and try again."
+    )
+}
+
+export const readSession = createMiddleware<App>(async (c, next) => {
+  c.set("owner", await isOwner(c))
+  await next()
+})
+export const ownerOnly = createMiddleware<App>(async (c, next) => {
+  if (!c.get("owner"))
+    throw new Refusal(
+      401,
+      "owner_only",
+      "Only the owner can do this. Sign in first."
+    )
+  await next()
+})
+
+/** Browsers say where a request comes from. Another website must not act with the owner's cookie. */
+export const sameOrigin = createMiddleware<App>(async (c, next) => {
+  if (!["GET", "HEAD", "OPTIONS"].includes(c.req.method)) {
+    const origin = c.req.header("Origin")
+    const site = c.req.header("Sec-Fetch-Site")
+    if (
+      origin
+        ? origin !== new URL(c.req.url).origin
+        : site && site !== "same-origin" && site !== "none"
+    )
+      throw new Refusal(
+        403,
+        "other_site",
+        "This request came from another website."
+      )
+  }
+  await next()
+})

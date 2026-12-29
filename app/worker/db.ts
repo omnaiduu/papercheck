@@ -1,0 +1,377 @@
+/** Rows of the database and the shapes the website gets from them. */
+import { explain } from "../shared/explain"
+import type {
+  Counts,
+  Delivery,
+  Evaluation,
+  Explanation,
+  Readings,
+  Review,
+  RunDetail,
+  RunMode,
+  RunSource,
+  RunStatus,
+  RunStep,
+  RunSummary,
+  TestCase,
+  Verdict,
+  Workflow,
+  WorkflowDefinition,
+  WorkflowStatus,
+  WorkflowSummary,
+} from "../shared/types"
+import { notFound } from "./errors"
+
+export const now = () => new Date().toISOString()
+export const HAS_ENDED = "status IN ('done', 'failed')"
+export const hasEnded = (status: RunStatus) =>
+  status === "done" || status === "failed"
+
+// ---------------------------------------------------------------- what visitors may see
+const HIDDEN = "(hidden)"
+/** Everyone may look at the demo, but nobody learns where results are sent. */
+export function forVisitor(def: WorkflowDefinition): WorkflowDefinition {
+  const hide = (text: string) =>
+    def.actions.reduce((t, a) => t.replaceAll(a.target, HIDDEN), text)
+  return {
+    ...def,
+    name: hide(def.name),
+    sentence: hide(def.sentence),
+    actions: def.actions.map(({ id, when, type }) => ({
+      id,
+      when,
+      type,
+      target: HIDDEN,
+    })),
+  }
+}
+const seenBy = (owner: boolean, json: string) => {
+  const def = JSON.parse(json) as WorkflowDefinition
+  return owner ? def : forVisitor(def)
+}
+
+// ---------------------------------------------------------------- workflows
+interface WorkflowRow {
+  id: string
+  status: WorkflowStatus
+  version: number
+  definition: string
+  email_token: string
+  api_key_hash: string | null
+  created_at: string
+  updated_at: string
+}
+export interface StoredWorkflow extends Omit<WorkflowRow, "definition"> {
+  definition: WorkflowDefinition
+}
+const opened = (row: WorkflowRow | null): StoredWorkflow | null =>
+  row && {
+    ...row,
+    definition: JSON.parse(row.definition) as WorkflowDefinition,
+  }
+
+export const findWorkflow = async (env: Env, id: string) =>
+  opened(
+    await env.DB.prepare("SELECT * FROM workflows WHERE id = ?")
+      .bind(id)
+      .first<WorkflowRow>()
+  )
+export const findWorkflowByToken = async (env: Env, token: string) =>
+  opened(
+    await env.DB.prepare("SELECT * FROM workflows WHERE email_token = ?")
+      .bind(token)
+      .first<WorkflowRow>()
+  )
+export async function getWorkflow(
+  env: Env,
+  id: string
+): Promise<StoredWorkflow> {
+  const workflow = await findWorkflow(env, id)
+  if (!workflow) throw notFound("workflow")
+  return workflow
+}
+
+export function workflowFor(
+  env: Env,
+  owner: boolean,
+  w: StoredWorkflow
+): Workflow {
+  const definition = owner ? w.definition : forVisitor(w.definition)
+  return {
+    id: w.id,
+    status: w.status,
+    version: w.version,
+    definition,
+    explanation: explain(definition),
+    emailAddress:
+      owner && env.EMAIL_DOMAIN
+        ? `check-${w.email_token}@${env.EMAIL_DOMAIN}`
+        : null,
+    createdAt: w.created_at,
+    updatedAt: w.updated_at,
+  }
+}
+
+export async function listWorkflows(
+  env: Env,
+  owner: boolean
+): Promise<WorkflowSummary[]> {
+  const { results } = await env.DB.prepare(
+    `SELECT w.id, w.status, w.version, w.definition, w.updated_at, count(r.id) AS total,
+       total(r.status = 'done' AND r.verdict = 'pass') AS pass,
+       total(r.status = 'done' AND r.verdict = 'problem') AS problem,
+       total(r.status = 'done' AND r.verdict = 'not_sure') AS not_sure,
+       total(r.status = 'failed') AS failed
+     FROM workflows w LEFT JOIN runs r ON r.workflow_id = w.id AND r.mode = 'live' AND r.${HAS_ENDED}
+     GROUP BY w.id ORDER BY w.updated_at DESC`
+  ).all<WorkflowRow & Counts>()
+  return results.map((w) => {
+    const { name, sentence } = seenBy(owner, w.definition)
+    const { total, pass, problem, not_sure, failed } = w
+    return {
+      id: w.id,
+      name,
+      sentence,
+      status: w.status,
+      version: w.version,
+      updatedAt: w.updated_at,
+      counts: { total, pass, problem, not_sure, failed },
+    }
+  })
+}
+
+// ---------------------------------------------------------------- runs
+/** What a run found, stored as one JSON text. */
+export interface RunResult {
+  readings: Readings | null
+  matches: RunDetail["matches"]
+  answers: RunDetail["answers"]
+  evaluation: Evaluation | null
+}
+interface SummaryRow {
+  id: string
+  workflow_id: string
+  workflow_name: string
+  version: number
+  mode: RunMode
+  source: RunSource
+  status: RunStatus
+  verdict: Verdict | null
+  reason: string | null
+  expected: Verdict | null
+  test_case_id: string | null
+  needs_review: number
+  created_at: string
+  duration_ms: number | null
+}
+export interface RunRow extends SummaryRow {
+  definition: string
+  result: string | null
+  review: string | null
+  explanation: string | null
+  error: string | null
+  finished_at: string | null
+  pages: number
+}
+const SUMMARY = `SELECT r.id, r.workflow_id, json_extract(v.definition, '$.name') AS workflow_name, r.version, r.mode,
+  r.source, r.status, r.verdict, r.reason, r.expected, r.test_case_id, r.needs_review, r.created_at, r.duration_ms
+  FROM runs r JOIN workflow_versions v ON v.workflow_id = r.workflow_id AND v.version = r.version`
+
+const summary = (r: SummaryRow): RunSummary => ({
+  id: r.id,
+  workflowId: r.workflow_id,
+  workflowName: r.workflow_name,
+  version: r.version,
+  mode: r.mode,
+  source: r.source,
+  status: r.status,
+  verdict: r.verdict,
+  reason: r.reason,
+  expected: r.expected,
+  needsReview: r.needs_review === 1,
+  createdAt: r.created_at,
+  durationMs: r.duration_ms,
+})
+
+export interface RunFilter {
+  workflowId?: string
+  mode?: RunMode
+  verdict?: Verdict
+  review?: boolean
+  before?: string
+}
+export async function listRuns(env: Env, f: RunFilter): Promise<RunSummary[]> {
+  const parts: [string, unknown][] = []
+  if (f.workflowId) parts.push(["r.workflow_id = ?", f.workflowId])
+  if (f.mode) parts.push(["r.mode = ?", f.mode])
+  if (f.verdict) parts.push(["r.verdict = ?", f.verdict])
+  if (f.review) parts.push(["r.needs_review = ?", 1])
+  if (f.before) parts.push(["r.created_at < ?", f.before])
+  const where = parts.length
+    ? `WHERE ${parts.map(([sql]) => sql).join(" AND ")}`
+    : ""
+  const { results } = await env.DB.prepare(
+    `${SUMMARY} ${where} ORDER BY r.created_at DESC, r.id LIMIT 50`
+  )
+    .bind(...parts.map(([, value]) => value))
+    .all<SummaryRow>()
+  return results.map(summary)
+}
+
+/** In the order of the ids. */
+export async function summaries(
+  env: Env,
+  ids: string[]
+): Promise<RunSummary[]> {
+  const { results } = await env.DB.prepare(
+    `${SUMMARY} WHERE r.id IN (SELECT value FROM json_each(?))`
+  )
+    .bind(JSON.stringify(ids))
+    .all<SummaryRow>()
+  const found = new Map(results.map((r) => [r.id, summary(r)]))
+  return ids.flatMap((id) => found.get(id) ?? [])
+}
+
+export const findRun = (env: Env, id: string) =>
+  env.DB.prepare(
+    `SELECT r.*, v.definition, json_extract(v.definition, '$.name') AS workflow_name
+     FROM runs r JOIN workflow_versions v ON v.workflow_id = r.workflow_id AND v.version = r.version WHERE r.id = ?`
+  )
+    .bind(id)
+    .first<RunRow>()
+export async function getRun(env: Env, id: string): Promise<RunRow> {
+  const run = await findRun(env, id)
+  if (!run) throw notFound("run")
+  return run
+}
+export const resultOf = (run: Pick<RunRow, "result">): RunResult =>
+  run.result
+    ? (JSON.parse(run.result) as RunResult)
+    : { readings: null, matches: [], answers: [], evaluation: null }
+
+export interface RunFileRow {
+  id: string
+  name: string
+  mime: string
+  document: string | null
+  pages: number | null
+}
+export const filesOfRun = async (env: Env, runId: string) =>
+  (
+    await env.DB.prepare(
+      `SELECT f.id, f.name, f.mime, f.pages, rf.document FROM run_files rf JOIN files f ON f.id = rf.file_id
+       WHERE rf.run_id = ? ORDER BY rf.position`
+    )
+      .bind(runId)
+      .all<RunFileRow>()
+  ).results
+
+export interface DeliveryRow {
+  id: string
+  run_id: string
+  action_id: string
+  type: Delivery["type"]
+  target: string
+  status: Delivery["status"]
+  attempts: number
+  response: string | null
+  updated_at: string
+}
+export const deliveryFor = (owner: boolean, d: DeliveryRow): Delivery => ({
+  id: d.id,
+  type: d.type,
+  target: owner ? d.target : HIDDEN,
+  status: d.status,
+  attempts: d.attempts,
+  response: owner ? d.response : null,
+  updatedAt: d.updated_at,
+})
+
+export async function runDetail(
+  env: Env,
+  owner: boolean,
+  id: string
+): Promise<RunDetail> {
+  const run = await getRun(env, id)
+  const [files, steps, deliveries] = await Promise.all([
+    filesOfRun(env, id),
+    env.DB.prepare(
+      "SELECT seq, kind, title, status, ms, detail FROM run_steps WHERE run_id = ? ORDER BY seq"
+    )
+      .bind(id)
+      .all<RunStep>(),
+    env.DB.prepare("SELECT * FROM deliveries WHERE run_id = ? ORDER BY rowid")
+      .bind(id)
+      .all<DeliveryRow>(),
+  ])
+  const definition = seenBy(owner, run.definition)
+  return {
+    ...summary(run),
+    workflowName: definition.name,
+    definition,
+    files: files.map(({ pages, ...f }) => ({
+      ...f,
+      pages: Array.from({ length: pages ?? 0 }, (_, i) => ({
+        url: `/api/files/${f.id}/${i + 1}`,
+        page: i + 1,
+      })),
+    })),
+    steps: steps.results,
+    ...resultOf(run),
+    deliveries: deliveries.results.map((d) => deliveryFor(owner, d)),
+    review: run.review ? (JSON.parse(run.review) as Review) : null,
+    error: run.error,
+    explanation: run.explanation
+      ? (JSON.parse(run.explanation) as Explanation)
+      : null,
+  }
+}
+
+// ---------------------------------------------------------------- test cases
+export interface TestRow {
+  id: string
+  workflow_id: string
+  name: string
+  expected: Verdict
+  files: string
+}
+export const testFiles = (t: TestRow) =>
+  JSON.parse(t.files) as TestCase["files"]
+export async function getTest(env: Env, id: string): Promise<TestRow> {
+  const test = await env.DB.prepare("SELECT * FROM test_cases WHERE id = ?")
+    .bind(id)
+    .first<TestRow>()
+  if (!test) throw notFound("test")
+  return test
+}
+export const testRows = async (env: Env, workflowId: string) =>
+  (
+    await env.DB.prepare(
+      "SELECT * FROM test_cases WHERE workflow_id = ? ORDER BY created_at, rowid"
+    )
+      .bind(workflowId)
+      .all<TestRow>()
+  ).results
+
+export async function listTests(
+  env: Env,
+  workflowId: string
+): Promise<TestCase[]> {
+  const [tests, runs] = await Promise.all([
+    testRows(env, workflowId),
+    env.DB.prepare(
+      `${SUMMARY} JOIN test_cases t ON t.id = r.test_case_id
+       WHERE t.workflow_id = ? AND r.id = (SELECT id FROM runs WHERE test_case_id = t.id ORDER BY created_at DESC LIMIT 1)`
+    )
+      .bind(workflowId)
+      .all<SummaryRow>(),
+  ])
+  const last = new Map(runs.results.map((r) => [r.test_case_id, summary(r)]))
+  return tests.map((t) => ({
+    id: t.id,
+    name: t.name,
+    expected: t.expected,
+    files: testFiles(t),
+    lastRun: last.get(t.id) ?? null,
+  }))
+}

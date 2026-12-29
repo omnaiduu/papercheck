@@ -5,7 +5,13 @@ import { tanstackRouter } from "@tanstack/router-plugin/vite"
 import react from "@vitejs/plugin-react"
 import { defineConfig } from "vite"
 
-export default defineConfig({
-  plugins: [tanstackRouter({ target: "react", autoCodeSplitting: true }), react(), tailwindcss(), cloudflare()],
+// `npm run dev` runs everything on this computer: saved answers in place of the real model, no account needed.
+export default defineConfig(({ mode }) => ({
+  plugins: [
+    tanstackRouter({ target: "react", autoCodeSplitting: true }),
+    react(),
+    tailwindcss(),
+    cloudflare({ remoteBindings: mode === "remote" }),
+  ],
   resolve: { alias: { "@": resolve(import.meta.dirname, "./src"), "@shared": resolve(import.meta.dirname, "./shared") } },
-})
+}))
