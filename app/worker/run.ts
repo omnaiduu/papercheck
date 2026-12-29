@@ -94,6 +94,8 @@ const STEPS: Record<StepKind, { seq: number; title: string; failed: string }> =
 const TRIES = 3
 const TRY_AGAIN_MS = [3_000, 12_000]
 const DELIVER_AGAIN_MS = [30_000, 120_000, 600_000, 3_600_000]
+/** For when this object stops between storing a run and starting it. Storing the papers takes a few seconds at most. */
+const START_ANYWAY_MS = 60_000
 /** When the database itself does not answer. */
 const TROUBLE_MS = 30_000
 const MAX_TROUBLE = 10
@@ -140,8 +142,10 @@ export class RunRunner extends DurableObject<Env> {
 
   /** Safe to call again: a run that has ended is left alone. */
   async start(runId: string): Promise<void> {
-    this.ctx.storage.kv.put("run", runId)
-    if ((await this.ctx.storage.getAlarm()) === null)
+    const { kv } = this.ctx.storage
+    kv.put("run", runId)
+    // An alarm that is there may be the pause before another try. Only the one of `#take` is brought forward.
+    if (kv.delete("held") || (await this.ctx.storage.getAlarm()) === null)
       await this.ctx.storage.setAlarm(Date.now())
   }
   /** Sends pending deliveries now instead of at the next pause. */
@@ -198,6 +202,9 @@ export class RunRunner extends DurableObject<Env> {
     try {
       const workflow = await getWorkflow(this.env, workflowId)
       const { papers, ...rest } = await open(workflow)
+      this.ctx.storage.kv.put("run", id)
+      this.ctx.storage.kv.put("held", true)
+      await this.ctx.storage.setAlarm(Date.now() + START_ANYWAY_MS)
       const runId = await createRun(this.env, papers, {
         id,
         workflow,
@@ -208,12 +215,18 @@ export class RunRunner extends DurableObject<Env> {
         ...rest,
       })
       // Also when it is the first run of this key again: that one may have been cut off before its start
-      await (runId === id ? this.start(id) : runnerOf(runId).start(runId))
+      if (runId === id) await this.start(id)
+      else {
+        await this.ctx.storage.deleteAll()
+        await runnerOf(runId).start(runId)
+      }
       return { runId }
     } catch (error) {
       // Classes do not survive the way back to the caller
       const refusal = asRefusal(error)
       if (!refusal) throw error
+      // Nothing was stored, so there is nothing to start
+      await this.ctx.storage.deleteAll()
       return {
         refused: {
           status: refusal.status,
@@ -257,6 +270,7 @@ export class RunRunner extends DurableObject<Env> {
     const runId = kv.get<string>("run")
     if (!runId || this.#busy) return
     this.#busy = true
+    kv.delete("held")
     try {
       await this.#work(runId)
     } catch (error) {

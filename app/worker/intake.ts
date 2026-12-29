@@ -104,21 +104,19 @@ export async function createRun(
   try {
     stored = await storePapers(env, checked)
     const id = run.id ?? nanoid()
-    await env.DB.batch(
-      insertRuns(env, [
-        {
-          ...run,
-          mode,
-          guest,
-          id,
-          key,
-          papers: stored,
-          pages: stored.length,
-          at: now(),
-          timeZone,
-        },
-      ])
-    )
+    await store(env, [
+      {
+        ...run,
+        mode,
+        guest,
+        id,
+        key,
+        papers: stored,
+        pages: stored.length,
+        at: now(),
+        timeZone,
+      },
+    ])
     return id
   } catch (error) {
     await releasePages(env, checked.length, by)
@@ -190,30 +188,28 @@ export async function followUp(
   await reservePages(env, pages, by)
   const id = nanoid()
   try {
-    await env.DB.batch(
-      insertRuns(env, [
-        {
-          id,
-          workflow,
-          mode: "live",
-          source,
-          key,
-          papers: files.map((f) => ({
-            id: f.id,
-            name: f.name,
-            document:
-              f.document !== null && known.has(f.document) ? f.document : null,
-          })),
-          pages,
-          at: now(),
-          by,
-          timeZone,
-          guest: before.guest,
-          startedBy: before.id,
-          chain,
-        },
-      ])
-    )
+    await store(env, [
+      {
+        id,
+        workflow,
+        mode: "live",
+        source,
+        key,
+        papers: files.map((f) => ({
+          id: f.id,
+          name: f.name,
+          document:
+            f.document !== null && known.has(f.document) ? f.document : null,
+        })),
+        pages,
+        at: now(),
+        by,
+        timeZone,
+        guest: before.guest,
+        startedBy: before.id,
+        chain,
+      },
+    ])
     return id
   } catch (error) {
     await releasePages(env, pages, by)
@@ -286,7 +282,7 @@ export async function createTestRuns(
     at: new Date(start + i).toISOString(),
   }))
   try {
-    await env.DB.batch(insertRuns(env, runs))
+    await store(env, runs)
   } catch (error) {
     await releasePages(env, total, by)
     throw error
@@ -303,6 +299,17 @@ type ReadyRun = NewRun & {
   pages: number
   at: string
   timeZone: string
+}
+/** When the answer of the database is lost on the way back, the runs may be there all the same. Then they count as stored. */
+async function store(env: Env, runs: ReadyRun[]): Promise<void> {
+  try {
+    await env.DB.batch(insertRuns(env, runs))
+  } catch (error) {
+    const there = await env.DB.prepare("SELECT 1 FROM runs WHERE id = ?")
+      .bind(runs[0].id)
+      .first()
+    if (!there) throw error
+  }
 }
 /** The same few statements for one run and for many: the free plan allows 50 queries in one request. */
 function insertRuns(env: Env, runs: ReadyRun[]): D1PreparedStatement[] {

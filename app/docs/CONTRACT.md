@@ -18,6 +18,7 @@ The design is the owner's: a person's sentence becomes a **formula** of small op
 | `worker/chat.ts` | `chat(model, messages, current?, workflows?: { id, name }[], today?) => ChatReply` |
 | `worker/pdf.ts` | `pdfToImages(bytes) => Promise<{ mime, bytes }[]>` |
 | `worker/run.ts` | Durable Object `RunRunner`: `start(runId)`, runs the steps, survives restarts through alarms |
+| `worker/starter.ts` | `startRuns(ids)`, `startForgotten(env)` for the timer, `isLate(run)` |
 | `worker/actions.ts` | `deliver(...)`, webhook signing, address checks, starting the next workflow |
 | `worker/email.ts` | `email()` handler for incoming papers |
 | `worker/index.ts` | Hono routes, `email`, the Durable Object export |
@@ -150,6 +151,7 @@ Limits: 10 files, 10 MB each, 40 MB in one form, 20 pages a run, PDF/JPG/PNG/Web
 ## Runs
 
 Steps in order: prepare, sort (only when a file has no document; papers sent straight to a workflow with one kind get that kind), read, match, ask, decide, act. Each is saved in `run_steps`. A crashed run continues from the last finished step. Three failed tries of a step make the run `failed` with a plain message, never a pass. `needs_review` is set for not_sure and failed live runs until a person reviews.
+A run that is stored but was never started starts by itself, once. The object that takes an upload or email sets an alarm before it stores the run. For every other run the timer (every 15 minutes) starts what has been queued for over a minute, and so does looking at the run. Its pages were counted when it was stored and are not counted again. A visitor's run that is 24 hours old is deleted, not started. When one of many runs cannot be started, the others are, and the answer is still 202.
 Test runs never send anything: deliveries are saved as `skipped_test`.
 **Today** in a rule is a calendar day in one time zone, worked out once when the run is made and stored with it (`runs.today`, `runs.time_zone`). Going on after midnight, a restart or a new setting never changes it. Summer time counts.
 

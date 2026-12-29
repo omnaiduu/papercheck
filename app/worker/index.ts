@@ -95,6 +95,7 @@ import {
   uploadOf,
 } from "./papers"
 import { runnerOf } from "./run"
+import { isLate, startForgotten, startRuns } from "./starter"
 import {
   approvedSenders,
   browserZone,
@@ -387,7 +388,10 @@ app.get("/api/runs/:id", async (c) => {
     if (!holder || (holder.by?.guest ?? null) !== access.guest)
       throw notFound("run")
   }
-  return c.json(await runDetail(c.env, viewer, id))
+  const run = await runDetail(c.env, viewer, id)
+  // Somebody is waiting for it, so it does not wait for the timer
+  if (isLate(run)) c.executionCtx.waitUntil(startRuns([id]))
+  return c.json(run)
 })
 app.post("/api/runs/:id/explain", async (c) => {
   const id = await editableRun(c, c.req.param("id"))
@@ -682,7 +686,7 @@ async function workflow(c: C, id: string) {
   return workflowFor(c.env, viewer, found, token)
 }
 async function startAll(c: C, ids: string[]) {
-  await Promise.all(ids.map((id) => runnerOf(id).start(id)))
+  await startRuns(ids)
   return summaries(c.env, c.get("viewer"), ids)
 }
 const stillRunning = () =>
@@ -690,5 +694,6 @@ const stillRunning = () =>
 export default {
   fetch: app.fetch,
   email,
-  scheduled: (_, env) => expireGuests(env),
+  // In this order: what is a day old is deleted and not started
+  scheduled: (_, env) => expireGuests(env).finally(() => startForgotten(env)),
 } satisfies ExportedHandler<Env>
