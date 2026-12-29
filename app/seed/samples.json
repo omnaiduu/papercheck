@@ -1,0 +1,1211 @@
+{
+ "note": "Invented papers from eval/. Readings are the known printed values, used by the fake model and to check real readings.",
+ "workflows": [
+  {
+   "key": "leave",
+   "definition": {
+    "name": "Leave requests",
+    "sentence": "The employee and the manager must both sign, and the days asked for must not be more than the leave balance.",
+    "documents": [
+     {
+      "key": "form",
+      "label": "Leave form",
+      "description": "A form where an employee asks for days off"
+     }
+    ],
+    "fields": [
+     {
+      "name": "form.employee_signed",
+      "type": "boolean",
+      "description": "Employee or applicant signature is there"
+     },
+     {
+      "name": "form.manager_signed",
+      "type": "boolean",
+      "description": "Manager signature is there"
+     },
+     {
+      "name": "form.days",
+      "type": "number",
+      "description": "Number of leave days asked for"
+     },
+     {
+      "name": "form.balance",
+      "type": "number",
+      "description": "Leave days still available"
+     }
+    ],
+    "formula": {
+     "and": [
+      {
+       "is_true": {
+        "field": "form.employee_signed"
+       }
+      },
+      {
+       "is_true": {
+        "field": "form.manager_signed"
+       }
+      },
+      {
+       "le": [
+        {
+         "field": "form.days"
+        },
+        {
+         "field": "form.balance"
+        }
+       ]
+      }
+     ]
+    },
+    "actions": []
+   },
+   "tests": [
+    {
+     "name": "Signed, enough balance",
+     "files": {
+      "leave-signed.png": "form"
+     },
+     "expected": "pass"
+    },
+    {
+     "name": "Two days asked, one left",
+     "files": {
+      "leave-over-balance.png": "form"
+     },
+     "expected": "problem"
+    }
+   ]
+  },
+  {
+   "key": "expense",
+   "definition": {
+    "name": "Expense claims",
+    "sentence": "The total claimed must equal the sum of the amounts in the table. If the total is more than 8,000, the approver must have signed.",
+    "documents": [
+     {
+      "key": "claim",
+      "label": "Expense claim",
+      "description": "A claim listing travel or work costs to be paid back"
+     }
+    ],
+    "fields": [
+     {
+      "name": "claim.total",
+      "type": "money",
+      "description": "Total amount to reimburse"
+     },
+     {
+      "name": "claim.approver_signed",
+      "type": "boolean",
+      "description": "Approver signature is there"
+     },
+     {
+      "name": "claim.lines",
+      "type": "table",
+      "description": "Money spent, one row per voucher",
+      "itemColumn": "voucher",
+      "columns": [
+       {
+        "name": "voucher",
+        "type": "text",
+        "description": "Voucher or receipt reference"
+       },
+       {
+        "name": "amount",
+        "type": "money",
+        "description": "Amount"
+       }
+      ]
+     }
+    ],
+    "formula": {
+     "and": [
+      {
+       "eq": [
+        {
+         "field": "claim.total"
+        },
+        {
+         "sum": {
+          "table": "claim.lines",
+          "col": "amount"
+         }
+        }
+       ],
+       "allow": {
+        "abs": 0.01
+       }
+      },
+      {
+       "if": [
+        {
+         "gt": [
+          {
+           "field": "claim.total"
+          },
+          {
+           "const": 8000
+          }
+         ]
+        },
+        {
+         "is_true": {
+          "field": "claim.approver_signed"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "actions": []
+   },
+   "tests": [
+    {
+     "name": "Adds up, exactly 8,000",
+     "files": {
+      "expense-ok.png": "claim"
+     },
+     "expected": "pass"
+    },
+    {
+     "name": "One amount blotted out",
+     "files": {
+      "expense-blot.png": "claim"
+     },
+     "expected": "not_sure"
+    }
+   ]
+  },
+  {
+   "key": "rental",
+   "definition": {
+    "name": "Rental agreements",
+    "sentence": "The deposit must not be more than two months' rent, both sides must sign, and the renter must not be allowed to sublet without consent.",
+    "documents": [
+     {
+      "key": "agreement",
+      "label": "Rental agreement",
+      "description": "A contract for renting an item or a place"
+     }
+    ],
+    "fields": [
+     {
+      "name": "agreement.rent",
+      "type": "money",
+      "description": "Rent per month"
+     },
+     {
+      "name": "agreement.deposit",
+      "type": "money",
+      "description": "Security deposit"
+     },
+     {
+      "name": "agreement.owner_signed",
+      "type": "boolean",
+      "description": "Owner or lessor signature is there"
+     },
+     {
+      "name": "agreement.renter_signed",
+      "type": "boolean",
+      "description": "Renter or hirer signature is there"
+     }
+    ],
+    "formula": {
+     "and": [
+      {
+       "le": [
+        {
+         "field": "agreement.deposit"
+        },
+        {
+         "mul": [
+          {
+           "field": "agreement.rent"
+          },
+          {
+           "const": 2
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "is_true": {
+        "field": "agreement.owner_signed"
+       }
+      },
+      {
+       "is_true": {
+        "field": "agreement.renter_signed"
+       }
+      },
+      {
+       "ask": {
+        "id": "sublet",
+        "documents": [
+         "agreement"
+        ],
+        "question": "Does the agreement forbid subletting without the owner's written consent?"
+       }
+      }
+     ]
+    },
+    "actions": []
+   },
+   "tests": [
+    {
+     "name": "Deposit is one month",
+     "files": {
+      "rental-ok.png": "agreement"
+     },
+     "expected": "pass"
+    },
+    {
+     "name": "Deposit above two months",
+     "files": {
+      "rental-high-deposit.png": "agreement"
+     },
+     "expected": "problem"
+    }
+   ]
+  },
+  {
+   "key": "delivery",
+   "definition": {
+    "name": "Delivery checks",
+    "sentence": "Every billed item must have been ordered and delivered. Don't bill more than was delivered, or at a higher price than ordered.",
+    "documents": [
+     {
+      "key": "order",
+      "label": "Order",
+      "description": "A purchase order sent to a supplier"
+     },
+     {
+      "key": "note",
+      "label": "Delivery note",
+      "description": "A note listing goods that were delivered, without prices"
+     },
+     {
+      "key": "bill",
+      "label": "Bill",
+      "description": "An invoice asking for payment"
+     }
+    ],
+    "fields": [
+     {
+      "name": "order.items",
+      "type": "table",
+      "description": "Items ordered",
+      "itemColumn": "item",
+      "columns": [
+       {
+        "name": "item",
+        "type": "text",
+        "description": "Item description"
+       },
+       {
+        "name": "qty",
+        "type": "number",
+        "description": "Quantity"
+       },
+       {
+        "name": "price",
+        "type": "money",
+        "description": "Price per unit"
+       }
+      ]
+     },
+     {
+      "name": "note.items",
+      "type": "table",
+      "description": "Items delivered",
+      "itemColumn": "item",
+      "columns": [
+       {
+        "name": "item",
+        "type": "text",
+        "description": "Item description"
+       },
+       {
+        "name": "qty",
+        "type": "number",
+        "description": "Quantity"
+       }
+      ]
+     },
+     {
+      "name": "bill.items",
+      "type": "table",
+      "description": "Items billed",
+      "itemColumn": "item",
+      "columns": [
+       {
+        "name": "item",
+        "type": "text",
+        "description": "Item description"
+       },
+       {
+        "name": "qty",
+        "type": "number",
+        "description": "Quantity"
+       },
+       {
+        "name": "price",
+        "type": "money",
+        "description": "Price per unit"
+       }
+      ]
+     }
+    ],
+    "formula": {
+     "every": {
+      "table": "bill.items",
+      "check": {
+       "and": [
+        {
+         "has_match": {
+          "table": "order.items"
+         }
+        },
+        {
+         "has_match": {
+          "table": "note.items"
+         }
+        },
+        {
+         "le": [
+          {
+           "col": "qty"
+          },
+          {
+           "matched": {
+            "table": "note.items",
+            "col": "qty"
+           }
+          }
+         ]
+        },
+        {
+         "le": [
+          {
+           "col": "price"
+          },
+          {
+           "matched": {
+            "table": "order.items",
+            "col": "price"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    "actions": []
+   },
+   "tests": [
+    {
+     "name": "One price raised",
+     "files": {
+      "delivery-order.png": "order",
+      "delivery-note.png": "note",
+      "delivery-bill.png": "bill"
+     },
+     "expected": "problem"
+    }
+   ]
+  }
+ ],
+ "files": {
+  "leave-signed.png": {
+   "sha256": "85da4f332276229e3a332d6522b1a5eac7f920be74463a611a4cb2ade78ca78a",
+   "readings": {
+    "form.employee_signed": {
+     "status": "found",
+     "source": "signed"
+    },
+    "form.manager_signed": {
+     "status": "found",
+     "source": "signed"
+    },
+    "form.days": {
+     "status": "found",
+     "source": "5"
+    },
+    "form.balance": {
+     "status": "found",
+     "source": "14"
+    }
+   }
+  },
+  "leave-over-balance.png": {
+   "sha256": "c95ba45930d158704e4cc524f32127f9733e6279c45e037537ae9490b24945d3",
+   "readings": {
+    "form.employee_signed": {
+     "status": "found",
+     "source": "signed"
+    },
+    "form.manager_signed": {
+     "status": "found",
+     "source": "signed"
+    },
+    "form.days": {
+     "status": "found",
+     "source": "2"
+    },
+    "form.balance": {
+     "status": "found",
+     "source": "1"
+    }
+   }
+  },
+  "expense-blot.png": {
+   "sha256": "3c17b721a4da90d56371ed4beed5312837f0255561188231c4565072f01e3e6f",
+   "readings": {
+    "claim.total": {
+     "status": "found",
+     "source": "2,465"
+    },
+    "claim.approver_signed": {
+     "status": "found",
+     "source": "signed"
+    },
+    "claim.lines": [
+     {
+      "voucher": {
+       "status": "found",
+       "source": "R-81786"
+      },
+      "amount": {
+       "status": "unreadable",
+       "source": null
+      }
+     },
+     {
+      "voucher": {
+       "status": "found",
+       "source": "R-67995"
+      },
+      "amount": {
+       "status": "found",
+       "source": "1,527.50"
+      }
+     }
+    ]
+   }
+  },
+  "expense-ok.png": {
+   "sha256": "e4626de0a71084c0acf855b1c47324e97d3ad5cfa6f4a3766ecd735bad2e1a99",
+   "readings": {
+    "claim.total": {
+     "status": "found",
+     "source": "8,000"
+    },
+    "claim.approver_signed": {
+     "status": "found",
+     "source": "not signed"
+    },
+    "claim.lines": [
+     {
+      "voucher": {
+       "status": "found",
+       "source": "R-75853"
+      },
+      "amount": {
+       "status": "found",
+       "source": "1,655"
+      }
+     },
+     {
+      "voucher": {
+       "status": "found",
+       "source": "R-31891"
+      },
+      "amount": {
+       "status": "found",
+       "source": "6,102.50"
+      }
+     },
+     {
+      "voucher": {
+       "status": "found",
+       "source": "R-94435"
+      },
+      "amount": {
+       "status": "found",
+       "source": "242.50"
+      }
+     }
+    ]
+   }
+  },
+  "rental-high-deposit.png": {
+   "sha256": "51a7dbdd25f996c32d74c60ffaaa8ad470d5557e21463c2d65e1b1fb9416a6cb",
+   "readings": {
+    "agreement.rent": {
+     "status": "found",
+     "source": "33,500.00"
+    },
+    "agreement.deposit": {
+     "status": "found",
+     "source": "67,500.00"
+    },
+    "agreement.owner_signed": {
+     "status": "found",
+     "source": "signed"
+    },
+    "agreement.renter_signed": {
+     "status": "found",
+     "source": "signed"
+    }
+   }
+  },
+  "rental-ok.png": {
+   "sha256": "bfd604acbfda06b46213973870c4c0d6037dce0fb4fd38f4d385e4ddb180eb75",
+   "readings": {
+    "agreement.rent": {
+     "status": "found",
+     "source": "19,800.00"
+    },
+    "agreement.deposit": {
+     "status": "found",
+     "source": "19,800.00"
+    },
+    "agreement.owner_signed": {
+     "status": "found",
+     "source": "signed"
+    },
+    "agreement.renter_signed": {
+     "status": "found",
+     "source": "signed"
+    }
+   }
+  },
+  "delivery-order.png": {
+   "sha256": "cd528ccfd0de82458deaff7c896accbeacff4f0bbceab9b8972bb934a0b8e774",
+   "readings": {
+    "order.items": [
+     {
+      "item": {
+       "status": "found",
+       "source": "Sandpaper Sheet Grit 220"
+      },
+      "qty": {
+       "status": "found",
+       "source": "112"
+      },
+      "price": {
+       "status": "found",
+       "source": "9"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Paint Thinner 5 L"
+      },
+      "qty": {
+       "status": "found",
+       "source": "27"
+      },
+      "price": {
+       "status": "found",
+       "source": "657"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Wood Primer 1 L"
+      },
+      "qty": {
+       "status": "found",
+       "source": "2"
+      },
+      "price": {
+       "status": "found",
+       "source": "290"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Sandpaper Sheet Grit 120"
+      },
+      "qty": {
+       "status": "found",
+       "source": "18"
+      },
+      "price": {
+       "status": "found",
+       "source": "7.5"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Paint Roller 7 inch"
+      },
+      "qty": {
+       "status": "found",
+       "source": "50"
+      },
+      "price": {
+       "status": "found",
+       "source": "139"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Interior Emulsion White 20 L"
+      },
+      "qty": {
+       "status": "found",
+       "source": "5"
+      },
+      "price": {
+       "status": "found",
+       "source": "2598"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Red Oxide Metal Primer 1 L"
+      },
+      "qty": {
+       "status": "found",
+       "source": "21"
+      },
+      "price": {
+       "status": "found",
+       "source": "273"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Paint Roller 9 inch"
+      },
+      "qty": {
+       "status": "found",
+       "source": "112"
+      },
+      "price": {
+       "status": "found",
+       "source": "180"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Exterior Emulsion White 20 L"
+      },
+      "qty": {
+       "status": "found",
+       "source": "16"
+      },
+      "price": {
+       "status": "found",
+       "source": "3474"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Paint Brush 2 inch"
+      },
+      "qty": {
+       "status": "found",
+       "source": "8"
+      },
+      "price": {
+       "status": "found",
+       "source": "45"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Wall Putty 40 kg"
+      },
+      "qty": {
+       "status": "found",
+       "source": "120"
+      },
+      "price": {
+       "status": "found",
+       "source": "925"
+      }
+     }
+    ]
+   }
+  },
+  "delivery-note.png": {
+   "sha256": "533fd514d5606aeab47e1698ccc87591e4c9c989e78cd37fb0f3d1fc6eb1996f",
+   "readings": {
+    "note.items": [
+     {
+      "item": {
+       "status": "found",
+       "source": "ABRASIVE SHEET P220"
+      },
+      "qty": {
+       "status": "found",
+       "source": "112"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "THINNER NC 5 L"
+      },
+      "qty": {
+       "status": "found",
+       "source": "27"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Primer for Wood - 1Ltr"
+      },
+      "qty": {
+       "status": "found",
+       "source": "2"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "ABRASIVE SHEET P120"
+      },
+      "qty": {
+       "status": "found",
+       "source": "18"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "7in Roller with Handle"
+      },
+      "qty": {
+       "status": "found",
+       "source": "50"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Int. Emulsion Paint - White 20Ltr"
+      },
+      "qty": {
+       "status": "found",
+       "source": "5"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Primer, Red Oxide (metal) - 1Ltr"
+      },
+      "qty": {
+       "status": "found",
+       "source": "21"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "ROLLER 9\" W/HANDLE"
+      },
+      "qty": {
+       "status": "found",
+       "source": "112"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Colorvane Exterior White 20L"
+      },
+      "qty": {
+       "status": "found",
+       "source": "16"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "2in Flat Paint Brush"
+      },
+      "qty": {
+       "status": "found",
+       "source": "8"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Colorvane Putty 40KG"
+      },
+      "qty": {
+       "status": "found",
+       "source": "120"
+      }
+     }
+    ]
+   }
+  },
+  "delivery-bill.png": {
+   "sha256": "c4ce0d2af95e4e07c25030ca9ecc77fc01e0f09f5d2b82bb6efa2ce1362162d9",
+   "readings": {
+    "bill.items": [
+     {
+      "item": {
+       "status": "found",
+       "source": "ABRASIVE SHEET P220"
+      },
+      "qty": {
+       "status": "found",
+       "source": "112"
+      },
+      "price": {
+       "status": "found",
+       "source": "9"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "THINNER NC 5 L"
+      },
+      "qty": {
+       "status": "found",
+       "source": "27"
+      },
+      "price": {
+       "status": "found",
+       "source": "657"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Primer for Wood - 1Ltr"
+      },
+      "qty": {
+       "status": "found",
+       "source": "2"
+      },
+      "price": {
+       "status": "found",
+       "source": "290"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "ABRASIVE SHEET P120"
+      },
+      "qty": {
+       "status": "found",
+       "source": "18"
+      },
+      "price": {
+       "status": "found",
+       "source": "7.5"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "7in Roller with Handle"
+      },
+      "qty": {
+       "status": "found",
+       "source": "50"
+      },
+      "price": {
+       "status": "found",
+       "source": "139"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Int. Emulsion Paint - White 20Ltr"
+      },
+      "qty": {
+       "status": "found",
+       "source": "5"
+      },
+      "price": {
+       "status": "found",
+       "source": "2800"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Primer, Red Oxide (metal) - 1Ltr"
+      },
+      "qty": {
+       "status": "found",
+       "source": "21"
+      },
+      "price": {
+       "status": "found",
+       "source": "273"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "ROLLER 9\" W/HANDLE"
+      },
+      "qty": {
+       "status": "found",
+       "source": "112"
+      },
+      "price": {
+       "status": "found",
+       "source": "180"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Ext. Emulsion Paint - White 20Ltr"
+      },
+      "qty": {
+       "status": "found",
+       "source": "16"
+      },
+      "price": {
+       "status": "found",
+       "source": "3474"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "BRUSH FLAT 2\""
+      },
+      "qty": {
+       "status": "found",
+       "source": "8"
+      },
+      "price": {
+       "status": "found",
+       "source": "45"
+      }
+     },
+     {
+      "item": {
+       "status": "found",
+       "source": "Colorvane Putty 40KG"
+      },
+      "qty": {
+       "status": "found",
+       "source": "120"
+      },
+      "price": {
+       "status": "found",
+       "source": "925"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "answers": {
+  "rental-ok.png": {
+   "sublet": {
+    "answer": "yes",
+    "reason": "Clause 5 forbids it without written consent.",
+    "evidence": "The renter may not sublet the item without written consent of the lessor."
+   }
+  },
+  "rental-high-deposit.png": {
+   "sublet": {
+    "answer": "yes",
+    "reason": "Clause 5 forbids it without written consent.",
+    "evidence": "The renter may not sublet the item without written consent of the lessor."
+   }
+  }
+ },
+ "matches": [
+  {
+   "from": "bill.items",
+   "to": "order.items",
+   "pairs": [
+    {
+     "from": 0,
+     "to": [
+      0
+     ],
+     "sure": true
+    },
+    {
+     "from": 1,
+     "to": [
+      1
+     ],
+     "sure": true
+    },
+    {
+     "from": 2,
+     "to": [
+      2
+     ],
+     "sure": true
+    },
+    {
+     "from": 3,
+     "to": [
+      3
+     ],
+     "sure": true
+    },
+    {
+     "from": 4,
+     "to": [
+      4
+     ],
+     "sure": true
+    },
+    {
+     "from": 5,
+     "to": [
+      5
+     ],
+     "sure": true
+    },
+    {
+     "from": 6,
+     "to": [
+      6
+     ],
+     "sure": true
+    },
+    {
+     "from": 7,
+     "to": [
+      7
+     ],
+     "sure": true
+    },
+    {
+     "from": 8,
+     "to": [
+      8
+     ],
+     "sure": true
+    },
+    {
+     "from": 9,
+     "to": [
+      9
+     ],
+     "sure": true
+    },
+    {
+     "from": 10,
+     "to": [
+      10
+     ],
+     "sure": true
+    }
+   ]
+  },
+  {
+   "from": "bill.items",
+   "to": "note.items",
+   "pairs": [
+    {
+     "from": 0,
+     "to": [
+      0
+     ],
+     "sure": true
+    },
+    {
+     "from": 1,
+     "to": [
+      1
+     ],
+     "sure": true
+    },
+    {
+     "from": 2,
+     "to": [
+      2
+     ],
+     "sure": true
+    },
+    {
+     "from": 3,
+     "to": [
+      3
+     ],
+     "sure": true
+    },
+    {
+     "from": 4,
+     "to": [
+      4
+     ],
+     "sure": true
+    },
+    {
+     "from": 5,
+     "to": [
+      5
+     ],
+     "sure": true
+    },
+    {
+     "from": 6,
+     "to": [
+      6
+     ],
+     "sure": true
+    },
+    {
+     "from": 7,
+     "to": [
+      7
+     ],
+     "sure": true
+    },
+    {
+     "from": 8,
+     "to": [
+      8
+     ],
+     "sure": true
+    },
+    {
+     "from": 9,
+     "to": [
+      9
+     ],
+     "sure": true
+    },
+    {
+     "from": 10,
+     "to": [
+      10
+     ],
+     "sure": true
+    }
+   ]
+  }
+ ]
+}

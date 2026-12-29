@@ -108,3 +108,7 @@ The same dedupe key (Idempotency-Key, or the email Message-ID) returns the first
 - Webhook: https only; refuse IP addresses, localhost, `.local`, `.internal` and ports other than 443; do not follow redirects. JSON body `{ id, type: "run.finished", timestamp, data: { workflow, runId, verdict, reason, values } }`. Sign as Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature: v1,...`). The id stays the same on every retry. 2xx = sent. Otherwise up to 5 tries with growing gaps, then failed.
 - Email: `env.EMAIL.send`. Text from papers never changes the recipient.
 - Incoming email: address `check-<token>@EMAIL_DOMAIN`. Accept only senders listed in the settings row `approved_senders`, and only when the mail provider's DMARC result passed (read the first Authentication-Results header from mx.cloudflare.net). Attachments PDF/JPG/PNG/WebP only. Reply to the sender with the result.
+
+## Sample data
+
+`seed/samples.json` holds four demo workflows (leave, expense, rental, delivery), their tests with right answers, and the known printed values of every paper in `public/samples/`. The fake model answers from it, matched by file SHA-256. A seeding command loads the workflows and tests into an empty database.
