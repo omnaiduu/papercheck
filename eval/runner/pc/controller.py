@@ -65,6 +65,10 @@ TYPES = {
     "massedcompute_L40S": {"listed_price": 1.176, "max_price": 1.40, "concurrency": 16, "gpu_memory": 0.92, "max_model_len": 16384,
                            "kv_tokens": 90000, "est_boot_min": 6.5, "est_prefill_tok_s": 2000,
                            "est_decode": {1: 26, 4: 95, 8: 181}},
+    # L40: same memory and same provider as the L40S, not measured here. Speeds are half of the L40S figures (a guess).
+    "massedcompute_L40": {"listed_price": 1.068, "max_price": 1.25, "concurrency": 16, "gpu_memory": 0.92, "max_model_len": 16384,
+                          "kv_tokens": 90000, "est_boot_min": 6.5, "est_prefill_tok_s": 1000,
+                          "est_decode": {1: 13, 4: 48, 8: 90}},
     "l40s-48gb.1x": {"listed_price": 1.74, "max_price": 1.90, "concurrency": 16, "gpu_memory": 0.92, "max_model_len": 16384,
                      "kv_tokens": 90000, "est_boot_min": 7.0, "est_prefill_tok_s": 2000,
                      "est_decode": {1: 26, 4: 95, 8: 181}},

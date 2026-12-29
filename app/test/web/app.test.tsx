@@ -15,7 +15,6 @@ import type {
   RunSummary,
   ScalarField,
   WorkflowDefinition,
-  Workflow,
 } from "@shared/types"
 import { parseCell } from "@shared/values"
 import { SHOWN } from "@/components/first-look"
@@ -25,6 +24,8 @@ import { toSend } from "@/components/paper-picker"
 import { duration, cellText } from "@/lib/format"
 import { isPlainImage, pageName, refusal } from "@/lib/papers"
 import { samplesFor } from "@/lib/samples"
+import { client } from "@/lib/trpc"
+import { mockCalls, MockError } from "@/mocks/trpc"
 import { outcomeOf } from "@/routes/workflows.$id.tests"
 import seed from "../../seed/samples.json"
 import { open, server } from "./setup"
@@ -62,13 +63,14 @@ describe("workflows", () => {
   it("loads the page again when a person tries again", async () => {
     const router = await open("/settings")
     server.use(
-      http.get(
-        "/api/workflows/:id",
-        () =>
-          HttpResponse.json(
-            { error: { code: "busy", message: "Too many requests." } },
-            { status: 429 }
-          ),
+      ...mockCalls(
+        {
+          workflows: {
+            get: () => {
+              throw new MockError(429, "busy", "Too many requests.")
+            },
+          },
+        },
         { once: true }
       )
     )
@@ -88,7 +90,7 @@ describe("writing a rule", () => {
     let saved: WorkflowDefinition | undefined
     const router = await open("/workflows/new")
     server.events.on("request:start", async ({ request }) => {
-      if (request.method === "POST" && request.url.endsWith("/api/workflows"))
+      if (request.url.endsWith("/api/trpc/workflows.create"))
         saved = (
           (await request.clone().json()) as { definition: WorkflowDefinition }
         ).definition
@@ -247,16 +249,14 @@ describe("visitors", () => {
   }, 20_000)
   it("go on to send a paper from a result of their own rule", async () => {
     const run = await firstRun()
-    const workflow = (await (
-      await fetch(new URL("/api/workflows/wf_expenses", location.origin))
-    ).json()) as Workflow
+    const workflow = await client.workflows.get.query({ id: "wf_expenses" })
     cleanup()
     router = await open("/", { owner: false })
     server.use(
-      http.get("/api/workflows/wf_expenses", () =>
-        HttpResponse.json({ ...workflow, canEdit: true })
-      ),
-      http.get("/api/runs/:id", () => HttpResponse.json(run))
+      ...mockCalls({
+        workflows: { get: () => ({ ...workflow, canEdit: true }) },
+        runs: { get: () => run },
+      })
     )
     await openRun(run.id)
     expect(
@@ -264,12 +264,16 @@ describe("visitors", () => {
     ).toBeTruthy()
   })
   it("are told when they get an earlier result again", async () => {
-    const run = { ...(await firstRun()), expected: "pass", verdict: "pass" }
+    const run: RunDetail = {
+      ...(await firstRun()),
+      expected: "pass",
+      verdict: "pass",
+    }
     cleanup()
     await open("/workflows/wf_expenses", { owner: false })
     server.use(
       http.post("/api/workflows/:id/runs", () => HttpResponse.json(run)),
-      http.get("/api/runs/:id", () => HttpResponse.json(run))
+      ...mockCalls({ runs: { get: () => run } })
     )
     fireEvent.click(await screen.findByRole("button", { name: /Adds up/ }))
     expect(await screen.findByText(/checked earlier today/)).toBeTruthy()
@@ -301,22 +305,24 @@ describe("visitors", () => {
     expect(screen.getByText(/not in your inbox/)).toBeTruthy()
     expect(await screen.findByText(/Waiting for your first email/)).toBeTruthy()
     server.use(
-      http.get("/api/emails", () =>
-        HttpResponse.json({
-          emails: [
-            {
-              id: "e",
-              workflowId: "wf_expenses",
-              workflowName: "Expense claims",
-              at: new Date().toISOString(),
-              runId: "run_1",
-              reason: null,
-              reply: null,
-            },
-          ],
-          refused: [],
-        })
-      )
+      ...mockCalls({
+        emails: {
+          log: () => ({
+            emails: [
+              {
+                id: "e",
+                workflowId: "wf_expenses",
+                workflowName: "Expense claims",
+                at: new Date().toISOString(),
+                runId: "run_1",
+                reason: null,
+                reply: null,
+              },
+            ],
+            refused: [],
+          }),
+        },
+      })
     )
     const link = await screen.findByRole(
       "link",
@@ -366,7 +372,7 @@ describe("two clicks in the same tick", () => {
   })
   it("save one review", async () => {
     await openWaiting()
-    const sent = posts(/\/review$/)
+    const sent = posts(/\/runs\.review$/)
     fireEvent.click(
       within(screen.getByRole("region", { name: "Review" })).getByRole(
         "radio",
@@ -444,17 +450,17 @@ describe("a result", () => {
   it("keeps the message when sending fails", async () => {
     await openWaiting()
     server.use(
-      http.post("/api/runs/:id/explain", () =>
-        HttpResponse.json(
-          {
-            error: {
-              code: "daily_limit",
-              message: "The daily limit is reached.",
-            },
+      ...mockCalls({
+        runs: {
+          explain: () => {
+            throw new MockError(
+              429,
+              "daily_limit",
+              "The daily limit is reached."
+            )
           },
-          { status: 429 }
-        )
-      )
+        },
+      })
     )
     click("Explain in simple words")
     expect(await screen.findByText("The daily limit is reached.")).toBeTruthy()
@@ -500,7 +506,7 @@ describe("the example on the home page", () => {
 
 describe("a check that stopped", () => {
   it("is not called wrong: there was no answer", async () => {
-    const run = {
+    const run: RunDetail = {
       ...(await firstRun()),
       mode: "test",
       status: "failed",
@@ -510,7 +516,7 @@ describe("a check that stopped", () => {
       expected: "problem",
       error: "The papers could not be read.",
     }
-    server.use(http.get("/api/runs/:id", () => HttpResponse.json(run)))
+    server.use(...mockCalls({ runs: { get: () => run } }))
     await openRun(run.id)
     await screen.findByRole("heading", { level: 1, name: /Stopped/ })
     expect(screen.queryByText(/looks wrong/)).toBeNull()
@@ -727,7 +733,7 @@ describe("an action that starts another workflow", () => {
     expect(await screen.findByText("Start Expense claims")).toBeTruthy()
   })
   it("links the runs both ways", async () => {
-    const run = {
+    const run: RunDetail = {
       ...(await firstRun()),
       source: "workflow",
       startedBy: { id: "r0", workflowId: "w0", workflowName: "Intake" },
@@ -743,7 +749,7 @@ describe("an action that starts another workflow", () => {
         },
       ],
     }
-    server.use(http.get("/api/runs/:id", () => HttpResponse.json(run)))
+    server.use(...mockCalls({ runs: { get: () => run } }))
     await openRun(run.id)
     const link = (name: string) =>
       screen.getAllByRole("link", { name }).map((a) => a.getAttribute("href"))
@@ -755,7 +761,7 @@ describe("an action that starts another workflow", () => {
     ).toBeTruthy()
   })
   const delivery = {
-    type: "workflow",
+    type: "workflow" as const,
     attempts: 1,
     response: null,
     reply: null,
@@ -765,7 +771,7 @@ describe("an action that starts another workflow", () => {
 
 describe("the reply of a webhook", () => {
   it("is shown to the owner as plain text", async () => {
-    const run = {
+    const run: RunDetail = {
       ...(await firstRun()),
       deliveries: [
         {
@@ -780,7 +786,7 @@ describe("the reply of a webhook", () => {
         },
       ],
     }
-    server.use(http.get("/api/runs/:id", () => HttpResponse.json(run)))
+    server.use(...mockCalls({ runs: { get: () => run } }))
     await openRun(run.id)
     click("What it answered")
     expect(await screen.findByText("<b>Got it</b>")).toBeTruthy()
@@ -792,10 +798,8 @@ let router: Awaited<ReturnType<typeof open>>
 /** One of the made-up runs, to be changed by a test. */
 async function firstRun() {
   router = await open("/workflows/wf_expenses")
-  const get = async (path: string): Promise<unknown> =>
-    (await fetch(new URL(path, location.origin))).json()
-  const [run] = (await get("/api/workflows/wf_expenses/runs")) as RunSummary[]
-  return (await get(`/api/runs/${run!.id}`)) as RunDetail
+  const [run] = await client.runs.list.query({ workflowId: "wf_expenses" })
+  return client.runs.get.query({ id: run!.id })
 }
 const openRun = (id: string) =>
   router.navigate({ to: "/runs/$id", params: { id } })

@@ -1,4 +1,7 @@
 /** One Durable Object for each run. It works through the steps, and everything it finished survives a restart. */
+import { and, eq, notInArray, sql } from "drizzle-orm"
+import { insertRows, orm } from "./orm"
+import { deliveries, run_files, run_steps, runs } from "./schema"
 import { DurableObject, exports } from "cloudflare:workers"
 import { nanoid } from "nanoid"
 import { asksNeeded, matchesNeeded } from "../shared/derive"
@@ -11,6 +14,7 @@ import type {
   RunSource,
   StepKind,
   TableField,
+  TestCase,
   WorkflowDefinition,
 } from "../shared/types"
 import { deliver, sendEmail } from "./actions"
@@ -18,17 +22,22 @@ import {
   filesOfRun,
   findRun,
   getWorkflow,
-  HAS_ENDED,
   hasEnded,
   now,
-  type DeliveryRow,
+  todayOf,
   type RunFileRow,
   type RunResult,
   type RunRow,
   type StoredWorkflow,
 } from "./db"
 import { asRefusal, type Refusal } from "./errors"
-import { createRun, papersFromJson, wishesOf, type NewRun } from "./intake"
+import {
+  createRun,
+  createTest,
+  papersFromJson,
+  wishesOf,
+  type NewRun,
+} from "./intake"
 import { ModelError, type Model } from "./model"
 import {
   makePages,
@@ -93,6 +102,8 @@ const STEPS: Record<StepKind, { seq: number; title: string; failed: string }> =
 const TRIES = 3
 const TRY_AGAIN_MS = [3_000, 12_000]
 const DELIVER_AGAIN_MS = [30_000, 120_000, 600_000, 3_600_000]
+/** For when this object stops between storing a run and starting it. Storing the papers takes a few seconds at most. */
+const START_ANYWAY_MS = 60_000
 /** When the database itself does not answer. */
 const TROUBLE_MS = 30_000
 const MAX_TROUBLE = 10
@@ -112,13 +123,17 @@ class Again extends Error {
   }
 }
 
-export type Taken =
-  { runId: string } | { refused: Pick<Refusal, "status" | "code" | "message"> }
+/** Classes do not survive the way back to the caller. */
+export type Refused = {
+  refused: Pick<Refusal, "status" | "code" | "message">
+}
+export type Taken = { runId: string } | Refused
 type Ask = {
   id: string
   workflowId: string
   source: RunSource
   by?: Counted | null
+  timeZone?: string | null
 }
 type Saved<T> = {
   tries: number
@@ -138,8 +153,10 @@ export class RunRunner extends DurableObject<Env> {
 
   /** Safe to call again: a run that has ended is left alone. */
   async start(runId: string): Promise<void> {
-    this.ctx.storage.kv.put("run", runId)
-    if ((await this.ctx.storage.getAlarm()) === null)
+    const { kv } = this.ctx.storage
+    kv.put("run", runId)
+    // An alarm that is there may be the pause before another try. Only the one of `#take` is brought forward.
+    if (kv.delete("held") || (await this.ctx.storage.getAlarm()) === null)
       await this.ctx.storage.setAlarm(Date.now())
   }
   /** Sends pending deliveries now instead of at the next pause. */
@@ -188,7 +205,7 @@ export class RunRunner extends DurableObject<Env> {
     })
   }
   async #take(
-    { id, workflowId, source, by }: Ask,
+    { id, workflowId, source, by, timeZone }: Ask,
     open: (
       workflow: StoredWorkflow
     ) => Promise<Partial<NewRun> & { papers: Paper[] }>
@@ -196,28 +213,44 @@ export class RunRunner extends DurableObject<Env> {
     try {
       const workflow = await getWorkflow(this.env, workflowId)
       const { papers, ...rest } = await open(workflow)
+      this.ctx.storage.kv.put("run", id)
+      this.ctx.storage.kv.put("held", true)
+      await this.ctx.storage.setAlarm(Date.now() + START_ANYWAY_MS)
       const runId = await createRun(this.env, papers, {
         id,
         workflow,
         mode: "live",
         source,
         by,
+        timeZone,
         ...rest,
       })
       // Also when it is the first run of this key again: that one may have been cut off before its start
-      await (runId === id ? this.start(id) : runnerOf(runId).start(runId))
+      if (runId === id) await this.start(id)
+      else {
+        await this.ctx.storage.deleteAll()
+        await runnerOf(runId).start(runId)
+      }
       return { runId }
     } catch (error) {
-      // Classes do not survive the way back to the caller
-      const refusal = asRefusal(error)
-      if (!refusal) throw error
-      return {
-        refused: {
-          status: refusal.status,
-          code: refusal.code,
-          message: refusal.message,
-        },
-      }
+      const refused = refusedFor(error)
+      // Nothing was stored, so there is nothing to start
+      await this.ctx.storage.deleteAll()
+      return refused
+    }
+  }
+  /** Papers to keep as a test. Nothing runs, and this object keeps nothing. */
+  async takeTest(
+    upload: Upload,
+    workflowId: string,
+    by: Counted | null
+  ): Promise<{ test: TestCase } | Refused> {
+    try {
+      const workflow = await getWorkflow(this.env, workflowId)
+      const form = await readForm(upload)
+      return { test: await createTest(this.env, workflow, form, by) }
+    } catch (error) {
+      return refusedFor(error)
     }
   }
 
@@ -254,6 +287,7 @@ export class RunRunner extends DurableObject<Env> {
     const runId = kv.get<string>("run")
     if (!runId || this.#busy) return
     this.#busy = true
+    kv.delete("held")
     try {
       await this.#work(runId)
     } catch (error) {
@@ -299,16 +333,17 @@ export class RunRunner extends DurableObject<Env> {
 
   async #check(run: RunRow): Promise<Evaluation> {
     const { env } = this
-    const def = JSON.parse(run.definition) as WorkflowDefinition
-    const model = modelOf(env, countedOf(run))
-    await env.DB.prepare(
-      "UPDATE runs SET status = 'running' WHERE id = ? AND status = 'queued'"
-    )
-      .bind(run.id)
+    const def = run.definition
+    const model = modelOf(env, run.counted)
+    await orm(env)
+      .update(runs)
+      .set({ status: "running" })
+      .where(and(eq(runs.id, run.id), eq(runs.status, "queued")))
       .run()
 
     let files = await this.#step(run, "prepare", () => this.#prepare(run))
-    if (def.documents.length > 1 && files.some((f) => f.document === null))
+    // Also with one kind: papers from another workflow may be of no kind that this one knows
+    if (files.some((f) => f.document === null))
       files = await this.#step(run, "sort", () =>
         this.#sort(run, def, model, files)
       )
@@ -366,9 +401,9 @@ export class RunRunner extends DurableObject<Env> {
       : []
 
     const evaluation = await this.#step(run, "decide", async () => {
-      const today = run.created_at.slice(0, 10)
+      const today = todayOf(run)
       const result = evaluate(def, { readings, matches, answers, today })
-      return [withStrangers(result, readings, files), null]
+      return [withStrangers(result, readings, files, def), null]
     })
     const actions = def.actions.filter((a) =>
       a.when.includes(evaluation.verdict)
@@ -376,17 +411,21 @@ export class RunRunner extends DurableObject<Env> {
     if (actions.length)
       await this.#step(run, "act", async () => {
         const status = run.mode === "test" ? "skipped_test" : "pending"
-        await env.DB.prepare(
-          `INSERT OR IGNORE INTO deliveries (id, run_id, action_id, type, target, status, updated_at)
-           SELECT value ->> 'key', ?1, value ->> 'id', value ->> 'type', value ->> 'target', ?2, ?3 FROM json_each(?4)`
-        )
-          .bind(
-            run.id,
+        const at = now()
+        await insertRows(
+          env,
+          deliveries,
+          actions.map((a) => ({
+            id: nanoid(),
+            run_id: run.id,
+            action_id: a.id,
+            type: a.type,
+            target: a.target,
             status,
-            now(),
-            JSON.stringify(actions.map((a) => ({ ...a, key: nanoid() })))
-          )
-          .run()
+            updated_at: at,
+          })),
+          "skip"
+        )
         return [
           null,
           run.mode === "test"
@@ -413,7 +452,7 @@ export class RunRunner extends DurableObject<Env> {
       await this.#once(
         "counted",
         async () => (
-          await reservePages(this.env, total - run.pages, countedOf(run)),
+          await reservePages(this.env, total - run.pages, run.counted),
           true
         )
       )
@@ -431,15 +470,13 @@ export class RunRunner extends DurableObject<Env> {
       open.map(async (f) => [await readPageImage(this.env, f.id, 1)])
     )
     const found = await sortDocuments(model, def.documents, first)
-    await this.env.DB.prepare(
-      `UPDATE run_files SET document = s.value ->> 'document' FROM json_each(?2) s
-       WHERE run_id = ?1 AND file_id = s.value ->> 'id'`
+    const sorted = JSON.stringify(
+      open.map((f, i) => ({ id: f.id, document: found[i] }))
     )
-      .bind(
-        run.id,
-        JSON.stringify(open.map((f, i) => ({ id: f.id, document: found[i] })))
-      )
-      .run()
+    await orm(this.env).run(
+      sql`UPDATE ${run_files} SET document = s.value ->> 'document' FROM json_each(${sorted}) s
+        WHERE run_id = ${run.id} AND file_id = s.value ->> 'id'`
+    )
     return [
       files.map((f) =>
         f.document === null ? { ...f, document: found[open.indexOf(f)] } : f
@@ -459,15 +496,17 @@ export class RunRunner extends DurableObject<Env> {
     const saved = kv.get<Saved<T>>(key) ?? { tries: 0 }
     const { seq, title, failed } = STEPS[kind]
     const show = (
-      status: string,
+      status: (typeof run_steps.$inferInsert)["status"],
       ms: number | null = null,
       detail: string | null = null
     ) =>
-      this.env.DB.prepare(
-        `INSERT INTO run_steps (run_id, seq, kind, title, status, ms, detail) VALUES (?, ?, ?, ?, ?, ?, ?)
-         ON CONFLICT (run_id, seq) DO UPDATE SET status = excluded.status, ms = excluded.ms, detail = excluded.detail`
-      )
-        .bind(run.id, seq, kind, title, status, ms, detail)
+      orm(this.env)
+        .insert(run_steps)
+        .values({ run_id: run.id, seq, kind, title, status, ms, detail })
+        .onConflictDoUpdate({
+          target: [run_steps.run_id, run_steps.seq],
+          set: { status, ms, detail },
+        })
         .run()
     if (saved.done) {
       await show("done", saved.done.ms, saved.done.detail)
@@ -527,21 +566,22 @@ export class RunRunner extends DurableObject<Env> {
   ) {
     const done = end.status === "done" ? end : null
     const at = Date.now()
-    await this.env.DB.prepare(
-      `UPDATE runs SET status = ?2, verdict = ?3, reason = ?4, error = ?5, result = ?6, needs_review = (mode = 'live' AND ?7),
-         finished_at = ?8, duration_ms = max(0, ?9 - CAST(round((julianday(created_at) - 2440587.5) * 86400000) AS INTEGER))
-       WHERE id = ?1 AND NOT ${HAS_ENDED}`
-    )
-      .bind(
-        runId,
-        end.status,
-        done?.verdict ?? null,
-        done?.reason ?? null,
-        end.status === "failed" ? end.error : null,
-        JSON.stringify(this.#result()),
-        !done || done.needsReview ? 1 : 0,
-        new Date(at).toISOString(),
-        at
+    const late = !done || done.needsReview ? 1 : 0
+    // One statement: a run that has ended already is left as it is
+    await orm(this.env)
+      .update(runs)
+      .set({
+        status: end.status,
+        verdict: done?.verdict ?? null,
+        reason: done?.reason ?? null,
+        error: end.status === "failed" ? end.error : null,
+        result: this.#result(),
+        needs_review: sql`(${runs.mode} = 'live' AND ${late})`,
+        finished_at: new Date(at).toISOString(),
+        duration_ms: sql`max(0, ${at} - CAST(round((julianday(${runs.created_at}) - 2440587.5) * 86400000) AS INTEGER))`,
+      })
+      .where(
+        and(eq(runs.id, runId), notInArray(runs.status, ["done", "failed"]))
       )
       .run()
   }
@@ -563,11 +603,13 @@ export class RunRunner extends DurableObject<Env> {
       has: (id: string) => kv.get(`sent:${id}`) === true,
       add: (id: string) => kv.put(`sent:${id}`, true),
     }
-    const { results } = await this.env.DB.prepare(
-      "SELECT * FROM deliveries WHERE run_id = ? AND status = 'pending'"
-    )
-      .bind(run.id)
-      .all<DeliveryRow>()
+    const results = await orm(this.env)
+      .select()
+      .from(deliveries)
+      .where(
+        and(eq(deliveries.run_id, run.id), eq(deliveries.status, "pending"))
+      )
+      .all()
     const sent = await inParallel(results, (d) =>
       deliver(this.env, run, d, sentBefore)
     )
@@ -583,8 +625,13 @@ export class RunRunner extends DurableObject<Env> {
 }
 
 // ---------------------------------------------------------------- small helpers
-const countedOf = ({ counted }: RunRow) =>
-  counted ? (JSON.parse(counted) as Counted) : null
+/** Throws what is not a refusal. */
+function refusedFor(error: unknown): Refused {
+  const refusal = asRefusal(error)
+  if (!refusal) throw error
+  const { status, code, message } = refusal
+  return { refused: { status, code, message } }
+}
 const plural = (n: number, what: string) => `${n} ${what}${n === 1 ? "" : "s"}`
 
 /** A few at a time. After an error nothing new is begun, but what runs may finish and be remembered. */
@@ -649,7 +696,8 @@ async function matchTables(
 function withStrangers(
   result: Evaluation,
   readings: Readings,
-  files: RunFileRow[]
+  files: RunFileRow[],
+  { documents }: WorkflowDefinition
 ): Evaluation {
   const stranger = files.find((f) => f.document === null)
   if (
@@ -657,7 +705,10 @@ function withStrangers(
     (result.verdict === "problem" && !readings.missingDocuments.length)
   )
     return result
-  const text = `It is not clear what kind of paper "${stranger.name}" is.`
+  const text =
+    documents.length > 1
+      ? `It is not clear what kind of paper "${stranger.name}" is.`
+      : `"${stranger.name}" could not be recognised as "${documents[0].label}", the only kind of paper this workflow checks, so it was not read.`
   return {
     verdict: "not_sure",
     reason: text,

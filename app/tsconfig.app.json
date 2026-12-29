@@ -27,5 +27,7 @@
       "@shared/*": ["./shared/*"]
     }
   },
-  "include": ["src", "shared", "test/web"]
+  "include": ["src", "shared", "test/web"],
+  /* Gives the website the types of the server's answers, without the code and globals of the server */
+  "references": [{ "path": "./tsconfig.worker.json" }]
 }

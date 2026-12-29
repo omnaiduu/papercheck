@@ -1,9 +1,7 @@
 import { HttpResponse, delay, http } from "msw"
 import type {
-  Analytics,
   Counts,
   Delivery,
-  EmailLog,
   RunDetail,
   RunMode,
   RunSource,
@@ -14,12 +12,11 @@ import type {
   TestRound,
   Verdict,
   Workflow,
-  WorkflowDefinition,
-  WorkflowSummary,
 } from "@shared/types"
-import { examples, explain } from "@shared/explain"
+import { explain } from "@shared/explain"
 import { mockWorkflows, type MockWorkflow } from "./data"
 import { drawPaper } from "./paper"
+import { inWords, mockCalls, MockError, type Mocks } from "./trpc"
 
 type StoredRun = Omit<
   RunDetail,
@@ -69,6 +66,7 @@ export function makeHandlers({
     ],
     webhookSecret: "whsec_example_not_a_real_secret",
     emailDomain: "papers.papercheck.example",
+    timeZone: "UTC",
   }
 
   const flows: Stored[] = empty
@@ -113,6 +111,7 @@ export function makeHandlers({
       source: extra.source ?? "website",
       expected: extra.expected ?? null,
       createdAt: iso(started),
+      today: iso(started).slice(0, 10),
       definition: flow.definition,
       files: scenario.files.map((f, i) => ({
         id: `${runId}-${i}`,
@@ -434,21 +433,35 @@ export function makeHandlers({
   /** The addresses this visitor asked for. */
   const addresses = new Map<string, string>()
 
-  const fail = (status: number, code: string, message: string) =>
-    HttpResponse.json({ error: { code, message } }, { status })
-  const session = () =>
-    HttpResponse.json({ owner: isOwner, pagesLeft: isOwner ? 31 : null })
-  const missing = () => fail(404, "not_found", "We could not find that.")
-  const closed = () =>
-    isOwner ? null : fail(401, "sign_in", "Sign in as the owner to do that.")
-  /** Null when this person may change it. */
-  const locked = (f: Stored) =>
-    isOwner || f.madeBy === "visitor"
-      ? null
-      : fail(403, "not_yours", "Only the person who made this can change it.")
+  const session = () => ({ owner: isOwner, pagesLeft: isOwner ? 31 : null })
+  const missing = () =>
+    new MockError(404, "not_found", "We could not find that.")
+  const closed = () => {
+    if (!isOwner)
+      throw new MockError(401, "sign_in", "Sign in as the owner to do that.")
+  }
   const visible = (f: Stored) => isOwner || f.public || f.madeBy === "visitor"
-  const flowOf = (flowId: unknown) =>
-    flows.find((f) => f.id === flowId && visible(f))
+  const flowOf = (flowId: unknown) => {
+    const flow = flows.find((f) => f.id === flowId && visible(f))
+    if (!flow) throw missing()
+    return flow
+  }
+  /** One that this person may change. */
+  const mine = (flowId: unknown) => {
+    const flow = flowOf(flowId)
+    if (!isOwner && flow.madeBy !== "visitor")
+      throw new MockError(
+        403,
+        "not_yours",
+        "Only the person who made this can change it."
+      )
+    return flow
+  }
+  const runOf = (runId: string) => {
+    const run = runs.find((r) => r.id === runId)
+    if (!run) throw missing()
+    return run
+  }
 
   function start(
     flow: Stored,
@@ -465,29 +478,27 @@ export function makeHandlers({
     return run
   }
 
-  return [
-    http.all("/api/*", async () => {
-      await delay(wait)
-    }),
-    http.get("/api/health", () => HttpResponse.json({ ok: true, fake: true })),
-    http.get("/api/session", session),
-    http.post<never, { key: string }>("/api/session", async ({ request }) => {
-      if ((await request.json()).key !== "owner")
-        return fail(
-          401,
-          "wrong_key",
-          "That key is not right. Check it and try again."
-        )
-      isOwner = true
-      return session()
-    }),
-    http.delete("/api/session", () => {
-      isOwner = false
-      return session()
-    }),
-    http.get("/api/workflows", () =>
-      HttpResponse.json(
-        flows.filter(visible).map((f): WorkflowSummary => ({
+  const calls: Mocks = {
+    session: {
+      get: session,
+      signIn: ({ key }) => {
+        if (key !== "owner")
+          throw new MockError(
+            401,
+            "wrong_key",
+            "That key is not right. Check it and try again."
+          )
+        isOwner = true
+        return session()
+      },
+      signOut: () => {
+        isOwner = false
+        return session()
+      },
+    },
+    workflows: {
+      list: () =>
+        flows.filter(visible).map((f) => ({
           madeBy: f.madeBy,
           canEdit: isOwner || f.madeBy === "visitor",
           expiresAt: f.expiresAt,
@@ -499,13 +510,8 @@ export function makeHandlers({
           public: f.public,
           updatedAt: f.updatedAt,
           counts: count(of(f.id, "live")),
-        }))
-      )
-    ),
-    http.post<never, { definition: WorkflowDefinition }>(
-      "/api/workflows",
-      async ({ request }) => {
-        const { definition } = await request.json()
+        })),
+      create: ({ definition }) => {
         const source =
           mockWorkflows.find((w) => w.definition.name === definition.name) ??
           mockWorkflows[0]!
@@ -524,62 +530,89 @@ export function makeHandlers({
           updatedAt: iso(Date.now()),
         }
         flows.unshift(flow)
-        return HttpResponse.json(strip(flow), { status: 201 })
-      }
-    ),
-    http.get("/api/workflows/:id", ({ params }) => {
-      const flow = flowOf(params.id)
-      return flow ? HttpResponse.json(strip(flow)) : missing()
-    }),
-    http.put<{ id: string }, { definition: WorkflowDefinition }>(
-      "/api/workflows/:id",
-      async ({ params, request }) => {
-        const flow = flowOf(params.id)
-        if (!flow) return missing()
+        return strip(flow)
+      },
+      get: ({ id }) => strip(flowOf(id)),
+      update: ({ id, definition }) => {
+        const flow = mine(id)
         Object.assign(flow, {
-          definition: (await request.json()).definition,
+          definition,
           version: flow.version + 1,
           status: "draft",
           updatedAt: iso(Date.now()),
         })
-        return locked(flow) ?? HttpResponse.json(strip(flow))
-      }
-    ),
-    http.delete("/api/workflows/:id", ({ params }) => {
-      const flow = flowOf(params.id)
-      if (!flow) return missing()
-      const refused = locked(flow)
-      if (refused) return refused
-      flows.splice(
-        flows.findIndex((f) => f.id === params.id),
-        1
-      )
-      return new HttpResponse(null, { status: 204 })
-    }),
-    http.post<{ id: string }, Partial<Pick<Workflow, "status" | "public">>>(
-      "/api/workflows/:id/status",
-      async ({ params, request }) => {
-        const flow = flowOf(params.id)
-        if (!flow) return missing()
-        const refused = locked(flow)
-        if (refused) return refused
-        Object.assign(flow, await request.json())
-        return HttpResponse.json(strip(flow))
-      }
-    ),
-    http.post("/api/workflows/:id/key", () =>
-      HttpResponse.json({ key: "pck_example_not_a_real_key_7Jm2" })
-    ),
-    http.post("/api/workflows/:id/address", ({ params }) => {
-      const flow = flowOf(params.id)
-      if (!flow) return missing()
-      const address = `check+${id("v")}@papers.papercheck.example`
-      if (flow.madeBy === "visitor") flow.emailAddress = address
-      else addresses.set(flow.id, address)
-      return HttpResponse.json(strip(flow))
-    }),
-    http.get("/api/emails", () =>
-      HttpResponse.json({
+        return strip(flow)
+      },
+      delete: ({ id }) => {
+        flows.splice(flows.indexOf(mine(id)), 1)
+      },
+      setStatus: ({ id, ...change }) => strip(Object.assign(mine(id), change)),
+      createKey: () => ({ key: "pck_example_not_a_real_key_7Jm2" }),
+      giveAddress: ({ id: flowId }) => {
+        const flow = flowOf(flowId)
+        const address = `check+${id("v")}@papers.papercheck.example`
+        if (flow.madeBy === "visitor") flow.emailAddress = address
+        else addresses.set(flow.id, address)
+        return strip(flow)
+      },
+      analytics: ({ id, days = 30 }) => {
+        const flow = flowOf(id)
+        const live = of(id, "live").filter(
+          (r) => Date.parse(r.createdAt) > Date.now() - days * DAY
+        )
+        const cases = tests.filter((t) => t.workflowId === id)
+        const ran = cases
+          .map(testView)
+          .flatMap((t) =>
+            t.lastRun && t.lastRun.status !== "running" ? [t.lastRun] : []
+          )
+        const reasons = new Map<string, number>()
+        for (const r of live)
+          if (r.reason && r.verdict !== "pass")
+            reasons.set(r.reason, (reasons.get(r.reason) ?? 0) + 1)
+        const times = live.flatMap((r) =>
+          r.durationMs === null ? [] : [r.durationMs]
+        )
+        return {
+          live: count(live),
+          days: Array.from({ length: days }, (_, i) => {
+            const day = iso(Date.now() - (days - 1 - i) * DAY).slice(0, 10)
+            return {
+              day,
+              ...count(live.filter((r) => r.createdAt.startsWith(day))),
+            }
+          }),
+          sources: {
+            website: live.filter((r) => r.source === "website").length,
+            email: live.filter((r) => r.source === "email").length,
+            api: live.filter((r) => r.source === "api").length,
+            workflow: live.filter((r) => r.source === "workflow").length,
+          },
+          averageMs: times.length
+            ? times.reduce((a, b) => a + b, 0) / times.length
+            : null,
+          waitingForReview: live.filter((r) => r.needsReview).length,
+          topReasons: [...reasons]
+            .map(([text, n]) => ({ text, count: n }))
+            .sort((a, b) => b.count - a.count),
+          tests: {
+            total: cases.length,
+            right: ran.filter((r) => r.verdict === r.expected).length,
+            wrong: ran.filter(
+              (r) => r.verdict !== r.expected && r.verdict !== "not_sure"
+            ).length,
+            unsure: ran.filter(
+              (r) => r.verdict !== r.expected && r.verdict === "not_sure"
+            ).length,
+            failed: 0,
+            lastRunAt: ran[0]?.createdAt ?? null,
+          },
+          testRounds: testRounds(flow),
+        }
+      },
+    },
+    emails: {
+      log: () => ({
         emails:
           !isOwner || empty
             ? []
@@ -608,275 +641,201 @@ export function makeHandlers({
               },
             ]
           : [],
-      } satisfies EmailLog)
-    ),
-    http.post<never, { messages: { content: string }[]; workflowId?: string }>(
-      "/api/chat",
-      async ({ request }) => {
-        const { messages, workflowId } = await request.json()
-        await delay(wait * 4)
-        const flow = flowOf(workflowId)
-        const source =
-          flow?.source ??
-          mockWorkflows.find((w) =>
-            messages.some((m) =>
-              m.content
-                .toLowerCase()
-                .includes(
-                  w.definition.documents[0]!.label.toLowerCase().split(" ")[0]!
-                )
-            )
-          ) ??
-          mockWorkflows[3]!
-        if (!flow && messages.length === 1)
-          return HttpResponse.json({
-            message:
-              "I think I have most of it. One question: if a quantity on the delivery note is smaller than on the order, is that always a problem, or is a small difference fine?",
-            draft: null,
-            explanation: [],
-            examples: [],
-          })
-        return HttpResponse.json({
-          message:
-            "Here is what I understood. Check the examples. If they match what you expect, approve it.",
-          draft: flow?.definition ?? source.definition,
-          explanation: explain(source.definition),
-          examples: examples(source.definition),
-        })
-      }
-    ),
-    http.post("/api/workflows/:id/runs", async ({ params, request }) => {
-      const flow = flowOf(params.id)
-      if (!flow) return missing()
-      const form = await request.formData()
-      const run = start(
-        flow,
-        isOwner || flow.madeBy === "visitor"
-          ? (form.get("mode") as RunMode)
-          : "test",
-        (form.get("expected") as Verdict | null) ?? "problem",
-        (form.get("expected") as Verdict | null) ?? null
-      )
-      return HttpResponse.json(summary(run), { status: 202 })
-    }),
-    http.get("/api/workflows/:id/runs", ({ params, request }) => {
-      const q = new URL(request.url).searchParams
-      const list = runs
-        .filter((r) => r.workflowId === params.id)
-        .map(summary)
-        .filter(
-          (r) =>
-            (!q.get("mode") || r.mode === q.get("mode")) &&
-            (!q.get("verdict") || r.verdict === q.get("verdict")) &&
-            (!q.get("review") || r.needsReview) &&
-            (!q.get("before") || r.createdAt < q.get("before")!)
-        )
-        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-      return HttpResponse.json(list.slice(0, 50))
-    }),
-    http.get("/api/runs", () =>
-      HttpResponse.json(
-        runs
-          .map(summary)
-          .filter((r) => r.needsReview)
-          .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-          .slice(0, 50)
-      )
-    ),
-    http.get("/api/settings", () => closed() ?? HttpResponse.json(settings)),
-    http.put<never, { approvedSenders: string[] }>(
-      "/api/settings",
-      async ({ request }) => {
-        const refused = closed()
-        if (refused) return refused
-        settings.approvedSenders = (await request.json()).approvedSenders
-        return HttpResponse.json(settings)
-      }
-    ),
-    http.get("/api/runs/:id", ({ params }) => {
-      const run = runs.find((r) => r.id === params.id)
-      return run ? HttpResponse.json(view(run)) : missing()
-    }),
-    http.post("/api/runs/:id/explain", async ({ params }) => {
-      const run = runs.find((r) => r.id === params.id)
-      if (!run) return missing()
+      }),
+    },
+    chat: async ({ messages, workflowId }) => {
       await delay(wait * 4)
-      run.explanation = run.broken
-        ? {
-            kind: "system",
-            summary:
-              "The service that reads the pages did not answer. This has nothing to do with your papers or your rule.",
-            suggestion: "Send the same papers again in a few minutes.",
-          }
-        : mockWorkflows.find((w) => w.id === flowOf(run.workflowId)?.source.id)!
-            .scenarios[run.outcome].explanation
-      return HttpResponse.json(run.explanation)
-    }),
-    http.post<
-      { id: string },
-      { verdict: Verdict; note: string; corrections?: Record<string, string> }
-    >("/api/runs/:id/review", async ({ params, request }) => {
-      const run = runs.find((r) => r.id === params.id)
-      if (!run) return missing()
-      const { verdict, note, corrections } = await request.json()
-      run.readings = structuredClone(run.readings)
-      for (const [ref, typed] of Object.entries(corrections ?? {})) {
-        const part = /^(.+)\[(\d+)\]\.(.+)$/.exec(ref)
-        const holder = part
-          ? run.readings!.tables[part[1]!]!.rows[Number(part[2])]!
-          : run.readings!.cells
-        const key = part ? part[3]! : ref
-        const { status, value, source, page } = holder[key]!
-        const n = Number(typed.replace(/,/g, ""))
-        holder[key] = {
-          status: "found",
-          value: Number.isNaN(n) ? typed : n,
-          source: typed,
-          page,
-          correctedBy: "person",
-          original: { status, value, source },
+      const flow = workflowId ? flowOf(workflowId) : undefined
+      const source =
+        flow?.source ??
+        mockWorkflows.find((w) =>
+          messages.some((m) =>
+            m.content
+              .toLowerCase()
+              .includes(
+                w.definition.documents[0]!.label.toLowerCase().split(" ")[0]!
+              )
+          )
+        ) ??
+        mockWorkflows[3]!
+      if (!flow && messages.length === 1)
+        return {
+          message:
+            "I think I have most of it. One question: if a quantity on the delivery note is smaller than on the order, is that always a problem, or is a small difference fine?",
+          draft: null,
+          explanation: [],
         }
+      return {
+        message:
+          "Here is what I understood. Check the examples. If they match what you expect, approve it.",
+        draft: flow?.definition ?? source.definition,
+        explanation: explain(source.definition),
       }
-      run.review = { verdict, note, at: iso(Date.now()) }
-      return HttpResponse.json(view(run))
-    }),
-    http.get("/api/workflows/:id/tests", ({ params }) =>
-      HttpResponse.json(
-        tests.filter((t) => t.workflowId === params.id).map(testView)
-      )
-    ),
-    http.post("/api/workflows/:id/tests", async ({ params, request }) => {
-      const form = await request.formData()
-      const documents = JSON.parse(String(form.get("documents"))) as (
-        string | null
-      )[]
-      const expected = form.get("expected") as Verdict
-      const test = {
-        id: id("test"),
-        workflowId: String(params.id),
-        name: String(form.get("name")),
-        expected,
-        outcome: expected,
-        runId: null,
-        lastRun: null,
-        files: (form.getAll("files[]") as File[]).map((f, i) => ({
-          id: `f${i}`,
-          name: f.name,
-          document: documents[i] ?? null,
-        })),
-      }
-      tests.push(test)
-      return closed() ?? HttpResponse.json(testView(test), { status: 201 })
-    }),
-    http.post("/api/workflows/:id/tests/run", ({ params }) => {
-      const refused = closed()
-      if (refused) return refused
-      const flow = flowOf(params.id)!
-      return HttpResponse.json(
-        tests
-          .filter((t) => t.workflowId === params.id)
+    },
+    runs: {
+      list: ({ workflowId, mode, verdict, review, cursor }) =>
+        runs
+          .filter((r) => !workflowId || r.workflowId === workflowId)
+          .map(summary)
+          .filter(
+            (r) =>
+              (!mode || r.mode === mode) &&
+              (!verdict || r.verdict === verdict) &&
+              (!review || r.needsReview) &&
+              (!cursor || r.createdAt < cursor)
+          )
+          .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+          .slice(0, 50),
+      get: ({ id }) => view(runOf(id)),
+      explain: async ({ id }) => {
+        const run = runOf(id)
+        await delay(wait * 4)
+        const explanation = run.broken
+          ? {
+              kind: "system" as const,
+              summary:
+                "The service that reads the pages did not answer. This has nothing to do with your papers or your rule.",
+              suggestion: "Send the same papers again in a few minutes.",
+            }
+          : mockWorkflows.find(
+              (w) => w.id === flowOf(run.workflowId).source.id
+            )!.scenarios[run.outcome].explanation
+        run.explanation = explanation
+        return explanation
+      },
+      review: ({ id, verdict, note = "", corrections }) => {
+        const run = runOf(id)
+        run.readings = structuredClone(run.readings)
+        for (const [ref, typed] of Object.entries(corrections ?? {})) {
+          const part = /^(.+)\[(\d+)\]\.(.+)$/.exec(ref)
+          const holder = part
+            ? run.readings!.tables[part[1]!]!.rows[Number(part[2])]!
+            : run.readings!.cells
+          const key = part ? part[3]! : ref
+          const { status, value, source, page } = holder[key]!
+          const n = Number(typed.replace(/,/g, ""))
+          holder[key] = {
+            status: "found",
+            value: Number.isNaN(n) ? typed : n,
+            source: typed,
+            page,
+            correctedBy: "person",
+            original: { status, value, source },
+          }
+        }
+        run.review = { verdict, note, at: iso(Date.now()) }
+
+        return view(run)
+      },
+    },
+    settings: {
+      get: () => {
+        closed()
+        return settings
+      },
+      save: (change) => {
+        closed()
+        Object.assign(settings, change)
+        return settings
+      },
+    },
+    tests: {
+      list: ({ workflowId }) =>
+        tests.filter((t) => t.workflowId === workflowId).map(testView),
+      runAll: ({ workflowId }) => {
+        closed()
+        const flow = flowOf(workflowId)
+        return tests
+          .filter((t) => t.workflowId === workflowId)
           .map((t) => {
             const run = start(flow, "test", t.outcome, t.expected)
             t.runId = run.id
             return summary(run)
           })
-      )
-    }),
-    http.post("/api/tests/:id/run", ({ params }) => {
-      const test = tests.find((t) => t.id === params.id)
-      if (!test) return missing()
-      const refused = closed()
-      if (refused) return refused
-      const run = start(
-        flowOf(test.workflowId)!,
-        "test",
-        test.outcome,
-        test.expected
-      )
-      test.runId = run.id
-      return HttpResponse.json(summary(run))
-    }),
-    http.delete("/api/tests/:id", ({ params }) => {
-      const refused = closed()
-      if (refused) return refused
-      tests.splice(
-        tests.findIndex((t) => t.id === params.id),
-        1
-      )
-      return new HttpResponse(null, { status: 204 })
-    }),
-    http.get("/api/workflows/:id/analytics", ({ params, request }) => {
-      const flow = flowOf(params.id)
-      if (!flow) return missing()
-      const days = Number(new URL(request.url).searchParams.get("days") ?? 30)
-      const live = of(String(params.id), "live").filter(
-        (r) => Date.parse(r.createdAt) > Date.now() - days * DAY
-      )
-      const cases = tests.filter((t) => t.workflowId === params.id)
-      const ran = cases
-        .map(testView)
-        .flatMap((t) =>
-          t.lastRun && t.lastRun.status !== "running" ? [t.lastRun] : []
+      },
+      run: ({ id }) => {
+        const test = tests.find((t) => t.id === id)
+        if (!test) throw missing()
+        closed()
+        const run = start(
+          flowOf(test.workflowId),
+          "test",
+          test.outcome,
+          test.expected
         )
-      const reasons = new Map<string, number>()
-      for (const r of live)
-        if (r.reason && r.verdict !== "pass")
-          reasons.set(r.reason, (reasons.get(r.reason) ?? 0) + 1)
-      const times = live.flatMap((r) =>
-        r.durationMs === null ? [] : [r.durationMs]
-      )
-      const answer: Analytics = {
-        live: count(live),
-        days: Array.from({ length: days }, (_, i) => {
-          const day = iso(Date.now() - (days - 1 - i) * DAY).slice(0, 10)
-          return {
-            day,
-            ...count(live.filter((r) => r.createdAt.startsWith(day))),
-          }
-        }),
-        sources: {
-          website: live.filter((r) => r.source === "website").length,
-          email: live.filter((r) => r.source === "email").length,
-          api: live.filter((r) => r.source === "api").length,
-          workflow: live.filter((r) => r.source === "workflow").length,
-        },
-        averageMs: times.length
-          ? times.reduce((a, b) => a + b, 0) / times.length
-          : null,
-        waitingForReview: live.filter((r) => r.needsReview).length,
-        topReasons: [...reasons]
-          .map(([text, n]) => ({ text, count: n }))
-          .sort((a, b) => b.count - a.count),
-        tests: {
-          total: cases.length,
-          right: ran.filter((r) => r.verdict === r.expected).length,
-          wrong: ran.filter(
-            (r) => r.verdict !== r.expected && r.verdict !== "not_sure"
-          ).length,
-          unsure: ran.filter(
-            (r) => r.verdict !== r.expected && r.verdict === "not_sure"
-          ).length,
-          failed: 0,
-          lastRunAt: ran[0]?.createdAt ?? null,
-        },
-        testRounds: testRounds(flow),
-      }
-      return HttpResponse.json(answer)
+        test.runId = run.id
+        return summary(run)
+      },
+      delete: ({ id }) => {
+        closed()
+        tests.splice(
+          tests.findIndex((t) => t.id === id),
+          1
+        )
+      },
+    },
+    deliveries: {
+      retry: ({ id }) => {
+        closed()
+        const item = runs.flatMap((r) => r.deliveries).find((d) => d.id === id)
+        if (!item) throw missing()
+        return Object.assign(item, {
+          status: "sent",
+          attempts: item.attempts + 1,
+          response: "200 OK",
+          updatedAt: iso(Date.now()),
+        } as const)
+      },
+    },
+  }
+
+  return [
+    http.all("/api/*", async () => {
+      await delay(wait)
     }),
-    http.post("/api/deliveries/:id/retry", ({ params }) => {
-      const refused = closed()
-      if (refused) return refused
-      const item = runs
-        .flatMap((r) => r.deliveries)
-        .find((d) => d.id === params.id)
-      if (!item) return missing()
-      Object.assign(item, {
-        status: "sent",
-        attempts: item.attempts + 1,
-        response: "200 OK",
-        updatedAt: iso(Date.now()),
+    http.get("/api/health", () => HttpResponse.json({ ok: true, fake: true })),
+    ...mockCalls(calls),
+    // ---------------------------------------------------------------- uploads
+    http.post("/api/workflows/:id/runs", async ({ params, request }) =>
+      inWords(async () => {
+        const flow = flowOf(params.id)
+        const form = await request.formData()
+        const run = start(
+          flow,
+          isOwner || flow.madeBy === "visitor"
+            ? (form.get("mode") as RunMode)
+            : "test",
+          (form.get("expected") as Verdict | null) ?? "problem",
+          (form.get("expected") as Verdict | null) ?? null
+        )
+        return HttpResponse.json(summary(run), { status: 202 })
       })
-      return HttpResponse.json(item)
-    }),
+    ),
+    http.post("/api/workflows/:id/tests", async ({ params, request }) =>
+      inWords(async () => {
+        const form = await request.formData()
+        const documents = JSON.parse(String(form.get("documents"))) as (
+          string | null
+        )[]
+        const expected = form.get("expected") as Verdict
+        const test = {
+          id: id("test"),
+          workflowId: String(params.id),
+          name: String(form.get("name")),
+          expected,
+          outcome: expected,
+          runId: null,
+          lastRun: null,
+          files: (form.getAll("files[]") as File[]).map((f, i) => ({
+            id: `f${i}`,
+            name: f.name,
+            document: documents[i] ?? null,
+          })),
+        }
+        tests.push(test)
+        closed()
+        return HttpResponse.json(testView(test), { status: 201 })
+      })
+    ),
   ]
 }

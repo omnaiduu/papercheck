@@ -1,4 +1,8 @@
 /** Papers people send: checking them, keeping them in R2 and turning them into page images. */
+import { eq, inArray, sql } from "drizzle-orm"
+import type { SQLiteColumn } from "drizzle-orm/sqlite-core"
+import { eachIn, listed, orm, statement } from "./orm"
+import { files, run_files, test_cases, trash } from "./schema"
 import type { Context } from "hono"
 import type { WorkflowDefinition } from "../shared/types"
 import { sha256 } from "./auth"
@@ -108,10 +112,16 @@ export async function storePapers(
     for (const { id, name, mime, file } of stored) {
       const bytes = await file.arrayBuffer()
       // The row comes first: what the database knows is found again and deleted, whatever happens now
-      await env.DB.prepare(
-        "INSERT INTO files (id, sha256, name, mime, size, created_at) VALUES (?, ?, ?, ?, ?, ?)"
-      )
-        .bind(id, await sha256(bytes), name, mime, bytes.byteLength, now())
+      await orm(env)
+        .insert(files)
+        .values({
+          id,
+          sha256: await sha256(bytes),
+          name,
+          mime,
+          size: bytes.byteLength,
+          created_at: now(),
+        })
         .run()
       await env.FILES.put(originalKey(id), bytes)
     }
@@ -125,17 +135,22 @@ export async function storePapers(
   return stored.map(({ id, name, document }) => ({ id, name, document }))
 }
 
-/** SQL: no run and no test uses the file with this id. */
-export const UNUSED = (id: string) =>
-  `NOT EXISTS (SELECT 1 FROM run_files WHERE file_id = ${id})
-   AND NOT EXISTS (SELECT 1 FROM test_cases t, json_each(t.files) f WHERE f.value ->> 'id' = ${id})`
+/** No run and no test uses the file with this id. */
+export const unused = (id: SQLiteColumn) =>
+  sql`NOT EXISTS (SELECT 1 FROM ${run_files} WHERE ${run_files.file_id} = ${id})
+    AND NOT EXISTS (SELECT 1 FROM ${test_cases}, ${eachIn(test_cases.files)} f WHERE f.value ->> 'id' = ${id})`
 /** Deletes papers that no run and no test uses any more. */
 export async function dropPapers(env: Env, ids: string[]): Promise<void> {
-  await env.DB.batch([
-    env.DB.prepare(
-      `INSERT OR IGNORE INTO trash SELECT id FROM files WHERE id IN (SELECT value FROM json_each(?)) AND ${UNUSED("files.id")}`
-    ).bind(JSON.stringify(ids)),
-    env.DB.prepare("DELETE FROM files WHERE id IN (SELECT id FROM trash)"),
+  const db = orm(env)
+  await db.batch([
+    statement(
+      env,
+      sql`INSERT OR IGNORE INTO ${trash} SELECT ${files.id} FROM ${files} WHERE ${inArray(files.id, listed(ids))} AND ${unused(files.id)}`
+    ),
+    statement(
+      env,
+      sql`DELETE FROM ${files} WHERE ${files.id} IN (SELECT ${trash.id} FROM ${trash})`
+    ),
   ])
   await emptyTrash(env)
 }
@@ -144,9 +159,7 @@ const AT_ONCE = 40
 /** What R2 did not delete stays in the list for the next time. */
 export async function emptyTrash(env: Env): Promise<void> {
   for (let round = 0; round < 10; round++) {
-    const { results } = await env.DB.prepare("SELECT id FROM trash LIMIT ?")
-      .bind(AT_ONCE)
-      .all<{ id: string }>()
+    const results = await orm(env).select().from(trash).limit(AT_ONCE).all()
     if (!results.length) return
     const ids = results.map((f) => f.id)
     // Not from the number of pages: a crash may have stored pages before they were counted
@@ -156,10 +169,9 @@ export async function emptyTrash(env: Env): Promise<void> {
         ...Array.from({ length: MAX_PAGES }, (_, i) => pageKey(id, i + 1)),
       ])
     )
-    await env.DB.prepare(
-      "DELETE FROM trash WHERE id IN (SELECT value FROM json_each(?))"
-    )
-      .bind(JSON.stringify(ids))
+    await orm(env)
+      .delete(trash)
+      .where(inArray(trash.id, listed(ids)))
       .run()
   }
 }
@@ -174,13 +186,17 @@ export async function makePages(env: Env, file: RunFileRow): Promise<number> {
     await env.FILES.put(pageKey(file.id, i + 1), page.bytes, {
       httpMetadata: { contentType: page.mime },
     })
-  const saved = await env.DB.prepare("UPDATE files SET pages = ? WHERE id = ?")
-    .bind(pages.length, file.id)
+  const saved = await orm(env)
+    .update(files)
+    .set({ pages: pages.length })
+    .where(eq(files.id, file.id))
     .run()
   if (!saved.meta.changes) {
     // Deleted while it was drawn
-    await env.DB.prepare("INSERT OR IGNORE INTO trash VALUES (?)")
-      .bind(file.id)
+    await orm(env)
+      .insert(trash)
+      .values({ id: file.id })
+      .onConflictDoNothing()
       .run()
     await emptyTrash(env)
     throw new Error(`paper ${file.id} was deleted`)

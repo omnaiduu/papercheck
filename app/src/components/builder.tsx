@@ -80,7 +80,7 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
       ? {
           definition: workflow.definition,
           explanation: workflow.explanation,
-          // Worked out here by the same code as on the server.
+          // Worked out here: it takes more time than a request to the server may.
           examples: examples(workflow.definition),
         }
       : null
@@ -125,7 +125,7 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
       setUnderstood({
         definition: draft,
         explanation: reply.explanation,
-        examples: reply.examples,
+        examples: examples(draft),
       })
       if (window.innerWidth < 1024)
         draftPanel.current?.scrollIntoView?.({

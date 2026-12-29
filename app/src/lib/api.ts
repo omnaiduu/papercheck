@@ -1,75 +1,23 @@
+import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server"
 import type {
-  Analytics,
-  ApiError,
   ChatMessage,
-  ChatReply,
-  Delivery,
-  EmailLog,
-  Explanation,
-  RunDetail,
   RunMode,
   RunSummary,
-  Session,
   TestCase,
   Verdict,
-  Workflow,
   WorkflowDefinition,
-  WorkflowStatus,
-  WorkflowSummary,
 } from "@shared/types"
+import type { AppRouter } from "../../worker/trpc/router"
+import { ask, client } from "./trpc"
 
-/** An answer from the server that is not a success. The message is written for people. */
-export class ApiFailure extends Error {
-  status: number
-  code: string
-  constructor(status: number, code: string, message: string) {
-    super(message)
-    this.status = status
-    this.code = code
-  }
-}
+export { ApiFailure } from "./trpc"
 
-async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  let response: Response
-  try {
-    response = await fetch(new URL(path, window.location.origin), init)
-  } catch (error) {
-    if (init?.signal?.aborted) throw error
-    throw new ApiFailure(
-      0,
-      "offline",
-      "We could not reach the server. Check your connection and try again."
-    )
-  }
-  if (response.status === 204) return undefined as T
-  const body: unknown = await response.json().catch(() => null)
-  if (!response.ok) {
-    const known = (body as ApiError | null)?.error
-    throw new ApiFailure(
-      response.status,
-      known?.code ?? "unknown",
-      known?.message ?? "Something went wrong on the server. Try again."
-    )
-  }
-  if (body === null)
-    throw new ApiFailure(
-      response.status,
-      "bad_answer",
-      "The server sent an answer we could not read. Try again."
-    )
-  return body as T
-}
+type In = inferRouterInputs<AppRouter>
+type Out = inferRouterOutputs<AppRouter>
 
-const send = <T>(method: string, path: string, body?: unknown) =>
-  call<T>(path, {
-    method,
-    ...(body === undefined
-      ? {}
-      : {
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify(body),
-        }),
-  })
+/** Plain addresses, which tRPC does not check: files, and the health check. */
+const call = async <T>(path: string, init?: RequestInit) =>
+  (await ask(new URL(path, window.location.origin), init)) as T
 
 export interface PaperFile {
   file: File
@@ -85,60 +33,31 @@ function papers(files: PaperFile[]) {
 const post = <T>(path: string, form: FormData, headers?: HeadersInit) =>
   call<T>(path, { method: "POST", body: form, headers })
 
-export interface RunFilters {
-  mode?: RunMode
-  verdict?: Verdict
-  review?: boolean
-  /** For the owner: what visitors sent, which is left out otherwise. */
-  guests?: boolean
-}
+export type RunFilters = Omit<In["runs"]["list"], "workflowId" | "cursor">
+export type Settings = Out["settings"]["get"]
 
-export interface Settings {
-  approvedSenders: string[]
-  webhookSecret: string
-  /** Empty when email is not set up. */
-  emailDomain: string
-}
-
+/** What the website changes, and its uploads. What it only reads is in queries.ts. */
 export const api = {
   health: () => call<{ ok: boolean; fake: boolean }>("/api/health"),
-  session: () => call<Session>("/api/session"),
-  signIn: (key: string) => send<Session>("POST", "/api/session", { key }),
-  signOut: () => send<Session | undefined>("DELETE", "/api/session"),
+  signIn: (key: string) => client.session.signIn.mutate({ key }),
+  signOut: () => client.session.signOut.mutate(),
 
-  workflows: () => call<WorkflowSummary[]>("/api/workflows"),
-  workflow: (id: string) => call<Workflow>(`/api/workflows/${id}`),
   createWorkflow: (definition: WorkflowDefinition) =>
-    send<Workflow>("POST", "/api/workflows", { definition }),
+    client.workflows.create.mutate({ definition }),
   updateWorkflow: (id: string, definition: WorkflowDefinition) =>
-    send<Workflow>("PUT", `/api/workflows/${id}`, { definition }),
-  deleteWorkflow: (id: string) => send<void>("DELETE", `/api/workflows/${id}`),
-  setStatus: (
-    id: string,
-    change: { status: WorkflowStatus; public?: boolean }
-  ) => send<Workflow>("POST", `/api/workflows/${id}/status`, change),
-  createKey: (id: string) =>
-    send<{ key: string }>("POST", `/api/workflows/${id}/key`),
-  giveAddress: (id: string) =>
-    send<Workflow>("POST", `/api/workflows/${id}/address`),
-  emails: () => call<EmailLog>("/api/emails"),
+    client.workflows.update.mutate({ id, definition }),
+  deleteWorkflow: (id: string) => client.workflows.delete.mutate({ id }),
+  setStatus: (id: string, change: Omit<In["workflows"]["setStatus"], "id">) =>
+    client.workflows.setStatus.mutate({ id, ...change }),
+  createKey: (id: string) => client.workflows.createKey.mutate({ id }),
+  giveAddress: (id: string) => client.workflows.giveAddress.mutate({ id }),
   chat: (
     messages: ChatMessage[],
     workflowId?: string,
     /** The rule on the screen, so that the next answer changes only what was asked. */
     draft?: WorkflowDefinition
-  ) => send<ChatReply>("POST", "/api/chat", { messages, workflowId, draft }),
+  ) => client.chat.mutate({ messages, workflowId, draft }),
 
-  runs: (workflowId: string, filters: RunFilters = {}, before?: string) => {
-    const q = new URLSearchParams()
-    if (filters.mode) q.set("mode", filters.mode)
-    if (filters.verdict) q.set("verdict", filters.verdict)
-    if (filters.review) q.set("review", "1")
-    if (filters.guests) q.set("guests", "1")
-    if (before) q.set("before", before)
-    const query = q.size ? `?${q}` : ""
-    return call<RunSummary[]>(`/api/workflows/${workflowId}/runs${query}`)
-  },
   startRun: (
     workflowId: string,
     files: PaperFile[],
@@ -154,28 +73,15 @@ export const api = {
       "Idempotency-Key": key,
     })
   },
-  run: (id: string) => call<RunDetail>(`/api/runs/${id}`),
-  explainRun: (id: string) =>
-    send<Explanation>("POST", `/api/runs/${id}/explain`),
-  reviewRun: (
-    id: string,
-    review: {
-      verdict: Verdict
-      note: string
-      corrections?: Record<string, string>
-    }
-  ) => send<RunDetail>("POST", `/api/runs/${id}/review`, review),
-  retryDelivery: (id: string) =>
-    send<Delivery>("POST", `/api/deliveries/${id}/retry`),
+  explainRun: (id: string) => client.runs.explain.mutate({ id }),
+  reviewRun: (id: string, review: Omit<In["runs"]["review"], "id">) =>
+    client.runs.review.mutate({ id, ...review }),
+  retryDelivery: (id: string) => client.deliveries.retry.mutate({ id }),
 
-  waiting: () => call<RunSummary[]>("/api/runs?review=1"),
+  /** What is left out stays as it was. */
+  saveSettings: (change: In["settings"]["save"]) =>
+    client.settings.save.mutate(change),
 
-  settings: () => call<Settings>("/api/settings"),
-  saveSettings: (approvedSenders: string[]) =>
-    send<Settings>("PUT", "/api/settings", { approvedSenders }),
-
-  tests: (workflowId: string) =>
-    call<TestCase[]>(`/api/workflows/${workflowId}/tests`),
   addTest: (
     workflowId: string,
     name: string,
@@ -187,11 +93,7 @@ export const api = {
     form.append("expected", expected)
     return post<TestCase>(`/api/workflows/${workflowId}/tests`, form)
   },
-  deleteTest: (id: string) => send<void>("DELETE", `/api/tests/${id}`),
-  runTest: (id: string) => send<RunSummary>("POST", `/api/tests/${id}/run`),
-  runTests: (workflowId: string) =>
-    send<RunSummary[]>("POST", `/api/workflows/${workflowId}/tests/run`),
-
-  analytics: (workflowId: string, days: number) =>
-    call<Analytics>(`/api/workflows/${workflowId}/analytics?days=${days}`),
+  deleteTest: (id: string) => client.tests.delete.mutate({ id }),
+  runTest: (id: string) => client.tests.run.mutate({ id }),
+  runTests: (workflowId: string) => client.tests.runAll.mutate({ workflowId }),
 }

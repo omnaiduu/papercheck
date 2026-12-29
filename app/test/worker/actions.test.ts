@@ -22,6 +22,7 @@ import {
   setting,
   webhook,
   type Sent,
+  mutate,
 } from "./helpers"
 
 const SECRET = btoa("a test secret of 32 bytes long!!")
@@ -112,7 +113,7 @@ describe("webhook addresses", () => {
       actions: [webhook({ target: "https://169.254.169.254/latest" })],
     })
     await expectError(
-      await asOwner("/api/workflows", { json: { definition } }),
+      await asOwner(...mutate("workflows.create", { definition })),
       422
     )
     const { id } = await newWorkflow()
@@ -253,12 +254,12 @@ describe("a webhook", () => {
     const { run: r, delivery } = await run()
     expect(delivery.status).toBe("failed")
     await expectError(
-      await call(`/api/deliveries/${delivery.id}/retry`, { method: "POST" }),
+      await call(...mutate("deliveries.retry", { id: delivery.id })),
       404
     )
-    const again = await asOwner(`/api/deliveries/${delivery.id}/retry`, {
-      method: "POST",
-    })
+    const again = await asOwner(
+      ...mutate("deliveries.retry", { id: delivery.id })
+    )
     expect(again.ok).toBe(true)
     expect((await again.json()) as Delivery).toMatchObject({ id: delivery.id })
     expect((await delivered(r.id)).delivery.status).toBe("sent")

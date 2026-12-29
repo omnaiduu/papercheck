@@ -1,4 +1,7 @@
 /** Visitors who use the demo without signing in: who they are, what is theirs, and their own keys and addresses. */
+import { and, eq, sql } from "drizzle-orm"
+import { orm } from "./orm"
+import { guest_access } from "./schema"
 import type { Context } from "hono"
 import { getCookie, setCookie } from "hono/cookie"
 import { bearer, keyedHash, networkOf, sha256, type App } from "./auth"
@@ -49,19 +52,19 @@ export const notYours = () =>
   )
 
 // ---------------------------------------------------------------- keys and addresses
-interface Access {
-  counted: string
-  api_key_hash: string | null
-  email_token: string | null
-}
-const accessOf = (env: Env, workflowId: string, guest: string) =>
-  env.DB.prepare(
-    "SELECT * FROM guest_access WHERE workflow_id = ? AND guest = ?"
-  )
-    .bind(workflowId, guest)
-    .first<Access>()
 export const guestToken = async (env: Env, workflowId: string, guest: string) =>
-  (await accessOf(env, workflowId, guest))?.email_token ?? null
+  (
+    await orm(env)
+      .select({ token: guest_access.email_token })
+      .from(guest_access)
+      .where(
+        and(
+          eq(guest_access.workflow_id, workflowId),
+          eq(guest_access.guest, guest)
+        )
+      )
+      .get()
+  )?.token ?? null
 
 export async function saveGuestKey(
   env: Env,
@@ -70,46 +73,55 @@ export async function saveGuestKey(
   hash: string
 ) {
   await reserveForGuest(env, "saves", 1, by)
-  await env.DB.prepare(
-    `INSERT INTO guest_access (workflow_id, guest, counted, api_key_hash, created_at) VALUES (?, ?, ?, ?, ?)
-     ON CONFLICT (workflow_id, guest) DO UPDATE SET api_key_hash = excluded.api_key_hash`
-  )
-    .bind(
-      workflowId,
-      by.guest,
-      JSON.stringify(by),
-      hash,
-      new Date().toISOString()
-    )
+  await orm(env)
+    .insert(guest_access)
+    .values({
+      workflow_id: workflowId,
+      guest: by.guest,
+      counted: by,
+      api_key_hash: hash,
+      created_at: new Date().toISOString(),
+    })
+    .onConflictDoUpdate({
+      target: [guest_access.workflow_id, guest_access.guest],
+      set: { api_key_hash: hash },
+    })
     .run()
 }
 /** Asking again changes nothing. */
 export async function giveAddress(env: Env, workflowId: string, by: Counted) {
   if (await guestToken(env, workflowId, by.guest)) return
   await reserveForGuest(env, "saves", 1, by)
-  await env.DB.prepare(
-    `INSERT INTO guest_access (workflow_id, guest, counted, email_token, created_at) VALUES (?, ?, ?, ?, ?)
-     ON CONFLICT (workflow_id, guest) DO UPDATE SET email_token = coalesce(email_token, excluded.email_token)`
-  )
-    .bind(
-      workflowId,
-      by.guest,
-      JSON.stringify(by),
-      emailToken(),
-      new Date().toISOString()
-    )
+  await orm(env)
+    .insert(guest_access)
+    .values({
+      workflow_id: workflowId,
+      guest: by.guest,
+      counted: by,
+      email_token: emailToken(),
+      created_at: new Date().toISOString(),
+    })
+    .onConflictDoUpdate({
+      target: [guest_access.workflow_id, guest_access.guest],
+      set: {
+        email_token: sql`coalesce(${guest_access.email_token}, excluded.email_token)`,
+      },
+    })
     .run()
 }
 /** Only lower case letters and digits, because email addresses do not keep upper case. */
 export const emailToken = () => Buffer.from(random(16)).toString("hex")
 
 /** Whose address this is. */
-export const accessByToken = (env: Env, token: string) =>
-  env.DB.prepare(
-    "SELECT workflow_id, counted FROM guest_access WHERE email_token = ?"
-  )
-    .bind(token)
-    .first<{ workflow_id: string; counted: string }>()
+export const accessByToken = async (env: Env, token: string) =>
+  (await orm(env)
+    .select({
+      workflow_id: guest_access.workflow_id,
+      counted: guest_access.counted,
+    })
+    .from(guest_access)
+    .where(eq(guest_access.email_token, token))
+    .get()) ?? null
 
 /** Who holds the key of this request: the owner, a guest, or nobody (null). */
 export async function keyHolder(
@@ -121,10 +133,17 @@ export async function keyHolder(
   const hash = await sha256(sent)
   if (workflow.api_key_hash === hash) return { by: null }
   if (!workflow.guest && !workflow.public) return null
-  const found = await c.env.DB.prepare(
-    "SELECT guest FROM guest_access WHERE workflow_id = ? AND api_key_hash = ?"
-  )
-    .bind(workflow.id, hash)
-    .first<{ guest: string }>()
-  return found && { by: { guest: found.guest, network: await networkHash(c) } }
+  const found = await orm(c.env)
+    .select({ guest: guest_access.guest })
+    .from(guest_access)
+    .where(
+      and(
+        eq(guest_access.workflow_id, workflow.id),
+        eq(guest_access.api_key_hash, hash)
+      )
+    )
+    .get()
+  return found
+    ? { by: { guest: found.guest, network: await networkHash(c) } }
+    : null
 }

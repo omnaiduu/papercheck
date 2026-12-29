@@ -37,6 +37,8 @@ import {
   uploadForm,
   webhook,
   type Upload,
+  mutate,
+  query,
 } from "./helpers"
 
 const load = (url: string) =>
@@ -97,7 +99,9 @@ describe("the public mark", () => {
     const w = await newWorkflow()
     expect(w.public).toBe(false)
     const set = (body: object) =>
-      json<Workflow>(asOwner(`/api/workflows/${w.id}/status`, { json: body }))
+      json<Workflow>(
+        asOwner(...mutate("workflows.setStatus", { id: w.id, ...body }))
+      )
     expect(await set({ status: "live", public: true })).toMatchObject({
       public: true,
     })
@@ -109,13 +113,17 @@ describe("the public mark", () => {
       public: false,
     })
     await expectError(
-      await asOwner(`/api/workflows/${w.id}/status`, {
-        json: { status: "live", public: "yes" },
-      }),
+      await asOwner(
+        ...mutate("workflows.setStatus", {
+          id: w.id,
+          status: "live",
+          public: "yes",
+        })
+      ),
       422
     )
     expect(
-      (await json<WorkflowSummary[]>(asOwner("/api/workflows"))).find(
+      (await json<WorkflowSummary[]>(asOwner(query("workflows.list")))).find(
         (x) => x.id === w.id
       )!.public
     ).toBe(false)
@@ -128,16 +136,29 @@ describe("a workflow that is not public", () => {
     const run = await runToEnd(w.id, [SAMPLE])
     await saveTest(w.id, "A test", [SAMPLE])
     const page = new URL(run.files[0].pages[0].url, "https://x.test").pathname
-    for (const path of ["", "/runs", "/tests", "/analytics"])
-      await expectError(await call(`/api/workflows/${w.id}${path}`), 404)
-    await expectError(await call(`/api/runs/${run.id}`), 404)
+    for (const path of [
+      query("workflows.get", { id: w.id }),
+      query("runs.list", { workflowId: w.id }),
+      query("tests.list", { workflowId: w.id }),
+      query("workflows.analytics", { id: w.id }),
+    ])
+      await expectError(await call(path), 404)
+    await expectError(await call(query("runs.get", { id: run.id })), 404)
     await expectError(await call(page), 404)
     await expectError(await visit(w.id, [SAMPLE]), 404)
-    for (const path of ["/api/workflows", "/api/runs", "/api/runs?review=1"]) {
+    for (const path of [
+      query("workflows.list"),
+      query("runs.list", {}),
+      query("runs.list", { review: true }),
+    ]) {
       expect(await (await call(path)).text()).not.toContain(w.id)
       expect(
         await (
-          await asOwner(path === "/api/runs?review=1" ? "/api/runs" : path)
+          await asOwner(
+            path === query("runs.list", { review: true })
+              ? query("runs.list", {})
+              : path
+          )
         ).text()
       ).toContain(w.id)
     }
@@ -160,23 +181,25 @@ describe("a public workflow", () => {
     const path = (r: RunDetail, i = 0) =>
       new URL(r.files[i].pages[0].url, "https://x.test").pathname
 
-    expect((await call(`/api/runs/${shown.id}`)).status).toBe(200)
+    expect((await call(query("runs.get", { id: shown.id }))).status).toBe(200)
     expect((await call(path(shown))).status).toBe(200)
     for (const r of [hidden, mixed])
-      await expectError(await call(`/api/runs/${r.id}`), 404)
+      await expectError(await call(query("runs.get", { id: r.id })), 404)
     await expectError(await call(path(hidden)), 404)
     await expectError(await call(path(mixed, 0)), 404)
     await expectError(await call(path(mixed, 1)), 404)
 
-    expect((await list(`/api/workflows/${id}/runs`)).map((r) => r.id)).toEqual([
-      shown.id,
-    ])
-    expect(await list(`/api/workflows/${id}/runs?review=1`)).toEqual([])
-    const all = (await list("/api/runs")).map((r) => r.id)
+    expect(
+      (await list(query("runs.list", { workflowId: id }))).map((r) => r.id)
+    ).toEqual([shown.id])
+    expect(
+      await list(query("runs.list", { workflowId: id, review: true }))
+    ).toEqual([])
+    const all = (await list(query("runs.list", {}))).map((r) => r.id)
     expect(all).toContain(shown.id)
     for (const r of [hidden, mixed]) expect(all).not.toContain(r.id)
 
-    const a = await json<Analytics>(call(`/api/workflows/${id}/analytics`))
+    const a = await json<Analytics>(call(query("workflows.analytics", { id })))
     expect(a).toMatchObject({
       live: { total: 1, problem: 1 },
       sources: { website: 1 },
@@ -185,13 +208,13 @@ describe("a public workflow", () => {
     expect(a.days.at(-1)!.total).toBe(1)
     expect(JSON.stringify(a)).not.toContain("private")
     const counts = async (as: typeof call) =>
-      (await json<WorkflowSummary[]>(as("/api/workflows"))).find(
+      (await json<WorkflowSummary[]>(as(query("workflows.list")))).find(
         (w) => w.id === id
       )!.counts.total
     expect(await counts(call)).toBe(1)
     expect(await counts(asOwner)).toBe(3)
     expect(
-      await json<Analytics>(asOwner(`/api/workflows/${id}/analytics`))
+      await json<Analytics>(asOwner(query("workflows.analytics", { id })))
     ).toMatchObject({
       live: { total: 3 },
       waitingForReview: 2,
@@ -203,13 +226,15 @@ describe("a public workflow", () => {
     const open = await saveTest(id, "Open", [SAMPLE])
     const secret = await saveTest(id, "Secret", [PRIVATE])
     expect(
-      (await json<TestCase[]>(call(`/api/workflows/${id}/tests`))).map(
-        (t) => t.id
-      )
+      (
+        await json<TestCase[]>(call(query("tests.list", { workflowId: id })))
+      ).map((t) => t.id)
     ).toEqual([open.id])
-    expect(await json(asOwner(`/api/workflows/${id}/tests`))).toHaveLength(2)
     expect(
-      (await json<Analytics>(call(`/api/workflows/${id}/analytics`))).tests
+      await json(asOwner(query("tests.list", { workflowId: id })))
+    ).toHaveLength(2)
+    expect(
+      (await json<Analytics>(call(query("workflows.analytics", { id })))).tests
         .total
     ).toBe(1)
     await env.DB.batch(
@@ -231,12 +256,13 @@ describe("a public workflow", () => {
       )
       .run()
     const rounds = async (as: typeof call) =>
-      (await json<Analytics>(as(`/api/workflows/${id}/analytics`))).testRounds
+      (await json<Analytics>(as(query("workflows.analytics", { id }))))
+        .testRounds
     expect(await rounds(call)).toMatchObject([{ right: 1 }])
     expect(await rounds(asOwner)).toMatchObject([{ right: 2 }])
     expect(
-      (await json<Analytics>(asOwner(`/api/workflows/${id}/analytics`))).tests
-        .total
+      (await json<Analytics>(asOwner(query("workflows.analytics", { id }))))
+        .tests.total
     ).toBe(2)
     await env.DB.prepare("UPDATE files SET pages = 1").run()
     for (const [test, status] of [
@@ -275,11 +301,11 @@ describe("a public workflow", () => {
     )
     const run = await runToEnd(id, [SAMPLE], { mode: "test" })
     for (const path of [
-      "/api/workflows",
-      `/api/workflows/${id}`,
-      "/api/runs",
-      `/api/workflows/${id}/runs`,
-      `/api/runs/${run.id}`,
+      query("workflows.list"),
+      query("workflows.get", { id }),
+      query("runs.list", {}),
+      query("runs.list", { workflowId: id }),
+      query("runs.get", { id: run.id }),
     ]) {
       const body = await (await call(path)).text()
       expect(body).toContain(id)
@@ -304,9 +330,9 @@ describe("a visitor's run", () => {
       deliveries: [{ status: "skipped_test" }],
       files: [{ name: "leave-signed.png" }],
     })
-    expect((await call(`/api/runs/${run.id}`)).status).toBe(200)
+    expect((await call(query("runs.get", { id: run.id }))).status).toBe(200)
     expect([hooks, mail]).toEqual([[], []])
-    expect((await json<Session>(asOwner("/api/session"))).pagesLeft).toBe(
+    expect((await json<Session>(asOwner(query("session.get")))).pagesLeft).toBe(
       Number(env.PAGES_PER_DAY) - 1
     )
   })
@@ -318,8 +344,10 @@ describe("a visitor's run", () => {
         await visit(await makePublic(formDef(), status), [SAMPLE]),
         409
       )
-    expect(await json(asOwner(`/api/workflows/${id}/runs`))).toEqual([])
-    expect((await json<Session>(asOwner("/api/session"))).pagesLeft).toBe(
+    expect(await json(asOwner(query("runs.list", { workflowId: id })))).toEqual(
+      []
+    )
+    expect((await json<Session>(asOwner(query("session.get")))).pagesLeft).toBe(
       Number(env.PAGES_PER_DAY)
     )
   })
@@ -345,8 +373,11 @@ describe("a visitor's run", () => {
     ).toBe("too_many_tries")
     expect((await visit(id, [SAMPLE])).status).toBe(202)
     expect(
-      (await call("/api/session", { json: { key: "test-owner-key" }, ip }))
-        .status
+      (
+        await call(
+          ...mutate("session.signIn", { key: "test-owner-key" }, { ip })
+        )
+      ).status
     ).toBe(200)
   })
   it("reuses a finished reading of the same papers, rule and day only", async () => {
@@ -362,7 +393,7 @@ describe("a visitor's run", () => {
     const first = await start([SAMPLE])
     expect(await start([SAMPLE])).toBe(first)
     expect(model.calls).toHaveLength(1)
-    expect((await json<Session>(asOwner("/api/session"))).pagesLeft).toBe(
+    expect((await json<Session>(asOwner(query("session.get")))).pagesLeft).toBe(
       Number(env.PAGES_PER_DAY) - 1
     )
     expect(await start([OTHER_SAMPLE])).not.toBe(first)
@@ -377,11 +408,8 @@ describe("a visitor's run", () => {
       .run()
     const second = await start([SAMPLE])
     expect(second).not.toBe(first)
-    await asOwner(`/api/workflows/${id}`, {
-      method: "PUT",
-      json: { definition: formDef() },
-    })
-    await asOwner(`/api/workflows/${id}/status`, { json: { status: "live" } })
+    await asOwner(...mutate("workflows.update", { id, definition: formDef() }))
+    await asOwner(...mutate("workflows.setStatus", { id, status: "live" }))
     expect((await getRun(await start([SAMPLE]))).version).toBe(2)
   })
   it("never reuses a live run", async () => {
@@ -413,8 +441,10 @@ describe("an Idempotency-Key from the website", () => {
     await delivered(a.id)
     expect((await asOwnerWith(id, "click-1")).id).toBe(a.id)
     expect((await asOwnerWith(id, "click-2")).id).not.toBe(a.id)
-    expect(await json(asOwner(`/api/workflows/${id}/runs`))).toHaveLength(2)
-    expect((await json<Session>(asOwner("/api/session"))).pagesLeft).toBe(
+    expect(
+      await json(asOwner(query("runs.list", { workflowId: id })))
+    ).toHaveLength(2)
+    expect((await json<Session>(asOwner(query("session.get")))).pagesLeft).toBe(
       Number(env.PAGES_PER_DAY) - 2
     )
     expect(new Set(hooks.map((h) => h.headers.get("webhook-id"))).size).toBe(

@@ -44,6 +44,7 @@ import { api } from "@/lib/api"
 import { ago, plural } from "@/lib/format"
 import {
   analyticsQuery,
+  refreshWorkflow,
   testsQuery,
   unfinished,
   workflowQuery,
@@ -96,7 +97,7 @@ function Tests() {
   const { data: analytics } = useQuery(analyticsQuery(id, 30))
   const [adding, setAdding] = useState(false)
   const [deleting, setDeleting] = useState<TestCase | null>(null)
-  const refresh = () => client.invalidateQueries({ queryKey: ["workflow", id] })
+  const refresh = () => refreshWorkflow(client, id)
 
   const runAll = useAction({
     mutationFn: () => api.runTests(id),
@@ -129,8 +130,7 @@ function Tests() {
   const wasRunning = useRef(running)
   useEffect(() => {
     // The round counts from the moment that its last test ends.
-    if (wasRunning.current && !running)
-      void client.invalidateQueries({ queryKey: ["workflow", id] })
+    if (wasRunning.current && !running) void refreshWorkflow(client, id)
     wasRunning.current = running
   }, [running, client, id])
 

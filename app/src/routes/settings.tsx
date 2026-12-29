@@ -5,6 +5,7 @@ import { Link, createFileRoute } from "@tanstack/react-router"
 import { EyeIcon, EyeOffIcon } from "lucide-react"
 import { toast } from "sonner"
 import { z } from "zod"
+import { dayIn, isZone } from "@shared/day"
 import { CopyButton } from "@/components/copy-button"
 import { useOwner } from "@/components/owner"
 import {
@@ -23,11 +24,12 @@ import {
   FieldError,
   FieldLabel,
 } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
 import { useAction } from "@/hooks/use-action"
 import { api, type Settings } from "@/lib/api"
-import { ago, plural } from "@/lib/format"
+import { ago, day, plural } from "@/lib/format"
 import { emailsQuery, sessionQuery, settingsQuery } from "@/lib/queries"
 
 export const Route = createFileRoute("/settings")({
@@ -63,6 +65,12 @@ function SettingsPage() {
               text="Papers sent to the email addresses of your own workflows are only checked when they come from one of these people. Visitors have addresses of their own."
             >
               <Senders settings={data} />
+            </SettingRow>
+            <SettingRow
+              title="Time zone"
+              text="Decides which day “today” is in your rules. Papers that visitors send on the website use the time zone of their browser instead."
+            >
+              <TimeZone settings={data} />
             </SettingRow>
             <SettingRow
               title="Recent emails"
@@ -187,7 +195,8 @@ function Senders({ settings }: { settings: Settings }) {
         }),
       }),
     },
-    onSubmit: ({ value }) => save.run(split(value.senders)),
+    onSubmit: ({ value }) =>
+      save.run({ approvedSenders: split(value.senders) }),
   })
   return (
     <form
@@ -226,6 +235,77 @@ function Senders({ settings }: { settings: Settings }) {
       >
         {save.isPending && <Spinner />}Save senders
       </Button>
+    </form>
+  )
+}
+
+const browserZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+function TimeZone({ settings }: { settings: Settings }) {
+  const client = useQueryClient()
+  const [zone, setZone] = useState(settings.timeZone)
+  const typed = zone.trim()
+  const known = isZone(typed)
+  const save = useAction({
+    mutationFn: api.saveSettings,
+    onSuccess: (saved) => {
+      client.setQueryData(settingsQuery.queryKey, saved)
+      setZone(saved.timeZone)
+      toast.success("Time zone saved. New checks use it.")
+    },
+  })
+  return (
+    <form
+      className="grid max-w-lg gap-3"
+      onSubmit={(e) => {
+        e.preventDefault()
+        void save.run({ timeZone: typed })
+      }}
+    >
+      <Field data-invalid={!known}>
+        <FieldLabel htmlFor="time-zone">Your time zone</FieldLabel>
+        <Input
+          id="time-zone"
+          list="time-zones"
+          autoComplete="off"
+          spellCheck={false}
+          aria-invalid={!known}
+          value={zone}
+          onChange={(e) => setZone(e.target.value)}
+        />
+        <datalist id="time-zones">
+          {Intl.supportedValuesOf("timeZone").map((name) => (
+            <option key={name} value={name} />
+          ))}
+        </datalist>
+        {known ? (
+          <FieldDescription>
+            It is {day(dayIn(typed, new Date()), true)} there now.
+          </FieldDescription>
+        ) : (
+          <FieldError>
+            Write a time zone such as Asia/Kolkata or Europe/Berlin.
+          </FieldError>
+        )}
+      </Field>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          type="submit"
+          size="sm"
+          disabled={!known || typed === settings.timeZone || save.isPending}
+        >
+          {save.isPending && <Spinner />}Save time zone
+        </Button>
+        {isZone(browserZone) && browserZone !== typed && (
+          <Button
+            type="button"
+            size="sm"
+            variant="ghost"
+            onClick={() => setZone(browserZone)}
+          >
+            Use {browserZone}, as in this browser
+          </Button>
+        )}
+      </div>
     </form>
   )
 }

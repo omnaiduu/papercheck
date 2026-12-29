@@ -1,6 +1,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import type { Action, WorkflowDefinition } from "@shared/types"
+import { examples } from "@shared/explain"
+import type { Action, ChatReply, WorkflowDefinition } from "@shared/types"
 import { mergeActions } from "@/components/builder"
 import { open, server } from "./setup"
 
@@ -44,10 +45,28 @@ describe("changing a rule", () => {
     await open("/workflows/wf_expenses/edit")
     expect((await turnOn()).getAttribute("aria-checked")).toBe("true")
   })
+  it("works out the examples of a draft itself", async () => {
+    let draft: WorkflowDefinition | null = null
+    server.events.on("response:mocked", async ({ request, response }) => {
+      if (request.url.endsWith("/api/trpc/chat"))
+        draft = (
+          (await response.clone().json()) as { result: { data: ChatReply } }
+        ).result.data.draft
+    })
+    await open("/workflows/new")
+    say("Your rule", "Everything on the order must be on the delivery note.")
+    await screen.findByText(/One question/)
+    say("Your answer", "Always a problem.")
+    await screen.findByText("How it would answer")
+    const list = examples(draft!)
+    expect(list.length).toBeGreaterThanOrEqual(2)
+    for (const { description } of list)
+      expect(screen.getAllByText(description).length).toBeGreaterThan(0)
+  })
   it("tells the chat what is on the screen, also what was changed by hand", async () => {
     const sent: { draft?: WorkflowDefinition }[] = []
     server.events.on("request:start", async ({ request }) => {
-      if (request.url.endsWith("/api/chat"))
+      if (request.url.endsWith("/api/trpc/chat"))
         sent.push((await request.clone().json()) as (typeof sent)[number])
     })
     await open("/workflows/new")

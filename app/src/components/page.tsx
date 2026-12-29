@@ -191,7 +191,7 @@ export const LoadError = ({
   retry,
   isPage,
 }: {
-  error: Error
+  error: Pick<Error, "message">
   retry: () => void
   isPage?: boolean
 }) => (

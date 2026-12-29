@@ -1,13 +1,10 @@
-import type {
-  Analytics,
-  Counts,
-  RunSource,
-  TestRound,
-  Verdict,
-} from "../shared/types"
+import { and, desc, eq, gte, isNotNull, ne, sql } from "drizzle-orm"
+import type { Analytics, Counts, TestRound } from "../shared/types"
 import type { Viewer } from "./auth"
 import { HAS_ENDED, masked, mayEdit, type StoredWorkflow } from "./db"
-import { runListed, testShown } from "./samples"
+import { orm } from "./orm"
+import { r, runListed, t, testShown } from "./samples"
+import { runs } from "./schema"
 
 const DAY = 86_400_000
 const ROUNDS = 12
@@ -31,52 +28,77 @@ export async function analytics(
   )
   // The owner sees who used a visitor's workflow, but keeps visitors out of the numbers of their own
   const shown = runListed(viewer, guest ? "all" : false)
-  const LIVE = `workflow_id = ?1 AND mode = 'live' AND ${shown}`
-  const [groups, reasons, waiting, tests, rounds] = (await env.DB.batch([
-    env.DB.prepare(
-      `SELECT substr(created_at, 1, 10) AS day, source, CASE status WHEN 'failed' THEN 'failed' ELSE verdict END AS result,
-         count(*) AS n, count(duration_ms) AS timed, total(duration_ms) AS ms
-       FROM runs r WHERE ${LIVE} AND ${HAS_ENDED} AND created_at >= ?2 GROUP BY 1, 2, 3`
-    ).bind(workflowId, names[0]),
-    env.DB.prepare(
-      `SELECT reason AS text, count(*) AS count FROM runs r
-       WHERE ${LIVE} AND status = 'done' AND verdict <> 'pass' AND reason IS NOT NULL AND created_at >= ?2
-       GROUP BY reason ORDER BY count DESC, text LIMIT 5`
-    ).bind(workflowId, names[0]),
-    env.DB.prepare(
-      `SELECT count(*) AS n FROM runs r WHERE ${LIVE} AND needs_review = 1`
-    ).bind(workflowId),
-    env.DB.prepare(
-      `SELECT t.expected, r.status, r.verdict, r.finished_at FROM test_cases t LEFT JOIN runs r ON r.id =
-         (SELECT r.id FROM runs r WHERE r.test_case_id = t.id AND r.${HAS_ENDED} AND ${shown} ORDER BY r.created_at DESC LIMIT 1)
-       WHERE t.workflow_id = ?1 AND ${testShown(viewer)}`
-    ).bind(workflowId),
-    env.DB.prepare(
-      `SELECT test_round AS at, max(version) AS version, total(verdict = expected) AS right,
-         total(verdict <> expected AND verdict <> 'not_sure') AS wrong,
-         total(verdict <> expected AND verdict = 'not_sure') AS unsure, total(status = 'failed') AS failed
-       FROM runs r WHERE workflow_id = ?1 AND test_round IS NOT NULL AND ${shown}
-       GROUP BY test_round HAVING min(${HAS_ENDED}) ORDER BY test_round DESC LIMIT ${ROUNDS}`
-    ).bind(workflowId),
-  ])) as [
-    D1Result<{
-      day: string
-      source: RunSource
-      result: keyof Counts
-      n: number
-      timed: number
-      ms: number
-    }>,
-    D1Result<{ text: string; count: number }>,
-    D1Result<{ n: number }>,
-    D1Result<{
-      expected: Verdict
-      status: string | null
-      verdict: Verdict | null
-      finished_at: string | null
-    }>,
-    D1Result<TestRound>,
-  ]
+  const ofThis = eq(r.workflow_id, workflowId)
+  const inNumbers = and(ofThis, eq(r.mode, "live"), shown)
+  const since = gte(r.created_at, names[0])
+  const db = orm(env)
+  const [groups, reasons, waiting, tests, rounds] = await db.batch([
+    db
+      .select({
+        day: sql<string>`substr(${r.created_at}, 1, 10)`,
+        source: r.source,
+        result: sql<
+          keyof Counts
+        >`CASE ${r.status} WHEN 'failed' THEN 'failed' ELSE ${r.verdict} END`,
+        n: sql<number>`count(*)`,
+        timed: sql<number>`count(${r.duration_ms})`,
+        ms: sql<number>`total(${r.duration_ms})`,
+      })
+      .from(r)
+      .where(and(inNumbers, HAS_ENDED, since))
+      .groupBy(sql`1`, sql`2`, sql`3`),
+    db
+      .select({
+        text: sql<string>`${r.reason}`,
+        count: sql<number>`count(*)`,
+      })
+      .from(r)
+      .where(
+        and(
+          inNumbers,
+          eq(r.status, "done"),
+          ne(r.verdict, "pass"),
+          isNotNull(r.reason),
+          since
+        )
+      )
+      .groupBy(r.reason)
+      .orderBy(sql`2 DESC`, sql`1`)
+      .limit(5),
+    db
+      .select({ n: sql<number>`count(*)` })
+      .from(r)
+      .where(and(inNumbers, sql`${r.needs_review} = 1`)),
+    db
+      .select({
+        expected: t.expected,
+        status: r.status,
+        verdict: r.verdict,
+        finished_at: r.finished_at,
+      })
+      .from(t)
+      .leftJoin(
+        r,
+        sql`${r.id} = (SELECT ${r.id} FROM ${runs} r WHERE ${r.test_case_id} = ${t.id} AND ${HAS_ENDED} AND ${shown}
+          ORDER BY ${r.created_at} DESC LIMIT 1)`
+      )
+      .where(and(eq(t.workflow_id, workflowId), testShown(viewer))),
+    db
+      .select({
+        at: sql<string>`${r.test_round}`,
+        version: sql<number>`max(${r.version})`,
+        right: sql<number>`total(${r.verdict} = ${r.expected})`,
+        wrong: sql<number>`total(${r.verdict} <> ${r.expected} AND ${r.verdict} <> 'not_sure')`,
+        unsure: sql<number>`total(${r.verdict} <> ${r.expected} AND ${r.verdict} = 'not_sure')`,
+        failed: sql<number>`total(${r.status} = 'failed')`,
+      })
+      .from(r)
+      .where(and(ofThis, isNotNull(r.test_round), shown))
+      .groupBy(r.test_round)
+      .having(sql`min(${HAS_ENDED})`)
+      .orderBy(desc(r.test_round))
+      .limit(ROUNDS),
+  ])
 
   const live = noCounts()
   const byDay = new Map(names.map((day) => [day, { day, ...noCounts() }]))
@@ -88,7 +110,7 @@ export async function analytics(
   }
   let ms = 0
   let timed = 0
-  for (const g of groups.results) {
+  for (const g of groups) {
     for (const counts of [live, byDay.get(g.day)]) {
       if (!counts) continue
       counts.total += g.n
@@ -99,7 +121,7 @@ export async function analytics(
     timed += g.timed
   }
 
-  const ran = tests.results.filter((t) => t.status !== null)
+  const ran = tests.filter((t) => t.status !== null)
   const read = ran.filter((t) => t.status === "done")
   const right = read.filter((t) => t.verdict === t.expected).length
   const unsure = read.filter(
@@ -110,14 +132,10 @@ export async function analytics(
     days: [...byDay.values()],
     sources,
     averageMs: timed ? Math.round(ms / timed) : null,
-    waitingForReview: waiting.results[0].n,
-    topReasons: masked(
-      mayEdit(viewer, guest),
-      reasons.results,
-      definition.actions
-    ),
+    waitingForReview: waiting[0].n,
+    topReasons: masked(mayEdit(viewer, guest), reasons, definition.actions),
     tests: {
-      total: tests.results.length,
+      total: tests.length,
       right,
       wrong: read.length - right - unsure,
       unsure,
@@ -128,6 +146,6 @@ export async function analytics(
           .sort()
           .at(-1) || null,
     },
-    testRounds: rounds.results.reverse(),
+    testRounds: (rounds satisfies TestRound[]).reverse(),
   }
 }

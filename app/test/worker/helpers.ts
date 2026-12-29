@@ -11,8 +11,8 @@
  *
  * JSON the model answers with (the schema sent with the request must describe exactly this):
  *   sort     { cues: string[], class: "<document key>" | "not_sure" }          one request per file
- *   read     { fields: { "<field name>": Cell }, tables: { "<field name>": { "<column>": Cell }[] },
- *              page_complete: "yes" | "no" | "not_sure", page_note: string }   one request per page
+ *   read     { fields: { "<field name>": Cell }, tables: { "<field name>": Table } }     one request per page
+ *            Table = { rows: { "<column>": Cell }[], doubt: string, status: "found" | "missing" | "unreadable" }
  *            Cell = { status: "found" | "missing" | "unreadable" | "ambiguous", value: string | null }
  *            Field names are full names ("form.total"). `fields` and `tables` are always there, even when empty.
  *   match    { matches: { from: number, to: number[], sure: boolean }[] }      numbered from 1
@@ -46,6 +46,7 @@
 import { runDurableObjectAlarm } from "cloudflare:test"
 import { env as rawEnv, exports } from "cloudflare:workers"
 import { expect, vi } from "vitest"
+import type { AnyTRPCProcedure } from "@trpc/server"
 import type {
   Action,
   CellStatus,
@@ -59,6 +60,7 @@ import type {
 } from "../../shared/types"
 import { setEmailForTests, setFetchForTests } from "../../worker/actions"
 import { setModelForTests, type Model } from "../../worker/model"
+import type { AppRouter } from "../../worker/trpc/router"
 
 vi.setConfig({ testTimeout: 30_000 })
 
@@ -73,7 +75,7 @@ type Init = Omit<RequestInit, "body"> & {
   cookie?: string
   ip?: string
 }
-export function call(
+export async function call(
   path: string,
   { json, cookie, ip, ...init }: Init = {}
 ): Promise<Response> {
@@ -85,13 +87,47 @@ export function call(
     init.body = JSON.stringify(json)
     init.method ??= "POST"
   }
-  return exports.default.fetch(new Request(ORIGIN + path, { ...init, headers }))
+  const r = await exports.default.fetch(
+    new Request(ORIGIN + path, { ...init, headers })
+  )
+  if (!r.ok || !path.startsWith("/api/trpc/")) return r
+  // Good answers of tRPC come in an envelope with nothing else in it. Refusals stay as they are
+  const { result, ...more } = (await r.json()) as { result: { data: unknown } }
+  expect([Object.keys(more), Object.keys(result ?? {})]).toEqual([
+    [],
+    result.data === undefined ? [] : ["data"],
+  ])
+  const data = result.data === undefined ? null : JSON.stringify(result.data)
+  return new Response(data, r)
 }
+type NamesOf<R> = {
+  [K in keyof R & string]: R[K] extends AnyTRPCProcedure
+    ? K
+    : `${K}.${NamesOf<R[K]>}`
+}[keyof R & string]
+type Name = NamesOf<AppRouter["_def"]["record"]>
+/** The address of something the website reads. The input is not typed: many tests send a wrong one. */
+export const query = (name: Name, input?: unknown) =>
+  `/api/trpc/${name}${input === undefined ? "" : `?input=${encodeURIComponent(JSON.stringify(input))}`}`
+/** The address and the request of something the website changes: `call(...mutate("workflows.delete", { id }))`. */
+export const mutate = (
+  name: Name,
+  input?: unknown,
+  { headers, ...init }: Init = {}
+): [string, Init] => [
+  `/api/trpc/${name}`,
+  {
+    ...init,
+    method: "POST",
+    json: input,
+    headers: { "Content-Type": "application/json", ...headers },
+  },
+]
 let ownerCookie: string | undefined
 /** Logs in once per test file and returns the Cookie header value. */
 export async function login(): Promise<string> {
   if (ownerCookie) return ownerCookie
-  const r = await call("/api/session", { json: { key: "test-owner-key" } })
+  const r = await call(...mutate("session.signIn", { key: "test-owner-key" }))
   expect(r.status, "the owner can log in").toBe(200)
   ownerCookie = r.headers.get("Set-Cookie")!.split(";")[0]
   return ownerCookie
@@ -108,11 +144,13 @@ export async function expectError(
 ): Promise<{ code: string; message: string }> {
   expect(status).toContain(r.status)
   const { error } = (await r.json()) as {
-    error: { code: string; message: string }
+    error: { code: unknown; message: string; data?: { code: string } }
   }
-  expect(error.code).toMatch(/\S/)
+  // tRPC has a number of its own in `code`, and ours in `data`
+  const code = error.data?.code ?? error.code
+  expect(code).toMatch(/\S/)
   expect(error.message).toMatch(/\S/)
-  return error
+  return { code: code as string, message: error.message }
 }
 
 // ---------------------------------------------------------------- files
@@ -333,15 +371,22 @@ const cells = (o: Record<string, Printed>) =>
 export function page(
   fields: Record<string, Printed>,
   tables: Record<string, Record<string, Printed>[]> = {},
-  page_complete: "yes" | "no" | "not_sure" = "yes"
+  /** The status of every table. By itself: found with rows, missing without. */
+  status?: "found" | "missing" | "unreadable",
+  doubt = ""
 ) {
   return {
     fields: cells(fields),
     tables: Object.fromEntries(
-      Object.entries(tables).map(([k, rows]) => [k, rows.map(cells)])
+      Object.entries(tables).map(([k, rows]) => [
+        k,
+        {
+          rows: rows.map(cells),
+          doubt,
+          status: status ?? (rows.length ? "found" : "missing"),
+        },
+      ])
     ),
-    page_complete,
-    page_note: page_complete === "yes" ? "" : "The lower part is covered.",
   }
 }
 export const goodForm = () =>
@@ -431,15 +476,15 @@ export async function newWorkflow(
   status: "draft" | "live" | "paused" = "live",
   shown = false
 ): Promise<Workflow> {
-  const r = await asOwner("/api/workflows", {
-    json: { definition, public: shown },
-  })
-  expect(r.status, await r.clone().text()).toBe(201)
+  const r = await asOwner(
+    ...mutate("workflows.create", { definition, public: shown })
+  )
+  expect(r.status, await r.clone().text()).toBe(200)
   const made = (await r.json()) as Workflow
   if (status === "draft") return made
-  const s = await asOwner(`/api/workflows/${made.id}/status`, {
-    json: { status },
-  })
+  const s = await asOwner(
+    ...mutate("workflows.setStatus", { id: made.id, status })
+  )
   expect(s.status, await s.clone().text()).toBe(200)
   return (await s.json()) as Workflow
 }
@@ -477,7 +522,7 @@ export function upload(
   })
 }
 export async function getRun(id: string): Promise<RunDetail> {
-  const r = await asOwner(`/api/runs/${id}`)
+  const r = await asOwner(query("runs.get", { id }))
   expect(r.status).toBe(200)
   return (await r.json()) as RunDetail
 }
@@ -535,9 +580,7 @@ export async function runToEnd(
   return finished(((await r.json()) as RunSummary).id)
 }
 export async function newKey(workflowId: string): Promise<string> {
-  const r = await asOwner(`/api/workflows/${workflowId}/key`, {
-    method: "POST",
-  })
+  const r = await asOwner(...mutate("workflows.createKey", { id: workflowId }))
   expect([200, 201]).toContain(r.status)
   return ((await r.json()) as { key: string }).key
 }

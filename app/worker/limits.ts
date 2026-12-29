@@ -1,4 +1,8 @@
 /** What may be used in a day. Everything that could cost money or lock the owner out is decided by these numbers. */
+import { and, eq, inArray, sql } from "drizzle-orm"
+import { listed, orm } from "./orm"
+import { day_use, type Counted as CountedShape } from "./schema"
+import type { z } from "zod"
 import { Refusal } from "./errors"
 import {
   ModelError,
@@ -28,10 +32,7 @@ export const GUEST_RULE_CHARS = 32_000
 export const GUEST_HOURS = 24
 
 /** In whose limits something counts. Both are hashes. */
-export interface Counted {
-  guest: string
-  network: string
-}
+export type Counted = z.infer<typeof CountedShape>
 type Kind = keyof typeof GUEST_LIMITS
 
 /** Visitors are not told which limit it was. */
@@ -48,15 +49,15 @@ const utcDay = () => new Date().toISOString().slice(0, 10)
 type Counter = { who: string; most: number }
 /** All counters go up, or none. One statement, so that parallel requests can never share the last place. */
 async function reserve(env: Env, kind: string, n: number, counters: Counter[]) {
-  const { results } = await env.DB.prepare(
-    `INSERT INTO day_use (day, kind, who, used)
-     SELECT ?1, ?2, value ->> 'who', ?3 FROM json_each(?4) WHERE NOT EXISTS (
-       SELECT 1 FROM json_each(?4) l LEFT JOIN day_use u ON u.day = ?1 AND u.kind = ?2 AND u.who = l.value ->> 'who'
-       WHERE coalesce(u.used, 0) + ?3 > l.value ->> 'most')
+  const day = utcDay()
+  const list = JSON.stringify(counters)
+  const results = await orm(env).all(
+    sql`INSERT INTO ${day_use} (day, kind, who, used)
+     SELECT ${day}, ${kind}, value ->> 'who', ${n} FROM json_each(${list}) WHERE NOT EXISTS (
+       SELECT 1 FROM json_each(${list}) l LEFT JOIN ${day_use} u ON u.day = ${day} AND u.kind = ${kind} AND u.who = l.value ->> 'who'
+       WHERE coalesce(u.used, 0) + ${n} > l.value ->> 'most')
      ON CONFLICT (day, kind, who) DO UPDATE SET used = used + excluded.used RETURNING who`
   )
-    .bind(utcDay(), kind, n, JSON.stringify(counters))
-    .all()
   return results.length > 0
 }
 /** Puts right what was reserved. `day` is the day of the reservation, also after midnight. */
@@ -67,11 +68,16 @@ const change = (
   n: number,
   counters: Counter[]
 ) =>
-  env.DB.prepare(
-    `UPDATE day_use SET used = max(0, used + ?3)
-     WHERE day = ?1 AND kind = ?2 AND who IN (SELECT value ->> 'who' FROM json_each(?4))`
-  )
-    .bind(day, kind, n, JSON.stringify(counters))
+  orm(env)
+    .update(day_use)
+    .set({ used: sql`max(0, ${day_use.used} + ${n})` })
+    .where(
+      and(
+        eq(day_use.day, day),
+        eq(day_use.kind, kind),
+        inArray(day_use.who, listed(counters.map((c) => c.who)))
+      )
+    )
     .run()
 
 const countersOf = (kind: Kind, by: Counted): Counter[] => [
