@@ -120,6 +120,8 @@ Visitors are never told numbers. Over any limit they get 429 `daily_limit`, or a
 
 **Deleting.** Every 15 minutes a cron trigger deletes guest workflows, runs, keys, addresses and email notes that are 24 hours old, with their tests, database rows and R2 files. A run also goes when its workflow goes, so it may live shorter. Papers that nothing uses any more are deleted too. The ids of files wait in the table `trash` until R2 has deleted them, so a fault only delays it. D1 keeps backups for up to 30 days (Time Travel), so values that were read can be in a backup that long. Pictures and PDFs cannot.
 
+**Stored rows that do not fit.** Every stored rule, result and list of files is checked when it is read. A list leaves out a workflow, run or test that does not fit, logs where it did not fit (never what was in it), and shows the rest. Opening it alone is a server error. Its maker or the owner can still delete a workflow with such a rule, by its id.
+
 **What visitors see of the owner's things**
 
 - A workflow has `public` (default false). For a visitor anything of an owner's workflow that is not public answers 404, and lists leave it out.
