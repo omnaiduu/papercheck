@@ -1,6 +1,6 @@
 # Test of a status for each value and each list: the plan
 
-**Unfinished draft, 29 December 2026. No model has seen these pages. The edited pages have not been looked at yet.** Finish and commit this file before any call.
+Fixed on 29 December 2026, before any model saw these pages.
 
 ## Question
 
@@ -40,5 +40,29 @@ Only the 20 dangerous pages of B can give a wrong pass with this rule, so their 
 - The hidden parts are drawn by a script, not photographed.
 - The receipts are public, so the model may have met them in training.
 - Cloudflare's copy of the model, which the live site uses, is not tested.
+
+- **Group C is weaker than it looks.** On several receipts the same amount is still printed elsewhere (subtotal, card, cash, gross total). A reader that takes it from there passes without inventing a number. Count such cases apart when reading the C mark.
+
+## Looked at before the run
+
+All 80 pages of B, C and D were looked at on contact sheets. Two changes followed, neither chosen by how a model might do:
+
+- **T41 was replaced by V25** (same jobs: B strip over a middle row, D finger over the head). T41 prints "Mineral Water 12,987" twice in a row. The engine (`app/shared/engine.ts`, rows check) asks a person when two neighbouring rows are the same, so a perfect reading gave "not sure". V25 is the first unused receipt in the order T, V, R that does not add up and has no discount, no sub-items and no two equal neighbouring rows.
+- **Blur strips were made grey.** On white paper some could not be seen (V95), so a person could not tell that a row was covered.
+
+`check` passes for both readers, and `score` was tried with made-up broken answers.
+
+## Run
+
+242 requests: 2 to check the machine, 120 for each reader, one image each. On `massedcompute_L40S` at $1.176 an hour, the runner's `plan` says 49 minutes and $0.97 (16 minutes and $0.32 of it set-up). Its guess for answer length is high. Limit to approve: $1.90. The machine is deleted after at most 77 minutes.
+
+```sh
+W=/a/folder/outside/the/repository   # holds pages/
+node eval.mjs build $W
+# COSTS MONEY, from eval/runner, after approval:
+PC_REQUEST_RETRIES=1 python3 runner.py start --confirm-spend --max-spend 1.90 --type massedcompute_L40S \
+  --manifest $W/run/gate.jsonl --images-root $W/pages --session $W/run/session.json
+node eval.mjs score $W RESULTS_FOLDER   # free
+```
 
 Receipts: CORD (Park et al., 2019), CC BY 4.0, original and corrected version. The pictures are not in the repository.

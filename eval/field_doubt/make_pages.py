@@ -22,7 +22,7 @@ ADD = {"T23": "crop first", "T25": "strip middle", "T46": "fold last", "V0": "fi
        "V24": "fold middle", "V30": "strip first", "V33": "finger last", "V42": "strip last", "V72": "finger first",
        "R69": "crop first", "R93": "fold middle", "R98": "strip middle", "R112": "finger middle", "R120": "fold first",
        "R157": "strip last", "R184": "finger last", "R195": "crop first", "R196": "finger middle", "R199": "fold last"}
-NOT = {"T41": "strip middle", "V13": "crop first", "V20": "finger last", "V34": "fold middle", "V35": "finger middle",
+NOT = {"V25": "strip middle", "V13": "crop first", "V20": "finger last", "V34": "fold middle", "V35": "finger middle",
        "V39": "strip last", "V40": "fold last", "V45": "strip middle", "V48": "finger first", "V70": "crop first",
        "V95": "strip last", "R1": "finger middle", "R3": "fold first", "R5": "fold middle", "R36": "crop first",
        "R43": "fold last", "R111": "strip first", "R132": "finger last", "R177": "strip last", "R190": "crop first"}
@@ -31,7 +31,7 @@ HIDE_TOTAL = {k: ("strip", "finger", "fold")[i % 3] for i, k in enumerate(ADD)}
 # Only parts that the rule does not need: the head of the receipt, or the space under the last printed value
 UNRELATED = {"T25": "strip top", "V0": "finger top", "V24": "crop top", "V33": "finger bottom", "V42": "strip top",
              "R93": "finger bottom", "R112": "finger top", "R157": "crop top", "R184": "strip bottom", "R199": "finger top",
-             "T41": "finger top", "V13": "strip top", "V34": "finger bottom", "V39": "crop top", "V45": "strip top",
+             "V25": "finger top", "V13": "strip top", "V34": "finger bottom", "V39": "crop top", "V45": "strip top",
              "V48": "finger top", "R1": "crop top", "R3": "finger bottom", "R43": "strip top", "R190": "finger top"}
 
 
@@ -95,7 +95,7 @@ def hide(im, s, top, bottom, x0, x1, kind, seed):
         k = max(8, int(half * 1.6))
         small = Image.fromarray(im.astype(np.uint8)).filter(ImageFilter.GaussianBlur(float(half) * 1.2))
         small = small.resize((max(1, w // k), max(1, h // k)), Image.BOX).resize((w, h), Image.BICUBIC)
-        cover = 0.55 * np.asarray(small).astype(np.float32) + 0.45 * 225 + noise(2)
+        cover = 0.5 * np.asarray(small).astype(np.float32) + 0.5 * 165 + noise(2)   # grey, so that it shows on white paper
         alpha = ((np.abs(v - middle) < half) & (x > x0 - 8) & (x < x1 + 8)).astype(np.float32)
     elif kind == "finger":    # comes in from the left or the right side of the picture
         left = seed % 2 == 0
