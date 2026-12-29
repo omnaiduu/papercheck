@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "deploy": "cf deploy",
-    "db:local": "cf d1 migrations apply papercheck --local"
+    "db:local": "cf d1 migrations apply papercheck --local",
+    "seed": "node seed/seed.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^6.0.1",
