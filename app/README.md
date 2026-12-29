@@ -43,7 +43,7 @@ Tried once, on 29 December 2026. Steps 1 to 4 worked; email (step 5) has not bee
 2. Put `OWNER_KEY=...` in a file outside the repository and run `npm run deploy -- --secrets-file <file>`.
 3. Create the tables: `npx cf d1 migrations apply <database id>`.
 4. Load the demo: `npm run seed -- --url <address of the app> --key <OWNER_KEY>`.
-5. For email, set up sending for the domain and route its incoming mail to this Worker. Then add approved senders on the Settings page.
+5. For email, set up sending for the domain, turn on subaddressing, and route `check@<domain>` to this Worker. Workflow addresses look like `check+abc@<domain>`, so one rule serves all. Then add approved senders on the Settings page.
 
 ## Limits
 

@@ -7,23 +7,34 @@ For the next person or agent. Last updated 29 December 2026.
 - **Goal:** an app that checks papers against rules written in plain English. First example: an order, a delivery note and a bill.
 - **Done:** the model test, and version 1 of the app in [`app/`](../app/README.md). It is online at https://papercheck.cloudcreatr2879.workers.dev with four sample workflows and real Qwen on Cloudflare.
 - **Not proven yet:** accuracy on new papers and real photos, and real email.
-- **Next:** set up email, then the final test on new papers. Read the end of the [engineering log](ENGINEERING_LOG.md) for the latest state.
+- **Next:** set up email, run one public test for the blog, then the final test on new papers. Read the end of the [engineering log](ENGINEERING_LOG.md) for the latest state.
 
-## Latest follow-up, 29 December 2026
+## Email plan
+
+- Address: `papers.omnaidu.com`, decided by the owner. Each workflow gets its own, like `check+abc@papers.omnaidu.com`, and one mail rule for `check@` serves them all.
+- Not switched on. It waits for the owner to allow the Cloudflare tool in the session and to say which addresses may send papers.
+- Sending is free only to addresses verified in Cloudflare. Anyone else needs the paid plan, $5 a month.
+
+## Public test plan
+
+- One test on public papers, for the blog. The owner approved up to $2 of Brev credit for it. It is being prepared in `eval/public_app/`; no machine has been rented.
+- After it comes a blog draft for the owner to read. Nothing is published without his yes.
+
+## Hidden-number test, 29 December 2026
 
 The hidden-number test ran. On 20 damaged pages Qwen gave no value for any of the 64 hidden numbers. On 25 rough but readable pages it got 20 fully right, below the goal of 23; two of the misses were only commas in correct numbers. One delivery note with a single row was read as two identical rows, and nothing flagged it. See the [results and limits](../eval/results/visibility/README.md) and the [engineering log](ENGINEERING_LOG.md).
 
-The rented machine is confirmed deleted. Any new paid run needs separate approval.
+The rented machine is confirmed deleted. Any paid run beyond the public test above needs separate approval.
 
 ## Version 1 plan, approved and built on 29 December 2026
 
 - **In:** rule chat, website upload, email in and out, `POST /workflows/{id}/run`, results with the numbers read, fixing a number by hand, history.
-- **Right after:** a chart of passed and failed test papers, an AI summary of failures, then webhooks.
+- **Also built:** a chart of passed and failed test papers, an AI summary of failures, webhooks, and one workflow starting another.
 - **Build order, tests first each time:** decision code, safe number reading, whole-paper checks, replay of saved answers, API, rule chat, website, email, live Qwen, final test on new papers.
-- **Proposed stack:** TypeScript on Cloudflare Workers.
-- **Check early:** Groq's published limit is 8,000 tokens a minute and a typical check with the current prompt used about 8,500. Free Workers allow little processing time, which may be too little to turn PDFs into images. Sending email to unverified addresses needs the paid plan.
+- **Stack:** TypeScript on Cloudflare Workers, with Qwen on Cloudflare too. Groq is not used: its published limit is 8,000 tokens a minute, and a typical check with the test prompt used about 8,500.
+- **Still open:** one PDF worked online, but we do not know which Cloudflare plan the account has, so the free plan's processing limit is not settled.
 
-## How the app will work
+## How the app works
 
 1. A chat agent turns a plain-English rule into a formula (JSON). It asks questions when the rule is vague.
 2. Code works out from the formula which values must be read.
@@ -50,7 +61,7 @@ The mixed-rule score (50%) is not fair: the prompt asked for a total and also sa
 
 ## What the app must do because of this
 
-These are plans. None of them has been tested.
+The app was built around these. Automated tests cover the code with saved answers. How well they work on new papers has not been measured.
 
 - The model reads and code decides. Never use a verdict from the model alone for order sets.
 - The model reads rows; code adds them up. Never ask the model for a total that is not printed.
@@ -63,10 +74,12 @@ These are plans. None of them has been tested.
 
 ## Steps left
 
-1. Build the first version of the app.
-2. Test the whole app on **new** papers. The current test papers have been seen, so they can't prove a fix.
-3. Check about 20 sets on the live host before launch, because its copy of the model may behave differently.
-4. Put the demo online and write the blog post.
+Done: the first version is built, and the demo is online.
+
+1. Switch on real email.
+2. Run the public test, then write the blog draft.
+3. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
+4. Check about 20 sets on the live host, because its copy of the model may behave differently. So far only nine clean pages were checked there.
 
 ## Where things are
 
@@ -80,7 +93,7 @@ These are plans. None of them has been tested.
 
 ## Rules
 
-- Ask the owner before spending money. The approval for the big test covered that one run only.
+- Ask the owner before spending money. Each approval covers one run only.
 - This repository is public: no keys and no private details.
 - Pick prompts on practice papers only. Fix the pass marks before a test runs.
 - Never claim something works before it has been built and tested.

@@ -395,3 +395,11 @@ Also added: a chart of test results by round, the reply text of webhooks, and wo
 ## 29 December 2026 — Preparing real email
 
 Each workflow gets its own address at `papers.omnaidu.com`. Cloudflare's "every address" rule works only on a main domain and not on a subdomain, so the addresses are now `check+<token>@…`. One rule for `check@…` serves all of them. This is tested against simulated email only. Nothing has been changed in the domain's settings yet.
+
+## 29 December 2026 — One public test approved, for the blog
+
+**Decision.** The owner approved up to $2 of Brev credit for one test of the app on public papers. The results are for the blog. The test is being prepared and no machine has been rented.
+
+**After it.** A blog draft for the owner to read. Nothing is published without his yes.
+
+**Email.** The owner chose `papers.omnaidu.com`. It stays off until he allows the Cloudflare tool in the session and says which addresses may send papers.
