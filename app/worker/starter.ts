@@ -1,4 +1,7 @@
 /** Starts runs, also those that were stored when something stopped before the start. Starting twice does nothing. */
+import { and, lt, sql } from "drizzle-orm"
+import { orm } from "./orm"
+import { runs } from "./schema"
 import type { RunSummary } from "../shared/types"
 import { runnerOf } from "./run"
 
@@ -25,10 +28,18 @@ export const isLate = ({
   status === "queued" && Date.now() - Date.parse(createdAt) > LATE_MS
 
 export async function startForgotten(env: Env): Promise<void> {
-  const { results } = await env.DB.prepare(
-    "SELECT id FROM runs WHERE status = 'queued' AND created_at < ? ORDER BY created_at LIMIT ?"
-  )
-    .bind(new Date(Date.now() - LATE_MS).toISOString(), AT_ONCE)
-    .all<{ id: string }>()
+  const results = await orm(env)
+    .select({ id: runs.id })
+    .from(runs)
+    .where(
+      and(
+        // Written out: with a bound value the index of these runs is not used
+        sql`${runs.status} = 'queued'`,
+        lt(runs.created_at, new Date(Date.now() - LATE_MS).toISOString())
+      )
+    )
+    .orderBy(runs.created_at)
+    .limit(AT_ONCE)
+    .all()
   await startRuns(results.map((r) => r.id))
 }

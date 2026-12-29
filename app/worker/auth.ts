@@ -1,4 +1,7 @@
 /** Who is asking: the owner's cookie, the login, and the key of a workflow. */
+import { lt, sql } from "drizzle-orm"
+import { orm } from "./orm"
+import { login_tries } from "./schema"
 import type { Context } from "hono"
 import { getCookie, setCookie } from "hono/cookie"
 import { createMiddleware } from "hono/factory"
@@ -110,16 +113,19 @@ export function networkOf(ip: string): string {
 export async function countTry(c: Context<App>, what: "login" | "run") {
   const address = `${what} ${networkOf(c.req.header("CF-Connecting-IP") ?? "unknown")}`
   const now = Date.now()
-  const [, counted] = await c.env.DB.batch<{ tries: number }>([
-    c.env.DB.prepare("DELETE FROM login_tries WHERE started_at < ?").bind(
-      now - 60_000
-    ),
-    c.env.DB.prepare(
-      `INSERT INTO login_tries (address, started_at, tries) VALUES (?, ?, 1)
-       ON CONFLICT (address) DO UPDATE SET tries = tries + 1 RETURNING tries`
-    ).bind(address, now),
+  const db = orm(c.env)
+  const [, counted] = await db.batch([
+    db.delete(login_tries).where(lt(login_tries.started_at, now - 60_000)),
+    db
+      .insert(login_tries)
+      .values({ address, started_at: now, tries: 1 })
+      .onConflictDoUpdate({
+        target: login_tries.address,
+        set: { tries: sql`${login_tries.tries} + 1` },
+      })
+      .returning({ tries: login_tries.tries }),
   ])
-  if (counted.results[0].tries > TRIES_A_MINUTE)
+  if (counted[0].tries > TRIES_A_MINUTE)
     throw new Refusal(
       429,
       "too_many_tries",

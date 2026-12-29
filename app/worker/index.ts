@@ -49,7 +49,7 @@ import {
   visibleWorkflow,
   workflowFor,
   workflowNames,
-  type DeliveryRow,
+  workflowOwner,
   type StoredWorkflow,
   type RunFilter,
   type TestRow,
@@ -73,7 +73,6 @@ import {
 } from "./external"
 import { failureKind } from "./failure"
 import {
-  emailToken,
   giveAddress,
   guestToken,
   keyHolder,
@@ -92,6 +91,18 @@ import { emailLog } from "./mailbox"
 import { dropPapers, servePage } from "./papers"
 import { runnerOf } from "./run"
 import { isLate, startForgotten, startRuns } from "./starter"
+import {
+  createWorkflow,
+  deleteTest,
+  deleteWorkflow,
+  retryDelivery,
+  runOfDelivery,
+  saveExplanation,
+  saveReview,
+  saveWorkflow,
+  setKey,
+  setStatus,
+} from "./writes"
 import {
   approvedSenders,
   browserZone,
@@ -176,25 +187,7 @@ app.post("/api/workflows", JSON_LIMIT, async (c) => {
   const read = await definitionIn(c, { guest: by?.guest ?? null })
   if (by && read.public) throw notInDemo("Only the owner can do that.")
   if (by) await reserveForGuest(c.env, "saves", 1, by)
-  const definition = JSON.stringify(read.definition)
-  const id = nanoid()
-  const at = now()
-  await c.env.DB.batch([
-    c.env.DB.prepare(
-      "INSERT INTO workflows (id, public, definition, email_token, guest, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)"
-    ).bind(
-      id,
-      Number(read.public),
-      definition,
-      emailToken(),
-      by?.guest ?? null,
-      at,
-      at
-    ),
-    c.env.DB.prepare(
-      "INSERT INTO workflow_versions (workflow_id, version, definition, created_at) VALUES (?, 1, ?, ?)"
-    ).bind(id, definition, at),
-  ])
+  const id = await createWorkflow(c.env, read, by?.guest ?? null)
   return c.json(await workflow(c, id), 201)
 })
 app.get("/api/workflows/:id", async (c) =>
@@ -204,39 +197,17 @@ app.put("/api/workflows/:id", JSON_LIMIT, async (c) => {
   const id = c.req.param("id")
   const found = await editable(c, id)
   const by = await writer(c)
-  const definition = JSON.stringify((await definitionIn(c, found)).definition)
+  const { definition } = await definitionIn(c, found)
   if (by) await reserveForGuest(c.env, "saves", 1, by)
-  const [changed] = await c.env.DB.batch([
-    c.env.DB.prepare(
-      "UPDATE workflows SET version = version + 1, status = 'draft', definition = ?, updated_at = ? WHERE id = ?"
-    ).bind(definition, now(), id),
-    c.env.DB.prepare(
-      `INSERT INTO workflow_versions (workflow_id, version, definition, created_at)
-       SELECT id, version, definition, updated_at FROM workflows WHERE id = ?`
-    ).bind(id),
-  ])
-  if (!changed.meta.changes) throw notFound("workflow")
+  await saveWorkflow(c.env, id, definition)
   return c.json(await workflow(c, id))
 })
 app.delete("/api/workflows/:id", async (c) => {
-  const { id } = await editable(c, c.req.param("id"))
-  // Together, so that no run can come in between and lose track of its papers
-  const [papers, deleted] = await c.env.DB.batch<{ id: string }>([
-    c.env.DB.prepare(
-      `SELECT rf.file_id AS id FROM run_files rf JOIN runs r ON r.id = rf.run_id WHERE r.workflow_id = ?1
-     UNION SELECT f.value ->> 'id' FROM test_cases t, json_each(t.files) f WHERE t.workflow_id = ?1`
-    ).bind(id),
-    c.env.DB.prepare("DELETE FROM workflows WHERE id = ? RETURNING id").bind(
-      id
-    ),
-  ])
-  if (!deleted.results.length) throw notFound("workflow")
-  c.executionCtx.waitUntil(
-    dropPapers(
-      c.env,
-      papers.results.map((f) => f.id)
-    )
-  )
+  const viewer = c.get("viewer")
+  const { id, guest } = await workflowOwner(c.env, viewer, c.req.param("id"))
+  if (!mayEdit(viewer, guest)) throw notYours()
+  const papers = await deleteWorkflow(c.env, id)
+  c.executionCtx.waitUntil(dropPapers(c.env, papers))
   return c.body(null, 204)
 })
 app.post("/api/workflows/:id/status", async (c) => {
@@ -250,16 +221,7 @@ app.post("/api/workflows/:id/status", async (c) => {
   )
   if (guest && read.public)
     throw notInDemo("Everyone can already see this workflow.")
-  await c.env.DB.prepare(
-    "UPDATE workflows SET status = ?, public = coalesce(?, public), updated_at = ? WHERE id = ?"
-  )
-    .bind(
-      read.status,
-      read.public === undefined ? null : Number(read.public),
-      now(),
-      id
-    )
-    .run()
+  await setStatus(c.env, id, read)
   return c.json(await workflow(c, id))
 })
 app.post("/api/workflows/:id/key", async (c) => {
@@ -270,9 +232,7 @@ app.post("/api/workflows/:id/key", async (c) => {
     await saveGuestKey(c.env, id, by, await sha256(key))
     return c.json({ key })
   }
-  await c.env.DB.prepare("UPDATE workflows SET api_key_hash = ? WHERE id = ?")
-    .bind(await sha256(key), id)
-    .run()
+  await setKey(c.env, id, await sha256(key))
   return c.json({ key })
 })
 app.post("/api/workflows/:id/address", async (c) => {
@@ -399,9 +359,7 @@ app.post("/api/runs/:id/explain", async (c) => {
     failureKind(run),
     run
   )
-  await c.env.DB.prepare("UPDATE runs SET explanation = ? WHERE id = ?")
-    .bind(JSON.stringify(explanation), run.id)
-    .run()
+  await saveExplanation(c.env, run.id, explanation)
   return c.json(explanation)
 })
 const ReviewIn = z.object({
@@ -427,15 +385,7 @@ app.post("/api/runs/:id/review", JSON_LIMIT, async (c) => {
       run.definition
     )
   }
-  await c.env.DB.prepare(
-    "UPDATE runs SET review = ?, result = ?, needs_review = 0 WHERE id = ?"
-  )
-    .bind(
-      JSON.stringify({ verdict, note, at: now() }),
-      JSON.stringify(result),
-      run.id
-    )
-    .run()
+  await saveReview(c.env, run.id, { verdict, note, at: now() }, result)
   return c.json(await runDetail(c.env, c.get("viewer"), run.id))
 })
 app.get("/api/files/:id/:page", async (c) => {
@@ -457,9 +407,7 @@ app.post("/api/workflows/:id/tests", async (c) => {
 })
 app.delete("/api/tests/:id", async (c) => {
   const test = await editableTest(c, c.req.param("id"))
-  await c.env.DB.prepare("DELETE FROM test_cases WHERE id = ?")
-    .bind(test.id)
-    .run()
+  await deleteTest(c.env, test.id)
   await dropPapers(
     c.env,
     testFiles(test).map((f) => f.id)
@@ -493,19 +441,10 @@ async function runTests(
 // ---------------------------------------------------------------- deliveries and settings
 app.post("/api/deliveries/:id/retry", async (c) => {
   const id = c.req.param("id")
-  const of = await c.env.DB.prepare(
-    "SELECT run_id FROM deliveries WHERE id = ?"
-  )
-    .bind(id)
-    .first<string>("run_id")
+  const of = await runOfDelivery(c.env, id)
   if (!of) throw notFound("delivery")
   await editableRun(c, of)
-  const delivery = await c.env.DB.prepare(
-    `UPDATE deliveries SET status = 'pending', attempts = 0, updated_at = ?
-     WHERE id = ? AND status = 'failed' RETURNING *`
-  )
-    .bind(now(), id)
-    .first<DeliveryRow>()
+  const delivery = await retryDelivery(c.env, id)
   if (!delivery)
     throw new Refusal(
       409,

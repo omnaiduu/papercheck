@@ -145,11 +145,29 @@ export async function getWorkflow(
 }
 
 /** For a visitor a workflow of the owner that is not public does not exist. */
-export async function visibleWorkflow(env: Env, viewer: Viewer, id: string) {
-  const workflow = await getWorkflow(env, id)
+function shownTo<T extends Pick<StoredWorkflow, "guest" | "public">>(
+  viewer: Viewer,
+  workflow: T
+): T {
   if (!viewer.owner && !workflow.guest && !workflow.public)
     throw notFound("workflow")
   return workflow
+}
+export const visibleWorkflow = async (env: Env, viewer: Viewer, id: string) =>
+  shownTo(viewer, await getWorkflow(env, id))
+/** Who it belongs to, without reading its rule: a workflow whose rule is broken can still be deleted. */
+export async function workflowOwner(env: Env, viewer: Viewer, id: string) {
+  const found = await orm(env)
+    .select({
+      id: workflows.id,
+      guest: workflows.guest,
+      public: workflows.public,
+    })
+    .from(workflows)
+    .where(eq(workflows.id, id))
+    .get()
+  if (!found) throw notFound("workflow")
+  return shownTo(viewer, found)
 }
 
 export function workflowFor(

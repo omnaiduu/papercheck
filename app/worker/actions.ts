@@ -1,4 +1,7 @@
 /** Sends results out: signed webhooks, emails, and the papers to the next workflow. Used only inside the Durable Object. */
+import { eq } from "drizzle-orm"
+import { orm } from "./orm"
+import { deliveries } from "./schema"
 import type {
   Action,
   ActionType,
@@ -85,10 +88,10 @@ export async function deliver(
     await save(env, d.id, "failed", { response: "Stopped while sending." })
     return { again: false, tries }
   }
-  await env.DB.prepare(
-    "UPDATE deliveries SET attempts = ?, updated_at = ? WHERE id = ?"
-  )
-    .bind(tries, now(), d.id)
+  await orm(env)
+    .update(deliveries)
+    .set({ attempts: tries, updated_at: now() })
+    .where(eq(deliveries.id, d.id))
     .run()
   const outcome = await send(env, run, d).catch((error: unknown): Outcome => {
     console.error("delivery failed", d.id, error)
@@ -110,10 +113,10 @@ const save = (
   status: DeliveryRow["status"],
   { response, reply = null }: Pick<Outcome, "response" | "reply">
 ) =>
-  env.DB.prepare(
-    "UPDATE deliveries SET status = ?, response = ?, reply = ?, updated_at = ? WHERE id = ?"
-  )
-    .bind(status, response, reply, now(), id)
+  orm(env)
+    .update(deliveries)
+    .set({ status, response, reply, updated_at: now() })
+    .where(eq(deliveries.id, id))
     .run()
 
 async function send(env: Env, run: RunRow, d: DeliveryRow): Promise<Outcome> {

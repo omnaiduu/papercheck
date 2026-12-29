@@ -1,4 +1,13 @@
 /** Makes runs from papers. Starting the work is up to the caller: `RunRunner.start`. */
+import { and, eq, inArray, sql } from "drizzle-orm"
+import { insertRows, listed, orm } from "./orm"
+import {
+  deliveries,
+  files as uploaded,
+  run_files,
+  runs,
+  test_cases,
+} from "./schema"
 import { nanoid } from "nanoid"
 import { z } from "zod"
 import { dayIn } from "../shared/day"
@@ -67,10 +76,14 @@ const dedupeHash = (
   const who = samples ? "visitor" : by ? `${by.guest}:${source}` : source
   return dedupeKey ? sha256(`${who}:${dedupeKey}`) : null
 }
-const firstRun = (env: Env, workflowId: string, key: string) =>
-  env.DB.prepare("SELECT id FROM runs WHERE workflow_id = ? AND dedupe_key = ?")
-    .bind(workflowId, key)
-    .first<string>("id")
+const firstRun = async (env: Env, workflowId: string, key: string) =>
+  (
+    await orm(env)
+      .select({ id: runs.id })
+      .from(runs)
+      .where(and(eq(runs.workflow_id, workflowId), eq(runs.dedupe_key, key)))
+      .get()
+  )?.id ?? null
 
 /** Checks everything before anything is counted or stored. Gives the id of the run. */
 export async function createRun(
@@ -134,28 +147,24 @@ export async function createRun(
 }
 
 /** A finished test of today with the same papers and rule. Not from another day: a rule may use the date. */
-const sameReading = (
+const sameReading = async (
   env: Env,
   { workflow, expected }: Omit<NewRun, "mode">,
   papers: Paper[],
   hashes: string[],
   today: string
-) =>
-  env.DB.prepare(
-    `SELECT id FROM runs r WHERE workflow_id = ?1 AND version = ?2 AND mode = 'test' AND status = 'done' AND review IS NULL AND guest IS NULL
-       AND expected IS ?3 AND created_at >= ?4 AND today = ?6 AND ?5 = (SELECT json_group_array(json_array(sha256, document)) FROM
-         (SELECT f.sha256, rf.document FROM run_files rf JOIN files f ON f.id = rf.file_id WHERE rf.run_id = r.id ORDER BY rf.position))
-     ORDER BY created_at DESC LIMIT 1`
+) => {
+  const read = JSON.stringify(papers.map((p, i) => [hashes[i], p.document]))
+  const row = await orm(env).get<{ id: string } | undefined>(
+    sql`SELECT r.id FROM ${runs} r WHERE workflow_id = ${workflow.id} AND version = ${workflow.version} AND mode = 'test'
+        AND status = 'done' AND review IS NULL AND guest IS NULL AND expected IS ${expected ?? null}
+        AND created_at >= ${now().slice(0, 10)} AND today = ${today}
+        AND ${read} = (SELECT json_group_array(json_array(sha256, document)) FROM
+          (SELECT f.sha256, rf.document FROM ${run_files} rf JOIN ${uploaded} f ON f.id = rf.file_id WHERE rf.run_id = r.id ORDER BY rf.position))
+      ORDER BY created_at DESC LIMIT 1`
   )
-    .bind(
-      workflow.id,
-      workflow.version,
-      expected ?? null,
-      now().slice(0, 10),
-      JSON.stringify(papers.map((p, i) => [hashes[i], p.document])),
-      today
-    )
-    .first<string>("id")
+  return row?.id ?? null
+}
 
 /** With loops ruled out as well, one paper can never lead to more than a few runs. */
 const MAX_CHAIN = 3
@@ -256,17 +265,16 @@ export async function createTest(
     files,
     lastRun: null,
   }
-  await env.DB.prepare(
-    "INSERT INTO test_cases (id, workflow_id, name, expected, files, created_at) VALUES (?, ?, ?, ?, ?, ?)"
-  )
-    .bind(
-      test.id,
-      workflowId,
-      test.name,
+  await orm(env)
+    .insert(test_cases)
+    .values({
+      id: test.id,
+      workflow_id: workflowId,
+      name: test.name,
       expected,
-      JSON.stringify(files),
-      now()
-    )
+      files,
+      created_at: now(),
+    })
     .run()
   return test
 }
@@ -281,12 +289,11 @@ export async function createTestRuns(
   zone: string | null
 ): Promise<string[]> {
   const files = tests.map(testFiles)
-  const ids = JSON.stringify(files.flat().map((f) => f.id))
-  const { results } = await env.DB.prepare(
-    "SELECT id, pages FROM files WHERE id IN (SELECT value FROM json_each(?))"
-  )
-    .bind(ids)
-    .all<{ id: string; pages: number | null }>()
+  const results = await orm(env)
+    .select({ id: uploaded.id, pages: uploaded.pages })
+    .from(uploaded)
+    .where(inArray(uploaded.id, listed(files.flat().map((f) => f.id))))
+    .all()
   const pagesOf = new Map(results.map((f) => [f.id, f.pages ?? 1]))
   const pages = files.map((list) =>
     list.reduce((n, f) => n + (pagesOf.get(f.id) ?? 1), 0)
@@ -339,44 +346,74 @@ type ReadyRun = NewRun & {
   timeZone: string
 }
 /** When the answer of the database is lost on the way back, the runs may be there all the same. Then they count as stored. */
-async function store(env: Env, runs: ReadyRun[]): Promise<void> {
+async function store(env: Env, ready: ReadyRun[]): Promise<void> {
   try {
-    await env.DB.batch(insertRuns(env, runs))
+    await insertRuns(env, ready)
   } catch (error) {
-    const there = await env.DB.prepare("SELECT 1 FROM runs WHERE id = ?")
-      .bind(runs[0].id)
-      .first()
+    const there = await orm(env)
+      .select({ id: runs.id })
+      .from(runs)
+      .where(eq(runs.id, ready[0].id))
+      .get()
     if (!there) throw error
   }
 }
 /** The same few statements for one run and for many: the free plan allows 50 queries in one request. */
-function insertRuns(env: Env, runs: ReadyRun[]): D1PreparedStatement[] {
-  const rows = runs.map(({ workflow, chain = [], by, ...run }) => ({
-    ...run,
-    chain: JSON.stringify(chain),
-    counted: by ? JSON.stringify(by) : null,
-    // The day is fixed here, so a run that goes on after midnight or is tried again keeps it
-    today: dayIn(run.timeZone, run.at),
-    // A public run of sample papers stays, so it does not keep where the visitor was
-    timeZone: by && !run.guest ? null : run.timeZone,
-    workflowId: workflow.id,
-    version: workflow.version,
-    reply: nanoid(),
-  }))
-  return [
-    `INSERT INTO runs (id, workflow_id, version, mode, source, expected, test_case_id, test_round, dedupe_key, pages, started_by, chain,
-       guest, counted, created_at, today, time_zone)
-     SELECT value ->> 'id', value ->> 'workflowId', value ->> 'version', value ->> 'mode', value ->> 'source',
-       value ->> 'expected', value ->> 'testCaseId', value ->> 'testRound', value ->> 'key', value ->> 'pages', value ->> 'startedBy',
-       value ->> 'chain', value ->> 'guest', value ->> 'counted', value ->> 'at',
-       value ->> 'today', value ->> 'timeZone' FROM json_each(?)`,
-    `INSERT INTO run_files (run_id, file_id, position, document)
-     SELECT r.value ->> 'id', p.value ->> 'id', p.key, p.value ->> 'document'
-     FROM json_each(?) r, json_each(r.value, '$.papers') p`,
-    `INSERT INTO deliveries (id, run_id, action_id, type, target, status, updated_at)
-     SELECT value ->> 'reply', value ->> 'id', '${REPLY}', 'email', value ->> 'replyTo', 'pending', value ->> 'at'
-     FROM json_each(?) WHERE value ->> 'replyTo' IS NOT NULL`,
-  ].map((sql) => env.DB.prepare(sql).bind(JSON.stringify(rows)))
+function insertRuns(env: Env, ready: ReadyRun[]) {
+  const runRows = insertRows(
+    env,
+    runs,
+    ready.map(({ workflow, chain = [], by = null, ...run }) => ({
+      id: run.id,
+      workflow_id: workflow.id,
+      version: workflow.version,
+      mode: run.mode,
+      source: run.source,
+      expected: run.expected ?? null,
+      test_case_id: run.testCaseId ?? null,
+      test_round: run.testRound ?? null,
+      dedupe_key: run.key ?? null,
+      pages: run.pages,
+      started_by: run.startedBy ?? null,
+      chain,
+      guest: run.guest,
+      counted: by,
+      created_at: run.at,
+      // The day is fixed here, so a run that goes on after midnight or is tried again keeps it
+      today: dayIn(run.timeZone, run.at),
+      // A public run of sample papers stays, so it does not keep where the visitor was
+      time_zone: by && !run.guest ? null : run.timeZone,
+    }))
+  )
+  const fileRows = insertRows(
+    env,
+    run_files,
+    ready.flatMap((run) =>
+      run.papers.map((p, position) => ({
+        run_id: run.id,
+        file_id: p.id,
+        position,
+        document: p.document,
+      }))
+    )
+  )
+  const replies = ready.flatMap(({ id, replyTo, at }) =>
+    replyTo
+      ? {
+          id: nanoid(),
+          run_id: id,
+          action_id: REPLY,
+          type: "email" as const,
+          target: replyTo,
+          status: "pending" as const,
+          updated_at: at,
+        }
+      : []
+  )
+  const db = orm(env)
+  return replies.length
+    ? db.batch([runRows, fileRows, insertRows(env, deliveries, replies)])
+    : db.batch([runRows, fileRows])
 }
 
 /** What the person at the website chose. On a workflow of the owner a guest can only test. */

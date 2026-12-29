@@ -19,6 +19,15 @@ Object.assign(SQLitePreparedQuery.prototype, {
 
 export const orm = (env: Pick<Env, "DB">) => drizzle(env.DB)
 
+/**
+ * A statement in words, for .run() or batch(). Drizzle cannot put one that has values into a batch by itself: it looks
+ * for a prepared statement and finds none.
+ */
+export function statement(env: Pick<Env, "DB">, query: SQL) {
+  const raw = orm(env).run(query)
+  return Object.assign(raw, { stmt: env.DB.prepare(raw.getQuery().sql) })
+}
+
 /** `column = NULL` is never true. */
 export const isValue = (column: SQLiteColumn, value: string | null) =>
   value === null ? isNull(column) : eq(column, value)
@@ -52,7 +61,8 @@ export function insertRows<T extends SQLiteTable>(
     sql`, `
   )
   const values = used.map((_, i): SQL => sql.raw(`value ->> ${i}`))
-  return orm(env).run(
+  return statement(
+    env,
     sql`INSERT INTO ${table} (${names}) SELECT ${sql.join(values, sql`, `)} FROM json_each(${JSON.stringify(stored)}) WHERE true${
       existing === "skip" ? sql` ON CONFLICT DO NOTHING` : undefined
     }`

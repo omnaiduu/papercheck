@@ -1,4 +1,7 @@
 /** One Durable Object for each run. It works through the steps, and everything it finished survives a restart. */
+import { and, eq, notInArray, sql } from "drizzle-orm"
+import { insertRows, orm } from "./orm"
+import { deliveries, run_files, run_steps, runs } from "./schema"
 import { DurableObject, exports } from "cloudflare:workers"
 import { nanoid } from "nanoid"
 import { asksNeeded, matchesNeeded } from "../shared/derive"
@@ -22,7 +25,6 @@ import {
   hasEnded,
   now,
   todayOf,
-  type DeliveryRow,
   type RunFileRow,
   type RunResult,
   type RunRow,
@@ -333,10 +335,10 @@ export class RunRunner extends DurableObject<Env> {
     const { env } = this
     const def = run.definition
     const model = modelOf(env, run.counted)
-    await env.DB.prepare(
-      "UPDATE runs SET status = 'running' WHERE id = ? AND status = 'queued'"
-    )
-      .bind(run.id)
+    await orm(env)
+      .update(runs)
+      .set({ status: "running" })
+      .where(and(eq(runs.id, run.id), eq(runs.status, "queued")))
       .run()
 
     let files = await this.#step(run, "prepare", () => this.#prepare(run))
@@ -409,17 +411,21 @@ export class RunRunner extends DurableObject<Env> {
     if (actions.length)
       await this.#step(run, "act", async () => {
         const status = run.mode === "test" ? "skipped_test" : "pending"
-        await env.DB.prepare(
-          `INSERT OR IGNORE INTO deliveries (id, run_id, action_id, type, target, status, updated_at)
-           SELECT value ->> 'key', ?1, value ->> 'id', value ->> 'type', value ->> 'target', ?2, ?3 FROM json_each(?4)`
-        )
-          .bind(
-            run.id,
+        const at = now()
+        await insertRows(
+          env,
+          deliveries,
+          actions.map((a) => ({
+            id: nanoid(),
+            run_id: run.id,
+            action_id: a.id,
+            type: a.type,
+            target: a.target,
             status,
-            now(),
-            JSON.stringify(actions.map((a) => ({ ...a, key: nanoid() })))
-          )
-          .run()
+            updated_at: at,
+          })),
+          "skip"
+        )
         return [
           null,
           run.mode === "test"
@@ -464,15 +470,13 @@ export class RunRunner extends DurableObject<Env> {
       open.map(async (f) => [await readPageImage(this.env, f.id, 1)])
     )
     const found = await sortDocuments(model, def.documents, first)
-    await this.env.DB.prepare(
-      `UPDATE run_files SET document = s.value ->> 'document' FROM json_each(?2) s
-       WHERE run_id = ?1 AND file_id = s.value ->> 'id'`
+    const sorted = JSON.stringify(
+      open.map((f, i) => ({ id: f.id, document: found[i] }))
     )
-      .bind(
-        run.id,
-        JSON.stringify(open.map((f, i) => ({ id: f.id, document: found[i] })))
-      )
-      .run()
+    await orm(this.env).run(
+      sql`UPDATE ${run_files} SET document = s.value ->> 'document' FROM json_each(${sorted}) s
+        WHERE run_id = ${run.id} AND file_id = s.value ->> 'id'`
+    )
     return [
       files.map((f) =>
         f.document === null ? { ...f, document: found[open.indexOf(f)] } : f
@@ -492,15 +496,17 @@ export class RunRunner extends DurableObject<Env> {
     const saved = kv.get<Saved<T>>(key) ?? { tries: 0 }
     const { seq, title, failed } = STEPS[kind]
     const show = (
-      status: string,
+      status: (typeof run_steps.$inferInsert)["status"],
       ms: number | null = null,
       detail: string | null = null
     ) =>
-      this.env.DB.prepare(
-        `INSERT INTO run_steps (run_id, seq, kind, title, status, ms, detail) VALUES (?, ?, ?, ?, ?, ?, ?)
-         ON CONFLICT (run_id, seq) DO UPDATE SET status = excluded.status, ms = excluded.ms, detail = excluded.detail`
-      )
-        .bind(run.id, seq, kind, title, status, ms, detail)
+      orm(this.env)
+        .insert(run_steps)
+        .values({ run_id: run.id, seq, kind, title, status, ms, detail })
+        .onConflictDoUpdate({
+          target: [run_steps.run_id, run_steps.seq],
+          set: { status, ms, detail },
+        })
         .run()
     if (saved.done) {
       await show("done", saved.done.ms, saved.done.detail)
@@ -560,21 +566,22 @@ export class RunRunner extends DurableObject<Env> {
   ) {
     const done = end.status === "done" ? end : null
     const at = Date.now()
-    await this.env.DB.prepare(
-      `UPDATE runs SET status = ?2, verdict = ?3, reason = ?4, error = ?5, result = ?6, needs_review = (mode = 'live' AND ?7),
-         finished_at = ?8, duration_ms = max(0, ?9 - CAST(round((julianday(created_at) - 2440587.5) * 86400000) AS INTEGER))
-       WHERE id = ?1 AND status NOT IN ('done', 'failed')`
-    )
-      .bind(
-        runId,
-        end.status,
-        done?.verdict ?? null,
-        done?.reason ?? null,
-        end.status === "failed" ? end.error : null,
-        JSON.stringify(this.#result()),
-        !done || done.needsReview ? 1 : 0,
-        new Date(at).toISOString(),
-        at
+    const late = !done || done.needsReview ? 1 : 0
+    // One statement: a run that has ended already is left as it is
+    await orm(this.env)
+      .update(runs)
+      .set({
+        status: end.status,
+        verdict: done?.verdict ?? null,
+        reason: done?.reason ?? null,
+        error: end.status === "failed" ? end.error : null,
+        result: this.#result(),
+        needs_review: sql`(${runs.mode} = 'live' AND ${late})`,
+        finished_at: new Date(at).toISOString(),
+        duration_ms: sql`max(0, ${at} - CAST(round((julianday(${runs.created_at}) - 2440587.5) * 86400000) AS INTEGER))`,
+      })
+      .where(
+        and(eq(runs.id, runId), notInArray(runs.status, ["done", "failed"]))
       )
       .run()
   }
@@ -596,11 +603,13 @@ export class RunRunner extends DurableObject<Env> {
       has: (id: string) => kv.get(`sent:${id}`) === true,
       add: (id: string) => kv.put(`sent:${id}`, true),
     }
-    const { results } = await this.env.DB.prepare(
-      "SELECT * FROM deliveries WHERE run_id = ? AND status = 'pending'"
-    )
-      .bind(run.id)
-      .all<DeliveryRow>()
+    const results = await orm(this.env)
+      .select()
+      .from(deliveries)
+      .where(
+        and(eq(deliveries.run_id, run.id), eq(deliveries.status, "pending"))
+      )
+      .all()
     const sent = await inParallel(results, (d) =>
       deliver(this.env, run, d, sentBefore)
     )
