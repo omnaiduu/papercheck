@@ -147,6 +147,33 @@ describe("a run", () => {
       readings: { missingDocuments: ["note"] },
     })
   })
+  it("is not sure when two photos of one delivery note overlap", async () => {
+    const rows = (...items: [string, string][]) =>
+      page({}, { "note.items": items.map(([item, qty]) => ({ item, qty })) })
+    const w = await newWorkflow(
+      billDef({
+        fields: billDef().fields.filter((f) => f.name === "note.items"),
+        formula: {
+          ge: [{ sum: { table: "note.items", col: "qty" } }, { const: 130 }],
+        },
+      })
+    )
+    setModelForTests(
+      scripted({
+        // Together 100 pieces, but 150 when the shared rows are added twice
+        read: (_, n) =>
+          n === 0
+            ? rows(["A", "10"], ["B", "20"], ["C", "30"])
+            : rows(["B", "20"], ["C", "30"], ["D", "40"]),
+      })
+    )
+    const run = await runToEnd(w.id, [
+      { document: "note" },
+      { document: "note" },
+    ])
+    expect(run.verdict).toBe("not_sure")
+    expect(run.readings!.tables["note.items"].rows).toHaveLength(6)
+  })
   it("marks the model's answer to a question as an opinion", async () => {
     setModelForTests(
       scripted({

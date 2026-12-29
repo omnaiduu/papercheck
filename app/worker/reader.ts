@@ -1,5 +1,6 @@
 /** Everything the model does with papers: tell them apart, read values, match names and answer narrow questions. */
 import { documentOf, fieldsUsed } from "../shared/derive"
+import { sameRow } from "../shared/engine"
 import type {
   AskAnswer,
   Cell,
@@ -244,25 +245,42 @@ function mergeCells(type: FieldType, cells: Cell[]): Cell {
   )
 }
 
+type Rows = TableReading["rows"]
+const sameRows = (a: Rows, b: Rows) =>
+  a.length === b.length && a.every((row, i) => sameRow(row, b[i]))
+/** `a` ends with the rows that `b` begins with: at least `min` of them. */
+const runsInto = (a: Rows, b: Rows, min: number) =>
+  a.some(
+    (_, i) =>
+      a.length - i >= min && sameRows(a.slice(i), b.slice(0, a.length - i))
+  )
+const isPartOf = (a: Rows, b: Rows) =>
+  a.length > 1 && b.some((_, i) => sameRows(a, b.slice(i, i + a.length)))
+/**
+ * Two photos of one long table often show some rows both times. A paper may also repeat rows for good reasons,
+ * so this only raises a doubt. One equal row counts only where the pages meet: further away it is an ordinary repeat.
+ */
+const mayOverlap = (before: Rows, rows: Rows, adjacent: boolean) =>
+  runsInto(before, rows, adjacent ? 1 : 2) ||
+  runsInto(rows, before, 2) ||
+  isPartOf(rows, before) ||
+  isPartOf(before, rows) ||
+  (before.length > 0 && sameRows(before, rows))
+
 function mergeTable(
   table: TableField,
   pages: PageReading[],
   parse: (type: FieldType, raw: RawCell, page: number) => Cell
 ): TableReading {
   const notes: string[] = []
-  const seen = new Set<string>()
-  const rows = pages.flatMap(({ page, answer }) => {
+  const seen: { page: number; rows: Rows }[] = []
+  for (const { page, answer } of pages) {
     if (!answer) notes.push(`Page ${page} could not be read.`)
     else if (answer.page_complete !== "yes")
       notes.push(
         answer.page_note.trim() || `Page ${page} may not be fully visible.`
       )
-    const own = answer?.tables[table.name] ?? []
-    const text = JSON.stringify(own)
-    if (own.length && seen.has(text))
-      notes.push(`Page ${page} repeats an earlier page.`)
-    seen.add(text)
-    return own.map((row) =>
+    const rows = (answer?.tables[table.name] ?? []).map((row) =>
       Object.fromEntries(
         table.columns.map((c) => [
           c.name,
@@ -270,7 +288,15 @@ function mergeTable(
         ])
       )
     )
-  })
+    if (!rows.length) continue
+    const twin = seen.find((s) => mayOverlap(s.rows, rows, s === seen.at(-1)))
+    if (twin)
+      notes.push(
+        `Pages ${twin.page} and ${page} show the same rows, so some may have been read twice.`
+      )
+    seen.push({ page, rows })
+  }
+  const rows = seen.flatMap((s) => s.rows)
   const complete = pages.length > 0 && notes.length === 0
   return notes.length
     ? { rows, complete, note: notes.join(" ") }

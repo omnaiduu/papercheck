@@ -36,7 +36,8 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 - A document that was not sent: `present` on its fields is false and `missing` is true; every other use of its fields or tables is unknown. Findings name the paper. A part of the rule that does not depend on it still decides: "over 3 days needs a certificate" passes for 2 days without one.
 - `days`: whole days. Division by zero is unknown.
 - Tables: with no rows, or `complete: false`, `sum`, `count` and an `every` with no false row are unknown. `every` is false as soon as one row is false. `some` is true as soon as one row is true.
-- A row that may be a repeat of the one before it (no readable column differs) makes the table incomplete.
+- A row that may be a repeat of the one before it (no readable column differs) makes the table incomplete. Capitals, full stops and commas at the end of a word are no difference.
+- Pages that may show the same rows make the table incomplete too: one ends with the row or rows the next begins with, one repeats another, or one is a close-up of part of another (away from the seam only from two rows on). No row is ever dropped: a paper may repeat rows for good reasons.
 - `has_match`: true with a sure match. No match is false only when the other table is complete and has rows, else unknown. An unsure match is unknown.
 - `matched`: the value from the matched row. Several rows are added when numeric. A row of the other table used by two rows of this table makes both unknown, for `has_match` too. An incomplete other table makes the value unknown, because rows may be hidden. Repeated neighbouring rows are not added up. A row with no entry in the matching is unknown.
 - A row that has columns typed as quantity, unit price and amount is NOT checked automatically: only the formula decides.

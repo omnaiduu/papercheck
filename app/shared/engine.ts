@@ -122,14 +122,22 @@ function itemName(ctx: Context, table: string, index: number): string {
 }
 
 const isClear = (c?: Cell) => c?.status === "found" || c?.status === "missing"
+/** The same words are often read with another full stop, comma or capital on a second photo. */
+const wording = (value: Cell["value"]) =>
+  typeof value === "string"
+    ? sameText(value.replace(/[.,]+(?=\s|$)/g, " "))
+    : value
 /** True unless some column surely differs: a hidden value may well be the same one. */
-function sameRow(a: Record<string, Cell>, b: Record<string, Cell>): boolean {
+export function sameRow(
+  a: Record<string, Cell>,
+  b: Record<string, Cell>
+): boolean {
   const names = new Set([...Object.keys(a), ...Object.keys(b)])
   return [...names].every((n) => {
     const x = a[n]
     const y = b[n]
     if (isClear(x) && isClear(y))
-      return x!.status === y!.status && x!.value === y!.value
+      return x!.status === y!.status && wording(x!.value) === wording(y!.value)
     return !x?.source || !y?.source || x.source === y.source
   })
 }
@@ -147,7 +155,7 @@ function tableDoubt(ctx: Context, table: string): Fact | null {
   const { rows, complete } = reading
   if (rows.length === 0)
     return doubt(`could not read any row in ${name}`, [table])
-  if (!complete) return doubt(`some rows in ${name} may be missing`, [table])
+  if (!complete) return doubt(`some rows in ${name} may be missing or read twice`, [table])
   if (rows.some((r, i) => i > 0 && sameRow(rows[i - 1]!, r)))
     return doubt(
       `the same row appears twice in a row in ${name}, so it may have been read twice`,

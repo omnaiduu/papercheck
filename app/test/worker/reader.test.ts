@@ -256,6 +256,109 @@ describe("merging pages", () => {
       expect(r.tables["note.items"].complete).toBe(true)
     }
   )
+  describe("rows that may have been read twice", () => {
+    const [a, b, c, d] = [
+      row("Cement", "10"),
+      row("Sand", "20"),
+      row("Gravel", "30"),
+      row("Lime", "40"),
+    ]
+    type Row = ReturnType<typeof row>
+    const joined = async (...pages: Row[][]) =>
+      (
+        await merged(
+          billDef(),
+          pages.map((rows) => page({}, { "bill.items": rows })),
+          "bill"
+        )
+      ).tables["bill.items"]
+    it.each<[string, Row[][]]>([
+      [
+        "the second photo starts inside the first",
+        [
+          [a, b, c],
+          [b, c, d],
+        ],
+      ],
+      [
+        "the photos came in the other order",
+        [
+          [b, c, d],
+          [a, b, c],
+        ],
+      ],
+      [
+        "one row overlaps",
+        [
+          [a, b],
+          [b, c],
+        ],
+      ],
+      [
+        "a page twice, printed a little differently",
+        [
+          [a, b, c],
+          [row("CEMENT", "10"), row("Sand.", "20.0"), c],
+        ],
+      ],
+      [
+        "a close-up of the middle",
+        [
+          [a, b, c, d],
+          [b, c],
+        ],
+      ],
+      [
+        "the whole table after a close-up",
+        [
+          [b, c],
+          [a, b, c, d],
+        ],
+      ],
+      [
+        "a page between them",
+        [
+          [a, b],
+          [c, d],
+          [a, b],
+        ],
+      ],
+    ])(
+      "makes the table incomplete and keeps every row: %s",
+      async (_, pages) => {
+        const table = await joined(...pages)
+        expect(table.complete).toBe(false)
+        expect(table.note).toMatch(/twice/)
+        expect(table.rows).toHaveLength(pages.flat().length)
+      }
+    )
+    it.each<[string, Row[][]]>([
+      [
+        "the table goes on",
+        [
+          [a, b],
+          [c, d],
+        ],
+      ],
+      [
+        "an item comes back with another quantity",
+        [
+          [a, b],
+          [row("Cement", "11"), d],
+        ],
+      ],
+      [
+        "one row comes back further on",
+        [
+          [a, b, c],
+          [d, a],
+        ],
+      ],
+      ["a page without rows between", [[a, b], [], [c, d]]],
+    ])("leaves an ordinary table complete: %s", async (_, pages) => {
+      expect((await joined(...pages)).complete).toBe(true)
+    })
+  })
   it("lists a paper that was not sent", async () => {
     const r = await merged(
       billDef(),
