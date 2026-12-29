@@ -484,6 +484,16 @@ describe("explain", () => {
     expect(own.summary).toContain(run.reason)
     expect(own.suggestion).toMatch(/\S/)
   })
+  it("tells the model about the problem and not about what passed", async () => {
+    const model = scripted({ read: badForm, explain: () => words })
+    setModelForTests(model)
+    const run = await runToEnd((await newWorkflow()).id, [{ document: "form" }])
+    const passed = run.evaluation!.findings.filter((f) => f.verdict === "pass")
+    expect(passed).toHaveLength(1)
+    await ask(run.id)
+    const { prompt } = model.of("explain")[0]!
+    expect(prompt).toContain(`"findings":[${JSON.stringify(run.reason)}]`)
+  })
   it("still answers when the model does not", async () => {
     setModelForTests(
       scripted({

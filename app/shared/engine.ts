@@ -691,12 +691,12 @@ const decided = (parts: Result[], truth: Truth) =>
 
 function both(parts: Result[]): Result {
   if (parts.some((p) => p.truth === false))
-    // The doubts are kept: a person may want to look at them too
+    // The doubts and what passed are kept: a person wants to see how the rest came out. Not each row that passed.
     return {
       truth: false,
       facts: parts
-        .filter((p) => p.truth !== true)
-        .flatMap((p) => p.facts.filter((f) => f.truth !== true)),
+        .flatMap((p) => p.facts)
+        .filter((f) => f.truth !== true || f.item === undefined),
     }
   const truth = parts.some((p) => p.truth === null) ? null : true
   return { truth, facts: [...decided(parts, null), ...decided(parts, true)] }

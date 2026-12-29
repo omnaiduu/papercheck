@@ -88,7 +88,7 @@ function read({ schema }: ModelRequest, file?: string) {
       ])
     ),
     page_complete: complete ? "yes" : "not_sure",
-    page_note: complete ? "" : "The fake model does not know this paper.",
+    page_note: complete ? "" : "Practice mode does not know this paper.",
   }
 }
 
@@ -152,7 +152,7 @@ function talk(prompt: string) {
   if (best && best.score >= 0.6)
     return {
       kind: "draft",
-      message: `Demo mode: this is the sample rule “${best.draft.name}”.`,
+      message: `Practice mode: this is the sample rule “${best.draft.name}”.`,
       draft: best.draft,
     }
   return { kind: "question", message: question(last, rules), draft: null }
@@ -162,5 +162,5 @@ function question(text: string, rules: { sentence: string }[]) {
     return "What is the exact amount you accept?"
   if (/\b(old|recent|late|soon|early|on time)\b/i.test(text))
     return "How many days do you allow?"
-  return `Demo mode knows only four rules. Which one do you want to try?\n${rules.map((r) => `- ${r.sentence}`).join("\n")}`
+  return `Practice mode knows only four rules. Which one do you want to try?\n${rules.map((r) => `- ${r.sentence}`).join("\n")}`
 }

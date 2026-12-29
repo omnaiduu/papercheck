@@ -45,6 +45,15 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 - Negative numbers are allowed values.
 - `ask`: yes is true, no is false, not_sure or no answer is unknown. Its findings carry `opinion: true`. Each question is asked once for its `id`, so one id with other words or other papers is refused; in a rule saved earlier it is unknown for the papers that were not asked about.
 - `reason` is the text of the most important finding: problems first, then doubts, then a pass sentence. Findings name the item (item column) and both values: "Cement bag: billed 100, delivered 90." Use field descriptions, never raw JSON.
+- `findings` hold the problems first, then the doubts, then what passed. When the answer is a problem, the parts of the rule that passed are listed too, so a person sees that the rest was fine. A part that failed never lists what was right inside it, except an `and`. Single rows that passed are left out: a table that passed as a whole is one finding. What passed never changes the verdict or the `reason`.
+
+## Rule sentences
+
+`explain` writes them from the formula. A sentence must say exactly what the engine checks. `test/engine/wording.test.ts` reads the sentences back and compares them with the engine, for every comparison, its opposite and tolerances.
+
+- `le` is "is not more than", `ge` is "is not less than", `mul` is "×" with the numbers of the rule first ("2 × rent per month").
+- A table called "Items billed" gives "every billed item". Any other name gives "for every row in …".
+- `allow` with `lt` or `gt`: the difference must be less than the allowed one, so the sentence says "less than" and not "up to".
 
 ## Parsing printed text
 

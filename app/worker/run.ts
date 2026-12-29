@@ -61,7 +61,7 @@ const STEPS: Record<StepKind, { seq: number; title: string; failed: string }> =
     },
     sort: {
       seq: 2,
-      title: "Tell the papers apart",
+      title: "Sort the papers",
       failed: "The app could not tell which paper is which.",
     },
     read: {
@@ -76,7 +76,7 @@ const STEPS: Record<StepKind, { seq: number; title: string; failed: string }> =
     },
     ask: {
       seq: 5,
-      title: "Answer the questions",
+      title: "Ask the AI question",
       failed: "A question about the papers could not be answered.",
     },
     decide: {

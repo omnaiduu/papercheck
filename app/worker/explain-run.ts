@@ -103,7 +103,11 @@ function facts({ definition, readings, evaluation }: ExplainedRun) {
   return {
     rule: explain(definition),
     result: evaluation?.verdict,
-    findings: evaluation?.findings.slice(0, 10).map((f) => f.text),
+    findings: evaluation?.findings
+      // Beside a problem, what passed is not what went wrong
+      .filter((f) => evaluation.verdict !== "problem" || f.verdict !== "pass")
+      .slice(0, 10)
+      .map((f) => f.text),
     papers_not_sent: readings?.missingDocuments.map(label),
     values_in_doubt: fieldsUsed(definition).flatMap((f) => {
       if (f.type === "table") return readings?.tables[f.name]?.note ?? []
