@@ -1,6 +1,6 @@
 /**
  * Stands in for the model when MODEL is "fake": local work and tests, with no network and no cost.
- * It knows only the sample papers, by their SHA-256. Every other paper has all values missing and may be incomplete.
+ * It knows only the sample papers, by their SHA-256. On every other paper it can read nothing.
  */
 import samples from "../../seed/samples.json"
 import { sha256 } from "./auth"
@@ -60,16 +60,13 @@ function sort({ schema }: ModelRequest, file?: string) {
 function read({ schema }: ModelRequest, file?: string) {
   const paper: Paper = (file && papers[file]) || {}
   const cell = (known?: Known) => ({
-    status: known?.status ?? "missing",
+    status: known?.status ?? "unreadable",
     value: known?.source ?? null,
   })
   const fields = Object.keys(part(schema, "fields")?.properties ?? {})
   const tables = Object.entries(part(schema, "tables")?.properties ?? {})
   const rowsOf = (name: string) =>
     Array.isArray(paper[name]) ? paper[name] : []
-  const complete = [...fields, ...tables.map(([name]) => name)].every(
-    (name) => name in paper
-  )
   return {
     fields: Object.fromEntries(
       fields.map((name) => [name, cell(paper[name] as Known | undefined)])
@@ -77,18 +74,24 @@ function read({ schema }: ModelRequest, file?: string) {
     tables: Object.fromEntries(
       tables.map(([name, table]) => [
         name,
-        rowsOf(name).map((row) =>
-          Object.fromEntries(
-            Object.keys(table.items?.properties ?? {}).map((col) => [
-              col,
-              cell(row[col]),
-            ])
-          )
-        ),
+        {
+          rows: rowsOf(name).map((row) =>
+            Object.fromEntries(
+              Object.keys(part(table, "rows")?.items?.properties ?? {}).map(
+                (col) => [col, cell(row[col])]
+              )
+            )
+          ),
+          doubt:
+            name in paper ? "" : "The fake model does not know this paper.",
+          status: !(name in paper)
+            ? "unreadable"
+            : rowsOf(name).length
+              ? "found"
+              : "missing",
+        },
       ])
     ),
-    page_complete: complete ? "yes" : "not_sure",
-    page_note: complete ? "" : "The fake model does not know this paper.",
   }
 }
 

@@ -17,7 +17,7 @@ import type {
   WorkflowDefinition,
   WorkflowSummary,
 } from "@shared/types"
-import { examples, explain } from "@shared/explain"
+import { explain } from "@shared/explain"
 import { mockWorkflows, type MockWorkflow } from "./data"
 import { drawPaper } from "./paper"
 
@@ -69,6 +69,7 @@ export function makeHandlers({
     ],
     webhookSecret: "whsec_example_not_a_real_secret",
     emailDomain: "papers.papercheck.example",
+    timeZone: "UTC",
   }
 
   const flows: Stored[] = empty
@@ -113,6 +114,7 @@ export function makeHandlers({
       source: extra.source ?? "website",
       expected: extra.expected ?? null,
       createdAt: iso(started),
+      today: iso(started).slice(0, 10),
       definition: flow.definition,
       files: scenario.files.map((f, i) => ({
         id: `${runId}-${i}`,
@@ -634,14 +636,12 @@ export function makeHandlers({
               "I think I have most of it. One question: if a quantity on the delivery note is smaller than on the order, is that always a problem, or is a small difference fine?",
             draft: null,
             explanation: [],
-            examples: [],
           })
         return HttpResponse.json({
           message:
             "Here is what I understood. Check the examples. If they match what you expect, approve it.",
           draft: flow?.definition ?? source.definition,
           explanation: explain(source.definition),
-          examples: examples(source.definition),
         })
       }
     ),
@@ -684,12 +684,12 @@ export function makeHandlers({
       )
     ),
     http.get("/api/settings", () => closed() ?? HttpResponse.json(settings)),
-    http.put<never, { approvedSenders: string[] }>(
+    http.put<never, Partial<typeof settings>>(
       "/api/settings",
       async ({ request }) => {
         const refused = closed()
         if (refused) return refused
-        settings.approvedSenders = (await request.json()).approvedSenders
+        Object.assign(settings, await request.json())
         return HttpResponse.json(settings)
       }
     ),

@@ -259,6 +259,9 @@ const readNamed = (json: string | null) =>
 // ---------------------------------------------------------------- runs
 /** What a run found, stored as one JSON text. */
 export type RunResult = z.infer<typeof RunResultShape>
+/** Older runs did not store it: they used the UTC day. */
+export const todayOf = (r: { today: string | null; created_at: string }) =>
+  r.today ?? r.created_at.slice(0, 10)
 const v = alias(workflow_versions, "v")
 const w = alias(workflows, "w")
 const summaryColumns = {
@@ -342,10 +345,16 @@ export async function listRuns(
     .where(
       and(
         runListed(viewer, f.guests),
-        f.workflowId ? eq(r.workflow_id, f.workflowId) : undefined,
+        // The plus keeps SQLite from going through all runs of the workflow for the few that wait
+        f.workflowId
+          ? f.review
+            ? sql`+${r.workflow_id} = ${f.workflowId}`
+            : eq(r.workflow_id, f.workflowId)
+          : undefined,
         f.mode ? eq(r.mode, f.mode) : undefined,
         f.verdict ? eq(r.verdict, f.verdict) : undefined,
-        f.review ? eq(r.needs_review, true) : undefined,
+        // Written out: with a bound value the index of these runs is not used
+        f.review ? sql`${r.needs_review} = 1` : undefined,
         f.before ? lt(r.created_at, f.before) : undefined
       )
     )
@@ -510,6 +519,7 @@ export async function runDetail(
   const detail = {
     ...plainSummary(viewer, run, run.definition.name),
     definition,
+    today: todayOf(run),
     files: papers.map(({ pages, ...f }) => ({
       ...f,
       pages: Array.from({ length: pages ?? 0 }, (_, i) => ({

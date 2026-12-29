@@ -1,4 +1,7 @@
 /** The settings table, and the daily page limit. */
+import type { Context } from "hono"
+import { DEFAULT_ZONE, isZone } from "../../shared/day"
+import type { App } from "./auth"
 import { Refusal } from "./errors"
 import {
   freePlan,
@@ -24,6 +27,17 @@ export async function approvedSenders(env: Env): Promise<string[]> {
   return JSON.parse(
     (await readSetting(env, "approved_senders")) ?? "[]"
   ) as string[]
+}
+
+/** Where the owner is. It decides what "today" is, unless a visitor's browser says where they are. */
+export async function ownZone(env: Env): Promise<string> {
+  const saved = await readSetting(env, "time_zone")
+  return isZone(saved) ? saved : DEFAULT_ZONE
+}
+/** The time zone of a visitor's browser. Null for the owner, and when it says nothing usable: then `ownZone` counts. */
+export function browserZone(c: Context<App>): string | null {
+  const zone = c.req.header("X-Time-Zone")
+  return !c.get("viewer").owner && isZone(zone) ? zone : null
 }
 
 /** Made on first use. Two first uses at the same moment get the same secret. */

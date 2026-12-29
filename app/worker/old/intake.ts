@@ -1,7 +1,15 @@
 /** Makes runs from papers. Starting the work is up to the caller: `RunRunner.start`. */
 import { nanoid } from "nanoid"
 import { z } from "zod"
-import type { RunMode, RunSource, Verdict } from "../../shared/types"
+import { dayIn } from "../../shared/day"
+import type {
+  RunMode,
+  RunSource,
+  TestCase,
+  Verdict,
+  WorkflowDefinition,
+} from "../../shared/types"
+import { sameText } from "../../shared/values"
 import { sha256 } from "./auth"
 import {
   filesOfRun,
@@ -13,17 +21,18 @@ import {
   type TestRow,
 } from "./db"
 import { choice, invalid, notLive, Refusal, VERDICTS } from "./errors"
-import type { Counted } from "./limits"
+import { reserveForGuest, type Counted } from "./limits"
 import {
   checkPapers,
   dropPapers,
   hashSamples,
+  papersOf,
   storePapers,
   type Paper,
   type StoredPaper,
 } from "./papers"
 import { SAMPLES } from "./samples"
-import { releasePages, reservePages } from "./settings"
+import { ownZone, releasePages, reservePages } from "./settings"
 
 /** The delivery that answers the person who sent an email. Not an action id: those come from the workflow. */
 export const REPLY = "@reply"
@@ -41,6 +50,8 @@ export interface NewRun {
   dedupeKey?: string | null
   /** The guest who sends the papers. */
   by?: Counted | null
+  /** Where the visitor's browser is. Without it the time zone of the owner counts. */
+  timeZone?: string | null
   /** The approved sender who gets the result by email. */
   replyTo?: string
   /** The run whose action started this one, and the workflows before it in the chain. */
@@ -81,8 +92,10 @@ export async function createRun(
   if ((mode === "live" || stranger) && workflow.status !== "live")
     throw notLive()
   const checked = early ?? (await checkPapers(def, papers))
+  const timeZone = run.timeZone ?? (await ownZone(env))
   if (samples) {
-    const known = await sameReading(env, run, checked, samples)
+    const today = dayIn(timeZone, now())
+    const known = await sameReading(env, run, checked, samples, today)
     if (known) return known
     // Other visitors see this run, so it gets the names we know
     checked.forEach((p, i) => (p.name = SAMPLES.get(samples[i])!))
@@ -93,20 +106,19 @@ export async function createRun(
   try {
     stored = await storePapers(env, checked)
     const id = run.id ?? nanoid()
-    await env.DB.batch(
-      insertRuns(env, [
-        {
-          ...run,
-          mode,
-          guest,
-          id,
-          key,
-          papers: stored,
-          pages: stored.length,
-          at: now(),
-        },
-      ])
-    )
+    await store(env, [
+      {
+        ...run,
+        mode,
+        guest,
+        id,
+        key,
+        papers: stored,
+        pages: stored.length,
+        at: now(),
+        timeZone,
+      },
+    ])
     return id
   } catch (error) {
     await releasePages(env, checked.length, by)
@@ -126,11 +138,12 @@ const sameReading = (
   env: Env,
   { workflow, expected }: Omit<NewRun, "mode">,
   papers: Paper[],
-  hashes: string[]
+  hashes: string[],
+  today: string
 ) =>
   env.DB.prepare(
     `SELECT id FROM runs r WHERE workflow_id = ?1 AND version = ?2 AND mode = 'test' AND status = 'done' AND review IS NULL AND guest IS NULL
-       AND expected IS ?3 AND created_at >= ?4 AND ?5 = (SELECT json_group_array(json_array(sha256, document)) FROM
+       AND expected IS ?3 AND created_at >= ?4 AND today = ?6 AND ?5 = (SELECT json_group_array(json_array(sha256, document)) FROM
          (SELECT f.sha256, rf.document FROM run_files rf JOIN files f ON f.id = rf.file_id WHERE rf.run_id = r.id ORDER BY rf.position))
      ORDER BY created_at DESC LIMIT 1`
   )
@@ -139,7 +152,8 @@ const sameReading = (
       workflow.version,
       expected ?? null,
       now().slice(0, 10),
-      JSON.stringify(papers.map((p, i) => [hashes[i], p.document]))
+      JSON.stringify(papers.map((p, i) => [hashes[i], p.document])),
+      today
     )
     .first<string>("id")
 
@@ -168,37 +182,93 @@ export async function followUp(
     throw invalid("That workflow belongs to somebody else.")
   if (workflow.status !== "live") throw invalid("That workflow is not live.")
 
-  const [only, ...others] = workflow.definition.documents
-  const document = others.length ? null : only.key
+  const known = knownKinds(before, workflow.definition)
   const files = await filesOfRun(env, before.id)
   const pages = files.reduce((n, f) => n + (f.pages ?? 1), 0)
   const by = before.counted ? (JSON.parse(before.counted) as Counted) : null
+  const timeZone = before.time_zone ?? (await ownZone(env))
   await reservePages(env, pages, by)
   const id = nanoid()
   try {
-    await env.DB.batch(
-      insertRuns(env, [
-        {
-          id,
-          workflow,
-          mode: "live",
-          source,
-          key,
-          papers: files.map((f) => ({ id: f.id, name: f.name, document })),
-          pages,
-          at: now(),
-          by,
-          guest: before.guest,
-          startedBy: before.id,
-          chain,
-        },
-      ])
-    )
+    await store(env, [
+      {
+        id,
+        workflow,
+        mode: "live",
+        source,
+        key,
+        papers: files.map((f) => ({
+          id: f.id,
+          name: f.name,
+          document:
+            f.document !== null && known.has(f.document) ? f.document : null,
+        })),
+        pages,
+        at: now(),
+        by,
+        timeZone,
+        guest: before.guest,
+        startedBy: before.id,
+        chain,
+      },
+    ])
     return id
   } catch (error) {
     await releasePages(env, pages, by)
     throw error
   }
+}
+
+/**
+ * Kinds that need no sorting again: the next workflow knows one kind, and the first one knew the same. The key alone
+ * proves nothing, because many workflows call their paper "form". Any other paper may be of any kind.
+ */
+function knownKinds(before: RunRow, next: WorkflowDefinition): Set<string> {
+  const [only, ...others] = next.documents
+  const { documents } = JSON.parse(before.definition) as WorkflowDefinition
+  const same = documents.some(
+    (d) =>
+      d.key === only.key &&
+      sameText(d.label) === sameText(only.label) &&
+      sameText(d.description) === sameText(only.description)
+  )
+  return new Set(same && !others.length ? [only.key] : [])
+}
+
+/** Keeps papers with the right answer. */
+export async function createTest(
+  env: Env,
+  { id: workflowId, definition }: StoredWorkflow,
+  form: FormData,
+  by: Counted | null
+): Promise<TestCase> {
+  const name = form.get("name")
+  if (typeof name !== "string" || !name.trim() || name.length > 200)
+    throw invalid("Give the test a short name.")
+  const expected = choice(form.get("expected"), VERDICTS, "expected")
+  const papers = await checkPapers(definition, papersOf(form))
+  if (by) await reserveForGuest(env, "tests", papers.length, by)
+  const files = await storePapers(env, papers)
+  const test: TestCase = {
+    id: nanoid(),
+    name: name.trim(),
+    expected,
+    files,
+    lastRun: null,
+  }
+  await env.DB.prepare(
+    "INSERT INTO test_cases (id, workflow_id, name, expected, files, created_at) VALUES (?, ?, ?, ?, ?, ?)"
+  )
+    .bind(
+      test.id,
+      workflowId,
+      test.name,
+      expected,
+      JSON.stringify(files),
+      now()
+    )
+    .run()
+  return test
 }
 
 /** Runs saved test papers with the current rule: all of them, or none when the daily limit is too low. */
@@ -207,7 +277,8 @@ export async function createTestRuns(
   workflow: StoredWorkflow,
   tests: TestRow[],
   asRound: boolean,
-  by: Counted | null
+  by: Counted | null,
+  zone: string | null
 ): Promise<string[]> {
   const files = tests.map(testFiles)
   const ids = JSON.stringify(files.flat().map((f) => f.id))
@@ -222,6 +293,7 @@ export async function createTestRuns(
   )
   const total = pages.reduce((a, b) => a + b, 0)
   if (!total) return []
+  const timeZone = zone ?? (await ownZone(env))
   await reservePages(env, total, by)
 
   const kinds = new Set(workflow.definition.documents.map((d) => d.key))
@@ -236,6 +308,7 @@ export async function createTestRuns(
     testCaseId: test.id,
     testRound,
     by,
+    timeZone,
     guest: by?.guest ?? null,
     // The rule may have lost a kind of paper since the test was saved
     papers: files[i].map((f) => ({
@@ -247,7 +320,7 @@ export async function createTestRuns(
     at: new Date(start + i).toISOString(),
   }))
   try {
-    await env.DB.batch(insertRuns(env, runs))
+    await store(env, runs)
   } catch (error) {
     await releasePages(env, total, by)
     throw error
@@ -263,6 +336,18 @@ type ReadyRun = NewRun & {
   papers: StoredPaper[]
   pages: number
   at: string
+  timeZone: string
+}
+/** When the answer of the database is lost on the way back, the runs may be there all the same. Then they count as stored. */
+async function store(env: Env, runs: ReadyRun[]): Promise<void> {
+  try {
+    await env.DB.batch(insertRuns(env, runs))
+  } catch (error) {
+    const there = await env.DB.prepare("SELECT 1 FROM runs WHERE id = ?")
+      .bind(runs[0].id)
+      .first()
+    if (!there) throw error
+  }
 }
 /** The same few statements for one run and for many: the free plan allows 50 queries in one request. */
 function insertRuns(env: Env, runs: ReadyRun[]): D1PreparedStatement[] {
@@ -270,16 +355,21 @@ function insertRuns(env: Env, runs: ReadyRun[]): D1PreparedStatement[] {
     ...run,
     chain: JSON.stringify(chain),
     counted: by ? JSON.stringify(by) : null,
+    // The day is fixed here, so a run that goes on after midnight or is tried again keeps it
+    today: dayIn(run.timeZone, run.at),
+    // A public run of sample papers stays, so it does not keep where the visitor was
+    timeZone: by && !run.guest ? null : run.timeZone,
     workflowId: workflow.id,
     version: workflow.version,
     reply: nanoid(),
   }))
   return [
     `INSERT INTO runs (id, workflow_id, version, mode, source, expected, test_case_id, test_round, dedupe_key, pages, started_by, chain,
-       guest, counted, created_at)
+       guest, counted, created_at, today, time_zone)
      SELECT value ->> 'id', value ->> 'workflowId', value ->> 'version', value ->> 'mode', value ->> 'source',
        value ->> 'expected', value ->> 'testCaseId', value ->> 'testRound', value ->> 'key', value ->> 'pages', value ->> 'startedBy',
-       value ->> 'chain', value ->> 'guest', value ->> 'counted', value ->> 'at' FROM json_each(?)`,
+       value ->> 'chain', value ->> 'guest', value ->> 'counted', value ->> 'at',
+       value ->> 'today', value ->> 'timeZone' FROM json_each(?)`,
     `INSERT INTO run_files (run_id, file_id, position, document)
      SELECT r.value ->> 'id', p.value ->> 'id', p.key, p.value ->> 'document'
      FROM json_each(?) r, json_each(r.value, '$.papers') p`,

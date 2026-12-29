@@ -36,6 +36,13 @@
       "when": 1798527854000,
       "tag": "0005_guests",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798540000000,
+      "tag": "0006_days_and_lists",
+      "breakpoints": true
     }
   ]
 }

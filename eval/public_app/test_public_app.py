@@ -72,9 +72,9 @@ class Reader:
             rows = [dict(r, amount=a) for r, a in zip(truth["tables"]["receipt.items"], amounts)]
             truth = {"cells": {"receipt.total": total}, "tables": {"receipt.items": rows}}
         return {"fields": {n: cell(truth["cells"][n]) for n in parts["fields"]["properties"]},
-                "tables": {n: [{c: cell(row[c]) for c in t["items"]["properties"]} for row in truth["tables"][n]]
-                           for n, t in parts["tables"]["properties"].items()},
-                "page_complete": "yes", "page_note": ""}
+                "tables": {n: {"rows": [{c: cell(row[c]) for c in t["properties"]["rows"]["items"]["properties"]}
+                                     for row in truth["tables"][n]], "doubt": "", "status": "found"}
+                           for n, t in parts["tables"]["properties"].items()}}
 
     def match(self, prompt):
         a, b = ([re.sub(r"^\d+\. ", "", l) for l in part.strip().split("\n")]
@@ -215,22 +215,22 @@ def test_mistakes_are_counted(work, tmp_path, monkeypatch):
     row = next(i for i, (b, n) in enumerate(zip(t["bill.items"], t["note.items"])) if b["qty"] > n["accepted"])
     faults = {
         # the short delivery is read as complete: a wrong pass, one wrong value
-        (short[0], "note"): change(("tables", "note.items", row, "accepted", "value"), str(t["bill.items"][row]["qty"])),
+        (short[0], "note"): change(("tables", "note.items", "rows", row, "accepted", "value"), str(t["bill.items"][row]["qty"])),
         # a price is read too high on the bill of a good set: a false alarm
-        (good[0], "bill"): change(("tables", "bill.items", 0, "price", "value"), "99,999.00"),
+        (good[0], "bill"): change(("tables", "bill.items", "rows", 0, "price", "value"), "99,999.00"),
         # not JSON, twice: the page is unreadable for the app
         (good[1], "order"): lambda out: "{not json",
-        # a hidden corner: nothing may pass
-        (good[2], "note"): change(("page_complete",), "no"),
+        # a covered row: nothing may pass
+        (good[2], "note"): change(("tables", "note.items", "status"), "unreadable"),
         # the server fails: the run goes to a person
         (price[0], "bill"): "500",
         # the model alone lets a bad set through
         (price[1], "alone"): change(("verdict",), "pass"),
         # one more row on a receipt
-        (receipts[0], "receipt"): lambda out: (out["tables"]["receipt.items"].append(
+        (receipts[0], "receipt"): lambda out: (out["tables"]["receipt.items"]["rows"].append(
             {"item": {"status": "found", "value": "Extra"}, "amount": {"status": "found", "value": "5,000"}}), out)[1],
         # a free extra that the answers leave out is no mistake
-        (receipts[1], "receipt"): lambda out: (out["tables"]["receipt.items"].append(
+        (receipts[1], "receipt"): lambda out: (out["tables"]["receipt.items"]["rows"].append(
             {"item": {"status": "found", "value": "Less ice"}, "amount": {"status": "found", "value": "0"}}), out)[1],
     }
     reader = Reader(work / "pages", faults)

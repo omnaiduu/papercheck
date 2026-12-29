@@ -22,11 +22,9 @@ const pageOf = (file: string, document: string): PageReading => {
       fields: Object.fromEntries(all.flatMap(([k, v]) => (Array.isArray(v) ? [] : [[k, cell(v)]]))),
       tables: Object.fromEntries(
         all.flatMap(([k, v]) =>
-          Array.isArray(v) ? [[k, v.map((r) => Object.fromEntries(Object.entries(r).map(([c, x]) => [c, cell(x)])))]] : []
+          Array.isArray(v) ? [[k, { rows: v.map((r) => Object.fromEntries(Object.entries(r).map(([c, x]) => [c, cell(x)]))), doubt: "", status: v.length ? "found" : "missing" }]] : []
         )
       ),
-      page_complete: "yes",
-      page_note: "",
     },
   } as PageReading
 }

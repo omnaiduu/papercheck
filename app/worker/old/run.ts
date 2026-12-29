@@ -11,6 +11,7 @@ import type {
   RunSource,
   StepKind,
   TableField,
+  TestCase,
   WorkflowDefinition,
 } from "../../shared/types"
 import { deliver, sendEmail } from "./actions"
@@ -21,6 +22,7 @@ import {
   HAS_ENDED,
   hasEnded,
   now,
+  todayOf,
   type DeliveryRow,
   type RunFileRow,
   type RunResult,
@@ -28,7 +30,13 @@ import {
   type StoredWorkflow,
 } from "./db"
 import { asRefusal, type Refusal } from "./errors"
-import { createRun, papersFromJson, wishesOf, type NewRun } from "./intake"
+import {
+  createRun,
+  createTest,
+  papersFromJson,
+  wishesOf,
+  type NewRun,
+} from "./intake"
 import { ModelError, type Model } from "./model"
 import {
   makePages,
@@ -93,6 +101,8 @@ const STEPS: Record<StepKind, { seq: number; title: string; failed: string }> =
 const TRIES = 3
 const TRY_AGAIN_MS = [3_000, 12_000]
 const DELIVER_AGAIN_MS = [30_000, 120_000, 600_000, 3_600_000]
+/** For when this object stops between storing a run and starting it. Storing the papers takes a few seconds at most. */
+const START_ANYWAY_MS = 60_000
 /** When the database itself does not answer. */
 const TROUBLE_MS = 30_000
 const MAX_TROUBLE = 10
@@ -112,13 +122,17 @@ class Again extends Error {
   }
 }
 
-export type Taken =
-  { runId: string } | { refused: Pick<Refusal, "status" | "code" | "message"> }
+/** Classes do not survive the way back to the caller. */
+export type Refused = {
+  refused: Pick<Refusal, "status" | "code" | "message">
+}
+export type Taken = { runId: string } | Refused
 type Ask = {
   id: string
   workflowId: string
   source: RunSource
   by?: Counted | null
+  timeZone?: string | null
 }
 type Saved<T> = {
   tries: number
@@ -138,8 +152,10 @@ export class RunRunner extends DurableObject<Env> {
 
   /** Safe to call again: a run that has ended is left alone. */
   async start(runId: string): Promise<void> {
-    this.ctx.storage.kv.put("run", runId)
-    if ((await this.ctx.storage.getAlarm()) === null)
+    const { kv } = this.ctx.storage
+    kv.put("run", runId)
+    // An alarm that is there may be the pause before another try. Only the one of `#take` is brought forward.
+    if (kv.delete("held") || (await this.ctx.storage.getAlarm()) === null)
       await this.ctx.storage.setAlarm(Date.now())
   }
   /** Sends pending deliveries now instead of at the next pause. */
@@ -188,7 +204,7 @@ export class RunRunner extends DurableObject<Env> {
     })
   }
   async #take(
-    { id, workflowId, source, by }: Ask,
+    { id, workflowId, source, by, timeZone }: Ask,
     open: (
       workflow: StoredWorkflow
     ) => Promise<Partial<NewRun> & { papers: Paper[] }>
@@ -196,28 +212,44 @@ export class RunRunner extends DurableObject<Env> {
     try {
       const workflow = await getWorkflow(this.env, workflowId)
       const { papers, ...rest } = await open(workflow)
+      this.ctx.storage.kv.put("run", id)
+      this.ctx.storage.kv.put("held", true)
+      await this.ctx.storage.setAlarm(Date.now() + START_ANYWAY_MS)
       const runId = await createRun(this.env, papers, {
         id,
         workflow,
         mode: "live",
         source,
         by,
+        timeZone,
         ...rest,
       })
       // Also when it is the first run of this key again: that one may have been cut off before its start
-      await (runId === id ? this.start(id) : runnerOf(runId).start(runId))
+      if (runId === id) await this.start(id)
+      else {
+        await this.ctx.storage.deleteAll()
+        await runnerOf(runId).start(runId)
+      }
       return { runId }
     } catch (error) {
-      // Classes do not survive the way back to the caller
-      const refusal = asRefusal(error)
-      if (!refusal) throw error
-      return {
-        refused: {
-          status: refusal.status,
-          code: refusal.code,
-          message: refusal.message,
-        },
-      }
+      const refused = refusedFor(error)
+      // Nothing was stored, so there is nothing to start
+      await this.ctx.storage.deleteAll()
+      return refused
+    }
+  }
+  /** Papers to keep as a test. Nothing runs, and this object keeps nothing. */
+  async takeTest(
+    upload: Upload,
+    workflowId: string,
+    by: Counted | null
+  ): Promise<{ test: TestCase } | Refused> {
+    try {
+      const workflow = await getWorkflow(this.env, workflowId)
+      const form = await readForm(upload)
+      return { test: await createTest(this.env, workflow, form, by) }
+    } catch (error) {
+      return refusedFor(error)
     }
   }
 
@@ -254,6 +286,7 @@ export class RunRunner extends DurableObject<Env> {
     const runId = kv.get<string>("run")
     if (!runId || this.#busy) return
     this.#busy = true
+    kv.delete("held")
     try {
       await this.#work(runId)
     } catch (error) {
@@ -308,7 +341,8 @@ export class RunRunner extends DurableObject<Env> {
       .run()
 
     let files = await this.#step(run, "prepare", () => this.#prepare(run))
-    if (def.documents.length > 1 && files.some((f) => f.document === null))
+    // Also with one kind: papers from another workflow may be of no kind that this one knows
+    if (files.some((f) => f.document === null))
       files = await this.#step(run, "sort", () =>
         this.#sort(run, def, model, files)
       )
@@ -366,9 +400,9 @@ export class RunRunner extends DurableObject<Env> {
       : []
 
     const evaluation = await this.#step(run, "decide", async () => {
-      const today = run.created_at.slice(0, 10)
+      const today = todayOf(run)
       const result = evaluate(def, { readings, matches, answers, today })
-      return [withStrangers(result, readings, files), null]
+      return [withStrangers(result, readings, files, def), null]
     })
     const actions = def.actions.filter((a) =>
       a.when.includes(evaluation.verdict)
@@ -583,6 +617,13 @@ export class RunRunner extends DurableObject<Env> {
 }
 
 // ---------------------------------------------------------------- small helpers
+/** Throws what is not a refusal. */
+function refusedFor(error: unknown): Refused {
+  const refusal = asRefusal(error)
+  if (!refusal) throw error
+  const { status, code, message } = refusal
+  return { refused: { status, code, message } }
+}
 const countedOf = ({ counted }: RunRow) =>
   counted ? (JSON.parse(counted) as Counted) : null
 const plural = (n: number, what: string) => `${n} ${what}${n === 1 ? "" : "s"}`
@@ -649,7 +690,8 @@ async function matchTables(
 function withStrangers(
   result: Evaluation,
   readings: Readings,
-  files: RunFileRow[]
+  files: RunFileRow[],
+  { documents }: WorkflowDefinition
 ): Evaluation {
   const stranger = files.find((f) => f.document === null)
   if (
@@ -657,7 +699,10 @@ function withStrangers(
     (result.verdict === "problem" && !readings.missingDocuments.length)
   )
     return result
-  const text = `It is not clear what kind of paper "${stranger.name}" is.`
+  const text =
+    documents.length > 1
+      ? `It is not clear what kind of paper "${stranger.name}" is.`
+      : `"${stranger.name}" could not be recognised as "${documents[0].label}", the only kind of paper this workflow checks, so it was not read.`
   return {
     verdict: "not_sure",
     reason: text,

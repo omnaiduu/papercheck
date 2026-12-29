@@ -148,14 +148,18 @@ export const guest_access = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.workflow_id, t.guest] })]
 )
-export const test_cases = sqliteTable("test_cases", {
-  id: text().primaryKey(),
-  workflow_id: workflowId(),
-  name: text().notNull(),
-  expected: verdict().notNull(),
-  files: json(TestFiles, "test_cases.files").notNull(),
-  created_at: text().notNull(),
-})
+export const test_cases = sqliteTable(
+  "test_cases",
+  {
+    id: text().primaryKey(),
+    workflow_id: workflowId(),
+    name: text().notNull(),
+    expected: verdict().notNull(),
+    files: json(TestFiles, "test_cases.files").notNull(),
+    created_at: text().notNull(),
+  },
+  (t) => [index("tests_by_workflow").on(t.workflow_id, t.created_at)]
+)
 
 // ---------------------------------------------------------------- papers
 export const files = sqliteTable("files", {
@@ -208,6 +212,9 @@ export const runs = sqliteTable(
     guest: text(),
     /** Whose limits it counts in. Also set on public runs of sample papers. Emptied after a day. */
     counted: json(Counted, "runs.counted"),
+    /** The day that the rule took for "today", and where that was. Null on older runs: they used the UTC day. */
+    today: text(),
+    time_zone: text(),
   },
   (t) => [
     uniqueIndex("runs_dedupe")
@@ -216,8 +223,16 @@ export const runs = sqliteTable(
     index("runs_by_workflow").on(
       t.workflow_id,
       t.mode,
-      sql`${t.created_at} DESC`
+      sql`${t.created_at} DESC`,
+      t.id
     ),
+    index("runs_by_time").on(t.workflow_id, sql`${t.created_at} DESC`, t.id),
+    index("runs_waiting")
+      .on(sql`${t.created_at} DESC`, t.id)
+      .where(sql`${t.needs_review} = 1`),
+    index("runs_queued")
+      .on(t.created_at)
+      .where(sql`${t.status} = 'queued'`),
     index("runs_by_test")
       .on(t.test_case_id, sql`${t.created_at} DESC`)
       .where(sql`${t.test_case_id} IS NOT NULL`),

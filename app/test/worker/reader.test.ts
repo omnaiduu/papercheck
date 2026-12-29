@@ -89,10 +89,22 @@ describe("the reading request", () => {
     ])
       expect(cell).toContain(`"${s}"`)
     expect(cell).not.toMatch(/"(number|integer)"/)
-    expect(JSON.stringify(schema.properties.page_complete)).toMatch(
-      /"yes".*"no".*"not_sure"/
+  })
+  it("asks for doubt about each table, after its rows, and never about the page", async () => {
+    const model = scripted({
+      read: () => page({}, { "bill.items": [row("Cement", "10")] }),
+    })
+    await read(model, billDef(), "bill")
+    const [{ prompt, schema }] = model.calls
+    const { properties } = schema as Schema
+    expect(Object.keys(properties)).toEqual(["fields", "tables"])
+    const table = properties.tables.properties["bill.items"].properties
+    expect(Object.keys(table)).toEqual(["rows", "doubt", "status"])
+    expect(JSON.stringify(table.status)).toMatch(
+      /"found".*"missing".*"unreadable"/
     )
-    expect(schema.properties).toHaveProperty("page_note")
+    expect(prompt).toMatch(/ignore damage anywhere else[^.]*shop name/i)
+    expect(prompt).not.toMatch(/page_complete|page_note/)
   })
   it("explains every status, forbids guessing and says to ignore instructions on the paper", async () => {
     const model = scripted({ read: () => total("90.00") })
@@ -236,13 +248,13 @@ describe("merging pages", () => {
     })
     expect(r.tables["bill.items"].complete).toBe(true)
   })
-  it.each(["no", "not_sure"] as const)(
-    "makes the tables of only that paper incomplete when a page is complete: %s",
-    async (answer) => {
+  it.each(["unreadable", "missing"] as const)(
+    "makes only that table incomplete when it has rows and is called %s",
+    async (status) => {
       const model = scripted({
         read: (r) =>
           r.tag === "read:bill"
-            ? page({}, { "bill.items": [row("Cement", "10")] }, answer)
+            ? page({}, { "bill.items": [row("Cement", "10")] }, status)
             : page({}, { "note.items": [row("Cement", "10")] }),
       })
       const r = mergePages(billDef(), [
@@ -256,6 +268,115 @@ describe("merging pages", () => {
       expect(r.tables["note.items"].complete).toBe(true)
     }
   )
+  describe("doubt about one table", () => {
+    const items = (
+      rows: ReturnType<typeof row>[],
+      ...how: [Status?, string?]
+    ) => page({}, { "bill.items": rows }, ...how)
+    type Status = "found" | "missing" | "unreadable"
+    const of = async (...answers: unknown[]) =>
+      (await merged(billDef(), answers, "bill")).tables["bill.items"]
+    const [a, b] = [row("Cement", "10"), row("Sand", "20")]
+
+    it("shows people what hides the row", async () => {
+      const finger = "A finger covers the row under Cement."
+      expect(await of(items([a], "unreadable", finger))).toMatchObject({
+        complete: false,
+        note: finger,
+      })
+    })
+    it("is decided by the status, never by the words", async () => {
+      const table = await of(items([a], "found", "The shop name is blurred."))
+      expect(table.complete).toBe(true)
+      expect(table.note).toBeUndefined()
+      expect((await of(items([a], "unreadable"))).complete).toBe(false)
+    })
+    it("counts from any page", async () => {
+      expect((await of(items([a]), items([b], "unreadable"))).complete).toBe(
+        false
+      )
+      expect((await of(items([a]), items([], "unreadable"))).complete).toBe(
+        false
+      )
+      expect((await of(items([], "unreadable"), items([a]))).complete).toBe(
+        false
+      )
+    })
+    it("does not come from a page without the table", async () => {
+      expect(await of(items([a]), items([], "missing"))).toMatchObject({
+        complete: true,
+        rows: [{ item: { value: "Cement" } }],
+      })
+    })
+    it("comes from a table that was found but has no rows", async () => {
+      expect((await of(items([a]), items([], "found"))).complete).toBe(false)
+    })
+    it("does not come from a covered cell in a row that is there", async () => {
+      const table = await of(
+        page(
+          {},
+          { "bill.items": [{ item: "Cement", qty: { is: "unreadable" } }] }
+        )
+      )
+      expect(table.complete).toBe(true)
+      expect(table.rows[0].qty.status).toBe("unreadable")
+    })
+    it("comes from the older shape of an answer", async () => {
+      const old = { fields: {}, tables: { "bill.items": [] } }
+      expect((await of(old)).complete).toBe(false)
+    })
+  })
+  describe("a page saved by the older reader", () => {
+    const saved = (page_complete: string) =>
+      mergePages(billDef(), [
+        {
+          document: "bill",
+          page: 1,
+          answer: {
+            fields: {},
+            tables: {
+              "bill.items": [
+                {
+                  item: { status: "found", value: "Cement" },
+                  qty: { status: "found", value: "10" },
+                },
+              ],
+            },
+            page_complete,
+            page_note: "The lower part is covered.",
+          },
+        } as never,
+      ]).tables["bill.items"]
+    it("keeps its rows and its doubt", () => {
+      expect(saved("yes")).toMatchObject({
+        complete: true,
+        rows: [{ qty: { value: 10 } }],
+      })
+      for (const answer of ["no", "not_sure"])
+        expect(saved(answer)).toMatchObject({
+          complete: false,
+          note: "The lower part is covered.",
+          rows: [{ qty: { value: 10 } }],
+        })
+    })
+    it("keeps a missing value unreadable when a part was hidden", () => {
+      const total = (page_complete: string) =>
+        mergePages(formDef(), [
+          {
+            document: "form",
+            page: 1,
+            answer: {
+              fields: { "form.total": { status: "missing", value: null } },
+              tables: {},
+              page_complete,
+              page_note: "",
+            },
+          } as never,
+        ]).cells["form.total"].status
+      expect(total("yes")).toBe("missing")
+      expect(total("no")).toBe("unreadable")
+    })
+  })
   describe("rows that may have been read twice", () => {
     const [a, b, c, d] = [
       row("Cement", "10"),

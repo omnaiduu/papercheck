@@ -2,13 +2,13 @@ import { Hono, type Context } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { nanoid } from "nanoid"
 import { z } from "zod"
+import { dayIn, isZone } from "../shared/day"
 import { applyCorrections } from "../shared/engine"
 import type {
   Action,
   ChatReply,
   RunMode,
   Session,
-  TestCase,
   Verdict,
   WorkflowDefinition,
 } from "../shared/types"
@@ -65,7 +65,12 @@ import {
 } from "./errors"
 import { expireGuests } from "./expire"
 import { explainRun } from "./explain-run"
-import { idempotencyKey, runFromOutside, takeUpload } from "./external"
+import {
+  idempotencyKey,
+  runFromOutside,
+  takeTest,
+  takeUpload,
+} from "./external"
 import { failureKind } from "./failure"
 import {
   emailToken,
@@ -84,18 +89,13 @@ import {
   reserveForGuest,
 } from "./limits"
 import { emailLog } from "./mailbox"
-import {
-  checkPapers,
-  dropPapers,
-  papersOf,
-  readForm,
-  servePage,
-  storePapers,
-  uploadOf,
-} from "./papers"
+import { dropPapers, servePage } from "./papers"
 import { runnerOf } from "./run"
+import { isLate, startForgotten, startRuns } from "./starter"
 import {
   approvedSenders,
+  browserZone,
+  ownZone,
   pagesLeft,
   saveSetting,
   webhookSecret,
@@ -324,7 +324,8 @@ app.post("/api/chat", JSON_LIMIT, async (c) => {
     (w) => w.id !== workflowId
   )
   const model = modelOf(c.env, by)
-  const reply = await chat(model, messages, current, others)
+  const today = dayIn(browserZone(c) ?? (await ownZone(c.env)), now())
+  const reply = await chat(model, messages, current, others, today)
   return c.json(guest ? withoutSending(reply) : reply)
 })
 /** A guest workflow cannot send emails or call webhooks, so its draft does not promise it. */
@@ -367,6 +368,7 @@ app.post("/api/workflows/:id/runs", async (c) => {
     source: "website",
     by,
     dedupeKey,
+    timeZone: browserZone(c),
   })
   return c.json((await summaries(c.env, c.get("viewer"), [id]))[0], 202)
 })
@@ -382,7 +384,10 @@ app.get("/api/runs/:id", async (c) => {
     if (!holder || (holder.by?.guest ?? null) !== access.guest)
       throw notFound("run")
   }
-  return c.json(await runDetail(c.env, viewer, id))
+  const run = await runDetail(c.env, viewer, id)
+  // Somebody is waiting for it, so it does not wait for the timer
+  if (isLate(run)) c.executionCtx.waitUntil(startRuns([id]))
+  return c.json(run)
 })
 app.post("/api/runs/:id/explain", async (c) => {
   const id = await editableRun(c, c.req.param("id"))
@@ -445,37 +450,10 @@ app.get("/api/workflows/:id/tests", async (c) => {
   return c.json(await listTests(c.env, c.get("viewer"), id))
 })
 app.post("/api/workflows/:id/tests", async (c) => {
-  const { id: workflowId, definition } = await editable(c, c.req.param("id"))
+  const { id: workflowId } = await editable(c, c.req.param("id"))
   const by = await writer(c)
   if (by) await countTry(c, "run")
-  const form = await readForm(uploadOf(c))
-  const name = form.get("name")
-  if (typeof name !== "string" || !name.trim() || name.length > 200)
-    throw invalid("Give the test a short name.")
-  const expected = choice(form.get("expected"), VERDICTS, "expected")
-  const papers = await checkPapers(definition, papersOf(form))
-  if (by) await reserveForGuest(c.env, "tests", papers.length, by)
-  const files = await storePapers(c.env, papers)
-  const test: TestCase = {
-    id: nanoid(),
-    name: name.trim(),
-    expected,
-    files,
-    lastRun: null,
-  }
-  await c.env.DB.prepare(
-    "INSERT INTO test_cases (id, workflow_id, name, expected, files, created_at) VALUES (?, ?, ?, ?, ?, ?)"
-  )
-    .bind(
-      test.id,
-      workflowId,
-      test.name,
-      expected,
-      JSON.stringify(files),
-      now()
-    )
-    .run()
-  return c.json(test, 201)
+  return c.json(await takeTest(c, workflowId, by), 201)
 })
 app.delete("/api/tests/:id", async (c) => {
   const test = await editableTest(c, c.req.param("id"))
@@ -505,7 +483,11 @@ async function runTests(
 ) {
   const found = await getWorkflow(c.env, workflowId)
   const by = await writer(c)
-  return startAll(c, await createTestRuns(c.env, found, tests, asRound, by))
+  const zone = browserZone(c)
+  return startAll(
+    c,
+    await createTestRuns(c.env, found, tests, asRound, by, zone)
+  )
 }
 
 // ---------------------------------------------------------------- deliveries and settings
@@ -539,18 +521,26 @@ const settings = async (env: Env) => ({
   approvedSenders: await approvedSenders(env),
   webhookSecret: await webhookSecret(env),
   emailDomain: env.EMAIL_DOMAIN,
+  timeZone: await ownZone(env),
 })
 app.get("/api/settings", ownerOnly, async (c) => c.json(await settings(c.env)))
 app.put("/api/settings", ownerOnly, JSON_LIMIT, async (c) => {
-  const { approvedSenders: list } = await body(
+  const { approvedSenders: list, timeZone } = await body(
     c,
-    z.object({ approvedSenders: z.array(z.string()).max(100) })
+    z.object({
+      approvedSenders: z.array(z.string()).max(100).optional(),
+      timeZone: z.string().optional(),
+    })
   )
-  const senders = [...new Set(list.map((s) => s.trim().toLowerCase()))]
-  const bad = senders.find((s) => !z.email().safeParse(s).success)
+  const senders = list && [...new Set(list.map((s) => s.trim().toLowerCase()))]
+  const bad = senders?.find((s) => !z.email().safeParse(s).success)
   if (bad !== undefined)
     throw invalid(`"${bad.slice(0, 100)}" is not an email address.`)
-  await saveSetting(c.env, "approved_senders", JSON.stringify(senders))
+  if (timeZone !== undefined && !isZone(timeZone))
+    throw invalid("This is not a time zone. Write a name such as Asia/Kolkata.")
+  if (senders)
+    await saveSetting(c.env, "approved_senders", JSON.stringify(senders))
+  if (timeZone) await saveSetting(c.env, "time_zone", timeZone)
   return c.json(await settings(c.env))
 })
 
@@ -665,7 +655,7 @@ async function workflow(c: C, id: string) {
   return workflowFor(c.env, viewer, found, token)
 }
 async function startAll(c: C, ids: string[]) {
-  await Promise.all(ids.map((id) => runnerOf(id).start(id)))
+  await startRuns(ids)
   return summaries(c.env, c.get("viewer"), ids)
 }
 const stillRunning = () =>
@@ -673,5 +663,6 @@ const stillRunning = () =>
 export default {
   fetch: app.fetch,
   email,
-  scheduled: (_, env) => expireGuests(env),
+  // In this order: what is a day old is deleted and not started
+  scheduled: (_, env) => expireGuests(env).finally(() => startForgotten(env)),
 } satisfies ExportedHandler<Env>

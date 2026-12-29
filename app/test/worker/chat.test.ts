@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest"
-import { examples, explain } from "../../shared/explain"
+import { explain } from "../../shared/explain"
 import { validateDefinition } from "../../shared/validate"
 import { chat } from "../../worker/chat"
 import { setModelForTests } from "../../worker/model"
@@ -15,7 +15,7 @@ const broken = {
   ...formDef(),
   formula: { looks_forged: { field: "form.signed" } },
 }
-const nothing = { draft: null, explanation: [], examples: [] }
+const nothing = { draft: null, explanation: [] }
 
 describe("chat", () => {
   it("asks a question about a vague rule and drafts nothing", async () => {
@@ -42,7 +42,7 @@ describe("chat", () => {
     })
     expect(await chat(model, say("Not too high"))).toMatchObject(nothing)
   })
-  it("returns a valid draft with an explanation and examples made by code", async () => {
+  it("returns a valid draft with an explanation made by code, and leaves the examples to the browser", async () => {
     const model = scripted({ chat: () => drafted(formDef()) })
     const r = await chat(model, say(formDef().sentence))
     const checked = validateDefinition(formDef())
@@ -51,8 +51,8 @@ describe("chat", () => {
     expect(r.draft).toEqual(checked.definition)
     expect(r.explanation).toEqual(explain(checked.definition))
     expect(r.explanation.length).toBeGreaterThan(0)
-    expect(r.examples).toEqual(examples(checked.definition))
-    expect(r.examples.length).toBeGreaterThanOrEqual(2)
+    // They take longer than a request on the free plan may
+    expect(r).not.toHaveProperty("examples")
   })
   it("sends the errors back once and takes the repaired draft", async () => {
     const model = scripted({

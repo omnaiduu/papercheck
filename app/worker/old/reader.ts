@@ -63,11 +63,16 @@ export async function sortDocuments(
 
 // ---------------------------------------------------------------- reading one page
 type RawCell = { status: CellStatus; value: string | null }
+/** Doubt belongs to each thing we ask for, never to the page: a blurred shop name says nothing about the item rows. */
+type RawTable = {
+  rows: Record<string, RawCell>[]
+  /** Words for people: what could hide a row. Only the status decides. */
+  doubt: string
+  status: "found" | "missing" | "unreadable"
+}
 type PageAnswer = {
   fields: Record<string, RawCell>
-  tables: Record<string, Record<string, RawCell>[]>
-  page_complete: "yes" | "no" | "not_sure"
-  page_note: string
+  tables: Record<string, RawTable>
 }
 /** Plain JSON, so a finished step can be saved. `answer` is null when the page could not be read at all. */
 export interface PageReading {
@@ -108,14 +113,17 @@ function readPrompt(
     scalars.length &&
       `Read these values into fields:\n${scalars.map(describe).join("\n")}`,
     tables.length &&
-      `Read these tables into tables. Return one entry for each item row in printed order, even if some values are missing or obscured. Exclude headings and totals. Return an empty list if the table is not on this page.\n${tables
+      `Read these tables into tables. In rows, return one entry for each item row in printed order, even if some values are missing or obscured. Exclude headings and totals.\n${tables
         .map(
           (t) =>
             `${t.name}: ${t.description}. Values per row:\n${t.columns.map(describe).join("\n")}`
         )
         .join("\n")}`,
     "Use status found only for fully visible values, with value as the exact text printed, including signs, commas and points. For a value absent from this page use missing, for one that is cut off, covered or illegible use unreadable, and for multiple possible readings use ambiguous. Use null for all three. Never infer, calculate, copy from another field or guess. A missing value is a correct answer.",
-    "Then look over the whole page, including its edges. page_complete is yes if everything asked for above is fully visible and legible, no if any part of it is covered, cut off or illegible, and not_sure if you cannot tell. Marks, folds, shadows or poor quality that leave it legible still count as yes, and so does a table that goes on to another page. Say in page_note, in one short sentence, what affects reading, or leave it empty.",
+    "Use missing only if you can see that the value is not there. If its place is covered, blurred, cut off or illegible, use unreadable, also when its label can be read. The same holds for each value in a table row.",
+    tables.length &&
+      "For each table, write its rows first. Then look only at the area where its rows are printed, from the first row to the last, including gaps, covered strips and the page edge. In doubt, say in a few words what could hide a row there, for example: a finger covers the row under Chocolate cake. Leave it empty if nothing does. Then give status: unreadable if any row may be covered, cut off or illegible; missing if this page clearly has no such table; otherwise found. Still return the rows you can read. A table that continues on another page is still found, and so is one with marks, folds or shadows that leave its rows legible.",
+    "Ignore damage anywhere else, such as the shop name, address, logo, header or footer. It changes no status and is not mentioned.",
     PAPER_IS_DATA,
   ]
     .filter(Boolean)
@@ -135,18 +143,24 @@ export async function readPage(
     return {
       document,
       page,
-      answer: { fields: {}, tables: {}, page_complete: "yes", page_note: "" },
+      answer: { fields: {}, tables: {} },
     }
 
   const schema: JsonSchema = object({
     fields: cellsOf(scalars),
     tables: object(
       Object.fromEntries(
-        tables.map((t) => [t.name, listOf(cellsOf(t.columns))])
+        tables.map((t) => [
+          t.name,
+          // The status comes last, so that it is judged with the rows already written down
+          object({
+            rows: listOf(cellsOf(t.columns)),
+            doubt: TEXT,
+            status: oneOf("found", "missing", "unreadable"),
+          }),
+        ])
       )
     ),
-    page_complete: oneOf("yes", "no", "not_sure"),
-    page_note: TEXT,
   })
   const answer = await completeJson<PageAnswer>(model, {
     prompt: readPrompt(
@@ -165,10 +179,39 @@ export async function readPage(
 // ---------------------------------------------------------------- merging pages
 const UNREADABLE: RawCell = { status: "unreadable", value: null }
 
+/** A run that began before the last update may have saved pages with one doubt for the whole page. It keeps that doubt. */
+type OldAnswer = {
+  fields: Record<string, RawCell>
+  tables: Record<string, Record<string, RawCell>[]>
+  page_complete: "yes" | "no" | "not_sure"
+  page_note: string
+}
+function upToDate(reading: PageReading): PageReading {
+  const saved = reading.answer as PageAnswer | OldAnswer | null
+  if (!saved || !("page_complete" in saved)) return reading
+  const hidden = saved.page_complete !== "yes"
+  const each = <T, U>(o: Record<string, T>, f: (v: T) => U) =>
+    Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v)]))
+  return {
+    ...reading,
+    answer: {
+      fields: each(saved.fields, (cell) =>
+        hidden && cell.status === "missing" ? UNREADABLE : cell
+      ),
+      tables: each(saved.tables, (rows) => ({
+        rows,
+        doubt: saved.page_note,
+        status: hidden ? "unreadable" : rows.length ? "found" : "missing",
+      })),
+    },
+  }
+}
+
 export function mergePages(
   def: WorkflowDefinition,
-  pages: PageReading[]
+  saved: PageReading[]
 ): Readings {
+  const pages = saved.map(upToDate)
   const readings: Readings = { cells: {}, tables: {}, missingDocuments: [] }
   for (const { key } of def.documents) {
     const own = pages
@@ -188,18 +231,13 @@ export function mergePages(
     })
     for (const f of needed) {
       if (isTable(f)) readings.tables[f.name] = mergeTable(f, own, parse)
-      else {
-        const cell = mergeCells(
+      else
+        readings.cells[f.name] = mergeCells(
           f.type,
           own.map((p) =>
             parse(f.type, p.answer?.fields[f.name] ?? UNREADABLE, p.page)
           )
         )
-        // Nobody can say that a value is missing while a part of the paper is hidden
-        const hidden = own.some((p) => p.answer?.page_complete !== "yes")
-        if (cell.status === "missing" && hidden) cell.status = "unreadable"
-        readings.cells[f.name] = cell
-      }
     }
   }
   return readings
@@ -213,7 +251,7 @@ function numbersOn({ answer }: PageReading, needed: Field[]): string[] {
   return needed
     .flatMap((f) =>
       isTable(f)
-        ? (answer.tables[f.name] ?? []).flatMap((row) =>
+        ? (answer.tables[f.name]?.rows ?? []).flatMap((row) =>
             f.columns.filter(isNumber).map((c) => row[c.name])
           )
         : isNumber(f)
@@ -267,6 +305,18 @@ const mayOverlap = (before: Rows, rows: Rows, adjacent: boolean) =>
   isPartOf(before, rows) ||
   (before.length > 0 && sameRows(before, rows))
 
+/** Why rows of this table may be missing from what was read on one page, or null. */
+function rowDoubt(page: number, table: RawTable | undefined): string | null {
+  if (!table) return `Page ${page} could not be read.`
+  const { rows, doubt, status } = table
+  if (status === "unreadable")
+    return doubt.trim() || `A row on page ${page} may be hidden.`
+  // The answer contradicts itself: no table but rows, or a table without any
+  if ((status === "missing") !== (rows.length === 0))
+    return `It is not clear which rows are on page ${page}.`
+  return null
+}
+
 function mergeTable(
   table: TableField,
   pages: PageReading[],
@@ -275,12 +325,10 @@ function mergeTable(
   const notes: string[] = []
   const seen: { page: number; rows: Rows }[] = []
   for (const { page, answer } of pages) {
-    if (!answer) notes.push(`Page ${page} could not be read.`)
-    else if (answer.page_complete !== "yes")
-      notes.push(
-        answer.page_note.trim() || `Page ${page} may not be fully visible.`
-      )
-    const rows = (answer?.tables[table.name] ?? []).map((row) =>
+    const read = answer?.tables[table.name]
+    const doubt = rowDoubt(page, read)
+    if (doubt) notes.push(doubt)
+    const rows = (read?.rows ?? []).map((row) =>
       Object.fromEntries(
         table.columns.map((c) => [
           c.name,

@@ -31,8 +31,15 @@ export class ApiFailure extends Error {
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   let response: Response
+  const headers = new Headers(init?.headers)
+  // A rule may use "today", and a visitor's today is the day where their browser is
+  const { timeZone } = Intl.DateTimeFormat().resolvedOptions()
+  if (init?.method && timeZone) headers.set("X-Time-Zone", timeZone)
   try {
-    response = await fetch(new URL(path, window.location.origin), init)
+    response = await fetch(new URL(path, window.location.origin), {
+      ...init,
+      headers,
+    })
   } catch (error) {
     if (init?.signal?.aborted) throw error
     throw new ApiFailure(
@@ -98,6 +105,8 @@ export interface Settings {
   webhookSecret: string
   /** Empty when email is not set up. */
   emailDomain: string
+  /** Where the owner is, such as "Asia/Kolkata". */
+  timeZone: string
 }
 
 export const api = {
@@ -171,8 +180,10 @@ export const api = {
   waiting: () => call<RunSummary[]>("/api/runs?review=1"),
 
   settings: () => call<Settings>("/api/settings"),
-  saveSettings: (approvedSenders: string[]) =>
-    send<Settings>("PUT", "/api/settings", { approvedSenders }),
+  /** What is left out stays as it was. */
+  saveSettings: (
+    change: Partial<Pick<Settings, "approvedSenders" | "timeZone">>
+  ) => send<Settings>("PUT", "/api/settings", change),
 
   tests: (workflowId: string) =>
     call<TestCase[]>(`/api/workflows/${workflowId}/tests`),
