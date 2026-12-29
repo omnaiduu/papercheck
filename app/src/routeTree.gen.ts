@@ -10,33 +10,174 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ReviewRouteImport } from './routes/review'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as RunsIdRouteImport } from './routes/runs.$id'
+import { Route as WorkflowsIdRouteImport } from './routes/workflows.$id'
+import { Route as WorkflowsNewRouteImport } from './routes/workflows.new'
+import { Route as WorkflowsIdIndexRouteImport } from './routes/workflows.$id.index'
+import { Route as WorkflowsIdRunsRouteImport } from './routes/workflows.$id.runs'
+import { Route as WorkflowsIdSettingsRouteImport } from './routes/workflows.$id.settings'
+import { Route as WorkflowsIdTestsRouteImport } from './routes/workflows.$id.tests'
+import { Route as WorkflowsIdCheckRouteImport } from './routes/workflows.$id_.check'
+import { Route as WorkflowsIdEditRouteImport } from './routes/workflows.$id_.edit'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewRoute = ReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RunsIdRoute = RunsIdRouteImport.update({
+  id: '/runs/$id',
+  path: '/runs/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkflowsIdRoute = WorkflowsIdRouteImport.update({
+  id: '/workflows/$id',
+  path: '/workflows/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkflowsNewRoute = WorkflowsNewRouteImport.update({
+  id: '/workflows/new',
+  path: '/workflows/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkflowsIdIndexRoute = WorkflowsIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => WorkflowsIdRoute,
+} as any)
+const WorkflowsIdRunsRoute = WorkflowsIdRunsRouteImport.update({
+  id: '/runs',
+  path: '/runs',
+  getParentRoute: () => WorkflowsIdRoute,
+} as any)
+const WorkflowsIdSettingsRoute = WorkflowsIdSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => WorkflowsIdRoute,
+} as any)
+const WorkflowsIdTestsRoute = WorkflowsIdTestsRouteImport.update({
+  id: '/tests',
+  path: '/tests',
+  getParentRoute: () => WorkflowsIdRoute,
+} as any)
+const WorkflowsIdCheckRoute = WorkflowsIdCheckRouteImport.update({
+  id: '/workflows/$id_/check',
+  path: '/workflows/$id/check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkflowsIdEditRoute = WorkflowsIdEditRouteImport.update({
+  id: '/workflows/$id_/edit',
+  path: '/workflows/$id/edit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/review': typeof ReviewRoute
+  '/settings': typeof SettingsRoute
+  '/runs/$id': typeof RunsIdRoute
+  '/workflows/$id': typeof WorkflowsIdRouteWithChildren
+  '/workflows/new': typeof WorkflowsNewRoute
+  '/workflows/$id/runs': typeof WorkflowsIdRunsRoute
+  '/workflows/$id/settings': typeof WorkflowsIdSettingsRoute
+  '/workflows/$id/tests': typeof WorkflowsIdTestsRoute
+  '/workflows/$id/check': typeof WorkflowsIdCheckRoute
+  '/workflows/$id/edit': typeof WorkflowsIdEditRoute
+  '/workflows/$id/': typeof WorkflowsIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/review': typeof ReviewRoute
+  '/settings': typeof SettingsRoute
+  '/runs/$id': typeof RunsIdRoute
+  '/workflows/new': typeof WorkflowsNewRoute
+  '/workflows/$id/runs': typeof WorkflowsIdRunsRoute
+  '/workflows/$id/settings': typeof WorkflowsIdSettingsRoute
+  '/workflows/$id/tests': typeof WorkflowsIdTestsRoute
+  '/workflows/$id/check': typeof WorkflowsIdCheckRoute
+  '/workflows/$id/edit': typeof WorkflowsIdEditRoute
+  '/workflows/$id': typeof WorkflowsIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/review': typeof ReviewRoute
+  '/settings': typeof SettingsRoute
+  '/runs/$id': typeof RunsIdRoute
+  '/workflows/$id': typeof WorkflowsIdRouteWithChildren
+  '/workflows/new': typeof WorkflowsNewRoute
+  '/workflows/$id/runs': typeof WorkflowsIdRunsRoute
+  '/workflows/$id/settings': typeof WorkflowsIdSettingsRoute
+  '/workflows/$id/tests': typeof WorkflowsIdTestsRoute
+  '/workflows/$id_/check': typeof WorkflowsIdCheckRoute
+  '/workflows/$id_/edit': typeof WorkflowsIdEditRoute
+  '/workflows/$id/': typeof WorkflowsIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/review'
+    | '/settings'
+    | '/runs/$id'
+    | '/workflows/$id'
+    | '/workflows/new'
+    | '/workflows/$id/runs'
+    | '/workflows/$id/settings'
+    | '/workflows/$id/tests'
+    | '/workflows/$id/check'
+    | '/workflows/$id/edit'
+    | '/workflows/$id/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/review'
+    | '/settings'
+    | '/runs/$id'
+    | '/workflows/new'
+    | '/workflows/$id/runs'
+    | '/workflows/$id/settings'
+    | '/workflows/$id/tests'
+    | '/workflows/$id/check'
+    | '/workflows/$id/edit'
+    | '/workflows/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/review'
+    | '/settings'
+    | '/runs/$id'
+    | '/workflows/$id'
+    | '/workflows/new'
+    | '/workflows/$id/runs'
+    | '/workflows/$id/settings'
+    | '/workflows/$id/tests'
+    | '/workflows/$id_/check'
+    | '/workflows/$id_/edit'
+    | '/workflows/$id/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ReviewRoute: typeof ReviewRoute
+  SettingsRoute: typeof SettingsRoute
+  RunsIdRoute: typeof RunsIdRoute
+  WorkflowsIdRoute: typeof WorkflowsIdRouteWithChildren
+  WorkflowsNewRoute: typeof WorkflowsNewRoute
+  WorkflowsIdCheckRoute: typeof WorkflowsIdCheckRoute
+  WorkflowsIdEditRoute: typeof WorkflowsIdEditRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +189,113 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/review': {
+      id: '/review'
+      path: '/review'
+      fullPath: '/review'
+      preLoaderRoute: typeof ReviewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/runs/$id': {
+      id: '/runs/$id'
+      path: '/runs/$id'
+      fullPath: '/runs/$id'
+      preLoaderRoute: typeof RunsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workflows/$id': {
+      id: '/workflows/$id'
+      path: '/workflows/$id'
+      fullPath: '/workflows/$id'
+      preLoaderRoute: typeof WorkflowsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workflows/new': {
+      id: '/workflows/new'
+      path: '/workflows/new'
+      fullPath: '/workflows/new'
+      preLoaderRoute: typeof WorkflowsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workflows/$id/': {
+      id: '/workflows/$id/'
+      path: '/'
+      fullPath: '/workflows/$id/'
+      preLoaderRoute: typeof WorkflowsIdIndexRouteImport
+      parentRoute: typeof WorkflowsIdRoute
+    }
+    '/workflows/$id/runs': {
+      id: '/workflows/$id/runs'
+      path: '/runs'
+      fullPath: '/workflows/$id/runs'
+      preLoaderRoute: typeof WorkflowsIdRunsRouteImport
+      parentRoute: typeof WorkflowsIdRoute
+    }
+    '/workflows/$id/settings': {
+      id: '/workflows/$id/settings'
+      path: '/settings'
+      fullPath: '/workflows/$id/settings'
+      preLoaderRoute: typeof WorkflowsIdSettingsRouteImport
+      parentRoute: typeof WorkflowsIdRoute
+    }
+    '/workflows/$id/tests': {
+      id: '/workflows/$id/tests'
+      path: '/tests'
+      fullPath: '/workflows/$id/tests'
+      preLoaderRoute: typeof WorkflowsIdTestsRouteImport
+      parentRoute: typeof WorkflowsIdRoute
+    }
+    '/workflows/$id_/check': {
+      id: '/workflows/$id_/check'
+      path: '/workflows/$id/check'
+      fullPath: '/workflows/$id/check'
+      preLoaderRoute: typeof WorkflowsIdCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workflows/$id_/edit': {
+      id: '/workflows/$id_/edit'
+      path: '/workflows/$id/edit'
+      fullPath: '/workflows/$id/edit'
+      preLoaderRoute: typeof WorkflowsIdEditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface WorkflowsIdRouteChildren {
+  WorkflowsIdRunsRoute: typeof WorkflowsIdRunsRoute
+  WorkflowsIdSettingsRoute: typeof WorkflowsIdSettingsRoute
+  WorkflowsIdTestsRoute: typeof WorkflowsIdTestsRoute
+  WorkflowsIdIndexRoute: typeof WorkflowsIdIndexRoute
+}
+
+const WorkflowsIdRouteChildren: WorkflowsIdRouteChildren = {
+  WorkflowsIdRunsRoute: WorkflowsIdRunsRoute,
+  WorkflowsIdSettingsRoute: WorkflowsIdSettingsRoute,
+  WorkflowsIdTestsRoute: WorkflowsIdTestsRoute,
+  WorkflowsIdIndexRoute: WorkflowsIdIndexRoute,
+}
+
+const WorkflowsIdRouteWithChildren = WorkflowsIdRoute._addFileChildren(
+  WorkflowsIdRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ReviewRoute: ReviewRoute,
+  SettingsRoute: SettingsRoute,
+  RunsIdRoute: RunsIdRoute,
+  WorkflowsIdRoute: WorkflowsIdRouteWithChildren,
+  WorkflowsNewRoute: WorkflowsNewRoute,
+  WorkflowsIdCheckRoute: WorkflowsIdCheckRoute,
+  WorkflowsIdEditRoute: WorkflowsIdEditRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

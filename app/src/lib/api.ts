@@ -1,0 +1,180 @@
+import type {
+  Analytics,
+  ApiError,
+  ChatMessage,
+  ChatReply,
+  Delivery,
+  Explanation,
+  RunDetail,
+  RunMode,
+  RunSummary,
+  Session,
+  TestCase,
+  Verdict,
+  Workflow,
+  WorkflowDefinition,
+  WorkflowStatus,
+  WorkflowSummary,
+} from "@shared/types"
+
+/** An answer from the server that is not a success. The message is written for people. */
+export class ApiFailure extends Error {
+  status: number
+  code: string
+  constructor(status: number, code: string, message: string) {
+    super(message)
+    this.status = status
+    this.code = code
+  }
+}
+
+async function call<T>(path: string, init?: RequestInit): Promise<T> {
+  let response: Response
+  try {
+    response = await fetch(new URL(path, window.location.origin), init)
+  } catch (error) {
+    if (init?.signal?.aborted) throw error
+    throw new ApiFailure(
+      0,
+      "offline",
+      "We could not reach the server. Check your connection and try again."
+    )
+  }
+  if (response.status === 204) return undefined as T
+  const body: unknown = await response.json().catch(() => null)
+  if (!response.ok) {
+    const known = (body as ApiError | null)?.error
+    throw new ApiFailure(
+      response.status,
+      known?.code ?? "unknown",
+      known?.message ?? "Something went wrong on the server. Try again."
+    )
+  }
+  if (body === null)
+    throw new ApiFailure(
+      response.status,
+      "bad_answer",
+      "The server sent an answer we could not read. Try again."
+    )
+  return body as T
+}
+
+const send = <T>(method: string, path: string, body?: unknown) =>
+  call<T>(path, {
+    method,
+    ...(body === undefined
+      ? {}
+      : {
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(body),
+        }),
+  })
+
+export interface PaperFile {
+  file: File
+  /** Document key, or null to let the app decide. */
+  document: string | null
+}
+function papers(files: PaperFile[]) {
+  const form = new FormData()
+  for (const f of files) form.append("files[]", f.file, f.file.name)
+  form.append("documents", JSON.stringify(files.map((f) => f.document)))
+  return form
+}
+const post = <T>(path: string, form: FormData) =>
+  call<T>(path, { method: "POST", body: form })
+
+export interface RunFilters {
+  mode?: RunMode
+  verdict?: Verdict
+  review?: boolean
+}
+
+export interface Settings {
+  approvedSenders: string[]
+  webhookSecret: string
+  /** Empty when email is not set up. */
+  emailDomain: string
+}
+
+export const api = {
+  health: () => call<{ ok: boolean; fake: boolean }>("/api/health"),
+  session: () => call<Session>("/api/session"),
+  signIn: (key: string) => send<Session>("POST", "/api/session", { key }),
+  signOut: () => send<Session | undefined>("DELETE", "/api/session"),
+
+  workflows: () => call<WorkflowSummary[]>("/api/workflows"),
+  workflow: (id: string) => call<Workflow>(`/api/workflows/${id}`),
+  createWorkflow: (definition: WorkflowDefinition) =>
+    send<Workflow>("POST", "/api/workflows", { definition }),
+  updateWorkflow: (id: string, definition: WorkflowDefinition) =>
+    send<Workflow>("PUT", `/api/workflows/${id}`, { definition }),
+  deleteWorkflow: (id: string) => send<void>("DELETE", `/api/workflows/${id}`),
+  setStatus: (id: string, status: WorkflowStatus) =>
+    send<Workflow>("POST", `/api/workflows/${id}/status`, { status }),
+  createKey: (id: string) =>
+    send<{ key: string }>("POST", `/api/workflows/${id}/key`),
+  chat: (messages: ChatMessage[], workflowId?: string) =>
+    send<ChatReply>("POST", "/api/chat", { messages, workflowId }),
+
+  runs: (workflowId: string, filters: RunFilters = {}, before?: string) => {
+    const q = new URLSearchParams()
+    if (filters.mode) q.set("mode", filters.mode)
+    if (filters.verdict) q.set("verdict", filters.verdict)
+    if (filters.review) q.set("review", "1")
+    if (before) q.set("before", before)
+    const query = q.size ? `?${q}` : ""
+    return call<RunSummary[]>(`/api/workflows/${workflowId}/runs${query}`)
+  },
+  startRun: (
+    workflowId: string,
+    files: PaperFile[],
+    mode: RunMode,
+    expected?: Verdict
+  ) => {
+    const form = papers(files)
+    form.append("mode", mode)
+    if (expected) form.append("expected", expected)
+    return post<RunSummary>(`/api/workflows/${workflowId}/runs`, form)
+  },
+  run: (id: string) => call<RunDetail>(`/api/runs/${id}`),
+  explainRun: (id: string) =>
+    send<Explanation>("POST", `/api/runs/${id}/explain`),
+  reviewRun: (
+    id: string,
+    review: {
+      verdict: Verdict
+      note: string
+      corrections?: Record<string, string>
+    }
+  ) => send<RunDetail>("POST", `/api/runs/${id}/review`, review),
+  retryDelivery: (id: string) =>
+    send<Delivery>("POST", `/api/deliveries/${id}/retry`),
+
+  waiting: () => call<RunSummary[]>("/api/runs?review=1"),
+
+  settings: () => call<Settings>("/api/settings"),
+  saveSettings: (approvedSenders: string[]) =>
+    send<Settings>("PUT", "/api/settings", { approvedSenders }),
+
+  tests: (workflowId: string) =>
+    call<TestCase[]>(`/api/workflows/${workflowId}/tests`),
+  addTest: (
+    workflowId: string,
+    name: string,
+    expected: Verdict,
+    files: PaperFile[]
+  ) => {
+    const form = papers(files)
+    form.append("name", name)
+    form.append("expected", expected)
+    return post<TestCase>(`/api/workflows/${workflowId}/tests`, form)
+  },
+  deleteTest: (id: string) => send<void>("DELETE", `/api/tests/${id}`),
+  runTest: (id: string) => send<RunSummary>("POST", `/api/tests/${id}/run`),
+  runTests: (workflowId: string) =>
+    send<RunSummary[]>("POST", `/api/workflows/${workflowId}/tests/run`),
+
+  analytics: (workflowId: string, days: number) =>
+    call<Analytics>(`/api/workflows/${workflowId}/analytics?days=${days}`),
+}
