@@ -339,3 +339,15 @@ The plan is in the [handoff](HANDOFF.md) and waits for the owner's yes. Email in
 **Writing tests first found gaps in our own contract.** Example: "more than 3 days needs a certificate". Our wording made a 2-day request without a certificate "not sure". It should pass, because the certificate is not needed. We changed the rule and its tests before any code existed.
 
 **PDF pages.** PDFium (WebAssembly) turns a page into a sharp JPEG in about 0.1 seconds in the local Workers runtime; 17 tests pass. Cloudflare's documents are unclear about the processing limit for this on the free plan. Only a deployment can settle it.
+
+## 29 December 2026 — The app runs locally, and clicking through it found a bug
+
+**State.** The rule engine (483 tests), the server (192 tests) and the website (21 tests) are written and joined. Everything runs on one computer with `npm run dev`; saved answers stand in for the model.
+
+**Checked by hand in a real browser.** Six sets of sample papers gave the right answer: a signed leave form (pass), more days than the balance (problem), a blotted amount (not sure), a claim that adds up (pass), a deposit that is too high (problem), and one raised price in a delivery set (problem). The analytics page matched the runs. These are saved answers, so this proves the plumbing, not the reading.
+
+**Found by clicking, missed by every test.** A double click on "Check papers" started two runs, so an email or webhook could have gone out twice. It is being fixed on the website and on the server.
+
+**A design mistake.** Our own contract let any visitor open any run, including papers sent by email. Workflows will be private unless the owner makes them public, and visitors will only see runs of the sample papers.
+
+**Working now.** Three agents review code they did not write: the engine, the server and the look of the website.
