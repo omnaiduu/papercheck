@@ -457,3 +457,13 @@ Orders reached all marks. Receipts missed two: too many "not sure", and 59% of v
 ## 29 December 2026 — How to make agents' mistakes fail early
 
 A researching agent tried tRPC, Drizzle and other tools on a copy of the app and made real mistakes to see what each tool says. [Report](reviews/2026-12-29-type-safety.md), with trial code beside it. tRPC and Drizzle work on this stack, with four traps: a helper that loses the visitor's cookie, forgotten `await`s that the usual rule misses, D1's limit of 100 values in a query, and a Drizzle command that forgets indexes. Of seven earlier bugs, fast-check would have found two and types none. Types stop wrong names and shapes, not wrong decisions. The extra tools wait for the owner's choice.
+
+## 29 December 2026 — Doubt belongs to each value: useful, but not proven
+
+**The owner's idea.** Do not ask whether the whole page is readable. Every value already says if it cannot be read, so a list should too. An earlier test supports it: on 20 damaged pages the separate question caught nothing extra.
+
+**Test.** 120 new pages, marks fixed before. Clear receipts answered right: 44 of 60, against 5 with the old reader, and none wrong. But with a covered item row 3 of 40 passed (old: 1), and with a covered total 3 of 20 (old: 1). Three of five marks missed. [Details](../eval/results/field_doubt/README.md).
+
+**Also today.** The last five bugs of the review are fixed. The website and server talk through tRPC, the database code is on Drizzle, and a workflow is described once in Zod. A comparison of old and new database code as four different people found no difference, and it caught seven privacy faults planted on purpose. The screens are clearer. 1,330 tests pass. None of this is online yet.
+
+**A wrong pass found by random tests.** A delivery row whose name cannot be read was left out of the comparison, although it may be the same item. No review had seen it. It is being fixed before the next deploy.

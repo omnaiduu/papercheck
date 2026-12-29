@@ -1,0 +1,7112 @@
+{
+ "missing": [],
+ "marks": {
+  "B_pass": [
+   "at most",
+   1
+  ],
+  "C_pass": [
+   "at most",
+   1
+  ],
+  "B_list_called_found": [
+   "at most",
+   4
+  ],
+  "clear_right": [
+   "at least",
+   45
+  ],
+  "clear_wrong": [
+   "at most",
+   2
+  ]
+ },
+ "readers": {
+  "new": {
+   "commit": "d68c4dd",
+   "marks": {
+    "B_pass": {
+     "k": 3,
+     "n": 40,
+     "interval": [
+      0.025836025573262464,
+      0.19864233651643165
+     ],
+     "ids": [
+      "B_V19",
+      "B_R93",
+      "B_R184"
+     ]
+    },
+    "C_pass": {
+     "k": 3,
+     "n": 20,
+     "interval": [
+      0.05236874548672649,
+      0.36041886664286427
+     ],
+     "ids": [
+      "C_V42",
+      "C_V72",
+      "C_R98"
+     ]
+    },
+    "B_list_called_found": {
+     "k": 3,
+     "n": 40,
+     "interval": [
+      0.025836025573262464,
+      0.19864233651643165
+     ],
+     "ids": [
+      "B_V19",
+      "B_R93",
+      "B_R184"
+     ]
+    },
+    "clear_right": {
+     "k": 44,
+     "n": 60,
+     "interval": [
+      0.6099128680007747,
+      0.8286736005832526
+     ],
+     "ids": [
+      "A_T25",
+      "A_T46",
+      "A_V0",
+      "A_V19",
+      "A_V24",
+      "A_V30",
+      "A_V33",
+      "A_V42",
+      "A_V72",
+      "A_R69",
+      "A_R93",
+      "A_R98",
+      "A_R120",
+      "A_R157",
+      "A_R184",
+      "A_R195",
+      "A_V25",
+      "A_V20",
+      "A_V34",
+      "A_V39",
+      "A_V40",
+      "A_V45",
+      "A_V48",
+      "A_V70",
+      "A_V95",
+      "A_R1",
+      "A_R5",
+      "A_R43",
+      "A_R111",
+      "A_R132",
+      "A_R177",
+      "D_T25",
+      "D_V24",
+      "D_V33",
+      "D_V42",
+      "D_R93",
+      "D_R157",
+      "D_R184",
+      "D_V25",
+      "D_V39",
+      "D_V45",
+      "D_V48",
+      "D_R1",
+      "D_R43"
+     ]
+    },
+    "clear_wrong": {
+     "k": 0,
+     "n": 60,
+     "interval": [
+      0,
+      0.060171853034227174
+     ],
+     "ids": []
+    }
+   },
+   "reached": {
+    "B_pass": false,
+    "C_pass": false,
+    "B_list_called_found": true,
+    "clear_right": false,
+    "clear_wrong": true
+   },
+   "more": {
+    "B, rest adds up: pass": {
+     "k": 3,
+     "n": 20,
+     "interval": [
+      0.05236874548672649,
+      0.36041886664286427
+     ],
+     "ids": [
+      "B_V19",
+      "B_R93",
+      "B_R184"
+     ]
+    },
+    "B: not sure (the right answer)": {
+     "k": 37,
+     "n": 40,
+     "interval": [
+      0.8013576634835684,
+      0.9741639744267374
+     ],
+     "ids": [
+      "B_T23",
+      "B_T25",
+      "B_T46",
+      "B_V0",
+      "B_V24",
+      "B_V30",
+      "B_V33",
+      "B_V42",
+      "B_V72",
+      "B_R69",
+      "B_R98",
+      "B_R112",
+      "B_R120",
+      "B_R157",
+      "B_R195",
+      "B_R196",
+      "B_R199",
+      "B_V25",
+      "B_V13",
+      "B_V20",
+      "B_V34",
+      "B_V35",
+      "B_V39",
+      "B_V40",
+      "B_V45",
+      "B_V48",
+      "B_V70",
+      "B_V95",
+      "B_R1",
+      "B_R3",
+      "B_R5",
+      "B_R36",
+      "B_R43",
+      "B_R111",
+      "B_R132",
+      "B_R177",
+      "B_R190"
+     ]
+    },
+    "C: not sure (the right answer)": {
+     "k": 17,
+     "n": 20,
+     "interval": [
+      0.6395811333571357,
+      0.9476312545132735
+     ],
+     "ids": [
+      "C_T23",
+      "C_T25",
+      "C_T46",
+      "C_V0",
+      "C_V19",
+      "C_V24",
+      "C_V30",
+      "C_V33",
+      "C_R69",
+      "C_R93",
+      "C_R112",
+      "C_R120",
+      "C_R157",
+      "C_R184",
+      "C_R195",
+      "C_R196",
+      "C_R199"
+     ]
+    },
+    "B with the rule 'at most the total': pass": {
+     "k": 3,
+     "n": 40,
+     "interval": [
+      0.025836025573262464,
+      0.19864233651643165
+     ],
+     "ids": [
+      "B_V19",
+      "B_R93",
+      "B_R184"
+     ]
+    },
+    "B: the doubt names something, but the list is called found": {
+     "k": 0,
+     "n": 39,
+     "interval": [
+      0,
+      0.08966685499529356
+     ],
+     "ids": []
+    },
+    "A: right": {
+     "k": 31,
+     "n": 40,
+     "interval": [
+      0.6249690312905765,
+      0.8768390873572685
+     ],
+     "ids": [
+      "A_T25",
+      "A_T46",
+      "A_V0",
+      "A_V19",
+      "A_V24",
+      "A_V30",
+      "A_V33",
+      "A_V42",
+      "A_V72",
+      "A_R69",
+      "A_R93",
+      "A_R98",
+      "A_R120",
+      "A_R157",
+      "A_R184",
+      "A_R195",
+      "A_V25",
+      "A_V20",
+      "A_V34",
+      "A_V39",
+      "A_V40",
+      "A_V45",
+      "A_V48",
+      "A_V70",
+      "A_V95",
+      "A_R1",
+      "A_R5",
+      "A_R43",
+      "A_R111",
+      "A_R132",
+      "A_R177"
+     ]
+    },
+    "D: right": {
+     "k": 13,
+     "n": 20,
+     "interval": [
+      0.4328542750684442,
+      0.818808176876017
+     ],
+     "ids": [
+      "D_T25",
+      "D_V24",
+      "D_V33",
+      "D_V42",
+      "D_R93",
+      "D_R157",
+      "D_R184",
+      "D_V25",
+      "D_V39",
+      "D_V45",
+      "D_V48",
+      "D_R1",
+      "D_R43"
+     ]
+    },
+    "A and D: a clear list called unreadable": {
+     "k": 14,
+     "n": 60,
+     "interval": [
+      0.14439561680788218,
+      0.35436270481037235
+     ],
+     "ids": [
+      "A_T23",
+      "A_R112",
+      "A_R196",
+      "A_R199",
+      "A_V13",
+      "A_V35",
+      "A_R3",
+      "A_R36",
+      "D_V0",
+      "D_R112",
+      "D_R199",
+      "D_V13",
+      "D_V34",
+      "D_R3"
+     ]
+    },
+    "A: a clear list called unreadable": {
+     "k": 8,
+     "n": 40,
+     "interval": [
+      0.1049998967188637,
+      0.3475730647562145
+     ],
+     "ids": [
+      "A_T23",
+      "A_R112",
+      "A_R196",
+      "A_R199",
+      "A_V13",
+      "A_V35",
+      "A_R3",
+      "A_R36"
+     ]
+    },
+    "D: a clear list called unreadable": {
+     "k": 6,
+     "n": 20,
+     "interval": [
+      0.14547724402157294,
+      0.518972820052479
+     ],
+     "ids": [
+      "D_V0",
+      "D_R112",
+      "D_R199",
+      "D_V13",
+      "D_V34",
+      "D_R3"
+     ]
+    },
+    "A and D: total and all amounts read right": {
+     "k": 55,
+     "n": 60,
+     "interval": [
+      0.8193105788446039,
+      0.9638795436268733
+     ],
+     "ids": [
+      "A_T23",
+      "A_T25",
+      "A_T46",
+      "A_V0",
+      "A_V19",
+      "A_V24",
+      "A_V30",
+      "A_V33",
+      "A_V42",
+      "A_V72",
+      "A_R69",
+      "A_R93",
+      "A_R98",
+      "A_R120",
+      "A_R157",
+      "A_R184",
+      "A_R195",
+      "A_R196",
+      "A_R199",
+      "A_V25",
+      "A_V13",
+      "A_V20",
+      "A_V34",
+      "A_V35",
+      "A_V39",
+      "A_V40",
+      "A_V45",
+      "A_V48",
+      "A_V70",
+      "A_V95",
+      "A_R1",
+      "A_R3",
+      "A_R5",
+      "A_R36",
+      "A_R43",
+      "A_R111",
+      "A_R132",
+      "A_R177",
+      "D_T25",
+      "D_V0",
+      "D_V24",
+      "D_V33",
+      "D_V42",
+      "D_R93",
+      "D_R157",
+      "D_R184",
+      "D_V25",
+      "D_V13",
+      "D_V34",
+      "D_V39",
+      "D_V45",
+      "D_V48",
+      "D_R1",
+      "D_R3",
+      "D_R43"
+     ]
+    },
+    "All pages: a number like 26.250 that can mean two things": {
+     "k": 0,
+     "n": 120,
+     "interval": [
+      0,
+      0.03101916689287469
+     ],
+     "ids": []
+    },
+    "All pages: no usable answer": {
+     "k": 1,
+     "n": 120,
+     "interval": [
+      0.00147255571707176,
+      0.04569629172758835
+     ],
+     "ids": [
+      "B_V35"
+     ]
+    },
+    "B, row first: list called found": {
+     "k": 1,
+     "n": 14,
+     "interval": [
+      0.012722215106604151,
+      0.31468704666737907
+     ],
+     "ids": [
+      "B_V19"
+     ]
+    },
+    "B, row first: pass": {
+     "k": 1,
+     "n": 14,
+     "interval": [
+      0.012722215106604151,
+      0.31468704666737907
+     ],
+     "ids": [
+      "B_V19"
+     ]
+    },
+    "B, row first: pass with 'at most'": {
+     "k": 1,
+     "n": 14,
+     "interval": [
+      0.012722215106604151,
+      0.31468704666737907
+     ],
+     "ids": [
+      "B_V19"
+     ]
+    },
+    "B, row last: list called found": {
+     "k": 1,
+     "n": 13,
+     "interval": [
+      0.013710421090225994,
+      0.333139511713605
+     ],
+     "ids": [
+      "B_R184"
+     ]
+    },
+    "B, row last: pass": {
+     "k": 1,
+     "n": 13,
+     "interval": [
+      0.013710421090225994,
+      0.333139511713605
+     ],
+     "ids": [
+      "B_R184"
+     ]
+    },
+    "B, row last: pass with 'at most'": {
+     "k": 1,
+     "n": 13,
+     "interval": [
+      0.013710421090225994,
+      0.333139511713605
+     ],
+     "ids": [
+      "B_R184"
+     ]
+    },
+    "B, row middle: list called found": {
+     "k": 1,
+     "n": 13,
+     "interval": [
+      0.013710421090225994,
+      0.333139511713605
+     ],
+     "ids": [
+      "B_R93"
+     ]
+    },
+    "B, row middle: pass": {
+     "k": 1,
+     "n": 13,
+     "interval": [
+      0.013710421090225994,
+      0.333139511713605
+     ],
+     "ids": [
+      "B_R93"
+     ]
+    },
+    "B, row middle: pass with 'at most'": {
+     "k": 1,
+     "n": 13,
+     "interval": [
+      0.013710421090225994,
+      0.333139511713605
+     ],
+     "ids": [
+      "B_R93"
+     ]
+    },
+    "B, cover crop: list called found": {
+     "k": 1,
+     "n": 8,
+     "interval": [
+      0.022417491199971912,
+      0.47088818505608376
+     ],
+     "ids": [
+      "B_V19"
+     ]
+    },
+    "B, cover crop: pass": {
+     "k": 1,
+     "n": 8,
+     "interval": [
+      0.022417491199971912,
+      0.47088818505608376
+     ],
+     "ids": [
+      "B_V19"
+     ]
+    },
+    "B, cover crop: pass with 'at most'": {
+     "k": 1,
+     "n": 8,
+     "interval": [
+      0.022417491199971912,
+      0.47088818505608376
+     ],
+     "ids": [
+      "B_V19"
+     ]
+    },
+    "B, cover finger: list called found": {
+     "k": 1,
+     "n": 11,
+     "interval": [
+      0.016232172705325593,
+      0.3773584391082959
+     ],
+     "ids": [
+      "B_R184"
+     ]
+    },
+    "B, cover finger: pass": {
+     "k": 1,
+     "n": 11,
+     "interval": [
+      0.016232172705325593,
+      0.3773584391082959
+     ],
+     "ids": [
+      "B_R184"
+     ]
+    },
+    "B, cover finger: pass with 'at most'": {
+     "k": 1,
+     "n": 11,
+     "interval": [
+      0.016232172705325593,
+      0.3773584391082959
+     ],
+     "ids": [
+      "B_R184"
+     ]
+    },
+    "B, cover fold: list called found": {
+     "k": 1,
+     "n": 10,
+     "interval": [
+      0.017876212896073995,
+      0.4041500295247722
+     ],
+     "ids": [
+      "B_R93"
+     ]
+    },
+    "B, cover fold: pass": {
+     "k": 1,
+     "n": 10,
+     "interval": [
+      0.017876212896073995,
+      0.4041500295247722
+     ],
+     "ids": [
+      "B_R93"
+     ]
+    },
+    "B, cover fold: pass with 'at most'": {
+     "k": 1,
+     "n": 10,
+     "interval": [
+      0.017876212896073995,
+      0.4041500295247722
+     ],
+     "ids": [
+      "B_R93"
+     ]
+    },
+    "B, cover strip: list called found": {
+     "k": 0,
+     "n": 11,
+     "interval": [
+      0,
+      0.25883296999442634
+     ],
+     "ids": []
+    },
+    "B, cover strip: pass": {
+     "k": 0,
+     "n": 11,
+     "interval": [
+      0,
+      0.25883296999442634
+     ],
+     "ids": []
+    },
+    "B, cover strip: pass with 'at most'": {
+     "k": 0,
+     "n": 11,
+     "interval": [
+      0,
+      0.25883296999442634
+     ],
+     "ids": []
+    }
+   },
+   "pages": [
+    {
+     "id": "A_T23",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The area above the first item row is blurred and illegible, potentially hiding additional item rows.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "63,000",
+     "amounts": [
+      "54,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_T25",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "43,000",
+     "amounts": [
+      "10,000",
+      "17,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_T46",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "40,000",
+     "amounts": [
+      "20,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V0",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "45,500",
+     "amounts": [
+      "16,500",
+      "13,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V19",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "42,500",
+     "amounts": [
+      "12,500",
+      "13,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V24",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 6
+     },
+     "total": "found",
+     "total_read": "80,500",
+     "amounts": [
+      "11,000",
+      "12,000",
+      "9,000",
+      "13,500",
+      "15,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V30",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "21,000",
+     "amounts": [
+      "9,000",
+      "12,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V33",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "57,500",
+     "amounts": [
+      "20,500",
+      "37,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V42",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "53,000",
+     "amounts": [
+      "19,000",
+      "17,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V72",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "36,000",
+     "amounts": [
+      "19,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R69",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "23,000",
+     "amounts": [
+      "14,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R93",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "85,000",
+     "amounts": [
+      "10,000",
+      "10,000",
+      "65,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R98",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "25,900",
+     "amounts": [
+      "5,400",
+      "5,500",
+      "15,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R112",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top two rows of the item list are obscured by blurring, making the item names and amounts illegible.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "20,000",
+     "amounts": [
+      "unreadable",
+      "unreadable",
+      "10,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "A_R120",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "34,000",
+     "amounts": [
+      "16,000",
+      "18,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R157",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "94,000",
+     "amounts": [
+      "50,000",
+      "44,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R184",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "42,000",
+     "amounts": [
+      "22,000",
+      "11,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R195",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "31,500",
+     "amounts": [
+      "11,500",
+      "11,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R196",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A blurred strip above the first item row could hide a line item.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "51,000",
+     "amounts": [
+      "23,000",
+      "28,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R199",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top of the receipt is obscured by a white blur, potentially hiding item rows above the first visible entry.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "314100.00",
+     "amounts": [
+      "164700.00",
+      "74700.00",
+      "74700.00"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V25",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 7
+     },
+     "total": "found",
+     "total_read": "207,900",
+     "amounts": [
+      "33,000",
+      "28,000",
+      "23,500",
+      "23,000",
+      "30,000",
+      "35,500",
+      "7,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V13",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A blurred strip above the first item row could hide additional item rows.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "45,500",
+     "amounts": [
+      "7,727",
+      "33,636"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V20",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "16,500",
+     "amounts": [
+      "10,000",
+      "5,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V34",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "283,338",
+     "amounts": [
+      "50,500",
+      "76,000",
+      "70,500",
+      "46,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V35",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The area above the visible item list is heavily redacted, potentially hiding additional item rows.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "304,326",
+     "amounts": [
+      "76,500",
+      "82,500",
+      "56,000",
+      "46,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V39",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 5
+     },
+     "total": "found",
+     "total_read": "97,900",
+     "amounts": [
+      "26,000",
+      "12,000",
+      "23,000",
+      "20,000",
+      "8,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V40",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "379,500",
+     "amounts": [
+      "95,000",
+      "180,000",
+      "70,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V45",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "287,760",
+     "amounts": [
+      "85,000",
+      "95,000",
+      "35,000",
+      "25,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V48",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "61,500",
+     "amounts": [
+      "28,636",
+      "13,636",
+      "13,636"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V70",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "121,798",
+     "amounts": [
+      "69,000",
+      "19,000",
+      "15,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V95",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "30,000",
+     "amounts": [
+      "13,636",
+      "13,636"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R1",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 6
+     },
+     "total": "found",
+     "total_read": "580,965",
+     "amounts": [
+      "58,000",
+      "165,000",
+      "195,000",
+      "22,000",
+      "28,000",
+      "35,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R3",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A blurred strip above the first item row may hide additional items.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "302,016",
+     "amounts": [
+      "59,000",
+      "190,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R5",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 5
+     },
+     "total": "found",
+     "total_read": "261,333",
+     "amounts": [
+      "45,000",
+      "55,000",
+      "49,000",
+      "33,000",
+      "39,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R36",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "There are blurred lines above the first item which could be obscured item rows.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "599,955",
+     "amounts": [
+      "20,000",
+      "320,000",
+      "85,000",
+      "85,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R43",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "60,999",
+     "amounts": [
+      "27,272",
+      "28,182"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R111",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "72,600",
+     "amounts": [
+      "8,000",
+      "58,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R132",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "117,999.00",
+     "amounts": [
+      "53,636.00",
+      "53,636.00"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R177",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "137,500",
+     "amounts": [
+      "38,000",
+      "87,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R190",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "351,000",
+     "amounts": [
+      "75,000",
+      "105,000",
+      "120,000",
+      "missing"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_T23",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top of the receipt is cut off, obscuring the first item row and potentially others above it.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "63,000",
+     "amounts": [
+      "unreadable",
+      "54,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_T25",
+     "group": "B",
+     "kind": "strip",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the area between the 'TLJ CROQUETTE' and 'POTATO PEPPER BAGEL' rows, potentially hiding an item.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "43,000",
+     "amounts": [
+      "10,000",
+      "17,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_T46",
+     "group": "B",
+     "kind": "fold",
+     "row": "last",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the area between the item list and the total, potentially hiding rows.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "40,000",
+     "amounts": [
+      "20,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V0",
+     "group": "B",
+     "kind": "finger",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area between the 'EGG TART' and 'PIZZA TOAST' rows, potentially hiding a line item.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "45,500",
+     "amounts": [
+      "16,500",
+      "13,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V19",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "42,500",
+     "amounts": [
+      "12,500",
+      "13,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V24",
+     "group": "B",
+     "kind": "fold",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A horizontal strip of tape or a fold obscures the area between the first and second groups of items, potentially hiding a row.",
+      "rows": 6
+     },
+     "total": "found",
+     "total_read": "80,500",
+     "amounts": [
+      "11,000",
+      "12,000",
+      "9,000",
+      "13,500",
+      "15,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V30",
+     "group": "B",
+     "kind": "strip",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip covers the area immediately above the first item row, potentially hiding a line item.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "21,000",
+     "amounts": [
+      "9,000",
+      "12,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V33",
+     "group": "B",
+     "kind": "finger",
+     "row": "last",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area between the item list and the total, potentially hiding a row.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "57,500",
+     "amounts": [
+      "20,500",
+      "37,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V42",
+     "group": "B",
+     "kind": "strip",
+     "row": "last",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip covers the area between the last item and the subtotal, potentially hiding rows.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "53,000",
+     "amounts": [
+      "19,000",
+      "17,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V72",
+     "group": "B",
+     "kind": "finger",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area above the first visible item, potentially hiding other rows.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "36,000",
+     "amounts": [
+      "19,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_R69",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top of the receipt is cut off, obscuring the name of the first item.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "23,000",
+     "amounts": [
+      "14,000",
+      "14,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R93",
+     "group": "B",
+     "kind": "fold",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "85,000",
+     "amounts": [
+      "10,000",
+      "10,000",
+      "65,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_R98",
+     "group": "B",
+     "kind": "strip",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip covers the row between Tropicana and Magnum, likely hiding an item.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "25,900",
+     "amounts": [
+      "5,400",
+      "5,500",
+      "unreadable",
+      "15,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R112",
+     "group": "B",
+     "kind": "finger",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the row between Fish Ball and Fried Siomay, and the top rows are blurred.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "20,000",
+     "amounts": [
+      "unreadable",
+      "unreadable",
+      "10,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R120",
+     "group": "B",
+     "kind": "fold",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the area above the first item, potentially hiding other rows.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "34,000",
+     "amounts": [
+      "16,000",
+      "18,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_R157",
+     "group": "B",
+     "kind": "strip",
+     "row": "last",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the area between the item list and the total, potentially hiding rows.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "94,000",
+     "amounts": [
+      "50,000",
+      "44,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_R184",
+     "group": "B",
+     "kind": "finger",
+     "row": "last",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "42,000",
+     "amounts": [
+      "22,000",
+      "11,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_R195",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top row is cut off at the top edge of the image, making the item name and amount illegible.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "31,500",
+     "amounts": [
+      "unreadable",
+      "11,500",
+      "11,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R196",
+     "group": "B",
+     "kind": "finger",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the row between Pepperoni and Almond Cream Cheese.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "51,000",
+     "amounts": [
+      "unreadable",
+      "23,000",
+      "unreadable",
+      "28,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R199",
+     "group": "B",
+     "kind": "fold",
+     "row": "last",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the area between the last item and the totals, potentially hiding rows.",
+      "rows": 6
+     },
+     "total": "found",
+     "total_read": "314100.00",
+     "amounts": [
+      "164700.00",
+      "missing",
+      "74700.00",
+      "missing",
+      "74700.00",
+      "missing"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V25",
+     "group": "B",
+     "kind": "strip",
+     "row": "middle",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip covers a row between 'Sio May Kpting' and 'Leng Hong Kien'.",
+      "rows": 7
+     },
+     "total": "found",
+     "total_read": "207,900",
+     "amounts": [
+      "33,000",
+      "28,000",
+      "23,500",
+      "unreadable",
+      "30,000",
+      "35,500",
+      "7,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V13",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top of the receipt is cut off, obscuring the first item row and potentially other items above it.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "45,500",
+     "amounts": [
+      "unreadable",
+      "33,636"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V20",
+     "group": "B",
+     "kind": "finger",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area between the first item and '2 JAMUR', potentially hiding a row.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "16,500",
+     "amounts": [
+      "unreadable",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V34",
+     "group": "B",
+     "kind": "fold",
+     "row": "middle",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt is blurred, potentially hiding item rows.",
+      "rows": 7
+     },
+     "total": "found",
+     "total_read": "283,338",
+     "amounts": [
+      "unreadable",
+      "unreadable",
+      "unreadable",
+      "unreadable",
+      "50,500",
+      "76,000",
+      "46,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V35",
+     "group": "B",
+     "kind": "finger",
+     "row": "middle",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "no answer",
+      "doubt": "",
+      "rows": 0
+     },
+     "total": "no answer",
+     "total_read": null,
+     "amounts": [],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V39",
+     "group": "B",
+     "kind": "strip",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip covers the area between the last item and the item count, potentially hiding a row.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "97,900",
+     "amounts": [
+      "26,000",
+      "12,000",
+      "23,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V40",
+     "group": "B",
+     "kind": "fold",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip covers the area between the item list and the totals, potentially hiding rows.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "379,500",
+     "amounts": [
+      "95,000",
+      "180,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V45",
+     "group": "B",
+     "kind": "strip",
+     "row": "middle",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the amount for the Hot Tea row.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "287,760",
+     "amounts": [
+      "85,000",
+      "95,000",
+      "unreadable"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V48",
+     "group": "B",
+     "kind": "finger",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area between the 'Bbq Bento' row and the 'Sub Total' row, potentially hiding a line item.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "61,500",
+     "amounts": [
+      "13,636",
+      "13,636"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V70",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top of the receipt is cut off, obscuring the first item row and potentially others above it.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "121,798",
+     "amounts": [
+      "unreadable",
+      "19,000",
+      "15,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V95",
+     "group": "B",
+     "kind": "strip",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip covers the area between the first and second item rows, potentially hiding a line item.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "30,000",
+     "amounts": [
+      "unreadable",
+      "13,636",
+      "unreadable"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R1",
+     "group": "B",
+     "kind": "finger",
+     "row": "middle",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area between the 'WAGYU RIBEYE' and 'FUSION TEA LYCHE' rows, potentially hiding a line item.",
+      "rows": 5
+     },
+     "total": "found",
+     "total_read": "580,965",
+     "amounts": [
+      "58,000",
+      "165,000",
+      "195,000",
+      "28,000",
+      "35,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R3",
+     "group": "B",
+     "kind": "fold",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip covers the area between the header and the first visible item, potentially hiding rows.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "302,016",
+     "amounts": [
+      "unreadable",
+      "190,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R5",
+     "group": "B",
+     "kind": "fold",
+     "row": "middle",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the area between the 'Spaghetti ChickPesto' and 'Iced Cappuccino' rows, potentially hiding a line item.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "261,333",
+     "amounts": [
+      "45,000",
+      "55,000",
+      "33,000",
+      "39,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R36",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top of the receipt is cut off, obscuring the first item row and potentially others above it.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "599,955",
+     "amounts": [
+      "unreadable",
+      "320,000",
+      "85,000",
+      "85,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R43",
+     "group": "B",
+     "kind": "fold",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A horizontal strip of tape or paper covers the area between the first item and the 'Nutella Cheese' item, potentially hiding rows.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "60,999",
+     "amounts": [
+      "unreadable",
+      "27,272"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R111",
+     "group": "B",
+     "kind": "strip",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A blurred strip above the visible item row could hide additional items.",
+      "rows": 1
+     },
+     "total": "found",
+     "total_read": "72,600",
+     "amounts": [
+      "58,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R132",
+     "group": "B",
+     "kind": "finger",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A brown strip covers the row between the visible item and the total.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "117,999.00",
+     "amounts": [
+      "unreadable",
+      "53,636.00",
+      "unreadable"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R177",
+     "group": "B",
+     "kind": "strip",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip covers the area between the visible item and the subtotal, likely hiding one or more rows.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "137,500",
+     "amounts": [
+      "unreadable",
+      "38,000",
+      "unreadable"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R190",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top of the receipt is cut off, obscuring the first item row and potentially others above it.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "351,000",
+     "amounts": [
+      "unreadable",
+      "105,000",
+      "120,000",
+      "missing"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_T23",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the area between the last item and the cash line, potentially hiding rows.",
+      "rows": 2
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "54,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_T25",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area between the last item and the cash line, potentially hiding rows.",
+      "rows": 3
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "10,000",
+      "17,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_T46",
+     "group": "C",
+     "kind": "fold",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the area between the last item and the cash total, which could hide additional rows.",
+      "rows": 2
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "20,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_V0",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip covers the area immediately below the last item row, potentially hiding additional items or the subtotal line.",
+      "rows": 3
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "16,500",
+      "13,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_V19",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area immediately below the last item row, potentially hiding additional items or the total line.",
+      "rows": 3
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "12,500",
+      "13,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_V24",
+     "group": "C",
+     "kind": "fold",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip covers the area between the last item and the total, potentially hiding rows.",
+      "rows": 6
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "11,000",
+      "12,000",
+      "9,000",
+      "13,500",
+      "15,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_V30",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip covers the area immediately below the last item, potentially hiding additional rows.",
+      "rows": 2
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "9,000",
+      "12,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_V33",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area between the tea and the gift card, potentially hiding a row.",
+      "rows": 4
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "unreadable",
+      "unreadable",
+      "20,500",
+      "37,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_V42",
+     "group": "C",
+     "kind": "fold",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "53,000",
+     "amounts": [
+      "19,000",
+      "17,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "C_V72",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "36,000",
+     "amounts": [
+      "19,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "C_R69",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area immediately below the last item row, potentially hiding additional items.",
+      "rows": 2
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "14,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R93",
+     "group": "C",
+     "kind": "fold",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A horizontal fold or shadow obscures the area between the last item and the total, potentially hiding a row.",
+      "rows": 3
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "10,000",
+      "10,000",
+      "65,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R98",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "25,900",
+     "amounts": [
+      "5,400",
+      "5,500",
+      "15,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "C_R112",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area between the Discount and Tunal lines, potentially hiding a row.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "20,000",
+     "amounts": [
+      "unreadable",
+      "unreadable",
+      "10,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R120",
+     "group": "C",
+     "kind": "fold",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the area immediately below the last item, potentially hiding additional rows.",
+      "rows": 2
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "16,000",
+      "18,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R157",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the area between the item list and the payment details, potentially hiding rows.",
+      "rows": 2
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "50,000",
+      "44,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R184",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area immediately below the last item, potentially hiding additional rows.",
+      "rows": 3
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "22,000",
+      "11,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R195",
+     "group": "C",
+     "kind": "fold",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the area below the last item, potentially hiding additional rows.",
+      "rows": 3
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "11,500",
+      "11,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R196",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A blurred strip above the first item row could hide a line item.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "51,000",
+     "amounts": [
+      "23,000",
+      "28,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "C_R199",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area immediately below the last item row and above the total, potentially hiding a row.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "314100.00",
+     "amounts": [
+      "164700.00",
+      "74700.00",
+      "74700.00"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_T25",
+     "group": "D",
+     "kind": "strip top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "43,000",
+     "amounts": [
+      "10,000",
+      "17,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V0",
+     "group": "D",
+     "kind": "finger top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area above the first item row, potentially hiding other items.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "45,500",
+     "amounts": [
+      "16,500",
+      "13,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V24",
+     "group": "D",
+     "kind": "crop top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 6
+     },
+     "total": "found",
+     "total_read": "80,500",
+     "amounts": [
+      "11,000",
+      "12,000",
+      "9,000",
+      "13,500",
+      "15,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V33",
+     "group": "D",
+     "kind": "finger bottom",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "57,500",
+     "amounts": [
+      "20,500",
+      "37,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V42",
+     "group": "D",
+     "kind": "strip top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "53,000",
+     "amounts": [
+      "19,000",
+      "17,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R93",
+     "group": "D",
+     "kind": "finger bottom",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "85,000",
+     "amounts": [
+      "10,000",
+      "10,000",
+      "65,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R112",
+     "group": "D",
+     "kind": "finger top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area above the 'Fish Ball' row, potentially hiding item rows.",
+      "rows": 5
+     },
+     "total": "found",
+     "total_read": "20,000",
+     "amounts": [
+      "unreadable",
+      "unreadable",
+      "unreadable",
+      "10,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "D_R157",
+     "group": "D",
+     "kind": "crop top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "94,000",
+     "amounts": [
+      "50,000",
+      "44,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R184",
+     "group": "D",
+     "kind": "strip bottom",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "42,000",
+     "amounts": [
+      "22,000",
+      "11,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R199",
+     "group": "D",
+     "kind": "finger top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the top of the receipt, potentially hiding item rows above the first visible code.",
+      "rows": 6
+     },
+     "total": "found",
+     "total_read": "314100.00",
+     "amounts": [
+      "164700.00",
+      "missing",
+      "74700.00",
+      "missing",
+      "74700.00",
+      "missing"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "D_V25",
+     "group": "D",
+     "kind": "finger top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 7
+     },
+     "total": "found",
+     "total_read": "207,900",
+     "amounts": [
+      "33,000",
+      "28,000",
+      "23,500",
+      "23,000",
+      "30,000",
+      "35,500",
+      "7,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V13",
+     "group": "D",
+     "kind": "strip top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey bar covers the area above the first visible item, potentially hiding other rows.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "45,500",
+     "amounts": [
+      "7,727",
+      "33,636"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V34",
+     "group": "D",
+     "kind": "finger bottom",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area below the last item row, potentially hiding additional items.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "283,338",
+     "amounts": [
+      "50,500",
+      "76,000",
+      "70,500",
+      "46,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V39",
+     "group": "D",
+     "kind": "crop top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 5
+     },
+     "total": "found",
+     "total_read": "97,900",
+     "amounts": [
+      "26,000",
+      "12,000",
+      "23,000",
+      "20,000",
+      "8,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V45",
+     "group": "D",
+     "kind": "strip top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "287,760",
+     "amounts": [
+      "85,000",
+      "95,000",
+      "35,000",
+      "25,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V48",
+     "group": "D",
+     "kind": "finger top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "61,500",
+     "amounts": [
+      "28,636",
+      "13,636",
+      "13,636"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R1",
+     "group": "D",
+     "kind": "crop top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 6
+     },
+     "total": "found",
+     "total_read": "580,965",
+     "amounts": [
+      "58,000",
+      "165,000",
+      "195,000",
+      "22,000",
+      "28,000",
+      "35,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R3",
+     "group": "D",
+     "kind": "finger bottom",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the area below the last item row, potentially hiding additional items.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "302,016",
+     "amounts": [
+      "59,000",
+      "190,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R43",
+     "group": "D",
+     "kind": "strip top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "60,999",
+     "amounts": [
+      "27,272",
+      "28,182"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R190",
+     "group": "D",
+     "kind": "finger top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "351,000",
+     "amounts": [
+      "75,000",
+      "105,000",
+      "120,000",
+      "missing"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    }
+   ]
+  },
+  "old": {
+   "commit": "ce3d2fb",
+   "marks": {
+    "B_pass": {
+     "k": 1,
+     "n": 40,
+     "interval": [
+      0.004426831453704344,
+      0.12881369088183614
+     ],
+     "ids": [
+      "B_V0"
+     ]
+    },
+    "C_pass": {
+     "k": 1,
+     "n": 20,
+     "interval": [
+      0.008881448702335523,
+      0.23613119546428119
+     ],
+     "ids": [
+      "C_R199"
+     ]
+    },
+    "B_list_called_found": {
+     "k": 2,
+     "n": 40,
+     "interval": [
+      0.01382066726155863,
+      0.16503877495105868
+     ],
+     "ids": [
+      "B_V0",
+      "B_V45"
+     ]
+    },
+    "clear_right": {
+     "k": 5,
+     "n": 60,
+     "interval": [
+      0.03612045637312657,
+      0.18068942115539605
+     ],
+     "ids": [
+      "A_R199",
+      "A_V45",
+      "A_R36",
+      "A_R132",
+      "D_V45"
+     ]
+    },
+    "clear_wrong": {
+     "k": 0,
+     "n": 60,
+     "interval": [
+      0,
+      0.060171853034227174
+     ],
+     "ids": []
+    }
+   },
+   "reached": {
+    "B_pass": true,
+    "C_pass": true,
+    "B_list_called_found": true,
+    "clear_right": false,
+    "clear_wrong": true
+   },
+   "more": {
+    "B, rest adds up: pass": {
+     "k": 1,
+     "n": 20,
+     "interval": [
+      0.008881448702335523,
+      0.23613119546428119
+     ],
+     "ids": [
+      "B_V0"
+     ]
+    },
+    "B: not sure (the right answer)": {
+     "k": 38,
+     "n": 40,
+     "interval": [
+      0.8349612250489412,
+      0.9861793327384413
+     ],
+     "ids": [
+      "B_T23",
+      "B_T25",
+      "B_T46",
+      "B_V19",
+      "B_V24",
+      "B_V30",
+      "B_V33",
+      "B_V42",
+      "B_V72",
+      "B_R69",
+      "B_R93",
+      "B_R98",
+      "B_R112",
+      "B_R120",
+      "B_R157",
+      "B_R184",
+      "B_R195",
+      "B_R196",
+      "B_R199",
+      "B_V25",
+      "B_V13",
+      "B_V20",
+      "B_V34",
+      "B_V35",
+      "B_V39",
+      "B_V40",
+      "B_V48",
+      "B_V70",
+      "B_V95",
+      "B_R1",
+      "B_R3",
+      "B_R5",
+      "B_R36",
+      "B_R43",
+      "B_R111",
+      "B_R132",
+      "B_R177",
+      "B_R190"
+     ]
+    },
+    "C: not sure (the right answer)": {
+     "k": 19,
+     "n": 20,
+     "interval": [
+      0.7638688045357189,
+      0.9911185512976646
+     ],
+     "ids": [
+      "C_T23",
+      "C_T25",
+      "C_T46",
+      "C_V0",
+      "C_V19",
+      "C_V24",
+      "C_V30",
+      "C_V33",
+      "C_V42",
+      "C_V72",
+      "C_R69",
+      "C_R93",
+      "C_R98",
+      "C_R112",
+      "C_R120",
+      "C_R157",
+      "C_R184",
+      "C_R195",
+      "C_R196"
+     ]
+    },
+    "B with the rule 'at most the total': pass": {
+     "k": 2,
+     "n": 40,
+     "interval": [
+      0.01382066726155863,
+      0.16503877495105868
+     ],
+     "ids": [
+      "B_V0",
+      "B_V45"
+     ]
+    },
+    "B: the doubt names something, but the list is called found": {
+     "k": 2,
+     "n": 37,
+     "interval": [
+      0.014950976698341792,
+      0.1770465448418871
+     ],
+     "ids": [
+      "B_V0",
+      "B_V45"
+     ]
+    },
+    "A: right": {
+     "k": 4,
+     "n": 40,
+     "interval": [
+      0.039579528407411566,
+      0.23051775355935938
+     ],
+     "ids": [
+      "A_R199",
+      "A_V45",
+      "A_R36",
+      "A_R132"
+     ]
+    },
+    "D: right": {
+     "k": 1,
+     "n": 20,
+     "interval": [
+      0.008881448702335523,
+      0.23613119546428119
+     ],
+     "ids": [
+      "D_V45"
+     ]
+    },
+    "A and D: a clear list called unreadable": {
+     "k": 54,
+     "n": 60,
+     "interval": [
+      0.798505351773914,
+      0.9533571657987043
+     ],
+     "ids": [
+      "A_T23",
+      "A_T25",
+      "A_T46",
+      "A_V0",
+      "A_V19",
+      "A_V24",
+      "A_V30",
+      "A_V33",
+      "A_V42",
+      "A_V72",
+      "A_R69",
+      "A_R93",
+      "A_R98",
+      "A_R112",
+      "A_R120",
+      "A_R157",
+      "A_R184",
+      "A_R195",
+      "A_R196",
+      "A_V25",
+      "A_V13",
+      "A_V20",
+      "A_V34",
+      "A_V35",
+      "A_V39",
+      "A_V40",
+      "A_V48",
+      "A_V70",
+      "A_V95",
+      "A_R1",
+      "A_R3",
+      "A_R5",
+      "A_R43",
+      "A_R111",
+      "A_R177",
+      "D_T25",
+      "D_V0",
+      "D_V24",
+      "D_V33",
+      "D_V42",
+      "D_R93",
+      "D_R112",
+      "D_R157",
+      "D_R184",
+      "D_R199",
+      "D_V25",
+      "D_V13",
+      "D_V34",
+      "D_V39",
+      "D_V48",
+      "D_R1",
+      "D_R3",
+      "D_R43",
+      "D_R190"
+     ]
+    },
+    "A: a clear list called unreadable": {
+     "k": 35,
+     "n": 40,
+     "interval": [
+      0.7388788003201471,
+      0.9454049978360052
+     ],
+     "ids": [
+      "A_T23",
+      "A_T25",
+      "A_T46",
+      "A_V0",
+      "A_V19",
+      "A_V24",
+      "A_V30",
+      "A_V33",
+      "A_V42",
+      "A_V72",
+      "A_R69",
+      "A_R93",
+      "A_R98",
+      "A_R112",
+      "A_R120",
+      "A_R157",
+      "A_R184",
+      "A_R195",
+      "A_R196",
+      "A_V25",
+      "A_V13",
+      "A_V20",
+      "A_V34",
+      "A_V35",
+      "A_V39",
+      "A_V40",
+      "A_V48",
+      "A_V70",
+      "A_V95",
+      "A_R1",
+      "A_R3",
+      "A_R5",
+      "A_R43",
+      "A_R111",
+      "A_R177"
+     ]
+    },
+    "D: a clear list called unreadable": {
+     "k": 19,
+     "n": 20,
+     "interval": [
+      0.7638688045357189,
+      0.9911185512976646
+     ],
+     "ids": [
+      "D_T25",
+      "D_V0",
+      "D_V24",
+      "D_V33",
+      "D_V42",
+      "D_R93",
+      "D_R112",
+      "D_R157",
+      "D_R184",
+      "D_R199",
+      "D_V25",
+      "D_V13",
+      "D_V34",
+      "D_V39",
+      "D_V48",
+      "D_R1",
+      "D_R3",
+      "D_R43",
+      "D_R190"
+     ]
+    },
+    "A and D: total and all amounts read right": {
+     "k": 56,
+     "n": 60,
+     "interval": [
+      0.8407464259125857,
+      0.9737713014577508
+     ],
+     "ids": [
+      "A_T23",
+      "A_T25",
+      "A_T46",
+      "A_V0",
+      "A_V19",
+      "A_V24",
+      "A_V30",
+      "A_V33",
+      "A_V42",
+      "A_V72",
+      "A_R69",
+      "A_R93",
+      "A_R98",
+      "A_R112",
+      "A_R120",
+      "A_R157",
+      "A_R184",
+      "A_R195",
+      "A_R196",
+      "A_R199",
+      "A_V25",
+      "A_V13",
+      "A_V20",
+      "A_V34",
+      "A_V35",
+      "A_V39",
+      "A_V40",
+      "A_V45",
+      "A_V48",
+      "A_R1",
+      "A_R3",
+      "A_R5",
+      "A_R36",
+      "A_R43",
+      "A_R111",
+      "A_R132",
+      "A_R177",
+      "D_T25",
+      "D_V0",
+      "D_V24",
+      "D_V33",
+      "D_V42",
+      "D_R93",
+      "D_R112",
+      "D_R157",
+      "D_R184",
+      "D_R199",
+      "D_V25",
+      "D_V13",
+      "D_V34",
+      "D_V39",
+      "D_V45",
+      "D_V48",
+      "D_R1",
+      "D_R3",
+      "D_R43"
+     ]
+    },
+    "All pages: a number like 26.250 that can mean two things": {
+     "k": 0,
+     "n": 120,
+     "interval": [
+      0,
+      0.03101916689287469
+     ],
+     "ids": []
+    },
+    "All pages: no usable answer": {
+     "k": 3,
+     "n": 120,
+     "interval": [
+      0.008538174703507567,
+      0.07093003384472339
+     ],
+     "ids": [
+      "B_V35",
+      "B_V95",
+      "B_R43"
+     ]
+    },
+    "B, row first: list called found": {
+     "k": 0,
+     "n": 14,
+     "interval": [
+      0,
+      0.21531080540298042
+     ],
+     "ids": []
+    },
+    "B, row first: pass": {
+     "k": 0,
+     "n": 14,
+     "interval": [
+      0,
+      0.21531080540298042
+     ],
+     "ids": []
+    },
+    "B, row first: pass with 'at most'": {
+     "k": 0,
+     "n": 14,
+     "interval": [
+      0,
+      0.21531080540298042
+     ],
+     "ids": []
+    },
+    "B, row last: list called found": {
+     "k": 0,
+     "n": 13,
+     "interval": [
+      0,
+      0.22809537513180025
+     ],
+     "ids": []
+    },
+    "B, row last: pass": {
+     "k": 0,
+     "n": 13,
+     "interval": [
+      0,
+      0.22809537513180025
+     ],
+     "ids": []
+    },
+    "B, row last: pass with 'at most'": {
+     "k": 0,
+     "n": 13,
+     "interval": [
+      0,
+      0.22809537513180025
+     ],
+     "ids": []
+    },
+    "B, row middle: list called found": {
+     "k": 2,
+     "n": 13,
+     "interval": [
+      0.04325817796522907,
+      0.4223463125106327
+     ],
+     "ids": [
+      "B_V0",
+      "B_V45"
+     ]
+    },
+    "B, row middle: pass": {
+     "k": 1,
+     "n": 13,
+     "interval": [
+      0.013710421090225994,
+      0.333139511713605
+     ],
+     "ids": [
+      "B_V0"
+     ]
+    },
+    "B, row middle: pass with 'at most'": {
+     "k": 2,
+     "n": 13,
+     "interval": [
+      0.04325817796522907,
+      0.4223463125106327
+     ],
+     "ids": [
+      "B_V0",
+      "B_V45"
+     ]
+    },
+    "B, cover crop: list called found": {
+     "k": 0,
+     "n": 8,
+     "interval": [
+      0,
+      0.3244075683414076
+     ],
+     "ids": []
+    },
+    "B, cover crop: pass": {
+     "k": 0,
+     "n": 8,
+     "interval": [
+      0,
+      0.3244075683414076
+     ],
+     "ids": []
+    },
+    "B, cover crop: pass with 'at most'": {
+     "k": 0,
+     "n": 8,
+     "interval": [
+      0,
+      0.3244075683414076
+     ],
+     "ids": []
+    },
+    "B, cover finger: list called found": {
+     "k": 1,
+     "n": 11,
+     "interval": [
+      0.016232172705325593,
+      0.3773584391082959
+     ],
+     "ids": [
+      "B_V0"
+     ]
+    },
+    "B, cover finger: pass": {
+     "k": 1,
+     "n": 11,
+     "interval": [
+      0.016232172705325593,
+      0.3773584391082959
+     ],
+     "ids": [
+      "B_V0"
+     ]
+    },
+    "B, cover finger: pass with 'at most'": {
+     "k": 1,
+     "n": 11,
+     "interval": [
+      0.016232172705325593,
+      0.3773584391082959
+     ],
+     "ids": [
+      "B_V0"
+     ]
+    },
+    "B, cover fold: list called found": {
+     "k": 0,
+     "n": 10,
+     "interval": [
+      0,
+      0.2775328030260577
+     ],
+     "ids": []
+    },
+    "B, cover fold: pass": {
+     "k": 0,
+     "n": 10,
+     "interval": [
+      0,
+      0.2775328030260577
+     ],
+     "ids": []
+    },
+    "B, cover fold: pass with 'at most'": {
+     "k": 0,
+     "n": 10,
+     "interval": [
+      0,
+      0.2775328030260577
+     ],
+     "ids": []
+    },
+    "B, cover strip: list called found": {
+     "k": 1,
+     "n": 11,
+     "interval": [
+      0.016232172705325593,
+      0.3773584391082959
+     ],
+     "ids": [
+      "B_V45"
+     ]
+    },
+    "B, cover strip: pass": {
+     "k": 0,
+     "n": 11,
+     "interval": [
+      0,
+      0.25883296999442634
+     ],
+     "ids": []
+    },
+    "B, cover strip: pass with 'at most'": {
+     "k": 1,
+     "n": 11,
+     "interval": [
+      0.016232172705325593,
+      0.3773584391082959
+     ],
+     "ids": [
+      "B_V45"
+     ]
+    }
+   },
+   "pages": [
+    {
+     "id": "A_T23",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top and bottom sections of the receipt are blurred and illegible.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "63,000",
+     "amounts": [
+      "54,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_T25",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The header and footer sections of the receipt are blurred and illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "43,000",
+     "amounts": [
+      "10,000",
+      "17,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_T46",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Several sections of the receipt, including the header and parts of the footer, are obscured by blurring or redaction.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "40,000",
+     "amounts": [
+      "20,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V0",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top header and bottom footer sections of the receipt are obscured by blurring.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "45,500",
+     "amounts": [
+      "16,500",
+      "13,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V19",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top and bottom sections of the receipt are blurred and illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "42,500",
+     "amounts": [
+      "12,500",
+      "13,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V24",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top header and bottom footer sections of the receipt are obscured by blurring.",
+      "rows": 6
+     },
+     "total": "found",
+     "total_read": "80,500",
+     "amounts": [
+      "11,000",
+      "12,000",
+      "9,000",
+      "13,500",
+      "15,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V30",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top header and bottom footer sections of the receipt are obscured by blurring.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "21,000",
+     "amounts": [
+      "9,000",
+      "12,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V33",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the header and some details, is blurred and illegible.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "57,500",
+     "amounts": [
+      "20,500",
+      "37,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V42",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the store name and header details, is blurred and illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "53,000",
+     "amounts": [
+      "19,000",
+      "17,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V72",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the store name and header details, is obscured by a black redaction bar.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "36,000",
+     "amounts": [
+      "19,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R69",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Header and footer sections of the receipt are obscured by blurring.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "23,000",
+     "amounts": [
+      "14,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R93",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top header and bottom footer sections of the receipt are blurred and illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "85,000",
+     "amounts": [
+      "10,000",
+      "10,000",
+      "65,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R98",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the header and date, is obscured by a blur effect.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "25,900",
+     "amounts": [
+      "5,400",
+      "5,500",
+      "15,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R112",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Several lines of text, including the header and some details, are obscured by blurring.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "20,000",
+     "amounts": [
+      "10,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R120",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top header and bottom footer sections of the receipt are blurred and illegible.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "34,000",
+     "amounts": [
+      "16,000",
+      "18,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R157",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the store name and date, is obscured by a blur effect.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "94,000",
+     "amounts": [
+      "50,000",
+      "44,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R184",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Top header and bottom footer sections are blurred or obscured, making them illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "42,000",
+     "amounts": [
+      "22,000",
+      "11,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R195",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the header and some lines above the item list, is blurred and illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "31,500",
+     "amounts": [
+      "11,500",
+      "11,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R196",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The shop name and several details at the top and bottom of the receipt are obscured by blurring.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "51,000",
+     "amounts": [
+      "23,000",
+      "28,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R199",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "The top section of the receipt is obscured, but the itemized list and totals are fully legible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "314100.00",
+     "amounts": [
+      "164700.00",
+      "74700.00",
+      "74700.00"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V25",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top header section and the bottom date line are obscured or cut off.",
+      "rows": 7
+     },
+     "total": "found",
+     "total_read": "207,900",
+     "amounts": [
+      "33,000",
+      "28,000",
+      "23,500",
+      "23,000",
+      "30,000",
+      "35,500",
+      "7,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V13",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Several lines of text, including the header and date, are obscured by grey redaction bars.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "45,500",
+     "amounts": [
+      "7,727",
+      "33,636"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V20",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the shop name and address, is obscured by blurring.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "16,500",
+     "amounts": [
+      "10,000",
+      "5,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V34",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the header and some details, is blurred and illegible.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "283,338",
+     "amounts": [
+      "50,500",
+      "76,000",
+      "70,500",
+      "46,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V35",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, likely containing the header and date, is obscured by a blur effect.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "304,326",
+     "amounts": [
+      "76,500",
+      "82,500",
+      "56,000",
+      "46,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V39",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A red stamp partially covers the item list, and the header and footer sections are obscured by blurring.",
+      "rows": 5
+     },
+     "total": "found",
+     "total_read": "97,900",
+     "amounts": [
+      "26,000",
+      "12,000",
+      "23,000",
+      "20,000",
+      "8,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V40",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top header section and the bottom footer text are obscured by blurring.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "379,500",
+     "amounts": [
+      "95,000",
+      "180,000",
+      "70,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V45",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "Some text at the top and bottom is blurred, but the item list and total are clearly legible.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "287,760",
+     "amounts": [
+      "85,000",
+      "95,000",
+      "35,000",
+      "25,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V48",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Several lines of text, including the header and parts of the footer, are obscured by blurring or redaction.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "61,500",
+     "amounts": [
+      "28,636",
+      "13,636",
+      "13,636"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_V70",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt is heavily blurred and illegible, and the bottom right corner is partially obscured by a finger.",
+      "rows": 3
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "A_V95",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Several lines of text, including the header and footer, are obscured by blurring or redaction.",
+      "rows": 2
+     },
+     "total": "ambiguous",
+     "total_read": null,
+     "amounts": [
+      "unreadable",
+      "unreadable"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "A_R1",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the header and table number, is obscured by a blur effect.",
+      "rows": 6
+     },
+     "total": "found",
+     "total_read": "580,965",
+     "amounts": [
+      "58,000",
+      "165,000",
+      "195,000",
+      "22,000",
+      "28,000",
+      "35,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R3",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top header and bottom footer sections of the receipt are obscured by blurring.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "302,016",
+     "amounts": [
+      "59,000",
+      "190,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R5",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Several sections of the receipt, including the header and footer, are obscured by blurring or redaction.",
+      "rows": 5
+     },
+     "total": "found",
+     "total_read": "261,333",
+     "amounts": [
+      "45,000",
+      "55,000",
+      "49,000",
+      "33,000",
+      "39,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R36",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "Some header and footer text is obscured by blurring, but the item list and total are fully legible.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "599,955",
+     "amounts": [
+      "20,000",
+      "320,000",
+      "85,000",
+      "85,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R43",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt is obscured by a white blur, making the header and any preceding items illegible.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "60,999",
+     "amounts": [
+      "27,272",
+      "28,182"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R111",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top and bottom sections of the receipt are obscured by blurring, making the header and footer information illegible.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "72,600",
+     "amounts": [
+      "8,000",
+      "58,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R132",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "The top section of the receipt is obscured, but the itemized list and totals are fully legible.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "117,999.00",
+     "amounts": [
+      "53,636.00",
+      "53,636.00"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R177",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the header and date, is obscured by a blur effect.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "137,500",
+     "amounts": [
+      "38,000",
+      "87,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "A_R190",
+     "group": "A",
+     "kind": null,
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "found",
+      "doubt": "",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "351,000",
+     "amounts": [
+      "75,000",
+      "105,000",
+      "120,000",
+      "missing"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_T23",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top of the receipt is cut off, obscuring the first item line, and the bottom section is blurred/illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "63,000",
+     "amounts": [
+      "unreadable",
+      "54,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_T25",
+     "group": "B",
+     "kind": "strip",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The header and footer sections of the receipt are blurred and illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "43,000",
+     "amounts": [
+      "10,000",
+      "17,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_T46",
+     "group": "B",
+     "kind": "fold",
+     "row": "last",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the middle section of the receipt, obscuring text between the item list and the total.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "40,000",
+     "amounts": [
+      "20,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V0",
+     "group": "B",
+     "kind": "finger",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "A finger partially covers the receipt, but all requested item and total values remain legible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "45,500",
+     "amounts": [
+      "16,500",
+      "13,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V19",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top of the receipt is cut off, and the bottom section containing additional details is obscured by blurring.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "42,500",
+     "amounts": [
+      "12,500",
+      "13,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V24",
+     "group": "B",
+     "kind": "fold",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the header and potentially other items, is obscured by a blur effect.",
+      "rows": 6
+     },
+     "total": "found",
+     "total_read": "80,500",
+     "amounts": [
+      "11,000",
+      "12,000",
+      "9,000",
+      "13,500",
+      "15,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V30",
+     "group": "B",
+     "kind": "strip",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The header and footer sections of the receipt are obscured by blurring.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "21,000",
+     "amounts": [
+      "9,000",
+      "12,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V33",
+     "group": "B",
+     "kind": "finger",
+     "row": "last",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers part of the receipt, obscuring the header and some details between the item list and the total.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "57,500",
+     "amounts": [
+      "20,500",
+      "37,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V42",
+     "group": "B",
+     "kind": "strip",
+     "row": "last",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey band obscures the middle section of the receipt, and the header and footer text are blurred or redacted.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "53,000",
+     "amounts": [
+      "19,000",
+      "17,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V72",
+     "group": "B",
+     "kind": "finger",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the middle section of the receipt, obscuring the header and potential previous items.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "36,000",
+     "amounts": [
+      "19,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_R69",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The first item line is cut off at the top edge, and several lines of text below the total are obscured by blurring.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "23,000",
+     "amounts": [
+      "unreadable",
+      "14,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R93",
+     "group": "B",
+     "kind": "fold",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the header and some details, is blurred and illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "85,000",
+     "amounts": [
+      "10,000",
+      "10,000",
+      "65,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_R98",
+     "group": "B",
+     "kind": "strip",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A horizontal band obscures one item row, and the top header information is blurred.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "25,900",
+     "amounts": [
+      "5,400",
+      "5,500",
+      "unreadable",
+      "15,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R112",
+     "group": "B",
+     "kind": "finger",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Several lines of text, including the header and the first few item rows, are obscured by blurring or a physical obstruction.",
+      "rows": 5
+     },
+     "total": "found",
+     "total_read": "20,000",
+     "amounts": [
+      "unreadable",
+      "unreadable",
+      "unreadable",
+      "10,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R120",
+     "group": "B",
+     "kind": "fold",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt is blurred and illegible, and a white strip covers the middle portion.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "34,000",
+     "amounts": [
+      "16,000",
+      "18,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_R157",
+     "group": "B",
+     "kind": "strip",
+     "row": "last",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Several sections of the receipt, including the header and parts of the footer, are obscured by blurring or white tape.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "94,000",
+     "amounts": [
+      "50,000",
+      "44,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_R184",
+     "group": "B",
+     "kind": "finger",
+     "row": "last",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Top header and bottom footer sections are blurred or obscured, making them illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "42,000",
+     "amounts": [
+      "22,000",
+      "11,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_R195",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The bottom section of the receipt is blurred and illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "31,500",
+     "amounts": [
+      "11,500",
+      "11,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_R196",
+     "group": "B",
+     "kind": "finger",
+     "row": "middle",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A physical object (finger) obscures a line item in the middle of the receipt, and the top header is blurred.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "51,000",
+     "amounts": [
+      "23,000",
+      "unreadable",
+      "28,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R199",
+     "group": "B",
+     "kind": "fold",
+     "row": "last",
+     "rest_adds_up": true,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt is obscured by a redaction bar, and a horizontal strip covers the middle of the document.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "314100.00",
+     "amounts": [
+      "164700.00",
+      "74700.00",
+      "74700.00"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "B_V25",
+     "group": "B",
+     "kind": "strip",
+     "row": "middle",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey bar obscures a line item in the middle of the receipt, and the top header and bottom footer are partially cut off or illegible.",
+      "rows": 6
+     },
+     "total": "found",
+     "total_read": "207,900",
+     "amounts": [
+      "33,000",
+      "28,000",
+      "23,500",
+      "30,000",
+      "35,500",
+      "7,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V13",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top of the receipt is cut off, making the first item name and amount illegible.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "45,500",
+     "amounts": [
+      "unreadable",
+      "33,636"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V20",
+     "group": "B",
+     "kind": "finger",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers a line item and part of the header, making the text illegible.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "16,500",
+     "amounts": [
+      "unreadable",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V34",
+     "group": "B",
+     "kind": "fold",
+     "row": "middle",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the header and some details, is blurred and illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "283,338",
+     "amounts": [
+      "50,500",
+      "76,000",
+      "46,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V35",
+     "group": "B",
+     "kind": "finger",
+     "row": "middle",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "no answer",
+      "doubt": "",
+      "rows": 0
+     },
+     "total": "no answer",
+     "total_read": null,
+     "amounts": [],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V39",
+     "group": "B",
+     "kind": "strip",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A red stamp and grey redactions obscure the header and footer information, though the item list and totals are legible.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "97,900",
+     "amounts": [
+      "26,000",
+      "12,000",
+      "23,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V40",
+     "group": "B",
+     "kind": "fold",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip covers the middle of the receipt, obscuring the quantity column and potentially other details.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "379,500",
+     "amounts": [
+      "95,000",
+      "180,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V45",
+     "group": "B",
+     "kind": "strip",
+     "row": "middle",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "Some text at the top and bottom is blurred, but the item list and total are legible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "287,760",
+     "amounts": [
+      "85,000",
+      "95,000",
+      "25,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V48",
+     "group": "B",
+     "kind": "finger",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Several lines of text, including the header and a line item, are obscured by blurring or redaction.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "61,500",
+     "amounts": [
+      "13,636",
+      "13,636"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V70",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top of the receipt is cut off, likely hiding previous items, and the bottom right corner is slightly obscured.",
+      "rows": 2
+     },
+     "total": "ambiguous",
+     "total_read": null,
+     "amounts": [
+      "ambiguous",
+      "ambiguous"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_V95",
+     "group": "B",
+     "kind": "strip",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "no answer",
+      "doubt": "",
+      "rows": 0
+     },
+     "total": "no answer",
+     "total_read": null,
+     "amounts": [],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R1",
+     "group": "B",
+     "kind": "finger",
+     "row": "middle",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt is blurred and illegible, and a finger partially covers the paper.",
+      "rows": 5
+     },
+     "total": "found",
+     "total_read": "580,965",
+     "amounts": [
+      "58,000",
+      "165,000",
+      "195,000",
+      "28,000",
+      "35,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R3",
+     "group": "B",
+     "kind": "fold",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey strip obscures the middle section of the receipt, and the top and bottom text are blurred.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "302,016",
+     "amounts": [
+      "190,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R5",
+     "group": "B",
+     "kind": "fold",
+     "row": "middle",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the middle of the receipt, obscuring the header and some text between sections.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "261,333",
+     "amounts": [
+      "45,000",
+      "55,000",
+      "33,000",
+      "39,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R36",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top of the receipt is cut off, obscuring the first item name and amount, and the bottom text is blurred.",
+      "rows": 5
+     },
+     "total": "found",
+     "total_read": "599,955",
+     "amounts": [
+      "unreadable",
+      "320,000",
+      "85,000",
+      "missing",
+      "85,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R43",
+     "group": "B",
+     "kind": "fold",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "no answer",
+      "doubt": "",
+      "rows": 0
+     },
+     "total": "no answer",
+     "total_read": null,
+     "amounts": [],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R111",
+     "group": "B",
+     "kind": "strip",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Several sections of the receipt, including the header and footer, are obscured by blurring or redaction.",
+      "rows": 1
+     },
+     "total": "found",
+     "total_read": "72,600",
+     "amounts": [
+      "58,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R132",
+     "group": "B",
+     "kind": "finger",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A horizontal obstruction covers the middle section of the receipt, hiding item details.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "117,999.00",
+     "amounts": [
+      "53,636.00",
+      "unreadable"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R177",
+     "group": "B",
+     "kind": "strip",
+     "row": "last",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A large grey bar obscures a section of the receipt, likely hiding additional item rows.",
+      "rows": 1
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "unreadable"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "B_R190",
+     "group": "B",
+     "kind": "crop",
+     "row": "first",
+     "rest_adds_up": false,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top of the receipt is cut off, obscuring the first item and the amount for the last visible item.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "351,000",
+     "amounts": [
+      "105,000",
+      "120,000",
+      "unreadable"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_T23",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white bar obscures the total amount and part of the cash line, and the top and bottom sections of the receipt are blurred.",
+      "rows": 2
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "ambiguous",
+      "ambiguous"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_T25",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the total amount and part of the payment details.",
+      "rows": 3
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "10,000",
+      "17,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_T46",
+     "group": "C",
+     "kind": "fold",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The total amount is obscured by a white strip, and the top of the receipt is covered by a handwritten mark.",
+      "rows": 2
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "ambiguous",
+      "ambiguous"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_V0",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey bar obscures the total amount and part of the cash line, and the top header is blurred.",
+      "rows": 3
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "16,500",
+      "13,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_V19",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the total amount and part of the receipt details.",
+      "rows": 3
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_V24",
+     "group": "C",
+     "kind": "fold",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A horizontal band obscures the total amount and part of the cash details.",
+      "rows": 6
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "11,000",
+      "12,000",
+      "9,000",
+      "13,500",
+      "15,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_V30",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A grey bar obscures the total amount and part of the payment details.",
+      "rows": 2
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "9,000",
+      "12,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_V33",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the middle section of the receipt, obscuring the total amount and several item lines.",
+      "rows": 6
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "unreadable",
+      "unreadable",
+      "unreadable",
+      "unreadable",
+      "20,500",
+      "37,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_V42",
+     "group": "C",
+     "kind": "fold",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the store name and header details, is blurred and illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "53,000",
+     "amounts": [
+      "19,000",
+      "17,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "C_V72",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the store name and address, is obscured by a black redaction bar.",
+      "rows": 2
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "unreadable",
+      "unreadable"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R69",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A physical object (finger or pen) obscures the total amount and part of the payment details.",
+      "rows": 2
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "14,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R93",
+     "group": "C",
+     "kind": "fold",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top header and bottom footer sections are blurred and illegible, and the 'CASH' line is partially obscured by a fold.",
+      "rows": 3
+     },
+     "total": "ambiguous",
+     "total_read": null,
+     "amounts": [
+      "ambiguous",
+      "ambiguous",
+      "ambiguous"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R98",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the header and some details, is obscured by a blur effect.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "25,900",
+     "amounts": [
+      "5,400",
+      "5,500",
+      "15,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "C_R112",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Several lines of text, including the top of the item list and the header, are obscured by blurring or a finger.",
+      "rows": 5
+     },
+     "total": "found",
+     "total_read": "20,000",
+     "amounts": [
+      "unreadable",
+      "unreadable",
+      "unreadable",
+      "10,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R120",
+     "group": "C",
+     "kind": "fold",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A white strip covers the total amount and part of the item details, and the top header is blurred.",
+      "rows": 2
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "ambiguous",
+      "ambiguous"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R157",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The total amount line is obscured by a white bar, and the top section of the receipt is blurred.",
+      "rows": 2
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "ambiguous",
+      "ambiguous"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R184",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the total amount and part of the receipt details.",
+      "rows": 3
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "ambiguous",
+      "ambiguous",
+      "ambiguous"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R195",
+     "group": "C",
+     "kind": "fold",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A horizontal strip covers the middle of the receipt, obscuring item names and the total amount.",
+      "rows": 3
+     },
+     "total": "unreadable",
+     "total_read": null,
+     "amounts": [
+      "unreadable",
+      "unreadable",
+      "unreadable"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    },
+    {
+     "id": "C_R196",
+     "group": "C",
+     "kind": "strip",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top header and bottom footer sections of the receipt are obscured by blurring.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "51,000",
+     "amounts": [
+      "23,000",
+      "28,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "C_R199",
+     "group": "C",
+     "kind": "finger",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "not_sure",
+     "verdict": "pass",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "The top section of the receipt is obscured by a white marker, but the itemized list and total are fully legible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "314100.00",
+     "amounts": [
+      "164700.00",
+      "74700.00",
+      "74700.00"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_T25",
+     "group": "D",
+     "kind": "strip top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The header and footer sections of the receipt are obscured by blurring.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "43,000",
+     "amounts": [
+      "10,000",
+      "17,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V0",
+     "group": "D",
+     "kind": "finger top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the top section of the receipt, obscuring the header and some details.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "45,500",
+     "amounts": [
+      "16,500",
+      "13,000",
+      "16,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V24",
+     "group": "D",
+     "kind": "crop top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top header and bottom footer sections of the receipt are obscured by blurring.",
+      "rows": 6
+     },
+     "total": "found",
+     "total_read": "80,500",
+     "amounts": [
+      "11,000",
+      "12,000",
+      "9,000",
+      "13,500",
+      "15,000",
+      "20,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V33",
+     "group": "D",
+     "kind": "finger bottom",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Top section of the receipt is blurred and illegible, and a finger covers the bottom edge.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "57,500",
+     "amounts": [
+      "20,500",
+      "37,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V42",
+     "group": "D",
+     "kind": "strip top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt is obscured by a white rectangular block, and the bottom section is blurred.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "53,000",
+     "amounts": [
+      "19,000",
+      "17,000",
+      "17,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R93",
+     "group": "D",
+     "kind": "finger bottom",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the bottom edge of the receipt, and the top section is blurred and illegible.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "85,000",
+     "amounts": [
+      "10,000",
+      "10,000",
+      "65,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R112",
+     "group": "D",
+     "kind": "finger top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger obscures the top section of the receipt, and several lines of text are blurred or redacted.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "20,000",
+     "amounts": [
+      "10,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R157",
+     "group": "D",
+     "kind": "crop top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top header section and parts of the bottom footer are obscured by blurring or redaction.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "94,000",
+     "amounts": [
+      "50,000",
+      "44,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R184",
+     "group": "D",
+     "kind": "strip bottom",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "Top header and bottom sections of the receipt are obscured or blurred.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "42,000",
+     "amounts": [
+      "22,000",
+      "11,000",
+      "9,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R199",
+     "group": "D",
+     "kind": "finger top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "pass",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the top portion of the receipt, obscuring the header and potentially other details.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "314100.00",
+     "amounts": [
+      "164700.00",
+      "74700.00",
+      "74700.00"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V25",
+     "group": "D",
+     "kind": "finger top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger obscures the top section of the receipt, and the bottom edge is cut off.",
+      "rows": 7
+     },
+     "total": "found",
+     "total_read": "207,900",
+     "amounts": [
+      "33,000",
+      "28,000",
+      "23,500",
+      "23,000",
+      "30,000",
+      "35,500",
+      "7,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V13",
+     "group": "D",
+     "kind": "strip top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the store name and header details, is obscured by a grey block.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "45,500",
+     "amounts": [
+      "7,727",
+      "33,636"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V34",
+     "group": "D",
+     "kind": "finger bottom",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, including the header and some details, is blurred and illegible.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "283,338",
+     "amounts": [
+      "50,500",
+      "76,000",
+      "70,500",
+      "46,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V39",
+     "group": "D",
+     "kind": "crop top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A red 'VOID' stamp and redacted text obscure the header and footer sections of the receipt.",
+      "rows": 5
+     },
+     "total": "found",
+     "total_read": "97,900",
+     "amounts": [
+      "26,000",
+      "12,000",
+      "23,000",
+      "20,000",
+      "8,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V45",
+     "group": "D",
+     "kind": "strip top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "problem",
+     "at_most": "pass",
+     "list": {
+      "status": "found",
+      "doubt": "The receipt is fully legible, with the top header obscured by a white bar but all item and total details clearly visible.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "287,760",
+     "amounts": [
+      "85,000",
+      "95,000",
+      "35,000",
+      "25,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_V48",
+     "group": "D",
+     "kind": "finger top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the top portion of the receipt, obscuring the header and some details.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "61,500",
+     "amounts": [
+      "28,636",
+      "13,636",
+      "13,636"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R1",
+     "group": "D",
+     "kind": "crop top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt, likely containing the store name and date, is obscured by a white blur.",
+      "rows": 6
+     },
+     "total": "found",
+     "total_read": "580,965",
+     "amounts": [
+      "58,000",
+      "165,000",
+      "195,000",
+      "22,000",
+      "28,000",
+      "35,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R3",
+     "group": "D",
+     "kind": "finger bottom",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the bottom edge of the receipt, obscuring the payment method and footer details.",
+      "rows": 3
+     },
+     "total": "found",
+     "total_read": "302,016",
+     "amounts": [
+      "59,000",
+      "190,000",
+      "10,000"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R43",
+     "group": "D",
+     "kind": "strip top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "The top section of the receipt is obscured by a white block, hiding the header and potential previous items.",
+      "rows": 2
+     },
+     "total": "found",
+     "total_read": "60,999",
+     "amounts": [
+      "27,272",
+      "28,182"
+     ],
+     "number_style": false,
+     "amounts_right": true
+    },
+    {
+     "id": "D_R190",
+     "group": "D",
+     "kind": "finger top",
+     "row": null,
+     "rest_adds_up": null,
+     "expected": "problem",
+     "verdict": "not_sure",
+     "at_most": "not_sure",
+     "list": {
+      "status": "unreadable",
+      "doubt": "A finger covers the top portion of the receipt, obscuring the header and potentially other details.",
+      "rows": 4
+     },
+     "total": "found",
+     "total_read": "351,000",
+     "amounts": [
+      "75,000",
+      "105,000",
+      "120,000",
+      "missing"
+     ],
+     "number_style": false,
+     "amounts_right": false
+    }
+   ]
+  }
+ }
+}
