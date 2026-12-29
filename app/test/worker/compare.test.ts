@@ -200,7 +200,8 @@ function rows(): D1PreparedStatement[] {
             time_zone: n % 2 ? "Asia/Kolkata" : null,
             duration_ms: 100 * n,
             pages: ids.length,
-            created_at: at((n % 40) + 1),
+            // The owner's own runs stay, however old
+            created_at: at(!sender && kind === "sample" ? 40 : (n % 40) + 1),
             finished_at: queued ? null : at(n % 40),
           }),
           ...ids.map((file_id, position) =>
