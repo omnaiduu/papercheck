@@ -69,7 +69,8 @@ export function OwnerProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async () => {
     try {
       await api.signOut()
-      await client.invalidateQueries()
+      // Asks for everything again and forgets the old answers: they held private papers and the webhook secret
+      await client.resetQueries()
       toast("You are signed out. You can still look around.")
     } catch (error) {
       toast.error((error as Error).message)
