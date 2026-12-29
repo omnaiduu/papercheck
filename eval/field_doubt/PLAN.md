@@ -54,13 +54,13 @@ All 80 pages of B, C and D were looked at on contact sheets. Two changes followe
 
 ## Run
 
-242 requests: 2 to check the machine, 120 for each reader, one image each. On `massedcompute_L40S` at $1.176 an hour, the runner's `plan` says 49 minutes and $0.97 (16 minutes and $0.32 of it set-up). Its guess for answer length is high. Limit to approve: $1.90. The machine is deleted after at most 77 minutes.
+242 requests: 2 to check the machine, 120 for each reader, one image each. On `massedcompute_L40S` at $1.176 an hour, the runner's `plan` says 49 minutes and $0.97 (16 minutes and $0.32 of it set-up). Its guess for answer length is high. Limit for this run: $1.50. The machine is deleted after at most 77 minutes.
 
 ```sh
 W=/a/folder/outside/the/repository   # holds pages/
 node eval.mjs build $W
 # COSTS MONEY, from eval/runner, after approval:
-PC_REQUEST_RETRIES=1 python3 runner.py start --confirm-spend --max-spend 1.90 --type massedcompute_L40S \
+PC_REQUEST_RETRIES=1 python3 runner.py start --confirm-spend --max-spend 1.50 --type massedcompute_L40S \
   --manifest $W/run/gate.jsonl --images-root $W/pages --session $W/run/session.json
 node eval.mjs score $W RESULTS_FOLDER   # free
 ```
