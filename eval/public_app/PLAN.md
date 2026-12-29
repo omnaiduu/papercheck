@@ -92,7 +92,7 @@ PC_REQUEST_RETRIES=1 python3 runner.py start --confirm-spend --max-spend 1.90 --
 node eval.mjs score $W RESULTS_FOLDER                      # free
 ```
 
-`PC_REQUEST_RETRIES=1` gives a bad answer one more try, like the app. A report with missing answers says "incomplete" and must not be published as a score. Do not change prompts, rules or marks after seeing answers. If something must change, say so in the blog.
+`PC_REQUEST_RETRIES=1` gives a bad answer one more try, like the app. The saved answers of 29 December 2026 use the older answer shape (`page_complete`), so they replay only with the app at commit ce3d2fb. A report with missing answers says "incomplete" and must not be published as a score. Do not change prompts, rules or marks after seeing answers. If something must change, say so in the blog.
 
 ## What the result cannot show
 
