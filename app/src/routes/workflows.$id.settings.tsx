@@ -49,7 +49,7 @@ function Settings() {
     <div className="divide-y">
       <Row
         title="Status"
-        text="While it is on, papers from this website, email and the API are checked."
+        text={`While it is on, papers from this website${workflow.emailOn ? ", email" : ""} and the API are checked.`}
       >
         <div className="flex items-center gap-3 text-sm">
           <Switch

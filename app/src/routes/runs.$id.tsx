@@ -1,5 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react"
-import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query"
+import {
+  useQueryClient,
+  useQuery,
+  useSuspenseQuery,
+} from "@tanstack/react-query"
 import { Link, createFileRoute, useRouter } from "@tanstack/react-router"
 import type { RunDetail } from "@shared/types"
 import { Page } from "@/components/page"
@@ -20,7 +24,12 @@ import {
   type ResultView,
 } from "@/components/result/view"
 import { verdicts } from "@/components/verdict"
-import { refreshResults, runQuery, unfinished } from "@/lib/queries"
+import {
+  refreshResults,
+  runQuery,
+  unfinished,
+  workflowQuery,
+} from "@/lib/queries"
 import { samplesFor } from "@/lib/samples"
 
 export const Route = createFileRoute("/runs/$id")({
@@ -46,10 +55,12 @@ function Next({ run }: { run: RunDetail }) {
   const { owner } = useOwner()
   if (owner) return null
   const params = { id: run.workflowId }
+  const { data: workflow } = useQuery(workflowQuery(run.workflowId))
+  // Who made the workflow finds no samples on its first page, once it has results
   return (
     <nav aria-label="What next" className="flex flex-wrap gap-2.5">
       <Button asChild>
-        {samplesFor(run).length > 0 ? (
+        {!workflow?.canEdit && samplesFor(run).length > 0 ? (
           <Link to="/workflows/$id" params={params}>
             Try another sample
           </Link>

@@ -108,7 +108,7 @@ function WorkflowLayout() {
       )}
       <nav
         aria-label="Workflow"
-        className="mt-7 flex gap-6 overflow-x-auto border-b text-sm"
+        className="mt-7 flex gap-4 overflow-x-auto border-b text-sm whitespace-nowrap sm:gap-6"
       >
         {(canEdit ? makerTabs : tabs).map((tab) => (
           <Link

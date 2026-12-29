@@ -98,7 +98,9 @@ function Overview() {
                 text={
                   latest?.length
                     ? "Choose a longer period, or send a paper."
-                    : "Send your first paper to see how it does."
+                    : canEdit
+                      ? "Send your first paper to see how it does. Tests are not counted here."
+                      : "Send your first paper to see how it does."
                 }
               >
                 <Button variant="outline" asChild>

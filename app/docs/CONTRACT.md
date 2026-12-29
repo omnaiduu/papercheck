@@ -179,6 +179,10 @@ Each press of "Run all" is one round (`runs.test_round`); a test run by itself i
   - The table `emails` keeps the last 50 emails of approved senders: time, workflow, the run or the reason, and how sending the reply went. It holds no address, file name or text. Emails from anyone else only add to a count for each reason. Emails to a guest's address are kept for that guest, without a reply.
   - The reply to a refused email is sent by the Durable Object that took it, up to 5 tries with the gaps of other deliveries.
 
+## Pages of a workflow
+
+Overview, "Send papers", Results, Tests and, for who made it, Settings. "Send papers" holds every way in: upload, email and API. Everyone who can use the workflow sees it. Email is left out for visitors while it is not set up. Visitors are not asked whether their paper is a test.
+
 ## Sample data
 
 `seed/samples.json` holds four demo workflows (leave, expense, rental, delivery), their tests with right answers, and the known printed values of every paper in `public/samples/`. The fake model answers from it, matched by file SHA-256. A seeding command loads the workflows and tests into an empty database and marks them public.

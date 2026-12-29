@@ -15,6 +15,7 @@ import type {
   RunSummary,
   ScalarField,
   WorkflowDefinition,
+  Workflow,
 } from "@shared/types"
 import { parseCell } from "@shared/values"
 import { SHOWN } from "@/components/first-look"
@@ -244,6 +245,24 @@ describe("visitors", () => {
     expect(main.textContent).not.toMatch(/version \d/i)
     expect(screen.queryByText("Test")).toBeNull()
   }, 20_000)
+  it("go on to send a paper from a result of their own rule", async () => {
+    const run = await firstRun()
+    const workflow = (await (
+      await fetch(new URL("/api/workflows/wf_expenses", location.origin))
+    ).json()) as Workflow
+    cleanup()
+    router = await open("/", { owner: false })
+    server.use(
+      http.get("/api/workflows/wf_expenses", () =>
+        HttpResponse.json({ ...workflow, canEdit: true })
+      ),
+      http.get("/api/runs/:id", () => HttpResponse.json(run))
+    )
+    await openRun(run.id)
+    expect(
+      await screen.findByRole("link", { name: "Send another paper" })
+    ).toBeTruthy()
+  })
   it("are told when they get an earlier result again", async () => {
     const run = { ...(await firstRun()), expected: "pass", verdict: "pass" }
     cleanup()

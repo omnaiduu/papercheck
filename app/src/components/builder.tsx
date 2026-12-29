@@ -161,14 +161,10 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
         toast.warning(
           "The rule is saved, but it could not be turned on. Turn it on from its page."
         )
-      else
-        toast.success(
-          first
-            ? "Saved. Now send a paper."
-            : on
-              ? "Saved."
-              : "Saved. It is not on yet."
-        )
+      // At the bottom it would cover the button that sends the first paper
+      else if (first)
+        toast.success("Saved. Now send a paper.", { position: "top-center" })
+      else toast.success(on ? "Saved." : "Saved. It is not on yet.")
       await navigate({
         to: first ? "/workflows/$id/check" : "/workflows/$id",
         params: { id: saved.id },
