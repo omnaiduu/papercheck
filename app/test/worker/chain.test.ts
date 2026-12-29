@@ -27,6 +27,7 @@ import {
   newKey,
   newWorkflow,
   page,
+  png,
   runner,
   runToEnd,
   scripted,
@@ -143,6 +144,67 @@ describe("a workflow that starts another", () => {
     const { child } = await follow(first.id)
     expect(model.of("sort")).toHaveLength(1)
     expect(child.files[0].document).toBe("note")
+  })
+  describe("that knows one kind of paper", () => {
+    const papers: Upload[] = [
+      { document: "bill", bytes: png(1), name: "bill.png" },
+      { document: "note", bytes: png(2), name: "note.png" },
+    ]
+    /** A bill and a delivery note go on to "the form must be signed". Only the second one shows a signature. */
+    async function handOver(...classes: string[]) {
+      const model = scripted({
+        read: (r) => {
+          const kind = r.tag.split(":")[1]
+          if (kind !== "form") return page({}, { [`${kind}.items`]: [] })
+          const second = Buffer.from(r.images[0].bytes).equals(png(2))
+          return page({
+            "form.signed": second ? "yes" : null,
+            "form.total": second ? "90.00" : null,
+          })
+        },
+        match: () => ({ matches: [] }),
+        sort: (_, n) => ({ cues: [], class: classes[n] }),
+      })
+      setModelForTests(model)
+      const second = await newWorkflow()
+      const first = await newWorkflow(
+        billDef({ actions: [start(second.id, { when: ["not_sure"] })] })
+      )
+      return { model, ...(await follow(first.id, papers)) }
+    }
+    it("does not read every paper as that kind", async () => {
+      const { model, child } = await handOver("not_sure", "form")
+      expect(child.verdict).toBe("not_sure")
+      expect(child.reason).toContain('"bill.png"')
+      expect(child.reason).toContain('"Form"')
+      expect(child.files.map((f) => f.document)).toEqual([null, "form"])
+      expect(model.of("read").map((r) => r.tag)).toHaveLength(3)
+    })
+    it("never passes when no paper is of that kind", async () => {
+      const { model, child } = await handOver("not_sure", "not_sure")
+      expect(child.verdict).toBe("not_sure")
+      expect(model.of("read").some((r) => r.tag === "read:form")).toBe(false)
+    })
+    it("does not take the short key alone for the same kind", async () => {
+      const model = scripted({
+        read: goodForm,
+        sort: () => ({ cues: [], class: "not_sure" }),
+      })
+      setModelForTests(model)
+      const second = await newWorkflow()
+      const other = formDef({ actions: [start(second.id)] })
+      other.documents[0].label = "Leave form"
+      const { child } = await follow((await newWorkflow(other)).id)
+      expect(child.verdict).toBe("not_sure")
+    })
+    it("asks nothing more when it is the kind that the first one read", async () => {
+      const model = scripted({ read: goodForm })
+      setModelForTests(model)
+      const second = await newWorkflow()
+      const first = await newWorkflow(named("First", start(second.id)))
+      expect((await follow(first.id)).child.verdict).toBe("pass")
+      expect(model.calls).toHaveLength(2)
+    })
   })
   it("only records it after a test run", async () => {
     const second = await newWorkflow()

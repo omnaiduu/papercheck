@@ -1,12 +1,14 @@
 /** POST /workflows/:id/run: other programs send papers with the key of a workflow and wait for the answer. The website sends them here too. */
 import type { Context } from "hono"
 import { nanoid } from "nanoid"
+import type { TestCase } from "../shared/types"
 import { countTry, type App } from "./auth"
 import { keyHolder } from "./guests"
 import { findWorkflow, getRun, hasEnded, resultOf } from "./db"
 import { notLive, Refusal } from "./errors"
+import type { Counted } from "./limits"
 import { uploadOf } from "./papers"
-import { runnerOf, type RunRunner } from "./run"
+import { runnerOf, type Refused, type RunRunner } from "./run"
 
 const WAIT_MS = 90_000
 
@@ -63,9 +65,20 @@ export async function takeUpload(
   const id = nanoid()
   const taken = await runnerOf(id).takeRequest(uploadOf(c), { id, ...o })
   if ("runId" in taken) return taken.runId
-  const { status, code, message } = taken.refused
-  throw new Refusal(status, code, message)
+  throw refusalOf(taken)
 }
+/** The same for papers that are kept as a test. */
+export async function takeTest(
+  c: Context<App>,
+  workflowId: string,
+  by: Counted | null
+): Promise<TestCase> {
+  const taken = await runnerOf(nanoid()).takeTest(uploadOf(c), workflowId, by)
+  if ("test" in taken) return taken.test
+  throw refusalOf(taken)
+}
+const refusalOf = ({ refused: { status, code, message } }: Refused) =>
+  new Refusal(status, code, message)
 
 export function idempotencyKey(c: Context<App>): string | null {
   const key = c.req.header("Idempotency-Key")?.trim() || null

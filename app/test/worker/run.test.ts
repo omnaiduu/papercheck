@@ -1,5 +1,5 @@
 import { evictDurableObject } from "cloudflare:test"
-import { beforeEach, describe, expect, it } from "vitest"
+import { beforeEach, describe, expect, it, vi } from "vitest"
 import type {
   Explanation,
   RunDetail,
@@ -7,6 +7,7 @@ import type {
   TestCase,
 } from "../../shared/types"
 import { setModelForTests } from "../../worker/model"
+import { RunRunner } from "../../worker/run"
 import {
   asOwner,
   askDef,
@@ -35,6 +36,7 @@ import {
   webhook,
   mutate,
   query,
+  type Upload,
 } from "./helpers"
 
 beforeEach(fresh)
@@ -376,6 +378,44 @@ describe("test runs", () => {
     expect(
       await (await asOwner(query("tests.list", { workflowId: w.id }))).json()
     ).toEqual([])
+  })
+})
+
+describe("test papers", () => {
+  it("are taken apart and hashed by the Durable Object, and refused as before", async () => {
+    const take = vi.spyOn(RunRunner.prototype, "takeTest")
+    const { id } = await newWorkflow()
+    const add = (
+      files: Upload[],
+      extra: Record<string, string> = { name: " T ", expected: "pass" }
+    ) =>
+      asOwner(`/api/workflows/${id}/tests`, {
+        method: "POST",
+        body: uploadForm(files, extra),
+      })
+    const made = await add([{ document: "form" }])
+    expect(made.status).toBe(201)
+    expect(await made.json()).toMatchObject({ name: "T", expected: "pass" })
+    expect(take).toHaveBeenCalledOnce()
+
+    const code = async (r: Response, status: number) =>
+      (await expectError(r, status)).code
+    expect(await code(await add([]), 400)).toBe("no_files")
+    const text = new TextEncoder().encode("hello")
+    expect(await code(await add([{ bytes: text }]), 415)).toBe("wrong_type")
+    expect(await code(await add([{ document: "bill" }]), 422)).toBe("invalid")
+    expect(
+      await code(await add([{}], { name: " ", expected: "pass" }), 422)
+    ).toBe("invalid")
+    expect(await code(await add([{}], { name: "T" }), 422)).toBe("invalid")
+    const broken = asOwner(`/api/workflows/${id}/tests`, {
+      method: "POST",
+      body: "no form",
+    })
+    expect(await code(await broken, 400)).toBe("bad_request")
+    const list = await asOwner(query("tests.list", { workflowId: id }))
+    expect(await list.json()).toHaveLength(1)
+    take.mockRestore()
   })
 })
 

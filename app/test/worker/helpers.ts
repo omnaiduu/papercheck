@@ -11,8 +11,8 @@
  *
  * JSON the model answers with (the schema sent with the request must describe exactly this):
  *   sort     { cues: string[], class: "<document key>" | "not_sure" }          one request per file
- *   read     { fields: { "<field name>": Cell }, tables: { "<field name>": { "<column>": Cell }[] },
- *              page_complete: "yes" | "no" | "not_sure", page_note: string }   one request per page
+ *   read     { fields: { "<field name>": Cell }, tables: { "<field name>": Table } }     one request per page
+ *            Table = { rows: { "<column>": Cell }[], doubt: string, status: "found" | "missing" | "unreadable" }
  *            Cell = { status: "found" | "missing" | "unreadable" | "ambiguous", value: string | null }
  *            Field names are full names ("form.total"). `fields` and `tables` are always there, even when empty.
  *   match    { matches: { from: number, to: number[], sure: boolean }[] }      numbered from 1
@@ -371,15 +371,22 @@ const cells = (o: Record<string, Printed>) =>
 export function page(
   fields: Record<string, Printed>,
   tables: Record<string, Record<string, Printed>[]> = {},
-  page_complete: "yes" | "no" | "not_sure" = "yes"
+  /** The status of every table. By itself: found with rows, missing without. */
+  status?: "found" | "missing" | "unreadable",
+  doubt = ""
 ) {
   return {
     fields: cells(fields),
     tables: Object.fromEntries(
-      Object.entries(tables).map(([k, rows]) => [k, rows.map(cells)])
+      Object.entries(tables).map(([k, rows]) => [
+        k,
+        {
+          rows: rows.map(cells),
+          doubt,
+          status: status ?? (rows.length ? "found" : "missing"),
+        },
+      ])
     ),
-    page_complete,
-    page_note: page_complete === "yes" ? "" : "The lower part is covered.",
   }
 }
 export const goodForm = () =>

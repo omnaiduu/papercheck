@@ -258,7 +258,13 @@ export interface RunRow extends SummaryRow {
   started_by: string | null
   /** JSON list of the workflows that ran before this one in the chain. */
   chain: string
+  /** The day that the rule took for "today", and where that was. */
+  today: string | null
+  time_zone: string | null
 }
+/** Older runs did not store it: they used the UTC day. */
+export const todayOf = (r: Pick<RunRow, "today" | "created_at">) =>
+  r.today ?? r.created_at.slice(0, 10)
 const MAKER =
   "(SELECT guest FROM workflows WHERE id = r.workflow_id) AS workflow_guest"
 const SUMMARY = `SELECT r.id, r.workflow_id, r.guest, ${MAKER}, json_extract(v.definition, '$.name') AS workflow_name,
@@ -305,13 +311,16 @@ export async function listRuns(
   f: RunFilter
 ): Promise<RunSummary[]> {
   const parts: [string, unknown][] = []
-  if (f.workflowId) parts.push(["r.workflow_id = ?", f.workflowId])
+  // The plus keeps SQLite from going through all runs of the workflow for the few that wait
+  if (f.workflowId)
+    parts.push([`${f.review ? "+" : ""}r.workflow_id = ?`, f.workflowId])
   if (f.mode) parts.push(["r.mode = ?", f.mode])
   if (f.verdict) parts.push(["r.verdict = ?", f.verdict])
-  if (f.review) parts.push(["r.needs_review = ?", 1])
   if (f.before) parts.push(["r.created_at < ?", f.before])
   const where = [
     runListed(viewer, f.guests),
+    // Written out: with a bound value the index of these runs is not used
+    ...(f.review ? ["r.needs_review = 1"] : []),
     ...parts.map(([sql]) => sql),
   ].join(" AND ")
   const { results } = await env.DB.prepare(
@@ -451,6 +460,7 @@ export async function runDetail(
   const detail = {
     ...plainSummary(viewer, run),
     definition,
+    today: todayOf(run),
     files: files.map(({ pages, ...f }) => ({
       ...f,
       pages: Array.from({ length: pages ?? 0 }, (_, i) => ({

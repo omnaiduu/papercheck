@@ -1,0 +1,10 @@
+{
+ "READERS": { "new": "d68c4dd", "old": "ce3d2fb" },
+ "MARKS": {
+  "B_pass": ["at most", 1],
+  "C_pass": ["at most", 1],
+  "B_list_called_found": ["at most", 4],
+  "clear_right": ["at least", 45],
+  "clear_wrong": ["at most", 2]
+ }
+}

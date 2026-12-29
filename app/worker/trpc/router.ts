@@ -1,10 +1,12 @@
 import { z } from "zod"
+import { isZone } from "../../shared/day"
 import type { Session } from "../../shared/types"
 import { logIn, logOut } from "../auth"
 import { invalid } from "../errors"
 import { emailLog } from "../mailbox"
 import {
   approvedSenders,
+  ownZone,
   pagesLeft,
   saveSetting,
   webhookSecret,
@@ -41,17 +43,33 @@ const settingsOf = async (env: Env) => ({
   webhookSecret: await webhookSecret(env),
   /** Empty when email is not set up. */
   emailDomain: env.EMAIL_DOMAIN,
+  timeZone: await ownZone(env),
 })
 const settings = router({
   get: ownerOnly.query(({ ctx: { c } }) => settingsOf(c.env)),
+  /** What is left out stays as it was. */
   save: ownerOnly
-    .input(z.object({ approvedSenders: z.array(z.string()).max(100) }))
-    .mutation(async ({ ctx: { c }, input: { approvedSenders: list } }) => {
-      const senders = [...new Set(list.map((s) => s.trim().toLowerCase()))]
-      const bad = senders.find((s) => !z.email().safeParse(s).success)
+    .input(
+      z.object({
+        approvedSenders: z.array(z.string()).max(100).optional(),
+        timeZone: z.string().optional(),
+      })
+    )
+    .mutation(async ({ ctx: { c }, input }) => {
+      const { approvedSenders: list, timeZone } = input
+      const senders = list && [
+        ...new Set(list.map((s) => s.trim().toLowerCase())),
+      ]
+      const bad = senders?.find((s) => !z.email().safeParse(s).success)
       if (bad !== undefined)
         throw invalid(`"${bad.slice(0, 100)}" is not an email address.`)
-      await saveSetting(c.env, "approved_senders", JSON.stringify(senders))
+      if (timeZone !== undefined && !isZone(timeZone))
+        throw invalid(
+          "This is not a time zone. Write a name such as Asia/Kolkata."
+        )
+      if (senders)
+        await saveSetting(c.env, "approved_senders", JSON.stringify(senders))
+      if (timeZone) await saveSetting(c.env, "time_zone", timeZone)
       return settingsOf(c.env)
     }),
 })

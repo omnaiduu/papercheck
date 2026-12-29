@@ -8,6 +8,7 @@ import {
   SparklesIcon,
   XIcon,
 } from "lucide-react"
+import { usesToday } from "@shared/day"
 import type { Finding, RunDetail, RunLink } from "@shared/types"
 import { Panel, Section } from "@/components/page"
 import { sourceLook } from "@/components/run-list"
@@ -16,7 +17,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { verdicts } from "@/components/verdict"
 import { useAction } from "@/hooks/use-action"
 import { api } from "@/lib/api"
-import { duration, fullDate } from "@/lib/format"
+import { day, duration, fullDate } from "@/lib/format"
 import { runQuery, unfinished } from "@/lib/queries"
 import { cn } from "@/lib/utils"
 import { sortedFindings, type ResultView } from "./view"
@@ -101,6 +102,14 @@ function Facts({ run, running }: { run: RunDetail; running: boolean }) {
       <RunLinkText before="Started" run={next} />,
     ]),
     ["Started", fullDate(run.createdAt)],
+    ...(usesToday(run.definition)
+      ? [
+          ["Today in the rule", `“Today” was ${day(run.today, true)}`] as [
+            string,
+            string,
+          ],
+        ]
+      : []),
     ...(run.durationMs === null
       ? []
       : [["Time taken", duration(run.durationMs)] as [string, string]]),

@@ -19,6 +19,7 @@ import { failureKind } from "../failure"
 import { writer } from "../guests"
 import { modelOf } from "../limits"
 import { runnerOf } from "../run"
+import { isLate, startRuns } from "../starter"
 import { editableRun, visible } from "./access"
 import { anyone, Id, router } from "./init"
 
@@ -51,7 +52,10 @@ export const runs = router({
   get: anyone.input(Id).query(async ({ ctx: { c }, input: { id } }) => {
     const viewer = c.get("viewer")
     if (!(await runAccess(c.env, viewer, id))?.shown) throw notFound("run")
-    return runDetail(c.env, viewer, id)
+    const run = await runDetail(c.env, viewer, id)
+    // Somebody is waiting for it, so it does not wait for the timer
+    if (isLate(run)) c.executionCtx.waitUntil(startRuns([id]))
+    return run
   }),
   explain: anyone.input(Id).mutation(async ({ ctx: { c }, input }) => {
     const id = await editableRun(c, input.id)

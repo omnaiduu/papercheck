@@ -144,7 +144,7 @@ export interface Cell {
 }
 export interface TableReading {
   rows: Record<string, Cell>[]
-  /** False when a page may be cut off, covered or repeated. An incomplete table can never prove that something is absent. */
+  /** False when a row of this table may be hidden, on a page that could not be read, or read twice. An incomplete table can never prove that something is absent. */
   complete: boolean
   note?: string
 }
@@ -248,6 +248,8 @@ export interface RunLink {
 }
 export interface RunDetail extends RunSummary {
   definition: WorkflowDefinition
+  /** YYYY-MM-DD: the day that the rule took for "today". */
+  today: string
   files: RunFile[]
   steps: RunStep[]
   readings: Readings | null
@@ -311,6 +313,7 @@ export interface ChatMessage {
   role: "user" | "assistant"
   content: string
 }
+/** Computed by the engine, for the person to approve. The browser does it: it takes longer than a request may. */
 export interface WorkedExample {
   description: string
   verdict: Verdict
@@ -320,8 +323,6 @@ export interface ChatReply {
   /** Set only when the rule is clear, uses known operations and passed validation. */
   draft: WorkflowDefinition | null
   explanation: string[]
-  /** Computed by the engine, for the person to approve. */
-  examples: WorkedExample[]
 }
 export interface Session {
   owner: boolean

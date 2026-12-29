@@ -9,7 +9,8 @@ import {
 import { writer } from "../guests"
 import { createTestRuns } from "../intake"
 import { dropPapers } from "../papers"
-import { runnerOf } from "../run"
+import { browserZone } from "../settings"
+import { startRuns } from "../starter"
 import { editable, editableTest, visible } from "./access"
 import { anyone, Id, InWorkflow, router, type Ctx } from "./init"
 
@@ -46,7 +47,8 @@ async function runTests(
 ) {
   const found = await getWorkflow(c.env, workflowId)
   const by = await writer(c)
-  const ids = await createTestRuns(c.env, found, tests, asRound, by)
-  await Promise.all(ids.map((id) => runnerOf(id).start(id)))
+  const zone = browserZone(c)
+  const ids = await createTestRuns(c.env, found, tests, asRound, by, zone)
+  await startRuns(ids)
   return summaries(c.env, c.get("viewer"), ids)
 }

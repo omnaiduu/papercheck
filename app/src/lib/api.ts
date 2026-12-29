@@ -78,8 +78,9 @@ export const api = {
     client.runs.review.mutate({ id, ...review }),
   retryDelivery: (id: string) => client.deliveries.retry.mutate({ id }),
 
-  saveSettings: (approvedSenders: string[]) =>
-    client.settings.save.mutate({ approvedSenders }),
+  /** What is left out stays as it was. */
+  saveSettings: (change: In["settings"]["save"]) =>
+    client.settings.save.mutate(change),
 
   addTest: (
     workflowId: string,

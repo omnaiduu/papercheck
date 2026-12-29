@@ -1,37 +1,20 @@
 import { Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
-import { nanoid } from "nanoid"
-import type { TestCase } from "../shared/types"
 import { countTry, readSession, sameOrigin, type App } from "./auth"
-import {
-  fileShown,
-  getWorkflow,
-  now,
-  runAccess,
-  runDetail,
-  summaries,
-} from "./db"
+import { fileShown, getWorkflow, runAccess, runDetail, summaries } from "./db"
 import { email } from "./email"
-import {
-  asRefusal,
-  choice,
-  invalid,
-  notFound,
-  Refusal,
-  VERDICTS,
-} from "./errors"
+import { asRefusal, notFound, Refusal } from "./errors"
 import { expireGuests } from "./expire"
-import { idempotencyKey, runFromOutside, takeUpload } from "./external"
-import { keyHolder, writer } from "./guests"
-import { reserveForGuest } from "./limits"
 import {
-  checkPapers,
-  papersOf,
-  readForm,
-  servePage,
-  storePapers,
-  uploadOf,
-} from "./papers"
+  idempotencyKey,
+  runFromOutside,
+  takeTest,
+  takeUpload,
+} from "./external"
+import { keyHolder, writer } from "./guests"
+import { servePage } from "./papers"
+import { browserZone } from "./settings"
+import { isLate, startForgotten, startRuns } from "./starter"
 import { editable, visible } from "./trpc/access"
 import { serveTrpc, TRPC } from "./trpc/serve"
 
@@ -90,6 +73,7 @@ app.post("/api/workflows/:id/runs", async (c) => {
     source: "website",
     by,
     dedupeKey,
+    timeZone: browserZone(c),
   })
   return c.json((await summaries(c.env, c.get("viewer"), [id]))[0], 202)
 })
@@ -102,7 +86,10 @@ app.get("/api/runs/:id", async (c) => {
     access && (await keyHolder(c, await getWorkflow(c.env, access.workflow_id)))
   if (!holder || (!access.shown && (holder.by?.guest ?? null) !== access.guest))
     throw notFound("run")
-  return c.json(await runDetail(c.env, viewer, id))
+  const run = await runDetail(c.env, viewer, id)
+  // Somebody is waiting for it, so it does not wait for the timer
+  if (isLate(run)) c.executionCtx.waitUntil(startRuns([id]))
+  return c.json(run)
 })
 app.get("/api/files/:id/:page", async (c) => {
   const { id, page } = c.req.param()
@@ -112,41 +99,15 @@ app.get("/api/files/:id/:page", async (c) => {
 
 // ---------------------------------------------------------------- test papers
 app.post("/api/workflows/:id/tests", async (c) => {
-  const { id: workflowId, definition } = await editable(c, c.req.param("id"))
+  const { id: workflowId } = await editable(c, c.req.param("id"))
   const by = await writer(c)
   if (by) await countTry(c, "run")
-  const form = await readForm(uploadOf(c))
-  const name = form.get("name")
-  if (typeof name !== "string" || !name.trim() || name.length > 200)
-    throw invalid("Give the test a short name.")
-  const expected = choice(form.get("expected"), VERDICTS, "expected")
-  const papers = await checkPapers(definition, papersOf(form))
-  if (by) await reserveForGuest(c.env, "tests", papers.length, by)
-  const files = await storePapers(c.env, papers)
-  const test: TestCase = {
-    id: nanoid(),
-    name: name.trim(),
-    expected,
-    files,
-    lastRun: null,
-  }
-  await c.env.DB.prepare(
-    "INSERT INTO test_cases (id, workflow_id, name, expected, files, created_at) VALUES (?, ?, ?, ?, ?, ?)"
-  )
-    .bind(
-      test.id,
-      workflowId,
-      test.name,
-      expected,
-      JSON.stringify(files),
-      now()
-    )
-    .run()
-  return c.json(test, 201)
+  return c.json(await takeTest(c, workflowId, by), 201)
 })
 
 export default {
   fetch: app.fetch,
   email,
-  scheduled: (_, env) => expireGuests(env),
+  // In this order: what is a day old is deleted and not started
+  scheduled: (_, env) => expireGuests(env).finally(() => startForgotten(env)),
 } satisfies ExportedHandler<Env>

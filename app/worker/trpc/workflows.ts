@@ -1,5 +1,6 @@
 import { nanoid } from "nanoid"
 import { z } from "zod"
+import { dayIn } from "../../shared/day"
 import { explain } from "../../shared/explain"
 import type { ChatReply, WorkflowDefinition } from "../../shared/types"
 import { validateDefinition } from "../../shared/validate"
@@ -16,6 +17,7 @@ import {
   reserveForGuest,
 } from "../limits"
 import { dropPapers } from "../papers"
+import { browserZone, ownZone } from "../settings"
 import { editable, notInDemo, visible, workflow } from "./access"
 import { anyone, Id, router } from "./init"
 import { checkRule } from "./rules"
@@ -190,7 +192,8 @@ export const talk = anyone
       (w) => w.id !== workflowId
     )
     const model = modelOf(c.env, by)
-    const reply = await chat(model, messages, current, others)
+    const today = dayIn(browserZone(c) ?? (await ownZone(c.env)), now())
+    const reply = await chat(model, messages, current, others, today)
     return guest ? withoutSending(reply) : reply
   })
 /** A guest workflow cannot send emails or call webhooks, so its draft does not promise it. */

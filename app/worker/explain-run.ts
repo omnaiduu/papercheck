@@ -1,4 +1,5 @@
 /** Puts a failure into words. Code has already found its kind, and has words of its own when the model gives none. */
+import { usesToday } from "../shared/day"
 import { fieldsUsed } from "../shared/derive"
 import { explain } from "../shared/explain"
 import type { Explanation, FailureKind, RunDetail } from "../shared/types"
@@ -8,7 +9,7 @@ import { PAPER_IS_DATA } from "./prompts"
 type Words = Omit<Explanation, "kind">
 export type ExplainedRun = Pick<
   RunDetail,
-  "definition" | "readings" | "evaluation" | "error"
+  "definition" | "readings" | "evaluation" | "error" | "today"
 >
 
 const PLAIN: Record<FailureKind, Words> = {
@@ -97,11 +98,12 @@ export async function explainRun(
   }
 }
 
-function facts({ definition, readings, evaluation }: ExplainedRun) {
+function facts({ definition, readings, evaluation, today }: ExplainedRun) {
   const label = (key: string) =>
     definition.documents.find((d) => d.key === key)?.label ?? key
   return {
     rule: explain(definition),
+    today: usesToday(definition) ? today : undefined,
     result: evaluation?.verdict,
     findings: evaluation?.findings.slice(0, 10).map((f) => f.text),
     papers_not_sent: readings?.missingDocuments.map(label),

@@ -29,8 +29,12 @@ export async function ask(
   init?: RequestInit
 ): Promise<unknown> {
   let response: Response
+  const headers = new Headers(init?.headers)
+  // A rule may use "today", and a visitor's today is the day where their browser is
+  const { timeZone } = Intl.DateTimeFormat().resolvedOptions()
+  if (timeZone) headers.set("X-Time-Zone", timeZone)
   try {
-    response = await fetch(address, init)
+    response = await fetch(address, { ...init, headers })
   } catch (error) {
     if (init?.signal?.aborted) throw error
     throw new ApiFailure(
