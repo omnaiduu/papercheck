@@ -14,6 +14,7 @@ from . import client
 # What a request to the machine can end as.
 OK = "ok"
 BLOCKED = "blocked by our own network proxy"
+HTTP_FORBIDDEN = "HTTP access denied after connection (source unknown)"
 NOT_READY = "port not ready or connection lost"
 WRONG_KEY = "the machine rejected the key"
 AUTH_WALL = "a sign-in page or redirect is in front of the port"
@@ -59,8 +60,8 @@ class Edge:
                 self.last_ok = time.time()
                 return OK, data
             return (WRONG_KEY if code == 401 else REFUSED), dict(data, code=code)
-        if code == 403:  # our gateway never sends 403
-            return BLOCKED, text
+        if code == 403:  # A response after CONNECT does not identify which service denied access.
+            return HTTP_FORBIDDEN, text
         if code == 401 or 300 <= code < 400 or code == 200:
             return AUTH_WALL, text
         return NOT_READY, text

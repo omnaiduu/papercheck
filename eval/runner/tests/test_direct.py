@@ -116,6 +116,21 @@ def test_never_allowed_deletes(world):
     assert world.sent() == []
 
 
+def test_http_403_after_connect_has_no_assumed_source(monkeypatch):
+    edge = direct.Edge("https://example.invalid", "one-use-token")
+
+    def forbidden(req, timeout):
+        from io import BytesIO
+        from urllib.error import HTTPError
+        raise HTTPError(req.full_url, 403, "Forbidden", {}, BytesIO(b"Your request was blocked."))
+
+    monkeypatch.setattr(edge.opener, "open", forbidden)
+    kind, detail = edge.request("/status")
+    assert kind == direct.HTTP_FORBIDDEN
+    assert kind != direct.BLOCKED and "403" in detail
+    assert edge.last_ok is None
+
+
 def test_not_ready_is_not_reported_as_blocked(world):
     args = world.direct_args()
     world.edge.down_until = time.time() + 3600

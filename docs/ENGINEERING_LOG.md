@@ -266,3 +266,15 @@ The big test is in the section above. This table is the small first run: 20 prac
 **Fix and verification.** We used the checked-in PDFs for rendering and recovered the drawing orders by matching the archived hashes. We fixed the order for the three affected groups of fields. The four pages matched again under two different Python hash seeds. The [preparation script](../eval/visibility/prepare.py) applies the same resizing as the original evaluation and checks the archived hash for each page. All 45 matched and the runner built all 45 requests locally.
 
 **What remains.** We tested the backup GPU configuration and price limit against a simulated provider. The live read-only plan estimated 21 minutes, including 17 minutes of setup. Timing is an estimate. No GPU was rented and no new Qwen answers were collected in this step.
+
+## 29 December 2026 — The reader test stopped before inference
+
+**What happened.** We started one approved RTX PRO 6000 machine for the [45-page diagnostic](../eval/visibility/README.md). Brev reported the machine running and listed the HTTP port as public. Requests to the status endpoint repeatedly returned HTTP 403. The SSH client could not resolve the instance name. We stopped the run early and requested deletion.
+
+**What we learned.** The controller never reached the gateway. It sent zero pages and collected zero model answers. There is no new model score. Whether Qwen reports a hidden quantity as unreadable is still open.
+
+**A misleading error.** The runner blamed every 403 on the local proxy. The HTTPS tunnel had connected successfully before this denial arrived. We changed the diagnostic to distinguish a rejected tunnel from a later HTTP denial whose source is uncertain. Four focused tests passed, including a simulated 403 after connection. This improves the error report. It does not resolve the connection failure.
+
+**Cleanup.** The runner confirmed deletion after three consecutive empty listings. Separate API and CLI checks also showed zero machines. About 19 minutes elapsed from the create request to confirmed deletion. The observed credit decrease was $0.85. All 45 request IDs were marked `not_run`. No second machine was started.
+
+**Before another attempt.** Check with the provider which supported endpoint is reachable from the controller. Verify the connection first using an existing authorized endpoint if available. Do not rent another GPU under the previous approval.

@@ -1,6 +1,6 @@
 # Handoff
 
-For the next person or agent. Last updated 28 December 2026.
+For the next person or agent. Last updated 29 December 2026.
 
 ## Where things stand
 
@@ -9,13 +9,15 @@ For the next person or agent. Last updated 28 December 2026.
 - **Not built:** the app itself. Nothing of it exists yet.
 - **Next decision, for the owner:** start building the app with Qwen3.8-27B. The recommendation is yes. It has not been approved yet.
 
-## Latest follow-up, 28 December 2026
+## Latest follow-up, 29 December 2026
 
 We reproduced the original report from saved answers. The 77 wrong-paper answers only contain a verdict. They cannot tell us whether Qwen saw a hidden number or guessed it.
 
 We edited a copy of each of the 39 passing reads. The existing rule deferred all 39 when one delivered quantity was marked missing or unreadable. It accepted all 39 when given a matching quantity. These were simulations.
 
-**Next test:** [45 single pages](../eval/visibility/README.md) to find out what Qwen actually returns for hidden numbers. All 45 images match the archived input hashes. Five offline checks passed. Run the preparation script before inference and check the price again. A paid run needs separate approval. The live model result is pending. Check for skipped rows as well as guesses. Keep fresh papers for the complete app test.
+**Live attempt stopped before inference.** The [45-page diagnostic](../eval/visibility/README.md) is ready. All 45 images match the archived hashes and five scoring tests passed. The machine started but its status endpoint returned HTTP 403. The controller sent zero pages. Deletion is confirmed and there are no machines left from the run. We have no new evidence about how often Qwen guesses. See the [engineering log](ENGINEERING_LOG.md) for the connection checks and cleanup.
+
+**Next decision.** Resolve the endpoint access issue before requesting a new paid run. The prior approval covered one attempt. Keep fresh papers for the complete app test.
 
 ## How the app will work
 
