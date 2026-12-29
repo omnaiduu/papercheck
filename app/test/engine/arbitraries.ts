@@ -148,8 +148,10 @@ const both = (value: fc.Arbitrary<string | number | boolean>, unit: fc.Arbitrary
 const number = both(fc.nat(3), fc.constantFrom("", "", "", "", "", "", " kg", " g"))
 const date = both(fc.nat(4).map((n) => `2026-01-0${n + 1}`))
 const town = both(fc.constantFrom("Pune", "pune ", "Goa"))
+// No units in a table: "2" and "2 kg" count as the same row, but no longer once one of them cannot be read
+const count = both(fc.nat(3))
 const rows = fc.record({
-  rows: fc.array(fc.record({ item: both(fc.constantFrom("Thing A", "Thing B", "Thing C")), n: number, m: number }), { maxLength: 3 }),
+  rows: fc.array(fc.record({ item: both(fc.constantFrom("Thing A", "Thing B", "Thing C")), n: count, m: count }), { maxLength: 3 }),
   hidden: fc.constantFrom("nothing", "nothing", "maybe a row", "the last row", "the last row"),
 })
 
@@ -180,13 +182,9 @@ export const papers: fc.Arbitrary<Pair> = fc.record({
     const pairsOf = (mine: TableReading, theirs: TableReading, to: (row: number) => number[], offset: number): MatchSet["pairs"] =>
       mine.rows.map((_, from) => {
         const right = to(from)
-        const seenTo = side === "full" ? right : named(mine, from) ? right.filter((r) => named(theirs, r)) : []
-        // The matcher is made to doubt the rest of a match that lost a row, because the engine does not yet:
-        // see "KNOWN BUG" in properties.test.ts. Take this out when that is fixed
-        const shared = seenTo.length > 0 && (seenTo.length < right.length ||
-          mine.rows.some((_, k) => k !== from && !named(mine, k) && to(k).some((r) => right.includes(r))))
+        const seenTo = named(mine, from) ? right.filter((r) => named(theirs, r)) : []
         if (!sure(from + offset)) return { from, to: right.length ? [] : [0], sure: false }
-        return { from, to: seenTo, sure: side === "full" || !shared }
+        return { from, to: seenTo, sure: true }
       })
     const ofB = (j: number) => same.slice(j, j + 1).flatMap((i) => (i !== null && i < sent.rows.length ? [i] : []))
     return {
