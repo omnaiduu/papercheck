@@ -1,0 +1,359 @@
+/** What can be worked out from a formula alone: the fields, matches and questions it needs, and its wording. */
+import { formatValue } from "./values"
+import type {
+  AskAnswer,
+  CompareOp,
+  Expr,
+  Field,
+  FieldType,
+  ScalarField,
+  TableField,
+  Tolerance,
+  ValueExpr,
+  WorkflowDefinition,
+} from "./types"
+
+type Def = WorkflowDefinition
+/** The table whose rows are being checked, or null outside a table. */
+type Row = string | null
+type Ref = { field: string } | { col: string }
+type Ask = Extract<Expr, { ask: unknown }>["ask"]
+
+export const COMPARE_OPS: CompareOp[] = ["eq", "ne", "lt", "le", "gt", "ge"]
+type Comparison = {
+  op: CompareOp
+  sides: [ValueExpr, ValueExpr]
+  allow?: Tolerance
+}
+/** Reads any of the six comparisons in the same way, or gives null for another operation. */
+export function comparison(e: Expr): Comparison | null {
+  const op = COMPARE_OPS.find((o) => o in e)
+  if (!op) return null
+  const sides = (e as Record<string, unknown>)[op] as Comparison["sides"]
+  return { op, sides, allow: (e as { allow?: Tolerance }).allow }
+}
+
+// ---------------------------------------------------------------- looking things up
+export const documentOf = (fieldName: string) => fieldName.split(".")[0]!
+
+export function tableOf(def: Def, name: string): TableField | undefined {
+  const field = def.fields.find((f) => f.name === name)
+  return field?.type === "table" ? field : undefined
+}
+/** The declaration of a single field, or of a column of the current row. */
+export function declared(def: Def, ref: Ref, row: Row) {
+  if ("col" in ref)
+    return row === null
+      ? undefined
+      : tableOf(def, row)?.columns.find((c) => c.name === ref.col)
+  return def.fields.find(
+    (f): f is ScalarField => f.name === ref.field && f.type !== "table"
+  )
+}
+
+export type Kind = "number" | "date" | "text" | "boolean" | "list"
+export const kindOfType = (type: FieldType): Kind =>
+  type === "money" ? "number" : type
+/** What a value is, or null when it names something that does not exist. */
+export function kindOf(def: Def, v: ValueExpr, row: Row): Kind | null {
+  if ("const" in v) {
+    if (Array.isArray(v.const)) return "list"
+    return typeof v.const === "string"
+      ? "text"
+      : (typeof v.const as "number" | "boolean")
+  }
+  if ("today" in v) return "date"
+  let type: FieldType | undefined
+  if ("field" in v || "col" in v) type = declared(def, v, row)?.type
+  else if ("matched" in v)
+    type = declared(def, { col: v.matched.col }, v.matched.table)?.type
+  else return "number"
+  return type ? kindOfType(type) : null
+}
+
+// ---------------------------------------------------------------- what a formula needs
+type Node = Expr | ValueExpr
+
+function children(node: Node, row: Row): [Node, Row][] {
+  if ("every" in node) return [[node.every.check, node.every.table]]
+  if ("some" in node) return [[node.some.check, node.some.table]]
+  const total =
+    "sum" in node ? node.sum : "count" in node ? node.count : undefined
+  if (total) return total.where ? [[total.where, total.table]] : []
+  for (const op of [
+    "not",
+    "and",
+    "or",
+    "if",
+    "days",
+    "add",
+    "sub",
+    "mul",
+    "div",
+    "min",
+    "max",
+    "in",
+    "contains",
+    ...COMPARE_OPS,
+  ]) {
+    const inner = (node as Record<string, unknown>)[op] as
+      Node | Node[] | undefined
+    if (inner) return [inner].flat().map((n) => [n, row])
+  }
+  return []
+}
+function walk(node: Node, row: Row, see: (node: Node, row: Row) => void) {
+  see(node, row)
+  for (const [child, childRow] of children(node, row))
+    walk(child, childRow, see)
+}
+
+export function fieldsUsed(def: Def): Field[] {
+  /** Field name to the columns that are used. Empty for a single field. */
+  const used = new Map<string, Set<string>>()
+  const use = (name: string, col?: string) => {
+    if (!used.has(name)) used.set(name, new Set())
+    if (col !== undefined) used.get(name)!.add(col)
+  }
+  const useRef = (ref: Ref, row: Row) => {
+    if ("field" in ref) use(ref.field)
+    else if (row !== null) use(row, ref.col)
+  }
+  walk(def.formula, null, (n, row) => {
+    if ("field" in n || "col" in n) useRef(n, row)
+    else if ("present" in n) useRef(n.present, row)
+    else if ("missing" in n) useRef(n.missing, row)
+    else if ("is_true" in n) useRef(n.is_true, row)
+    else if ("every" in n) use(n.every.table)
+    else if ("some" in n) use(n.some.table)
+    else if ("count" in n) use(n.count.table)
+    else if ("sum" in n) use(n.sum.table, n.sum.col)
+    else if ("matched" in n) use(n.matched.table, n.matched.col)
+    else if ("has_match" in n) use(n.has_match.table)
+  })
+  return def.fields.flatMap((f): Field[] => {
+    const cols = used.get(f.name)
+    if (!cols) return []
+    if (f.type !== "table") return [f]
+    // The item column is always read: findings name the item
+    const columns = f.columns.filter(
+      (c) => cols.has(c.name) || c.name === f.itemColumn
+    )
+    return [{ ...f, columns: columns.length ? columns : f.columns }]
+  })
+}
+
+export function matchesNeeded(def: Def): { from: string; to: string }[] {
+  const found = new Map<string, { from: string; to: string }>()
+  walk(def.formula, null, (n, from) => {
+    const to =
+      "matched" in n
+        ? n.matched.table
+        : "has_match" in n
+          ? n.has_match.table
+          : null
+    if (from !== null && to !== null) found.set(`${from} ${to}`, { from, to })
+  })
+  return [...found.values()]
+}
+
+export function asksNeeded(def: Def): Ask[] {
+  const found = new Map<AskAnswer["id"], Ask>()
+  walk(def.formula, null, (n) => {
+    if ("ask" in n) found.set(n.ask.id, n.ask)
+  })
+  return [...found.values()]
+}
+
+// ---------------------------------------------------------------- wording: names
+/** For the middle of a sentence: "Leave form" becomes "leave form", "HR form" stays. */
+export const lower = (text: string) => {
+  const t = text.trim().replace(/\.$/, "")
+  return /^\p{Lu}\p{Ll}/u.test(t) ? t[0]!.toLowerCase() + t.slice(1) : t
+}
+export const sentence = (text: string, capital = true) => {
+  const t = text.trim()
+  const start = capital ? t.charAt(0).toUpperCase() : t.charAt(0)
+  return start + t.slice(1) + (/[.!?]”?$/.test(t) ? "" : ".")
+}
+export const list = (parts: string[], word = "and") =>
+  parts.length < 2
+    ? parts.join("")
+    : `${parts.slice(0, -1).join(", ")} ${word} ${parts.at(-1)}`
+
+export function paperName(def: Def, fieldName: string): string {
+  const key = documentOf(fieldName)
+  const doc = def.documents.find((d) => d.key === key)
+  return doc ? `the ${lower(doc.label)}` : "a paper"
+}
+/** Descriptions of tables often go on after a comma: "Money spent, one row per voucher". */
+export const tableName = (def: Def, table: string) =>
+  lower(tableOf(def, table)?.description.split(/[,;(]/)[0] ?? "a table")
+
+/** Where a matching row is looked for, seen from a row of another table. */
+export const placeOf = (def: Def, table: string, from: Row) =>
+  from !== null && documentOf(from) === documentOf(table)
+    ? `in ${tableName(def, table)}`
+    : `on ${paperName(def, table)}`
+
+/** A description that is itself a statement, such as "Manager signature is there". */
+const STATEMENT = / (is|are|was|were) (\S+)$/
+export const subject = (description: string) =>
+  STATEMENT.test(description)
+    ? `whether ${lower(description)}`
+    : lower(description)
+export const yesNo = (description: string, yes: boolean) => {
+  const d = lower(description)
+  if (!STATEMENT.test(d)) return `${d} is “${yes ? "yes" : "no"}”`
+  return yes ? d : d.replace(STATEMENT, " $1 not $2")
+}
+export const isThere = (description: string, there: boolean) =>
+  STATEMENT.test(description)
+    ? `it is ${there ? "" : "not "}shown ${subject(description)}`
+    : `${lower(description)} is ${there ? "there" : "missing"}`
+
+// ---------------------------------------------------------------- wording: values
+const isArithmetic = (v: ValueExpr) =>
+  ["days", "add", "sub", "mul", "div"].some((op) => op in v)
+
+export function describeValue(def: Def, v: ValueExpr, row: Row): string {
+  const say = (x: ValueExpr) => describeValue(def, x, row)
+  /** "a plus 1, times 2" but "2 times (a plus 1)" */
+  const part = (x: ValueExpr, i: number) => {
+    if (!isArithmetic(x)) return say(x)
+    return i === 0 ? `${say(x)},` : `(${say(x)})`
+  }
+  const where = (table: string, e?: Expr) =>
+    e ? ` where ${describeCondition(def, e, table)}` : ""
+
+  if ("const" in v) {
+    if (Array.isArray(v.const)) return list(v.const, "or")
+    return formatValue(v.const, typeof v.const === "string" ? "date" : "number")
+  }
+  if ("field" in v || "col" in v)
+    return lower(declared(def, v, row)?.description ?? "a value")
+  if ("today" in v) return "today"
+  if ("days" in v)
+    return `the number of days from ${say(v.days[0])} to ${say(v.days[1])}`
+  if ("add" in v) return v.add.map(part).join(" plus ")
+  if ("sub" in v) return v.sub.map(part).join(" minus ")
+  if ("mul" in v) return v.mul.map(part).join(" times ")
+  if ("div" in v) return v.div.map(part).join(" divided by ")
+  if ("min" in v) return `the smallest of ${list(v.min.map(say))}`
+  if ("max" in v) return `the largest of ${list(v.max.map(say))}`
+  if ("sum" in v) {
+    const { table, col } = v.sum
+    const column = describeValue(def, { col }, table)
+    return `the total of the ${column} column ${placeOf(def, table, null)}${where(table, v.sum.where)}`
+  }
+  if ("count" in v) {
+    const { table } = v.count
+    return `the number of rows in ${tableName(def, table)}${where(table, v.count.where)}`
+  }
+  if ("matched" in v) {
+    const { table, col } = v.matched
+    return `${describeValue(def, { col }, table)} ${placeOf(def, table, row)}`
+  }
+  return "a value"
+}
+
+// ---------------------------------------------------------------- wording: conditions
+const OPPOSITE: Record<CompareOp, CompareOp> = {
+  eq: "ne",
+  ne: "eq",
+  lt: "ge",
+  ge: "lt",
+  gt: "le",
+  le: "gt",
+}
+export const opposite = (op: CompareOp) => OPPOSITE[op]
+
+const NUMBER_WORDS: Record<CompareOp, string> = {
+  eq: "is equal to",
+  ne: "is different from",
+  lt: "is less than",
+  le: "is at most",
+  gt: "is more than",
+  ge: "is at least",
+}
+const DATE_WORDS: Record<CompareOp, string> = {
+  eq: "is the same day as",
+  ne: "is a different day than",
+  lt: "is before",
+  le: "is on or before",
+  gt: "is after",
+  ge: "is on or after",
+}
+
+export function describeTolerance(allow: Tolerance): string {
+  return list(
+    [
+      ...(allow.abs ? [formatValue(allow.abs, "number")] : []),
+      ...(allow.pct ? [`${formatValue(allow.pct, "number")}%`] : []),
+    ],
+    "plus"
+  )
+}
+
+/** A condition in words, or its opposite when `no` is set. */
+export function describeCondition(
+  def: Def,
+  e: Expr,
+  row: Row,
+  no = false
+): string {
+  const say = (x: Expr, opposite = false) =>
+    describeCondition(def, x, row, opposite)
+  const value = (v: ValueExpr) => describeValue(def, v, row)
+  const about = (ref: Ref) => declared(def, ref, row)?.description ?? "a value"
+  const part = (x: Expr) =>
+    ("and" in x && x.and.length > 1) ||
+    ("or" in x && x.or.length > 1) ||
+    "if" in x
+      ? `(${say(x)})`
+      : say(x)
+
+  if ("not" in e) return say(e.not, !no)
+  if ("and" in e || "or" in e || "if" in e) {
+    if (no) return `it is not true that ${part(e)}`
+    if ("and" in e) return list(e.and.map(part))
+    if ("or" in e) return list(e.or.map(part), "or")
+    return `if ${part(e.if[0])}, then ${part(e.if[1])}`
+  }
+
+  const compare = comparison(e)
+  if (compare) {
+    const { op, sides, allow } = compare
+    const used = no ? opposite(op) : op
+    const kinds = sides.map((v) => kindOf(def, v, row))
+    let words = NUMBER_WORDS[used]
+    if (kinds.includes("date")) words = DATE_WORDS[used]
+    else if (used === "eq" && !kinds.includes("number"))
+      words = "is the same as"
+    const margin = allow && describeTolerance(allow)
+    return `${value(sides[0])} ${words} ${value(sides[1])}${margin ? ` (a difference of up to ${margin} is allowed)` : ""}`
+  }
+
+  if ("in" in e)
+    return `${value(e.in[0])} is ${no ? "not " : ""}${value(e.in[1])}`
+  if ("contains" in e)
+    return `${value(e.contains[0])} ${no ? "does not contain" : "contains"} “${value(e.contains[1])}”`
+  if ("present" in e) return isThere(about(e.present), !no)
+  if ("missing" in e) return isThere(about(e.missing), no)
+  if ("is_true" in e) return yesNo(about(e.is_true), !no)
+  if ("every" in e) {
+    const { table, check } = e.every
+    if (no)
+      return `there is a row in ${tableName(def, table)} where ${describeCondition(def, check, table, true)}`
+    return `for each row in ${tableName(def, table)}, ${describeCondition(def, check, table)}`
+  }
+  if ("some" in e) {
+    const { table, check } = e.some
+    return `there is ${no ? "no" : "at least one"} row in ${tableName(def, table)} where ${describeCondition(def, check, table)}`
+  }
+  if ("has_match" in e)
+    return `the item is ${no ? "not" : "also"} ${placeOf(def, e.has_match.table, row)}`
+  if ("ask" in e)
+    return `AI answers ${no ? "no" : "yes"} to “${e.ask.question}”`
+  return "an unknown check holds"
+}
