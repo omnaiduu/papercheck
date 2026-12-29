@@ -11,15 +11,11 @@ For the next person or agent. Last updated 29 December 2026.
 
 ## Latest follow-up, 29 December 2026
 
-We reproduced the original report from saved answers. The 77 wrong-paper answers only contain a verdict. They cannot tell us whether Qwen saw a hidden number or guessed it.
+The hidden-number test ran. On 20 damaged pages Qwen gave no value for any of the 64 hidden numbers. On 25 rough but readable pages it got 20 fully right, below the goal of 23; two of the misses were only commas in correct numbers. One delivery note with a single row was read as two identical rows, and nothing flagged it. See the [results and limits](../eval/results/visibility/README.md) and the [engineering log](ENGINEERING_LOG.md).
 
-We edited a copy of each of the 39 passing reads. The existing rule deferred all 39 when one delivered quantity was marked missing or unreadable. It accepted all 39 when given a matching quantity. These were simulations.
+The rented machine is confirmed deleted. Any new paid run needs separate approval.
 
-**Live attempt stopped before inference.** The [45-page diagnostic](../eval/visibility/README.md) is ready. All 45 images match the archived hashes and five scoring tests passed. The machine started but its status endpoint returned HTTP 403. The controller sent zero pages. Deletion is confirmed and there are no machines left from the run. We have no new evidence about how often Qwen guesses. See the [engineering log](ENGINEERING_LOG.md) for the connection checks and cleanup.
-
-**Connection follow-up.** Brev remains the evaluation provider. The direct HTTP 403 is unresolved. The [private file transfer option](../eval/runner/README.md#private-file-transfer-check) can exchange inputs and outputs without opening a public GPU port. Fifteen local tests passed with simulated services. No live storage check or second rental took place.
-
-**Next decision.** If the owner approves private storage, use a temporary dataset-only token and run `check-store` before considering a rental. The check runs from the controller and cannot prove the GPU's network access. Any new paid attempt needs separate approval. Keep fresh papers for the complete app test.
+**Next decision.** The owner approves the version 1 plan, then the build starts with tests for the decision code.
 
 ## How the app will work
 
@@ -53,7 +49,8 @@ These are plans. None of them has been tested.
 - The model reads and code decides. Never use a verdict from the model alone for order sets.
 - The model reads rows; code adds them up. Never ask the model for a total that is not printed.
 - Code checks that order numbers and suppliers match, that no paper is missing, and that sums are right.
-- Find a way to notice cut-off, covered and blurry pages. This is the hardest open problem.
+- Ask for a status with every value, one page at a time. This caught all 20 damaged pages in a small test. Harder and real pages are untested.
+- Answer "not sure" when a row looks repeated. One row was read twice.
 - Tell the model which number style a paper uses. "26.250" was read as 26.25.
 - Code decides when to answer "not sure". The model rarely says it by itself.
 - Limit repeated text: 9 answers ran on until they were cut off.

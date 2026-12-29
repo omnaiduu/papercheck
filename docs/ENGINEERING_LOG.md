@@ -305,3 +305,15 @@ The big test is in the section above. This table is the small first run: 20 prac
 **What changed.** The runner now stops on a steady 403 after a set limit instead of waiting out the full reachability limit. It also records which server refused the request. This was tried against a simulated 403. The full runner test suite has not been run with this change.
 
 **Running now.** One approved attempt of the 90 requests on an L40S from the provider that worked on 28 December, capped at $1.90. The H100 had no capacity. The GPU differs from the original test, so small differences in answers are possible. There is no result yet.
+
+## 29 December 2026 — The hidden-number test ran: no guesses, one doubled row
+
+**Run.** The public address worked on the L40S machine with no 403. All 90 requests were answered in about 17 minutes from create to confirmed deletion. The balance fell by $0.25 when read just after the run, and may still update. The cause of the earlier 403 remains unknown.
+
+**Result.** On 20 damaged pages the model gave no value for any of the 64 hidden numbers. Both methods stopped all 20 pages. The usefulness goal was missed: 20 of 25 readable pages were fully right, against a goal of 23. Two of the five misses are only commas inside correct numbers. We report 20 because the format was fixed beforehand. See the [results](../eval/results/visibility/README.md).
+
+**We expected worse.** Studies of related models led us to predict some guessing. It did not happen here. The earlier wrong-paper test asked for one verdict and passed 13 damaged sets. This test asked for each value and its status, one page at a time. That difference probably matters, but the two tests differ in several ways, so the cause is not proven.
+
+**A new risk.** One delivery note with a single row of 67 was read as two rows. If code added them up, it would see 134 delivered and could miss a short delivery. The app should read the printed row number and item name, and answer "not sure" when a row looks repeated.
+
+**What this means for the app.** Ask for a status with every value, and read one page at a time. The separate question caught nothing extra here, so it is optional until harder pages show a need. Accept commas in code. Small sample, simulated damage: this does not prove the app is safe.
