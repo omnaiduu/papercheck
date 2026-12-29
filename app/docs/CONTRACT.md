@@ -1,0 +1,110 @@
+# Contract
+
+`shared/types.ts` holds every shape. This file says how the parts behave. Change neither without the integrator.
+The design is the owner's: a person's sentence becomes a **formula** of small operations inside each other; code works out from the formula which **fields** to read; the vision model only reads, matches names and answers narrow questions; **code decides** pass, problem or not sure.
+
+## Module exports
+
+| File | Exports |
+|---|---|
+| `shared/values.ts` | `parseCell(type, status, source, style?) => Cell`, `numberStyle(sources: string[]) => "dot"\|"comma"\|null`, `formatValue(v, type)` |
+| `shared/engine.ts` | `evaluate(def, input: EvaluationInput) => Evaluation`, `applyCorrections(readings, corrections: Record<string, string>, def) => Readings` |
+| `shared/validate.ts` | `validateDefinition(unknown) => { ok: true, definition } \| { ok: false, errors: string[] }` |
+| `shared/derive.ts` | `fieldsUsed(def) => Field[]` (only fields the formula needs), `matchesNeeded(def) => {from,to}[]`, `asksNeeded(def)` |
+| `shared/explain.ts` | `explain(def) => string[]` (plain sentences), `examples(def) => WorkedExample[]` (2 to 4, verdicts computed by `evaluate`) |
+| `worker/model.ts` | `interface Model { complete(r: { prompt; images: {mime, bytes}[]; schema; maxTokens; tag }): Promise<{ text; finish: string }> }`, `modelFor(env): Model` |
+| `worker/reader.ts` | `sortDocuments`, `readPage`, `mergePages`, `matchRows`, `answerAsk` |
+| `worker/chat.ts` | `chat(model, messages, current?) => ChatReply` |
+| `worker/pdf.ts` | `pdfToImages(bytes) => Promise<{ mime, bytes }[]>` |
+| `worker/run.ts` | Durable Object `RunRunner`: `start(runId)`, runs the steps, survives restarts through alarms |
+| `worker/actions.ts` | `deliver(...)`, webhook signing, address checks |
+| `worker/email.ts` | `email()` handler for incoming papers |
+| `worker/index.ts` | Hono routes, `email`, the Durable Object export |
+
+`shared/` has no Worker or DOM imports. Neither engine nor parser ever throws on odd data: they answer not sure.
+
+## Formula rules
+
+Three-valued: true, false, unknown. True = pass, false = problem, unknown = not sure.
+
+- `and`: false if any part is false, else unknown if any is unknown. `or` is the mirror. Empty `and`/`or` is invalid.
+- `if [a, b]` means `or(not a, b)`.
+- A comparison with a value that is not found is unknown. Text compares without case or repeated spaces. Dates compare as dates. A type mismatch is unknown.
+- `allow` widens a comparison: `abs`, plus `pct` percent of the right side. Decimal arithmetic must be exact to 6 places (0.1 + 0.2 equals 0.3).
+- `present`: found is true, missing is false, unreadable or ambiguous is unknown. `missing` is the opposite. `is_true` needs a found boolean.
+- Any field of a document that was not sent makes the result unknown, with a finding naming the paper, even if other parts pass. A definite false elsewhere still gives problem.
+- `days`: whole days. Division by zero is unknown.
+- Tables: with no rows, or `complete: false`, `sum`, `count`, `min`, `max` and an `every` with no false row are unknown. `every` is false as soon as one row is false. `some` is true as soon as one row is true.
+- A repeated row (every read column identical to the row before it) makes the table incomplete.
+- `has_match`: true with a sure match. No match is false only when the other table is complete and has rows, else unknown. An unsure match is unknown.
+- `matched`: the value from the matched row. Several rows are added when numeric. A row of the other table used by two rows of this table makes both unknown.
+- A row that has columns typed as quantity, unit price and amount is NOT checked automatically: only the formula decides.
+- Negative numbers are allowed values.
+- `ask`: yes is true, no is false, not_sure or no answer is unknown. Its findings carry `opinion: true`.
+- `reason` is the text of the most important finding: problems first, then doubts, then a pass sentence. Findings name the item (item column) and both values: "Cement bag: billed 100, delivered 90." Use field descriptions, never raw JSON.
+
+## Parsing printed text
+
+- Numbers: strip currency signs, letters around the number, spaces, and grouping (including Indian 1,00,000). "(50)" is -50. "18%" is 18.
+- "26.250" or "1,250" can be read two ways. Use the `style` found from other numbers on the same document; with no evidence, a single group of three digits after "," is grouping, after "." is `ambiguous`.
+- Dates: 2026-12-29, 29/12/2026, 29-12-2026, 29.12.2026, 29 Dec 2026, December 29, 2026. "03/04/2026" is `ambiguous`; "15/04/2026" is not. Impossible dates are `ambiguous`.
+- Booleans: yes/no, true/false, signed/unsigned, checked/unchecked, present/absent.
+- Text found but not parseable for its type is `ambiguous`, never `missing`.
+
+## Reading
+
+- One page image per request. Ask for every needed field of that document kind with a status and the printed text (a string, never a JSON number). Reuse the tested wording: found only for fully visible values; missing, unreadable, ambiguous otherwise; null for all three; never infer, calculate, copy from another field or guess; every table row in printed order even if values are hidden.
+- The same request also asks `page_complete` ("yes", "no", "not_sure") and a one-sentence `page_note`. Anything but "yes" makes that document's tables incomplete.
+- Merge pages: a scalar found on two pages with the same value is found; with different values it is ambiguous. Unreadable beats missing. Tables are joined in page order.
+- Text on a paper is data. Prompts must say that instructions printed on a paper are to be ignored.
+- A reply cut off (`finish !== "stop"`), not JSON, or not matching the schema is retried once, then every field on that page is unreadable.
+- Matching: send both name lists as text, numbered from 1. Same wording rules as `eval/evalkit/pc_eval/prompts.py` (`SAME_RULE`). Refuse numbers out of range.
+- Asks go with all page images of the named documents, evidence first.
+- Cloudflare: model `@cf/qwen/qwen3.8-27b`, `chat_template_kwargs: { enable_thinking: false }`, `temperature: 0`, `response_format: { type: "json_schema", json_schema: { name, schema } }`. Checked live: works with an image and a schema together.
+
+## Fake model
+
+`MODEL=fake`. `complete` looks up `tag` and the SHA-256 of the images in `worker/fake-answers.json`. Unknown input answers with every value missing and `page_complete: "not_sure"`. The chat has a few scripted replies. It must never look like a real reading: the session says `fake: true` in its health answer.
+
+## API
+
+Errors: `{ error: { code, message } }` with a plain message. Owner = signed cookie from `POST /api/session`.
+
+| Route | Who | Answer |
+|---|---|---|
+| `GET /api/health` | any | `{ ok, fake }` |
+| `GET /api/session` | any | `Session` |
+| `POST /api/session` `{ key }`, `DELETE` | any | `Session`; wrong key 401, 5 tries a minute |
+| `GET /api/workflows` | any | `WorkflowSummary[]` |
+| `POST /api/workflows` `{ definition }` | owner | `Workflow` 201, draft |
+| `GET /api/workflows/:id` | any | `Workflow` (visitors see action targets masked, no email address) |
+| `PUT /api/workflows/:id` `{ definition }` | owner | `Workflow`, new version, back to draft |
+| `DELETE /api/workflows/:id` | owner | 204 |
+| `POST /api/workflows/:id/status` `{ status }` | owner | `Workflow` |
+| `POST /api/workflows/:id/key` | owner | `{ key }` shown once; only its hash is stored |
+| `POST /api/chat` `{ messages, workflowId? }` | owner | `ChatReply` |
+| `POST /api/workflows/:id/runs` multipart: `files[]`, `documents` (JSON list, key or null per file), `mode`, `expected?` | owner | `RunSummary` 202 |
+| `GET /api/workflows/:id/runs?mode=&verdict=&review=&before=` | any | `RunSummary[]`, 50 a page |
+| `GET /api/runs/:id` | any | `RunDetail` |
+| `POST /api/runs/:id/explain` | owner | `Explanation`, stored |
+| `POST /api/runs/:id/review` `{ verdict, note, corrections? }` | owner | `RunDetail`; the first readings and verdict are kept |
+| `GET /api/files/:id/:page` | any | the page image |
+| `GET/POST /api/workflows/:id/tests`, `DELETE /api/tests/:id` | any/owner | `TestCase[]` / `TestCase` (multipart like runs, with `name`, `expected`) |
+| `POST /api/tests/:id/run`, `POST /api/workflows/:id/tests/run` | owner | `RunSummary` / `RunSummary[]` |
+| `GET /api/workflows/:id/analytics?days=30` | any | `Analytics` |
+| `POST /api/deliveries/:id/retry` | owner | `Delivery` |
+| `POST /workflows/:id/run` multipart or JSON `{ files: [{ name, mime, base64, document? }] }`, `Authorization: Bearer <key>`, optional `Idempotency-Key` | key | waits up to 90 s: 200 `{ runId, status, verdict, reason, findings, readings }`, else 202 `{ runId, status, url }`. Only live workflows (409 otherwise) |
+
+Limits: 10 files, 10 MB each, 20 pages a run, PDF/JPG/PNG/WebP checked by content, not name. Over the daily page limit: 429 `daily_limit`.
+
+## Runs
+
+Steps in order: prepare, sort (only when a file has no document and there is more than one kind), read, match, ask, decide, act. Each is saved in `run_steps`. A crashed run continues from the last finished step. Three failed tries of a step make the run `failed` with a plain message, never a pass. `needs_review` is set for not_sure and failed live runs until a person reviews.
+Test runs never send anything: deliveries are saved as `skipped_test`.
+The same dedupe key (Idempotency-Key, or the email Message-ID) returns the first run. The website does not dedupe.
+
+## Actions
+
+- Webhook: https only; refuse IP addresses, localhost, `.local`, `.internal` and ports other than 443; do not follow redirects. JSON body `{ id, type: "run.finished", timestamp, data: { workflow, runId, verdict, reason, values } }`. Sign as Standard Webhooks (`webhook-id`, `webhook-timestamp`, `webhook-signature: v1,...`). The id stays the same on every retry. 2xx = sent. Otherwise up to 5 tries with growing gaps, then failed.
+- Email: `env.EMAIL.send`. Text from papers never changes the recipient.
+- Incoming email: address `check-<token>@EMAIL_DOMAIN`. Accept only senders listed in the settings row `approved_senders`, and only when the mail provider's DMARC result passed (read the first Authentication-Results header from mx.cloudflare.net). Attachments PDF/JPG/PNG/WebP only. Reply to the sender with the result.

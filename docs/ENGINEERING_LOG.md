@@ -321,3 +321,13 @@ The big test is in the section above. This table is the small first run: 20 prac
 ## 29 December 2026 — Version 1 plan written down
 
 The plan is in the [handoff](HANDOFF.md) and waits for the owner's yes. Email in and out moved into version 1. For Cloudflare, one connector covers the account, the documentation and the API: [Cloudflare's own MCP server](https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/). The older product-specific servers for Workers storage, builds and logs are marked deprecated. Nothing is connected or built yet.
+
+## 29 December 2026 — The build starts: skeleton and contract
+
+**Corrected plan.** An independent check of our plan against the owner's design found that we had left out item matching. It is back, as formula operations (`every`, `has_match`, `matched`). The app takes any kind of paper: the rule decides which fields are read. Self-testing rules are out for now.
+
+**Choices.** One Cloudflare Worker serves a static single-page app (React, TanStack Router and Query, shadcn/ui) and the API. A Durable Object runs each check, because a normal free Worker request gets only 10 ms of processing. The database is D1 and page images go to R2. `cf` is the build tool, because Cloudflare retired its older project creator.
+
+**Qwen on Cloudflare.** One tiny live test with a made-up table: with our tested wording it read the visible number and marked the covered one unreadable, twice out of twice. A shorter prompt of ours returned the word "value" instead of the number, so the tested wording stays. This shows it can work, not how accurate it is there.
+
+**Done.** The project builds and one test passes. The [contract](../app/docs/CONTRACT.md) fixes how the parts fit together. Tests come first, written by a different agent than the code. No feature exists yet.

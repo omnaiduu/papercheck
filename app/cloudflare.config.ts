@@ -1,0 +1,28 @@
+import { bindings, defineConfig, exports } from "cf/config"
+import * as entrypoint from "./worker/index.ts" with { type: "cf-worker" }
+
+export default defineConfig({
+  worker: {
+    name: "papercheck",
+    compatibilityDate: "2026-12-17",
+    compatibilityFlags: ["nodejs_compat"],
+    entrypoint,
+    observability: { enabled: true },
+    assets: {
+      notFoundHandling: "single-page-application",
+      runWorkerFirst: ["/api/*", "/workflows/*/run"],
+    },
+    env: {
+      DB: bindings.d1({ name: "papercheck" }),
+      FILES: bindings.r2({ name: "papercheck-files" }),
+      AI: bindings.ai(),
+      EMAIL: bindings.sendEmail(),
+      /** "cloudflare" calls Workers AI. "fake" replays known answers for the sample papers, for local work and tests. */
+      MODEL: bindings.text("cloudflare" as string),
+      PAGES_PER_DAY: bindings.text("40" as string),
+      EMAIL_DOMAIN: bindings.text("" as string),
+      OWNER_KEY: bindings.secret(),
+    },
+    exports: { RunRunner: exports.durableObject({ storage: "sqlite" }) },
+  },
+})
