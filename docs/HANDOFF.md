@@ -77,7 +77,7 @@ The app was built around these. Automated tests cover the code with saved answer
 
 ## Steps left
 
-1. Conversation: test the fixes with real Qwen on new papers ($0.89 of credit is left), then a short check on Cloudflare (nothing logged in the AI Gateway, CPU time), then migration 0007 and a deploy, each with the owner's yes.
+1. Conversation: when the two agents of 30 December are done (better rule writing; smaller rerun), join and check their work, then run the test once more on the **same** papers with the remaining $0.89, as the owner decided. Then a short check on Cloudflare (nothing logged in the AI Gateway, CPU time), migration 0007 and a deploy, each with the owner's yes.
 2. After 12:00 UTC on 30 December: look that the two visitor papers of 29 December are deleted.
 3. A visitor's email was checked live on 30 December, sent from our own domain; another mail provider is untried.
 4. Blog draft for the owner to read. All tests, failures and causes are in [`blog/TEST_STORY.md`](blog/TEST_STORY.md); how to write it is in [`blog/HOW_TO_WRITE_IT.md`](blog/HOW_TO_WRITE_IT.md). Nothing is published without the owner's yes.

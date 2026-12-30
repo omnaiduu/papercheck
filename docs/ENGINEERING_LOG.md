@@ -582,3 +582,17 @@ Built the same day by coding agents in separate copies of the code, then joined.
 **Cost:** about $0.80. A first machine failed at the provider after two minutes. $0.89 of credit is left. [Details](../eval/results/conversation/README.md).
 
 **Not online.** Next: a second test with new papers after the fixes, then a short check on Cloudflare, each with the owner's yes.
+
+## 30 December 2026 — Second conversation test, being prepared
+
+**Decided by the owner:**
+
+- When a rule is refused or not in the right format, it goes back to the model with a clear reason, so that the model corrects it.
+- An adviser agent looks for a better way, with web research, and builds a small fix.
+- The test is run again on the **same papers** as the first time, not on new ones, to save credit. It runs when both parts are ready, on the remaining $0.89.
+
+**In work, by two agents:** the better way to write rules (one idea to check: the model writes only the new check, and code joins it to the present rule), and a smaller rerun of five conversations: last page, discount, strict rules, rental agreement, and the paper that gives orders. It also counts refused rules, checks that the person agreed to but that are not in the saved rule, and whether the AI asks what the person checks by hand.
+
+**What it can show:** if the fixes work. Not how the app does on papers it has never met, because these papers were seen by those who made the fixes.
+
+**Not online:** the conversation, the discount fix and the new screen wait for this test, a short check on Cloudflare, and the owner's yes.
