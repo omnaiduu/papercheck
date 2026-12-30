@@ -87,6 +87,21 @@ const answering =
   }
 const FORM = { "form.signed": "yes", "form.total": "90.00" }
 
+it("looking at a paper again keeps what the person said an amount is", async () => {
+  setModelForTests(scripted({ look: () => TAXED } as never))
+  const w = await newWorkflow()
+  await addTest(w.id, "a", 1)
+  await json(look(w.id))
+  const field = "form.also_subtotal"
+  await json(
+    asOwner(
+      ...mutate("tests.setKind", { workflowId: w.id, field, kind: "discount" })
+    )
+  )
+  const again = await json<ExtraAmount[]>(look(w.id))
+  expect(again.map((e) => e.kind)).toEqual(["discount", "tax"])
+})
+
 describe("reading more than the rule needs", () => {
   it("an ordinary run sends the request it always sent, also after the amounts have names", async () => {
     const model = scripted({ read: goodForm, look: () => TAXED } as never)

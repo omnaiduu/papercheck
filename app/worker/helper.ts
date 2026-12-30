@@ -215,7 +215,11 @@ export async function nameAmounts(
       answer.papers.find((p) => p.paper === i + 1)?.amounts ?? []
     ).flatMap(({ label, kind: what }) => {
       const clean = cleanLabel(label)
-      return clean ? [amount(def, kind.key, clean, what, before)] : []
+      if (!clean) return []
+      const one = amount(def, kind.key, clean, what, before)
+      // What the person said it is stands, also when the paper is looked at again
+      const said = test.extras.find((e) => e.field.name === one.field.name)
+      return [{ ...one, kind: said?.kind ?? one.kind }]
     })
     const extras = amountsOf({
       extras: [
