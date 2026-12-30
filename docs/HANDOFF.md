@@ -1,6 +1,6 @@
 # Handoff
 
-For the next person or agent. Last updated 29 December 2026.
+For the next person or agent. Last updated 30 December 2026.
 
 ## Where things stand
 
@@ -9,6 +9,10 @@ For the next person or agent. Last updated 29 December 2026.
 - **In that update:** the last five review bugs, tRPC, Drizzle, one Zod description of a workflow, clearer screens, tools for coding agents (`npm run check`, the GitHub check, [`AGENTS.md`](../AGENTS.md)), and a doubt for each value and list instead of the whole page. 1,369 automated tests pass.
 - **Real email works** for the owner, tried with one real photo.
 - **Not proven:** accuracy on new papers and real photos. The new receipts reader missed three of five marks. Online, one visitor's path was tried with real Qwen, from typed rule to result; a visitor's email and the timed deletion were not.
+- **Weakest where a needed line is hidden** and the rest looks complete: [`WEAKNESSES.md`](WEAKNESSES.md).
+- **Running since 30 December, about 07:57 UTC:** a paid test of whether better rules stop those wrong passes, at most $1.50, approved by the owner. No results yet. [Plan](../eval/better_rules/PLAN.md).
+- **Known flaw, not fixed:** a discount printed as "-5,000" is added by a rule "items minus discount", which gives a needless "problem".
+- **Branches:** `main` is the default branch.
 - **Known gap:** when part of a table is hidden and held a second claim on a row, an "at least one row" rule can still be sure.
 
 ## Email
@@ -19,7 +23,7 @@ For the next person or agent. Last updated 29 December 2026.
 
 ## Tests with real Qwen, 29 December 2026
 
-All rented machines are confirmed deleted; $2.16 of credit is left.
+The machines of these tests are confirmed deleted; $2.16 of credit was left after them. The test of 30 December is not counted here.
 
 - **Public test** ($0.77): orders reached all marks, receipts missed two. [Results](../eval/results/public_app/README.md).
 - **Doubt on each value and list** ($0.69, plus $0.19 for a failed start): of 60 clear receipts 44 were answered right (old reader: 5) and none wrong. With a covered item row 3 of 40 passed (old: 1), with a covered total 3 of 20 (old: 1). Three of five marks missed. [Results](../eval/results/field_doubt/README.md).
@@ -73,9 +77,15 @@ The app was built around these. Automated tests cover the code with saved answer
 
 ## Steps left
 
-1. Send a paper by email as a visitor, on the live site.
-2. Blog draft for the owner to read. All tests, failures and causes are in [`blog/TEST_STORY.md`](blog/TEST_STORY.md); how to write it is in [`blog/HOW_TO_WRITE_IT.md`](blog/HOW_TO_WRITE_IT.md). Nothing is published without the owner's yes.
-3. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
+1. Better-rule test: when it ends, confirm that the machine is deleted, score it, and write the result in the log and in `WEAKNESSES.md`.
+2. Fix the discount with a minus, with a failing test first.
+3. Send a paper by email as a visitor, on the live site.
+4. Blog draft for the owner to read. All tests, failures and causes are in [`blog/TEST_STORY.md`](blog/TEST_STORY.md); how to write it is in [`blog/HOW_TO_WRITE_IT.md`](blog/HOW_TO_WRITE_IT.md). Nothing is published without the owner's yes.
+5. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
+
+The owner's idea, not built: while writing a rule, a person adds example papers; the app suggests safer checks, tries the rule on them and improves it with the person's corrections. The plan and the choice of libraries are being written.
+
+Suggested by Claude, not decided: the model also returns the words printed beside a value, such as "SUB TOTAL", so that code can check them.
 
 Decided by the owner, not done: tracing without paper contents ([report](reviews/2026-12-29-type-safety.md)).
 
@@ -94,6 +104,7 @@ Waiting for the owner's answer: remembering the readings of sample papers, click
 | Reviews of screens, code and architecture | [`reviews`](reviews) |
 | Public test: plan, scorer, results | [`eval/public_app`](../eval/public_app/PLAN.md), [`eval/results/public_app`](../eval/results/public_app/README.md) |
 | Receipts test with covered rows | [`eval/field_doubt`](../eval/field_doubt/PLAN.md), [`eval/results/field_doubt`](../eval/results/field_doubt/README.md) |
+| Better-rule test: plan, pages, scorer | [`eval/better_rules`](../eval/better_rules/PLAN.md) |
 | Test papers | the `eval/data*` folders |
 
 ## Rules

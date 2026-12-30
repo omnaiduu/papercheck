@@ -497,3 +497,35 @@ The owner asked to look into the weak spots. No new model calls: the saved answe
 - **An idea rejected:** trusting a list because it adds up would clear 4 needless doubts and make 12 wrong passes.
 
 Suggested, not built: the model also returns the words printed beside a single value, such as "SUB TOTAL", and the app checks that they fit what was asked. [Details](../eval/results/field_doubt/README.md).
+
+## 30 December 2026 — Can a better rule stop a wrong pass? A test is running
+
+**`main` is the default branch.** The owner switched it. Before, people opening the repository saw an old branch from before the app was built.
+
+**The weak spots on one page.** The owner was losing track of them, so they now have their own page: [`WEAKNESSES.md`](WEAKNESSES.md). It uses the saved answers of 29 December, with no new model calls:
+
+- The total is hidden and a subtotal is printed: the model gave a number from another line on 6 of 6 pages, and on 0 of 14 without a subtotal.
+- An item is hidden: missed on 3 of 40 pages.
+- Too careful: "not sure" on 16 of 60 clear photos.
+
+**The owner's question: can a better rule fix this?** Example: "the total is at most 300,000" passes when the subtotal is taken for the total. "Items add up to the subtotal, and subtotal plus tax equals the total" might not. The [plan](../eval/better_rules/PLAN.md), the marks and the expected answers were fixed before the run:
+
+- 15 new receipts with tax, each clear, with the total covered, and cut off under the subtotal
+- the 9 pages that were read wrongly on 29 December
+- 6 invented bills with the last sheet forgotten
+- 12 receipts with a discount
+
+**More weak spots,** from an agent that was asked to look for them:
+
+- **A forgotten last page.** The app only misses what a rule needs, so "items at most a limit" can pass without it.
+- **One item read as two,** when its name is printed on two lines.
+- **Discounts.** "Items add up to the total" gives a needless "problem".
+- **"1,250 kg"** is read as 1,250, although some countries mean 1.25. The app has only the paper's other numbers to tell.
+
+**A flaw in our own app, not fixed yet.** Many receipts print a discount as "-5,000". A rule "items minus discount" then takes away a negative number, so it adds the discount and says "problem".
+
+**The test is running.** The owner approved at most $1.50. It started at about 07:57 UTC, and there are no results yet.
+
+**The owner's idea for later: help while writing a rule.** A person adds example papers. The app suggests safer checks from them, tries the rule on them, and improves it with the person's corrections. A plan and a comparison of libraries are being written. Nothing is built.
+
+**Suggested by Claude, not decided:** the model also returns the words printed beside a value, as described in the section above.
