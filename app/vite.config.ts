@@ -12,6 +12,11 @@ export default defineConfig(({ mode }) => ({
     react(),
     tailwindcss(),
     cloudflare({ remoteBindings: mode === "remote" }),
+    {
+      // The free plan takes a Worker of 3 MB, zipped
+      name: "small-worker",
+      configEnvironment: (name) => (name === "client" ? undefined : { build: { minify: true } }),
+    },
   ],
   resolve: { alias: { "@": resolve(import.meta.dirname, "./src"), "@shared": resolve(import.meta.dirname, "./shared") } },
 }))
