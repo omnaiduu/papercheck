@@ -12,6 +12,7 @@ For the next person or agent. Last updated 30 December 2026.
 - **Weakest where a needed line is hidden** and the rest looks complete: [`WEAKNESSES.md`](WEAKNESSES.md).
 - **Better-rule test done, 30 December** ($0.49, machine deleted): stricter rules made good receipts fail; "items add up to the printed total" stopped every bill with a forgotten page. [Result](../eval/results/better_rules/README.md).
 - **Making a rule in a conversation** (agent with tools, Vercel AI SDK), the discount fix and the new chat screen: built, **not online**. Tested twice with real Qwen ([result](../eval/results/conversation/README.md)). The second time no rule was refused and no agreed check was lost, but the marks were missed again. Since then: clearer questions and a sign for the right kind of paper, not tried with real Qwen. Everything else was dropped by the owner.
+- **Why we stop adding features, and what is in and out of scope:** [`SCOPE.md`](SCOPE.md).
 - **Branches:** `main` is the default branch.
 - **Known gap:** when part of a table is hidden and held a second claim on a row, an "at least one row" rule can still be sure.
 

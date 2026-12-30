@@ -646,3 +646,5 @@ How often these things happen in life is mostly unknown: the best number (about 
 **Dropped:** marks for checks "added by AI", "not sure" when a printed amount explains a gap, a check for "page 1 of 3", an operation for "7 digits", noticing repeated bills, "1,250".
 
 **Not known:** if real Qwen follows the new instructions. That waits for the short live check.
+
+**All of it in one place:** why we stop, what is unrealistic, what is not our problem, what we do and what we dropped, each with its reason, is in [`SCOPE.md`](SCOPE.md).
