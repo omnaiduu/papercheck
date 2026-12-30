@@ -32,6 +32,7 @@ Written on 29 December 2026 for whoever writes the blog. It covers every test in
 | 8 | Public test: orders and receipts | Yes | Orders very good, receipts nearly useless |
 | 9 | Doubt on each value and list | Yes | 44 of 60 clear receipts answered instead of 5; three of five marks missed |
 | 10 | Random made-up papers against our own code | No | Found a wrong pass that no review had seen |
+| 11 | Better rules (30 December) | Yes | Strict rules made good receipts fail; one check stopped a forgotten page |
 
 ## 1. First small run (28 December)
 
@@ -280,6 +281,29 @@ The app left out the second row and said pass. That row may be cement too, which
 
 **Known gap.** If the hidden part of a table held a second claim on the same row, an "at least one row" rule can still be too sure.
 
+## 11. Can a better rule stop a wrong pass? (30 December)
+
+**Question.** A total is hidden and the model gives another number. Can a better written rule stop the "pass", or must the reader change?
+
+**What.** 15 new receipts with tax, each clear, with the total covered, and cut off under the subtotal. Two stricter rules: items, subtotal, tax and total must all match; or the model must say the whole receipt is visible. Also the 9 pages read wrongly in test 9, 6 invented bills with the last page left out, and 12 receipts with a discount. Marks for the new receipts were pushed before the run. Files: [`eval/better_rules/PLAN.md`](../../eval/better_rules/PLAN.md), [`eval/results/better_rules`](../../eval/results/better_rules/README.md).
+
+| Clear receipts that pass | Covered or cut, "pass" |
+|---|---|
+| Simple rule: 15 of 15 | 2 of 30 (the total given was the real one) |
+| All sums match: 5 of 15 | 2 of 30 |
+| Whole receipt visible: 1 of 15 | 0 of 30 |
+
+**One check clearly helped.** "Items add up to the printed total" took wrong passes on a forgotten last page from 6 of 6 to 0 of 6. This was expected before the run, on clean invented bills.
+
+**Where it failed, and why**
+
+- **The marks had a blind spot.** All were reached, but every clear receipt was over the limit, so a rule that always says "problem" got full marks. We noticed after the run and judged the same answers again with a limit of twice the total. The table above is from that second look, which was not planned.
+- **"Whole receipt visible?"** was answered "no" on 14 of 15 clear receipts. The answers name the dataset's blurred shop name.
+- **All sums match.** Of the 10 clear receipts that did not pass, 6 had a doubt about the item list, 3 list things without a price, 1 timed out.
+- **Discounts.** A printed "-5,000" is added instead of taken off. This is a fault in our app, not fixed yet.
+
+**Concluded.** A stricter rule is not a better rule. A check has to be tried on good papers as well as bad ones. With tax on the receipt the model did not take the subtotal for the total (0 of 30); we cannot say why it differs from test 9, since the covers and the prompt changed. The rule helper that follows from this is only planned here.
+
 ## Roads not taken
 
 | Road | Why not |
@@ -307,6 +331,7 @@ The app left out the second row and said pass. That row may be cement too, which
 | Public test | $0.77 |
 | Covered rows, failed start | $0.19 |
 | Covered rows | $0.69 |
+| Better rules | $0.49 |
 
 The first small run is not in this table; its cost was not written down.
 
