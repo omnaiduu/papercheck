@@ -29,7 +29,7 @@ fd = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fd)                       # hide(), save() and FILES
 COUNT = 15
 KINDS = ("strip", "fold", "finger")
-SKIP = {"V44": "the same receipt as V27, photographed again"}
+SKIP = {"V44": "a second photo of the receipt V27, which is passed over: one receipt, one decision"}
 NO_SUM = "the items do not add up to the subtotal"
 
 
