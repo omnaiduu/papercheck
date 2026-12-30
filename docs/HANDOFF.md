@@ -87,6 +87,7 @@ Waiting for the owner's answer: remembering the readings of sample papers, click
 |---|---|
 | Everything done, and why | [`ENGINEERING_LOG.md`](ENGINEERING_LOG.md) |
 | The story of all tests, for the blog | [`blog`](blog/TEST_STORY.md) |
+| Where the app is weak, on one page | [`WEAKNESSES.md`](WEAKNESSES.md) |
 | Scores and raw answers | [`eval/results/big_test`](../eval/results/big_test/README.md) |
 | Prompts and scoring | [`eval/evalkit`](../eval/evalkit/README.md) |
 | Renting and deleting the machine | [`eval/runner`](../eval/runner/README.md) |
