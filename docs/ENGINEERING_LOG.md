@@ -549,3 +549,17 @@ Suggested, not built: the model also returns the words printed beside a single v
 **Decided by the owner:** build the rule helper, use the Vercel AI SDK for the server and for the chat, offer three sample receipts that are already read, and leave visitors' drafts visible.
 
 **The first blog draft** is in [`blog/DRAFT.md`](blog/DRAFT.md), for the owner to read. Nothing is published.
+
+## 30 December 2026 — The rule helper is built, not online yet
+
+Built the same day by coding agents in separate copies of the code, then joined. The full check passes with 1,580 tests, all with a stand-in for the model.
+
+- **What a person can do:** add up to three example papers, mark each "fine" or "has a problem", let the app look for checks that hold on all of them, answer one question about a line it cannot explain, and see every example tried again at every change. A rule that lets a "problem" paper pass cannot be saved.
+- **Who does what:** the model names and reads the printed amounts. Code finds the sums, tries the rules and makes wrong copies.
+- **Three sample receipts** are already read, so trying them asks nothing of the model.
+- **The discount bug is fixed.** "5,000" and "-5,000" are the same discount. A rule from the chat that uses a discount in another way is refused. Rules saved earlier are not covered.
+- **The Vercel AI SDK** asks the model and runs the chat, as the owner decided. Logging in the AI Gateway is off in every request, and a test fails without it.
+- **An agent that had not written the code tried to break it.** It proved four faults, now fixed. The worst: one bad receipt without tax made tax optional for all, so a cut-off photo could pass the new check.
+- **The Worker** was at the free plan's 3 MB. Minifying took off about 180 KB.
+
+**Not known yet:** how the real model does with the new requests, and the processing time on Cloudflare. Both need a live check with the owner's yes.

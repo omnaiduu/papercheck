@@ -11,7 +11,7 @@ For the next person or agent. Last updated 30 December 2026.
 - **Not proven:** accuracy on new papers and real photos. The new receipts reader missed three of five marks. Online, one visitor's path was tried with real Qwen, from typed rule to result; a visitor's email and the timed deletion were not.
 - **Weakest where a needed line is hidden** and the rest looks complete: [`WEAKNESSES.md`](WEAKNESSES.md).
 - **Better-rule test done, 30 December** ($0.49, machine deleted): stricter rules made good receipts fail; "items add up to the printed total" stopped every bill with a forgotten page. [Result](../eval/results/better_rules/README.md).
-- **Known flaw, not fixed:** a discount printed as "-5,000" is added by a rule "items minus discount", which gives a needless "problem".
+- **Rule helper, discount fix and AI SDK:** built and tested with a stand-in for the model, **not online**. Next: a check with the real model, then migration 0007 and a deploy, each with the owner's yes.
 - **Branches:** `main` is the default branch.
 - **Known gap:** when part of a table is hidden and held a second claim on a row, an "at least one row" rule can still be sure.
 
@@ -77,13 +77,13 @@ The app was built around these. Automated tests cover the code with saved answer
 
 ## Steps left
 
-1. Rule helper: the owner reads [the plan](plans/2026-12-30-rule-helper.md) and answers its two questions; then build.
-2. Fix the discount with a minus, with a failing test first.
-3. Send a paper by email as a visitor, on the live site.
+1. Rule helper: check with the real model, look in the AI Gateway that nothing is logged, measure CPU time, then deploy on the owner's yes.
+2. After 12:00 UTC on 30 December: look that the two visitor papers of 29 December are deleted.
+3. A visitor's email was checked live on 30 December, sent from our own domain; another mail provider is untried.
 4. Blog draft for the owner to read. All tests, failures and causes are in [`blog/TEST_STORY.md`](blog/TEST_STORY.md); how to write it is in [`blog/HOW_TO_WRITE_IT.md`](blog/HOW_TO_WRITE_IT.md). Nothing is published without the owner's yes.
 5. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
 
-The owner's idea, not built: while writing a rule, a person adds example papers; the app suggests safer checks, tries the rule on them and improves it with the person's corrections. The plan, with the choice of libraries, is in [`plans/2026-12-30-rule-helper.md`](plans/2026-12-30-rule-helper.md).
+The owner's idea, built and not online: while writing a rule, a person adds example papers; the app suggests safer checks, tries the rule on them and improves it with the person's corrections. The plan, with the choice of libraries, is in [`plans/2026-12-30-rule-helper.md`](plans/2026-12-30-rule-helper.md).
 
 Suggested by Claude, not decided: the model also returns the words printed beside a value, such as "SUB TOTAL", so that code can check them.
 
