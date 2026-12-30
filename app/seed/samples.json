@@ -1022,6 +1022,69 @@
      }
     ]
    }
+  },
+  "receipt-1.png": {
+   "sha256": "943f9788cbb25748967d0db1d5375d5d346f87457fcc6f77f481868b080a1912",
+   "readings": {
+    "receipt.total": {
+     "status": "found",
+     "source": "44,000"
+    },
+    "receipt.also_subtotal": {
+     "status": "found",
+     "source": "40,000"
+    },
+    "receipt.also_tax_10": {
+     "status": "found",
+     "source": "4,000"
+    },
+    "receipt.also_member_save": {
+     "status": "missing",
+     "source": null
+    }
+   }
+  },
+  "receipt-2.png": {
+   "sha256": "49f545fd4aba216172e4bf31bfef1a39e5e6a88fedfd2adbbb62f8f66fd41347",
+   "readings": {
+    "receipt.total": {
+     "status": "found",
+     "source": "58,300"
+    },
+    "receipt.also_subtotal": {
+     "status": "found",
+     "source": "53,000"
+    },
+    "receipt.also_tax_10": {
+     "status": "found",
+     "source": "5,300"
+    },
+    "receipt.also_member_save": {
+     "status": "missing",
+     "source": null
+    }
+   }
+  },
+  "receipt-3.png": {
+   "sha256": "ada2427d3bfbc8470d0a63dbd9e9a2eaa9de2a4cf07a8d2e3208a5a09be4f3c4",
+   "readings": {
+    "receipt.total": {
+     "status": "found",
+     "source": "49,500"
+    },
+    "receipt.also_subtotal": {
+     "status": "found",
+     "source": "50,000"
+    },
+    "receipt.also_tax_10": {
+     "status": "found",
+     "source": "4,500"
+    },
+    "receipt.also_member_save": {
+     "status": "found",
+     "source": "-5,000"
+    }
+   }
   }
  },
  "answers": {
@@ -1207,5 +1270,89 @@
     }
    ]
   }
- ]
+ ],
+ "receipts": {
+  "definition": {
+   "name": "Receipt check",
+   "sentence": "A receipt passes when the total is at most 55,000.",
+   "documents": [
+    {
+     "key": "receipt",
+     "label": "Receipt",
+     "description": "A receipt from a shop"
+    }
+   ],
+   "fields": [
+    {
+     "name": "receipt.total",
+     "type": "money",
+     "description": "Total to pay"
+    }
+   ],
+   "formula": {
+    "le": [
+     {
+      "field": "receipt.total"
+     },
+     {
+      "const": 55000
+     }
+    ]
+   },
+   "actions": []
+  },
+  "tests": [
+   {
+    "name": "Receipt 1",
+    "file": "receipt-1.png",
+    "expected": "pass"
+   },
+   {
+    "name": "Receipt 2",
+    "file": "receipt-2.png",
+    "expected": "problem"
+   },
+   {
+    "name": "Receipt 3",
+    "file": "receipt-3.png",
+    "expected": "pass"
+   }
+  ],
+  "amounts": {
+   "receipt-1.png": [
+    {
+     "label": "SUBTOTAL",
+     "kind": "subtotal"
+    },
+    {
+     "label": "TAX 10%",
+     "kind": "tax"
+    }
+   ],
+   "receipt-2.png": [
+    {
+     "label": "SUBTOTAL",
+     "kind": "subtotal"
+    },
+    {
+     "label": "TAX 10%",
+     "kind": "tax"
+    }
+   ],
+   "receipt-3.png": [
+    {
+     "label": "SUBTOTAL",
+     "kind": "subtotal"
+    },
+    {
+     "label": "MEMBER SAVE",
+     "kind": "discount"
+    },
+    {
+     "label": "TAX 10%",
+     "kind": "tax"
+    }
+   ]
+  }
+ }
 }
