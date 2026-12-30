@@ -239,7 +239,11 @@ describe("saving", () => {
     expect(
       await screen.findByRole("button", { name: "Send other papers" })
     ).toBeTruthy()
-    expect(find("Open the workflow")).toBeTruthy()
+    // The answer goes into the card that asked, not into a second one below it
+    expect(
+      screen.getAllByRole("group", { name: "Save this rule" })
+    ).toHaveLength(1)
+    expect(await find("Open the workflow")).toBeTruthy()
     const sent = chats().at(-1)!
     expect(sent.workflowId).toBeTruthy()
     expect(sent.draft).toBeTruthy()

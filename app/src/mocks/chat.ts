@@ -80,6 +80,8 @@ export function scriptedChat(sent: ChatRequest, script: Scripted) {
   const { papers } = script
   const last = sent.messages.at(-1)!
   const stream = createUIMessageStream<RuleChatMessage>({
+    // So that the answer to an approval goes on in the message that asked for it
+    originalMessages: sent.messages,
     execute: async ({ writer }) => {
       writer.write({ type: "start" })
       if (last.role === "assistant") answered(writer, sent, last, script)

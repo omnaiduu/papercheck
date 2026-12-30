@@ -317,19 +317,16 @@ In the sample receipts MEMBER SAVE starts as "other", so that a person sees the 
 
 A field described as `the amount printed beside the words "X"` is called “X” in the sentences about the rule and in results ("is printed", "is not printed"). A discount taken off inside a difference is just “minus “X””. The description itself, which goes to the reader, stays as it is.
 
-## Rule helper: the screen
+## The conversation that makes a rule: the screen
 
-The page where a rule is written (`builder*.tsx`, `hooks/use-examples.ts`), for a new rule and for a draft of this person. A rule that is live or paused has no example papers there: saving it would stop its use.
+The page where a rule is made or changed (`builder*.tsx`, `hooks/use-papers.ts`) is one centred conversation. Shapes: `shared/chat-types.ts`. No side panel, no results table, no marking buttons, no undo button and no blocked save: what a person thinks of a paper, or wants back, is said in words.
 
-- **Start.** "Try with sample receipts" calls `tests.trySamples` and opens the draft with `?samples=true`. The page says that they are samples, already read.
-- **Example papers.** Up to 3, one page each, added with + in the chat box or dropped on it. Without a rule the page asks for the rule first. The first paper saves the rule as a draft, quietly, and the draft is brought up to date before anything is read. A paper is added with `expected: "not_sure"`, which here means "not said yet". No result is shown until each is "Fine" or "Has a problem". With several kinds of paper the person says which it is.
-- **The AI** is asked only when the person presses: "Find safer checks" (`tests.look`, then `tests.runAll` with `alsoRead`), a chat message (`withExamples: true` when there are examples), and the last check. A refusal or failure is shown and the rule stays.
-- **Suggestions** (`suggestChecks`, `nearMisses`, `tryBroken`) are cards with Add and Skip. A near miss asks what an amount is (`tests.setKind`): a sum that is too high has something taken off (`discount`), one that is too low something added (`service`).
-- **Every change** is tried on all examples: what was marked, the rule before and the rule now. A paper marked "problem" that passes now, and did not under any earlier rule of this page, is red and blocks "save": undo, or change the mark after a question. The website works this out itself with `loosened`; the reply's `tried` and `loosened` are not used.
-- **Saving** a rule with own examples first runs `tests.runAll` without `alsoRead`, then says "Right on your 3 examples. Other papers can still differ." and waits for a second press. When a paper is not as marked it can be saved anyway, unless a paper with a problem would pass: then only as a draft. When the check fails, only as a draft. Sample receipts need no last check.
-- **Looking.** A click or Enter on the small picture of a paper opens it large (`PaperViewer` in a dialog); Esc closes it.
-- **Narrow screens.** Once there are results, "See what the rule says" beside the papers goes down to them.
-- **Dropping.** A file dropped anywhere on this page is taken as an example paper and never opened by the browser.
-- **Sample receipts** count as samples only while every paper is one of them: with an own paper the last check runs, also after a reload.
-- **Elsewhere.** When the server refuses an answer about an amount (a paper was removed in another tab), the papers are asked for again.
-
+- **Start.** "Drop your papers here or describe the rule", a drop area, two kinds of invented papers (sample receipts: `tests.trySamples`; sample leave forms: two pictures of `public/samples`, added and sent at once) and two sentences to start from.
+- **The workflow.** A new conversation makes a draft with `NO_RULE` before its first message or paper.
+- **Papers.** Up to 5 and 8 pages, chosen or dropped anywhere on the page (never opened by the browser). One paper per file. They wait above the box, can be removed there, and go with the next message, with or without words. They are shown in that message; a click or Enter opens one large.
+- **Cards** are drawn from the typed tool parts, in order: a quiet line while a tool runs; the rule card (name, plain lines; "Details" opens a sheet with the name, made-up examples, papers and values, actions and formula); the results card (picture, verdict and reason for each paper, only from tool outputs); a note for `note_paper` and `look_again`; an earlier rule shrinks to one line. A refused tool shows one quiet line.
+- **Quick replies** (`suggest_replies`) are buttons under the newest answer; a tap sends the words.
+- **Saving.** Only the save card saves: `save_rule` waits for approval, "Save" or "Not now" answer it (`addToolApprovalResponse`), and only the newest card can be answered. After saving: run on these papers (`tests.runAll`), send other papers, open the workflow. The rule is saved as a draft.
+- **By hand.** A name or an action changed in the sheet is part of `draft` from the next request on, and is kept when a new rule arrives. It is saved by the save card only.
+- **Changing a rule.** The same page, with the present rule as the first card and its papers under it.
+- **Privacy.** A visitor is told beside waiting papers that they are deleted after 24 hours.
