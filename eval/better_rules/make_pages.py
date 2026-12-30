@@ -1,4 +1,4 @@
-"""Makes the 90 test pages from public receipts and writes manifest.json. Free: no model is asked.
+"""Makes the 45 test pages from public receipts and writes manifest.json. Free: no model is asked.
 
     W=/a/folder/outside/the/repository
     python3 -m venv $W/venv && $W/venv/bin/pip install pyarrow pillow==13.0.0 numpy
@@ -8,12 +8,14 @@
 Receipts: CORD (Park et al., 2019), CC BY 4.0, the same three files as eval/field_doubt. The pictures are not in
 the repository.
 
-Which 30 (fixed order, nothing to do with how a model may do): V0, V1, ... (original validation split), then T0, T1,
+Which 15 (fixed order, nothing to do with how a model may do): V0, V1, ... (original validation split), then T0, T1,
 ... (corrected test split), then R0, R1, ... (first train file). A receipt is taken if it was not used in
 eval/field_doubt or eval/public_app, subtotal, tax and total are each printed once, subtotal + tax = total exactly,
-tax is not zero, the item lines add up to the subtotal, no service charge or discount is printed, the three lines stand in that order, and the picture can
-be cut between the subtotal and the tax. SKIP names the receipts that failed the look by eye; the next one was taken. Only the first 15 are run ("reserve" on
-the others).
+tax is not zero, the item lines add up to the subtotal, no service charge or discount is printed, every amount of
+1,000 or more has a comma ("89.100" is ambiguous to the app, "not sure" under any rule), the subtotal is not labelled
+just "TOTAL", the three lines stand in that order, and the picture can be cut between the subtotal and the tax. SKIP
+names the receipts that failed the look by eye; the next one was taken. A run prints every receipt passed over.
+The comma rule is applied to the words of the dataset; the pages that were taken were also checked by eye.
 
 Per receipt: U untouched. H the total line covered (strip, fold, finger in turn). X the picture cut just under the
 subtotal line. total_elsewhere: the number of the total can still be seen on the page, outside the total line."""
@@ -25,8 +27,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("field_doubt_pages", HERE.parent / "field_doubt" / "make_pages.py")
 fd = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(fd)                       # hide(), save() and FILES
-COUNT = 30
-RUN = 15                                          # the first 15 are run, the other 15 are kept in reserve
+COUNT = 15
 KINDS = ("strip", "fold", "finger")
 SKIP = {"V44": "the same receipt as V27, photographed again"}
 NO_SUM = "the items do not add up to the subtotal"
@@ -154,6 +155,13 @@ class Receipt:
         """Why the pages of this receipt would not be what they say, or None."""
         if not all(self.line.values()):
             return "a line has no place in the answers"
+        money = re.compile(r"price|sub_total")
+        if any(re.search(r"\d\.\d{3}(?!\d|\s*%)", w["text"]) for _, w in self.words):
+            return "the dataset writes an amount with a dot"
+        if any(money.search(c) and re.search(r"(?<![\d,.])\d{4,}", w["text"]) for c, w in self.words):
+            return "amounts printed without a thousands comma"
+        if re.sub(r"[^a-z]", "", " ".join(w["text"] for w in self.line["sub"]).lower()) == "total":
+            return 'the subtotal is labelled "TOTAL"'
         b = self.bands()
         middle = {k: (t + d) / 2 for k, (t, d) in b.items()}
         rows = [{w["row_id"] for w in self.line[k]} for k in ("sub", "tax", "total")]
@@ -181,6 +189,20 @@ def drawn(im):
     return np.asarray(p.resize([round(v * k) for v in p.size], Image.LANCZOS)), k
 
 
+def darken(r, hidden, kind, top, bottom):
+    """A strip or a fold can be nearly the colour of the paper: make it one that a person plainly sees."""
+    h, w = r.im.shape[:2]
+    y, x = np.mgrid[0:h, 0:w]
+    band = np.abs(y - r.s * x - (top + bottom) / 2) < (bottom - top) / 2
+    if kind == "strip":
+        band &= (x > r.x0 - 8) & (x < r.x1 + 8)
+        hidden[band] = 0.3 * hidden[band] + 0.7 * 70
+    elif kind == "fold":
+        band &= (x > r.x0 - 0.12 * w) & (x < r.x1 + 0.12 * w)
+        hidden[band] *= 0.72
+    return hidden
+
+
 def pages_of(r, kind, seed):
     """The three pictures of one receipt: (group, picture, kind, keep)."""
     top, bottom = r.covered()
@@ -198,6 +220,7 @@ def pages_of(r, kind, seed):
         specks = np.random.default_rng(seed).uniform(0, 0.01, r.im.shape).astype(np.float32)
         hidden = fd.hide(r.im + specks, r.s, top, bottom, x0, x1, kind, seed)
     assert not np.isnan(hidden).any()
+    hidden = darken(r, hidden, kind, top, bottom)
     full, k = drawn(r.im)
     return [("U", r.im, None, lambda w: True),
             ("H", hidden, kind, lambda w: not inside(w)),
@@ -244,8 +267,7 @@ def main(work, write):
                 pages.append({"id": f"{group}_{source}", "group": group, "source": source, "page": file,
                               "sha256": fd.save(im, folder / file), "kind": kind,
                               "total_elsewhere": r.elsewhere(total, keep), "subtotal": plain(sub), "tax": plain(tax),
-                              "total": plain(total), "limit": limit(sub, total), "items": items,
-                              **({"reserve": True} if taken >= RUN else {})})
+                              "total": plain(total), "limit": limit(sub, total), "items": items})
             taken += 1
     assert taken == COUNT, f"only {taken} receipts fit"
     pages.sort(key=lambda p: "UHX".index(p["group"]))
