@@ -155,7 +155,9 @@ export function Builder({
   // One question at a time, also for two clicks in the same tick: each is a paid call
   const asking = useRef(false)
   const [starting, setStarting] = useState(false)
-  const last = useRef<{ body?: object; added: string[] }>({ added: [] })
+  /** How many papers go with what was just sent. */
+  const [sending, setSending] = useState(0)
+  const last = useRef<object>(undefined)
   const once = async (ask: () => Promise<void>) => {
     if (asking.current || busy) return
     asking.current = true
@@ -176,16 +178,16 @@ export function Builder({
       if (!workflowId) return
       const id = crypto.randomUUID()
       before.current = draft
-      last.current = { body: request(workflowId, added), added }
+      last.current = request(workflowId, added)
+      setSending(added.length)
       setSentWith((all) => ({ ...all, [id]: added }))
       papers.sent(added)
       await chat.sendMessage(
         { id, role: "user", parts: [{ type: "text", text: words }] },
-        { body: last.current.body }
+        { body: last.current }
       )
     })
-  const retry = () =>
-    void once(() => chat.regenerate({ body: last.current.body }))
+  const retry = () => void once(() => chat.regenerate({ body: last.current }))
   const add = (files: File[]) => {
     const kinds = rule?.documents ?? []
     return papers.add(files, kinds.length === 1 ? kinds[0]!.key : null)
@@ -336,8 +338,8 @@ export function Builder({
   )
   const waiting =
     starting || chat.status === "submitted"
-      ? last.current.added.length
-        ? `Looking at ${last.current.added.length === 1 ? "your paper" : `${last.current.added.length} papers`}`
+      ? sending
+        ? `Looking at ${sending === 1 ? "your paper" : `${sending} papers`}`
         : "Thinking"
       : null
 

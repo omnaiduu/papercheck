@@ -99,7 +99,7 @@ function say(writer: Writer, text: string) {
   writer.write({ type: "text-end", id })
 }
 
-function use(
+function callTool(
   writer: Writer,
   toolName: string,
   input: unknown,
@@ -111,7 +111,7 @@ function use(
 }
 
 const replies = (writer: Writer, list: string[]) =>
-  use(writer, "suggest_replies", { replies: list }, { shown: list.length })
+  callTool(writer, "suggest_replies", { replies: list }, { shown: list.length })
 
 /** The person pressed a button on the save card. */
 function answered(
@@ -171,13 +171,13 @@ async function answer(
     const paper = papers[number - 1]
     if (paper) paper.expected = "problem"
     const now = paper ? resultOn(sent.draft, paper, number).verdict : null
-    use(
+    callTool(
       writer,
       "note_paper",
       { paper: number, is: "problem" },
       { paper: number, is: "problem", now }
     )
-    use(writer, "try_rule", {}, tried(sent.draft, papers))
+    callTool(writer, "try_rule", {}, tried(sent.draft, papers))
     say(
       writer,
       now === "pass"
@@ -204,7 +204,7 @@ async function answer(
     say(writer, reply.message)
     return
   }
-  use(
+  callTool(
     writer,
     "propose_rule",
     { definition: reply.draft },
