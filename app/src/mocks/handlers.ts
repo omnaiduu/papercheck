@@ -1,6 +1,5 @@
 import { HttpResponse, delay, http } from "msw"
 import type {
-  ChatUIMessage,
   Counts,
   Delivery,
   RunDetail,
@@ -14,11 +13,12 @@ import type {
   Verdict,
   Workflow,
 } from "@shared/types"
-import { replyResponse } from "@shared/chat-stream"
-import { textOf } from "@shared/chat-text"
+import { hasNoRule, type ChatRequest } from "@shared/chat-types"
 import { explain } from "@shared/explain"
+import { scriptedChat } from "./chat"
 import { mockWorkflows, type MockWorkflow } from "./data"
 import { drawPaper } from "./paper"
+import { receiptRule, receiptTests } from "./receipts"
 import { inWords, mockCalls, MockError, type Mocks } from "./trpc"
 
 type StoredRun = Omit<
@@ -510,6 +510,16 @@ export function makeHandlers({
       explanation: explain(source.definition),
     }
   }
+  /** A run of a test paper. It is over at once in the tests of the website, and soon in practice. */
+  function runTest(flow: Stored, test: (typeof tests)[number]) {
+    const run = start(flow, "test", test.outcome, test.expected)
+    run.totalMs = wait ? 2500 : -1
+    test.runId = run.id
+    return summary(run)
+  }
+  const testsOf = (workflowId: string) =>
+    tests.filter((t) => t.workflowId === workflowId)
+
   const calls: Mocks = {
     session: {
       get: session,
@@ -530,19 +540,21 @@ export function makeHandlers({
     },
     workflows: {
       list: () =>
-        flows.filter(visible).map((f) => ({
-          madeBy: f.madeBy,
-          canEdit: isOwner || f.madeBy === "visitor",
-          expiresAt: f.expiresAt,
-          id: f.id,
-          name: f.definition.name,
-          sentence: f.definition.sentence,
-          status: f.status,
-          version: f.version,
-          public: f.public,
-          updatedAt: f.updatedAt,
-          counts: count(of(f.id, "live")),
-        })),
+        flows
+          .filter((f) => visible(f) && !hasNoRule(f.definition))
+          .map((f) => ({
+            madeBy: f.madeBy,
+            canEdit: isOwner || f.madeBy === "visitor",
+            expiresAt: f.expiresAt,
+            id: f.id,
+            name: f.definition.name,
+            sentence: f.definition.sentence,
+            status: f.status,
+            version: f.version,
+            public: f.public,
+            updatedAt: f.updatedAt,
+            counts: count(of(f.id, "live")),
+          })),
       create: ({ definition }) => {
         const source =
           mockWorkflows.find((w) => w.definition.name === definition.name) ??
@@ -744,38 +756,55 @@ export function makeHandlers({
       },
     },
     tests: {
-      list: ({ workflowId }) =>
-        tests.filter((t) => t.workflowId === workflowId).map(testView),
+      list: ({ workflowId }) => testsOf(workflowId).map(testView),
       runAll: ({ workflowId }) => {
-        closed()
         const flow = flowOf(workflowId)
-        return tests
-          .filter((t) => t.workflowId === workflowId)
-          .map((t) => {
-            const run = start(flow, "test", t.outcome, t.expected)
-            t.runId = run.id
-            return summary(run)
-          })
+        mine(workflowId)
+        return testsOf(workflowId).map((t) => runTest(flow, t))
       },
       run: ({ id }) => {
         const test = tests.find((t) => t.id === id)
         if (!test) throw missing()
         closed()
-        const run = start(
-          flowOf(test.workflowId),
-          "test",
-          test.outcome,
-          test.expected
-        )
-        test.runId = run.id
-        return summary(run)
-      },
-      // The pages with example papers are being rebuilt on their own branch
-      setExpected: () => {
-        closed()
+        return runTest(flowOf(test.workflowId), test)
       },
       trySamples: () => {
-        throw missing()
+        const flow: Stored = {
+          ...(isOwner ? OWNERS : madeByVisitor()),
+          emailOn: true,
+          id: id("wf"),
+          source: mockWorkflows[0]!,
+          status: "draft",
+          version: 1,
+          definition: structuredClone(receiptRule),
+          explanation: explain(receiptRule),
+          public: false,
+          emailAddress: null,
+          createdAt: iso(Date.now()),
+          updatedAt: iso(Date.now()),
+        }
+        flows.unshift(flow)
+        for (const sample of receiptTests) {
+          const test = {
+            id: id("test"),
+            workflowId: flow.id,
+            name: sample.name,
+            expected: sample.expected,
+            outcome: sample.expected,
+            runId: null,
+            lastRun: null,
+            files: [{ id: id("f"), name: sample.file, document: "receipt" }],
+          }
+          tests.push(test)
+        }
+        for (const test of testsOf(flow.id)) runTest(flow, test)
+        return { workflowId: flow.id }
+      },
+      setExpected: ({ id, expected }) => {
+        const test = tests.find((t) => t.id === id)
+        if (!test) throw missing()
+        closed()
+        test.expected = expected
       },
       delete: ({ id }) => {
         closed()
@@ -808,18 +837,29 @@ export function makeHandlers({
     ...mockCalls(calls),
     http.post("/api/chat", async ({ request }) =>
       inWords(async () => {
-        const sent = (await request.json()) as {
-          messages: ChatUIMessage[]
-          workflowId?: string
-        }
-        const messages = sent.messages.map((m) => ({
-          role: m.role === "user" ? ("user" as const) : ("assistant" as const),
-          content: textOf(m),
-        }))
-        const reply = await answerChat({ ...sent, messages })
-        return new HttpResponse(replyResponse(reply).body, {
-          headers: { "Content-Type": "text/event-stream" },
+        const sent = (await request.json()) as ChatRequest
+        const flow = mine(sent.workflowId)
+        const ruled = hasNoRule(flow.definition) ? undefined : flow
+        await delay(wait * 4)
+        const answer = scriptedChat(sent, {
+          papers: testsOf(flow.id).map((t) =>
+            Object.assign(t, { file: t.files[0]?.name ?? "" })
+          ),
+          reply: (words) =>
+            Promise.resolve(
+              answerChat({
+                messages: words.map((content) => ({ role: "user", content })),
+                workflowId: ruled?.id,
+              })
+            ),
+          save: (definition, name) =>
+            Object.assign(flow, {
+              definition: { ...definition, name },
+              explanation: explain(definition),
+              updatedAt: iso(Date.now()),
+            }),
         })
+        return new HttpResponse(answer.body, answer)
       })
     ),
     // ---------------------------------------------------------------- uploads
@@ -859,8 +899,8 @@ export function makeHandlers({
             document: documents[i] ?? null,
           })),
         }
+        mine(params.id)
         tests.push(test)
-        closed()
         return HttpResponse.json(testView(test), { status: 201 })
       })
     ),

@@ -88,4 +88,5 @@ export const api = {
   deleteTest: (id: string) => client.tests.delete.mutate({ id }),
   runTest: (id: string) => client.tests.run.mutate({ id }),
   runTests: (workflowId: string) => client.tests.runAll.mutate({ workflowId }),
+  trySamples: () => client.tests.trySamples.mutate(),
 }

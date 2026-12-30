@@ -113,6 +113,7 @@ export const testsQuery = (id: string) =>
         pollRuns(query.state.data?.flatMap((t) => t.lastRun ?? [])),
     }
   )
+/** The example papers of a rule with what was read from them. */
 export const runsQuery = (id: string, filters: RunFilters) =>
   trpc.runs.list.infiniteQueryOptions(
     { workflowId: id, ...filters },

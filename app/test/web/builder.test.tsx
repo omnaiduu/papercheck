@@ -1,8 +1,7 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react"
 import { HttpResponse, http } from "msw"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
-import { examples } from "@shared/explain"
-import type { Action, ChatReply, WorkflowDefinition } from "@shared/types"
+import type { Action, WorkflowDefinition } from "@shared/types"
 import { mergeActions } from "@/components/builder"
 import { open, server } from "./setup"
 
@@ -36,36 +35,14 @@ describe("actions from the chat", () => {
 })
 
 describe("changing a rule", () => {
-  const turnOn = () =>
-    screen.findByRole("switch", { name: "Start using it now" })
-  it("leaves a paused workflow off unless the person turns it on", async () => {
+  it("opens the same conversation, with the rule first and nothing to save", async () => {
     await open("/workflows/wf_leave/edit")
-    expect((await turnOn()).getAttribute("aria-checked")).toBe("false")
+    const card = await screen.findByRole("region", { name: "The rule" })
+    expect(card.textContent).toContain("Leave")
+    expect(screen.getByLabelText("Your rule")).toBeTruthy()
+    expect(screen.queryByRole("button", { name: "Save" })).toBeNull()
   })
-  it("keeps a live one on", async () => {
-    await open("/workflows/wf_expenses/edit")
-    expect((await turnOn()).getAttribute("aria-checked")).toBe("true")
-  })
-  it("works out the examples of a draft itself", async () => {
-    let draft: WorkflowDefinition | null = null
-    server.events.on("response:mocked", async ({ request, response }) => {
-      if (!request.url.endsWith("/api/chat")) return
-      for (const [, sent] of (await response.clone().text()).matchAll(
-        /^data: (\{.*"data-reply".*)$/gm
-      ))
-        draft = (JSON.parse(sent!) as { data: ChatReply }).data.draft
-    })
-    await open("/workflows/new")
-    say("Your rule", "Everything on the order must be on the delivery note.")
-    await screen.findByText(/One question/)
-    say("Your answer", "Always a problem.")
-    await screen.findByText("How it would answer")
-    const list = examples(draft!)
-    expect(list.length).toBeGreaterThanOrEqual(2)
-    for (const { description } of list)
-      expect(screen.getAllByText(description).length).toBeGreaterThan(0)
-  })
-  it("tells the chat what is on the screen, also what was changed by hand", async () => {
+  it("tells the chat the rule on the screen", async () => {
     const sent: { draft?: WorkflowDefinition }[] = []
     server.events.on("request:start", async ({ request }) => {
       if (request.url.endsWith("/api/chat"))
@@ -75,17 +52,12 @@ describe("changing a rule", () => {
     say("Your rule", "Everything on the order must be on the delivery note.")
     await screen.findByText(/One question/)
     say("Your answer", "Always a problem.")
-    fireEvent.change(await screen.findByLabelText("Name"), {
-      target: { value: "Goods in" },
-    })
+    await screen.findByRole("region", { name: "The rule" })
     say("Your answer", "A difference of 1 is fine.")
     await waitFor(() => expect(sent).toHaveLength(3))
     expect(sent[0]!.draft).toBeUndefined()
     expect(sent[1]!.draft).toBeUndefined()
-    expect(sent[2]!.draft).toMatchObject({
-      name: "Goods in",
-      formula: expect.anything(),
-    })
+    expect(sent[2]!.draft).toMatchObject({ formula: expect.anything() })
   })
 })
 

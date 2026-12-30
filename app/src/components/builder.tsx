@@ -1,21 +1,31 @@
+/** The page where a rule is made or changed: one conversation, in one column. */
 import { useRef, useState } from "react"
 import { useChat } from "@ai-sdk/react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useBlocker, useNavigate } from "@tanstack/react-router"
-import { ChevronDownIcon } from "lucide-react"
-import { toast } from "sonner"
-import { textOf } from "@shared/chat-text"
-import { examples } from "@shared/explain"
-import type {
-  Action,
-  ChatUIMessage,
-  WorkedExample,
-  Workflow,
-  WorkflowDefinition,
-} from "@shared/types"
-import { ActionsEditor } from "@/components/actions-editor"
+import { lastAssistantMessageIsCompleteWithApprovalResponses } from "ai"
+import {
+  hasNoRule,
+  type ChatRequest,
+  type RuleChatMessage,
+  type Tried,
+} from "@shared/chat-types"
+import type { Action, Workflow, WorkflowDefinition } from "@shared/types"
 import { useOwner } from "@/components/owner"
-import { Documents, Examples, Formula, RuleLines } from "@/components/rule"
+import {
+  Composer,
+  Start,
+  Thread,
+  type Cards,
+  type Sample,
+  type SavePart,
+} from "@/components/builder-chat"
+import {
+  RuleCard,
+  type Editing,
+  type SaveState,
+} from "@/components/builder-cards"
+import { PaperChip } from "@/components/builder-papers"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -26,28 +36,18 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import { Button } from "@/components/ui/button"
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Spinner } from "@/components/ui/spinner"
-import { Switch } from "@/components/ui/switch"
 import { useAction } from "@/hooks/use-action"
+import { usePapers } from "@/hooks/use-papers"
 import { api } from "@/lib/api"
 import { chatTransport } from "@/lib/chat"
-import { workflowQuery, workflowsQuery } from "@/lib/queries"
-import { cn } from "@/lib/utils"
-import { Chat } from "@/components/builder-chat"
+import {
+  refreshWorkflow,
+  workflowQuery,
+  workflowsQuery,
+} from "@/lib/queries"
 
-interface Understood {
-  definition: WorkflowDefinition
-  explanation: string[]
-  examples: WorkedExample[]
-}
+const LEAVE = ["leave-signed.png", "leave-over-balance.png"]
+
 const same = (a: Action, b: Action) =>
   a.type === b.type && a.target === b.target
 
@@ -71,275 +71,329 @@ export function mergeActions(
   ]
 }
 
-export function Builder({ workflow }: { workflow?: Workflow }) {
+/** The newest rule that a card shows, and the call it came from. */
+function newestRule(messages: RuleChatMessage[]) {
+  for (const message of messages.toReversed())
+    for (const part of message.parts.toReversed())
+      if (
+        part.type === "tool-propose_rule" &&
+        part.state === "output-available" &&
+        !("errors" in part.output)
+      )
+        return { call: part.toolCallId, tried: part.output satisfies Tried }
+  return null
+}
+
+export function Builder({
+  workflow,
+  samples = false,
+}: {
+  workflow?: Workflow
+  /** The draft was just made from the sample receipts. */
+  samples?: boolean
+}) {
   const client = useQueryClient()
   const navigate = useNavigate()
-  const { owner } = useOwner()
+  const { owner, report } = useOwner()
   /** Visitors' workflows cannot send emails or call webhooks. */
   const demo = workflow ? workflow.madeBy === "visitor" : !owner
-  const [understood, setUnderstood] = useState<Understood | null>(() =>
-    workflow
-      ? {
-          definition: workflow.definition,
-          explanation: workflow.explanation,
-          // Worked out here: it takes more time than a request to the server may.
-          examples: examples(workflow.definition),
-        }
-      : null
+  // As it was when the page opened: saving changes it, and the conversation must not change with it
+  const [stored] = useState(() =>
+    workflow && !hasNoRule(workflow.definition) ? workflow : undefined
   )
-  const [actions, setActions] = useState<Action[] | null>(null)
+  const papers = usePapers(workflow)
+  /** What was changed by hand, on top of the newest rule. */
   const [name, setName] = useState<string | null>(null)
-  // A changed rule stays off when the workflow was off
-  const [turnOn, setTurnOn] = useState(!workflow || workflow.status === "live")
-  const draftPanel = useRef<HTMLDivElement>(null)
+  const [actions, setActions] = useState<Action[] | null>(null)
+  const [text, setText] = useState("")
+  const [sentWith, setSentWith] = useState<Record<string, string[]>>({})
+  const box = useRef<HTMLTextAreaElement>(null)
+  const pick = useRef<HTMLInputElement>(null)
 
-  const definition = understood && {
-    ...understood.definition,
-    name: (name ?? understood.definition.name).trim(),
-    actions: actions ?? understood.definition.actions,
-  }
-
-  const { report } = useOwner()
-  const chat = useChat<ChatUIMessage>({
+  const before = useRef<WorkflowDefinition | undefined>(undefined)
+  const chat = useChat<RuleChatMessage>({
     transport: chatTransport,
-    onData: ({ data: reply }) => {
-      const draft = reply.draft
-      if (!draft) return
-      setActions(
-        (edited) =>
-          edited &&
-          mergeActions(
-            edited,
-            understood?.definition.actions ?? [],
-            draft.actions
-          )
-      )
-      setUnderstood({
-        definition: draft,
-        explanation: reply.explanation,
-        examples: examples(draft),
+    sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses,
+    onFinish: ({ messages }) => {
+      const next = newestRule(messages)?.tried.definition
+      if (next)
+        setActions(
+          (edited) =>
+            edited &&
+            mergeActions(edited, before.current?.actions ?? [], next.actions)
+        )
+      // Saved: the lists and the page of the workflow are old now
+      const saved = messages
+        .at(-1)
+        ?.parts.some(
+          (p) =>
+            p.type === "tool-save_rule" &&
+            p.state === "output-available" &&
+            !("errors" in p.output)
+        )
+      if (!saved || !papers.id) return
+      void client.invalidateQueries({
+        queryKey: workflowQuery(papers.id).queryKey,
       })
-      if (window.innerWidth < 1024)
-        draftPanel.current?.scrollIntoView?.({
-          behavior: "smooth",
-          block: "start",
-        })
+      void client.invalidateQueries({ queryKey: workflowsQuery.queryKey })
     },
     onError: report,
   })
   const busy = chat.status === "submitted" || chat.status === "streaming"
-  const messages = chat.messages.map((m) => ({
-    role: m.role === "user" ? ("user" as const) : ("assistant" as const),
-    content: textOf(m),
-  }))
-  /** What goes with each question: the rule as it is on the screen now. */
-  const screen = () => ({
-    body: {
-      workflowId: workflow?.id,
-      // A name that is being typed anew is empty for a moment, and no rule may be
-      draft:
-        (definition && {
-          ...definition,
-          name: definition.name || understood!.definition.name,
-        }) ??
-        undefined,
-    },
+  const newest = newestRule(chat.messages)
+  const rule = newest?.tried.definition ?? stored?.definition
+  const draft = rule && {
+    ...rule,
+    name: name?.trim() || rule.name,
+    actions: actions ?? rule.actions,
+  }
+
+  const request = (
+    workflowId: string,
+    newPapers: string[] = []
+  ): Omit<ChatRequest, "messages"> => ({
+    workflowId,
+    draft,
+    newPapers: newPapers.length ? newPapers : undefined,
   })
   // One question at a time, also for two clicks in the same tick: each is a paid call
   const asking = useRef(false)
+  const [starting, setStarting] = useState(false)
+  /** How many papers go with what was just sent. */
+  const [sending, setSending] = useState(0)
+  const last = useRef<object>(undefined)
   const once = async (ask: () => Promise<void>) => {
-    if (asking.current) return
+    if (asking.current || busy) return
     asking.current = true
     await ask().finally(() => (asking.current = false))
   }
-  const say = (text: string) =>
-    void once(() => chat.sendMessage({ text }, screen()))
-
-  const save = useAction({
-    mutationFn: async (definition: WorkflowDefinition) => {
-      const saved = workflow
-        ? await api.updateWorkflow(workflow.id, definition)
-        : await api.createWorkflow(definition)
-      if (!turnOn) return { saved, on: false }
-      // The rule is stored by now, so a failure here must not look like a lost rule.
-      return api.setStatus(saved.id, { status: "live" }).then(
-        (live) => ({ saved: live, on: true }),
-        () => ({ saved, on: false })
+  const say = (words: string, added = papers.pending) =>
+    void once(async () => {
+      setStarting(true)
+      const workflowId = await papers
+        .draft()
+        .catch((error: Error) => {
+          report(error)
+          // Not lost: the words go back into the box
+          setText(words)
+          return null
+        })
+        .finally(() => setStarting(false))
+      if (!workflowId) return
+      const id = crypto.randomUUID()
+      before.current = draft
+      last.current = request(workflowId, added)
+      setSending(added.length)
+      setSentWith((all) => ({ ...all, [id]: added }))
+      papers.sent(added)
+      await chat.sendMessage(
+        { id, role: "user", parts: [{ type: "text", text: words }] },
+        { body: last.current }
       )
-    },
-    onSuccess: async ({ saved, on }) => {
-      client.setQueryData(workflowQuery(saved.id).queryKey, saved)
+    })
+  const retry = () => void once(() => chat.regenerate({ body: last.current }))
+  const add = (files: File[]) => {
+    const kinds = rule?.documents ?? []
+    return papers.add(files, kinds.length === 1 ? kinds[0]!.key : null)
+  }
+
+  // ---------------------------------------------------------------- the samples
+  const [trying, setTrying] = useState<Sample | null>(null)
+  const receipts = useAction({
+    mutationFn: api.trySamples,
+    onSuccess: async ({ workflowId }) => {
       void client.invalidateQueries({ queryKey: workflowsQuery.queryKey })
-      // A new rule that is on leads straight to the place where it gets its first paper
-      const first = on && !workflow
-      if (turnOn && !on)
-        toast.warning(
-          "The rule is saved, but it could not be turned on. Turn it on from its page."
-        )
-      // At the bottom it would cover the button that sends the first paper
-      else if (first)
-        toast.success("Saved. Now send a paper.", { position: "top-center" })
-      else toast.success(on ? "Saved." : "Saved. It is not on yet.")
       await navigate({
-        to: first ? "/workflows/$id/check" : "/workflows/$id",
-        params: { id: saved.id },
+        to: "/workflows/$id/edit",
+        params: { id: workflowId },
+        search: { samples: true },
         ignoreBlocker: true,
       })
     },
   })
+  /** Two invented leave forms, added like the person's own papers and sent at once. */
+  const leave = async () => {
+    const files = await Promise.all(
+      LEAVE.map(async (file) => {
+        const answer = await fetch(`/samples/${file}`)
+        return new File([await answer.blob()], file, { type: "image/png" })
+      })
+    )
+    const ids = await add(files)
+    if (ids.length) say("", ids)
+  }
+  const trySample = async (which: Sample) => {
+    setTrying(which)
+    await (which === "leave" ? leave() : receipts.run()).finally(() =>
+      setTrying(null)
+    )
+  }
 
-  const changed =
-    definition !== null &&
-    (!workflow ||
-      JSON.stringify(definition) !== JSON.stringify(workflow.definition))
+  // ---------------------------------------------------------------- saving
+  const runThese = useAction({
+    mutationFn: (id: string) => api.runTests(id),
+    onSuccess: async (_, id) => {
+      // The list of this page does not know of the runs yet
+      await refreshWorkflow(client, id)
+      await navigate({
+        to: "/workflows/$id/tests",
+        params: { id },
+        ignoreBlocker: true,
+      })
+    },
+  })
+  const saveState = (part: SavePart, isLast: boolean): SaveState => {
+    if (part.state === "output-denied") return { is: "not_saved" }
+    if (part.state === "output-error")
+      return { is: "not_saved", why: ["It did not work. Ask to save again."] }
+    if (part.state === "output-available") {
+      if ("errors" in part.output)
+        return { is: "not_saved", why: part.output.errors }
+      const id = part.output.workflowId
+      const to = (route: "/workflows/$id" | "/workflows/$id/check") => () =>
+        void navigate({ to: route, params: { id }, ignoreBlocker: true })
+      return {
+        is: "saved",
+        run: papers.tests.length ? () => void runThese.run(id) : undefined,
+        send: to("/workflows/$id/check"),
+        open: to("/workflows/$id"),
+      }
+    }
+    if (part.state === "approval-responded")
+      return part.approval.approved ? { is: "saving" } : { is: "not_saved" }
+    if (part.state !== "approval-requested") return { is: "asking" }
+    const id = part.approval.id
+    return {
+      is: "asking",
+      // Only the newest card: the server saves the rule as it is now
+      answer:
+        isLast && !busy && papers.id
+          ? (approved) =>
+              void chat.addToolApprovalResponse({
+                id,
+                approved,
+                options: { body: request(papers.id!) },
+              })
+          : undefined,
+    }
+  }
+  const saved = chat.messages.some((m) =>
+    m.parts.some(
+      (p) =>
+        p.type === "tool-save_rule" &&
+        p.state === "output-available" &&
+        !("errors" in p.output)
+    )
+  )
+  const unsaved =
+    !saved && (chat.messages.length > 0 || actions !== null || name !== null)
   const blocker = useBlocker({
-    shouldBlockFn: () =>
-      (messages.length > 0 || actions !== null || name !== null) &&
-      !save.isPending,
+    shouldBlockFn: () => unsaved,
     withResolver: true,
-    enableBeforeUnload: messages.length > 0,
+    enableBeforeUnload: unsaved,
   })
 
-  return (
-    <div className="grid flex-1 grid-cols-[minmax(0,1fr)] content-start lg:h-[calc(100svh-3.5rem)] lg:flex-none lg:grid-cols-[minmax(20rem,5fr)_minmax(0,7fr)] lg:grid-rows-[minmax(0,1fr)] lg:content-stretch">
-      <Chat
-        messages={messages}
-        busy={busy}
-        failed={chat.status === "error"}
-        editing={Boolean(workflow)}
-        say={say}
-        retry={() => void once(() => chat.regenerate(screen()))}
-      />
+  const edit: Editing | undefined = busy
+    ? undefined
+    : { demo, workflowId: papers.id, name: setName, actions: setActions }
+  const cards: Cards = {
+    papers,
+    sentWith,
+    newest: newest?.call ?? null,
+    edit,
+    shown: draft ?? null,
+    save: saveState,
+  }
+  const started = chat.messages.length > 0
+  const sentIds = new Set(Object.values(sentWith).flat())
+  // Papers that were here before this conversation
+  const earlier = papers.tests.filter(
+    (t) => !sentIds.has(t.id) && !papers.pending.includes(t.id)
+  )
+  const opening = (stored || (samples && earlier.length > 0)) && (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
+      {samples && !started && (
+        <Start
+          samples
+          trying={null}
+          pick={() => pick.current?.click()}
+          write={setText}
+        />
+      )}
+      {stored && (
+        <RuleCard
+          definition={(!newest && draft) || stored.definition}
+          explanation={stored.explanation}
+          edit={newest ? undefined : edit}
+          earlier={newest !== null}
+        />
+      )}
+      {earlier.length > 0 && (
+        <ul
+          aria-label="Papers in this conversation"
+          className="grid grid-cols-[minmax(0,1fr)] gap-2 sm:grid-cols-[repeat(3,minmax(0,1fr))]"
+        >
+          {earlier.map((test) => (
+            <li key={test.id}>
+              <PaperChip test={test} picture={papers.pictures[test.id]} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+  const waiting =
+    starting || chat.status === "submitted"
+      ? sending
+        ? `Looking at ${sending === 1 ? "your paper" : `${sending} papers`}`
+        : "Thinking"
+      : null
 
-      <div
-        ref={draftPanel}
-        className="flex min-h-0 scroll-mt-14 flex-col border-t bg-card/40 lg:border-t-0 lg:border-l"
-      >
-        {!definition || !understood ? (
-          <Blank busy={busy} />
-        ) : (
-          <>
-            <div
-              className={cn(
-                "flex-1 px-4 py-6 sm:px-6 lg:overflow-y-auto lg:px-8",
-                busy && "opacity-60 transition-opacity"
-              )}
-              aria-busy={busy}
-            >
-              <div
-                key={JSON.stringify(understood.definition.formula)}
-                className="mx-auto grid max-w-2xl enter grid-cols-[minmax(0,1fr)] gap-9"
-              >
-                <div>
-                  <Label
-                    htmlFor="workflow-name"
-                    className="mb-1.5 text-xs text-muted-foreground"
-                  >
-                    Name
-                  </Label>
-                  <Input
-                    id="workflow-name"
-                    value={name ?? understood.definition.name}
-                    onChange={(e) => setName(e.target.value)}
-                    className="h-10 text-base font-medium"
-                  />
-                  <blockquote className="mt-4 border-l-2 border-primary pl-4 text-base/7 text-pretty">
-                    {understood.definition.sentence}
-                  </blockquote>
-                </div>
-                <Block title="What the app understood">
-                  <RuleLines lines={understood.explanation} />
-                </Block>
-                <Block
-                  title="How it would answer"
-                  hint="Made-up examples. Do you agree with these answers?"
-                >
-                  <Examples examples={understood.examples} />
-                </Block>
-                <Collapsible>
-                  <CollapsibleTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="group -ml-2 text-muted-foreground"
-                    >
-                      <ChevronDownIcon
-                        data-icon="inline-start"
-                        className="transition-transform group-data-[state=closed]:-rotate-90"
-                      />
-                      More details
-                    </Button>
-                  </CollapsibleTrigger>
-                  <CollapsibleContent className="grid grid-cols-[minmax(0,1fr)] gap-9 pt-5">
-                    <Block title="Papers and values it reads">
-                      <Documents definition={understood.definition} />
-                    </Block>
-                    <Block
-                      title="What happens next"
-                      hint={
-                        demo
-                          ? "Optional. Start another workflow when an answer is ready."
-                          : "Optional. Send an email, call a webhook or start another workflow when an answer is ready."
-                      }
-                    >
-                      <ActionsEditor
-                        demo={demo}
-                        workflowId={workflow?.id}
-                        actions={definition.actions}
-                        onChange={setActions}
-                      />
-                    </Block>
-                    <Formula definition={understood.definition} />
-                  </CollapsibleContent>
-                </Collapsible>
-              </div>
-            </div>
-            <div className="sticky bottom-0 border-t bg-background px-4 py-3 sm:px-6 lg:px-8">
-              <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-x-6 gap-y-3">
-                {owner ? (
-                  <div className="flex min-w-0 flex-1 basis-64 items-start gap-3">
-                    <Switch
-                      id="turn-on"
-                      aria-describedby="turn-on-hint"
-                      className="mt-0.5"
-                      checked={turnOn}
-                      onCheckedChange={setTurnOn}
-                    />
-                    <div>
-                      <Label htmlFor="turn-on">Start using it now</Label>
-                      <p
-                        id="turn-on-hint"
-                        className="mt-0.5 text-xs/5 text-muted-foreground"
-                      >
-                        {turnOn
-                          ? "You can send papers as soon as it is saved."
-                          : "It is saved, but takes papers only as a test until you turn it on."}
-                      </p>
-                    </div>
-                  </div>
-                ) : (
-                  <p className="flex-1 basis-40 text-sm text-muted-foreground max-sm:hidden">
-                    {turnOn
-                      ? "You can send papers as soon as it is saved."
-                      : "This workflow is off and stays off."}
-                  </p>
-                )}
-                <Button
-                  size="lg"
-                  className="max-sm:w-full"
-                  disabled={
-                    !changed || !definition.name || save.isPending || busy
-                  }
-                  onClick={() => void save.run(definition)}
-                >
-                  {save.isPending && <Spinner />}
-                  Looks right, save it
-                </Button>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
+  return (
+    <div className="flex h-[calc(100svh-3.5rem)] min-h-0 flex-col">
+      {!started && !opening ? (
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-6">
+          <Start
+            samples={false}
+            trying={trying}
+            trySample={(which) => void trySample(which)}
+            pick={() => pick.current?.click()}
+            write={(idea) => {
+              setText(idea)
+              box.current?.focus()
+            }}
+          />
+          {waiting && (
+            <p role="status" className="sr-only">
+              {waiting}
+            </p>
+          )}
+        </div>
+      ) : (
+        <Thread
+          messages={chat.messages}
+          first={opening}
+          cards={cards}
+          say={say}
+          busy={busy}
+          waiting={waiting}
+          failed={chat.status === "error"}
+          retry={retry}
+        />
+      )}
+      <Composer
+        text={text}
+        setText={setText}
+        papers={papers}
+        add={(files) => void add(files)}
+        say={say}
+        busy={busy || starting}
+        started={started}
+        editing={Boolean(stored) && !samples && !started}
+        owner={owner}
+        box={box}
+        pick={pick}
+      />
 
       <AlertDialog
         open={blocker.status === "blocked"}
@@ -349,7 +403,7 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
           <AlertDialogHeader>
             <AlertDialogTitle>Leave without saving?</AlertDialogTitle>
             <AlertDialogDescription>
-              This rule and the chat will be lost.
+              The conversation and the rule in it will be lost.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -363,45 +417,6 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
-  )
-}
-
-function Block({
-  title,
-  hint,
-  children,
-}: {
-  title: string
-  hint?: string
-  children: React.ReactNode
-}) {
-  return (
-    <section>
-      <h3 className="text-sm font-medium">{title}</h3>
-      {hint && <p className="mt-0.5 text-sm text-muted-foreground">{hint}</p>}
-      <div className="mt-3">{children}</div>
-    </section>
-  )
-}
-
-function Blank({ busy }: { busy: boolean }) {
-  return (
-    <div className="hidden flex-1 place-items-center p-8 lg:grid">
-      <div className="max-w-sm">
-        <p className="font-medium">
-          {busy
-            ? "Working out the rule"
-            : "What the app understood shows up here"}
-        </p>
-        <ul className="mt-3 grid gap-2 text-sm/6 text-muted-foreground">
-          <li>Your rule in short, plain lines</li>
-          <li>Made-up examples with their answers</li>
-        </ul>
-        <p className="mt-4 text-sm/6 text-muted-foreground">
-          Nothing is checked until you save it.
-        </p>
-      </div>
     </div>
   )
 }

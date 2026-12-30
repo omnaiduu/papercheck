@@ -300,3 +300,17 @@ Shapes: `shared/chat-types.ts`. `worker/agent.ts` is the loop (`ToolLoopAgent`, 
 ## How an amount named by its printed words is called
 
 A field described as `the amount printed beside the words "X"` is called “X” in the sentences about the rule and in results ("is printed", "is not printed"). A discount taken off inside a difference is just “minus “X””. The description itself, which goes to the reader, stays as it is.
+
+## The conversation that makes a rule: the screen
+
+The page where a rule is made or changed (`builder*.tsx`, `hooks/use-papers.ts`) is one centred conversation. Shapes: `shared/chat-types.ts`. No side panel, no results table, no marking buttons, no undo button and no blocked save: what a person thinks of a paper, or wants back, is said in words.
+
+- **Start.** "Drop your papers here or describe the rule", a drop area, two kinds of invented papers (sample receipts: `tests.trySamples`; sample leave forms: two pictures of `public/samples`, added and sent at once) and two sentences to start from.
+- **The workflow.** A new conversation makes a draft with `NO_RULE` before its first message or paper.
+- **Papers.** Up to 5 and 8 pages, chosen or dropped anywhere on the page (never opened by the browser). One paper per file. They wait above the box, can be removed there, and go with the next message, with or without words. They are shown in that message; a click or Enter opens one large.
+- **Cards** are drawn from the typed tool parts, in order: a quiet line while a tool runs; the rule card (name, plain lines; "Details" opens a sheet with the name, made-up examples, papers and values, actions and formula); the results card (picture, verdict and reason for each paper, only from tool outputs); a note for `note_paper` and `look_again`; an earlier rule shrinks to one line. A refused tool shows one quiet line.
+- **Quick replies** (`suggest_replies`) are buttons under the newest answer; a tap sends the words.
+- **Saving.** Only the save card saves: `save_rule` waits for approval, "Save" or "Not now" answer it (`addToolApprovalResponse`), and only the newest card can be answered. After saving: run on these papers (`tests.runAll`), send other papers, open the workflow. The rule is saved as a draft.
+- **By hand.** A name or an action changed in the sheet is part of `draft` from the next request on, and is kept when a new rule arrives. It is saved by the save card only.
+- **Changing a rule.** The same page, with the present rule as the first card and its papers under it.
+- **Privacy.** A visitor is told beside waiting papers that they are deleted after 24 hours.
