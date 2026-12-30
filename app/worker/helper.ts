@@ -23,7 +23,7 @@ import {
   type StoredWorkflow,
   type TestRow,
 } from "./db"
-import { invalid, Refusal } from "./errors"
+import { invalid, notFound, Refusal } from "./errors"
 import { reserveForGuest, modelOf, type Counted } from "./limits"
 import { completeJson } from "./model"
 import { insertRows, listed, orm } from "./orm"
@@ -51,7 +51,7 @@ const MAX_PER_PAPER = 6
 const MAX_AMOUNTS = 10
 const MAX_LABEL = 40
 
-const KINDS: AmountKind[] = [
+export const KINDS: AmountKind[] = [
   "subtotal",
   "tax",
   "service",
@@ -233,6 +233,30 @@ export async function nameAmounts(
       .run()
   }
   return { extras: all }
+}
+
+/** What a named amount is, as the person says. No model: only the stored names change. */
+export async function setKind(
+  env: Env,
+  viewer: Viewer,
+  workflowId: string,
+  field: string,
+  kind: AmountKind
+): Promise<void> {
+  const named = (await testRows(env, viewer, workflowId)).filter((test) =>
+    test.extras.some((e) => e.field.name === field)
+  )
+  if (!named.length) throw notFound("amount")
+  for (const test of named)
+    await orm(env)
+      .update(test_cases)
+      .set({
+        extras: test.extras.map((e) =>
+          e.field.name === field ? { ...e, kind } : e
+        ),
+      })
+      .where(eq(test_cases.id, test.id))
+      .run()
 }
 
 // ---------------------------------------------------------------- the examples

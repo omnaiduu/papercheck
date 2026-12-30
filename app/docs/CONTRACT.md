@@ -289,3 +289,15 @@ Pure code for the browser and the Worker; the shapes of an example paper are in 
 - `talk` has a place for `ExamplesSummary`, which only code on the server may give. Nothing gives it yet.
 
 The website uses this address. The tRPC call `chat` stays for now: tests that must not be edited use it.
+
+## Rule helper: near misses and what an amount is
+
+A check that would make a paper marked "pass" fail is never offered. `nearMisses(def, examples)` in `shared/helper.ts` gives at most 2 sums to ask about instead: `{ id, sentence, fits, misses: [{ testId, difference, candidates }] }`.
+
+- `misses` are papers marked "pass" where every amount of the sum is read and it does not come out. `difference` is the sum minus the printed end. `candidates` are the extra amounts of that paper, not in the sum and not a total, whose size is the difference. It may be empty.
+- A sum is asked about only when it comes out on at least 2 papers, one of them marked "pass" at least, and there are 2 good papers for it counting the misses that have a candidate. So one good paper, a problem paper with a right sum and a good paper with a candidate are enough.
+- Nothing is asked about amounts that the rule ties already or that an offered sum ties.
+
+`tests.setKind({ workflowId, field, kind })`, for the maker and the owner: sets the kind of a named amount on every example that has it. No model call. 404 for a workflow of another visitor or a name no example has, 403 for a visitor on the owner's public workflow. Naming again (`tests.look`) replaces the kinds with the model's.
+
+In the sample receipts MEMBER SAVE starts as "other", so that a person sees the question: subtotal plus tax is 5,000 too high on receipt 3.

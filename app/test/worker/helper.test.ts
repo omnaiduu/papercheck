@@ -379,7 +379,8 @@ describe("the sample receipts", () => {
     expect(all[0]!.extras.map((e) => e.kind)).toEqual([
       "subtotal",
       "tax",
-      "discount",
+      // Not known to be a discount until the person says so
+      "other",
     ])
     expect(model.calls).toHaveLength(0)
     const used = await env.DB.prepare(

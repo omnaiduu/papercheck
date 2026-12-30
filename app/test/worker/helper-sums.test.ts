@@ -1,6 +1,11 @@
 /** The suggested sums on the three sample receipts, read as the app reads them. */
 import { beforeEach, expect, it } from "vitest"
-import { suggestChecks, tryBroken, tryRule } from "../../shared/helper"
+import {
+  nearMisses,
+  suggestChecks,
+  tryBroken,
+  tryRule,
+} from "../../shared/helper"
 import type { Example } from "../../shared/helper-types"
 import type { Workflow } from "../../shared/types"
 import { asOwner, fresh, mutate, query } from "./helpers"
@@ -9,26 +14,43 @@ beforeEach(fresh)
 const json = async <T>(r: Response | Promise<Response>) =>
   (await (await r).json()) as T
 
-it("offers the sum with the discount, and none while MEMBER SAVE is not known as one", async () => {
+it("asks about MEMBER SAVE, and offers the sum with the discount once it is one", async () => {
   const { workflowId } = await json<{ workflowId: string }>(
     asOwner(...mutate("tests.trySamples"))
   )
   const { definition } = await json<Workflow>(
     asOwner(query("workflows.get", { id: workflowId }))
   )
-  const examples = await json<Example[]>(
-    asOwner(query("tests.examples", { workflowId }))
+  const read = () =>
+    json<Example[]>(asOwner(query("tests.examples", { workflowId })))
+  const before = await read()
+
+  // Plain subtotal plus tax would turn the good receipt 3 into a problem: it is asked about instead
+  expect(suggestChecks(definition, before)).toEqual([])
+  expect(nearMisses(definition, before)).toEqual([
+    {
+      id: "near:receipt.also_subtotal receipt.also_tax_10 receipt.total",
+      sentence: "Subtotal plus tax equals the total",
+      fits: [before[0]!.testId, before[1]!.testId],
+      misses: [
+        {
+          testId: before[2]!.testId,
+          difference: 5_000,
+          candidates: ["receipt.also_member_save"],
+        },
+      ],
+    },
+  ])
+
+  await asOwner(
+    ...mutate("tests.setKind", {
+      workflowId,
+      field: "receipt.also_member_save",
+      kind: "discount",
+    })
   )
-
-  const unknown = examples.map((e) => ({
-    ...e,
-    extras: e.extras.map((a) =>
-      a.kind === "discount" ? { ...a, kind: "other" as const } : a
-    ),
-  }))
-  // Plain subtotal plus tax would turn the good receipt 3 into a problem
-  expect(suggestChecks(definition, unknown)).toEqual([])
-
+  const examples = await read()
+  expect(nearMisses(definition, examples)).toEqual([])
   const [first, ...rest] = suggestChecks(definition, examples)
   expect(rest).toEqual([])
   expect(first!.sentence).toBe(

@@ -92,6 +92,11 @@ describe("another visitor", () => {
       [query("tests.examples", { workflowId: id })],
       mutate("tests.look", { workflowId: id }),
       mutate("tests.setExpected", { id: test.id, expected: "problem" }),
+      mutate("tests.setKind", {
+        workflowId: id,
+        field: "form.also_secret_label",
+        kind: "discount",
+      }),
       [query("runs.get", { id: run.id })],
     ] as const) {
       const r = await other(path, init)
@@ -150,6 +155,42 @@ describe("another visitor", () => {
     expect(detail).toContain("form.total")
     expect(detail).not.toContain("also_secret_label")
   })
+})
+
+it("only the maker and the owner say what an amount is, without the AI", async () => {
+  const scriptedModel = model()
+  setModelForTests(scriptedModel)
+  const { send, id } = await visitorWithExample()
+  const calls = scriptedModel.calls.length
+  const set = (by: Send, field: string, kind: string) =>
+    by(...mutate("tests.setKind", { workflowId: id, field, kind }))
+  const kinds = async () =>
+    (await json<Example[]>(send(query("tests.examples", { workflowId: id }))))
+      .flatMap((e) => e.extras)
+      .map((e) => [e.field.name, e.kind])
+
+  expect((await set(send, "form.also_secret_label", "discount")).status).toBe(
+    200
+  )
+  expect(await kinds()).toEqual([["form.also_secret_label", "discount"]])
+  expect((await set(asOwner, "form.also_secret_label", "tax")).status).toBe(200)
+  expect(await kinds()).toEqual([["form.also_secret_label", "tax"]])
+  await expectError(await set(send, "form.total", "tax"), 404)
+  await expectError(await set(send, "form.also_secret_label", "gift"), 422, 400)
+  expect(scriptedModel.calls).toHaveLength(calls)
+
+  // The owner's public rule: a visitor may not change it
+  const shown = await newWorkflow(formDef(), "live", true)
+  await expectError(
+    await browser()(
+      ...mutate("tests.setKind", {
+        workflowId: shown.id,
+        field: "form.also_secret_label",
+        kind: "tax",
+      })
+    ),
+    403
+  )
 })
 
 it("names and extra readings are gone with the rest after 24 hours", async () => {

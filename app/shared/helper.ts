@@ -44,6 +44,7 @@ export interface BrokenCopy {
 }
 
 const MOST_SUGGESTIONS = 3
+const MOST_NEAR_MISSES = 2
 /** An "if" is written for every way these can be printed or not, so there cannot be many. */
 const MOST_OPTIONAL = 4
 /** A sum seen on one paper only may be chance. */
@@ -77,7 +78,7 @@ export const loosened = (
     .map((x) => x.testId)
 
 // ---------------------------------------------------------------- which amount is which
-interface Amount {
+export interface Amount {
   name: string
   kind: AmountKind
   /** Undefined for a field of the rule itself. */
@@ -105,7 +106,7 @@ const kindFromWords = (field: ScalarField): AmountKind => {
 }
 
 /** Every printed amount that is known: the rule's own money fields and the extra ones. */
-function amounts(def: WorkflowDefinition, examples: Example[]): Amount[] {
+export function amounts(def: WorkflowDefinition, examples: Example[]): Amount[] {
   const extras = new Map(
     examples.flatMap((x) => x.extras).map((e) => [e.field.name, e])
   )
@@ -242,7 +243,9 @@ function inWords(
   def: WorkflowDefinition,
   c: Candidate,
   optional: (a: Amount) => boolean,
-  examples: Example[]
+  examples: Example[],
+  /** Without what a paper must print. */
+  short = false
 ): string {
   const label = (a: Amount) =>
     lower(
@@ -275,6 +278,7 @@ function inWords(
   ]
   const name = (a: Amount) => (a.kind === "subtotal" ? "subtotal" : term(a))
   const rarely = added.filter(optional).map(name)
+  if (short) return text
   if (rarely.length) text += ` (${list(rarely)} only when printed)`
   const needed = added.filter((a) => !optional(a)).map(name)
   if (!needed.length) return text
@@ -393,6 +397,140 @@ export function suggestChecks(
     .sort((a, b) => b.weight - a.weight || a.c.terms.length - b.c.terms.length)
     .slice(0, MOST_SUGGESTIONS)
     .map((o) => o.suggestion)
+}
+
+// ---------------------------------------------------------------- near misses
+export interface NearMiss {
+  id: string
+  /** "Subtotal plus tax equals the total" */
+  sentence: string
+  /** testIds */
+  fits: string[]
+  misses: {
+    testId: string
+    /** The sum minus the printed total. */
+    difference: number
+    /** Extra amounts of that paper whose size is the difference. */
+    candidates: string[]
+  }[]
+}
+
+/** The sum minus what is printed for it. Null when an amount of it cannot be read. */
+function difference(
+  c: Candidate,
+  x: Example,
+  optional: (a: Amount) => boolean
+): number | null {
+  let sum: number | null
+  if ("field" in c.start) sum = numberIn(x.readings.cells[c.start.field.name])
+  else {
+    const { table, col } = c.start
+    const reading = x.readings.tables[table]
+    const values = reading?.rows.map((row) => numberIn(row[col])) ?? []
+    sum =
+      reading?.complete && values.every((v) => v !== null)
+        ? values.reduce((a, b) => a! + b!, 0)
+        : null
+  }
+  for (const term of c.terms) {
+    const cell = x.readings.cells[term.name]
+    const n = numberIn(cell)
+    if (n === null) {
+      if (cell?.status === "missing" && optional(term)) continue
+      return null
+    }
+    if (sum !== null) sum += term.kind === "discount" ? -Math.abs(n) : n
+  }
+  const end = numberIn(x.readings.cells[c.end.name])
+  // Rounded, so that 0.1 + 0.2 is 0.3
+  return sum === null || end === null ? null : Math.round((sum - end) * 1e6) / 1e6
+}
+
+/**
+ * Sums that come out right on some papers and are off on a good one. Such a sum is not offered: the person is
+ * asked about it, and an amount of the size of the difference may turn out to be of another kind.
+ */
+export function nearMisses(
+  def: WorkflowDefinition,
+  examples: Example[]
+): NearMiss[] {
+  const missing = (a: Amount) =>
+    examples.some((x) => x.readings.cells[a.name]?.status === "missing")
+
+  const found = candidates(def, examples).flatMap((c) => {
+    const ends = [c.end, ...("field" in c.start ? [c.start.field] : [])]
+    const check = sumCheck(c, missing)
+    const sentence = inWords(def, c, missing, examples, true)
+    const definition = withCheck(def, check, sentence, [...ends, ...c.terms])
+    if (!definition) return []
+    const alone = { ...definition, formula: check }
+    const used = new Set([...ends, ...c.terms].map((a) => a.name))
+
+    const fits: Example[] = []
+    const misses: NearMiss["misses"] = []
+    for (const x of examples) {
+      if (verdictOf(alone, x) === "pass") {
+        if (ends.every((a) => printed(x, a.name))) fits.push(x)
+        continue
+      }
+      // A paper marked as a problem may well not add up
+      const off = x.expected === "pass" ? difference(c, x, missing) : null
+      if (!off) continue
+      misses.push({
+        testId: x.testId,
+        difference: off,
+        candidates: x.extras
+          .filter(({ field, kind }) => {
+            const n = numberIn(x.readings.cells[field.name])
+            return (
+              !used.has(field.name) &&
+              kind !== "total" &&
+              n !== null &&
+              Math.abs(n) === Math.abs(off)
+            )
+          })
+          .map((e) => e.field.name),
+      })
+    }
+    const good = fits.filter((x) => x.expected === "pass").length
+    const explained = misses.filter((m) => m.candidates.length).length
+    // Seen on two papers, and on two good ones once the question is answered
+    if (
+      !misses.length ||
+      fits.length < FEWEST_FITS ||
+      !good ||
+      good + explained < FEWEST_FITS ||
+      !c.terms.every((t) => fits.some((x) => printed(x, t.name)))
+    )
+      return []
+    const near: NearMiss = {
+      id: `near:${[refOf(c.start), ...c.terms.map((t) => t.name), c.end.name].join(" ")}`,
+      sentence,
+      fits: fits.map((x) => x.testId),
+      misses,
+    }
+    return [{ c, near, explained }]
+  })
+
+  // Those with an answer to give first, then the most papers, then the simplest
+  found.sort(
+    (a, b) =>
+      b.explained - a.explained ||
+      b.near.fits.length - a.near.fits.length ||
+      a.c.terms.length - b.c.terms.length
+  )
+  // Nothing about amounts that the rule ties already, or that an offered sum ties
+  const sums = [
+    def,
+    ...suggestChecks(def, examples).map((s) => s.definition),
+  ].flatMap((d) => tiedByRule(d.formula))
+  const chosen: NearMiss[] = []
+  for (const { c, near } of found) {
+    if (connected(sums, refOf(c.start), c.end.name)) continue
+    sums.push([refOf(c.start), c.end.name])
+    chosen.push(near)
+  }
+  return chosen.slice(0, MOST_NEAR_MISSES)
 }
 
 // ---------------------------------------------------------------- broken copies
@@ -563,7 +701,7 @@ function typedNumbers(typed: string[]): Set<number> {
 }
 
 /** The fixed numbers of a formula, the allowed differences too. */
-function ruleNumbers(node: unknown): number[] {
+export function ruleNumbers(node: unknown): number[] {
   if (typeof node !== "object" || node === null) return []
   return Object.entries(node).flatMap(([key, v]) => {
     if (typeof v === "number")
