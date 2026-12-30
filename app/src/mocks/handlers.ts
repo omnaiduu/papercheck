@@ -773,6 +773,7 @@ export function makeHandlers({
       // The rule helper has no screen yet, so the mock has no examples to give
       examples: () => [],
       look: () => [],
+      setKind: () => closed(),
       trySamples: () => {
         closed()
         return { workflowId: mockWorkflows[0]!.id }

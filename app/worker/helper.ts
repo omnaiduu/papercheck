@@ -13,9 +13,11 @@ import samples from "../seed/samples.json"
 import { dayIn } from "../shared/day"
 import { documentOf, fieldsUsed } from "../shared/derive"
 import { evaluate } from "../shared/engine"
+import { amounts } from "../shared/helper"
 import type { AmountKind, Example, ExtraAmount } from "../shared/helper-types"
 import type { Verdict, WorkflowDefinition } from "../shared/types"
 import type { Viewer } from "./auth"
+import type { ExamplesSummary } from "./chat"
 import {
   testFiles,
   testRows,
@@ -257,6 +259,45 @@ export async function setKind(
       })
       .where(eq(test_cases.id, test.id))
       .run()
+}
+
+// ---------------------------------------------------------------- for the rule chat
+/**
+ * What the chat is told of the examples: marks, verdicts and amounts, on one line of JSON. No file name and no
+ * item name, and of a label only what cleaning leaves.
+ */
+export function summarizeExamples(
+  def: WorkflowDefinition,
+  all: Example[]
+): ExamplesSummary {
+  const examples = all.slice(0, MAX_EXAMPLES)
+  const known = amounts(def, examples)
+  const told = examples.map((x, i) => ({
+    example: `Example ${i + 1}`,
+    mark: x.expected,
+    now: evaluate(def, x).verdict,
+    amounts: known.flatMap(({ name, kind, extra }) => {
+      const cell = x.readings.cells[name]
+      if (!cell) return []
+      const label =
+        x.extras.find((e) => e.field.name === name)?.label ??
+        (extra ?? def.fields.find((f) => f.name === name))!.description
+      const value = cell.status === "found" ? cell.value : null
+      return [
+        {
+          field: name,
+          label: cleanLabel(label),
+          kind,
+          status: cell.status,
+          value: typeof value === "number" ? value : null,
+        },
+      ]
+    }),
+  }))
+  return {
+    summary: `EXAMPLE PAPERS, as JSON:\n${JSON.stringify(told)}`,
+    examples,
+  }
 }
 
 // ---------------------------------------------------------------- the examples
