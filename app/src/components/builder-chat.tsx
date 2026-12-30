@@ -365,9 +365,8 @@ export function Thread({
   const replies =
     !busy && last?.role === "assistant"
       ? last.parts.flatMap((p) =>
-          p.type === "tool-suggest_replies" &&
-          (p.state === "input-available" || p.state === "output-available")
-            ? p.input.replies
+          p.type === "tool-suggest_replies" && p.state === "output-available"
+            ? p.output.replies
             : []
         )
       : []

@@ -1,11 +1,7 @@
-/** Attacks on the rule helper: wrong passes through signs, offered checks and copied numbers. */
+/** Attacks on the rule that is being written: a wrong pass through the sign of a discount. */
 import { describe, expect, it } from "vitest"
 import { bareDiscounts } from "@shared/discount-guard"
-import { evaluate } from "@shared/engine"
-import { borrowedNumbers, suggestChecks } from "@shared/helper"
-import type { Example, ExtraAmount } from "@shared/helper-types"
-import type { Expr, Field, Verdict, WorkflowDefinition } from "@shared/types"
-import { parseCell } from "@shared/values"
+import type { Expr, Field, WorkflowDefinition } from "@shared/types"
 
 const money = (name: string): Field => ({ name: `receipt.${name}`, type: "money", description: name })
 const rule = (formula: Expr, fields: Field[] = [money("total")]): WorkflowDefinition => ({
@@ -13,48 +9,6 @@ const rule = (formula: Expr, fields: Field[] = [money("total")]): WorkflowDefini
   documents: [{ key: "receipt", label: "Receipt", description: "A shop receipt" }],
   fields, formula, actions: [],
 })
-const extra = (name: string, kind: ExtraAmount["kind"], label = name): ExtraAmount => ({
-  field: { name: `receipt.${name}`, type: "money", description: name }, label, kind,
-})
-/** null is not printed. */
-const paper = (testId: string, expected: Verdict, printed: Record<string, string | null>, extras: ExtraAmount[]): Example => ({
-  testId, name: testId, expected, extras, today: "2026-12-30", matches: [], answers: [],
-  readings: {
-    cells: Object.fromEntries(Object.entries(printed).map(([k, v]) => [
-      `receipt.${k}`, parseCell("money", v === null ? "missing" : "found", v),
-    ])),
-    tables: {}, missingDocuments: [],
-  },
-})
-
-const SIMPLE = rule({ le: [{ field: "receipt.total" }, { const: 55_000 }] })
-
-describe("an offered check", () => {
-  it("is not loosened by a problem paper on which an amount is missing", () => {
-    const extras = [extra("subtotal", "subtotal"), extra("tax", "tax")]
-    const examples = [
-      paper("a", "pass", { subtotal: "40,000", tax: "4,000", total: "44,000" }, extras),
-      paper("b", "pass", { subtotal: "20,000", tax: "2,000", total: "22,000" }, extras),
-      // Marked a problem because the tax is gone and the subtotal stands as the total
-      paper("cut", "problem", { subtotal: "50,000", tax: null, total: "50,000" }, extras),
-    ]
-    const offered = suggestChecks(SIMPLE, examples)
-    expect(offered).toHaveLength(1)
-    expect(evaluate(offered[0]!.definition, examples[2]!).verdict).not.toBe("pass")
-  })
-})
-
-describe("a number that only a label holds", () => {
-  it("counts as read from the paper", () => {
-    const examples = [paper("a", "pass", { total: "44,000" }, [extra("x", "other", "LIMIT 900000")])]
-    const draft = rule({ le: [{ field: "receipt.total" }, { const: 900_000 }] })
-    expect(borrowedNumbers(draft, examples, ["Make it safer"])).toEqual([900_000])
-    expect(borrowedNumbers(draft, examples, ["at most 900,000"])).toEqual([])
-  })
-})
-
-// The engine leaves these two as they are (the contract: comparing is unchanged, "number" fields are not affected).
-// So a rule is not written that way any more.
 describe("a rule that is being written uses a discount only inside taken_off", () => {
   const field = (name: string, description = name, type: "money" | "number" = "money"): Field =>
     ({ name: `receipt.${name}`, type, description })

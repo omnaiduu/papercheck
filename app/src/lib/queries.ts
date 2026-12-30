@@ -136,7 +136,6 @@ const aboutWorkflow = (id: string) => [
   workflowQuery(id).queryKey,
   trpc.workflows.analytics.queryKey({ id }),
   trpc.tests.list.queryKey({ workflowId: id }),
-  trpc.tests.examples.queryKey({ workflowId: id }),
   trpc.runs.list.infiniteQueryKey({ workflowId: id }),
 ]
 export const refreshWorkflow = (client: QueryClient, id: string) =>

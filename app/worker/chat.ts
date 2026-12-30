@@ -2,12 +2,7 @@
 import { z } from "zod"
 import { bareDiscounts } from "../shared/discount-guard"
 import { explain } from "../shared/explain"
-import {
-  borrowedNumbers,
-  loosened,
-  ruleNumbers,
-  tryRule,
-} from "../shared/helper"
+import { borrowedNumbers, ruleNumbers } from "../shared/helper"
 import type { Example } from "../shared/helper-types"
 import * as shape from "../shared/shape"
 import type {
@@ -18,9 +13,9 @@ import type {
 import { validateDefinition } from "../shared/validate"
 import { addressPattern, wholePhrase } from "./db"
 import { jsonOf, parseJson, type Model } from "./model"
-import { CHAT, EXAMPLES_GUIDE, writeTalk } from "./prompts"
+import { CHAT, writeTalk } from "./prompts"
 
-type Named = { id: string; name: string }
+export type Named = { id: string; name: string }
 /** Enough for one owner, and short enough for the model. */
 const MAX_NAMED = 100
 /** What the answer is checked against. */
@@ -28,12 +23,11 @@ type Talk = {
   messages: ChatMessage[]
   current?: WorkflowDefinition
   workflows: Named[]
-  examples?: Example[]
 }
 type Checked = { reply: ChatReply } | { errors: string[] }
 
 /** The workflow as the model writes it: one shape for both kinds of field, and no names, because the server sets those. */
-const Draft = shape.WorkflowDefinition.extend({
+export const Draft = shape.WorkflowDefinition.extend({
   fields: z.array(
     shape.ScalarField.extend({
       type: z.enum([...shape.FieldType.options, "table"]),
@@ -53,14 +47,6 @@ const Answer = z.object({
 })
 const SCHEMA = jsonOf(Answer)
 
-/** The person's example papers, made on the server (`summarizeExamples`). Never from the browser. */
-export interface ExamplesSummary {
-  /** What the model is told. */
-  summary: string
-  /** What code checks the draft with. */
-  examples: Example[]
-}
-
 const say = (message: string): ChatReply => ({
   message,
   draft: null,
@@ -76,8 +62,7 @@ export async function chat(
   /** Other workflows of the owner, which an action may start. */
   workflows: Named[] = [],
   /** YYYY-MM-DD where the person is. */
-  today = new Date().toISOString().slice(0, 10),
-  examples?: ExamplesSummary
+  today = new Date().toISOString().slice(0, 10)
 ): Promise<ChatReply> {
   const prompt = [
     CHAT,
@@ -85,7 +70,6 @@ export async function chat(
     `WORKFLOWS THAT EXIST, as JSON:\n${JSON.stringify(workflows.slice(0, MAX_NAMED).map(({ id, name }) => ({ id, name })))}`,
     current &&
       `The person is changing this workflow. Keep everything they did not ask to change and give the whole definition:\n${JSON.stringify(current)}`,
-    examples && `${EXAMPLES_GUIDE}\n\n${examples.summary}`,
     `${writeTalk(messages)}\n\nAnswer the last message with the JSON only.`,
   ]
     .filter(Boolean)
@@ -102,12 +86,7 @@ export async function chat(
     })
     const checked: Checked =
       finish === "stop"
-        ? check(parseJson(text), {
-            messages,
-            current,
-            workflows,
-            examples: examples?.examples,
-          })
+        ? check(parseJson(text), { messages, current, workflows })
         : {
             errors: [
               "The answer was too long and was cut off. Make it shorter.",
@@ -138,53 +117,29 @@ function check(answer: unknown, talk: Talk): Checked {
 
   const result = validateDefinition(draft)
   if (!result.ok) return { errors: result.errors }
-  const { examples, current } = talk
-  const definition = examples
-    ? asRead(result.definition, examples)
-    : result.definition
-  const errors = [
-    ...inventedTargets(definition, talk),
-    ...signedDiscounts(definition, examples),
-    ...(examples ? copiedNumbers(definition, examples, talk) : []),
-  ]
+  const { definition } = result
+  const errors = draftErrors(definition, talk)
   if (errors.length) return { errors }
   return {
     reply: {
       message: words || "Here is the rule. Please check it.",
       draft: definition,
       explanation: explain(definition),
-      ...(examples && {
-        tried: tryRule(definition, examples),
-        loosened: current ? loosened(current, definition, examples) : [],
-      }),
     },
   }
 }
 
-/** A named amount is described as it was when the examples were read, so that real papers are read the same way. */
-function asRead(
-  def: WorkflowDefinition,
-  examples: Example[]
-): WorkflowDefinition {
-  const named = new Map(
-    examples.flatMap((x) => x.extras).map((e) => [e.field.name, e.field])
-  )
-  return {
-    ...def,
-    fields: def.fields.map((f) => {
-      const read = named.get(f.name)
-      if (!read || (f.type !== "money" && f.type !== "number")) return f
-      // Also the type: a "-5,000" declared as a number could be taken away with "sub", which adds it
-      return { ...f, type: read.type, description: read.description }
-    }),
-  }
-}
+/** What a draft of the AI may not do, beyond its shape. */
+export const draftErrors = (def: WorkflowDefinition, talk: Talk) => [
+  ...inventedTargets(def, talk),
+  ...signedDiscounts(def),
+]
 
-/** A limit taken from an example would fit that paper and no other. The person has to say it. */
-function copiedNumbers(
+/** A limit taken from a paper would fit that paper and no other. The person has to say it. */
+export function copiedNumbers(
   def: WorkflowDefinition,
   examples: Example[],
-  { messages, current }: Talk
+  { messages, current }: Pick<Talk, "messages" | "current">
 ) {
   const typed = [
     ...messages.filter((m) => m.role === "user").map((m) => m.content),
@@ -194,19 +149,13 @@ function copiedNumbers(
   ]
   return borrowedNumbers(def, examples, typed).map(
     (n) =>
-      `The number ${n} was read from an example paper, and the person never typed it. Do not put it in the rule: compare amounts of the paper with each other, or ask the person for the limit.`
+      `The number ${n} was read from a paper, and the person never typed it. Do not put it in the rule: compare amounts of the paper with each other, or ask the person for the limit.`
   )
 }
 
 /** So that no new rule adds a discount back because it is printed with a minus. */
-function signedDiscounts(def: WorkflowDefinition, examples: Example[] = []) {
-  const named = examples
-    .flatMap((x) => x.extras)
-    .filter((e) => e.kind === "discount")
-  return bareDiscounts(
-    def,
-    named.map((e) => e.field.name)
-  ).map(
+function signedDiscounts(def: WorkflowDefinition) {
+  return bareDiscounts(def).map(
     (name) =>
       `The field ${name} is a discount: give it type "money" and use it only inside {"taken_off":...}, or in "present" and "missing".`
   )

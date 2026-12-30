@@ -75,12 +75,14 @@ export function usePapers(workflow: Workflow | undefined) {
           `${file.name} was left out: a conversation takes ${MOST_PAPERS} papers and ${MOST_PAGES} pages at most.`
         )
       const images = await toPages(file, MOST_PAGES - pages)
+      // A PDF goes as it is: the server draws its pages. A picture goes upright and small enough
+      const pdf = /\.pdf$/i.test(file.name)
       const of = await draft()
       const test = await api.addTest(
         of,
         file.name,
         "not_sure",
-        images.map((image) => ({ file: image, document }))
+        (pdf ? [file] : images).map((image) => ({ file: image, document }))
       )
       setPictures((all) => ({
         ...all,

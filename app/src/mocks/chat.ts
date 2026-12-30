@@ -111,7 +111,7 @@ function callTool(
 }
 
 const replies = (writer: Writer, list: string[]) =>
-  callTool(writer, "suggest_replies", { replies: list }, { shown: list.length })
+  callTool(writer, "suggest_replies", { replies: list }, { replies: list })
 
 /** The person pressed a button on the save card. */
 function answered(
