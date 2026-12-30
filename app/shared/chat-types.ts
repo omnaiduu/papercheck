@@ -24,7 +24,7 @@ export type Mark = "fine" | "problem"
 /** The typed tool parts, `tool-<name>`. Each draws its own card. */
 export type ChatTools = {
   /** The rule card (definition, explanation) and the results card (results). */
-  propose_rule: { input: { definition: unknown }; output: Tried | Refused }
+  propose_rule: { input: Record<string, unknown>; output: Tried | Refused }
   /** The results card. */
   try_rule: { input: Record<string, never>; output: Tried | Refused }
   look_again: { input: { paper: number; question: string }; output: { paper: number; seen: string } | Refused }

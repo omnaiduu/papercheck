@@ -1,0 +1,240 @@
+{
+  "id": "t-total",
+  "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "receipt is fine if total is 55,000 or less"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-9444e0a66895f0ab",
+          "state": "output-available",
+          "input": {
+            "definition": {
+              "name": "Receipt total limit",
+              "sentence": "A receipt is fine when its total is 55,000 or less.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A receipt from a shop or restaurant"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                }
+              ],
+              "formula": {
+                "le": [
+                  {
+                    "field": "receipt.total"
+                  },
+                  {
+                    "const": 55000
+                  }
+                ]
+              },
+              "actions": []
+            }
+          },
+          "output": {
+            "definition": {
+              "name": "Receipt total limit",
+              "sentence": "A receipt is fine when its total is 55,000 or less.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A receipt from a shop or restaurant"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                }
+              ],
+              "formula": {
+                "le": [
+                  {
+                    "field": "receipt.total"
+                  },
+                  {
+                    "const": 55000
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when this is true: total amount to pay is not more than 55,000.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "problem",
+                "reason": "Total amount to pay is 58,300, more than 55,000.",
+                "findings": [
+                  "Total amount to pay is 58,300, more than 55,000."
+                ]
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "The rule works on both papers:\n\n- Paper 1: total 44,000 → pass\n- Paper 2: total 58,300 → problem (over 55,000)\n\nIs that what you wanted?",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-8b0a01e8cac8dfc4",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Yes, save it",
+              "Change the limit",
+              "Add another check"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Yes, save it",
+              "Change the limit",
+              "Add another check"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-8ed058031e8e50c9",
+          "state": "output-available",
+          "input": {
+            "name": "Receipt total limit"
+          },
+          "output": {
+            "workflowId": "t-total",
+            "name": "Receipt total limit"
+          },
+          "approval": {
+            "id": "aitxt-GKhlbl0W1f7uiQCq0vbndZuA",
+            "signature": "xX9xHExsi2zmw83nAjGYVZtheIHOS-kONOkGKl5s4FI",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Receipt total limit",
+    "sentence": "A receipt is fine when its total is 55,000 or less.",
+    "documents": [
+      {
+        "key": "receipt",
+        "label": "Receipt",
+        "description": "A receipt from a shop or restaurant"
+      }
+    ],
+    "fields": [
+      {
+        "name": "receipt.total",
+        "type": "money",
+        "description": "Total amount to pay"
+      }
+    ],
+    "formula": {
+      "le": [
+        {
+          "field": "receipt.total"
+        },
+        {
+          "const": 55000
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 5316,
+      "output": 140
+    },
+    {
+      "kind": "read",
+      "input": 727,
+      "output": 37
+    },
+    {
+      "kind": "read",
+      "input": 817,
+      "output": 34
+    },
+    {
+      "kind": "chat",
+      "input": 5614,
+      "output": 100
+    },
+    {
+      "kind": "person",
+      "input": 397,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 4445,
+      "output": 28
+    }
+  ],
+  "error": null
+}

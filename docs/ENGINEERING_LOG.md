@@ -563,3 +563,22 @@ Built the same day by coding agents in separate copies of the code, then joined.
 - **The Worker** was at the free plan's 3 MB. Minifying took off about 180 KB.
 
 **Not known yet:** how the real model does with the new requests, and the processing time on Cloudflare. Both need a live check with the owner's yes.
+
+## 30 December 2026 — From a fixed list to a conversation
+
+**The owner's correction.** The rule helper of this morning suggested sums from a fixed list. The owner had meant something else: drop papers into a chat, talk, and let the AI look, advise, write the rule and save it with tools. The coding agent had narrowed the idea without saying so clearly. The fixed list was removed before it was ever online.
+
+**Built:** one chat with an agent (Vercel AI SDK) and seven tools: propose a rule, try it, look again, join pages, note what the person says of a paper, suggest replies, save. Each shows as a card in the chat. The verdicts come only from the engine, and saving needs the person's click, signed by the server.
+
+**Tested with real Qwen against the old weaknesses, marks fixed before. The marks were missed.** Wrong passes stayed at 6 of 22 with a lazy person and fell to 4 with one who takes advice. Only the forgotten last page was clearly solved. Nothing printed on a paper could give orders.
+
+**Why, in short:**
+
+- Good advice, but the simulated person often said "no, keep it simple".
+- A bug of ours refused 19 of 29 rules in the second run, because one bracket was missing, with an error that explained nothing. Fixed since, not tested with the real model.
+- The AI did not ask what the person checks by hand, although the person knew that both must sign.
+- A strict rule again cost good papers.
+
+**Cost:** about $0.80. A first machine failed at the provider after two minutes. $0.89 of credit is left. [Details](../eval/results/conversation/README.md).
+
+**Not online.** Next: a second test with new papers after the fixes, then a short check on Cloudflare, each with the owner's yes.

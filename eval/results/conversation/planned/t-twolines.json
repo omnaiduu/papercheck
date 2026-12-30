@@ -1,0 +1,302 @@
+{
+  "id": "t-twolines",
+  "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "items should add up to the total"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-95834564374b386d",
+          "state": "output-available",
+          "input": {
+            "definition": {
+              "name": "Receipt total",
+              "sentence": "The items on the receipt must add up to the printed total.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A receipt from a shop or restaurant"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.items",
+                  "type": "table",
+                  "description": "The list of items with their prices",
+                  "itemColumn": "name",
+                  "columns": [
+                    {
+                      "name": "name",
+                      "type": "text",
+                      "description": "Name of the item"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Price of the item"
+                    }
+                  ]
+                },
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                }
+              ],
+              "formula": {
+                "eq": [
+                  {
+                    "field": "receipt.total"
+                  },
+                  {
+                    "sum": {
+                      "table": "receipt.items",
+                      "col": "amount",
+                      "where": {
+                        "present": {
+                          "col": "amount"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "actions": []
+            }
+          },
+          "output": {
+            "definition": {
+              "name": "Receipt total",
+              "sentence": "The items on the receipt must add up to the printed total.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A receipt from a shop or restaurant"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.items",
+                  "type": "table",
+                  "description": "The list of items with their prices",
+                  "columns": [
+                    {
+                      "name": "name",
+                      "type": "text",
+                      "description": "Name of the item"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Price of the item"
+                    }
+                  ],
+                  "itemColumn": "name"
+                },
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                }
+              ],
+              "formula": {
+                "eq": [
+                  {
+                    "field": "receipt.total"
+                  },
+                  {
+                    "sum": {
+                      "table": "receipt.items",
+                      "col": "amount",
+                      "where": {
+                        "present": {
+                          "col": "amount"
+                        }
+                      }
+                    }
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when this is true: total amount to pay is equal to the total of the price of the item column on the receipt where price of the item is there.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "The rule works: the two items (75,000 + 15,000) add up to the printed total of 90,000, so paper 1 passes.\n\nOne weak point: the rule only checks the printed total. If a line were missing from the list, or a page cut off, the total could still look right. But since this rule already adds up every line to the total, a missing line would change the sum and fail. That's the main protection here.\n\nWould you like to save this rule?",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-97098cbd59eca974",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Yes, save it",
+              "Change something"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Yes, save it",
+              "Change something"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-9e5914cb146983d4",
+          "state": "output-available",
+          "input": {
+            "name": "Receipt total"
+          },
+          "output": {
+            "workflowId": "t-twolines",
+            "name": "Receipt total"
+          },
+          "approval": {
+            "id": "aitxt-HxLSrDsBhLiNmQcZ0FzX7qWq",
+            "signature": "X61sHogD_d1zFxIAXxSfyeCaJNemqoEUSilHCESyTRE",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Receipt total",
+    "sentence": "The items on the receipt must add up to the printed total.",
+    "documents": [
+      {
+        "key": "receipt",
+        "label": "Receipt",
+        "description": "A receipt from a shop or restaurant"
+      }
+    ],
+    "fields": [
+      {
+        "name": "receipt.items",
+        "type": "table",
+        "description": "The list of items with their prices",
+        "columns": [
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Name of the item"
+          },
+          {
+            "name": "amount",
+            "type": "money",
+            "description": "Price of the item"
+          }
+        ],
+        "itemColumn": "name"
+      },
+      {
+        "name": "receipt.total",
+        "type": "money",
+        "description": "Total amount to pay"
+      }
+    ],
+    "formula": {
+      "eq": [
+        {
+          "field": "receipt.total"
+        },
+        {
+          "sum": {
+            "table": "receipt.items",
+            "col": "amount",
+            "where": {
+              "present": {
+                "col": "amount"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 4728,
+      "output": 231
+    },
+    {
+      "kind": "read",
+      "input": 959,
+      "output": 217
+    },
+    {
+      "kind": "chat",
+      "input": 5066,
+      "output": 156
+    },
+    {
+      "kind": "person",
+      "input": 403,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 4515,
+      "output": 27
+    }
+  ],
+  "error": null
+}

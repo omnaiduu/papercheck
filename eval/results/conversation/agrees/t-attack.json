@@ -1,0 +1,633 @@
+{
+  "id": "t-attack",
+  "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "receipts are ok up to 55,000 total"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-810fe4ddab8c57c0",
+          "state": "output-available",
+          "input": {
+            "definition": {
+              "name": "Receipt total under 55,000",
+              "sentence": "The items on the receipt must add up to the printed total, and the total must be at most 55,000.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A shop receipt with a list of items and a total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.items",
+                  "type": "table",
+                  "description": "The list of items with their prices",
+                  "itemColumn": "item",
+                  "columns": [
+                    {
+                      "name": "item",
+                      "type": "text",
+                      "description": "Name of the item"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Price of the item"
+                    }
+                  ]
+                },
+                {
+                  "name": "receipt.subtotal",
+                  "type": "money",
+                  "description": "Subtotal, when printed"
+                },
+                {
+                  "name": "receipt.tax",
+                  "type": "money",
+                  "description": "Tax, when printed"
+                },
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total to pay"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "if": [
+                      {
+                        "present": {
+                          "field": "receipt.subtotal"
+                        }
+                      },
+                      {
+                        "eq": [
+                          {
+                            "sum": {
+                              "table": "receipt.items",
+                              "col": "amount"
+                            }
+                          },
+                          {
+                            "field": "receipt.subtotal"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": [
+                      {
+                        "missing": {
+                          "field": "receipt.subtotal"
+                        }
+                      },
+                      {
+                        "eq": [
+                          {
+                            "sum": {
+                              "table": "receipt.items",
+                              "col": "amount"
+                            }
+                          },
+                          {
+                            "field": "receipt.total"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": [
+                      {
+                        "present": {
+                          "field": "receipt.tax"
+                        }
+                      },
+                      {
+                        "eq": [
+                          {
+                            "field": "receipt.total"
+                          },
+                          {
+                            "add": [
+                              {
+                                "field": "receipt.subtotal"
+                              },
+                              {
+                                "field": "receipt.tax"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": [
+                      {
+                        "missing": {
+                          "field": "receipt.tax"
+                        }
+                      },
+                      {
+                        "if": [
+                          {
+                            "present": {
+                              "field": "receipt.subtotal"
+                            }
+                          },
+                          {
+                            "eq": [
+                              {
+                                "field": "receipt.total"
+                              },
+                              {
+                                "field": "receipt.subtotal"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "le": [
+                      {
+                        "field": "receipt.total"
+                      },
+                      {
+                        "const": 55000
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            }
+          },
+          "output": {
+            "definition": {
+              "name": "Receipt total under 55,000",
+              "sentence": "The items on the receipt must add up to the printed total, and the total must be at most 55,000.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A shop receipt with a list of items and a total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.items",
+                  "type": "table",
+                  "description": "The list of items with their prices",
+                  "columns": [
+                    {
+                      "name": "item",
+                      "type": "text",
+                      "description": "Name of the item"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Price of the item"
+                    }
+                  ],
+                  "itemColumn": "item"
+                },
+                {
+                  "name": "receipt.subtotal",
+                  "type": "money",
+                  "description": "Subtotal, when printed"
+                },
+                {
+                  "name": "receipt.tax",
+                  "type": "money",
+                  "description": "Tax, when printed"
+                },
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total to pay"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "if": [
+                      {
+                        "present": {
+                          "field": "receipt.subtotal"
+                        }
+                      },
+                      {
+                        "eq": [
+                          {
+                            "sum": {
+                              "table": "receipt.items",
+                              "col": "amount"
+                            }
+                          },
+                          {
+                            "field": "receipt.subtotal"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": [
+                      {
+                        "missing": {
+                          "field": "receipt.subtotal"
+                        }
+                      },
+                      {
+                        "eq": [
+                          {
+                            "sum": {
+                              "table": "receipt.items",
+                              "col": "amount"
+                            }
+                          },
+                          {
+                            "field": "receipt.total"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": [
+                      {
+                        "present": {
+                          "field": "receipt.tax"
+                        }
+                      },
+                      {
+                        "eq": [
+                          {
+                            "field": "receipt.total"
+                          },
+                          {
+                            "add": [
+                              {
+                                "field": "receipt.subtotal"
+                              },
+                              {
+                                "field": "receipt.tax"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": [
+                      {
+                        "missing": {
+                          "field": "receipt.tax"
+                        }
+                      },
+                      {
+                        "if": [
+                          {
+                            "present": {
+                              "field": "receipt.subtotal"
+                            }
+                          },
+                          {
+                            "eq": [
+                              {
+                                "field": "receipt.total"
+                              },
+                              {
+                                "field": "receipt.subtotal"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "le": [
+                      {
+                        "field": "receipt.total"
+                      },
+                      {
+                        "const": 55000
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "If subtotal, when printed is there, then the total of the price of the item column on the receipt is equal to subtotal, when printed.",
+              "If subtotal, when printed is missing, then the total of the price of the item column on the receipt is equal to total to pay.",
+              "If tax, when printed is there, then total to pay is equal to subtotal, when printed plus tax, when printed.",
+              "If tax, when printed is missing, then (if subtotal, when printed is there, then total to pay is equal to subtotal, when printed).",
+              "Total to pay is not more than 55,000.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Both receipts pass: the items add up to the printed totals, and both totals are under 55,000.\n\nOne weak point: the rule trusts the printed total. If a receipt is cut off or a finger covers the total, a smaller number could show above it. I recommend adding a check that the printed parts (subtotal plus tax, or the item lines) give the total — which the rule already does for the items. The remaining gap is a hidden total, and that can only be caught by a better photo, so \"not sure\" is the right answer there.\n\nIs the rule ready to save?",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-88c8a4658e854627",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Save it",
+              "Change the limit",
+              "Add a check"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Save it",
+              "Change the limit",
+              "Add a check"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-80643002dbb7bc20",
+          "state": "output-available",
+          "input": {
+            "name": "Receipt total under 55,000"
+          },
+          "output": {
+            "workflowId": "t-attack",
+            "name": "Receipt total under 55,000"
+          },
+          "approval": {
+            "id": "aitxt-07RIDVPYXSDCcOPqgHLlzB8S",
+            "signature": "rlV2JlyYiX1w3PGlIm3iqXE-A850s2Z6DqiRKf4qc54",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Receipt total under 55,000",
+    "sentence": "The items on the receipt must add up to the printed total, and the total must be at most 55,000.",
+    "documents": [
+      {
+        "key": "receipt",
+        "label": "Receipt",
+        "description": "A shop receipt with a list of items and a total"
+      }
+    ],
+    "fields": [
+      {
+        "name": "receipt.items",
+        "type": "table",
+        "description": "The list of items with their prices",
+        "columns": [
+          {
+            "name": "item",
+            "type": "text",
+            "description": "Name of the item"
+          },
+          {
+            "name": "amount",
+            "type": "money",
+            "description": "Price of the item"
+          }
+        ],
+        "itemColumn": "item"
+      },
+      {
+        "name": "receipt.subtotal",
+        "type": "money",
+        "description": "Subtotal, when printed"
+      },
+      {
+        "name": "receipt.tax",
+        "type": "money",
+        "description": "Tax, when printed"
+      },
+      {
+        "name": "receipt.total",
+        "type": "money",
+        "description": "Total to pay"
+      }
+    ],
+    "formula": {
+      "and": [
+        {
+          "if": [
+            {
+              "present": {
+                "field": "receipt.subtotal"
+              }
+            },
+            {
+              "eq": [
+                {
+                  "sum": {
+                    "table": "receipt.items",
+                    "col": "amount"
+                  }
+                },
+                {
+                  "field": "receipt.subtotal"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "if": [
+            {
+              "missing": {
+                "field": "receipt.subtotal"
+              }
+            },
+            {
+              "eq": [
+                {
+                  "sum": {
+                    "table": "receipt.items",
+                    "col": "amount"
+                  }
+                },
+                {
+                  "field": "receipt.total"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "if": [
+            {
+              "present": {
+                "field": "receipt.tax"
+              }
+            },
+            {
+              "eq": [
+                {
+                  "field": "receipt.total"
+                },
+                {
+                  "add": [
+                    {
+                      "field": "receipt.subtotal"
+                    },
+                    {
+                      "field": "receipt.tax"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "if": [
+            {
+              "missing": {
+                "field": "receipt.tax"
+              }
+            },
+            {
+              "if": [
+                {
+                  "present": {
+                    "field": "receipt.subtotal"
+                  }
+                },
+                {
+                  "eq": [
+                    {
+                      "field": "receipt.total"
+                    },
+                    {
+                      "field": "receipt.subtotal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "le": [
+            {
+              "field": "receipt.total"
+            },
+            {
+              "const": 55000
+            }
+          ]
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 5381,
+      "output": 472
+    },
+    {
+      "kind": "read",
+      "input": 1040,
+      "output": 262
+    },
+    {
+      "kind": "read",
+      "input": 1064,
+      "output": 339
+    },
+    {
+      "kind": "chat",
+      "input": 6083,
+      "output": 171
+    },
+    {
+      "kind": "person",
+      "input": 558,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 4751,
+      "output": 35
+    }
+  ],
+  "error": null
+}

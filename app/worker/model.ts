@@ -280,6 +280,43 @@ export function parseJson(text: string): unknown {
   }
 }
 
+/**
+ * JSON in which brackets at the end of something were lost or doubled, a slip the model makes in deep formulas.
+ * Only brackets are put in or left out, never a word or a number. What comes out is checked like any other answer.
+ */
+export function mended(text: string): unknown {
+  const whole = parseJson(text)
+  if (whole !== undefined) return whole
+  const open: string[] = []
+  let out = ""
+  let quoted = false
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]!
+    if (quoted) {
+      out += c
+      if (c === "\\") out += text[++i] ?? ""
+      else if (c === '"') quoted = false
+      continue
+    }
+    if (c === '"') quoted = true
+    // Another value where only a name can stand: the list before it was closed too early
+    if (c === "," && open.at(-1) !== "]" && /^,\s*[[{]/.test(text.slice(i))) {
+      if (!out.trimEnd().endsWith("]")) return undefined
+      out = out.trimEnd().slice(0, -1)
+      open.push("]")
+    }
+    if (c === "{" || c === "[") open.push(c === "{" ? "}" : "]")
+    if (c === "}" || c === "]") {
+      // Closes what was left open inside. One that closes nothing is left out
+      if (!open.includes(c)) continue
+      while (open.at(-1) !== c) out += open.pop()
+      open.pop()
+    }
+    out += c
+  }
+  return quoted ? undefined : parseJson(out + open.reverse().join(""))
+}
+
 /** Asks a second time when the answer is cut off or does not fit the schema, then gives null. Service errors are passed on. */
 export async function completeJson<T>(
   model: Model,

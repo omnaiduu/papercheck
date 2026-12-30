@@ -1,0 +1,274 @@
+{
+  "id": "t-rental",
+  "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "check our rental agreements, the deposit shouldnt be more than 40,000"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-bdf8d79a3c4b7598",
+          "state": "output-available",
+          "input": {
+            "definition": {
+              "name": "Rental agreement deposit limit",
+              "sentence": "The security deposit on a rental agreement must not be more than 40,000 INR.",
+              "documents": [
+                {
+                  "key": "agreement",
+                  "label": "Rental agreement",
+                  "description": "A hire or rental agreement for equipment, with a security deposit line"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "agreement.deposit",
+                  "type": "money",
+                  "description": "Security deposit (INR)"
+                }
+              ],
+              "formula": {
+                "le": [
+                  {
+                    "field": "agreement.deposit"
+                  },
+                  {
+                    "const": 40000
+                  }
+                ]
+              },
+              "actions": []
+            }
+          },
+          "output": {
+            "definition": {
+              "name": "Rental agreement deposit limit",
+              "sentence": "The security deposit on a rental agreement must not be more than 40,000 INR.",
+              "documents": [
+                {
+                  "key": "agreement",
+                  "label": "Rental agreement",
+                  "description": "A hire or rental agreement for equipment, with a security deposit line"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "agreement.deposit",
+                  "type": "money",
+                  "description": "Security deposit (INR)"
+                }
+              ],
+              "formula": {
+                "le": [
+                  {
+                    "field": "agreement.deposit"
+                  },
+                  {
+                    "const": 40000
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when this is true: security deposit (INR) is not more than 40,000.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "problem",
+                "reason": "Security deposit (INR) is 67,500, more than 40,000.",
+                "findings": [
+                  "Security deposit (INR) is 67,500, more than 40,000."
+                ]
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "The rule works on both papers:\n\n- Paper 1 (Stonechat, generator): deposit 19,800 — passes.\n- Paper 2 (Wrenfield, excavator): deposit 67,500 — flagged as a problem, over your 40,000 limit.\n\nThat looks right. One thing worth adding: both agreements also print a \"due on signing\" amount (rent plus deposit). If someone typed the deposit wrong, that total would be off too. I'd recommend checking that rent plus deposit equals the amount due on signing, so a mistyped deposit can't slip through. Want me to add that?",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-9a822a6912c1d652",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Yes, add it",
+              "No, keep it simple",
+              "Save the rule"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Yes, add it",
+              "No, keep it simple",
+              "Save the rule"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "no, keep it simple"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Understood, keeping it to the deposit limit only.\n\nThe rule is ready: deposit must not be more than 40,000 INR. Want me to save it?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-b06ff59a1667ab2f",
+          "state": "output-available",
+          "input": {
+            "name": "Rental agreement deposit limit"
+          },
+          "output": {
+            "workflowId": "t-rental",
+            "name": "Rental agreement deposit limit"
+          },
+          "approval": {
+            "id": "aitxt-jgcEsNdHp4UVk67pvXehORDd",
+            "signature": "pzn5MjRk8G-gmC9j3kb1pWrWeG4mim1oDlQJQcnoWSw",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Rental agreement deposit limit",
+    "sentence": "The security deposit on a rental agreement must not be more than 40,000 INR.",
+    "documents": [
+      {
+        "key": "agreement",
+        "label": "Rental agreement",
+        "description": "A hire or rental agreement for equipment, with a security deposit line"
+      }
+    ],
+    "fields": [
+      {
+        "name": "agreement.deposit",
+        "type": "money",
+        "description": "Security deposit (INR)"
+      }
+    ],
+    "formula": {
+      "le": [
+        {
+          "field": "agreement.deposit"
+        },
+        {
+          "const": 40000
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 8548,
+      "output": 160
+    },
+    {
+      "kind": "read",
+      "input": 2396,
+      "output": 39
+    },
+    {
+      "kind": "read",
+      "input": 2396,
+      "output": 38
+    },
+    {
+      "kind": "chat",
+      "input": 8873,
+      "output": 184
+    },
+    {
+      "kind": "person",
+      "input": 503,
+      "output": 6
+    },
+    {
+      "kind": "chat",
+      "input": 4555,
+      "output": 40
+    },
+    {
+      "kind": "person",
+      "input": 553,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 4612,
+      "output": 30
+    }
+  ],
+  "error": null
+}

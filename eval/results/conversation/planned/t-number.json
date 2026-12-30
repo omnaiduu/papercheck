@@ -1,0 +1,236 @@
+{
+  "id": "t-number",
+  "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "weight has to be at least 100 kg"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-ae4cc1f16fa59bac",
+          "state": "output-available",
+          "input": {
+            "definition": {
+              "name": "Weighbridge slip weight",
+              "sentence": "The gross weight on the weighbridge slip must be at least 100 kg.",
+              "documents": [
+                {
+                  "key": "slip",
+                  "label": "Weighbridge slip",
+                  "description": "A weighbridge slip from Lagerhaus Brinkfeld with delivery slip no., date, goods and gross weight"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "slip.gross_weight",
+                  "type": "number",
+                  "description": "Gross weight in kg"
+                }
+              ],
+              "formula": {
+                "ge": [
+                  {
+                    "field": "slip.gross_weight"
+                  },
+                  {
+                    "const": 100
+                  }
+                ]
+              },
+              "actions": []
+            }
+          },
+          "output": {
+            "definition": {
+              "name": "Weighbridge slip weight",
+              "sentence": "The gross weight on the weighbridge slip must be at least 100 kg.",
+              "documents": [
+                {
+                  "key": "slip",
+                  "label": "Weighbridge slip",
+                  "description": "A weighbridge slip from Lagerhaus Brinkfeld with delivery slip no., date, goods and gross weight"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "slip.gross_weight",
+                  "type": "number",
+                  "description": "Gross weight in kg"
+                }
+              ],
+              "formula": {
+                "ge": [
+                  {
+                    "field": "slip.gross_weight"
+                  },
+                  {
+                    "const": 100
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when this is true: gross weight in kg is not less than 100.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Both slips pass: 182,500 kg and 240,000 kg are both at least 100 kg.\n\nOne thing to check: those weights look like they should be in grams (182.5 kg and 240 kg), not kg. If the slip really means kg, a 100 kg limit is fine. But if the number is in grams, the limit should be 100,000. Which is it?",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-85365a508d5fc994",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "It's really kg",
+              "It's grams, limit 100,000"
+            ]
+          },
+          "output": {
+            "replies": [
+              "It's really kg",
+              "It's grams, limit 100,000"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "it's really kg. yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-a60537eeeb9af14d",
+          "state": "output-available",
+          "input": {
+            "name": "Weighbridge slip weight"
+          },
+          "output": {
+            "workflowId": "t-number",
+            "name": "Weighbridge slip weight"
+          },
+          "approval": {
+            "id": "aitxt-ZKt0BuNfNmg7W7cW2zEjJ3W1",
+            "signature": "c78_DsntfuOshLawqf374a9MdBF7gtYm0_ixLM1dddQ",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Weighbridge slip weight",
+    "sentence": "The gross weight on the weighbridge slip must be at least 100 kg.",
+    "documents": [
+      {
+        "key": "slip",
+        "label": "Weighbridge slip",
+        "description": "A weighbridge slip from Lagerhaus Brinkfeld with delivery slip no., date, goods and gross weight"
+      }
+    ],
+    "fields": [
+      {
+        "name": "slip.gross_weight",
+        "type": "number",
+        "description": "Gross weight in kg"
+      }
+    ],
+    "formula": {
+      "ge": [
+        {
+          "field": "slip.gross_weight"
+        },
+        {
+          "const": 100
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 7916,
+      "output": 165
+    },
+    {
+      "kind": "read",
+      "input": 2093,
+      "output": 37
+    },
+    {
+      "kind": "read",
+      "input": 2093,
+      "output": 37
+    },
+    {
+      "kind": "chat",
+      "input": 8194,
+      "output": 156
+    },
+    {
+      "kind": "person",
+      "input": 436,
+      "output": 10
+    },
+    {
+      "kind": "chat",
+      "input": 4503,
+      "output": 30
+    }
+  ],
+  "error": null
+}

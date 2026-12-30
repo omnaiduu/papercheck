@@ -1,0 +1,337 @@
+{
+  "id": "t-item",
+  "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "nothing on the receipt should be more than 20,000 a line"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-84397d07646e1560",
+          "state": "output-available",
+          "input": {
+            "definition": {
+              "name": "Line limit 20,000",
+              "sentence": "On the receipt, no line may be more than 20,000.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A receipt from a shop with a list of lines and a total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.lines",
+                  "type": "table",
+                  "description": "The list of lines on the receipt",
+                  "itemColumn": "item",
+                  "columns": [
+                    {
+                      "name": "item",
+                      "type": "text",
+                      "description": "Name of the item on the line"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Amount printed on the line"
+                    }
+                  ]
+                }
+              ],
+              "formula": {
+                "every": {
+                  "table": "receipt.lines",
+                  "check": {
+                    "le": [
+                      {
+                        "col": "amount"
+                      },
+                      {
+                        "const": 20000
+                      }
+                    ]
+                  }
+                }
+              },
+              "actions": []
+            }
+          },
+          "output": {
+            "definition": {
+              "name": "Line limit 20,000",
+              "sentence": "On the receipt, no line may be more than 20,000.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A receipt from a shop with a list of lines and a total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.lines",
+                  "type": "table",
+                  "description": "The list of lines on the receipt",
+                  "columns": [
+                    {
+                      "name": "item",
+                      "type": "text",
+                      "description": "Name of the item on the line"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Amount printed on the line"
+                    }
+                  ],
+                  "itemColumn": "item"
+                }
+              ],
+              "formula": {
+                "every": {
+                  "table": "receipt.lines",
+                  "check": {
+                    "le": [
+                      {
+                        "col": "amount"
+                      },
+                      {
+                        "const": 20000
+                      }
+                    ]
+                  }
+                }
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when this is true: for every row in the list of lines on the receipt, amount printed on the line is not more than 20,000.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Both receipts pass: every line is 20,000 or less (paper 1 has two lines of 20,000, paper 2 two of 12,000).\n\nOne weak spot: the rule only looks at the printed lines. If a line or a page is missing from the photo, the check would still pass. I'd recommend adding that the lines add up to the printed total, so a missing line shows up. Want me to add that?",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-afe04d0640b3d222",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Yes, add it",
+              "No, keep it simple"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Yes, add it",
+              "No, keep it simple"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "no, keep it simple"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Understood, keeping it to the line limit only. The rule is done — want to save it?",
+          "state": "done"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-b7550a799079dd9b",
+          "state": "output-denied",
+          "input": {
+            "name": "Line limit 20,000"
+          },
+          "approval": {
+            "id": "aitxt-Dylfvcd4EtI74vH9lXJKpL5l",
+            "signature": "i5sVgr9sapgsL0RY7Y--huasQW5FnMtwu5y0DW7rDeY",
+            "approved": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-8a86f944aa4dfd26",
+          "state": "output-available",
+          "input": {
+            "name": "Line limit 20,000"
+          },
+          "output": {
+            "workflowId": "t-item",
+            "name": "Line limit 20,000"
+          },
+          "approval": {
+            "id": "aitxt-Qfy9e0pnNULLmgw7tvfDeOhh",
+            "signature": "vK91Zt8QgNVRLc8JV4NbusLAjI96ZVMlRmNqyGhcBxk",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Line limit 20,000",
+    "sentence": "On the receipt, no line may be more than 20,000.",
+    "documents": [
+      {
+        "key": "receipt",
+        "label": "Receipt",
+        "description": "A receipt from a shop with a list of lines and a total"
+      }
+    ],
+    "fields": [
+      {
+        "name": "receipt.lines",
+        "type": "table",
+        "description": "The list of lines on the receipt",
+        "columns": [
+          {
+            "name": "item",
+            "type": "text",
+            "description": "Name of the item on the line"
+          },
+          {
+            "name": "amount",
+            "type": "money",
+            "description": "Amount printed on the line"
+          }
+        ],
+        "itemColumn": "item"
+      }
+    ],
+    "formula": {
+      "every": {
+        "table": "receipt.lines",
+        "check": {
+          "le": [
+            {
+              "col": "amount"
+            },
+            {
+              "const": 20000
+            }
+          ]
+        }
+      }
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 5822,
+      "output": 225
+    },
+    {
+      "kind": "read",
+      "input": 1524,
+      "output": 116
+    },
+    {
+      "kind": "read",
+      "input": 930,
+      "output": 112
+    },
+    {
+      "kind": "chat",
+      "input": 6176,
+      "output": 145
+    },
+    {
+      "kind": "person",
+      "input": 425,
+      "output": 6
+    },
+    {
+      "kind": "chat",
+      "input": 4542,
+      "output": 56
+    },
+    {
+      "kind": "person",
+      "input": 467,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 4581,
+      "output": 34
+    }
+  ],
+  "error": null
+}

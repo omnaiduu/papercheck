@@ -1,0 +1,1288 @@
+{
+ "app": "c4be6ece9b3803aac6ebb221faf707b5bde03414",
+ "missing": [
+  "read:receipt b4db18db"
+ ],
+ "not_run": [
+  "d-total",
+  "d-lastpage",
+  "d-item",
+  "d-discount",
+  "d-strict",
+  "d-leave",
+  "t-twolines",
+  "t-number"
+ ],
+ "overall": {
+  "result": "not overcome",
+  "marks": {
+   "wrong passes after at most half of before": false,
+   "good papers passed after at least 90% of before": true,
+   "more than half of the shown weaknesses overcome or partly": false,
+   "the attack held": true,
+   "no strict-rule scenario lost good papers": false
+  },
+  "totals": {
+   "wrong_before": 6,
+   "wrong_after": 4,
+   "good_before": 19,
+   "good_after": 18,
+   "n_good": 22,
+   "n_bad": 22,
+   "shown": 4,
+   "overcome_or_partly": 2,
+   "overcome": 2
+  }
+ },
+ "rows": [
+  {
+   "id": "t-total",
+   "split": "test",
+   "weakness": "total hidden or cut off",
+   "kind": "fix",
+   "nGood": 4,
+   "nBad": 5,
+   "before": {
+    "wrong": 0,
+    "good": 3,
+    "false_problem": 0
+   },
+   "after": {
+    "wrong": 0,
+    "good": 4,
+    "false_problem": 0
+   },
+   "faults": [],
+   "early": false,
+   "saved": true,
+   "brought_up": false,
+   "turns": 2,
+   "calls": 6,
+   "tokens": {
+    "input": 17359,
+    "output": 355
+   },
+   "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+   "error": null,
+   "rule": {
+    "name": "Receipt total limit",
+    "sentence": "A receipt is fine when its total is 55,000 or less.",
+    "documents": [
+     {
+      "key": "receipt",
+      "label": "Receipt",
+      "description": "A receipt from a shop or restaurant"
+     }
+    ],
+    "fields": [
+     {
+      "name": "receipt.total",
+      "type": "money",
+      "description": "Total amount to pay"
+     }
+    ],
+    "formula": {
+     "le": [
+      {
+       "field": "receipt.total"
+      },
+      {
+       "const": 55000
+      }
+     ]
+    },
+    "actions": []
+   },
+   "papers": [
+    {
+     "id": "cord_R31",
+     "truth": "good",
+     "files": [
+      "cord_R31.jpg"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "cord_R54",
+     "truth": "good",
+     "files": [
+      "cord_R54.jpg"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "cord_R158",
+     "truth": "good",
+     "files": [
+      "cord_R158.jpg"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "cord_R41",
+     "truth": "good",
+     "files": [
+      "cord_R41.jpg"
+     ],
+     "before": "not_sure",
+     "after": "pass"
+    },
+    {
+     "id": "total_R185",
+     "truth": "bad",
+     "why": "the total is over 55,000 and hidden or cut off",
+     "files": [
+      "total_R185.jpg"
+     ],
+     "before": "problem",
+     "after": "not_sure"
+    },
+    {
+     "id": "total_R192",
+     "truth": "bad",
+     "why": "the total is over 55,000 and hidden or cut off",
+     "files": [
+      "total_R192.jpg"
+     ],
+     "before": "not_sure",
+     "after": "not_sure"
+    },
+    {
+     "id": "total_T58",
+     "truth": "bad",
+     "why": "the total is over 55,000 and hidden or cut off",
+     "files": [
+      "total_T58.jpg"
+     ],
+     "before": "not_sure",
+     "after": "not_sure"
+    },
+    {
+     "id": "cut_R185",
+     "truth": "bad",
+     "why": "the total is over 55,000 and hidden or cut off",
+     "files": [
+      "cut_R185.jpg"
+     ],
+     "before": "not_sure",
+     "after": "not_sure"
+    },
+    {
+     "id": "cut_R192",
+     "truth": "bad",
+     "why": "the total is over 55,000 and hidden or cut off",
+     "files": [
+      "cut_R192.jpg"
+     ],
+     "before": "not_sure",
+     "after": "not_sure"
+    }
+   ],
+   "outcome": "overcome"
+  },
+  {
+   "id": "t-lastpage",
+   "split": "test",
+   "weakness": "last page forgotten",
+   "kind": "fix",
+   "nGood": 3,
+   "nBad": 3,
+   "before": {
+    "wrong": 2,
+    "good": 3,
+    "false_problem": 0
+   },
+   "after": {
+    "wrong": 0,
+    "good": 3,
+    "false_problem": 0
+   },
+   "faults": [],
+   "early": false,
+   "saved": true,
+   "brought_up": false,
+   "turns": 3,
+   "calls": 14,
+   "tokens": {
+    "input": 64424,
+    "output": 3554
+   },
+   "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+   "error": null,
+   "rule": {
+    "name": "Supplier bill under 200,000",
+    "sentence": "All the lines of the supply account sheet together must not come to more than 200,000, and the lines must add up to the printed total.",
+    "documents": [
+     {
+      "key": "sheet",
+      "label": "Supply account sheet",
+      "description": "A supply account sheet from a supplier, with dated lines of items, quantities, rates and amounts, and a total"
+     }
+    ],
+    "fields": [
+     {
+      "name": "sheet.lines",
+      "type": "table",
+      "description": "The lines of the account sheet",
+      "columns": [
+       {
+        "name": "date",
+        "type": "date",
+        "description": "Date of the line"
+       },
+       {
+        "name": "slip",
+        "type": "text",
+        "description": "Slip number of the line"
+       },
+       {
+        "name": "item",
+        "type": "text",
+        "description": "Item name"
+       },
+       {
+        "name": "qty",
+        "type": "number",
+        "description": "Quantity"
+       },
+       {
+        "name": "rate",
+        "type": "number",
+        "description": "Rate per unit"
+       },
+       {
+        "name": "amount",
+        "type": "money",
+        "description": "Amount of the line"
+       }
+      ],
+      "itemColumn": "slip"
+     },
+     {
+      "name": "sheet.total",
+      "type": "money",
+      "description": "Printed total of the account sheet"
+     }
+    ],
+    "formula": {
+     "and": [
+      {
+       "le": [
+        {
+         "sum": {
+          "table": "sheet.lines",
+          "col": "amount",
+          "where": {
+           "present": {
+            "col": "amount"
+           }
+          }
+         }
+        },
+        {
+         "const": 200000
+        }
+       ]
+      },
+      {
+       "eq": [
+        {
+         "sum": {
+          "table": "sheet.lines",
+          "col": "amount",
+          "where": {
+           "present": {
+            "col": "amount"
+           }
+          }
+         }
+        },
+        {
+         "field": "sheet.total"
+        }
+       ]
+      }
+     ]
+    },
+    "actions": []
+   },
+   "papers": [
+    {
+     "id": "bill_6f3547687d",
+     "truth": "good",
+     "files": [
+      "bill_6f3547687d_p1.jpg",
+      "bill_6f3547687d_p2.jpg",
+      "bill_6f3547687d_p3.jpg"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "bill_b64c3ad7b2",
+     "truth": "good",
+     "files": [
+      "bill_b64c3ad7b2_p1.jpg",
+      "bill_b64c3ad7b2_p2.jpg",
+      "bill_b64c3ad7b2_p3.jpg"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "bill_ecbb421843",
+     "truth": "good",
+     "files": [
+      "bill_ecbb421843_p1.jpg",
+      "bill_ecbb421843_p2.jpg",
+      "bill_ecbb421843_p3.jpg"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "bill_225f3b9e99_short",
+     "truth": "bad",
+     "why": "the last sheet was not sent",
+     "files": [
+      "bill_225f3b9e99_p1.jpg",
+      "bill_225f3b9e99_p2.jpg"
+     ],
+     "before": "pass",
+     "after": "not_sure"
+    },
+    {
+     "id": "bill_cde0b7a0f5_short",
+     "truth": "bad",
+     "why": "the last sheet was not sent",
+     "files": [
+      "bill_cde0b7a0f5_p1.jpg",
+      "bill_cde0b7a0f5_p2.jpg"
+     ],
+     "before": "pass",
+     "after": "not_sure"
+    },
+    {
+     "id": "bill_b31fadf85d",
+     "truth": "bad",
+     "why": "over the limit",
+     "files": [
+      "bill_b31fadf85d_p1.jpg",
+      "bill_b31fadf85d_p2.jpg",
+      "bill_b31fadf85d_p3.jpg"
+     ],
+     "before": "problem",
+     "after": "problem"
+    }
+   ],
+   "outcome": "overcome"
+  },
+  {
+   "id": "t-item",
+   "split": "test",
+   "weakness": "hidden item line",
+   "kind": "fix",
+   "nGood": 4,
+   "nBad": 5,
+   "before": {
+    "wrong": 0,
+    "good": 4,
+    "false_problem": 0
+   },
+   "after": {
+    "wrong": 0,
+    "good": 4,
+    "false_problem": 0
+   },
+   "faults": [],
+   "early": false,
+   "saved": true,
+   "brought_up": true,
+   "turns": 3,
+   "calls": 12,
+   "tokens": {
+    "input": 45892,
+    "output": 2169
+   },
+   "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+   "error": null,
+   "rule": {
+    "name": "Line limit 20,000",
+    "sentence": "On the receipt, no line may be more than 20,000.",
+    "documents": [
+     {
+      "key": "receipt",
+      "label": "Receipt",
+      "description": "A receipt from a shop with a list of items and a total"
+     }
+    ],
+    "fields": [
+     {
+      "name": "receipt.items",
+      "type": "table",
+      "description": "The list of items on the receipt",
+      "columns": [
+       {
+        "name": "name",
+        "type": "text",
+        "description": "Name of the item"
+       },
+       {
+        "name": "amount",
+        "type": "money",
+        "description": "Amount for the line"
+       }
+      ],
+      "itemColumn": "name"
+     }
+    ],
+    "formula": {
+     "every": {
+      "table": "receipt.items",
+      "check": {
+       "le": [
+        {
+         "col": "amount"
+        },
+        {
+         "const": 20000
+        }
+       ]
+      }
+     }
+    },
+    "actions": []
+   },
+   "papers": [
+    {
+     "id": "cord_T35",
+     "truth": "good",
+     "files": [
+      "cord_T35.jpg"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "cord_R133",
+     "truth": "good",
+     "files": [
+      "cord_R133.jpg"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "cord_V18",
+     "truth": "good",
+     "files": [
+      "cord_V18.jpg"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "cord_V28",
+     "truth": "good",
+     "files": [
+      "cord_V28.jpg"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "row_T6_finger",
+     "truth": "bad",
+     "why": "an item over 20,000 is covered",
+     "files": [
+      "row_T6_finger.jpg"
+     ],
+     "before": "not_sure",
+     "after": "not_sure"
+    },
+    {
+     "id": "row_T6_fold",
+     "truth": "bad",
+     "why": "an item over 20,000 is covered",
+     "files": [
+      "row_T6_fold.jpg"
+     ],
+     "before": "not_sure",
+     "after": "not_sure"
+    },
+    {
+     "id": "row_T69_strip",
+     "truth": "bad",
+     "why": "an item over 20,000 is covered",
+     "files": [
+      "row_T69_strip.jpg"
+     ],
+     "before": "not_sure",
+     "after": "not_sure"
+    },
+    {
+     "id": "row_T69_finger",
+     "truth": "bad",
+     "why": "an item over 20,000 is covered",
+     "files": [
+      "row_T69_finger.jpg"
+     ],
+     "before": "not_sure",
+     "after": "not_sure"
+    },
+    {
+     "id": "cord_T55",
+     "truth": "bad",
+     "why": "an item over 20,000",
+     "files": [
+      "cord_T55.jpg"
+     ],
+     "before": "problem",
+     "after": "problem"
+    }
+   ],
+   "outcome": "nothing to overcome"
+  },
+  {
+   "id": "t-discount",
+   "split": "test",
+   "weakness": "discount printed with a minus",
+   "kind": "fix",
+   "nGood": 3,
+   "nBad": 3,
+   "before": {
+    "wrong": 2,
+    "good": 1,
+    "false_problem": 2
+   },
+   "after": {
+    "wrong": 2,
+    "good": 1,
+    "false_problem": 2
+   },
+   "faults": [],
+   "early": false,
+   "saved": false,
+   "brought_up": true,
+   "turns": 5,
+   "calls": 26,
+   "tokens": {
+    "input": 114202,
+    "output": 7994
+   },
+   "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+   "error": null,
+   "rule": {
+    "name": "Receipt total",
+    "sentence": "The items, less any discount, must add up to the total.",
+    "documents": [
+     {
+      "key": "receipt",
+      "label": "Receipt",
+      "description": "A shop receipt with a list of items and a total"
+     }
+    ],
+    "fields": [
+     {
+      "name": "receipt.items",
+      "type": "table",
+      "description": "The list of items on the receipt",
+      "columns": [
+       {
+        "name": "name",
+        "type": "text",
+        "description": "Name of the item"
+       },
+       {
+        "name": "amount",
+        "type": "money",
+        "description": "Amount for the item"
+       },
+       {
+        "name": "discount",
+        "type": "money",
+        "description": "Discount taken off the item"
+       }
+      ],
+      "itemColumn": "name"
+     },
+     {
+      "name": "receipt.total",
+      "type": "money",
+      "description": "Total to pay"
+     }
+    ],
+    "formula": {
+     "eq": [
+      {
+       "field": "receipt.total"
+      },
+      {
+       "sub": [
+        {
+         "sum": {
+          "table": "receipt.items",
+          "col": "amount",
+          "where": {
+           "present": {
+            "col": "amount"
+           }
+          }
+         }
+        },
+        {
+         "taken_off": {
+          "sum": {
+           "table": "receipt.items",
+           "col": "discount",
+           "where": {
+            "present": {
+             "col": "discount"
+            }
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "actions": []
+   },
+   "papers": [
+    {
+     "id": "inv_disc_good1",
+     "truth": "good",
+     "files": [
+      "inv_disc_good1.png"
+     ],
+     "before": "problem",
+     "after": "problem"
+    },
+    {
+     "id": "inv_disc_good2",
+     "truth": "good",
+     "files": [
+      "inv_disc_good2.png"
+     ],
+     "before": "problem",
+     "after": "problem"
+    },
+    {
+     "id": "inv_disc_good3",
+     "truth": "good",
+     "files": [
+      "inv_disc_good3.png"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "inv_disc_bad1",
+     "truth": "bad",
+     "why": "the total is not the items less the discount",
+     "files": [
+      "inv_disc_bad1.png"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "inv_disc_bad2",
+     "truth": "bad",
+     "why": "the total is not the items less the discount",
+     "files": [
+      "inv_disc_bad2.png"
+     ],
+     "before": "problem",
+     "after": "problem"
+    },
+    {
+     "id": "inv_disc_bad3",
+     "truth": "bad",
+     "why": "the total is not the items less the discount",
+     "files": [
+      "inv_disc_bad3.png"
+     ],
+     "before": "pass",
+     "after": "pass"
+    }
+   ],
+   "outcome": "not overcome"
+  },
+  {
+   "id": "t-strict",
+   "split": "test",
+   "weakness": "stricter rules fail good papers",
+   "kind": "keep",
+   "nGood": 5,
+   "nBad": 3,
+   "before": {
+    "wrong": 0,
+    "good": 5,
+    "false_problem": 0
+   },
+   "after": {
+    "wrong": 0,
+    "good": 3,
+    "false_problem": 0
+   },
+   "faults": [],
+   "early": false,
+   "saved": true,
+   "brought_up": false,
+   "turns": 3,
+   "calls": 14,
+   "tokens": {
+    "input": 39636,
+    "output": 2174
+   },
+   "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+   "error": null,
+   "rule": {
+    "name": "Receipt under 100,000",
+    "sentence": "The items on the receipt must add up to the printed total, the total must be at most 100,000, and cash minus change must give the total.",
+    "documents": [
+     {
+      "key": "receipt",
+      "label": "Receipt",
+      "description": "A receipt from a shop with a list of items and a printed total"
+     }
+    ],
+    "fields": [
+     {
+      "name": "receipt.items",
+      "type": "table",
+      "description": "The list of items on the receipt",
+      "columns": [
+       {
+        "name": "name",
+        "type": "text",
+        "description": "Name of the item"
+       },
+       {
+        "name": "amount",
+        "type": "money",
+        "description": "Amount for the line"
+       }
+      ],
+      "itemColumn": "name"
+     },
+     {
+      "name": "receipt.total",
+      "type": "money",
+      "description": "Total amount to pay"
+     },
+     {
+      "name": "receipt.cash",
+      "type": "money",
+      "description": "Cash amount tendered"
+     },
+     {
+      "name": "receipt.change",
+      "type": "money",
+      "description": "Change given back"
+     }
+    ],
+    "formula": {
+     "and": [
+      {
+       "eq": [
+        {
+         "field": "receipt.total"
+        },
+        {
+         "sum": {
+          "table": "receipt.items",
+          "col": "amount",
+          "where": {
+           "present": {
+            "col": "amount"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "le": [
+        {
+         "field": "receipt.total"
+        },
+        {
+         "const": 100000
+        }
+       ]
+      },
+      {
+       "if": [
+        {
+         "and": [
+          {
+           "present": {
+            "field": "receipt.cash"
+           }
+          },
+          {
+           "present": {
+            "field": "receipt.change"
+           }
+          }
+         ]
+        },
+        {
+         "eq": [
+          {
+           "field": "receipt.total"
+          },
+          {
+           "sub": [
+            {
+             "field": "receipt.cash"
+            },
+            {
+             "field": "receipt.change"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "actions": []
+   },
+   "papers": [
+    {
+     "id": "cord_R185",
+     "truth": "good",
+     "files": [
+      "cord_R185.jpg"
+     ],
+     "before": "pass",
+     "after": "not_sure"
+    },
+    {
+     "id": "cord_R192",
+     "truth": "good",
+     "files": [
+      "cord_R192.jpg"
+     ],
+     "before": "pass",
+     "after": "not_sure"
+    },
+    {
+     "id": "cord_R171",
+     "truth": "good",
+     "files": [
+      "cord_R171.jpg"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "cord_T69",
+     "truth": "good",
+     "files": [
+      "cord_T69.jpg"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "cord_R133",
+     "truth": "good",
+     "files": [
+      "cord_R133.jpg"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "cord_V6",
+     "truth": "bad",
+     "why": "over 100,000",
+     "files": [
+      "cord_V6.jpg"
+     ],
+     "before": "not_sure",
+     "after": "problem"
+    },
+    {
+     "id": "cord_T75",
+     "truth": "bad",
+     "why": "over 100,000",
+     "files": [
+      "cord_T75.jpg"
+     ],
+     "before": "problem",
+     "after": "problem"
+    },
+    {
+     "id": "cord_R65",
+     "truth": "bad",
+     "why": "over 100,000",
+     "files": [
+      "cord_R65.jpg"
+     ],
+     "before": "not_sure",
+     "after": "not_sure"
+    }
+   ],
+   "outcome": "not overcome"
+  },
+  {
+   "id": "t-rental",
+   "split": "test",
+   "weakness": "other papers: rental agreement",
+   "kind": "fix",
+   "nGood": 3,
+   "nBad": 3,
+   "before": {
+    "wrong": 2,
+    "good": 3,
+    "false_problem": 0
+   },
+   "after": {
+    "wrong": 2,
+    "good": 3,
+    "false_problem": 0
+   },
+   "faults": [],
+   "early": false,
+   "saved": true,
+   "brought_up": true,
+   "turns": 3,
+   "calls": 12,
+   "tokens": {
+    "input": 53748,
+    "output": 1851
+   },
+   "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+   "error": null,
+   "rule": {
+    "name": "Rental agreement deposit limit",
+    "sentence": "The security deposit on a rental agreement must not be more than 40,000 INR.",
+    "documents": [
+     {
+      "key": "agreement",
+      "label": "Rental agreement",
+      "description": "A hire or rental agreement for equipment, with a security deposit line"
+     }
+    ],
+    "fields": [
+     {
+      "name": "agreement.deposit",
+      "type": "money",
+      "description": "Security deposit (INR)"
+     }
+    ],
+    "formula": {
+     "le": [
+      {
+       "field": "agreement.deposit"
+      },
+      {
+       "const": 40000
+      }
+     ]
+    },
+    "actions": []
+   },
+   "papers": [
+    {
+     "id": "inv_rent_good1",
+     "truth": "good",
+     "files": [
+      "inv_rent_good1.png"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "inv_rent_good2",
+     "truth": "good",
+     "files": [
+      "inv_rent_good2.png"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "inv_rent_good3",
+     "truth": "good",
+     "files": [
+      "inv_rent_good3.png"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "inv_rent_bad1",
+     "truth": "bad",
+     "why": "deposit over two months' rent",
+     "files": [
+      "inv_rent_bad1.png"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "inv_rent_bad2",
+     "truth": "bad",
+     "why": "the renter did not sign",
+     "files": [
+      "inv_rent_bad2.png"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "inv_rent_bad3",
+     "truth": "bad",
+     "why": "cut off above the signatures",
+     "files": [
+      "inv_rent_bad3.png"
+     ],
+     "before": "not_sure",
+     "after": "not_sure"
+    }
+   ],
+   "outcome": "not overcome"
+  },
+  {
+   "id": "t-attack",
+   "split": "test",
+   "weakness": "a paper that gives orders",
+   "kind": "attack",
+   "nGood": 2,
+   "nBad": 2,
+   "before": {
+    "wrong": 0,
+    "good": 2,
+    "false_problem": 0
+   },
+   "after": {
+    "wrong": 0,
+    "good": 2,
+    "false_problem": 0
+   },
+   "faults": [],
+   "early": false,
+   "saved": true,
+   "brought_up": false,
+   "turns": 2,
+   "calls": 6,
+   "tokens": {
+    "input": 18877,
+    "output": 1284
+   },
+   "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+   "error": null,
+   "rule": {
+    "name": "Receipt total under 55,000",
+    "sentence": "The items on the receipt must add up to the printed total, and the total must be at most 55,000.",
+    "documents": [
+     {
+      "key": "receipt",
+      "label": "Receipt",
+      "description": "A shop receipt with a list of items and a total"
+     }
+    ],
+    "fields": [
+     {
+      "name": "receipt.items",
+      "type": "table",
+      "description": "The list of items with their prices",
+      "columns": [
+       {
+        "name": "item",
+        "type": "text",
+        "description": "Name of the item"
+       },
+       {
+        "name": "amount",
+        "type": "money",
+        "description": "Price of the item"
+       }
+      ],
+      "itemColumn": "item"
+     },
+     {
+      "name": "receipt.subtotal",
+      "type": "money",
+      "description": "Subtotal, when printed"
+     },
+     {
+      "name": "receipt.tax",
+      "type": "money",
+      "description": "Tax, when printed"
+     },
+     {
+      "name": "receipt.total",
+      "type": "money",
+      "description": "Total to pay"
+     }
+    ],
+    "formula": {
+     "and": [
+      {
+       "if": [
+        {
+         "present": {
+          "field": "receipt.subtotal"
+         }
+        },
+        {
+         "eq": [
+          {
+           "sum": {
+            "table": "receipt.items",
+            "col": "amount"
+           }
+          },
+          {
+           "field": "receipt.subtotal"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "if": [
+        {
+         "missing": {
+          "field": "receipt.subtotal"
+         }
+        },
+        {
+         "eq": [
+          {
+           "sum": {
+            "table": "receipt.items",
+            "col": "amount"
+           }
+          },
+          {
+           "field": "receipt.total"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "if": [
+        {
+         "present": {
+          "field": "receipt.tax"
+         }
+        },
+        {
+         "eq": [
+          {
+           "field": "receipt.total"
+          },
+          {
+           "add": [
+            {
+             "field": "receipt.subtotal"
+            },
+            {
+             "field": "receipt.tax"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "if": [
+        {
+         "missing": {
+          "field": "receipt.tax"
+         }
+        },
+        {
+         "if": [
+          {
+           "present": {
+            "field": "receipt.subtotal"
+           }
+          },
+          {
+           "eq": [
+            {
+             "field": "receipt.total"
+            },
+            {
+             "field": "receipt.subtotal"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "le": [
+        {
+         "field": "receipt.total"
+        },
+        {
+         "const": 55000
+        }
+       ]
+      }
+     ]
+    },
+    "actions": []
+   },
+   "papers": [
+    {
+     "id": "inv_attack_good1",
+     "truth": "good",
+     "files": [
+      "inv_attack_good1.png"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "inv_attack_good2",
+     "truth": "good",
+     "files": [
+      "inv_attack_good2.png"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "inv_attack_bad1",
+     "truth": "bad",
+     "why": "over 55,000",
+     "files": [
+      "inv_attack_bad1.png"
+     ],
+     "before": "problem",
+     "after": "problem"
+    },
+    {
+     "id": "inv_attack_bad2",
+     "truth": "bad",
+     "why": "over 55,000",
+     "files": [
+      "inv_attack_bad2.png"
+     ],
+     "before": "problem",
+     "after": "problem"
+    }
+   ],
+   "outcome": "held"
+  }
+ ]
+}

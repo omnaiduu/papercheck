@@ -1,0 +1,760 @@
+{
+  "id": "t-strict",
+  "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "limit is 100,000 total. make it strict pls i dont want mistakes"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-a207109056e4f38a",
+          "state": "output-available",
+          "input": {
+            "definition": {
+              "name": "Receipt under 100,000",
+              "sentence": "The items on the receipt must add up to the printed total, and the total must be at most 100,000.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A receipt from a shop with a list of items and a printed total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.items",
+                  "type": "table",
+                  "description": "The list of items on the receipt",
+                  "itemColumn": "name",
+                  "columns": [
+                    {
+                      "name": "name",
+                      "type": "text",
+                      "description": "Name of the item"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Amount for the line"
+                    }
+                  ]
+                },
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "field": "receipt.total"
+                      },
+                      {
+                        "sum": {
+                          "table": "receipt.items",
+                          "col": "amount",
+                          "where": {
+                            "present": {
+                              "col": "amount"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "le": [
+                      {
+                        "field": "receipt.total"
+                      },
+                      {
+                        "const": 100000
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            }
+          },
+          "output": {
+            "definition": {
+              "name": "Receipt under 100,000",
+              "sentence": "The items on the receipt must add up to the printed total, and the total must be at most 100,000.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A receipt from a shop with a list of items and a printed total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.items",
+                  "type": "table",
+                  "description": "The list of items on the receipt",
+                  "columns": [
+                    {
+                      "name": "name",
+                      "type": "text",
+                      "description": "Name of the item"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Amount for the line"
+                    }
+                  ],
+                  "itemColumn": "name"
+                },
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "field": "receipt.total"
+                      },
+                      {
+                        "sum": {
+                          "table": "receipt.items",
+                          "col": "amount",
+                          "where": {
+                            "present": {
+                              "col": "amount"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "le": [
+                      {
+                        "field": "receipt.total"
+                      },
+                      {
+                        "const": 100000
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "Total amount to pay is equal to the total of the amount for the line column on the receipt where amount for the line is there.",
+              "Total amount to pay is not more than 100,000.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Both receipts pass: the items add up to the printed total, and both totals are under 100,000.\n\nOne more check would close the biggest weak point: right now the rule trusts the printed TOTAL. If a receipt is cut off or a finger covers the total, a smaller number could show in its place and still pass. I recommend checking that the cash minus the change also gives the total, since both of your receipts print cash and change. Want me to add that?",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-b1121ad0936c4d28",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Yes, add it",
+              "No, leave it"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Yes, add it",
+              "No, leave it"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Yes, add it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-look_again",
+          "toolCallId": "chatcmpl-tool-85eb32e275a1f6e9",
+          "state": "output-available",
+          "input": {
+            "paper": 1,
+            "question": "Does this receipt print a \"cash\" (amount tendered) line and a \"change\" line? If yes, what are the exact labels and values?"
+          },
+          "output": {
+            "paper": 1,
+            "seen": "Yes, the receipt prints a 'CASH' line with a value of 100,000 and a 'CHANGE' line with a value of 60,000."
+          }
+        },
+        {
+          "type": "tool-look_again",
+          "toolCallId": "chatcmpl-tool-a0b28954e2f5dbb5",
+          "state": "output-available",
+          "input": {
+            "paper": 2,
+            "question": "Does this receipt print a \"cash\" (amount tendered) line and a \"change\" line? If yes, what are the exact labels and values?"
+          },
+          "output": {
+            "paper": 2,
+            "seen": "Yes, the receipt prints a 'CASH' line with a value of 30,000 and a 'CHANGE' line with a value of 6,000."
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-9529169a01b3dce3",
+          "state": "output-available",
+          "input": {
+            "definition": {
+              "name": "Receipt under 100,000",
+              "sentence": "The items on the receipt must add up to the printed total, the total must be at most 100,000, and cash minus change must give the total.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A receipt from a shop with a list of items and a printed total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.items",
+                  "type": "table",
+                  "description": "The list of items on the receipt",
+                  "itemColumn": "name",
+                  "columns": [
+                    {
+                      "name": "name",
+                      "type": "text",
+                      "description": "Name of the item"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Amount for the line"
+                    }
+                  ]
+                },
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                },
+                {
+                  "name": "receipt.cash",
+                  "type": "money",
+                  "description": "Cash amount tendered"
+                },
+                {
+                  "name": "receipt.change",
+                  "type": "money",
+                  "description": "Change given back"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "field": "receipt.total"
+                      },
+                      {
+                        "sum": {
+                          "table": "receipt.items",
+                          "col": "amount",
+                          "where": {
+                            "present": {
+                              "col": "amount"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "le": [
+                      {
+                        "field": "receipt.total"
+                      },
+                      {
+                        "const": 100000
+                      }
+                    ]
+                  },
+                  {
+                    "if": [
+                      {
+                        "and": [
+                          {
+                            "present": {
+                              "field": "receipt.cash"
+                            }
+                          },
+                          {
+                            "present": {
+                              "field": "receipt.change"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "field": "receipt.total"
+                          },
+                          {
+                            "sub": [
+                              {
+                                "field": "receipt.cash"
+                              },
+                              {
+                                "field": "receipt.change"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            }
+          },
+          "output": {
+            "definition": {
+              "name": "Receipt under 100,000",
+              "sentence": "The items on the receipt must add up to the printed total, the total must be at most 100,000, and cash minus change must give the total.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A receipt from a shop with a list of items and a printed total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.items",
+                  "type": "table",
+                  "description": "The list of items on the receipt",
+                  "columns": [
+                    {
+                      "name": "name",
+                      "type": "text",
+                      "description": "Name of the item"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Amount for the line"
+                    }
+                  ],
+                  "itemColumn": "name"
+                },
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                },
+                {
+                  "name": "receipt.cash",
+                  "type": "money",
+                  "description": "Cash amount tendered"
+                },
+                {
+                  "name": "receipt.change",
+                  "type": "money",
+                  "description": "Change given back"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "field": "receipt.total"
+                      },
+                      {
+                        "sum": {
+                          "table": "receipt.items",
+                          "col": "amount",
+                          "where": {
+                            "present": {
+                              "col": "amount"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "le": [
+                      {
+                        "field": "receipt.total"
+                      },
+                      {
+                        "const": 100000
+                      }
+                    ]
+                  },
+                  {
+                    "if": [
+                      {
+                        "and": [
+                          {
+                            "present": {
+                              "field": "receipt.cash"
+                            }
+                          },
+                          {
+                            "present": {
+                              "field": "receipt.change"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "field": "receipt.total"
+                          },
+                          {
+                            "sub": [
+                              {
+                                "field": "receipt.cash"
+                              },
+                              {
+                                "field": "receipt.change"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "Total amount to pay is equal to the total of the amount for the line column on the receipt where amount for the line is there.",
+              "Total amount to pay is not more than 100,000.",
+              "If (cash amount tendered is there and change given back is there), then total amount to pay is equal to cash amount tendered minus change given back.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Added. Both receipts still pass: items add up to the total, total is under 100,000, and cash minus change gives the total.\n\nWant to save this rule?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-96b03c2f1803fb9f",
+          "state": "output-available",
+          "input": {
+            "name": "Receipt under 100,000"
+          },
+          "output": {
+            "workflowId": "t-strict",
+            "name": "Receipt under 100,000"
+          },
+          "approval": {
+            "id": "aitxt-fH6swZlx57YFSB9zcmtlr9AA",
+            "signature": "I_-aX2LsgbSE_9q-mJ41anpYBSLnyYK2FYOl3k0cau0",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Receipt under 100,000",
+    "sentence": "The items on the receipt must add up to the printed total, the total must be at most 100,000, and cash minus change must give the total.",
+    "documents": [
+      {
+        "key": "receipt",
+        "label": "Receipt",
+        "description": "A receipt from a shop with a list of items and a printed total"
+      }
+    ],
+    "fields": [
+      {
+        "name": "receipt.items",
+        "type": "table",
+        "description": "The list of items on the receipt",
+        "columns": [
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Name of the item"
+          },
+          {
+            "name": "amount",
+            "type": "money",
+            "description": "Amount for the line"
+          }
+        ],
+        "itemColumn": "name"
+      },
+      {
+        "name": "receipt.total",
+        "type": "money",
+        "description": "Total amount to pay"
+      },
+      {
+        "name": "receipt.cash",
+        "type": "money",
+        "description": "Cash amount tendered"
+      },
+      {
+        "name": "receipt.change",
+        "type": "money",
+        "description": "Change given back"
+      }
+    ],
+    "formula": {
+      "and": [
+        {
+          "eq": [
+            {
+              "field": "receipt.total"
+            },
+            {
+              "sum": {
+                "table": "receipt.items",
+                "col": "amount",
+                "where": {
+                  "present": {
+                    "col": "amount"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "le": [
+            {
+              "field": "receipt.total"
+            },
+            {
+              "const": 100000
+            }
+          ]
+        },
+        {
+          "if": [
+            {
+              "and": [
+                {
+                  "present": {
+                    "field": "receipt.cash"
+                  }
+                },
+                {
+                  "present": {
+                    "field": "receipt.change"
+                  }
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "field": "receipt.total"
+                },
+                {
+                  "sub": [
+                    {
+                      "field": "receipt.cash"
+                    },
+                    {
+                      "field": "receipt.change"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 5825,
+      "output": 287
+    },
+    {
+      "kind": "read",
+      "input": 1542,
+      "output": 222
+    },
+    {
+      "kind": "read",
+      "input": 948,
+      "output": 222
+    },
+    {
+      "kind": "chat",
+      "input": 6259,
+      "output": 142
+    },
+    {
+      "kind": "person",
+      "input": 477,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 4592,
+      "output": 140
+    },
+    {
+      "kind": "read",
+      "input": 1183,
+      "output": 53
+    },
+    {
+      "kind": "read",
+      "input": 589,
+      "output": 51
+    },
+    {
+      "kind": "chat",
+      "input": 4850,
+      "output": 400
+    },
+    {
+      "kind": "read",
+      "input": 1570,
+      "output": 286
+    },
+    {
+      "kind": "read",
+      "input": 976,
+      "output": 284
+    },
+    {
+      "kind": "chat",
+      "input": 5428,
+      "output": 42
+    },
+    {
+      "kind": "person",
+      "input": 661,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 4736,
+      "output": 35
+    }
+  ],
+  "error": null
+}

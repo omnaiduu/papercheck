@@ -11,7 +11,7 @@ For the next person or agent. Last updated 30 December 2026.
 - **Not proven:** accuracy on new papers and real photos. The new receipts reader missed three of five marks. Online, one visitor's path was tried with real Qwen, from typed rule to result; a visitor's email and the timed deletion were not.
 - **Weakest where a needed line is hidden** and the rest looks complete: [`WEAKNESSES.md`](WEAKNESSES.md).
 - **Better-rule test done, 30 December** ($0.49, machine deleted): stricter rules made good receipts fail; "items add up to the printed total" stopped every bill with a forgotten page. [Result](../eval/results/better_rules/README.md).
-- **Rule helper, discount fix and AI SDK:** built and tested with a stand-in for the model, **not online**. Next: a check with the real model, then migration 0007 and a deploy, each with the owner's yes.
+- **Making a rule in a conversation** (agent with tools, Vercel AI SDK), the discount fix and the new chat screen: built, **not online**. The test with real Qwen missed its marks ([result](../eval/results/conversation/README.md)); the faults found are fixed and not tested again.
 - **Branches:** `main` is the default branch.
 - **Known gap:** when part of a table is hidden and held a second claim on a row, an "at least one row" rule can still be sure.
 
@@ -23,7 +23,7 @@ For the next person or agent. Last updated 30 December 2026.
 
 ## Tests with real Qwen, 29 December 2026
 
-The machines of these tests and of the better-rule test of 30 December ($0.49) are confirmed deleted. $1.67 of credit is left.
+The machines of these tests and of the better-rule test of 30 December ($0.49) are confirmed deleted. $0.89 of credit is left after the conversation test of the same day.
 
 - **Public test** ($0.77): orders reached all marks, receipts missed two. [Results](../eval/results/public_app/README.md).
 - **Doubt on each value and list** ($0.69, plus $0.19 for a failed start): of 60 clear receipts 44 were answered right (old reader: 5) and none wrong. With a covered item row 3 of 40 passed (old: 1), with a covered total 3 of 20 (old: 1). Three of five marks missed. [Results](../eval/results/field_doubt/README.md).
@@ -77,7 +77,7 @@ The app was built around these. Automated tests cover the code with saved answer
 
 ## Steps left
 
-1. Rule helper: check with the real model, look in the AI Gateway that nothing is logged, measure CPU time, then deploy on the owner's yes.
+1. Conversation: test the fixes with real Qwen on new papers ($0.89 of credit is left), then a short check on Cloudflare (nothing logged in the AI Gateway, CPU time), then migration 0007 and a deploy, each with the owner's yes.
 2. After 12:00 UTC on 30 December: look that the two visitor papers of 29 December are deleted.
 3. A visitor's email was checked live on 30 December, sent from our own domain; another mail provider is untried.
 4. Blog draft for the owner to read. All tests, failures and causes are in [`blog/TEST_STORY.md`](blog/TEST_STORY.md); how to write it is in [`blog/HOW_TO_WRITE_IT.md`](blog/HOW_TO_WRITE_IT.md). Nothing is published without the owner's yes.

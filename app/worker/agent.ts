@@ -5,6 +5,7 @@
  */
 import {
   isStepCount,
+  jsonSchema,
   tool,
   ToolLoopAgent,
   type LanguageModel,
@@ -22,7 +23,7 @@ import type { ChatMessage, WorkflowDefinition } from "../shared/types"
 import { validateDefinition } from "../shared/validate"
 import { copiedNumbers, Draft, draftErrors, type Named } from "./chat"
 import { judge, type Desk, type DeskPaper, type Judged } from "./judge"
-import { completeJson, jsonOf, parseJson, type Model } from "./model"
+import { completeJson, jsonOf, mended, type Model } from "./model"
 import { AGENT, LOOK } from "./prompts"
 
 export const MAX_STEPS = 5
@@ -121,9 +122,9 @@ export async function converse(
   })
 
   const propose = async (written: unknown): Promise<Tried | Refused> => {
-    const checked = validateDefinition(
-      typeof written === "string" ? parseJson(written) : written
-    )
+    const whole = asWritten(written)
+    if ("errors" in whole) return whole
+    const checked = validateDefinition(whole.definition)
     if (!checked.ok) return { errors: checked.errors }
     let def = checked.definition
     let note: string | undefined
@@ -146,12 +147,11 @@ export async function converse(
   const tools = {
     propose_rule: tool({
       description:
-        "Show the person a rule and try it on their papers. Give the whole definition.",
-      inputSchema: z.object({
-        // Checked by validateDefinition, which says in words what is wrong
-        definition: z.unknown().meta({ ...jsonOf(Draft), type: "object" }),
-      }),
-      execute: ({ definition }) => inTurn(() => propose(definition)),
+        "Show the person a rule and try it on their papers. Give every part of the definition.",
+      // One parameter for each part: written as one long object, the model often lost a bracket near its end.
+      // Checked by validateDefinition, which says in words what is wrong
+      inputSchema: jsonSchema<Record<string, unknown>>(jsonOf(Draft) as object),
+      execute: (written) => inTurn(() => propose(written)),
       toModelOutput: forModel,
     }),
     try_rule: tool({
@@ -309,6 +309,33 @@ export async function converse(
       },
     })
   )
+}
+
+/** The parts of a rule as the model wrote them. A part can come as text, with a bracket too few or too many. */
+function asWritten(input: unknown): { definition: unknown } | Refused {
+  const whole = (input as { definition?: unknown } | null)?.definition ?? input
+  const definition = typeof whole === "string" ? mended(whole) : whole
+  const parts = ["documents", "fields", "formula", "actions"]
+  const broken = parts.filter((name) => {
+    const text = (definition as Record<string, unknown> | undefined)?.[name]
+    return typeof text === "string" && mended(text) === undefined
+  })
+  if (definition === undefined || broken.length)
+    return {
+      errors: [
+        `${broken.join(" and ") || "The definition"} is not JSON: a bracket or a quote is missing. Write it again, shorter, and count the brackets at its end.`,
+      ],
+    }
+  return {
+    definition: Object.fromEntries(
+      Object.entries(definition as object).map(([name, value]) => [
+        name,
+        parts.includes(name) && typeof value === "string"
+          ? mended(value)
+          : (value as unknown),
+      ])
+    ),
+  }
 }
 
 const saveRule = (

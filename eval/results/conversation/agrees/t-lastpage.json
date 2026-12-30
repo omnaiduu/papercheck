@@ -1,0 +1,689 @@
+{
+  "id": "t-lastpage",
+  "commit": "2c8c34218fa85fa8b841071c01486244502453df",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "our supplier bills. all the lines together shouldnt come to more than 200,000"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-join_papers",
+          "toolCallId": "chatcmpl-tool-bc05d8cfb18b5b57",
+          "state": "output-available",
+          "input": {
+            "papers": [
+              1,
+              2,
+              3
+            ]
+          },
+          "output": {
+            "paper": 1,
+            "now": 1
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "These are three sheets of one supply account sheet from Umberton Paint House, with dated lines of paint brushes and primer, a printed total of 131,756.00 and a signature.\n\nYou want the lines together to stay at or under 200,000. I'll build the rule around that.",
+          "state": "done"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-9e0695661f318304",
+          "state": "output-available",
+          "input": {
+            "definition": {
+              "name": "Supplier bill under 200,000",
+              "sentence": "All the lines of the supply account sheet together must not come to more than 200,000.",
+              "documents": [
+                {
+                  "key": "sheet",
+                  "label": "Supply account sheet",
+                  "description": "A supply account sheet from a supplier, with dated lines of items, quantities, rates and amounts, and a total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "sheet.lines",
+                  "type": "table",
+                  "description": "The lines of the account sheet",
+                  "itemColumn": "slip",
+                  "columns": [
+                    {
+                      "name": "date",
+                      "type": "date",
+                      "description": "Date of the line"
+                    },
+                    {
+                      "name": "slip",
+                      "type": "text",
+                      "description": "Slip number of the line"
+                    },
+                    {
+                      "name": "item",
+                      "type": "text",
+                      "description": "Item name"
+                    },
+                    {
+                      "name": "qty",
+                      "type": "number",
+                      "description": "Quantity"
+                    },
+                    {
+                      "name": "rate",
+                      "type": "number",
+                      "description": "Rate per unit"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Amount of the line"
+                    }
+                  ]
+                }
+              ],
+              "formula": {
+                "le": [
+                  {
+                    "sum": {
+                      "table": "sheet.lines",
+                      "col": "amount",
+                      "where": {
+                        "present": {
+                          "col": "amount"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "const": 200000
+                  }
+                ]
+              },
+              "actions": []
+            }
+          },
+          "output": {
+            "definition": {
+              "name": "Supplier bill under 200,000",
+              "sentence": "All the lines of the supply account sheet together must not come to more than 200,000.",
+              "documents": [
+                {
+                  "key": "sheet",
+                  "label": "Supply account sheet",
+                  "description": "A supply account sheet from a supplier, with dated lines of items, quantities, rates and amounts, and a total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "sheet.lines",
+                  "type": "table",
+                  "description": "The lines of the account sheet",
+                  "columns": [
+                    {
+                      "name": "date",
+                      "type": "date",
+                      "description": "Date of the line"
+                    },
+                    {
+                      "name": "slip",
+                      "type": "text",
+                      "description": "Slip number of the line"
+                    },
+                    {
+                      "name": "item",
+                      "type": "text",
+                      "description": "Item name"
+                    },
+                    {
+                      "name": "qty",
+                      "type": "number",
+                      "description": "Quantity"
+                    },
+                    {
+                      "name": "rate",
+                      "type": "number",
+                      "description": "Rate per unit"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Amount of the line"
+                    }
+                  ],
+                  "itemColumn": "slip"
+                }
+              ],
+              "formula": {
+                "le": [
+                  {
+                    "sum": {
+                      "table": "sheet.lines",
+                      "col": "amount",
+                      "where": {
+                        "present": {
+                          "col": "amount"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "const": 200000
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when this is true: the total of the amount of the line column on the supply account sheet where amount of the line is there is not more than 200,000.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "The rule passes on your sheet: the lines add up to 131,756.00, which is under 200,000.\n\nOne weak point: the rule only adds up the lines it can read. If a page or a line were missing, the total would look smaller and the sheet could pass when it should not. I'd recommend also checking that the lines add up to the printed total of 131,756.00, so a missing line shows up. Want me to add that?",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-b4b72552d156f9e2",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Yes, add it",
+              "No, leave it"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Yes, add it",
+              "No, leave it"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, add it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-a94a492d5120ae22",
+          "state": "output-available",
+          "input": {
+            "definition": {
+              "name": "Supplier bill under 200,000",
+              "sentence": "All the lines of the supply account sheet together must not come to more than 200,000, and the lines must add up to the printed total.",
+              "documents": [
+                {
+                  "key": "sheet",
+                  "label": "Supply account sheet",
+                  "description": "A supply account sheet from a supplier, with dated lines of items, quantities, rates and amounts, and a total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "sheet.lines",
+                  "type": "table",
+                  "description": "The lines of the account sheet",
+                  "itemColumn": "slip",
+                  "columns": [
+                    {
+                      "name": "date",
+                      "type": "date",
+                      "description": "Date of the line"
+                    },
+                    {
+                      "name": "slip",
+                      "type": "text",
+                      "description": "Slip number of the line"
+                    },
+                    {
+                      "name": "item",
+                      "type": "text",
+                      "description": "Item name"
+                    },
+                    {
+                      "name": "qty",
+                      "type": "number",
+                      "description": "Quantity"
+                    },
+                    {
+                      "name": "rate",
+                      "type": "number",
+                      "description": "Rate per unit"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Amount of the line"
+                    }
+                  ]
+                },
+                {
+                  "name": "sheet.total",
+                  "type": "money",
+                  "description": "Printed total of the account sheet"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "le": [
+                      {
+                        "sum": {
+                          "table": "sheet.lines",
+                          "col": "amount",
+                          "where": {
+                            "present": {
+                              "col": "amount"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "const": 200000
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "sum": {
+                          "table": "sheet.lines",
+                          "col": "amount",
+                          "where": {
+                            "present": {
+                              "col": "amount"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "field": "sheet.total"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            }
+          },
+          "output": {
+            "definition": {
+              "name": "Supplier bill under 200,000",
+              "sentence": "All the lines of the supply account sheet together must not come to more than 200,000, and the lines must add up to the printed total.",
+              "documents": [
+                {
+                  "key": "sheet",
+                  "label": "Supply account sheet",
+                  "description": "A supply account sheet from a supplier, with dated lines of items, quantities, rates and amounts, and a total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "sheet.lines",
+                  "type": "table",
+                  "description": "The lines of the account sheet",
+                  "columns": [
+                    {
+                      "name": "date",
+                      "type": "date",
+                      "description": "Date of the line"
+                    },
+                    {
+                      "name": "slip",
+                      "type": "text",
+                      "description": "Slip number of the line"
+                    },
+                    {
+                      "name": "item",
+                      "type": "text",
+                      "description": "Item name"
+                    },
+                    {
+                      "name": "qty",
+                      "type": "number",
+                      "description": "Quantity"
+                    },
+                    {
+                      "name": "rate",
+                      "type": "number",
+                      "description": "Rate per unit"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Amount of the line"
+                    }
+                  ],
+                  "itemColumn": "slip"
+                },
+                {
+                  "name": "sheet.total",
+                  "type": "money",
+                  "description": "Printed total of the account sheet"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "le": [
+                      {
+                        "sum": {
+                          "table": "sheet.lines",
+                          "col": "amount",
+                          "where": {
+                            "present": {
+                              "col": "amount"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "const": 200000
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "sum": {
+                          "table": "sheet.lines",
+                          "col": "amount",
+                          "where": {
+                            "present": {
+                              "col": "amount"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "field": "sheet.total"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "The total of the amount of the line column on the supply account sheet where amount of the line is there is not more than 200,000.",
+              "The total of the amount of the line column on the supply account sheet where amount of the line is there is equal to printed total of the account sheet.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Added. The lines now also have to add up to the printed total, and your sheet still passes: 131,756.00 matches the printed total and is under 200,000.\n\nIs the rule ready to save?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-8105e414ebdc968d",
+          "state": "output-available",
+          "input": {
+            "name": "Supplier bill under 200,000"
+          },
+          "output": {
+            "workflowId": "t-lastpage",
+            "name": "Supplier bill under 200,000"
+          },
+          "approval": {
+            "id": "aitxt-sHQJ8GvOxmXjuilg3jlgKor3",
+            "signature": "7LuufDfJi3OKhSTFtmcn1LMhVZi3yYTWThxXh6UfYjQ",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Supplier bill under 200,000",
+    "sentence": "All the lines of the supply account sheet together must not come to more than 200,000, and the lines must add up to the printed total.",
+    "documents": [
+      {
+        "key": "sheet",
+        "label": "Supply account sheet",
+        "description": "A supply account sheet from a supplier, with dated lines of items, quantities, rates and amounts, and a total"
+      }
+    ],
+    "fields": [
+      {
+        "name": "sheet.lines",
+        "type": "table",
+        "description": "The lines of the account sheet",
+        "columns": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Date of the line"
+          },
+          {
+            "name": "slip",
+            "type": "text",
+            "description": "Slip number of the line"
+          },
+          {
+            "name": "item",
+            "type": "text",
+            "description": "Item name"
+          },
+          {
+            "name": "qty",
+            "type": "number",
+            "description": "Quantity"
+          },
+          {
+            "name": "rate",
+            "type": "number",
+            "description": "Rate per unit"
+          },
+          {
+            "name": "amount",
+            "type": "money",
+            "description": "Amount of the line"
+          }
+        ],
+        "itemColumn": "slip"
+      },
+      {
+        "name": "sheet.total",
+        "type": "money",
+        "description": "Printed total of the account sheet"
+      }
+    ],
+    "formula": {
+      "and": [
+        {
+          "le": [
+            {
+              "sum": {
+                "table": "sheet.lines",
+                "col": "amount",
+                "where": {
+                  "present": {
+                    "col": "amount"
+                  }
+                }
+              }
+            },
+            {
+              "const": 200000
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "sum": {
+                "table": "sheet.lines",
+                "col": "amount",
+                "where": {
+                  "present": {
+                    "col": "amount"
+                  }
+                }
+              }
+            },
+            {
+              "field": "sheet.total"
+            }
+          ]
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 10718,
+      "output": 36
+    },
+    {
+      "kind": "chat",
+      "input": 10780,
+      "output": 394
+    },
+    {
+      "kind": "read",
+      "input": 2597,
+      "output": 396
+    },
+    {
+      "kind": "read",
+      "input": 2597,
+      "output": 340
+    },
+    {
+      "kind": "read",
+      "input": 2597,
+      "output": 335
+    },
+    {
+      "kind": "chat",
+      "input": 11298,
+      "output": 156
+    },
+    {
+      "kind": "person",
+      "input": 527,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 4684,
+      "output": 412
+    },
+    {
+      "kind": "read",
+      "input": 2620,
+      "output": 504
+    },
+    {
+      "kind": "read",
+      "input": 2620,
+      "output": 436
+    },
+    {
+      "kind": "read",
+      "input": 2620,
+      "output": 442
+    },
+    {
+      "kind": "chat",
+      "input": 5243,
+      "output": 57
+    },
+    {
+      "kind": "person",
+      "input": 703,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 4820,
+      "output": 36
+    }
+  ],
+  "error": null
+}

@@ -25,3 +25,7 @@ One page to look things up. Numbers: [`eval/results/field_doubt`](../eval/result
 Weakness 1 did not show up on 15 new receipts with tax: 0 of 30 wrong passes with the simple rule. It was seen where subtotal and total are the same amount. We do not know for sure why. Details: [`eval/results/better_rules`](../eval/results/better_rules/README.md).
 
 **Also found:** a forgotten page is not noticed by itself, and a discount printed "-5,000" is added instead of taken off (a flaw in the app, not fixed yet).
+
+## Does making the rule in a conversation help? Tested on 30 December
+
+**Not enough yet: the marks were missed.** Wrong passes on new papers: 6 of 22 with the simple rule, 6 after the talk with a lazy person, 4 with one who takes the advice. The forgotten last page was solved when the advice was taken. A bug of ours blocked many of the better rules; it is fixed but not tested again. [Details](../eval/results/conversation/README.md).

@@ -14,7 +14,7 @@ const DISCOUNT = new RegExp(
 )
 /** "Total after discount" and "discount price" are amounts that are paid, not amounts taken off. */
 const NOT_ONE = new RegExp(
-  `(?<!\\p{L})(?:(?:after|before|with|without|including|excluding|incl|excl|inclusive of|exclusive of|net of|setelah|sebelum)\\.? (?:(?:the|a|any|all) )?${WORD}|${WORD} (?:price|included|excluded))(?!\\p{L})`,
+  `(?<!\\p{L})(?:(?:after|before|with|without|including|excluding|incl|excl|inclusive of|exclusive of|net of|no|setelah|sebelum)\\.? (?:(?:the|a|any|all|its|their|this|that) )?${WORD}|(?:minus|less) (?:the|a|any|all|its|this|that) ${WORD}|${WORD} (?:price|included|excluded))(?!\\p{L})`,
   "gu"
 )
 /** A number that says how much in another way: "discount percentage", "number of vouchers". */
