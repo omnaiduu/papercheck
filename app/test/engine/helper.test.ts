@@ -111,7 +111,10 @@ describe("suggested checks", () => {
   })
 
   it("takes a printed discount off", () => {
-    const examples = [...PLAN, AGAIN, THIRD]
+    // Every paper is asked for the same amounts, and says when one is not printed
+    const examples = [...[...PLAN, AGAIN].map((x) => paper(x.testId, x.expected, {}, [SUBTOTAL, TAX, DISCOUNT])), THIRD]
+    for (const [i, x] of [...PLAN, AGAIN].entries())
+      examples[i]!.readings.cells = { ...x.readings.cells, "receipt.discount": cell("-") }
     const found = suggestChecks(SIMPLE, examples)
     // The engine learns this operation in another change
     if (!TAKEN_OFF) return expect(found).toEqual([])
