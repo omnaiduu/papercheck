@@ -1,4 +1,5 @@
 /** The one source of truth for every shape shared by the engine, the Worker and the website. Those that are also checked are written in shape.ts. */
+import type { UIMessage } from "ai"
 import type { z } from "zod"
 import type * as shape from "./shape"
 
@@ -249,6 +250,8 @@ export interface ChatReply {
   draft: WorkflowDefinition | null
   explanation: string[]
 }
+/** A message of `useChat`. An answer of the app has its words as a text part and the whole ChatReply as `data-reply`. */
+export type ChatUIMessage = UIMessage<never, { reply: ChatReply }>
 export interface Session {
   owner: boolean
   /** Pages the app may still read today. Null for visitors, who are not told numbers. */

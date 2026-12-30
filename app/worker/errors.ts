@@ -1,3 +1,4 @@
+import type { z } from "zod"
 import { ModelError } from "./model"
 
 export type RefusalStatus =
@@ -23,6 +24,11 @@ export const notLive = () =>
     "This workflow is not live, so it takes only test runs of the owner."
   )
 export const invalid = (message: string) => new Refusal(422, "invalid", message)
+/** The first thing wrong with what was sent, with where it is. */
+export function badInput(error: z.ZodError) {
+  const { path, message } = error.issues[0]
+  return invalid(`${path.length ? `"${path.join(".")}": ` : ""}${message}.`)
+}
 
 export const VERDICTS = ["pass", "problem", "not_sure"] as const
 export function choice<const T extends string>(

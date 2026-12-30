@@ -14,7 +14,7 @@ import {
 import { anyone, ownerOnly, router } from "./init"
 import { deliveries, runs } from "./runs"
 import { tests } from "./tests"
-import { talk, workflows } from "./workflows"
+import { chatCall, workflows } from "./workflows"
 
 const sessionOf = async (env: Env, owner: boolean): Promise<Session> => ({
   owner,
@@ -77,7 +77,7 @@ const settings = router({
 export const appRouter = router({
   session,
   workflows,
-  chat: talk,
+  chat: chatCall,
   runs,
   tests,
   deliveries,
