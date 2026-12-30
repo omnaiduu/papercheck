@@ -1,12 +1,14 @@
 /** Puts a failure into words. Code has already found its kind, and has words of its own when the model gives none. */
+import { z } from "zod"
 import { usesToday } from "../shared/day"
 import { fieldsUsed } from "../shared/derive"
 import { explain } from "../shared/explain"
 import type { Explanation, FailureKind, RunDetail } from "../shared/types"
-import { completeJson, object, TEXT, type Model } from "./model"
+import { completeJson, type Model } from "./model"
 import { PAPER_IS_DATA } from "./prompts"
 
-type Words = Omit<Explanation, "kind">
+const Words = z.object({ summary: z.string(), suggestion: z.string() })
+type Words = z.infer<typeof Words> & Omit<Explanation, "kind">
 export type ExplainedRun = Pick<
   RunDetail,
   "definition" | "readings" | "evaluation" | "error" | "today"
@@ -77,7 +79,7 @@ export async function explainRun(
   // Nothing on the papers can explain these two, and after a fault the model may be what is down
   if (fine || kind === "system") return own
 
-  const words = await completeJson<Words>(model, {
+  const words = await completeJson(model, {
     prompt: [
       "A program checked papers against a rule. Explain to the person, in plain and short words, what went wrong and what they can do about it.",
       `What went wrong, found by code: ${plain.summary}`,
@@ -86,7 +88,7 @@ export async function explainRun(
       PAPER_IS_DATA,
     ].join("\n\n"),
     images: [],
-    schema: object({ summary: TEXT, suggestion: TEXT }),
+    schema: Words,
     maxTokens: 512,
     tag: "explain",
   }).catch(() => null)

@@ -9,21 +9,9 @@ import type {
 } from "../shared/types"
 import { validateDefinition } from "../shared/validate"
 import { addressPattern, wholePhrase } from "./db"
-import {
-  object,
-  oneOf,
-  parseJson,
-  TEXT,
-  type JsonSchema,
-  type Model,
-} from "./model"
+import { jsonOf, parseJson, type Model } from "./model"
 import { CHAT, writeTalk } from "./prompts"
 
-type Answer = {
-  kind: "question" | "draft" | "cannot"
-  message: string
-  draft: unknown
-}
 type Named = { id: string; name: string }
 /** Enough for one owner, and short enough for the model. */
 const MAX_NAMED = 100
@@ -48,16 +36,18 @@ const Draft = shape.WorkflowDefinition.extend({
   formula: z.unknown().meta({ type: "object", additionalProperties: true }),
   actions: z.array(shape.Action.omit({ name: true })),
 })
-/** Lengths are left to validateDefinition too, which says in words what is missing. */
-const draft = z.toJSONSchema(Draft, {
-  override: ({ jsonSchema }) => void delete jsonSchema.minItems,
+const Answer = z.object({
+  kind: z.enum(["question", "draft", "cannot"]),
+  message: z.string(),
+  // check() reads it with validateDefinition. Here is only what the model is told to write
+  draft: z.unknown().meta({ ...jsonOf(Draft), type: ["object", "null"] }),
 })
-delete draft.$schema
-const SCHEMA = object({
-  kind: oneOf("question", "draft", "cannot"),
-  message: TEXT,
-  draft: { ...(draft as JsonSchema), type: ["object", "null"] },
-})
+const SCHEMA = jsonOf(Answer)
+
+/** For a later step: what code on the server found by trying the rule on the person's example papers. Never from the browser. */
+export interface ExamplesSummary {
+  summary: string
+}
 
 const say = (message: string): ChatReply => ({
   message,
@@ -74,7 +64,9 @@ export async function chat(
   /** Other workflows of the owner, which an action may start. */
   workflows: Named[] = [],
   /** YYYY-MM-DD where the person is. */
-  today = new Date().toISOString().slice(0, 10)
+  today = new Date().toISOString().slice(0, 10),
+  /** Not given by anyone yet. */
+  examples?: ExamplesSummary
 ): Promise<ChatReply> {
   const prompt = [
     CHAT,
@@ -82,6 +74,7 @@ export async function chat(
     `WORKFLOWS THAT EXIST, as JSON:\n${JSON.stringify(workflows.slice(0, MAX_NAMED).map(({ id, name }) => ({ id, name })))}`,
     current &&
       `The person is changing this workflow. Keep everything they did not ask to change and give the whole definition:\n${JSON.stringify(current)}`,
+    examples?.summary,
     `${writeTalk(messages)}\n\nAnswer the last message with the JSON only.`,
   ]
     .filter(Boolean)
@@ -111,7 +104,9 @@ export async function chat(
 }
 
 function check(answer: unknown, talk: Talk): Checked {
-  const { kind, message, draft } = (answer ?? {}) as Partial<Answer>
+  const { kind, message, draft } = (answer ?? {}) as Partial<
+    z.infer<typeof Answer>
+  >
   const words = typeof message === "string" ? message.trim() : ""
   if (kind === "cannot") return { reply: say(cannot(words)) }
   if (kind === "question")

@@ -1,4 +1,7 @@
 /** The only place that talks to a model. */
+import { createAI } from "agents/models/ai-sdk"
+import { generateText, jsonSchema, NoObjectGeneratedError, Output } from "ai"
+import { z } from "zod"
 import { fakeModel } from "./fake-model"
 
 export type Image = { mime: string; bytes: Uint8Array }
@@ -51,44 +54,38 @@ export function modelFor(env: Env): Model {
   return env.MODEL === "fake" ? fakeModel : cloudflareModel(env.AI)
 }
 
-// ---------------------------------------------------------------- Cloudflare Workers AI
+// ---------------------------------------------------------------- Cloudflare Workers AI, through the AI SDK
 const MODEL_NAME = "@cf/qwen/qwen3.8-27b"
 const TIMEOUT_MS = 120_000
+/** The connector sends every call through AI Gateway, which keeps prompts and answers unless told not to. Papers must not be kept. */
+const GATEWAY = {
+  collectLog: false,
+  skipCache: true,
+  retries: { maxAttempts: 1 },
+} as const
 
-type Run = (
-  model: string,
-  input: object,
-  options: { signal: AbortSignal }
-) => Promise<unknown>
+type Run = (model: string, input: object, options: object) => Promise<unknown>
+type Input = { messages: { content: unknown }[] }
 
-/** Buffer encodes in native code and does not copy the image first. */
-const dataUrl = ({ mime, bytes }: Image) =>
-  `data:${mime};base64,${Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString("base64")}`
+/** A message of text alone is written by the connector as a string. It is sent as the list of one part it always was. */
+const asBefore = (input: Input) => ({
+  ...input,
+  messages: input.messages.map((m) =>
+    typeof m.content === "string"
+      ? { ...m, content: [{ type: "text", text: m.content }] }
+      : m
+  ),
+})
+
+/** Buffer encodes in native code and does not copy the image first. The SDK passes a string on as it is. */
+const base64 = ({ bytes }: Image) =>
+  Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString(
+    "base64"
+  )
 
 export function cloudflareModel(ai: Ai, timeoutMs = TIMEOUT_MS): Model {
   return {
     async complete({ prompt, images, schema, maxTokens }) {
-      const input = {
-        messages: [
-          {
-            role: "user",
-            content: [
-              ...images.map((image) => ({
-                type: "image_url",
-                image_url: { url: dataUrl(image) },
-              })),
-              { type: "text", text: prompt },
-            ],
-          },
-        ],
-        max_tokens: maxTokens,
-        temperature: 0,
-        chat_template_kwargs: { enable_thinking: false },
-        response_format: {
-          type: "json_schema",
-          json_schema: { name: "answer", schema },
-        },
-      }
       const signal = AbortSignal.timeout(timeoutMs)
       // The race also ends the wait when the binding does not listen to the signal
       const late = new Promise<never>((_, reject) =>
@@ -98,17 +95,73 @@ export function cloudflareModel(ai: Ai, timeoutMs = TIMEOUT_MS): Model {
           { once: true }
         )
       )
+      /** What the binding itself answered or threw */
+      let got: unknown
+      let fault: unknown
+      // Stands between the connector and env.AI, which then works and fails as it did without the SDK
+      const binding = {
+        async run(
+          model: string,
+          input: Input,
+          options: { gateway: object; signal?: AbortSignal }
+        ) {
+          try {
+            // The generated types do not list this model yet
+            got = await (ai.run as unknown as Run).call(
+              ai,
+              model,
+              asBefore(input),
+              { gateway: options.gateway, signal: options.signal }
+            )
+          } catch (error) {
+            fault = error
+            throw error
+          }
+          return Response.json(got ?? {})
+        },
+      }
+      const provider = createAI({
+        binding: binding as unknown as Ai,
+        ...GATEWAY,
+      })
+      const ask = generateText({
+        model: provider(MODEL_NAME, {
+          chatTemplateKwargs: { enable_thinking: false },
+        }),
+        output: Output.object({ name: "answer", schema: jsonSchema(schema) }),
+        messages: [
+          {
+            role: "user",
+            content: [
+              ...images.map((image) => ({
+                type: "file" as const,
+                mediaType: image.mime,
+                data: base64(image),
+              })),
+              { type: "text" as const, text: prompt },
+            ],
+          },
+        ],
+        maxOutputTokens: maxTokens,
+        temperature: 0,
+        // A second try would be a second paid call that the daily limits never saw
+        maxRetries: 0,
+        abortSignal: signal,
+      }).catch((error: unknown) => {
+        // Not JSON is for completeJson and chat to judge, as any other text
+        if (NoObjectGeneratedError.isInstance(error))
+          return { text: error.text ?? "", finishReason: error.finishReason }
+        throw error
+      })
       try {
-        // The generated types do not list this model yet
-        const answer = (ai.run as unknown as Run).call(ai, MODEL_NAME, input, {
-          signal,
-        })
-        const got = await Promise.race([answer, late])
-        return { ...readAnswer(got), usage: usageOf(got) }
+        const { text, finishReason = "stop" } = await Promise.race([ask, late])
+        if (!hasAnswer(got)) throw new ModelError("failed", got)
+        return { text, finish: finishReason, usage: usageOf(got) }
       } catch (error) {
-        throw error instanceof ModelError
-          ? error
-          : new ModelError(errorCode(error), error)
+        if (error instanceof ModelError) throw error
+        // Never the SDK's own error as cause: it holds the whole request, paper included, and causes get logged
+        const cause = fault ?? new Error((error as Error).name)
+        throw new ModelError(errorCode(cause), cause)
       }
     },
   }
@@ -144,87 +197,42 @@ function usageOf(answer: unknown): Usage | undefined {
   return result ? usageOf(result) : undefined
 }
 
-type Choice = {
-  message?: { content?: unknown }
-  text?: unknown
-  finish_reason?: string | null
-}
-type Answer = {
-  choices?: Choice[]
-  response?: unknown
-  finish_reason?: string
-  result?: Answer
-}
-
-/** The usual shape is OpenAI's. Older models answer with `response`, and the REST API wraps both in `result`. */
-function readAnswer(answer: unknown): { text: string; finish: string } {
-  const a = (answer ?? {}) as Answer
-  if (a.result) return readAnswer(a.result)
-  const choice = a.choices?.[0]
-  const content = choice?.message?.content ?? choice?.text ?? a.response
-  if (content === undefined || content === null)
-    throw new ModelError("failed", answer)
-  return {
-    text: asText(content),
-    finish: choice?.finish_reason ?? a.finish_reason ?? "stop",
+/** Whether there is an answer at all. An empty text is one, nothing is not. */
+function hasAnswer(answer: unknown): boolean {
+  const { choices, response } = (answer ?? {}) as {
+    choices?: { message?: { content?: unknown } }[]
+    response?: unknown
   }
-}
-function asText(content: unknown): string {
-  if (typeof content === "string") return content
-  if (
-    Array.isArray(content) &&
-    content.every((part) => typeof part?.text === "string")
-  )
-    return content.map((part) => part.text).join("")
-  return JSON.stringify(content)
+  return (choices?.[0]?.message?.content ?? response) != null
 }
 
 // ---------------------------------------------------------------- JSON answers
-/** The part of JSON Schema that the requests use. */
-export interface JsonSchema {
-  type?: string | string[]
-  enum?: string[]
-  properties?: Record<string, JsonSchema>
-  required?: string[]
-  additionalProperties?: boolean
-  items?: JsonSchema
-  maxItems?: number
-}
-export const object = (properties: Record<string, JsonSchema>): JsonSchema => ({
-  type: "object",
-  properties,
-  required: Object.keys(properties),
-  additionalProperties: false,
-})
-export const oneOf = (...values: string[]): JsonSchema => ({
-  type: "string",
-  enum: values,
-})
-export const listOf = (items: JsonSchema): JsonSchema => ({
-  type: "array",
-  items,
-})
-export const TEXT: JsonSchema = { type: "string" }
-
-function typeOf(value: unknown) {
-  if (value === null) return "null"
-  if (Array.isArray(value)) return "array"
-  return Number.isInteger(value) ? "integer" : typeof value
-}
-/** Extra keys are allowed: nobody reads them. */
-function conforms(schema: JsonSchema, value: unknown): boolean {
-  if (schema.type && ![schema.type].flat().includes(typeOf(value))) return false
-  if (schema.enum && !schema.enum.includes(value as string)) return false
-  if (Array.isArray(value))
-    return value.every((v) => conforms(schema.items ?? {}, v))
-  if (typeof value !== "object" || value === null) return true
-  const o = value as Record<string, unknown>
-  return (
-    (schema.required ?? []).every((key) => Object.hasOwn(o, key)) &&
-    Object.entries(schema.properties ?? {}).every(
-      ([key, s]) => !Object.hasOwn(o, key) || conforms(s, o[key])
-    )
-  )
+/** The schema as the model gets it. Its order is the order in which the model writes. */
+export function jsonOf(schema: z.ZodType): z.core.JSONSchema.BaseSchema {
+  const json = z.toJSONSchema(schema, {
+    override: ({ jsonSchema }) => {
+      // Lengths and bounds are checked by code that says in words what is wrong
+      delete jsonSchema.minItems
+      delete jsonSchema.minimum
+      delete jsonSchema.maximum
+      // An object with nothing in it lists that too, before additionalProperties
+      if (jsonSchema.properties && !jsonSchema.required) {
+        const { additionalProperties } = jsonSchema
+        delete jsonSchema.additionalProperties
+        Object.assign(jsonSchema, { required: [], additionalProperties })
+      }
+      // "string or null" in the short form, which is what the model always got
+      const types = jsonSchema.anyOf?.map((s) =>
+        Object.keys(s).join() === "type" ? s.type : undefined
+      )
+      if (types?.every(Boolean)) {
+        jsonSchema.type = types as never
+        delete jsonSchema.anyOf
+      }
+    },
+  })
+  delete json.$schema
+  return json
 }
 
 export function parseJson(text: string): unknown {
@@ -238,14 +246,15 @@ export function parseJson(text: string): unknown {
 /** Asks a second time when the answer is cut off or does not fit the schema, then gives null. Service errors are passed on. */
 export async function completeJson<T>(
   model: Model,
-  request: Omit<ModelRequest, "schema"> & { schema: JsonSchema }
+  request: Omit<ModelRequest, "schema"> & { schema: z.ZodType<T> }
 ): Promise<T | null> {
+  const asked = { ...request, schema: jsonOf(request.schema) }
   for (let attempt = 0; attempt < 2; attempt++) {
-    const { text, finish } = await model.complete(request)
+    const { text, finish } = await model.complete(asked)
     if (finish !== "stop") continue
     const answer = parseJson(text)
-    if (answer !== undefined && conforms(request.schema, answer))
-      return answer as T
+    // The answer as it came, not Zod's copy of it. Extra keys are allowed: nobody reads them.
+    if (request.schema.safeParse(answer).success) return answer as T
   }
   return null
 }

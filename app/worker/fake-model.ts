@@ -4,7 +4,8 @@
  */
 import samples from "../seed/samples.json"
 import { sha256 } from "./auth"
-import type { JsonSchema, Model, ModelRequest } from "./model"
+import type { z } from "zod"
+import type { Model, ModelRequest } from "./model"
 import { numbered, readTalk } from "./prompts"
 import { SAMPLES } from "./samples"
 
@@ -45,8 +46,9 @@ export const fakeModel: Model = {
   },
 }
 
+type Schema = z.core.JSONSchema.BaseSchema
 const part = (schema: object | undefined, key: string) =>
-  (schema as JsonSchema | undefined)?.properties?.[key]
+  (schema as Schema | undefined)?.properties?.[key] as Schema | undefined
 
 function sort({ schema }: ModelRequest, file?: string) {
   const kind = tests
@@ -77,13 +79,13 @@ function read({ schema }: ModelRequest, file?: string) {
         {
           rows: rowsOf(name).map((row) =>
             Object.fromEntries(
-              Object.keys(part(table, "rows")?.items?.properties ?? {}).map(
-                (col) => [col, cell(row[col])]
-              )
+              Object.keys(
+                (part(table as Schema, "rows")?.items as Schema | undefined)
+                  ?.properties ?? {}
+              ).map((col) => [col, cell(row[col])])
             )
           ),
-          doubt:
-            name in paper ? "" : "Practice mode does not know this paper.",
+          doubt: name in paper ? "" : "Practice mode does not know this paper.",
           status: !(name in paper)
             ? "unreadable"
             : rowsOf(name).length

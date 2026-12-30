@@ -17,6 +17,7 @@
     "seed": "node seed/seed.mjs"
   },
   "dependencies": {
+    "@ai-sdk/react": "4.0.219",
     "@fontsource-variable/geist": "^6.0.1",
     "@hyzyla/pdfium": "3.0.1",
     "@tailwindcss/vite": "^4",
@@ -26,6 +27,8 @@
     "@trpc/client": "11.37.2",
     "@trpc/server": "11.37.2",
     "@trpc/tanstack-react-query": "11.37.2",
+    "agents": "0.38.1",
+    "ai": "7.1.23",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "drizzle-orm": "0.45.4",
