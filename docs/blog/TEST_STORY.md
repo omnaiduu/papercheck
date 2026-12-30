@@ -314,6 +314,6 @@ The first small run is not in this table; its cost was not written down.
 
 - On 50 computer-made order sets, the app passed no bad set and flagged no good one. The same model alone passed 13 of 30 bad ones.
 - On 60 clear views of 40 real receipts, it answered 44 right and none wrong.
-- It can miss something that is covered: 6 of 60 such pages passed.
+- It can miss something that is covered: 6 of 60 such pages passed. The reading itself was wrong on 9: 6 totals taken from another line and 3 covered items not noticed. A doubt about the list stopped the other 3.
 
 We may **not** claim that it always notices hidden parts, that it is accurate on papers in general, or that the live site does as well as the rented copy we tested.

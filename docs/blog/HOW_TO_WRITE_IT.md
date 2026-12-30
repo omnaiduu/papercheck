@@ -27,6 +27,23 @@ Notes for the writer. The facts are in [`TEST_STORY.md`](TEST_STORY.md). Copy nu
 8. What we would tell others: fix marks before the run, save raw answers, test with things you did not make.
 9. What it still cannot do.
 
+## The weakness: tell it fully
+
+The owner wants the blog to show plainly where the app is wrong and why. Give it its own section, with pictures.
+
+**In one sentence:** the app is weak when a line that the rule needs is hidden and the rest of the paper still looks complete.
+
+1. **Start with a normal accident, not fraud.** A photo that ends just under "SUB TOTAL", or a thumb on the total. Say that we tested covers drawn by us, and that the photo cut off under the subtotal is an example, not a test.
+2. **Say where it still holds.** In the first test none of 64 hidden quantities was made up. In the second it marked the total as unreadable on 14 of 20 pages, and doubted the list on 37 of 40 pages with a covered item.
+3. **Show where it fails.**
+   - Covered total: on 6 of 20 pages it gave a number from another line as the total. All 6 print a subtotal; none of the 14 others failed. Three of the 6 passed; the other three were stopped only by a doubt about the item list.
+   - Covered item: on 3 of 40 pages it said nothing was hidden, and all 3 passed.
+4. **Explain why.** The code cannot see the photo, and the flag that says "unreadable" comes from the same model that makes the mistake. When it takes the subtotal for the total, it also says "found". For the covered items we do not know why it missed these 3.
+5. **Say what luck hid.** On all 6 pages subtotal and total were the same amount, so the number was right by chance. With tax on top it would be wrong. Not tested.
+6. **Say what it is not.** Not a fraud detector: a neatly changed number is believed.
+
+Useful pictures: V42 (total under a fold, "SUB TOTAL 53,000" above it), R199 ("GROSS TOTAL" above a finger) and R93 (item under a fold).
+
 ## Always say
 
 - The groups are small. Give counts ("3 of 40"), not only percentages.
