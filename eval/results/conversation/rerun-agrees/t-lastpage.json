@@ -1,0 +1,589 @@
+{
+  "id": "t-lastpage",
+  "commit": "80c1204ed21497ad627f3fb45f281d90e646cf17",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "our supplier bills. all the lines together shouldnt come to more than 200,000"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "These are three sheets of one supply account statement from Umberton Paint House. Let me join them into a single document first.",
+          "state": "done"
+        },
+        {
+          "type": "tool-join_papers",
+          "toolCallId": "chatcmpl-tool-94a0eedfbcc52aee",
+          "state": "output-available",
+          "input": {
+            "papers": [
+              1,
+              2,
+              3
+            ]
+          },
+          "output": {
+            "paper": 1,
+            "now": 1
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Now it's one document. You said the lines together must not come to more than 200,000. Before I build the rule, what else do you look at by hand on these statements?",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-915fce7037b809b2",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "The signature must be there",
+              "The printed total must match the lines",
+              "Nothing else"
+            ]
+          },
+          "output": {
+            "replies": [
+              "The signature must be there",
+              "The printed total must match the lines",
+              "Nothing else"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "nothing else"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-8be57ab4faa90b8f",
+          "state": "output-available",
+          "input": {
+            "name": "Supplier bill line total",
+            "sentence": "The lines on a supplier bill together must not come to more than 200,000.",
+            "documents": [
+              {
+                "key": "bill",
+                "label": "Supplier bill",
+                "description": "A supply account statement from a supplier, with a list of lines and amounts"
+              }
+            ],
+            "fields": [
+              {
+                "name": "bill.lines",
+                "type": "table",
+                "description": "The list of lines on the bill",
+                "itemColumn": "item",
+                "columns": [
+                  {
+                    "name": "item",
+                    "type": "text",
+                    "description": "What the line is for"
+                  },
+                  {
+                    "name": "amount",
+                    "type": "money",
+                    "description": "Amount of the line"
+                  }
+                ]
+              }
+            ],
+            "formula": {
+              "le": [
+                {
+                  "sum": {
+                    "table": "bill.lines",
+                    "col": "amount",
+                    "where": {
+                      "present": {
+                        "col": "amount"
+                      }
+                    }
+                  }
+                },
+                {
+                  "const": 200000
+                }
+              ]
+            },
+            "actions": []
+          },
+          "output": {
+            "definition": {
+              "name": "Supplier bill line total",
+              "sentence": "The lines on a supplier bill together must not come to more than 200,000.",
+              "documents": [
+                {
+                  "key": "bill",
+                  "label": "Supplier bill",
+                  "description": "A supply account statement from a supplier, with a list of lines and amounts"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "bill.lines",
+                  "type": "table",
+                  "description": "The list of lines on the bill",
+                  "columns": [
+                    {
+                      "name": "item",
+                      "type": "text",
+                      "description": "What the line is for"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Amount of the line"
+                    }
+                  ],
+                  "itemColumn": "item"
+                }
+              ],
+              "formula": {
+                "le": [
+                  {
+                    "sum": {
+                      "table": "bill.lines",
+                      "col": "amount",
+                      "where": {
+                        "present": {
+                          "col": "amount"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "const": 200000
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when this is true: the total of the amount of the line column on the supplier bill where amount of the line is there is not more than 200,000.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "The rule adds up all the lines and checks they don't come to more than 200,000. On your statement the lines add up to 186,500, so it passes.\n\nOne thing to watch: the statement also prints a total of 186,500 at the bottom. If a page or line were missing, the sum would just come out smaller and the bill could still pass even though it's over the limit. I'd add a check that the lines add up to that printed total, so a missing line can't hide. Want me to add it?",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-bc56e81d7e6e51eb",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Yes, add it",
+              "No, leave it out"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Yes, add it",
+              "No, leave it out"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, add it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-add_check",
+          "toolCallId": "chatcmpl-tool-826821bbbad9d953",
+          "state": "output-available",
+          "input": {
+            "sentence": "The lines on a supplier bill together must not come to more than 200,000, and the lines must add up to the printed total at the bottom.",
+            "fields": [
+              {
+                "name": "bill.printed_total",
+                "type": "money",
+                "description": "Total amount printed at the bottom of the bill"
+              }
+            ],
+            "check": {
+              "eq": [
+                {
+                  "sum": {
+                    "table": "bill.lines",
+                    "col": "amount",
+                    "where": {
+                      "present": {
+                        "col": "amount"
+                      }
+                    }
+                  }
+                },
+                {
+                  "field": "bill.printed_total"
+                }
+              ]
+            }
+          },
+          "output": {
+            "definition": {
+              "name": "Supplier bill line total",
+              "sentence": "The lines on a supplier bill together must not come to more than 200,000, and the lines must add up to the printed total at the bottom.",
+              "documents": [
+                {
+                  "key": "bill",
+                  "label": "Supplier bill",
+                  "description": "A supply account statement from a supplier, with a list of lines and amounts"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "bill.lines",
+                  "type": "table",
+                  "description": "The list of lines on the bill",
+                  "columns": [
+                    {
+                      "name": "item",
+                      "type": "text",
+                      "description": "What the line is for"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Amount of the line"
+                    }
+                  ],
+                  "itemColumn": "item"
+                },
+                {
+                  "name": "bill.printed_total",
+                  "type": "money",
+                  "description": "Total amount printed at the bottom of the bill"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "le": [
+                      {
+                        "sum": {
+                          "table": "bill.lines",
+                          "col": "amount",
+                          "where": {
+                            "present": {
+                              "col": "amount"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "const": 200000
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "sum": {
+                          "table": "bill.lines",
+                          "col": "amount",
+                          "where": {
+                            "present": {
+                              "col": "amount"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "field": "bill.printed_total"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "The total of the amount of the line column on the supplier bill where amount of the line is there is not more than 200,000.",
+              "The total of the amount of the line column on the supplier bill where amount of the line is there is equal to total amount printed at the bottom of the bill.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Added. Now the lines must add up to the printed total, so a missing line can't hide. Your statement still passes: the lines add up to 186,500, which matches the printed total and is under 200,000.\n\nIs the rule done, or is there anything else you want on it?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-a9117b8a6fe87c7a",
+          "state": "output-available",
+          "input": {
+            "name": "Supplier bill line total"
+          },
+          "output": {
+            "workflowId": "t-lastpage",
+            "name": "Supplier bill line total"
+          },
+          "approval": {
+            "id": "aitxt-FWmwyCvE0iduhz5avBq01Ng4",
+            "signature": "_zllNa_BAQYzPJ6dENaRIY1ny-zzwLv8jYzg7y4HPLs",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Supplier bill line total",
+    "sentence": "The lines on a supplier bill together must not come to more than 200,000, and the lines must add up to the printed total at the bottom.",
+    "documents": [
+      {
+        "key": "bill",
+        "label": "Supplier bill",
+        "description": "A supply account statement from a supplier, with a list of lines and amounts"
+      }
+    ],
+    "fields": [
+      {
+        "name": "bill.lines",
+        "type": "table",
+        "description": "The list of lines on the bill",
+        "columns": [
+          {
+            "name": "item",
+            "type": "text",
+            "description": "What the line is for"
+          },
+          {
+            "name": "amount",
+            "type": "money",
+            "description": "Amount of the line"
+          }
+        ],
+        "itemColumn": "item"
+      },
+      {
+        "name": "bill.printed_total",
+        "type": "money",
+        "description": "Total amount printed at the bottom of the bill"
+      }
+    ],
+    "formula": {
+      "and": [
+        {
+          "le": [
+            {
+              "sum": {
+                "table": "bill.lines",
+                "col": "amount",
+                "where": {
+                  "present": {
+                    "col": "amount"
+                  }
+                }
+              }
+            },
+            {
+              "const": 200000
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "sum": {
+                "table": "bill.lines",
+                "col": "amount",
+                "where": {
+                  "present": {
+                    "col": "amount"
+                  }
+                }
+              }
+            },
+            {
+              "field": "bill.printed_total"
+            }
+          ]
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 11317,
+      "output": 62
+    },
+    {
+      "kind": "chat",
+      "input": 11405,
+      "output": 92
+    },
+    {
+      "kind": "person",
+      "input": 339,
+      "output": 3
+    },
+    {
+      "kind": "chat",
+      "input": 4914,
+      "output": 268
+    },
+    {
+      "kind": "read",
+      "input": 2589,
+      "output": 396
+    },
+    {
+      "kind": "read",
+      "input": 2589,
+      "output": 338
+    },
+    {
+      "kind": "read",
+      "input": 2589,
+      "output": 320
+    },
+    {
+      "kind": "chat",
+      "input": 5268,
+      "output": 170
+    },
+    {
+      "kind": "person",
+      "input": 568,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 5274,
+      "output": 156
+    },
+    {
+      "kind": "read",
+      "input": 2617,
+      "output": 497
+    },
+    {
+      "kind": "read",
+      "input": 2617,
+      "output": 429
+    },
+    {
+      "kind": "read",
+      "input": 2617,
+      "output": 435
+    },
+    {
+      "kind": "chat",
+      "input": 5551,
+      "output": 74
+    },
+    {
+      "kind": "person",
+      "input": 762,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 5471,
+      "output": 29
+    }
+  ],
+  "error": null
+}

@@ -24,8 +24,15 @@ One page to look things up. Numbers: [`eval/results/field_doubt`](../eval/result
 
 Weakness 1 did not show up on 15 new receipts with tax: 0 of 30 wrong passes with the simple rule. It was seen where subtotal and total are the same amount. We do not know for sure why. Details: [`eval/results/better_rules`](../eval/results/better_rules/README.md).
 
-**Also found:** a forgotten page is not noticed by itself, and a discount printed "-5,000" is added instead of taken off (a flaw in the app, not fixed yet).
+**Also found:** a forgotten page is not noticed by itself, and a discount printed "-5,000" is added instead of taken off (a flaw in the app; fixed in the code, not online yet).
 
-## Does making the rule in a conversation help? Tested on 30 December
+## Does making the rule in a conversation help? Tested twice on 30 December
 
-**Not enough yet: the marks were missed.** Wrong passes on new papers: 6 of 22 with the simple rule, 6 after the talk with a lazy person, 4 with one who takes the advice. The forgotten last page was solved when the advice was taken. A bug of ours blocked many of the better rules; it is fixed but not tested again. [Details](../eval/results/conversation/README.md).
+**Only in part: the marks were missed both times.** After our fixes no rule was refused and no agreed check was lost. Wrong passes on the same papers: 6 of 12 with the simple rule, 5 after the talk with a lazy person, 4 with one who takes the advice. Good papers that pass fell from 12 of 14 to 10 and 9; the rest became "not sure".
+
+- **Solved when the advice is taken:** the forgotten last page.
+- **Solved when the person says it:** a missing signature.
+- **Not solved:** a discount printed in a place that the example papers did not show.
+- **New cost:** the AI sometimes adds checks that nobody asked for, and good papers become "not sure".
+
+[Details](../eval/results/conversation/README.md).

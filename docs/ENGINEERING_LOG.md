@@ -596,3 +596,15 @@ Built the same day by coding agents in separate copies of the code, then joined.
 **What it can show:** if the fixes work. Not how the app does on papers it has never met, because these papers were seen by those who made the fixes.
 
 **Not online:** the conversation, the discount fix and the new screen wait for this test, a short check on Cloudflare, and the owner's yes.
+
+## 30 December 2026 — Second conversation test: the fixes work, the marks were missed again
+
+**Changed first** (adviser agent, web research, checked and merged): the AI writes one check and code joins it to the rule (`add_check`, `remove_check`). After a refusal it gets the place of the fault and tries again less rigidly, and code itself says "The rule has not changed". A hole in our earlier bracket repair was closed: it could have made a rule looser. 1,562 tests pass.
+
+**Result, same papers, real Qwen** ($0.48, machine deleted, about $0.41 of credit left): no change refused (before: 16 of 29) and no agreed check lost (before: 4). Wrong passes 6 to 5 of 12 with a lazy person and 6 to 4 with one who takes advice. Good papers 12 to 10 and 12 to 9 of 14. [Details](../eval/results/conversation/README.md).
+
+**What is left:** a discount in a place that the examples did not show, people who do not say what they know, and an AI that adds checks nobody asked for.
+
+**Suggested by Claude, not decided:** (1) code, not instructions, stops checks that the person did not ask for: a new check first comes as a question. (2) The reader reports amounts such as a discount that the rule does not use, and the answer is then "not sure".
+
+**Deletion after 24 hours works on the live site.** The two visitor workflows and runs of 29 December are gone, with their files, and nothing is left over. The test email of this morning went with its workflow, which was from 29 December.

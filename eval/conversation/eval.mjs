@@ -182,7 +182,7 @@ const askedToSaveAtOnce = (conv) => Boolean(conv.messages.find((m) => m.role ===
 /** The parts of a formula that must all hold, however the "and"s are nested. */
 const clauses = (f) => (!f ? [] : f.and ? f.and.flatMap(clauses) : [JSON.stringify(f)])
 const without = (a, b) => a.filter((x) => !b.includes(x))
-const accepted = (m) => m.parts.filter((p) => (p.type === "tool-propose_rule" || p.type === "tool-try_rule") && p.output?.definition)
+const accepted = (m) => m.parts.filter((p) => p.output?.definition)
   .map((p) => p.output.definition.formula)
 const OFFERS = /recommend|(shall|should) i|want me to|would you like|do you want|one thing (worth|to)|i can (also )?(add|check)/i
 const YES = /^\W*(yes|yeah|yep|ok(ay)?|sure|please|do it|add)\b/i
@@ -579,6 +579,8 @@ function checkCounts(same, before, after) {
   same("a yes that was accepted and then left out is lost", got(conv(before, [propose(after)])), [2, 0, [2]])
   same("nothing saved: the accepted check is lost", got(conv(null, [propose(after)])), [2, 0, [2]])
   same("\"you decide\" and the AI says it adds: counted", got(conv(before, [propose(null)], "you decide", "I'll add the check.")), [2, 1, [2]])
+  const added = { type: "tool-add_check", output: { definition: after } }
+  same("a yes that came in with add_check is not lost", got(conv(after, [added])), [2, 0, []])
   same("a no is not a yes", got(conv(before, [], "no, keep it simple", "Fine, as it is.")), [1, 0, []])
   const hands = (words) => Boolean(countsOf({ messages: [said("assistant", words)], saved: null }).by_hand)
   same("the question about checks by hand is seen", [hands("What else do you look at on these papers by hand?"),

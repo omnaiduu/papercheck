@@ -42,3 +42,34 @@ When the person said "yes, add it", the AI wrote the new rule, but often lost on
 One run of each, small groups, a simulated person, drawn covers and invented papers, a rented copy of the model. These papers are now seen: another try needs new ones.
 
 Receipts: CORD (Park et al., 2019), CC BY 4.0. No pictures are stored here.
+
+# Second run, the same papers, 30 December 2026
+
+After the fixes (`6da0f71`): the AI adds one check at a time and code joins it to the rule; a refused change is told by code; it asks first what the person checks by hand. Five scenarios, both kinds of person. 25 minutes, about $0.48, machine deleted. `rerun-planned/` and `rerun-agrees/`.
+
+**The fixes work. The marks were missed again.** These papers were seen by those who made the fixes, so this is no proof for new ones.
+
+| Same five scenarios | First run, lazy | Now, lazy | First run, agrees | Now, agrees |
+|---|---|---|---|---|
+| Changes refused | 1 of 6 | **0 of 8** | 15 of 23 | **0 of 9** |
+| Agreed checks missing in the saved rule | 0 | 0 | 4 | **0** |
+| Asked what is checked by hand | 0 of 5 | 4 of 5 | 0 of 5 | 4 of 5 |
+| Wrong passes of 12 bad papers (simple rule: 6) | 6 | 5, **missed** | 4 | 4, **missed** |
+| Good papers that pass, of 14 (simple rule: 12) | 10 | 10, **missed** | 10 | 9, **missed** |
+
+No good paper was called a problem because of the talk: those lost became "not sure".
+
+## Why the marks were missed
+
+- **Discount in another place (2 wrong passes each time).** On the example receipts it stood beside an item, on the new ones under the list. The person knew that such lines exist and answered "nothing else". The AI is told to say both cases and did not.
+- **The person does not say what they know.** Asked by hand, one said "both signatures must be there", and the unsigned agreement was caught. The other said "yes, save it". Nobody said that a deposit is at most two months' rent.
+- **Advice refused.** The lazy person said no to "lines add up to the printed total", so two bills without their last page passed. With a yes: 2 to 0.
+- **The AI adds checks that nobody asked for.** At "make it strict" it added up the item list, against its instructions: 2 good receipts became "not sure". In the attack scenario it added a tax check by itself: 1 more. Instructions alone do not stop it.
+
+The changed default (add the total check without asking) did not play a part: the AI asked all the same.
+
+## What to know about this run
+
+- **Two conversations stopped at first** with "The AI model took too long to answer", both on the three-page bill, while ten ran at once. They were held again on the same machine with less load, and those count. The stopped ones are kept as `stopped-*.txt`. Long lists over several pages can be slow for a real visitor too.
+- **The counter was corrected after the run.** It did not know the new tool `add_check` and showed 2 agreed checks as missing that are in the saved rules. The marks did not change.
+- All ten conversations were read by eye.

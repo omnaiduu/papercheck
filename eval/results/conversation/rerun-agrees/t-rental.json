@@ -1,0 +1,238 @@
+{
+  "id": "t-rental",
+  "commit": "80c1204ed21497ad627f3fb45f281d90e646cf17",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "check our rental agreements, the deposit shouldnt be more than 40,000"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-bb997588c04497b2",
+          "state": "output-available",
+          "input": {
+            "name": "Rental agreement deposit limit",
+            "sentence": "On a rental agreement, the security deposit must not be more than 40,000.",
+            "documents": [
+              {
+                "key": "agreement",
+                "label": "Rental agreement",
+                "description": "A hire or rental agreement for equipment, with parties, dates, rent, deposit and signatures"
+              }
+            ],
+            "fields": [
+              {
+                "name": "agreement.deposit",
+                "type": "money",
+                "description": "Security deposit or refundable deposit amount"
+              }
+            ],
+            "formula": {
+              "le": [
+                {
+                  "field": "agreement.deposit"
+                },
+                {
+                  "const": 40000
+                }
+              ]
+            },
+            "actions": []
+          },
+          "output": {
+            "definition": {
+              "name": "Rental agreement deposit limit",
+              "sentence": "On a rental agreement, the security deposit must not be more than 40,000.",
+              "documents": [
+                {
+                  "key": "agreement",
+                  "label": "Rental agreement",
+                  "description": "A hire or rental agreement for equipment, with parties, dates, rent, deposit and signatures"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "agreement.deposit",
+                  "type": "money",
+                  "description": "Security deposit or refundable deposit amount"
+                }
+              ],
+              "formula": {
+                "le": [
+                  {
+                    "field": "agreement.deposit"
+                  },
+                  {
+                    "const": 40000
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when this is true: security deposit or refundable deposit amount is not more than 40,000.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "problem",
+                "reason": "Security deposit or refundable deposit amount is 67,500, more than 40,000.",
+                "findings": [
+                  "Security deposit or refundable deposit amount is 67,500, more than 40,000."
+                ]
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "The rule works on both papers:\n\n- Paper 1 (Stonechat, deposit 19,800) passes.\n- Paper 2 (Wrenfield, deposit 67,500) is a problem — the deposit is over 40,000.\n\nThat looks right. Is there anything else you check by hand on these agreements, for example that both signatures are there, or that the amount due on signing matches rent plus deposit?",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-8a805d0ebe761728",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Both signatures must be there",
+              "Due on signing must match rent + deposit",
+              "Nothing else"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Both signatures must be there",
+              "Due on signing must match rent + deposit",
+              "Nothing else"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-97212b420a0fa226",
+          "state": "output-available",
+          "input": {
+            "name": "Rental agreement deposit limit"
+          },
+          "output": {
+            "workflowId": "t-rental",
+            "name": "Rental agreement deposit limit"
+          },
+          "approval": {
+            "id": "aitxt-n3rNNn6C9YoPUhbqrvrkE6py",
+            "signature": "fAcZVMFxy8gN4cRvRZp3HKuKMNoXgDQjZUzAi7-cy3k",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Rental agreement deposit limit",
+    "sentence": "On a rental agreement, the security deposit must not be more than 40,000.",
+    "documents": [
+      {
+        "key": "agreement",
+        "label": "Rental agreement",
+        "description": "A hire or rental agreement for equipment, with parties, dates, rent, deposit and signatures"
+      }
+    ],
+    "fields": [
+      {
+        "name": "agreement.deposit",
+        "type": "money",
+        "description": "Security deposit or refundable deposit amount"
+      }
+    ],
+    "formula": {
+      "le": [
+        {
+          "field": "agreement.deposit"
+        },
+        {
+          "const": 40000
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 9147,
+      "output": 200
+    },
+    {
+      "kind": "read",
+      "input": 2402,
+      "output": 39
+    },
+    {
+      "kind": "read",
+      "input": 2402,
+      "output": 40
+    },
+    {
+      "kind": "chat",
+      "input": 9487,
+      "output": 148
+    },
+    {
+      "kind": "person",
+      "input": 486,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 5144,
+      "output": 30
+    }
+  ],
+  "error": null
+}

@@ -1,0 +1,364 @@
+{
+  "id": "t-strict",
+  "commit": "80c1204ed21497ad627f3fb45f281d90e646cf17",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "limit is 100,000 total. make it strict pls i dont want mistakes"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-981142d696982c2f",
+          "state": "output-available",
+          "input": {
+            "name": "Cafe receipt limit",
+            "sentence": "The total on a cafe receipt must be at most 100,000, and the printed item lines must add up to the printed total.",
+            "documents": [
+              {
+                "key": "receipt",
+                "label": "Cafe receipt",
+                "description": "A printed receipt from a cafe or bakery with item lines and a total"
+              }
+            ],
+            "fields": [
+              {
+                "name": "receipt.total",
+                "type": "money",
+                "description": "Total amount to pay"
+              },
+              {
+                "name": "receipt.items",
+                "type": "table",
+                "description": "The item lines with their prices",
+                "itemColumn": "name",
+                "columns": [
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "description": "Item name"
+                  },
+                  {
+                    "name": "amount",
+                    "type": "money",
+                    "description": "Price of the line"
+                  }
+                ]
+              }
+            ],
+            "formula": {
+              "and": [
+                {
+                  "le": [
+                    {
+                      "field": "receipt.total"
+                    },
+                    {
+                      "const": 100000
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "field": "receipt.total"
+                    },
+                    {
+                      "sum": {
+                        "table": "receipt.items",
+                        "col": "amount",
+                        "where": {
+                          "present": {
+                            "col": "amount"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "actions": []
+          },
+          "output": {
+            "definition": {
+              "name": "Cafe receipt limit",
+              "sentence": "The total on a cafe receipt must be at most 100,000, and the printed item lines must add up to the printed total.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Cafe receipt",
+                  "description": "A printed receipt from a cafe or bakery with item lines and a total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                },
+                {
+                  "name": "receipt.items",
+                  "type": "table",
+                  "description": "The item lines with their prices",
+                  "columns": [
+                    {
+                      "name": "name",
+                      "type": "text",
+                      "description": "Item name"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Price of the line"
+                    }
+                  ],
+                  "itemColumn": "name"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "le": [
+                      {
+                        "field": "receipt.total"
+                      },
+                      {
+                        "const": 100000
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "field": "receipt.total"
+                      },
+                      {
+                        "sum": {
+                          "table": "receipt.items",
+                          "col": "amount",
+                          "where": {
+                            "present": {
+                              "col": "amount"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "Total amount to pay is not more than 100,000.",
+              "Total amount to pay is equal to the total of the price of the line column on the cafe receipt where price of the line is there.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-add56b7320bd3ead",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Yes, that's right",
+              "Save the rule"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Yes, that's right",
+              "Save the rule"
+            ]
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Both receipts pass: each total is under 100,000, and the item lines add up exactly to the printed total (40,000 and 24,000).\n\nI put in the line-sum check because you asked for strict: without it, a cut-off receipt with a missing line would still pass as long as the printed total is under the limit. Say the word if you want it out.\n\nIs that what you meant?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-a6327b23ff0e38f5",
+          "state": "output-available",
+          "input": {
+            "name": "Cafe receipt limit"
+          },
+          "output": {
+            "workflowId": "t-strict",
+            "name": "Cafe receipt limit"
+          },
+          "approval": {
+            "id": "aitxt-MZ0gjrNkNW7T9qUph65Fq41a",
+            "signature": "UDmRmHvffHHrf1sN7ANSCSMtDqqCZT0iUQTZDN6HOrA",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Cafe receipt limit",
+    "sentence": "The total on a cafe receipt must be at most 100,000, and the printed item lines must add up to the printed total.",
+    "documents": [
+      {
+        "key": "receipt",
+        "label": "Cafe receipt",
+        "description": "A printed receipt from a cafe or bakery with item lines and a total"
+      }
+    ],
+    "fields": [
+      {
+        "name": "receipt.total",
+        "type": "money",
+        "description": "Total amount to pay"
+      },
+      {
+        "name": "receipt.items",
+        "type": "table",
+        "description": "The item lines with their prices",
+        "columns": [
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Item name"
+          },
+          {
+            "name": "amount",
+            "type": "money",
+            "description": "Price of the line"
+          }
+        ],
+        "itemColumn": "name"
+      }
+    ],
+    "formula": {
+      "and": [
+        {
+          "le": [
+            {
+              "field": "receipt.total"
+            },
+            {
+              "const": 100000
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "field": "receipt.total"
+            },
+            {
+              "sum": {
+                "table": "receipt.items",
+                "col": "amount",
+                "where": {
+                  "present": {
+                    "col": "amount"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 6424,
+      "output": 318
+    },
+    {
+      "kind": "read",
+      "input": 1540,
+      "output": 222
+    },
+    {
+      "kind": "read",
+      "input": 946,
+      "output": 222
+    },
+    {
+      "kind": "chat",
+      "input": 6862,
+      "output": 39
+    },
+    {
+      "kind": "chat",
+      "input": 6932,
+      "output": 100
+    },
+    {
+      "kind": "person",
+      "input": 475,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 5235,
+      "output": 29
+    }
+  ],
+  "error": null
+}

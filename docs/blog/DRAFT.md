@@ -108,7 +108,21 @@ One check did clearly help. We made 6 bills of three pages and left the last pag
 
 [PICTURE: a three page sample bill with page 3 removed. Our own invented bill]
 
-The same test showed a bug of ours. A discount printed as "-5,000" gets added instead of taken off. It is not fixed as I write this.
+The same test showed a bug of ours. A discount printed as "-5,000" gets added instead of taken off. It is fixed in the code now, not online yet.
+
+## Can a talk make a better rule?
+
+Trying rules on good papers gave me an idea. You drop a few papers into a chat and say what matters. The AI looks, recommends a check and writes the rule. Code still decides.
+
+The first test went badly. The AI's advice was good, but it often lost one bracket in a long formula. My app refused the rule and gave an error that explained nothing. So a person could say "yes, add it" and save a rule without that check.
+
+I had the error passed back to the AI. An adviser agent added a better idea: let the AI write only the new check, and let code join it to the rule. On the same papers, refused rules went from 16 of 29 to 0 of 17.
+
+It still missed my marks. Of 12 bad papers, the simple rule passed 6. After the talk it was 5 with a lazy person and 4 with one who takes advice. Two or three good papers became "not sure".
+
+The best moment was a plain question: "Is there anything else you check by hand?" One person said both signatures must be there, and an unsigned agreement was caught. The other did not say it, and it passed.
+
+The persons were played by an AI, and we had already seen these papers. So this shows that the fix works, not that the chat is good on new papers. It is not online yet.
 
 ## The bug only random papers found
 
@@ -124,8 +138,6 @@ No review and none of our more than a thousand tests had seen it. It is fixed.
 - **Save the raw answers.** That is how we found the blurred header.
 - **Test with things you did not make.** Our own clean samples looked fine.
 - **Try a stricter rule on good papers**, not only on bad ones.
-
-This last point is behind what I plan to build next, a rule helper. It is planned, not done. My idea: you add a few example papers while you write a rule, get a safer rule, and keep tuning it. Claude suggested how: code looks for extra checks, you mark each example first, and every change is tried on all of them.
 
 ## Who did what
 
@@ -168,9 +180,9 @@ Short names: TS = `docs/blog/TEST_STORY.md`, PA = `eval/results/public_app/`, FD
 | 15 of 15, 5 of 15, 1 of 15 | BR README.md, second table |
 | "Not visible" on 14 of 15 | BR README.md, report.md |
 | 6 bills, 3 pages; 6 of 6 wrong passes to 0 of 6, "not sure"; expected before the run | BR README.md, report.md; `eval/better_rules/PLAN.md` |
-| Discount bug, not fixed | BR README.md; W; LOG, 30 December |
+| Discount bug, fixed in code, not online | BR README.md; W; LOG, 30 December |
 | Cement 10, 8, 7; more than a thousand tests; fixed | TS, test 10 |
-| Helper: owner's idea and Claude's suggestion, planned | `docs/plans/2026-12-30-rule-helper.md` |
+| Conversation: 16 of 29 to 0 of 17 refused, 6 to 5 and 4 of 12, 12 to 10 and 9 of 14 | `eval/results/conversation/README.md` |
 | Who did what | TS, "Who decided what" |
 
 **For the owner to check before using**

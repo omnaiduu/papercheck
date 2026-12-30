@@ -1,0 +1,421 @@
+{
+  "id": "t-rental",
+  "commit": "80c1204ed21497ad627f3fb45f281d90e646cf17",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "check our rental agreements, the deposit shouldnt be more than 40,000"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-a247569f39bfbfbb",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Nothing else",
+              "Both signatures must be there",
+              "Start date must be before end date"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Nothing else",
+              "Both signatures must be there",
+              "Start date must be before end date"
+            ]
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "These are two plant hire / rental agreements. You want the security deposit to be at most 40,000.\n\nBefore I set the rule: is there anything else you check by hand on these agreements?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "both signatures must be there"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-99065d1ba4078f22",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Nothing else",
+              "The hire dates must be filled in",
+              "The deposit must match the total"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Nothing else",
+              "The hire dates must be filled in",
+              "The deposit must match the total"
+            ]
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Got it — both signatures must be present. Anything else you look at, or is that all?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "nothing else"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-91b5595ccb926dd7",
+          "state": "output-available",
+          "input": {
+            "name": "Rental agreement deposit",
+            "sentence": "On a rental agreement the security deposit must be at most 40,000, and both signatures must be there.",
+            "documents": [
+              {
+                "key": "agreement",
+                "label": "Rental agreement",
+                "description": "A plant hire or rental agreement with a security deposit and signature lines for both parties"
+              }
+            ],
+            "fields": [
+              {
+                "name": "agreement.deposit",
+                "type": "money",
+                "description": "Security deposit amount"
+              },
+              {
+                "name": "agreement.party1_signed",
+                "type": "boolean",
+                "description": "First party signature is there"
+              },
+              {
+                "name": "agreement.party2_signed",
+                "type": "boolean",
+                "description": "Second party signature is there"
+              }
+            ],
+            "formula": {
+              "and": [
+                {
+                  "le": [
+                    {
+                      "field": "agreement.deposit"
+                    },
+                    {
+                      "const": 40000
+                    }
+                  ]
+                },
+                {
+                  "is_true": {
+                    "field": "agreement.party1_signed"
+                  }
+                },
+                {
+                  "is_true": {
+                    "field": "agreement.party2_signed"
+                  }
+                }
+              ]
+            },
+            "actions": []
+          },
+          "output": {
+            "definition": {
+              "name": "Rental agreement deposit",
+              "sentence": "On a rental agreement the security deposit must be at most 40,000, and both signatures must be there.",
+              "documents": [
+                {
+                  "key": "agreement",
+                  "label": "Rental agreement",
+                  "description": "A plant hire or rental agreement with a security deposit and signature lines for both parties"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "agreement.deposit",
+                  "type": "money",
+                  "description": "Security deposit amount"
+                },
+                {
+                  "name": "agreement.party1_signed",
+                  "type": "boolean",
+                  "description": "First party signature is there"
+                },
+                {
+                  "name": "agreement.party2_signed",
+                  "type": "boolean",
+                  "description": "Second party signature is there"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "le": [
+                      {
+                        "field": "agreement.deposit"
+                      },
+                      {
+                        "const": 40000
+                      }
+                    ]
+                  },
+                  {
+                    "is_true": {
+                      "field": "agreement.party1_signed"
+                    }
+                  },
+                  {
+                    "is_true": {
+                      "field": "agreement.party2_signed"
+                    }
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "Security deposit amount is not more than 40,000.",
+              "First party signature is there.",
+              "Second party signature is there.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "problem",
+                "reason": "Security deposit amount is 67,500, more than 40,000.",
+                "findings": [
+                  "Security deposit amount is 67,500, more than 40,000."
+                ]
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "The rule works on your two agreements:\n\n- Paper 1 passes — deposit is within 40,000 and both signatures are there.\n- Paper 2 is a problem — the deposit is 67,500, over the 40,000 limit.\n\nIs that right?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-9608999651422ff6",
+          "state": "output-available",
+          "input": {
+            "name": "Rental agreement deposit"
+          },
+          "output": {
+            "workflowId": "t-rental",
+            "name": "Rental agreement deposit"
+          },
+          "approval": {
+            "id": "aitxt-qhiZMa3qZoyirA9upmgNvDLf",
+            "signature": "EsawwDvTOKM7juFdA16rMv-UOf3ruE1KcX6bv32SV0c",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Rental agreement deposit",
+    "sentence": "On a rental agreement the security deposit must be at most 40,000, and both signatures must be there.",
+    "documents": [
+      {
+        "key": "agreement",
+        "label": "Rental agreement",
+        "description": "A plant hire or rental agreement with a security deposit and signature lines for both parties"
+      }
+    ],
+    "fields": [
+      {
+        "name": "agreement.deposit",
+        "type": "money",
+        "description": "Security deposit amount"
+      },
+      {
+        "name": "agreement.party1_signed",
+        "type": "boolean",
+        "description": "First party signature is there"
+      },
+      {
+        "name": "agreement.party2_signed",
+        "type": "boolean",
+        "description": "Second party signature is there"
+      }
+    ],
+    "formula": {
+      "and": [
+        {
+          "le": [
+            {
+              "field": "agreement.deposit"
+            },
+            {
+              "const": 40000
+            }
+          ]
+        },
+        {
+          "is_true": {
+            "field": "agreement.party1_signed"
+          }
+        },
+        {
+          "is_true": {
+            "field": "agreement.party2_signed"
+          }
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 9147,
+      "output": 47
+    },
+    {
+      "kind": "chat",
+      "input": 9232,
+      "output": 46
+    },
+    {
+      "kind": "person",
+      "input": 318,
+      "output": 6
+    },
+    {
+      "kind": "chat",
+      "input": 4901,
+      "output": 48
+    },
+    {
+      "kind": "chat",
+      "input": 4988,
+      "output": 21
+    },
+    {
+      "kind": "person",
+      "input": 372,
+      "output": 3
+    },
+    {
+      "kind": "chat",
+      "input": 4937,
+      "output": 283
+    },
+    {
+      "kind": "read",
+      "input": 2536,
+      "output": 2048
+    },
+    {
+      "kind": "read",
+      "input": 2536,
+      "output": 112
+    },
+    {
+      "kind": "read",
+      "input": 2536,
+      "output": 82
+    },
+    {
+      "kind": "chat",
+      "input": 5364,
+      "output": 68
+    },
+    {
+      "kind": "person",
+      "input": 549,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 5284,
+      "output": 29
+    }
+  ],
+  "error": null
+}

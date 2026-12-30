@@ -8,10 +8,10 @@ For the next person or agent. Last updated 30 December 2026.
 - **Online**, last updated on 29 December at about 11:30 UTC: the app in [`app/`](../app/README.md), at https://papercheck.cloudcreatr2879.workers.dev, with four sample workflows and real Qwen on Cloudflare. Visitors use it without a login, and what they make is deleted after 24 hours.
 - **In that update:** the last five review bugs, tRPC, Drizzle, one Zod description of a workflow, clearer screens, tools for coding agents (`npm run check`, the GitHub check, [`AGENTS.md`](../AGENTS.md)), and a doubt for each value and list instead of the whole page. 1,369 automated tests pass.
 - **Real email works** for the owner, tried with one real photo.
-- **Not proven:** accuracy on new papers and real photos. The new receipts reader missed three of five marks. Online, one visitor's path was tried with real Qwen, from typed rule to result; a visitor's email and the timed deletion were not.
+- **Not proven:** accuracy on new papers and real photos. The new receipts reader missed three of five marks. Online, one visitor's path was tried with real Qwen, from typed rule to result; a visitor's email and the deletion after 24 hours were checked on 30 December and work.
 - **Weakest where a needed line is hidden** and the rest looks complete: [`WEAKNESSES.md`](WEAKNESSES.md).
 - **Better-rule test done, 30 December** ($0.49, machine deleted): stricter rules made good receipts fail; "items add up to the printed total" stopped every bill with a forgotten page. [Result](../eval/results/better_rules/README.md).
-- **Making a rule in a conversation** (agent with tools, Vercel AI SDK), the discount fix and the new chat screen: built, **not online**. The test with real Qwen missed its marks ([result](../eval/results/conversation/README.md)); the faults found are fixed and not tested again.
+- **Making a rule in a conversation** (agent with tools, Vercel AI SDK), the discount fix and the new chat screen: built, **not online**. Tested twice with real Qwen ([result](../eval/results/conversation/README.md)). The second time no rule was refused and no agreed check was lost, but the marks were missed again. Suggested next, not decided: code that lets no check in without a question, and "not sure" for a printed discount that the rule does not use.
 - **Branches:** `main` is the default branch.
 - **Known gap:** when part of a table is hidden and held a second claim on a row, an "at least one row" rule can still be sure.
 
@@ -23,7 +23,7 @@ For the next person or agent. Last updated 30 December 2026.
 
 ## Tests with real Qwen, 29 December 2026
 
-The machines of these tests and of the better-rule test of 30 December ($0.49) are confirmed deleted. $0.89 of credit is left after the conversation test of the same day.
+The machines of these tests and of the better-rule test of 30 December ($0.49) are confirmed deleted. So are those of the two conversation tests of 30 December ($0.80 and $0.48). About $0.41 of credit is left.
 
 - **Public test** ($0.77): orders reached all marks, receipts missed two. [Results](../eval/results/public_app/README.md).
 - **Doubt on each value and list** ($0.69, plus $0.19 for a failed start): of 60 clear receipts 44 were answered right (old reader: 5) and none wrong. With a covered item row 3 of 40 passed (old: 1), with a covered total 3 of 20 (old: 1). Three of five marks missed. [Results](../eval/results/field_doubt/README.md).

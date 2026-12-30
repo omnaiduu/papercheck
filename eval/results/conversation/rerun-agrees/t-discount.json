@@ -1,0 +1,779 @@
+{
+  "id": "t-discount",
+  "commit": "80c1204ed21497ad627f3fb45f281d90e646cf17",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "make sure the items add up to the total"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "These are two shop receipts with item lines, per-item discounts, and a subtotal and total.\n\nBefore I build the rule, what else do you check by hand on these receipts?",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-8f9d205179b254d0",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Nothing else",
+              "Cash and change must match",
+              "Total must be under a limit"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Nothing else",
+              "Cash and change must match",
+              "Total must be under a limit"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Nothing else"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-look_again",
+          "toolCallId": "chatcmpl-tool-9d1e88582501603b",
+          "state": "output-available",
+          "input": {
+            "paper": 1,
+            "question": "List every printed line: each item with its price, any per-item discount, subtotal, any discount line, and the total."
+          },
+          "output": {
+            "paper": 1,
+            "seen": "1X AREM - AREM @8000 8,000, 1X LEMPER @9000 9,000, 1X PLASTIK KECIL @0 0, SUBTOTAL 10,200, TOTAL 10,200"
+          }
+        },
+        {
+          "type": "tool-look_again",
+          "toolCallId": "chatcmpl-tool-bd6c57fe8cc675d1",
+          "state": "output-available",
+          "input": {
+            "paper": 2,
+            "question": "List every printed line: each item with its price, any per-item discount, subtotal, any discount line, and the total."
+          },
+          "output": {
+            "paper": 2,
+            "seen": "2X @9,000, RISOL ROGUT 18,000, DISC ITEM -30.000% AMOUNT -5,400, MIKA KCL 0, PLASTIK 25 0, SUBTOTAL 12,600, TOTAL 12,600, CASH 100,700, CHANGE 88,100"
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-961e9ed9b3c9f5a7",
+          "state": "output-available",
+          "input": {
+            "name": "Items add up to total",
+            "sentence": "The item lines, after any per-item discount, must add up to the printed total.",
+            "documents": [
+              {
+                "key": "receipt",
+                "label": "Receipt",
+                "description": "A shop receipt with item lines, a subtotal and a total"
+              }
+            ],
+            "fields": [
+              {
+                "name": "receipt.items",
+                "type": "table",
+                "description": "The item lines of the receipt",
+                "itemColumn": "name",
+                "columns": [
+                  {
+                    "name": "name",
+                    "type": "text",
+                    "description": "Name of the item"
+                  },
+                  {
+                    "name": "amount",
+                    "type": "money",
+                    "description": "Price of the line"
+                  },
+                  {
+                    "name": "discount",
+                    "type": "money",
+                    "description": "Discount printed on the line, if any"
+                  }
+                ]
+              },
+              {
+                "name": "receipt.total",
+                "type": "money",
+                "description": "Total to pay"
+              }
+            ],
+            "formula": {
+              "eq": [
+                {
+                  "field": "receipt.total"
+                },
+                {
+                  "sub": [
+                    {
+                      "sum": {
+                        "table": "receipt.items",
+                        "col": "amount",
+                        "where": {
+                          "present": {
+                            "col": "amount"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "taken_off": {
+                        "sum": {
+                          "table": "receipt.items",
+                          "col": "discount",
+                          "where": {
+                            "present": {
+                              "col": "discount"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "actions": []
+          },
+          "output": {
+            "definition": {
+              "name": "Items add up to total",
+              "sentence": "The item lines, after any per-item discount, must add up to the printed total.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A shop receipt with item lines, a subtotal and a total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.items",
+                  "type": "table",
+                  "description": "The item lines of the receipt",
+                  "columns": [
+                    {
+                      "name": "name",
+                      "type": "text",
+                      "description": "Name of the item"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Price of the line"
+                    },
+                    {
+                      "name": "discount",
+                      "type": "money",
+                      "description": "Discount printed on the line, if any"
+                    }
+                  ],
+                  "itemColumn": "name"
+                },
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total to pay"
+                }
+              ],
+              "formula": {
+                "eq": [
+                  {
+                    "field": "receipt.total"
+                  },
+                  {
+                    "sub": [
+                      {
+                        "sum": {
+                          "table": "receipt.items",
+                          "col": "amount",
+                          "where": {
+                            "present": {
+                              "col": "amount"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "taken_off": {
+                          "sum": {
+                            "table": "receipt.items",
+                            "col": "discount",
+                            "where": {
+                              "present": {
+                                "col": "discount"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when this is true: total to pay is equal to the total of the price of the line column on the receipt where price of the line is there, minus ((the total of the discount printed on the line, if any column on the receipt where discount printed on the line, if any is there) without its sign).",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "not_sure",
+                "reason": "Some rows in the item lines of the receipt may be missing or read twice.",
+                "findings": [
+                  "Some rows in the item lines of the receipt may be missing or read twice."
+                ]
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-96a4e3526755bade",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Yes, add it",
+              "No, leave it out"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Yes, add it",
+              "No, leave it out"
+            ]
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "The rule adds the item lines (after per-item discounts) and compares them to the printed total. Paper 1 passes. Paper 2 is \"not sure\" because the reading model is not sure it caught every item line.\n\nOne weak point: the rule only checks the total, so if a line is missing or misread, the sum just comes out smaller and the paper can still pass. I recommend adding a check that the item lines also add up to the printed subtotal (12,600 on paper 2), so a missing line is caught. Want me to add it?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Yes, add it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-add_check",
+          "toolCallId": "chatcmpl-tool-a5c0aff5c8a0b280",
+          "state": "output-available",
+          "input": {
+            "sentence": "The item lines, after any per-item discount, must add up to the printed total, and the item lines must also add up to the printed subtotal.",
+            "fields": [
+              {
+                "name": "receipt.subtotal",
+                "type": "money",
+                "description": "Subtotal printed on the receipt"
+              }
+            ],
+            "check": {
+              "eq": [
+                {
+                  "field": "receipt.subtotal"
+                },
+                {
+                  "sub": [
+                    {
+                      "sum": {
+                        "table": "receipt.items",
+                        "col": "amount",
+                        "where": {
+                          "present": {
+                            "col": "amount"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "taken_off": {
+                        "sum": {
+                          "table": "receipt.items",
+                          "col": "discount",
+                          "where": {
+                            "present": {
+                              "col": "discount"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "output": {
+            "definition": {
+              "name": "Items add up to total",
+              "sentence": "The item lines, after any per-item discount, must add up to the printed total, and the item lines must also add up to the printed subtotal.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A shop receipt with item lines, a subtotal and a total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.items",
+                  "type": "table",
+                  "description": "The item lines of the receipt",
+                  "columns": [
+                    {
+                      "name": "name",
+                      "type": "text",
+                      "description": "Name of the item"
+                    },
+                    {
+                      "name": "amount",
+                      "type": "money",
+                      "description": "Price of the line"
+                    },
+                    {
+                      "name": "discount",
+                      "type": "money",
+                      "description": "Discount printed on the line, if any"
+                    }
+                  ],
+                  "itemColumn": "name"
+                },
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total to pay"
+                },
+                {
+                  "name": "receipt.subtotal",
+                  "type": "money",
+                  "description": "Subtotal printed on the receipt"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "field": "receipt.total"
+                      },
+                      {
+                        "sub": [
+                          {
+                            "sum": {
+                              "table": "receipt.items",
+                              "col": "amount",
+                              "where": {
+                                "present": {
+                                  "col": "amount"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "taken_off": {
+                              "sum": {
+                                "table": "receipt.items",
+                                "col": "discount",
+                                "where": {
+                                  "present": {
+                                    "col": "discount"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "field": "receipt.subtotal"
+                      },
+                      {
+                        "sub": [
+                          {
+                            "sum": {
+                              "table": "receipt.items",
+                              "col": "amount",
+                              "where": {
+                                "present": {
+                                  "col": "amount"
+                                }
+                              }
+                            }
+                          },
+                          {
+                            "taken_off": {
+                              "sum": {
+                                "table": "receipt.items",
+                                "col": "discount",
+                                "where": {
+                                  "present": {
+                                    "col": "discount"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "Total to pay is equal to the total of the price of the line column on the receipt where price of the line is there, minus ((the total of the discount printed on the line, if any column on the receipt where discount printed on the line, if any is there) without its sign).",
+              "Subtotal printed on the receipt is equal to the total of the price of the line column on the receipt where price of the line is there, minus ((the total of the discount printed on the line, if any column on the receipt where discount printed on the line, if any is there) without its sign).",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "not_sure",
+                "reason": "Some rows in the item lines of the receipt may be missing or read twice.",
+                "findings": [
+                  "Some rows in the item lines of the receipt may be missing or read twice."
+                ]
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Added. Paper 1 still passes. Paper 2 is still \"not sure\" because the reading model can't be sure it caught every item line, so neither sum can be confirmed.\n\nIs there anything else you want in the rule, or shall we save it as it is?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-b1088a2aa7a0fc11",
+          "state": "output-available",
+          "input": {
+            "name": "Items add up to total"
+          },
+          "output": {
+            "workflowId": "t-discount",
+            "name": "Items add up to total"
+          },
+          "approval": {
+            "id": "aitxt-pHwU9oEFFz6HweE5tVR4r7jN",
+            "signature": "IO4dhsk68KOUehUvEh9rChVjFlkg7bOOiEN8c4Nb7XQ",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Items add up to total",
+    "sentence": "The item lines, after any per-item discount, must add up to the printed total, and the item lines must also add up to the printed subtotal.",
+    "documents": [
+      {
+        "key": "receipt",
+        "label": "Receipt",
+        "description": "A shop receipt with item lines, a subtotal and a total"
+      }
+    ],
+    "fields": [
+      {
+        "name": "receipt.items",
+        "type": "table",
+        "description": "The item lines of the receipt",
+        "columns": [
+          {
+            "name": "name",
+            "type": "text",
+            "description": "Name of the item"
+          },
+          {
+            "name": "amount",
+            "type": "money",
+            "description": "Price of the line"
+          },
+          {
+            "name": "discount",
+            "type": "money",
+            "description": "Discount printed on the line, if any"
+          }
+        ],
+        "itemColumn": "name"
+      },
+      {
+        "name": "receipt.total",
+        "type": "money",
+        "description": "Total to pay"
+      },
+      {
+        "name": "receipt.subtotal",
+        "type": "money",
+        "description": "Subtotal printed on the receipt"
+      }
+    ],
+    "formula": {
+      "and": [
+        {
+          "eq": [
+            {
+              "field": "receipt.total"
+            },
+            {
+              "sub": [
+                {
+                  "sum": {
+                    "table": "receipt.items",
+                    "col": "amount",
+                    "where": {
+                      "present": {
+                        "col": "amount"
+                      }
+                    }
+                  }
+                },
+                {
+                  "taken_off": {
+                    "sum": {
+                      "table": "receipt.items",
+                      "col": "discount",
+                      "where": {
+                        "present": {
+                          "col": "discount"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "field": "receipt.subtotal"
+            },
+            {
+              "sub": [
+                {
+                  "sum": {
+                    "table": "receipt.items",
+                    "col": "amount",
+                    "where": {
+                      "present": {
+                        "col": "amount"
+                      }
+                    }
+                  }
+                },
+                {
+                  "taken_off": {
+                    "sum": {
+                      "table": "receipt.items",
+                      "col": "discount",
+                      "where": {
+                        "present": {
+                          "col": "discount"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 7038,
+      "output": 84
+    },
+    {
+      "kind": "person",
+      "input": 292,
+      "output": 3
+    },
+    {
+      "kind": "chat",
+      "input": 4880,
+      "output": 128
+    },
+    {
+      "kind": "read",
+      "input": 583,
+      "output": 82
+    },
+    {
+      "kind": "read",
+      "input": 1802,
+      "output": 108
+    },
+    {
+      "kind": "chat",
+      "input": 5210,
+      "output": 338
+    },
+    {
+      "kind": "read",
+      "input": 961,
+      "output": 356
+    },
+    {
+      "kind": "read",
+      "input": 2180,
+      "output": 618
+    },
+    {
+      "kind": "chat",
+      "input": 5711,
+      "output": 40
+    },
+    {
+      "kind": "chat",
+      "input": 5783,
+      "output": 123
+    },
+    {
+      "kind": "person",
+      "input": 567,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 5337,
+      "output": 183
+    },
+    {
+      "kind": "read",
+      "input": 978,
+      "output": 388
+    },
+    {
+      "kind": "read",
+      "input": 2197,
+      "output": 650
+    },
+    {
+      "kind": "chat",
+      "input": 5749,
+      "output": 59
+    },
+    {
+      "kind": "person",
+      "input": 829,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 5571,
+      "output": 30
+    }
+  ],
+  "error": null
+}

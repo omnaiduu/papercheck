@@ -1,0 +1,112 @@
+{
+  "id": "t-lastpage",
+  "commit": "80c1204ed21497ad627f3fb45f281d90e646cf17",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "our supplier bills. all the lines together shouldnt come to more than 200,000"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "These are three sheets of one supply account statement from Umberton Paint House. Let me join them into a single document.",
+          "state": "done"
+        },
+        {
+          "type": "tool-join_papers",
+          "toolCallId": "chatcmpl-tool-a888a28a3ae7fe35",
+          "state": "output-available",
+          "input": {
+            "papers": [
+              1,
+              2,
+              3
+            ]
+          },
+          "output": {
+            "paper": 1,
+            "now": 1
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "One document now: a 3-sheet supply account statement with item lines and a printed total of 131,756.00.\n\nYou said the lines together must not come to more than 200,000. Before I build the rule, what else do you look at by hand on these statements?",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-a12a3537c7d8edbd",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "The printed total must match the lines",
+              "The signature must be there",
+              "Nothing else"
+            ]
+          },
+          "output": {
+            "replies": [
+              "The printed total must match the lines",
+              "The signature must be there",
+              "Nothing else"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "nothing else"
+        }
+      ]
+    }
+  ],
+  "saved": null,
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 11317,
+      "output": 61
+    },
+    {
+      "kind": "chat",
+      "input": 11404,
+      "output": 118
+    },
+    {
+      "kind": "person",
+      "input": 364,
+      "output": 3
+    },
+    {
+      "kind": "chat",
+      "input": 4939,
+      "output": 349
+    },
+    {
+      "kind": "chat",
+      "input": 5316,
+      "output": 349
+    }
+  ],
+  "error": "The AI model took too long to answer."
+}

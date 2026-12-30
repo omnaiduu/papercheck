@@ -33,6 +33,7 @@ Written on 29 December 2026 for whoever writes the blog. It covers every test in
 | 9 | Doubt on each value and list | Yes | 44 of 60 clear receipts answered instead of 5; three of five marks missed |
 | 10 | Random made-up papers against our own code | No | Found a wrong pass that no review had seen |
 | 11 | Better rules (30 December) | Yes | Strict rules made good receipts fail; one check stopped a forgotten page |
+| 12 | Rule made in a conversation, two runs (30 December) | Yes | The fixes work: no rule refused, no check lost. The marks were missed twice |
 
 ## 1. First small run (28 December)
 
@@ -304,6 +305,18 @@ The app left out the second row and said pass. That row may be cement too, which
 
 **Concluded.** A stricter rule is not a better rule. A check has to be tried on good papers as well as bad ones. With tax on the receipt the model did not take the subtotal for the total (0 of 30); we cannot say why it differs from test 9, since the covers and the prompt changed. The rule helper that follows from this is only planned here.
 
+## 12. Can a talk with the AI make a better rule? (30 December)
+
+**The owner's idea:** drop papers into a chat, talk, and let the AI look, advise and write the rule. The coding agent first built a fixed list of sums instead. The owner noticed, and it was replaced.
+
+**First run.** The talk was good and the rules hardly changed. One lost bracket made our app refuse 19 of 29 rules in one of the two runs, with an error that explained nothing. So people said "yes, add it" and saved a rule without the check.
+
+**The owner's fix:** pass the error back to the AI. An adviser agent added: let the AI write only the new check, and let code join it to the rule.
+
+**Second run, same papers.** Refused: 0 of 17. Lost checks: 0. But wrong passes only went from 6 to 5 of 12 (lazy person) and to 4 (one who takes advice), and 2 or 3 good papers became "not sure". The marks were missed again.
+
+**What it taught us.** Asking "what else do you check by hand?" caught an unsigned agreement, because the person answered. When they said "nothing else", the AI could not know. And an AI told not to add checks by itself still did.
+
 ## Roads not taken
 
 | Road | Why not |
@@ -332,6 +345,8 @@ The app left out the second row and said pass. That row may be cement too, which
 | Covered rows, failed start | $0.19 |
 | Covered rows | $0.69 |
 | Better rules | $0.49 |
+| Conversation, first run | $0.80 |
+| Conversation, second run | $0.48 |
 
 The first small run is not in this table; its cost was not written down.
 
