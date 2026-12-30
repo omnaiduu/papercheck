@@ -102,7 +102,7 @@ export const releaseForGuest = (env: Env, kind: Kind, n: number, by: Counted) =>
   change(env, utcDay(), kind, -n, countersOf(kind, by))
 
 // ---------------------------------------------------------------- the AI model
-const neurons = ({ input, output }: Usage) =>
+export const neurons = ({ input, output }: Usage) =>
   input * PRICE.input + output * PRICE.output
 /** Before the call. A page image is about 1,500 tokens, and most answers are far shorter than the most they may be. */
 const guess = ({ prompt, images, schema, maxTokens }: ModelRequest) =>

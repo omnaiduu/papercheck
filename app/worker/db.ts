@@ -212,6 +212,8 @@ export function workflowFor(
 /** The column as it is stored, to be read row by row. */
 const asText = (column: SQLiteColumn) => sql<string>`${column}`
 const Seen = z.record(z.string(), z.unknown())
+/** As it stands in the stored definition of a conversation that has no rule yet. */
+const NO_RULE_TEXT = `"sentence":${JSON.stringify(NO_RULE.sentence)}`
 const ListedShape = DefinitionShape.pick({
   name: true,
   sentence: true,
@@ -250,7 +252,7 @@ export async function listWorkflows(
     .all()
   // A conversation that has no rule yet is not shown as a workflow
   const made = rows.filter(
-    (w) => w.status !== "draft" || !w.definition.includes(NO_RULE.sentence)
+    (w) => w.status !== "draft" || !w.definition.includes(NO_RULE_TEXT)
   )
   return readable(made, (w) => {
     const def = readJson(ListedShape, w.definition, "workflows.definition")
@@ -278,7 +280,7 @@ export async function workflowNames(env: Env, guest: string | null) {
     .where(
       and(
         isValue(workflows.guest, guest),
-        sql`instr(${workflows.definition}, ${NO_RULE.sentence}) = 0`
+        sql`instr(${workflows.definition}, ${NO_RULE_TEXT}) = 0`
       )
     )
     .orderBy(desc(workflows.updated_at))

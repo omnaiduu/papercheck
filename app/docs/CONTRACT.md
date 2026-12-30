@@ -240,39 +240,7 @@ On the home page a visitor sees their own workflows first, then those to try, th
 - Upload field names are literally `files[]`, `documents`, `mode`, `expected`, `name`.
 - A run is started by the Durable Object named after the run id. Database setup: `cf d1 migrations apply`, then `npm run seed` loads the demo workflows.
 
-## Rule helper: reading, examples and sample receipts
-
-Shapes are in `shared/helper-types.ts`. An example is a test case with its newest finished run.
-
-| tRPC call, input | Who | Answer |
-|---|---|---|
-| `tests.look` `{ workflowId }` | maker, owner | `ExtraAmount[]`, also stored with each test case |
-| `tests.runAll` `{ workflowId, alsoRead? }` | maker, owner | with `alsoRead` the named amounts are read too |
-| `tests.setExpected` `{ id, expected }` | maker, owner | nothing |
-| `tests.examples` `{ workflowId }` | any | `Example[]` of the test cases that `tests.list` shows; one without a finished run is left out |
-| `tests.trySamples` | any | `{ workflowId }` of a new draft with three sample receipts |
-
-For these calls a workflow of another visitor does not exist (404).
-
-**Extra amounts** (`runs.also_read`) are money fields that are read after the rule's own. They never change a verdict: the engine looks only at the formula, and the rule's numbers are parsed without regard to the extra ones. A run without them sends the request it sent before. Their fields are added to the model's request, so a reply that does not fit can lose the whole page, which gives "not sure". `runs.get` leaves them out. `tests.examples` shows only those named on a test paper that the viewer may see. After a `runAll` without `alsoRead` the newest readings hold only what the rule needs.
-
-**Naming** (`tests.look`) is one request (tag `look`) with the pictures of at most 3 examples of one page, made in a Durable Object. Making page images reads nothing and counts no pages. The request counts in the daily limits. The model answers `{ papers: [{ paper, amounts: [{ label, kind }] }] }`, never a value. A label is text from a paper: code keeps letters, digits, spaces and `. % ( ) -`, at most 40 characters, 6 amounts for a paper and 10 in all. The field name is made by code (`<paper>.also_<words>`) and is never one that the rule declares, unless the rule took up that amount. A label with letters outside ASCII gets a short mark of the whole label in its name, so that two of them never share one. A label reaches a prompt only inside the description of its field. Naming again replaces the list, but keeps what the rule uses.
-
-**Sample receipts** (`public/samples/receipt-1.png` to `3`, invented; rule and known values in `seed/samples.json`): `tests.trySamples` copies them for this person, with a draft ("the total is at most 55,000"), three marked tests and finished runs made by code from the saved values. It works in a Durable Object. It asks the model nothing and counts no pages; it counts as one save. Everything goes after 24 hours like the rest.
-
-## Rule helper (`shared/helper.ts`)
-
-Pure code for the browser and the Worker; the shapes of an example paper are in `shared/helper-types.ts`. Every answer comes from `evaluate`.
-
-- `suggestChecks(def, examples)`: at most 3 sums, one for each of: subtotal + tax (+ service) (- discount) = total; items = subtotal; items (+ tax) (- discount) = total. Offered only when the sum comes out exactly on at least 2 papers marked "pass", each added amount among them, and never when it turns a paper that is marked "pass" and passes now into anything else. Not offered when the rule already ties the same two amounts, or the other offers already do.
-- An amount (subtotal, tax, service, discount) printed on every example is required, so a paper without it gives "not sure". One that some example marked "pass" lacks counts only when printed (a paper marked otherwise does not show that, its missing line may be the fault): one `if` over `present` / `missing` for each way. The sentence says both. A value that cannot be read gives "not sure".
-- The suggested definition is `{ and: [the rule, the check] }`, so it never passes what the rule alone did not. It passes `validateDefinition`, and the sentence gets the check in words.
-- Which amount is which: the kind of an extra amount, or for the rule's own money fields the words of their name and description.
-- `fits` are papers where the sum was worked out and came out right; `misfits` are papers where the check alone does not pass.
-- `tryBroken`: wrong copies of the examples (the subtotal, the first item or another amount as the total; a photo cut off under the subtotal; the last item left out), only where the change is really wrong. The cut-off copy still passes when some good example lacks the tax, so that it counts only when printed.
-- `loosened`: papers marked "problem" that pass now and did not before. `borrowedNumbers`: numbers in the rule that equal a value read from an example, or a number in the label of an amount, and that the person never typed, in any way of writing them; 0, 1, 2 and 100 never count.
-
-## The AI SDK and `POST /api/chat`
+## The AI SDK
 
 **The model** is still asked through `Model` (`worker/model.ts`); `MODEL=fake` and the tests replace it there. Behind it is the AI SDK with `createAI` from `agents/models/ai-sdk`.
 
@@ -281,39 +249,55 @@ Pure code for the browser and the Worker; the shapes of an example paper are in 
 - The SDK's errors hold the whole request, so they never become the `cause` of a `ModelError`.
 - Each request's schema and check come from one Zod schema (`jsonOf`, `completeJson`).
 
-**`POST /api/chat`** (`worker/chat-route.ts`), for `useChat`. JSON `{ messages: UIMessage[], workflowId?, draft? }`, at most 1 MB. Same checks and limits as the tRPC call `chat`: both use `worker/talk.ts`.
+**The tRPC call `chat`** (`worker/talk.ts`, `worker/chat.ts`) is one question or one draft, as it was. The website no longer uses it; tests that must not be edited do.
 
-- Only roles `user` and `assistant`; any other is 422. Only `text` parts are read. Files, tools and data parts from outside are ignored.
-- At most 60 messages of 8,000 characters each.
-- Answer: a UI message stream with one text part (the reply's `message`) and one `data-reply` part (the `ChatReply`), made after the whole answer is there.
-- Refusals are `{ error: { code, message } }` with their status, in the same words as elsewhere.
-- `withExamples: true` (with a `workflowId`) lets the chat learn from the example papers, see below. The server makes the summary itself; nothing of it is taken from the browser.
+## The conversation that makes a rule
 
-The website uses this address. The tRPC call `chat` stays for now: tests that must not be edited use it.
+The person drops papers into a chat and talks; the AI looks, recommends and proposes a rule; code tries it on the papers; the person saves it with one click. **AI reads and suggests, code decides**: a verdict exists only in a tool output, and it comes from the engine.
 
-## Rule helper: near misses and what an amount is
+Shapes: `shared/chat-types.ts`. `worker/agent.ts` is the loop (`ToolLoopAgent`, typed tool parts), a plain function without database or Worker. `worker/judge.ts` tries a rule on papers. `worker/desk.ts` gives them the workflow, the papers, the limits and the save, inside the Durable Object `chat:<workflowId>`. The web request only checks access.
 
-A check that would make a paper marked "pass" fail is never offered. `nearMisses(def, examples)` in `shared/helper.ts` gives at most 2 sums to ask about instead: `{ id, sentence, fits, misses: [{ testId, difference, candidates }] }`.
+**`POST /api/chat`** (`worker/chat-route.ts`), for `useChat`: `{ messages, workflowId, draft?, newPapers? }`, at most 1 MB.
 
-- `misses` are papers marked "pass" where every amount of the sum is read and it does not come out. `difference` is the sum minus the printed end. `candidates` are the extra amounts of that paper, not in the sum and not a total, whose size is the difference. It may be empty.
-- A sum is asked about only when it comes out on at least 2 papers, one of them marked "pass" at least, and there are 2 good papers for it counting the misses that have a candidate. So one good paper, a problem paper with a right sum and a good paper with a candidate are enough.
-- Nothing is asked about amounts that the rule ties already or that an offered sum ties.
+- Only the maker of the workflow and the owner. A workflow of another visitor does not exist (404).
+- Only roles `user` and `assistant`, at most 60 messages, 8,000 characters for a message of the person (413). A visitor's conversation has at most 12,000 characters of words and 32,000 of draft.
+- Of the messages only the text is read. **Tool parts that come back from a browser are not trusted**: results are worked out again from the database and the draft. The one exception is the answer to a save card, see below.
+- The answer is a UI message stream: words as they come, and tool parts. A failure in the middle is an `error` chunk with a plain sentence, never the error itself (it holds the request, and that holds the paper).
 
-`tests.setKind({ workflowId, field, kind })`, for the maker and the owner: sets the kind of a named amount on every example that has it. No model call. 404 for a workflow of another visitor or a name no example has, 403 for a visitor on the owner's public workflow. Naming again (`tests.look`) replaces the kinds with the model's.
+**The papers** of a conversation are the test papers of the workflow, numbered in the order added: at most 5 and 8 pages, the rest is named to the AI as over the limit. So they are as private as test papers and go after 24 hours with everything of a visitor. A conversation begins with a draft of the definition `NO_RULE`: the upload route, access and deleting then work as they are, with no second kind of storage. Such a draft is in no list, cannot go live and is never run. A test paper added with `expected: "not_sure"` has its page images made at once, and the answer says how many `pages` it has.
 
-In the sample receipts MEMBER SAVE starts as "other", so that a person sees the question: subtotal plus tax is 5,000 too high on receipt 3.
+**Tools** (inputs in Zod, outputs in `ChatTools`):
 
-## Rule helper: the chat learns from examples
+| Tool | What the code does |
+|---|---|
+| `propose_rule({ definition })` | `validateDefinition`, invented addresses and workflows, discount guard, a visitor's emails and webhooks left out, then it is tried, and refused when it holds a number read from a paper that the person never typed. Errors go back to the AI, which corrects itself |
+| `try_rule()` | the present rule on the papers |
+| `look_again({ paper, question })` | one request with the pictures of that paper |
+| `note_paper({ paper, is, why? })` | stored as the test's `expected` (`pass` or `problem`); `why` is not stored. Every later result names the papers called a problem that pass |
+| `save_rule({ name })` | waits for the person (`toolApproval`), see below |
+| `suggest_replies({ replies })` | at most 3 short answers to tap |
 
-`POST /api/chat` (and the tRPC call `chat`) with `withExamples: true` and a `workflowId`. Without a saved workflow, or without an example that has a finished run, the chat is as before. Only who may change the workflow can ask, so another visitor's examples never get in.
+**Trying** uses the reader, matching, questions and engine of a run. What was read, sorted, matched and answered is kept with the test paper (`test_cases.seen`), so a change that needs no new value asks nothing. With one kind of paper each paper is that kind; with several it is sorted, and papers whose kinds are all different are checked together as one set. A paper the model could not read is "not sure".
 
-- **Told to the model** (`summarizeExamples`, `worker/helper.ts`): for at most 3 examples, `Example 1` and so on, the person's mark, the verdict of the draft on screen, and each amount that was read: field name, cleaned label, kind, status and number. One line of JSON, marked as data. No file name, no test name, no item name, no printed text.
-- The draft may use a named amount as a field of its own. Code gives it the type (money) and the description it was read with. Discounts use `taken_off`; a line that is not on every paper gets `present` and `missing`.
-- **Copied numbers** (`borrowedNumbers`): a number in the draft that was read from an example and that the person never typed, in their messages or in the rule on screen, is refused. The second question to the model says why.
-- **The reply** gets `tried` (the draft on every example) and `loosened` (testIds marked "problem" that pass now and did not before). Both are only there with a draft and examples. They report; code does not remove the draft.
-- The summary counts toward the 12,000 characters of a visitor's chat. Calls of the model count in the limits as always.
+**Saving.** `save_rule` sends an approval request signed by the AI SDK (`experimental_toolApprovalSecret`, derived from `OWNER_KEY`; it covers the tool, the call and its input). The server also keeps the definition the card showed (`workflows.pending_save`, one at a time). The click comes back as the tool part in `approval-responded`: the SDK verifies the signature, and only the kept definition is saved, checked as `workflows.update` checks it. The rule becomes a draft, the papers get their kinds, and an old or repeated card says so. No model is asked in that turn. Without an approval nothing is saved, whatever a paper or the AI says.
 
-## Rule helper: how a read amount is called
+**The model.** At most 5 steps a turn, the last without tools; a turn also ends after words followed by quick replies. Thinking off, `temperature: 0`, no retries, `collectLog: false` on every call. The instructions (`AGENT` in `worker/prompts.ts`) never change between turns, and what changes (date, papers, rule, results) stands at the end of the last message, so that the start of each request can be cached. Pictures go only with the turn that brought them.
+
+**Limits.** Every step and every reading is one request and is paid in neurons (`modelOf`, `chatModelOf`), for a visitor inside their limits. A page counts in `pages` once, when its paper comes into a conversation; reading it again does not.
+
+**What a conversation costs** (worked out from the size of the requests, not measured with the real model, cached input not counted): instructions and tools are about 3,000 input tokens, so a step is about 180 neurons, a page picture about 60 more, and reading one page about 120. Six messages about 3 papers, with two rules that need new values: about 8 steps and 6 readings, so 14 requests and about **2,800 neurons**. A visitor may make 20 requests a day, and all visitors together 6,000 neurons, which is about two such conversations. Running the saved rule on 3 papers is 3 more requests.
+
+**Sample receipts** (`tests.trySamples`): three invented receipts with a draft ("the total is at most 55,000"), marked tests and finished runs made by code from saved values, which the conversation takes over. No model call and no page counted to start.
+
+**Practice mode** (`worker/fake-chat.ts`) is a script that calls the real tools, for the sample receipts, the leave form and the sample rules in words.
+
+**`scripts/try-chat.mjs`** holds whole conversations with the same loop in Node against any OpenAI-compatible address, with a simulated person (`eval/conversation/FORMAT.md`).
+
+## A rule tried on marked papers (`shared/helper.ts`)
+
+`tryRule(def, examples)`, `loosened(before, after, examples)` (papers marked "problem" that pass now and did not before) and `borrowedNumbers(def, examples, typed)`: numbers in the rule that equal a value read from a paper and that the person never typed, in any way of writing them; 0, 1, 2 and 100 never count.
+
+## How an amount named by its printed words is called
 
 A field described as `the amount printed beside the words "X"` is called “X” in the sentences about the rule and in results ("is printed", "is not printed"). A discount taken off inside a difference is just “minus “X””. The description itself, which goes to the reader, stays as it is.
 
