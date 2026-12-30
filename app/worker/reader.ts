@@ -97,7 +97,7 @@ const HINTS: Record<FieldType, string> = {
   money: " (amount as printed)",
   date: " (date as printed)",
   boolean:
-    " (yes or no. For a signature, stamp or tick box: yes if it is there, no if its place on this page is empty, missing if this page has no place for it)",
+    " (yes or no. For a signature, stamp or tick box: yes if it is there, no if its place on this page is empty, missing if this page has no place for it. A signature need not be readable: a scrawl on its line is found, yes)",
 }
 const describe = (f: { name: string; type: FieldType; description: string }) =>
   `- ${f.name}: ${f.description}${HINTS[f.type]}`

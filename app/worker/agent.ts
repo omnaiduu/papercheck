@@ -194,6 +194,23 @@ export async function converse(
             : { errors: ["The paper could not be looked at just now."] }
         }),
     }),
+    join_papers: tool({
+      description:
+        "Make several papers one, when they are pages or photos of the same document. Give their numbers in the order of the pages. The papers get new numbers.",
+      inputSchema: z.object({ papers: z.array(z.int()) }),
+      execute: ({ papers: numbers }) =>
+        inTurn(async () => {
+          const chosen = [...new Set(numbers)].map(paperOf)
+          const [first, ...others] = chosen.filter((p) => p !== undefined)
+          if (chosen.includes(undefined) || !first || !others.length)
+            return { errors: ["Give the numbers of two or more papers."] }
+          await desk.join(first, others)
+          first.files = [first, ...others].flatMap((p) => p.files)
+          desk.papers = desk.papers.filter((p) => !others.includes(p))
+          desk.papers.forEach((p, i) => (p.number = i + 1))
+          return { paper: first.number, now: desk.papers.length }
+        }),
+    }),
     note_paper: tool({
       description:
         "Remember what the person said of a paper: fine, or a problem.",

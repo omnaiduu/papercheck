@@ -40,6 +40,8 @@ export interface Desk {
   memory(paper: DeskPaper): Memory
   /** Called after something new was remembered. */
   keep(paper: DeskPaper): Promise<void>
+  /** The others become pages of the first. Called before `papers` changes. */
+  join(first: DeskPaper, others: DeskPaper[]): Promise<void>
 }
 export interface Judged {
   paper: DeskPaper

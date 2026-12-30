@@ -471,6 +471,7 @@ const DOING = {
   "tool-propose_rule": "Writing the rule",
   "tool-try_rule": "Trying the rule on your papers",
   "tool-look_again": "Looking at a paper again",
+  "tool-join_papers": "Putting the pages together",
   "tool-note_paper": "Noting what you said",
 } as const
 

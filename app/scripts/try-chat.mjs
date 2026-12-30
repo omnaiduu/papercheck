@@ -35,6 +35,8 @@ const { values: args } = parseArgs({
     split: { type: "string" },
     priority: { type: "string" },
     only: { type: "string" },
+    /** The person says yes to a check that is recommended with a reason. PLAN.md, "Two kinds of person". */
+    agrees: { type: "boolean" },
   },
 })
 const { MODEL_URL, MODEL_KEY, MODEL_NAME } = process.env
@@ -164,7 +166,7 @@ ${told.knows.map((k) => `- ${k}`).join("\n")}
 How you write: ${told.style}
 Answer the assistant's last message only. At most 20 words. Do not suggest checks, fields or improvements yourself.
 If you are asked something that is not in what you know, say "you decide" or "not sure".
-When the rule does what you want, say "yes, save it". If there is nothing left to say, answer only DONE.`,
+${args.agrees ? 'If the assistant recommends a check and gives a reason, say yes to it.\n' : ""}When the rule does what you want, say "yes, save it". If there is nothing left to say, answer only DONE.`,
       },
       { role: "user", content: transcript },
     ],
@@ -236,6 +238,10 @@ async function hold(scenario) {
     },
     memory: (p) => memory.get(p.id) ?? memory.set(p.id, {}).get(p.id),
     keep: async () => {},
+    async join(first, others) {
+      for (const p of others)
+        memory.set(first.id, { ...memory.get(first.id), ...memory.get(p.id) })
+    },
   }
   const messages = []
   const transcript = []

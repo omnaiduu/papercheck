@@ -201,6 +201,34 @@ async function deskOf(
       image: (fileId, page) => readPageImage(env, fileId, page),
       memory: (paper) => memory.get(paper.id)!,
       keep,
+      async join(first, others) {
+        const all = [first, ...others]
+        // What was read belongs to a file. Matches and answers belong to the paper as it was
+        const seen = Object.fromEntries(
+          all.flatMap((p) =>
+            Object.entries(memory.get(p.id)!).filter(([key]) =>
+              /^(read|kind):|^counted$/.test(key)
+            )
+          )
+        )
+        memory.set(first.id, seen)
+        const files = all.flatMap(
+          (p) => rows.find((t) => t.id === p.id)?.files ?? []
+        )
+        const db = orm(env)
+        await db.batch([
+          db
+            .update(test_cases)
+            .set({ files, seen })
+            .where(eq(test_cases.id, first.id)),
+          db.delete(test_cases).where(
+            inArray(
+              test_cases.id,
+              others.map((p) => p.id)
+            )
+          ),
+        ])
+      },
     },
   }
 }

@@ -43,6 +43,19 @@ by the same model. Per scenario and in total:
 - **was the final rule valid**: it passes the app's check, and every limit and address in it was typed by the person;
 - turns, model calls, tokens.
 
+## Two kinds of person (added after DEV, before any TEST conversation)
+
+On DEV the AI named the weak point and recommended the right check, and the simulated person, told to be lazy, nearly
+always answered "no, keep it simple". So TEST is run twice with the same scenarios:
+
+- **as planned**: the marks below are for this one;
+- **agrees**: the same person, with one more line: "If the assistant recommends a check and gives a reason, say yes to
+  it." This shows if the advice is good, apart from whether people take it. The same marks are applied and reported
+  apart. It cannot turn a missed mark of the planned run into a reached one.
+
+Also changed on DEV: photos of one document that come as separate papers can be joined by the AI, and a signature
+counts as there when it cannot be read as a name (the reader called two clear signatures unreadable).
+
 ## Marks, fixed before the run
 
 Per scenario, decided by `eval.mjs`:

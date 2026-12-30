@@ -28,6 +28,8 @@ export type ChatTools = {
   /** The results card. */
   try_rule: { input: Record<string, never>; output: Tried | Refused }
   look_again: { input: { paper: number; question: string }; output: { paper: number; seen: string } | Refused }
+  /** Pages of one document that came as separate papers. The papers are numbered anew. */
+  join_papers: { input: { papers: number[] }; output: { paper: number; now: number } | Refused }
   note_paper: { input: { paper: number; is: Mark; why?: string }; output: { paper: number; is: Mark; now: Verdict | null } | Refused }
   /**
    * The save card. It waits in "approval-requested": answer with `addToolApprovalResponse` and send with
