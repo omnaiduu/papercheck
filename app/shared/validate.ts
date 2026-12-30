@@ -256,6 +256,17 @@ function checkFormula(def: WorkflowDefinition): string[] {
       case "max":
         numbers(op, several(op, arg), row, depth)
         return "number"
+      case "taken_off":
+        // Only what is printed: the size of a calculation such as min(discount, 100) would depend on the sign
+        if (
+          !isObject(arg) ||
+          !["field", "col", "sum", "matched"].some((k) => k in arg)
+        )
+          fail(
+            '"taken_off" takes one amount from the papers: a field, a column, the sum of a column or a matched column.'
+          )
+        else numbers(op, [arg], row, depth)
+        return "number"
       case "sum":
       case "count": {
         const t = table(op, arg)

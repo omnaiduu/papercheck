@@ -506,6 +506,7 @@ function setTo(v: ValueExpr, target: Plain | null, ctx: Making): boolean {
     return ("min" in v ? v.min : v.max)
       .map((x) => setTo(x, target, ctx))
       .includes(true)
+  if ("taken_off" in v) return target >= 0 && setTo(v.taken_off, target, ctx)
   if ("sum" in v) {
     const { table, col, where } = v.sum
     const inRow = { ...ctx, row: { table, index: 0 } }

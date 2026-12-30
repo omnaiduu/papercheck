@@ -262,7 +262,7 @@ describe("the rule in words", () => {
         const { [op]: arg, ...rest } = node
         if (SWAPS[op]) tryOut({ [SWAPS[op]]: arg, ...rest })
         if ("allow" in rest) tryOut({ [op]: arg })
-        if (op === "not") tryOut(arg)
+        if (op === "not" || op === "taken_off") tryOut(arg)
         if (typeof arg === "object" && arg !== null && "where" in arg) tryOut({ [op]: { ...arg, where: undefined } })
         // (a or b) and c becomes a or (b and c)
         if (Array.isArray(arg) && typeof arg[0] === "object") {

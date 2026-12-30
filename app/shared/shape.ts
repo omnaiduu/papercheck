@@ -64,6 +64,11 @@ const valueExpr = z.union([
     },
   }),
   z.object({
+    get taken_off() {
+      return ValueExpr
+    },
+  }),
+  z.object({
     sum: z.object({
       table: z.string(),
       col: z.string(),

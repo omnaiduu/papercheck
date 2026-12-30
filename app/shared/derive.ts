@@ -92,7 +92,8 @@ export function kindOf(def: Def, v: ValueExpr, row: Row): Kind | null {
     type = declared(def, { col: v.matched.col }, v.matched.table)?.type
   else {
     v satisfies Step<
-      "days" | "add" | "sub" | "mul" | "div" | "min" | "max" | "sum" | "count"
+      | ("days" | "add" | "sub" | "mul" | "div" | "min" | "max")
+      | ("taken_off" | "sum" | "count")
     >
     return "number"
   }
@@ -115,6 +116,7 @@ const HOLDS_STEPS: Record<ValueOp | ConditionOp, boolean> = {
   div: true,
   min: true,
   max: true,
+  taken_off: true,
   in: true,
   contains: true,
   eq: true,
@@ -191,7 +193,8 @@ export function fieldsUsed(def: Def): Field[] {
     else
       n satisfies Step<
         | ("const" | "today" | "days" | "add" | "sub" | "mul" | "div")
-        | ("min" | "max" | "and" | "or" | "not" | "if" | "in" | "contains")
+        | ("min" | "max" | "taken_off" | "and" | "or" | "not" | "if")
+        | ("in" | "contains")
         | (CompareOp | "ask")
       >
   })
@@ -292,7 +295,9 @@ function isLong(v: ValueExpr): boolean {
   if ("count" in v) return v.count.where !== undefined
   if ("const" in v || "field" in v || "col" in v) return false
   if ("today" in v || "matched" in v) return false
-  v satisfies Step<"days" | "add" | "sub" | "mul" | "div" | "min" | "max">
+  v satisfies Step<
+    "days" | "add" | "sub" | "mul" | "div" | "min" | "max" | "taken_off"
+  >
   return true
 }
 
@@ -327,6 +332,7 @@ export function describeValue(def: Def, v: ValueExpr, row: Row): string {
   if ("div" in v) return v.div.map(part).join(" divided by ")
   if ("min" in v) return `the smallest of ${list(v.min.map(inList))}`
   if ("max" in v) return `the largest of ${list(v.max.map(inList))}`
+  if ("taken_off" in v) return `${inList(v.taken_off)} without its sign`
   if ("sum" in v) {
     const { table, col } = v.sum
     const column = describeValue(def, { col }, table)
