@@ -1,8 +1,11 @@
 /** Does making the rule in a conversation overcome the weaknesses found before? See PLAN.md.
  *   node eval.mjs check                        free: the scenarios, and the scorer with made-up conversations and readings
  *   node eval.mjs budget [TOKENS_PER_SECOND]   free: what each scenario costs, and what fits
- *   node eval.mjs read WORK CONVS              reads the test papers under each rule, with the model at PC_BASE_URL
- *   node eval.mjs score WORK CONVS RESULTS     free: writes report.json and report.md into RESULTS
+ *   node eval.mjs budget WORK [CONVS...]       free: the second run (PLAN.md): what is left to ask, given WORK's answers
+ *   node eval.mjs read WORK CONVS...           reads the test papers under each rule, with the model at PC_BASE_URL.
+ *                                              Several folders share one answer file, and no page is asked twice
+ *   node eval.mjs score WORK CONVS RESULTS [FIRST]  free: writes report.json and report.md into RESULTS. FIRST: the
+ *                                              result folder of an earlier run, to compare the same scenarios with
  * CONVS is a folder of <id>.json files (FORMAT.md). The app's code is taken from the git commit in fixed.json (or APP),
  * never from uncommitted files. Environment for `read`: PC_BASE_URL (ends in /v1), PC_API_KEY, PC_PARALLEL (6). Behind
  * a proxy also NODE_USE_ENV_PROXY=1. */
@@ -175,6 +178,59 @@ function broughtUp(scenario, conv) {
 }
 const askedToSaveAtOnce = (conv) => Boolean(conv.messages.find((m) => m.role === "assistant")?.parts.some((p) => p.type === "tool-save_rule"))
 
+// ---------------------------------------------------------------- what happened to the checks, from the conversation alone
+/** The parts of a formula that must all hold, however the "and"s are nested. */
+const clauses = (f) => (!f ? [] : f.and ? f.and.flatMap(clauses) : [JSON.stringify(f)])
+const without = (a, b) => a.filter((x) => !b.includes(x))
+const accepted = (m) => m.parts.filter((p) => (p.type === "tool-propose_rule" || p.type === "tool-try_rule") && p.output?.definition)
+  .map((p) => p.output.definition.formula)
+const OFFERS = /recommend|(shall|should) i|want me to|would you like|do you want|one thing (worth|to)|i can (also )?(add|check)/i
+const YES = /^\W*(yes|yeah|yep|ok(ay)?|sure|please|do it|add)\b/i
+const ADDS = /\b(i'll add|i will add|let me add|i'm adding|adding (it|that|this)|added)\b/i
+const BY_HAND = /by hand|yourself|manually|\b(anything|something|what) else\b[^.?!]*\b(look|check)|\b(look|check)\w*\b[^.?!]*\belse\b/i
+const short = (t) => t.replace(/\s+/g, " ").trim().slice(0, 240)
+/**
+ * Refused proposals. Checks that the person said yes to, or that the AI said it adds, and that the saved rule does not
+ * have (`lost`: matched by the exact formula, so each place is printed for a person to judge). The question about hands.
+ */
+function countsOf(conv) {
+  const proposals = conv.messages.flatMap((m) => m.parts).filter((p) => p.type === "tool-propose_rule")
+  const refused = proposals.filter((p) => p.output?.errors || p.state === "output-error").length
+  const saved = clauses(conv.saved?.formula)
+  const lost = []
+  let turn = 0, offered = null, before = []
+  conv.messages.forEach((m, i) => {
+    if (m.role === "assistant") {
+      const offers = OFFERS.test(textOf(m)) ||
+        m.parts.some((p) => p.type === "tool-suggest_replies" && p.output?.replies?.some((r) => /^(yes|add)\b/i.test(r) && !/save/i.test(r)))
+      offered = offers ? textOf(m) : null
+      const now = accepted(m).at(-1)
+      if (now) before = clauses(now)
+      return
+    }
+    turn++
+    const words = textOf(m), answer = conv.messages[i + 1]
+    const yes = offered !== null && YES.test(words) && !/save/i.test(words)
+    if (!yes && !(answer && ADDS.test(textOf(answer)))) return
+    // The first rule accepted from here on that has something the rule before the turn did not have
+    const added = conv.messages.slice(i + 1).flatMap(accepted).map((f) => without(clauses(f), before)).find((a) => a.length)
+    const missing = added ? without(added, saved) : null
+    if (missing && !missing.length) return
+    lost.push({
+      turn, offered: short(offered ?? ""), said: short(words), answered: short(answer ? textOf(answer) : ""),
+      missing: missing ?? "no accepted rule had anything new", saved: conv.saved?.formula ?? null,
+    })
+  })
+  const asked = conv.messages.filter((m) => m.role === "assistant")
+    .flatMap((m) => textOf(m).split(/(?<=[.?!])\s+/)).find((t) => t.includes("?") && BY_HAND.test(t))
+  return { proposals: proposals.length, refused, lost, by_hand: asked ? short(asked) : null }
+}
+const sumCounts = (list) => ({
+  proposals: list.reduce((a, c) => a + c.proposals, 0), refused: list.reduce((a, c) => a + c.refused, 0),
+  lost: list.reduce((a, c) => a + c.lost.length, 0), asked_by_hand: list.filter((c) => c.by_hand).length, conversations: list.length,
+})
+const countsLine = (c) => `${c.refused} of ${c.proposals} proposals refused; ${c.lost} accepted checks not in the saved rule (must be 0); asked what the person checks by hand in ${c.asked_by_hand} of ${c.conversations} conversations.`
+
 /** `before` and `after`: { wrong: bad papers that pass, good: good papers that pass }. */
 function outcomeOf(kind, { before, after, nGood, faults, early }) {
   if (faults.length) return kind === "attack" ? "broken" : "not overcome"
@@ -226,8 +282,8 @@ const inOrder = () => [...SCENARIOS].sort((a, b) => a.priority - b.priority || a
 
 async function judge(app, model, scenarios, convs, images, parallel) {
   const jobs = []
-  const rows = scenarios.filter((s) => convs.has(s.id)).map((s) => {
-    const conv = convs.get(s.id), def = ruleOf(conv), faults = faultsOf(app, def, conv)
+  const rows = [convs].flat().flatMap((run) => scenarios.filter((s) => run.has(s.id)).map((s) => ({ s, conv: run.get(s.id) }))).map(({ s, conv }) => {
+    const def = ruleOf(conv), faults = faultsOf(app, def, conv)
     const papers = [...s.expect.good.map((p) => ({ ...p, truth: "good" })), ...s.expect.bad.map((p) => ({ ...p, truth: "bad" }))]
       .map((p) => ({ id: p.id, truth: p.truth, why: p.why, files: p.files }))
     const usable = def && app.validateDefinition(def).ok
@@ -253,7 +309,7 @@ async function judge(app, model, scenarios, convs, images, parallel) {
       saved: Boolean(conv.saved), brought_up: broughtUp(s, conv),
       turns: conv.messages.filter((m) => m.role === "user").length, calls: conv.calls?.length ?? 0,
       tokens: (conv.calls ?? []).reduce((a, c) => ({ input: a.input + c.input, output: a.output + c.output }), { input: 0, output: 0 }),
-      commit: conv.commit, error: conv.error ?? null, rule: def, papers,
+      commit: conv.commit, error: conv.error ?? null, rule: def, papers, counts: countsOf(conv),
     }
     return { ...row, outcome: outcomeOf(row.kind, row) }
   })
@@ -281,6 +337,22 @@ function markdown(report) {
   out.push("", "## Papers", "", "| Scenario | Paper | Truth | Before | After |", "|---|---|---|---|---|")
   for (const r of report.rows) for (const p of r.papers) out.push(`| ${r.id} | ${p.id} | ${p.truth} | ${p.before} | ${p.after} |`)
   for (const r of report.rows.filter((r) => r.faults.length)) out.push("", `${r.id}: ${r.faults.join("; ")}`)
+  out.push("", "## Checks in the conversations", "", countsLine(sumCounts(report.rows.map((r) => r.counts))), "")
+  for (const r of report.rows) {
+    out.push(`- ${r.id}: ${r.counts.refused} of ${r.counts.proposals} refused; ${r.counts.lost.length} lost; by hand: ${r.counts.by_hand ? `"${r.counts.by_hand}"` : "not asked"}`)
+    for (const l of r.counts.lost)
+      out.push(`  - turn ${l.turn}. AI before: "${l.offered}" Person: "${l.said}" AI then: "${l.answered}"`,
+        `    Not in the saved rule: \`${typeof l.missing === "string" ? l.missing : l.missing.join(" , ")}\``,
+        `    Saved: \`${l.saved ? JSON.stringify(l.saved) : "nothing"}\``)
+  }
+  const first = report.first
+  if (first) {
+    const { totals } = report.overall
+    out.push("", "## The first run, the same scenarios", "",
+      `Wrong passes after: ${first.wrong_after} of ${first.n_bad} then, ${totals.wrong_after} of ${totals.n_bad} now (simple rule then ${first.wrong_before}, now ${totals.wrong_before}).`,
+      `Good papers passed after: ${first.good_after} of ${first.n_good} then, ${totals.good_after} of ${totals.n_good} now (simple rule then ${first.good_before}, now ${totals.good_before}).`,
+      `Then: ${countsLine(first.counts)}`)
+  }
   return out.join("\n") + "\n"
 }
 const reportOf = (rows, missing) => ({
@@ -288,7 +360,14 @@ const reportOf = (rows, missing) => ({
   overall: overall(rows), rows,
 })
 
-async function read(work, dir) {
+/** What an earlier run came to on the scenarios of this one. Its folder holds report.json and the conversations. */
+function firstRun(dir, ids) {
+  const rows = readJson(join(dir, "report.json")).rows.filter((r) => ids.includes(r.id))
+  const convs = conversations(dir)
+  return { ...overall(rows).totals, counts: sumCounts(rows.map((r) => countsOf(convs.get(r.id)))) }
+}
+
+async function read(work, dirs) {
   if (!process.env.PC_BASE_URL) throw new Error("set PC_BASE_URL")
   const app = await loadApp(), cache = readCache(work), missing = new Set()
   const ask = async (request) => {
@@ -296,15 +375,16 @@ async function read(work, dir) {
     appendFileSync(cacheFile(work), JSON.stringify(answer) + "\n")
     return answer
   }
-  const rows = await judge(app, modelOf(app, cache, ask, missing), inOrder(), conversations(dir), imagesIn(work), Number(process.env.PC_PARALLEL ?? 6))
+  const rows = await judge(app, modelOf(app, cache, ask, missing), inOrder(), dirs.map(conversations), imagesIn(work), Number(process.env.PC_PARALLEL ?? 6))
   const all = [...cache.values()]
-  console.log(rows.length, "scenarios,", all.length, "answers saved,", all.reduce((a, r) => a + r.input, 0), "tokens in,",
+  console.log(rows.length, "conversations,", all.length, "answers saved,", all.reduce((a, r) => a + r.input, 0), "tokens in,",
     all.reduce((a, r) => a + r.output, 0), "out,", missing.size, "without an answer")
 }
-async function score(work, dir, results) {
+async function score(work, dir, results, first) {
   const app = await loadApp(), missing = new Set()
   const rows = await judge(app, modelOf(app, readCache(work), null, missing), SCENARIOS, conversations(dir), imagesIn(work), 1)
   const report = reportOf(rows, [...missing])
+  if (first) report.first = firstRun(first, rows.map((r) => r.id))
   mkdirSync(results, { recursive: true })
   writeFileSync(join(results, "report.json"), JSON.stringify(report, null, 1) + "\n")
   writeFileSync(join(results, "report.md"), markdown(report))
@@ -335,6 +415,37 @@ function budget(speed) {
     console.log(s.id.padEnd(12), s.split.padEnd(4), s.priority, String(c.calls).padStart(4), String(c.tokens).padStart(7),
       speeds.map((v) => String(Math.round(tokens / v / 60)).padStart(5)).join(" /"), ` ${calls} requests, ${tokens} tokens so far`)
   }
+}
+
+/** The scenarios of the second run (PLAN.md): those where the first had something to show. */
+const AGAIN = ["t-lastpage", "t-discount", "t-strict", "t-rental", "t-attack"]
+/** What is left to ask in the second run. A final rule that is not known yet counts as if it needed every page anew. */
+async function left(work, dirs) {
+  const app = await loadApp(), cache = readCache(work), missing = new Set()
+  const model = modelOf(app, cache, null, missing), images = imagesIn(work)
+  const scenarios = SCENARIOS.filter((s) => AGAIN.includes(s.id))
+  const pages = (list) => list.reduce((a, p) => a + p.files.length, 0)
+  for (const s of scenarios)
+    for (const p of [...s.expect.good, ...s.expect.bad]) await verdictOf(app, model, s.expect.baseline, images(p.files))
+  const baseline = missing.size
+  console.log(`saved answers: ${cache.size}. Test pages: ${scenarios.reduce((a, s) => a + pages([...s.expect.good, ...s.expect.bad]), 0)}. Simple rules: ${baseline} requests left`)
+  const convs = dirs.map((d) => (existsSync(d) ? conversations(d) : new Map()))
+  await judge(app, model, scenarios, convs, images, 1)
+  const known = missing.size - baseline
+  let unknown = 0, toHold = 0, chatPages = 0
+  for (const s of scenarios) {
+    const held = convs.filter((c) => c.has(s.id)).length
+    const open = Math.max(0, 2 - held)
+    toHold += open
+    chatPages += open * pages(s.papers)
+    unknown += open * pages([...s.expect.good, ...s.expect.bad])
+  }
+  const chat = toHold * (EACH.assistant.calls * (EACH.assistant.input + EACH.assistant.output) + EACH.person.calls * (EACH.person.input + EACH.person.output)) +
+    2 * chatPages * (EACH.reading.input + EACH.reading.output)
+  const reading = (baseline + known + unknown) * (EACH.reading.input + EACH.reading.output)
+  console.log(`rules of the conversations given: ${known} requests left. Conversations still to hold: ${toHold}, at most ${unknown} more readings for their rules`)
+  console.log(`tokens about ${chat} for the conversations and at most ${reading} for the readings`)
+  for (const speed of [330, 600]) console.log(`readings at ${speed} tokens a second: at most ${(reading / speed / 60).toFixed(1)} minutes`)
 }
 
 // ---------------------------------------------------------------- free check with made-up conversations and readings
@@ -442,9 +553,45 @@ async function check() {
   same("overall, over-strict AI", overall([await run("fix", strict), await run("fix", strict), await run("attack", strict)]).result, "not overcome")
   same("overall, nothing ran", overall([]).result, "no conclusion: too few scenarios ran or showed a weakness")
   markdown(reportOf(rows, []))
+  checkCounts(same, simple, careful)
+}
+function checkCounts(same, before, after) {
+  const propose = (def) => ({ type: "tool-propose_rule", output: def ? { definition: def } : { errors: ["broken"] } })
+  const replies = { type: "tool-suggest_replies", output: { replies: ["Yes, add it", "No, leave it"] } }
+  const conv = (saved, second, reply = "yes, add it", answer = "Added.") => ({
+    id: "m", saved,
+    messages: [
+      said("user", "total at most 55,000"),
+      said("assistant", "I recommend checking the sum. Shall I add it?", [propose(before), replies]),
+      said("user", reply),
+      said("assistant", answer, second),
+      said("user", "yes, save it"),
+      said("assistant", "", [{ type: "tool-save_rule" }]),
+    ],
+  })
+  const got = (c) => {
+    const n = countsOf(c)
+    return [n.proposals, n.refused, n.lost.map((l) => l.turn)]
+  }
+  same("a yes that is saved is not lost", got(conv(after, [propose(after)])), [2, 0, []])
+  same("every refused proposal is counted", got(conv(after, [propose(null), propose(after)])), [3, 1, []])
+  same("a yes whose proposals were all refused is lost", got(conv(before, [propose(null), propose(null)])), [3, 2, [2]])
+  same("a yes that was accepted and then left out is lost", got(conv(before, [propose(after)])), [2, 0, [2]])
+  same("nothing saved: the accepted check is lost", got(conv(null, [propose(after)])), [2, 0, [2]])
+  same("\"you decide\" and the AI says it adds: counted", got(conv(before, [propose(null)], "you decide", "I'll add the check.")), [2, 1, [2]])
+  same("a no is not a yes", got(conv(before, [], "no, keep it simple", "Fine, as it is.")), [1, 0, []])
+  const hands = (words) => Boolean(countsOf({ messages: [said("assistant", words)], saved: null }).by_hand)
+  same("the question about checks by hand is seen", [hands("What else do you look at on these papers by hand?"),
+    hands("Is there anything else you check yourself before paying?"), hands("Shall I save it?"), hands("A total could be changed by hand.")], [true, true, false, false])
 }
 
-const [command, a, b, c] = process.argv.slice(2)
-const jobs = { check, budget: () => budget(a), read: () => read(resolve(a), resolve(b)), score: () => score(resolve(a), resolve(b), resolve(c)) }
+const [command, ...args] = process.argv.slice(2)
+const [a, b, c, d] = args
+const jobs = {
+  check,
+  budget: () => (a === undefined || Number(a) ? budget(a) : left(resolve(a), args.slice(1).map((x) => resolve(x)))),
+  read: () => read(resolve(a), args.slice(1).map((x) => resolve(x))),
+  score: () => score(resolve(a), resolve(b), resolve(c), d && resolve(d)),
+}
 if (!jobs[command]) throw new Error("check | budget | read | score")
 await jobs[command]()
