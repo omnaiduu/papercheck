@@ -258,3 +258,15 @@ For these calls a workflow of another visitor does not exist (404).
 **Naming** (`tests.look`) is one request (tag `look`) with the pictures of at most 3 examples of one page, made in a Durable Object. Making page images reads nothing and counts no pages. The request counts in the daily limits. The model answers `{ papers: [{ paper, amounts: [{ label, kind }] }] }`, never a value. A label is text from a paper: code keeps letters, digits, spaces and `. % ( ) -`, at most 40 characters, 6 amounts for a paper and 10 in all. The field name is made by code (`<paper>.also_<words>`) and is never one that the rule declares, unless the rule took up that amount. A label reaches a prompt only inside the description of its field. Naming again replaces the list, but keeps what the rule uses.
 
 **Sample receipts** (`public/samples/receipt-1.png` to `3`, invented; rule and known values in `seed/samples.json`): `tests.trySamples` copies them for this person, with a draft ("the total is at most 55,000"), three marked tests and finished runs made by code from the saved values. It asks the model nothing and counts no pages; it counts as one save. Everything goes after 24 hours like the rest.
+
+## Rule helper (`shared/helper.ts`)
+
+Pure code for the browser and the Worker; the shapes of an example paper are in `shared/helper-types.ts`. Every answer comes from `evaluate`.
+
+- `suggestChecks(def, examples)`: at most 3 sums, one for each of: subtotal + tax (+ service) (- discount) = total; items = subtotal; items (+ tax) (- discount) = total. Offered only when the sum comes out exactly on at least 2 papers marked "pass", each added amount among them, and never when it turns a paper that is marked "pass" and passes now into anything else. Not offered when the rule already ties the same two amounts, or the other offers already do.
+- Tax, service and discount count only when printed, the subtotal too when it is missing on some example: the check is one `if` over `present` / `missing` for each way. A value that cannot be read still gives "not sure".
+- The suggested definition is `{ and: [the rule, the check] }`, so it never passes what the rule alone did not. It passes `validateDefinition`, and the sentence gets the check in words.
+- Which amount is which: the kind of an extra amount, or for the rule's own money fields the words of their name and description.
+- `fits` are papers where the sum was worked out and came out right; `misfits` are papers where the check alone does not pass.
+- `tryBroken`: wrong copies of the examples (the subtotal, the first item or another amount as the total; a photo cut off under the subtotal; the last item left out), only where the change is really wrong. The cut-off copy passes a sum whose tax counts only when printed.
+- `loosened`: papers marked "problem" that pass now and did not before. `borrowedNumbers`: numbers in the rule that equal a value read from an example and that the person never typed, in any way of writing them; 0, 1, 2 and 100 never count.
