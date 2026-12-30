@@ -41,7 +41,7 @@ function resultOn(
   paper: MockPaper,
   number: number
 ): PaperResult {
-  const at = { paperId: paper.id, number, findings: [] }
+  const at = { paperId: paper.id, number, findings: [], values: {} }
   if (/^receipt-\d\.png$/.test(paper.file)) {
     const { verdict, reason } = evaluate(def, {
       readings: receiptReadings(

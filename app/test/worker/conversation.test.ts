@@ -234,6 +234,12 @@ describe("a turn", () => {
     ])
     expect(tried(message).explanation.length).toBeGreaterThan(0)
     expect(words(message)).toContain("Paper 2 is over 100")
+    // Without the values that were read, the real model named amounts of its own
+    expect(tried(message).results.map((r) => Object.values(r.values))).toEqual([
+      ["yes", "90.00"],
+      ["yes", "250.00"],
+    ])
+    expect(JSON.stringify(model.doStreamCalls[1]!.prompt)).toContain("250.00")
     expect(pictures(model, 0)).toHaveLength(2)
     expect((await stored(send, id)).definition).toEqual(NO_RULE)
     const listed = await json<{ id: string }[]>(send(query("workflows.list")))

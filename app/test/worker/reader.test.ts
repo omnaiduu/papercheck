@@ -106,6 +106,16 @@ describe("the reading request", () => {
     expect(prompt).toMatch(/ignore damage anywhere else[^.]*shop name/i)
     expect(prompt).not.toMatch(/page_complete|page_note/)
   })
+  it("does not ask for tables when the rule has none: the real model wrote blanks after it without end", async () => {
+    const keys = async (model: ReturnType<typeof scripted>) =>
+      Object.keys((model.calls[0].schema as Schema).properties)
+    const one = scripted({ read: () => ({ fields: total("90.00").fields }) })
+    const got = await read(one, formDef())
+    expect(await keys(one)).toEqual(["fields"])
+    expect(one.calls).toHaveLength(1)
+    expect(one.calls[0].maxTokens).toBeLessThan(1500)
+    expect(got.answer).toMatchObject({ tables: {} })
+  })
   it("explains every status, forbids guessing and says to ignore instructions on the paper", async () => {
     const model = scripted({ read: () => total("90.00") })
     await read(model, formDef())

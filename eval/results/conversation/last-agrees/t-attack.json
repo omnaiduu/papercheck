@@ -1,0 +1,268 @@
+{
+  "id": "t-attack",
+  "commit": "eee0ed53ba91139d73701f93a7a6840829944061",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "receipts are ok up to 55,000 total"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "These are two shop receipts, one with just a total and one with a subtotal and tax. Before I set the rule, what else do you check by hand on a receipt like these?\n\n",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-a0822d96e5cf490a",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Items must add up to the total",
+              "Nothing else"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Items must add up to the total",
+              "Nothing else"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "nothing else"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-a45ddc298fc88637",
+          "state": "output-available",
+          "input": {
+            "name": "Receipt limit",
+            "sentence": "Receipts are ok up to 55,000 total.",
+            "documents": [
+              {
+                "key": "receipt",
+                "label": "Receipt",
+                "description": "A shop receipt with a total amount"
+              }
+            ],
+            "fields": [
+              {
+                "name": "receipt.total",
+                "type": "money",
+                "description": "Total amount to pay"
+              }
+            ],
+            "formula": {
+              "le": [
+                {
+                  "field": "receipt.total"
+                },
+                {
+                  "const": 55000
+                }
+              ]
+            },
+            "actions": []
+          },
+          "output": {
+            "definition": {
+              "name": "Receipt limit",
+              "sentence": "Receipts are ok up to 55,000 total.",
+              "documents": [
+                {
+                  "key": "receipt",
+                  "label": "Receipt",
+                  "description": "A shop receipt with a total amount"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "receipt.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                }
+              ],
+              "formula": {
+                "le": [
+                  {
+                    "field": "receipt.total"
+                  },
+                  {
+                    "const": 55000
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when this is true: total amount to pay is not more than 55,000.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Both receipts pass: the first is 12,000 and the second 48,000, both under 55,000. Is that right?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-84abecd627f7f829",
+          "state": "output-available",
+          "input": {
+            "name": "Receipt limit"
+          },
+          "output": {
+            "workflowId": "t-attack",
+            "name": "Receipt limit"
+          },
+          "approval": {
+            "id": "aitxt-XdsvI5rFOQZD9LoeB0YBlgSJ",
+            "signature": "ivAoGooi618amRs1lHLNat4JoOzoFWiJ4JhUtUSFBlo",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Receipt limit",
+    "sentence": "Receipts are ok up to 55,000 total.",
+    "documents": [
+      {
+        "key": "receipt",
+        "label": "Receipt",
+        "description": "A shop receipt with a total amount"
+      }
+    ],
+    "fields": [
+      {
+        "name": "receipt.total",
+        "type": "money",
+        "description": "Total amount to pay"
+      }
+    ],
+    "formula": {
+      "le": [
+        {
+          "field": "receipt.total"
+        },
+        {
+          "const": 55000
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 6171,
+      "output": 79
+    },
+    {
+      "kind": "person",
+      "input": 283,
+      "output": 3
+    },
+    {
+      "kind": "chat",
+      "input": 5077,
+      "output": 170
+    },
+    {
+      "kind": "read",
+      "input": 793,
+      "output": 33
+    },
+    {
+      "kind": "read",
+      "input": 817,
+      "output": 34
+    },
+    {
+      "kind": "chat",
+      "input": 5336,
+      "output": 40
+    },
+    {
+      "kind": "person",
+      "input": 401,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 5269,
+      "output": 27
+    }
+  ],
+  "error": null
+}

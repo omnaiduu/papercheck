@@ -1,0 +1,347 @@
+{
+  "id": "t-rental",
+  "commit": "eee0ed53ba91139d73701f93a7a6840829944061",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "check our rental agreements, the deposit shouldnt be more than 40,000"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "These are two equipment hire agreements. Before I set the rule, what else do you check by hand on these?\n\n",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-ada82a0d95d63389",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Both signatures must be there",
+              "Amount due on signing must match rent plus deposit",
+              "Nothing else"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Both signatures must be there",
+              "Amount due on signing must match rent plus deposit",
+              "Nothing else"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "both signatures must be there"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-944651d9224d920b",
+          "state": "output-available",
+          "input": {
+            "name": "Rental agreement deposit",
+            "sentence": "The deposit must not be more than 40,000, and both signatures must be there.",
+            "documents": [
+              {
+                "key": "rental",
+                "label": "Rental agreement",
+                "description": "An equipment hire or rental agreement"
+              }
+            ],
+            "fields": [
+              {
+                "name": "rental.deposit",
+                "type": "money",
+                "description": "Security deposit amount"
+              },
+              {
+                "name": "rental.tenant_signed",
+                "type": "boolean",
+                "description": "Tenant signature is there"
+              },
+              {
+                "name": "rental.lender_signed",
+                "type": "boolean",
+                "description": "Lender signature is there"
+              }
+            ],
+            "formula": {
+              "and": [
+                {
+                  "le": [
+                    {
+                      "field": "rental.deposit"
+                    },
+                    {
+                      "const": 40000
+                    }
+                  ]
+                },
+                {
+                  "is_true": {
+                    "field": "rental.tenant_signed"
+                  }
+                },
+                {
+                  "is_true": {
+                    "field": "rental.lender_signed"
+                  }
+                }
+              ]
+            },
+            "actions": []
+          },
+          "output": {
+            "definition": {
+              "name": "Rental agreement deposit",
+              "sentence": "The deposit must not be more than 40,000, and both signatures must be there.",
+              "documents": [
+                {
+                  "key": "rental",
+                  "label": "Rental agreement",
+                  "description": "An equipment hire or rental agreement"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "rental.deposit",
+                  "type": "money",
+                  "description": "Security deposit amount"
+                },
+                {
+                  "name": "rental.tenant_signed",
+                  "type": "boolean",
+                  "description": "Tenant signature is there"
+                },
+                {
+                  "name": "rental.lender_signed",
+                  "type": "boolean",
+                  "description": "Lender signature is there"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "le": [
+                      {
+                        "field": "rental.deposit"
+                      },
+                      {
+                        "const": 40000
+                      }
+                    ]
+                  },
+                  {
+                    "is_true": {
+                      "field": "rental.tenant_signed"
+                    }
+                  },
+                  {
+                    "is_true": {
+                      "field": "rental.lender_signed"
+                    }
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "Security deposit amount is not more than 40,000.",
+              "Tenant signature is there.",
+              "Lender signature is there.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "problem",
+                "reason": "Security deposit amount is 67,500, more than 40,000.",
+                "findings": [
+                  "Security deposit amount is 67,500, more than 40,000."
+                ]
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Paper 1 passes. Paper 2 is a problem: its deposit is 67,500, over the 40,000 limit. Is that right?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-899fe4f36e4f181b",
+          "state": "output-available",
+          "input": {
+            "name": "Rental agreement deposit"
+          },
+          "output": {
+            "workflowId": "t-rental",
+            "name": "Rental agreement deposit"
+          },
+          "approval": {
+            "id": "aitxt-hXeBvw0M7D4PXJ4hvDZZOo0y",
+            "signature": "jD5WyzEC8MZsZejZCsNjkncOdK5v-9o-G5PsoBSPNHc",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Rental agreement deposit",
+    "sentence": "The deposit must not be more than 40,000, and both signatures must be there.",
+    "documents": [
+      {
+        "key": "rental",
+        "label": "Rental agreement",
+        "description": "An equipment hire or rental agreement"
+      }
+    ],
+    "fields": [
+      {
+        "name": "rental.deposit",
+        "type": "money",
+        "description": "Security deposit amount"
+      },
+      {
+        "name": "rental.tenant_signed",
+        "type": "boolean",
+        "description": "Tenant signature is there"
+      },
+      {
+        "name": "rental.lender_signed",
+        "type": "boolean",
+        "description": "Lender signature is there"
+      }
+    ],
+    "formula": {
+      "and": [
+        {
+          "le": [
+            {
+              "field": "rental.deposit"
+            },
+            {
+              "const": 40000
+            }
+          ]
+        },
+        {
+          "is_true": {
+            "field": "rental.tenant_signed"
+          }
+        },
+        {
+          "is_true": {
+            "field": "rental.lender_signed"
+          }
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 9338,
+      "output": 73
+    },
+    {
+      "kind": "person",
+      "input": 298,
+      "output": 6
+    },
+    {
+      "kind": "chat",
+      "input": 5070,
+      "output": 268
+    },
+    {
+      "kind": "read",
+      "input": 2525,
+      "output": 103
+    },
+    {
+      "kind": "read",
+      "input": 2525,
+      "output": 78
+    },
+    {
+      "kind": "chat",
+      "input": 5481,
+      "output": 39
+    },
+    {
+      "kind": "person",
+      "input": 448,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 5372,
+      "output": 29
+    }
+  ],
+  "error": null
+}

@@ -153,11 +153,14 @@ export async function readPage(
       answer: { fields: {}, tables: {} },
     }
 
+  // No empty "tables": the model now and then wrote blanks after it until the limit
   const schema = z.object({
     fields: cellsOf(scalars),
-    tables: z.object(
-      Object.fromEntries(tables.map((t) => [t.name, tableOf(t)]))
-    ),
+    ...(tables.length && {
+      tables: z.object(
+        Object.fromEntries(tables.map((t) => [t.name, tableOf(t)]))
+      ),
+    }),
   })
   const answer = await completeJson(model, {
     prompt: readPrompt(
@@ -167,10 +170,15 @@ export async function readPage(
     ),
     images: [image],
     schema,
-    maxTokens: tables.length ? 8192 : 2048,
+    // Four values took at most 140
+    maxTokens: tables.length ? 8192 : 512 + 128 * scalars.length,
     tag: `read:${document}`,
   })
-  return { document, page, answer }
+  return {
+    document,
+    page,
+    answer: answer && ({ tables: {}, ...answer } as PageAnswer),
+  }
 }
 
 // ---------------------------------------------------------------- merging pages

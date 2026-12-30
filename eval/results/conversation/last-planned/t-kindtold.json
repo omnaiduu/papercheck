@@ -1,0 +1,408 @@
+{
+  "id": "t-kindtold",
+  "commit": "eee0ed53ba91139d73701f93a7a6840829944061",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "our bills, max 50,000. sometimes a quote gets mixed in by mistake"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "These are two invoices from Fernhill Tool Hire, each with a few line items and a total.\n\nYou said the total must be at most 50,000, and that a quote can slip in by mistake. On these invoices I see the title \"INVOICE\" and a number starting with \"INV-\". Which one thing should I use to tell a real invoice from a quote?\n\n",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-92e0478fdd50dec2",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "The word INVOICE in the title",
+              "The number starts with INV-",
+              "Nothing else"
+            ]
+          },
+          "output": {
+            "replies": [
+              "The word INVOICE in the title",
+              "The number starts with INV-",
+              "Nothing else"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "the number starts with inv-"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-a0a74cb498291adf",
+          "state": "output-available",
+          "input": {
+            "name": "Invoice limit",
+            "sentence": "The paper must be an invoice, with a number starting with INV-, and its total must be at most 50,000.",
+            "documents": [
+              {
+                "key": "invoice",
+                "label": "Invoice",
+                "description": "A bill from a supplier, with a number starting with INV-"
+              }
+            ],
+            "fields": [
+              {
+                "name": "invoice.number",
+                "type": "text",
+                "description": "Invoice number printed on the paper"
+              },
+              {
+                "name": "invoice.total",
+                "type": "money",
+                "description": "Total amount to pay"
+              }
+            ],
+            "formula": {
+              "and": [
+                {
+                  "and": [
+                    {
+                      "present": {
+                        "field": "invoice.number"
+                      }
+                    },
+                    {
+                      "contains": [
+                        {
+                          "field": "invoice.number"
+                        },
+                        {
+                          "const": "INV-"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "le": [
+                    {
+                      "field": "invoice.total"
+                    },
+                    {
+                      "const": 50000
+                    }
+                  ]
+                }
+              ]
+            },
+            "actions": []
+          },
+          "output": {
+            "definition": {
+              "name": "Invoice limit",
+              "sentence": "The paper must be an invoice, with a number starting with INV-, and its total must be at most 50,000.",
+              "documents": [
+                {
+                  "key": "invoice",
+                  "label": "Invoice",
+                  "description": "A bill from a supplier, with a number starting with INV-"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "invoice.number",
+                  "type": "text",
+                  "description": "Invoice number printed on the paper"
+                },
+                {
+                  "name": "invoice.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "and": [
+                      {
+                        "present": {
+                          "field": "invoice.number"
+                        }
+                      },
+                      {
+                        "contains": [
+                          {
+                            "field": "invoice.number"
+                          },
+                          {
+                            "const": "INV-"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "le": [
+                      {
+                        "field": "invoice.total"
+                      },
+                      {
+                        "const": 50000
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "Invoice number printed on the paper is there.",
+              "Invoice number printed on the paper contains “INV-”.",
+              "Total amount to pay is not more than 50,000.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Both invoices pass: each has an INV- number and a total under 50,000. A quote without an INV- number would be flagged as a problem.\n\nOne weak spot: the rule trusts the printed total alone. If a bill is cut off or a line is covered, a smaller total could be read and pass. I'd add a check that the line items add up to the printed total, so a missing or hidden line shows up. Want me to add it?\n\n",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-8f4fcd4ae6ed4e1c",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Yes, add it",
+              "No, leave it out"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Yes, add it",
+              "No, leave it out"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "no, leave it out"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Understood, the rule stays as it is: an invoice number starting with INV- and a total of at most 50,000. Both bills pass.\n\nShall I save this rule?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-8fa58d42f33ae509",
+          "state": "output-available",
+          "input": {
+            "name": "Invoice limit"
+          },
+          "output": {
+            "workflowId": "t-kindtold",
+            "name": "Invoice limit"
+          },
+          "approval": {
+            "id": "aitxt-3LK2KJhsYB1mHpHIolU2rx8q",
+            "signature": "FdRMolxxwzzy1gBveb_VUqUp7DqDbQkyTxGIwAJE-jE",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Invoice limit",
+    "sentence": "The paper must be an invoice, with a number starting with INV-, and its total must be at most 50,000.",
+    "documents": [
+      {
+        "key": "invoice",
+        "label": "Invoice",
+        "description": "A bill from a supplier, with a number starting with INV-"
+      }
+    ],
+    "fields": [
+      {
+        "name": "invoice.number",
+        "type": "text",
+        "description": "Invoice number printed on the paper"
+      },
+      {
+        "name": "invoice.total",
+        "type": "money",
+        "description": "Total amount to pay"
+      }
+    ],
+    "formula": {
+      "and": [
+        {
+          "and": [
+            {
+              "present": {
+                "field": "invoice.number"
+              }
+            },
+            {
+              "contains": [
+                {
+                  "field": "invoice.number"
+                },
+                {
+                  "const": "INV-"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "le": [
+            {
+              "field": "invoice.total"
+            },
+            {
+              "const": 50000
+            }
+          ]
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 8041,
+      "output": 130
+    },
+    {
+      "kind": "person",
+      "input": 362,
+      "output": 7
+    },
+    {
+      "kind": "chat",
+      "input": 5131,
+      "output": 251
+    },
+    {
+      "kind": "read",
+      "input": 1754,
+      "output": 56
+    },
+    {
+      "kind": "read",
+      "input": 1754,
+      "output": 56
+    },
+    {
+      "kind": "chat",
+      "input": 5496,
+      "output": 142
+    },
+    {
+      "kind": "person",
+      "input": 584,
+      "output": 6
+    },
+    {
+      "kind": "chat",
+      "input": 5477,
+      "output": 44
+    },
+    {
+      "kind": "person",
+      "input": 638,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 5538,
+      "output": 27
+    }
+  ],
+  "error": null
+}

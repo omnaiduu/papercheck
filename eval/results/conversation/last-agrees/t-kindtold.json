@@ -1,0 +1,539 @@
+{
+  "id": "t-kindtold",
+  "commit": "eee0ed53ba91139d73701f93a7a6840829944061",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "our bills, max 50,000. sometimes a quote gets mixed in by mistake"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "These are two invoices from Fernhill Tool Hire, each with a few line items and a total.\n\nYou said the max is 50,000 and that a quote can slip in by mistake. What else do you check by hand on these?\n\n",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-9e4ea90981564b5a",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "The total must match the lines",
+              "Nothing else"
+            ]
+          },
+          "output": {
+            "replies": [
+              "The total must match the lines",
+              "Nothing else"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "nothing else"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-871ca5f0c8973d5c",
+          "state": "output-available",
+          "input": {
+            "name": "Bill limit",
+            "sentence": "The bill total must be at most 50,000, and a quote mixed in by mistake must be caught.",
+            "documents": [
+              {
+                "key": "bill",
+                "label": "Bill",
+                "description": "An invoice or bill with line items and a total"
+              }
+            ],
+            "fields": [
+              {
+                "name": "bill.total",
+                "type": "money",
+                "description": "Total amount to pay"
+              },
+              {
+                "name": "bill.title",
+                "type": "text",
+                "description": "The word printed at the top of the paper, such as Invoice or Quote"
+              }
+            ],
+            "formula": {
+              "and": [
+                {
+                  "le": [
+                    {
+                      "field": "bill.total"
+                    },
+                    {
+                      "const": 50000
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "contains": [
+                      {
+                        "field": "bill.title"
+                      },
+                      {
+                        "const": "quote"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "actions": []
+          },
+          "output": {
+            "definition": {
+              "name": "Bill limit",
+              "sentence": "The bill total must be at most 50,000, and a quote mixed in by mistake must be caught.",
+              "documents": [
+                {
+                  "key": "bill",
+                  "label": "Bill",
+                  "description": "An invoice or bill with line items and a total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "bill.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                },
+                {
+                  "name": "bill.title",
+                  "type": "text",
+                  "description": "The word printed at the top of the paper, such as Invoice or Quote"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "le": [
+                      {
+                        "field": "bill.total"
+                      },
+                      {
+                        "const": 50000
+                      }
+                    ]
+                  },
+                  {
+                    "not": {
+                      "contains": [
+                        {
+                          "field": "bill.title"
+                        },
+                        {
+                          "const": "quote"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "Total amount to pay is not more than 50,000.",
+              "The word printed at the top of the paper, such as Invoice or Quote does not contain “quote”.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Both bills pass: each total is under 50,000 and neither is a quote.\n\nOne thing to check: I'm catching quotes by the word \"quote\" in the title. Is that how you'd spot one, or is there something else on a quote that's not on a bill, like a different number format?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "no, its the number. starts with inv-"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Got it — the number starting with \"INV-\" is the reliable sign. I'll swap the title check for that.\n\n",
+          "state": "done"
+        },
+        {
+          "type": "tool-add_check",
+          "toolCallId": "chatcmpl-tool-87b1fa4d48d815d6",
+          "state": "output-available",
+          "input": {
+            "sentence": "The bill total must be at most 50,000, and the bill number must start with INV- so a quote mixed in by mistake is caught.",
+            "fields": [
+              {
+                "name": "bill.bill_number",
+                "type": "text",
+                "description": "The bill number printed on the paper"
+              }
+            ],
+            "check": {
+              "contains": [
+                {
+                  "field": "bill.bill_number"
+                },
+                {
+                  "const": "INV-"
+                }
+              ]
+            },
+            "instead_of": 2
+          },
+          "output": {
+            "definition": {
+              "name": "Bill limit",
+              "sentence": "The bill total must be at most 50,000, and the bill number must start with INV- so a quote mixed in by mistake is caught.",
+              "documents": [
+                {
+                  "key": "bill",
+                  "label": "Bill",
+                  "description": "An invoice or bill with line items and a total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "bill.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                },
+                {
+                  "name": "bill.title",
+                  "type": "text",
+                  "description": "The word printed at the top of the paper, such as Invoice or Quote"
+                },
+                {
+                  "name": "bill.bill_number",
+                  "type": "text",
+                  "description": "The bill number printed on the paper"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "le": [
+                      {
+                        "field": "bill.total"
+                      },
+                      {
+                        "const": 50000
+                      }
+                    ]
+                  },
+                  {
+                    "contains": [
+                      {
+                        "field": "bill.bill_number"
+                      },
+                      {
+                        "const": "INV-"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "Total amount to pay is not more than 50,000.",
+              "The bill number printed on the paper contains “INV-”.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Both bills still pass. The rule now checks the total is at most 50,000 and the bill number contains \"INV-\".\n\nOne more thing: a bill that's cut off or smudged could have a smaller total read from it. Would you like me to add a check that the line items add up to the printed total, so a missing or hidden line gets caught?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "no, nothing else. yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-8450f2ab31801256",
+          "state": "output-denied",
+          "input": {
+            "name": "Bill limit"
+          },
+          "approval": {
+            "id": "aitxt-5Re8sFmgz6ZLbII2KZleHZhY",
+            "signature": "_I5kSk-P_S5rkYZmDaZCpL4zHJbiw1qouf8Dap4_QEA",
+            "approved": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-af147694ba0a9937",
+          "state": "output-available",
+          "input": {
+            "name": "Bill limit"
+          },
+          "output": {
+            "workflowId": "t-kindtold",
+            "name": "Bill limit"
+          },
+          "approval": {
+            "id": "aitxt-SngB27aGQ8sy014hwgkD9eKb",
+            "signature": "jkkQm-cTaU_9UYs6gVrMl1phSgglqggW2XANuo2qTGQ",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Bill limit",
+    "sentence": "The bill total must be at most 50,000, and the bill number must start with INV- so a quote mixed in by mistake is caught.",
+    "documents": [
+      {
+        "key": "bill",
+        "label": "Bill",
+        "description": "An invoice or bill with line items and a total"
+      }
+    ],
+    "fields": [
+      {
+        "name": "bill.total",
+        "type": "money",
+        "description": "Total amount to pay"
+      },
+      {
+        "name": "bill.title",
+        "type": "text",
+        "description": "The word printed at the top of the paper, such as Invoice or Quote"
+      },
+      {
+        "name": "bill.bill_number",
+        "type": "text",
+        "description": "The bill number printed on the paper"
+      }
+    ],
+    "formula": {
+      "and": [
+        {
+          "le": [
+            {
+              "field": "bill.total"
+            },
+            {
+              "const": 50000
+            }
+          ]
+        },
+        {
+          "contains": [
+            {
+              "field": "bill.bill_number"
+            },
+            {
+              "const": "INV-"
+            }
+          ]
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 8041,
+      "output": 93
+    },
+    {
+      "kind": "person",
+      "input": 342,
+      "output": 3
+    },
+    {
+      "kind": "chat",
+      "input": 5098,
+      "output": 242
+    },
+    {
+      "kind": "read",
+      "input": 1760,
+      "output": 54
+    },
+    {
+      "kind": "read",
+      "input": 1760,
+      "output": 54
+    },
+    {
+      "kind": "chat",
+      "input": 5453,
+      "output": 71
+    },
+    {
+      "kind": "person",
+      "input": 514,
+      "output": 11
+    },
+    {
+      "kind": "chat",
+      "input": 5410,
+      "output": 166
+    },
+    {
+      "kind": "read",
+      "input": 1753,
+      "output": 60
+    },
+    {
+      "kind": "read",
+      "input": 1753,
+      "output": 59
+    },
+    {
+      "kind": "chat",
+      "input": 5680,
+      "output": 83
+    },
+    {
+      "kind": "person",
+      "input": 722,
+      "output": 10
+    },
+    {
+      "kind": "chat",
+      "input": 5558,
+      "output": 27
+    },
+    {
+      "kind": "person",
+      "input": 747,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 5579,
+      "output": 27
+    }
+  ],
+  "error": null
+}

@@ -648,3 +648,13 @@ How often these things happen in life is mostly unknown: the best number (about 
 **Not known:** if real Qwen follows the new instructions. That waits for the short live check.
 
 **All of it in one place:** why we stop, what is unrealistic, what is not our problem, what we do and what we dropped, each with its reason, is in [`SCOPE.md`](SCOPE.md).
+
+## 30 December 2026 — Third small test, on Modal
+
+Brev had no machine that the last $0.48 could start, so the owner offered Modal. $0.49 there, everything deleted, none of the owner's other apps touched.
+
+**Works:** when the person says that quotes get mixed in, the rule gets the "INV-" sign, and then all 4 quotes were stopped, all 4 good bills passed, and the 2 stained ones were "not sure". No rule was refused. **Does not work:** the AI does not think of wrong papers by itself (0 of 2), and "make it strict" still brings in a check that nobody asked for. [Details](../eval/results/conversation/README.md).
+
+**Fixed after it, tests first, not tried with the real model:** an empty part in the reading request that made the model write blanks without end now and then (5 of 389 readings), and wrong amounts in the AI's words, because it was never given the values.
+
+**Two ideas follow from it, not decided:** nothing more in the instructions, since the model does not always follow them; and trying both fixes in the short check on Cloudflare.

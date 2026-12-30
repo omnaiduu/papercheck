@@ -5,7 +5,9 @@ import type { Verdict, WorkflowDefinition } from "./types"
 /** One paper of the conversation, numbered in the order it was added. Its id is that of the test paper. */
 export interface ChatPaper { id: string; number: number; name: string; pages: number }
 /** What code found on one paper. */
-export interface PaperResult { paperId: string; number: number; verdict: Verdict; reason: string; findings: string[] }
+export interface PaperResult { paperId: string; number: number; verdict: Verdict; reason: string; findings: string[]
+  /** The single values as printed, by their description. So that the AI names no amounts of its own. */
+  values: Record<string, string> }
 /** A tool that would not do it. The AI gets the reasons and corrects itself. */
 export interface Refused { errors: string[] }
 /** A rule and what it answers on the papers. */

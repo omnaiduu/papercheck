@@ -122,6 +122,7 @@ export async function converse(
               verdict: r.verdict,
               reason: r.reason,
               findings: r.findings,
+              values_read: r.values,
             })),
             papers_called_a_problem_that_pass: output.passing,
             ...(output.note && { note: output.note }),
@@ -531,6 +532,7 @@ async function modelMessages(turn: Turn): Promise<ModelMessage[]> {
         paper: j.paper.number,
         verdict: j.result.verdict,
         reason: j.result.reason,
+        values_read: j.result.values,
       })) ?? null,
     workflows: turn.others
       .slice(0, MAX_NAMED)

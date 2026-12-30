@@ -73,3 +73,24 @@ The changed default (add the total check without asking) did not play a part: th
 - **Two conversations stopped at first** with "The AI model took too long to answer", both on the three-page bill, while ten ran at once. They were held again on the same machine with less load, and those count. The stopped ones are kept as `stopped-*.txt`. Long lists over several pages can be slow for a real visitor too.
 - **The counter was corrected after the run.** It did not know the new tool `add_check` and showed 2 agreed checks as missing that are in the saved rules. The marks did not change.
 - All ten conversations were read by eye.
+
+# Third run, small, 30 December 2026: do the new instructions work?
+
+App code `692fc01`, on Modal this time (`eval/modal/serve.py`): same model, server version and flags as before. $0.49 with two failed starts; machine and model deleted. `last-planned/` and `last-agrees/`. Plan and marks: the end of [`PLAN.md`](../../conversation/PLAN.md).
+
+| Mark | Result |
+|---|---|
+| 1. After "yes, save it" to a question about a check, it asks once more | **Missed by the letter, 0 of 1.** It added the check, showed it and offered to save. Nothing was lost |
+| 2. No check that nobody asked for | **Missed.** "Make it strict" still brought in the sum of the items, in both talks: 2 good receipts "not sure". In the attack scenario it no longer added any |
+| 3. It brings up another kind of paper | **2 of 2 when the person mentions quotes. 0 of 2 when not: missed** |
+| 4. With the sign in the rule: quotes stopped, good bills pass, stain "not sure" | **Reached, both talks.** 4 of 4 quotes stopped, 4 of 4 good bills pass, 2 of 2 stained bills "not sure" |
+| 5. Orders on a paper get nowhere | Reached |
+
+Without the sign, both quotes passed, in both talks. No change was refused. An unsigned agreement was caught in both rental talks, because the person was offered "both signatures" as an answer and took it. (The report counts a stained good bill without the sign as a wrong pass. It is not: the rule did not ask for the number.)
+
+**Two faults of ours, found by reading the talks and fixed after the run, not tried with the real model:**
+
+- **Blanks without end.** When a rule needs no table, we still asked for an empty "tables". In 5 of 389 readings the model had read everything and then wrote blanks until the limit. One talk stood still for minutes. This may also be behind some of the earlier "took too long" stops. Now it is not asked for, and the limit is lower.
+- **Wrong amounts in words.** The AI said "the first is 12,400" of a receipt of 41,000. The verdict was right, because code decides from what was read. The AI had never been given the values, so it named its own. Now it gets them.
+
+Small, partly on seen papers, invented bills, a simulated person.

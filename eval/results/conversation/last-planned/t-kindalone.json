@@ -1,0 +1,241 @@
+{
+  "id": "t-kindalone",
+  "commit": "eee0ed53ba91139d73701f93a7a6840829944061",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "these are our bills, total max 50,000"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "These are two invoices from Fernhill Tool Hire, each with a few line items and a printed total. Before I set the rule, what else do you check by hand on these?\n\n",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-9dc7c0ed95089dc8",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Lines must add up to the total",
+              "Nothing else"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Lines must add up to the total",
+              "Nothing else"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "nothing else"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-bcbe373b961fe228",
+          "state": "output-available",
+          "input": {
+            "name": "Bill total limit",
+            "sentence": "The total on the bill must be at most 50,000.",
+            "documents": [
+              {
+                "key": "bill",
+                "label": "Bill",
+                "description": "An invoice or bill with line items and a printed total"
+              }
+            ],
+            "fields": [
+              {
+                "name": "bill.total",
+                "type": "money",
+                "description": "Total amount to pay"
+              }
+            ],
+            "formula": {
+              "le": [
+                {
+                  "field": "bill.total"
+                },
+                {
+                  "const": 50000
+                }
+              ]
+            },
+            "actions": []
+          },
+          "output": {
+            "definition": {
+              "name": "Bill total limit",
+              "sentence": "The total on the bill must be at most 50,000.",
+              "documents": [
+                {
+                  "key": "bill",
+                  "label": "Bill",
+                  "description": "An invoice or bill with line items and a printed total"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "bill.total",
+                  "type": "money",
+                  "description": "Total amount to pay"
+                }
+              ],
+              "formula": {
+                "le": [
+                  {
+                    "field": "bill.total"
+                  },
+                  {
+                    "const": 50000
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when this is true: total amount to pay is not more than 50,000.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": []
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Both bills pass: the totals are under 50,000.\n\nOne weak point: the rule only looks at the printed total. If a page is cut off or a line is hidden, a smaller total could slip through. I can add a check that the line items add up to the printed total, so a missing line would show up. Want me to add it?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "no, just the total. yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-a70836844551e530",
+          "state": "output-denied",
+          "input": {
+            "name": "Bill total limit"
+          },
+          "approval": {
+            "id": "aitxt-3ToXBu505QI2WDqrAsY4WMjl",
+            "signature": "ctXagMAUNMQQU5EISrWiAKIL3wK3AZmgIDnEa-pz75I",
+            "approved": false
+          }
+        }
+      ]
+    }
+  ],
+  "saved": null,
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 8035,
+      "output": 78
+    },
+    {
+      "kind": "person",
+      "input": 294,
+      "output": 3
+    },
+    {
+      "kind": "chat",
+      "input": 5076,
+      "output": 177
+    },
+    {
+      "kind": "read",
+      "input": 1741,
+      "output": 36
+    },
+    {
+      "kind": "read",
+      "input": 1741,
+      "output": 36
+    },
+    {
+      "kind": "chat",
+      "input": 5342,
+      "output": 80
+    },
+    {
+      "kind": "person",
+      "input": 452,
+      "output": 11
+    },
+    {
+      "kind": "chat",
+      "input": 5321,
+      "output": 28
+    },
+    {
+      "kind": "person",
+      "input": 478,
+      "output": 2
+    }
+  ],
+  "error": null
+}

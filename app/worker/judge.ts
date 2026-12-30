@@ -243,9 +243,27 @@ export async function judge(
             .filter((f) => f.verdict !== "pass")
             .slice(0, 4)
             .map((f) => f.text),
+          values: got ? printed(def, got.input, kinds) : {},
         },
       })
     }
   }
   return missing ? null : out.sort((a, b) => a.paper.number - b.paper.number)
 }
+
+/** The single values found on a paper of these kinds, as printed. */
+const printed = (
+  def: WorkflowDefinition,
+  { readings }: EvaluationInput,
+  kinds: (string | null)[]
+) =>
+  Object.fromEntries(
+    def.fields.flatMap((f) => {
+      const cell = readings.cells[f.name]
+      return cell?.status === "found" &&
+        cell.source &&
+        kinds.includes(f.name.split(".")[0]!)
+        ? [[f.description, cell.source.slice(0, 100)]]
+        : []
+    })
+  )

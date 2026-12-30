@@ -244,8 +244,8 @@ const CELL = object({
 const INTEGER = { type: "integer" }
 const SCHEMAS: Record<string, unknown> = {
   "read a form": object({
+    // Changed on 30 December 2026: no "tables" when there are none. The real model wrote blanks after it without end
     fields: object({ "form.signed": CELL, "form.total": CELL }),
-    tables: object({}),
   }),
   "read a table": object({
     fields: object({}),

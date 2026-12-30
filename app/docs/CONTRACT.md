@@ -80,6 +80,7 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 
 ## Reading
 
+- A rule without tables does not ask for `tables`: after that empty part the real model wrote blanks until the limit in 5 of 389 readings. The limit follows the number of values.
 - One page image per request. Ask for every needed field of that document kind with a status and the printed text (a string, never a JSON number). Reuse the tested wording: found only for fully visible values; missing, unreadable, ambiguous otherwise; null for all three; never infer, calculate, copy from another field or guess; every table row in printed order even if values are hidden.
 - Doubt belongs to each thing we ask for, never to the page. A blurred shop name, header or footer changes nothing. A value whose place is covered, blurred or cut off is unreadable, not missing.
 - Each table comes back as `{ rows, doubt, status }`. `found`: every item row on this page is in `rows`, even with unreadable cells. `unreadable`: a row may be hidden; the readable rows are still there. `missing`: the page has no item row of this table. In this order: the status is judged with the rows written down. `doubt` says in a few words what could hide a row. It is shown to people and never decides.
@@ -304,6 +305,8 @@ Shapes: `shared/chat-types.ts`. `worker/agent.ts` is the loop (`ToolLoopAgent`, 
 ## How an amount named by its printed words is called
 
 A field described as `the amount printed beside the words "X"` is called “X” in the sentences about the rule and in results ("is printed", "is not printed"). A discount taken off inside a difference is just “minus “X””. The description itself, which goes to the reader, stays as it is.
+
+**Values in words.** The AI gets the single values that were read (`values`, by their description, as printed) with each result, and names amounts only from there. Before, it named amounts of its own.
 
 **What the instructions ask of the AI** (no code can hold it to them): one question at a time about one thing; no check without a yes; no `save_rule` after an unclear yes to a question about a check; and, when another kind of paper could pass, a sign that is on every good paper. Such a sign is `present` together with `contains`: not there is a problem, not readable is not sure (`test/engine/kind-of-paper`).
 

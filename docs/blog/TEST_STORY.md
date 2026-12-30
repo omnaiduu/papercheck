@@ -347,6 +347,7 @@ The app left out the second row and said pass. That row may be cement too, which
 | Better rules | $0.49 |
 | Conversation, first run | $0.80 |
 | Conversation, second run | $0.48 |
+| Conversation, third small run, on Modal | $0.49 |
 
 The first small run is not in this table; its cost was not written down.
 
