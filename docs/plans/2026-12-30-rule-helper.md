@@ -69,6 +69,13 @@ So neurons decide: **about two full sessions a day for all visitors together**, 
 
 ## Library
 
+**Decided by Om, 30 December: the Vercel AI SDK for the server and for the chat (`useChat`), because it works out of the box.** This replaces the recommendation against `useChat` below, which stays as the reasons on record. What follows from it:
+
+- The SDK comes before the screen, so step 8 moves before step 7.
+- The chat gets its own route for `useChat`; everything else stays on tRPC. The route goes through the same access checks and daily limits, with tests.
+- Pictures are still uploaded and stored first. The chat message carries only their ids, never the file itself.
+- An answer with a fixed format arrives whole, not word by word (see the traps).
+
 **Om's idea holds for the backend, not for the chat screen.** Judged on two things: does our code get better, and do coding agents work better and safer with it?
 
 | | Better code? | Better for coding agents? | Against it here |
@@ -142,7 +149,7 @@ Steps 1, 2, 3, 6 and 8 can run in parallel. Step 1 is worth doing even without t
 ## Questions for Om
 
 1. **Only about two full sessions a day fit for all visitors. Offer three sample receipts with saved readings?** Then trying it costs only the chats. **My advice: yes**, right after step 7, clearly labelled as saved readings.
-2. **Switch the server calls to the AI SDK (step 8)?** It needs one small real check: one chat, one sorting, one page, about 680 of the 10,000 daily neurons. It also creates an AI Gateway in your Cloudflare account, with logs off. **My advice: yes, but not mixed with the helper.**
+2. **Switch the server calls to the AI SDK (step 8)? Answered by Om: yes, and the chat too.** Still open is the yes for the check with the real model and the gateway. It needs one small real check: one chat, one sorting, one page, about 680 of the 10,000 daily neurons. It also creates an AI Gateway in your Cloudflare account, with logs off. **My advice: yes, but not mixed with the helper.**
 
 ## For the blog
 
