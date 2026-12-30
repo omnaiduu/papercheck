@@ -1,4 +1,5 @@
 import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server"
+import type { AmountKind } from "@shared/helper-types"
 import type {
   RunMode,
   RunSummary,
@@ -87,5 +88,27 @@ export const api = {
   },
   deleteTest: (id: string) => client.tests.delete.mutate({ id }),
   runTest: (id: string) => client.tests.run.mutate({ id }),
-  runTests: (workflowId: string) => client.tests.runAll.mutate({ workflowId }),
+  /** With `alsoRead` the amounts that were named on the examples are read too. */
+  runTests: (workflowId: string, alsoRead?: true) =>
+    client.tests.runAll.mutate({ workflowId, alsoRead }),
+  setExpected: (id: string, expected: Verdict) =>
+    client.tests.setExpected.mutate({ id, expected }),
+  /** Names the amounts on the example papers. One request to the AI. */
+  lookAtExamples: (workflowId: string) =>
+    client.tests.look.mutate({ workflowId }),
+  trySamples: () => client.tests.trySamples.mutate(),
+  /** The person says what a named amount is. */
+  setKind: (workflowId: string, field: string, kind: AmountKind) =>
+    // STAND-IN cast until the server has this call: then `client.tests.setKind.mutate(...)`
+    (
+      client.tests as unknown as {
+        setKind: {
+          mutate: (input: {
+            workflowId: string
+            field: string
+            kind: AmountKind
+          }) => Promise<void>
+        }
+      }
+    ).setKind.mutate({ workflowId, field, kind }),
 }

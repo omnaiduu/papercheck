@@ -596,3 +596,22 @@ export function borrowedNumbers(
       read.has(Math.abs(n)) && !SMALL.has(Math.abs(n)) && !said.has(Math.abs(n))
   )
 }
+
+// ---------------------------------------------------------------- near misses
+// STAND-IN until the server side of the second round is merged: take that version instead of this block.
+export interface NearMiss {
+  id: string
+  sentence: string
+  fits: string[]
+  misses: {
+    testId: string
+    /** Sum minus printed total. */
+    difference: number
+    /** Field names of extra amounts of that paper whose size is the difference. */
+    candidates: string[]
+  }[]
+}
+export const nearMisses = (
+  _def: WorkflowDefinition,
+  _examples: Example[]
+): NearMiss[] => []

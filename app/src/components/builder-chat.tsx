@@ -1,10 +1,30 @@
 /** The left half of the page where a rule is written: what was said, and the box to say more. */
 import { useEffect, useRef, useState } from "react"
-import { ArrowUpIcon, SparklesIcon } from "lucide-react"
+import {
+  ArrowUpIcon,
+  PlusIcon,
+  ReceiptTextIcon,
+  SparklesIcon,
+} from "lucide-react"
 import type { ChatMessage } from "@shared/types"
 import { Button } from "@/components/ui/button"
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupTextarea,
+} from "@/components/ui/input-group"
+import { Message, MessageContent } from "@/components/ui/message"
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller"
 import { Spinner } from "@/components/ui/spinner"
-import { Textarea } from "@/components/ui/textarea"
+import { ACCEPT } from "@/lib/papers"
 import { cn } from "@/lib/utils"
 
 const ideas = [
@@ -20,6 +40,10 @@ export function Chat({
   editing,
   say,
   retry,
+  samples,
+  trying,
+  trySamples,
+  attach,
 }: {
   messages: ChatMessage[]
   busy: boolean
@@ -27,13 +51,23 @@ export function Chat({
   editing: boolean
   say: (text: string) => void
   retry: () => void
+  /** A draft with the sample receipts, which are read already. */
+  samples?: boolean
+  trying?: boolean
+  /** Offered where a new rule is written. */
+  trySamples?: () => void
+  /** Example papers. Left out where they cannot be used. */
+  attach?: {
+    papers: React.ReactNode
+    /** Null until there is a rule: the papers are read for what the rule looks at. */
+    add: ((files: File[]) => void) | null
+    full: boolean
+  }
 }) {
   const [text, setText] = useState("")
-  const end = useRef<HTMLDivElement>(null)
+  const [noRule, setNoRule] = useState(false)
   const box = useRef<HTMLTextAreaElement>(null)
-  useEffect(() => {
-    if (messages.length) end.current?.scrollIntoView?.({ block: "nearest" })
-  }, [messages.length, busy])
+  const picker = useRef<HTMLInputElement>(null)
   const submit = () => {
     const clean = text.trim()
     if (!clean || busy) return
@@ -47,23 +81,43 @@ export function Chat({
 
   return (
     <section aria-label="Write the rule" className="flex min-h-0 flex-col">
-      <div
-        className="flex-1 px-4 py-6 sm:px-6 lg:overflow-y-auto"
-        role="log"
-        aria-live="polite"
-      >
-        {messages.length === 0 ? (
+      {messages.length === 0 ? (
+        <div className="flex-1 px-4 py-6 sm:px-6 lg:overflow-y-auto">
           <div className="max-w-md">
             <h1 className="text-2xl font-semibold tracking-tight">
-              {editing
-                ? "What should change?"
-                : "What should be true of the papers?"}
+              {samples
+                ? "Three sample receipts"
+                : editing
+                  ? "What should change?"
+                  : "What should be true of the papers?"}
             </h1>
             <p className="mt-2 text-sm/6 text-muted-foreground">
-              {editing
-                ? "Say it in plain English. The old rule stays in use until you save the new one."
-                : "Write it the way you would explain it to a new colleague. If something is unclear, you will be asked."}
+              {samples
+                ? "They are invented and already read, so showing them asks nothing of the AI. See what they say about the rule, add a check, or change the rule in words."
+                : editing
+                  ? "Say it in plain English. The old rule stays in use until you save the new one."
+                  : "Write it the way you would explain it to a new colleague. If something is unclear, you will be asked."}
             </p>
+            {!editing && trySamples && (
+              <div className="mt-6">
+                <Button
+                  variant="outline"
+                  disabled={trying}
+                  onClick={trySamples}
+                >
+                  {trying ? (
+                    <Spinner />
+                  ) : (
+                    <ReceiptTextIcon data-icon="inline-start" />
+                  )}
+                  Try with sample receipts
+                </Button>
+                <p className="mt-2 text-xs/5 text-muted-foreground">
+                  Three invented receipts, already read, to see how a rule is
+                  made safer.
+                </p>
+              </div>
+            )}
             {!editing && (
               <div className="mt-8">
                 <p className="mb-2 text-xs font-medium text-muted-foreground">
@@ -88,50 +142,62 @@ export function Chat({
               </div>
             )}
           </div>
-        ) : (
-          <ul className="grid gap-5">
-            {messages.map((m, i) => (
-              <li
-                key={i}
-                className={cn(
-                  "enter text-sm/6 whitespace-pre-wrap",
-                  m.role === "user"
-                    ? "ml-auto max-w-[88%] rounded-2xl rounded-br-md bg-secondary px-3.5 py-2.5"
-                    : "grid max-w-[92%] grid-cols-[1.5rem_1fr]"
+        </div>
+      ) : (
+        <MessageScrollerProvider autoScroll defaultScrollPosition="end">
+          <MessageScroller className="flex-1">
+            <MessageScrollerViewport aria-label="Chat">
+              <MessageScrollerContent className="gap-5 px-4 py-6 sm:px-6">
+                {messages.map((m, i) => (
+                  <MessageScrollerItem key={i}>
+                    <Message
+                      align={m.role === "user" ? "end" : "start"}
+                      className="enter text-sm/6"
+                    >
+                      {m.role === "assistant" && (
+                        <SparklesIcon
+                          className="mt-1 size-4 shrink-0 text-primary"
+                          aria-hidden
+                        />
+                      )}
+                      <MessageContent>
+                        <div
+                          className={cn(
+                            "w-fit whitespace-pre-wrap",
+                            m.role === "user"
+                              ? "max-w-[88%] rounded-2xl rounded-br-md bg-secondary px-3.5 py-2.5"
+                              : "max-w-[92%]"
+                          )}
+                        >
+                          <span className="sr-only">
+                            {m.role === "user" ? "You: " : "Papercheck: "}
+                          </span>
+                          {m.content}
+                        </div>
+                      </MessageContent>
+                    </Message>
+                  </MessageScrollerItem>
+                ))}
+                {busy && (
+                  <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <Spinner className="size-3.5" />
+                    Reading your rule
+                  </p>
                 )}
-              >
-                {m.role === "assistant" && (
-                  <SparklesIcon
-                    className="mt-1 size-4 text-primary"
-                    aria-hidden
-                  />
+                {failed && !busy && (
+                  <p className="flex items-center gap-3 text-sm text-problem">
+                    No answer came back.
+                    <Button size="sm" variant="outline" onClick={retry}>
+                      Try again
+                    </Button>
+                  </p>
                 )}
-                <span>
-                  <span className="sr-only">
-                    {m.role === "user" ? "You: " : "Papercheck: "}
-                  </span>
-                  {m.content}
-                </span>
-              </li>
-            ))}
-            {busy && (
-              <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Spinner className="size-3.5" />
-                Reading your rule
-              </li>
-            )}
-            {failed && !busy && (
-              <li className="flex items-center gap-3 text-sm text-problem">
-                No answer came back.
-                <Button size="sm" variant="outline" onClick={retry}>
-                  Try again
-                </Button>
-              </li>
-            )}
-          </ul>
-        )}
-        <div ref={end} />
-      </div>
+              </MessageScrollerContent>
+            </MessageScrollerViewport>
+            <MessageScrollerButton />
+          </MessageScroller>
+        </MessageScrollerProvider>
+      )}
       <form
         className="px-4 pb-4 sm:px-6"
         onSubmit={(e) => {
@@ -139,8 +205,29 @@ export function Chat({
           submit()
         }}
       >
-        <div className="flex items-end gap-2 rounded-xl border border-input bg-card p-2 focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/30">
-          <Textarea
+        {noRule && !attach?.add && (
+          <p role="status" className="mb-2 text-sm text-muted-foreground">
+            Write your rule first. Then add example papers for it.
+          </p>
+        )}
+        <InputGroup
+          className="rounded-xl bg-card dark:bg-card"
+          onDragOver={(e) => attach?.add && e.preventDefault()}
+          onDrop={(e) => {
+            if (!attach?.add) return
+            e.preventDefault()
+            attach.add([...e.dataTransfer.files])
+          }}
+        >
+          {attach?.papers && (
+            <InputGroupAddon
+              align="block-start"
+              className="cursor-auto px-2 select-auto empty:hidden"
+            >
+              {attach.papers}
+            </InputGroupAddon>
+          )}
+          <InputGroupTextarea
             ref={box}
             aria-label={messages.length ? "Your answer" : "Your rule"}
             placeholder={
@@ -162,17 +249,54 @@ export function Chat({
                 submit()
               }
             }}
-            className="max-h-48 min-h-14 resize-none border-0 bg-transparent px-1.5 py-1 shadow-none focus-visible:ring-0 dark:bg-transparent"
+            className="max-h-48 min-h-14 px-3"
           />
-          <Button
-            type="submit"
-            size="icon-lg"
-            aria-label="Send"
-            disabled={!text.trim() || busy}
-          >
-            <ArrowUpIcon />
-          </Button>
-        </div>
+          <InputGroupAddon align="block-end" className="justify-between">
+            {attach ? (
+              <InputGroupButton
+                size="icon-sm"
+                variant="outline"
+                aria-label="Add example papers"
+                title={
+                  attach.full
+                    ? "Three example papers are in already"
+                    : "Add example papers"
+                }
+                disabled={attach.full}
+                onClick={() =>
+                  attach.add ? picker.current?.click() : setNoRule(true)
+                }
+              >
+                <PlusIcon />
+              </InputGroupButton>
+            ) : (
+              <span />
+            )}
+            <InputGroupButton
+              type="submit"
+              size="icon-sm"
+              variant="default"
+              aria-label="Send"
+              disabled={!text.trim() || busy}
+            >
+              <ArrowUpIcon />
+            </InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+        {attach && (
+          <input
+            ref={picker}
+            type="file"
+            multiple
+            accept={ACCEPT}
+            className="hidden"
+            aria-label="Choose example papers"
+            onChange={(e) => {
+              attach.add?.([...(e.target.files ?? [])])
+              e.target.value = ""
+            }}
+          />
+        )}
       </form>
     </section>
   )
