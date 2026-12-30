@@ -10,7 +10,7 @@ For the next person or agent. Last updated 30 December 2026.
 - **Real email works** for the owner, tried with one real photo.
 - **Not proven:** accuracy on new papers and real photos. The new receipts reader missed three of five marks. Online, one visitor's path was tried with real Qwen, from typed rule to result; a visitor's email and the timed deletion were not.
 - **Weakest where a needed line is hidden** and the rest looks complete: [`WEAKNESSES.md`](WEAKNESSES.md).
-- **Running since 30 December, about 07:57 UTC:** a paid test of whether better rules stop those wrong passes, at most $1.50, approved by the owner. No results yet. [Plan](../eval/better_rules/PLAN.md).
+- **Better-rule test done, 30 December** ($0.49, machine deleted): stricter rules made good receipts fail; "items add up to the printed total" stopped every bill with a forgotten page. [Result](../eval/results/better_rules/README.md).
 - **Known flaw, not fixed:** a discount printed as "-5,000" is added by a rule "items minus discount", which gives a needless "problem".
 - **Branches:** `main` is the default branch.
 - **Known gap:** when part of a table is hidden and held a second claim on a row, an "at least one row" rule can still be sure.
@@ -23,7 +23,7 @@ For the next person or agent. Last updated 30 December 2026.
 
 ## Tests with real Qwen, 29 December 2026
 
-The machines of these tests are confirmed deleted; $2.16 of credit was left after them. The test of 30 December is not counted here.
+The machines of these tests and of the better-rule test of 30 December ($0.49) are confirmed deleted. $1.67 of credit is left.
 
 - **Public test** ($0.77): orders reached all marks, receipts missed two. [Results](../eval/results/public_app/README.md).
 - **Doubt on each value and list** ($0.69, plus $0.19 for a failed start): of 60 clear receipts 44 were answered right (old reader: 5) and none wrong. With a covered item row 3 of 40 passed (old: 1), with a covered total 3 of 20 (old: 1). Three of five marks missed. [Results](../eval/results/field_doubt/README.md).
@@ -77,13 +77,13 @@ The app was built around these. Automated tests cover the code with saved answer
 
 ## Steps left
 
-1. Better-rule test: when it ends, confirm that the machine is deleted, score it, and write the result in the log and in `WEAKNESSES.md`.
+1. Rule helper: the owner reads [the plan](plans/2026-12-30-rule-helper.md) and answers its two questions; then build.
 2. Fix the discount with a minus, with a failing test first.
 3. Send a paper by email as a visitor, on the live site.
 4. Blog draft for the owner to read. All tests, failures and causes are in [`blog/TEST_STORY.md`](blog/TEST_STORY.md); how to write it is in [`blog/HOW_TO_WRITE_IT.md`](blog/HOW_TO_WRITE_IT.md). Nothing is published without the owner's yes.
 5. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
 
-The owner's idea, not built: while writing a rule, a person adds example papers; the app suggests safer checks, tries the rule on them and improves it with the person's corrections. The plan and the choice of libraries are being written.
+The owner's idea, not built: while writing a rule, a person adds example papers; the app suggests safer checks, tries the rule on them and improves it with the person's corrections. The plan, with the choice of libraries, is in [`plans/2026-12-30-rule-helper.md`](plans/2026-12-30-rule-helper.md).
 
 Suggested by Claude, not decided: the model also returns the words printed beside a value, such as "SUB TOTAL", so that code can check them.
 

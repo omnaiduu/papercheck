@@ -1,13 +1,13 @@
 # Plan: a helper that makes your rule safer
 
-30 December 2026. A plan, nothing is built. Marked **[test running]**: depends on the paid [better-rule test](../../eval/better_rules/PLAN.md), which has no result yet.
+30 December 2026. A plan, nothing is built. The [better-rule test](../../eval/results/better_rules/README.md) ended after the first draft; its results are worked in.
 
 ## Why
 
 - **Weakness.** When the total is covered, the AI can give the subtotal as the total: 6 of 20 photos ([list](../WEAKNESSES.md)). A rule about the total alone then passes a bad receipt.
 - **Decided by Om:** a person adds example papers while writing a rule, gets a safer rule, and tunes it more and more.
 - **Suggested by Claude:** code finds the extra checks, every change is tried on all examples, and the person marks each example before seeing the app's answer.
-- **Not known yet [test running]:** how often a better rule stops this wrong pass on real photos.
+- **What the test showed:** a stricter rule is not always better. "Items add up to the printed total" stopped 6 of 6 bills with a forgotten page. But "everything must match" let only 5 of 15 clear receipts pass, and "the whole receipt must be visible" only 1. So a check must prove itself on the person's own **good** papers before it is offered.
 
 ## What the person sees
 
@@ -46,7 +46,7 @@ An example is a stored **test paper** with its mark. No new kind of object is ne
 | Try a changed rule | **Code**, on the saved readings | 0 |
 | Last check before saving | the normal test run | 3 |
 
-- **Suggestions.** Code tries a short, fixed list of sums with the existing engine. It offers one only if it holds exactly on at least two examples marked "Fine", and names those it does not fit.
+- **Suggestions.** Code tries a short, fixed list of sums with the existing engine. It offers one only if it holds exactly on at least two examples marked "Fine", and names those it does not fit. It tries one sum at a time and never offers one that turns a "Fine" example into "not sure": in the test, "subtotal plus tax equals the total" held on 14 of 14 clear receipts that were read, while adding up the items made 9 of them "not sure".
 - **Data.** One new column, `runs.also_read`: amounts to read that the rule does not use yet.
 - **tRPC.** `tests.look` (names amounts), `tests.runAll` gets `alsoRead`, `tests.setExpected` changes a mark, `chat` gets the results of the examples. Pictures are handled in the run's Durable Object, not in the web request, which has 10 ms of processing on the free plan ([limits](https://developers.cloudflare.com/workers/platform/limits/)).
 
@@ -137,7 +137,7 @@ All were found in the current registry for our style on 30 December. The old AI 
 
 Steps 1, 2, 3, 6 and 8 can run in parallel. Step 1 is worth doing even without the helper. Each step updates `CONTRACT.md`.
 
-**Later, if useful:** "whole receipt visible?" as a suggestion **[test running]**, an AI opinion that costs one more call per check; "Add to examples" on a real "not sure"; rules already in use.
+**Later, if useful:** "Add to examples" on a real "not sure"; rules already in use.
 
 ## Questions for Om
 
@@ -146,7 +146,7 @@ Steps 1, 2, 3, 6 and 8 can run in parallel. Step 1 is worth doing even without t
 
 ## For the blog
 
-We hid totals on receipts, and the AI gave the subtotal instead. Code cannot see the photo, so it believed it. But a receipt checks itself: subtotal plus tax must be the total. People do not think of that rule, so Om's idea was to let them show examples and let the app find it. The AI only names and reads the lines. Code does the sums, tries every change on every example, and breaks copies on purpose to see if the rule notices. On the way we found our own bug: a discount with a minus sign was added. Whether it helps on real photos is for the test to show.
+We hid totals on receipts, and the AI gave the subtotal instead. Code cannot see the photo, so it believed it. But a receipt checks itself: subtotal plus tax must be the total. People do not think of that rule, so Om's idea was to let them show examples and let the app find it. The AI only names and reads the lines. Code does the sums, tries every change on every example, and breaks copies on purpose to see if the rule notices. On the way we found our own bug: a discount with a minus sign was added. Then the test surprised us: the strict rules we were proud of made good receipts fail. Which check fits can only be seen on the person's own papers, and that is what the helper does.
 
 ## What I cut after criticising this plan
 

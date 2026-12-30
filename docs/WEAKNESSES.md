@@ -14,9 +14,14 @@ One page to look things up. Numbers: [`eval/results/field_doubt`](../eval/result
 
 **Not a goal:** fraud. If someone changes a number neatly, the app believes it.
 
-## Can a better rule help?
+## Can a better rule help? Tested on 30 December
 
-| Better rule | Should help with | Tested |
+| Better rule | Helps with | Result |
 |---|---|---|
-| **The numbers must match:** items add up to the subtotal, subtotal plus tax equals the total | 1 | Being prepared |
-| **Nothing hidden:** the whole receipt must be visible | 1 and 2 | Being prepared |
+| **Items add up to the printed total** | A forgotten last page | **Yes.** Wrong passes from 6 of 6 to 0 of 6 |
+| **Items, subtotal, tax and total all match** | A hidden total | **Too strict.** Only 5 of 15 clear receipts pass. The simple rule passes 15 |
+| **The whole receipt must be visible** | Hidden lines | **No.** The AI says "not visible" on 14 of 15 clear receipts, because the shop name is blurred |
+
+Weakness 1 did not show up on 15 new receipts with tax: 0 of 30 wrong passes with the simple rule. It was seen where subtotal and total are the same amount. We do not know for sure why. Details: [`eval/results/better_rules`](../eval/results/better_rules/README.md).
+
+**Also found:** a forgotten page is not noticed by itself, and a discount printed "-5,000" is added instead of taken off (a flaw in the app, not fixed yet).

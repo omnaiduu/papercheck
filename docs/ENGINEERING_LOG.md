@@ -529,3 +529,13 @@ Suggested, not built: the model also returns the words printed beside a single v
 **The owner's idea for later: help while writing a rule.** A person adds example papers. The app suggests safer checks from them, tries the rule on them, and improves it with the person's corrections. A plan and a comparison of libraries are being written. Nothing is built.
 
 **Suggested by Claude, not decided:** the model also returns the words printed beside a value, as described in the section above.
+
+**The result, same day.** The run ended at 08:28 UTC, cost $0.49 and the machine is deleted. $1.67 of credit is left. This replaces "no results yet" above.
+
+- **A stricter rule is not a better rule.** "Everything must match" and "the whole receipt must be visible" stopped every wrong pass, but only 5 and 1 of 15 clear receipts passed. The simple rule passed all 15.
+- **One rule clearly helped:** "items add up to the printed total" stopped all 6 bills with a forgotten last page.
+- **The mistake we feared did not appear.** On receipts with tax the model did not take the subtotal for a hidden total (0 of 30 with the simple rule).
+- **Our marks had a blind spot.** Every clear receipt was over the limit, so a rule that always says "problem" got full marks. We noticed after the run and judged the same answers again with a limit they should pass.
+- **What it means for the owner's idea.** It supports it: nobody could have guessed which rule is too strict, but trying it on the person's own good papers shows it at once.
+
+**The plan for that idea** is in [`plans/2026-12-30-rule-helper.md`](plans/2026-12-30-rule-helper.md), with the libraries compared. Suggested by Claude, not decided: the Vercel AI SDK (preferred by the owner) for the server calls, not for the chat, and shadcn/ui for the screen. [Test details](../eval/results/better_rules/README.md).
