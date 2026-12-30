@@ -21,7 +21,7 @@ const HERE = import.meta.dirname
 const REPO = resolve(HERE, "../..")
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"))
 const FIXED = readJson(join(HERE, "fixed.json"))
-const SCENARIOS = readJson(join(HERE, "scenarios.json"))
+const SCENARIOS = readJson(join(HERE, process.env.SCENARIOS ?? "scenarios.json"))
 const MANIFEST = readJson(join(HERE, "manifest.json"))
 const sha = (data) => createHash("sha256").update(data).digest("hex")
 
