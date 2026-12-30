@@ -6,6 +6,7 @@ import type {
   Cell,
   CellStatus,
   DocumentKind,
+  Evaluation,
   Field,
   FieldType,
   MatchSet,
@@ -84,17 +85,11 @@ export interface PageReading {
 }
 
 const isTable = (f: Field): f is TableField => f.type === "table"
-/** What the rule needs of this paper, and after it the other amounts that were asked for. */
-function neededFrom(
+/** What the rule needs of this paper. */
+export const neededFrom = (
   def: WorkflowDefinition,
-  document: string,
-  also: ScalarField[] = []
-): Field[] {
-  const own = (f: Field) => documentOf(f.name) === document
-  const rule = fieldsUsed(def).filter(own)
-  const taken = new Set(rule.map((f) => f.name))
-  return [...rule, ...also.filter((f) => own(f) && !taken.has(f.name))]
-}
+  document: string
+): Field[] => fieldsUsed(def).filter((f) => documentOf(f.name) === document)
 
 const HINTS: Record<FieldType, string> = {
   text: "",
@@ -141,16 +136,13 @@ export async function readPage(
     document,
     page,
     image,
-    also,
   }: {
     document: string
     page: number
     image: Image
-    /** Amounts to read although the rule does not use them. */
-    also?: ScalarField[]
   }
 ): Promise<PageReading> {
-  const needed = neededFrom(def, document, also)
+  const needed = neededFrom(def, document)
   const tables = needed.filter(isTable)
   const scalars = needed.filter((f): f is ScalarField => !isTable(f))
   // A paper used only for questions has nothing to read
@@ -214,8 +206,7 @@ function upToDate(reading: PageReading): PageReading {
 
 export function mergePages(
   def: WorkflowDefinition,
-  saved: PageReading[],
-  also: ScalarField[] = []
+  saved: PageReading[]
 ): Readings {
   const pages = saved.map(upToDate)
   const readings: Readings = { cells: {}, tables: {}, missingDocuments: [] }
@@ -224,18 +215,9 @@ export function mergePages(
       .filter((p) => p.document === key)
       .sort((a, b) => a.page - b.page)
     if (!own.length) readings.missingDocuments.push(key)
-    const needed = neededFrom(def, key, also)
-    const rule = neededFrom(def, key)
-    const styleFrom = (fields: Field[]) =>
-      numberStyle(own.flatMap((p) => numbersOn(p, fields)))
-    // The rule's values are parsed as if nothing else had been read, so an extra amount never changes a verdict
-    const [ruleStyle, anyStyle] = [styleFrom(rule), styleFrom(needed)]
-    const parse = (
-      type: FieldType,
-      raw: RawCell,
-      page: number,
-      style = ruleStyle
-    ): Cell => ({
+    const needed = neededFrom(def, key)
+    const style = numberStyle(own.flatMap((p) => numbersOn(p, needed)))
+    const parse = (type: FieldType, raw: RawCell, page: number): Cell => ({
       ...parseCell(
         type,
         raw.status,
@@ -244,14 +226,13 @@ export function mergePages(
       ),
       page,
     })
-    for (const [i, f] of needed.entries()) {
-      const style = i < rule.length ? ruleStyle : anyStyle
+    for (const f of needed) {
       if (isTable(f)) readings.tables[f.name] = mergeTable(f, own, parse)
       else
         readings.cells[f.name] = mergeCells(
           f.type,
           own.map((p) =>
-            parse(f.type, p.answer?.fields[f.name] ?? UNREADABLE, p.page, style)
+            parse(f.type, p.answer?.fields[f.name] ?? UNREADABLE, p.page)
           )
         )
     }
@@ -461,5 +442,63 @@ export async function answerAsk(
     answer: answer.answer,
     reason: answer.reason,
     evidence: answer.evidence,
+  }
+}
+
+// ---------------------------------------------------------------- after reading
+export async function matchTables(
+  model: Model,
+  def: WorkflowDefinition,
+  readings: Readings,
+  { from, to }: { from: string; to: string }
+): Promise<MatchSet> {
+  const names = (table: string) => {
+    const column = def.fields.find(
+      (f): f is TableField => f.name === table && f.type === "table"
+    )?.itemColumn
+    return (readings.tables[table]?.rows ?? []).map((row) => {
+      const cell = column === undefined ? undefined : row[column]
+      return cell?.status === "found"
+        ? (cell.source ?? String(cell.value))
+        : null
+    })
+  }
+  const [mine, theirs] = [names(from), names(to)]
+  const shown = (list: (string | null)[]) =>
+    list.map((name) => name ?? "(cannot be read)")
+  const set = await matchRows(model, {
+    from,
+    to,
+    fromNames: shown(mine),
+    toNames: shown(theirs),
+  })
+  // A name nobody could read proves nothing, whatever the model says
+  const pairs = set.pairs.filter(
+    (p) => mine[p.from] !== null && p.to.every((i) => theirs[i] !== null)
+  )
+  return { ...set, pairs }
+}
+
+/** A paper nobody could recognise may be the one that seems to be missing, so it can never lead to a sure answer. */
+export function withStrangers(
+  result: Evaluation,
+  readings: Readings,
+  files: { name: string; document: string | null }[],
+  { documents }: WorkflowDefinition
+): Evaluation {
+  const stranger = files.find((f) => f.document === null)
+  if (
+    !stranger ||
+    (result.verdict === "problem" && !readings.missingDocuments.length)
+  )
+    return result
+  const text =
+    documents.length > 1
+      ? `It is not clear what kind of paper "${stranger.name}" is.`
+      : `"${stranger.name}" could not be recognised as "${documents[0].label}", the only kind of paper this workflow checks, so it was not read.`
+  return {
+    verdict: "not_sure",
+    reason: text,
+    findings: [{ verdict: "not_sure", text, refs: [] }, ...result.findings],
   }
 }

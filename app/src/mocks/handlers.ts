@@ -14,18 +14,11 @@ import type {
   Verdict,
   Workflow,
 } from "@shared/types"
-import type { ExtraAmount } from "@shared/helper-types"
 import { replyResponse } from "@shared/chat-stream"
 import { textOf } from "@shared/chat-text"
 import { explain } from "@shared/explain"
 import { mockWorkflows, type MockWorkflow } from "./data"
 import { drawPaper } from "./paper"
-import {
-  extrasOf,
-  receiptReadings,
-  receiptRule,
-  receiptTests,
-} from "./receipts"
 import { inWords, mockCalls, MockError, type Mocks } from "./trpc"
 
 type StoredRun = Omit<
@@ -217,9 +210,6 @@ export function makeHandlers({
     workflowId: string
     outcome: Verdict
     runId: string | null
-    /** For the rule helper: what was named, and what the last run asked for. */
-    extras?: ExtraAmount[]
-    asked?: string[]
   })[] = []
   const caseNames: [string, Verdict, Verdict][] = [
     ["Everything in order", "pass", "pass"],
@@ -520,27 +510,6 @@ export function makeHandlers({
       explanation: explain(source.definition),
     }
   }
-  /** A run of a test paper. It is over at once in the tests of the website, and soon in practice. */
-  function runTest(flow: Stored, test: (typeof tests)[number], extra = false) {
-    const run = start(flow, "test", test.outcome, test.expected)
-    run.totalMs = wait ? 2500 : -1
-    test.runId = run.id
-    test.asked = [
-      ...flow.definition.fields.map((f) => f.name),
-      // Every amount that was named on any of the papers, as the server does
-      ...(extra
-        ? new Set(
-            testsOf(flow.id).flatMap((t) =>
-              (t.extras ?? []).map((e) => e.field.name)
-            )
-          )
-        : []),
-    ]
-    return summary(run)
-  }
-  const testsOf = (workflowId: string) =>
-    tests.filter((t) => t.workflowId === workflowId)
-
   const calls: Mocks = {
     session: {
       get: session,
@@ -775,89 +744,38 @@ export function makeHandlers({
       },
     },
     tests: {
-      list: ({ workflowId }) => testsOf(workflowId).map(testView),
-      runAll: ({ workflowId, alsoRead }) => {
+      list: ({ workflowId }) =>
+        tests.filter((t) => t.workflowId === workflowId).map(testView),
+      runAll: ({ workflowId }) => {
+        closed()
         const flow = flowOf(workflowId)
-        mine(workflowId)
-        return testsOf(workflowId).map((t) => runTest(flow, t, alsoRead))
+        return tests
+          .filter((t) => t.workflowId === workflowId)
+          .map((t) => {
+            const run = start(flow, "test", t.outcome, t.expected)
+            t.runId = run.id
+            return summary(run)
+          })
       },
       run: ({ id }) => {
         const test = tests.find((t) => t.id === id)
         if (!test) throw missing()
         closed()
-        return runTest(flowOf(test.workflowId), test)
+        const run = start(
+          flowOf(test.workflowId),
+          "test",
+          test.outcome,
+          test.expected
+        )
+        test.runId = run.id
+        return summary(run)
       },
-      examples: ({ workflowId }) =>
-        testsOf(workflowId).flatMap((t) => {
-          const run = runs.find((r) => r.id === t.runId)
-          if (!run || !t.asked || view(run).status !== "done") return []
-          return [
-            {
-              testId: t.id,
-              name: t.name,
-              expected: t.expected,
-              extras: testsOf(workflowId)
-                .flatMap((other) => other.extras ?? [])
-                .filter((e) => t.asked!.includes(e.field.name)),
-              readings: receiptReadings(t.files[0]?.name ?? "", t.asked),
-              matches: [],
-              answers: [],
-              today: run.today,
-            },
-          ]
-        }),
-      look: ({ workflowId }) => {
-        mine(workflowId)
-        const all = testsOf(workflowId)
-        // What the person corrected stays
-        for (const t of all) t.extras ??= extrasOf(t.files[0]?.name ?? "")
-        return all.flatMap((t) => t.extras!)
-      },
-      setKind: ({ workflowId, field, kind }) => {
-        mine(workflowId)
-        for (const t of testsOf(workflowId))
-          t.extras = t.extras?.map((e) =>
-            e.field.name === field ? { ...e, kind } : e
-          )
+      // The pages with example papers are being rebuilt on their own branch
+      setExpected: () => {
+        closed()
       },
       trySamples: () => {
-        const flow: Stored = {
-          ...(isOwner ? OWNERS : madeByVisitor()),
-          emailOn: true,
-          id: id("wf"),
-          source: mockWorkflows[0]!,
-          status: "draft",
-          version: 1,
-          definition: structuredClone(receiptRule),
-          explanation: explain(receiptRule),
-          public: false,
-          emailAddress: null,
-          createdAt: iso(Date.now()),
-          updatedAt: iso(Date.now()),
-        }
-        flows.unshift(flow)
-        for (const sample of receiptTests) {
-          const test = {
-            id: id("test"),
-            workflowId: flow.id,
-            name: sample.name,
-            expected: sample.expected,
-            outcome: sample.expected,
-            runId: null,
-            lastRun: null,
-            extras: extrasOf(sample.file),
-            files: [{ id: id("f"), name: sample.file, document: "receipt" }],
-          }
-          tests.push(test)
-        }
-        for (const test of testsOf(flow.id)) runTest(flow, test, true)
-        return { workflowId: flow.id }
-      },
-      setExpected: ({ id, expected }) => {
-        const test = tests.find((t) => t.id === id)
-        if (!test) throw missing()
-        closed()
-        test.expected = expected
+        throw missing()
       },
       delete: ({ id }) => {
         closed()
@@ -941,8 +859,8 @@ export function makeHandlers({
             document: documents[i] ?? null,
           })),
         }
-        mine(params.id)
         tests.push(test)
+        closed()
         return HttpResponse.json(testView(test), { status: 201 })
       })
     ),

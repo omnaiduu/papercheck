@@ -1,6 +1,7 @@
 /** Makes runs from papers. Starting the work is up to the caller: `RunRunner.start`. */
 import { and, eq, inArray, sql } from "drizzle-orm"
 import { insertRows, listed, orm } from "./orm"
+import { hasNoRule } from "../shared/chat-types"
 import {
   deliveries,
   files as uploaded,
@@ -19,7 +20,6 @@ import type {
   WorkflowDefinition,
 } from "../shared/types"
 import { sameText } from "../shared/values"
-import type { ExtraAmount } from "../shared/helper-types"
 import { sha256 } from "./auth"
 import {
   filesOfRun,
@@ -40,7 +40,9 @@ import {
   storePapers,
   type Paper,
   type StoredPaper,
+  makePages,
 } from "./papers"
+import { PdfError } from "./pdf"
 import { SAMPLES } from "./samples"
 import { ownZone, releasePages, reservePages } from "./settings"
 
@@ -67,8 +69,6 @@ export interface NewRun {
   /** The run whose action started this one, and the workflows before it in the chain. */
   startedBy?: string
   chain?: string[]
-  /** Amounts to read that the rule does not use yet. */
-  alsoRead?: ExtraAmount[]
 }
 
 /** A key only finds runs of the same person. All visitors who send sample papers count as one: those runs are public. */
@@ -96,6 +96,7 @@ export async function createRun(
 ): Promise<string> {
   const { workflow, by } = run
   const def = workflow.definition
+  if (hasNoRule(def)) throw invalid("There is no rule yet.")
   // Nothing that a guest sends may set off an action of the owner
   const trial = Boolean(by && !workflow.guest)
   const mode = trial ? "test" : wished
@@ -160,7 +161,7 @@ const sameReading = async (
   const read = JSON.stringify(papers.map((p, i) => [hashes[i], p.document]))
   const row = await orm(env).get<{ id: string } | undefined>(
     sql`SELECT r.id FROM ${runs} r WHERE workflow_id = ${workflow.id} AND version = ${workflow.version} AND mode = 'test'
-        AND status = 'done' AND review IS NULL AND guest IS NULL AND also_read IS NULL AND expected IS ${expected ?? null}
+        AND status = 'done' AND review IS NULL AND guest IS NULL AND expected IS ${expected ?? null}
         AND created_at >= ${now().slice(0, 10)} AND today = ${today}
         AND ${read} = (SELECT json_group_array(json_array(sha256, document)) FROM
           (SELECT f.sha256, rf.document FROM ${run_files} rf JOIN ${uploaded} f ON f.id = rf.file_id WHERE rf.run_id = r.id ORDER BY rf.position))
@@ -261,11 +262,30 @@ export async function createTest(
   const papers = await checkPapers(definition, papersOf(form))
   if (by) await reserveForGuest(env, "tests", papers.length, by)
   const files = await storePapers(env, papers)
+  // A paper that nobody marked is one of a conversation, which shows its pages at once and refuses what cannot be opened
+  let pages: number | undefined
+  if (expected === "not_sure")
+    try {
+      pages = 0
+      for (const [i, file] of files.entries())
+        pages += await makePages(env, {
+          ...file,
+          mime: papers[i]!.mime,
+          pages: null,
+        })
+    } catch (error) {
+      await dropPapers(
+        env,
+        files.map((f) => f.id)
+      )
+      throw error instanceof PdfError ? invalid(error.message) : error
+    }
   const test: TestCase = {
     id: nanoid(),
     name: name.trim(),
     expected,
     files,
+    ...(pages !== undefined && { pages }),
     lastRun: null,
   }
   await orm(env)
@@ -289,9 +309,9 @@ export async function createTestRuns(
   tests: TestRow[],
   asRound: boolean,
   by: Counted | null,
-  zone: string | null,
-  alsoRead: ExtraAmount[] = []
+  zone: string | null
 ): Promise<string[]> {
+  if (hasNoRule(workflow.definition)) throw invalid("There is no rule yet.")
   const files = tests.map(testFiles)
   const results = await orm(env)
     .select({ id: uploaded.id, pages: uploaded.pages })
@@ -318,7 +338,6 @@ export async function createTestRuns(
     expected: test.expected,
     testCaseId: test.id,
     testRound,
-    alsoRead,
     by,
     timeZone,
     guest: by?.guest ?? null,
@@ -384,7 +403,6 @@ function insertRuns(env: Env, ready: ReadyRun[]) {
       guest: run.guest,
       counted: by,
       created_at: run.at,
-      also_read: run.alsoRead?.length ? run.alsoRead : null,
       // The day is fixed here, so a run that goes on after midnight or is tried again keeps it
       today: dayIn(run.timeZone, run.at),
       // A public run of sample papers stays, so it does not keep where the visitor was

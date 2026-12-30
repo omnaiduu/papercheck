@@ -1,12 +1,17 @@
 /** What may be used in a day. Everything that could cost money or lock the owner out is decided by these numbers. */
+import { wrapLanguageModel } from "ai"
 import { and, eq, inArray, sql } from "drizzle-orm"
 import { listed, orm } from "./orm"
 import { day_use, type Counted as CountedShape } from "./schema"
 import type { z } from "zod"
 import { Refusal } from "./errors"
 import {
+  chatModelFor,
+  errorCode,
   ModelError,
   modelFor,
+  type ChatModel,
+  type LanguageModelMiddleware,
   type Model,
   type ModelRequest,
   type Usage,
@@ -97,7 +102,7 @@ export const releaseForGuest = (env: Env, kind: Kind, n: number, by: Counted) =>
   change(env, utcDay(), kind, -n, countersOf(kind, by))
 
 // ---------------------------------------------------------------- the AI model
-const neurons = ({ input, output }: Usage) =>
+export const neurons = ({ input, output }: Usage) =>
   input * PRICE.input + output * PRICE.output
 /** Before the call. A page image is about 1,500 tokens, and most answers are far shorter than the most they may be. */
 const guess = ({ prompt, images, schema, maxTokens }: ModelRequest) =>
@@ -108,25 +113,33 @@ const guess = ({ prompt, images, schema, maxTokens }: ModelRequest) =>
     output: Math.min(maxTokens, 1_000),
   })
 
-/** The only way to the model. Every request counts, also a second try and one that failed. */
-export function modelOf(env: Env, by: Counted | null | undefined): Model {
-  const model = modelFor(env)
+/** Counts one request before it is made. The function it gives puts the guess right. */
+async function meter(
+  env: Env,
+  by: Counted | null | undefined,
+  guessed: number
+) {
   const counters = [
     { who: "everyone", most: NEURONS.everyone },
     ...(by ? [{ who: "guests", most: NEURONS.guests }] : []),
   ]
+  const day = utcDay()
+  if (by) await reserveForGuest(env, "requests", 1, by)
+  if (!(await reserve(env, "neurons", guessed, counters)))
+    throw by ? freePlan() : new ModelError("daily_limit")
+  /** Without a number from the service the guess stays. */
+  return async (usage: Usage | undefined) => {
+    if (usage)
+      await change(env, day, "neurons", neurons(usage) - guessed, counters)
+  }
+}
+
+/** The only way to the model. Every request counts, also a second try and one that failed. */
+export function modelOf(env: Env, by: Counted | null | undefined): Model {
+  const model = modelFor(env)
   return {
     async complete(request) {
-      const day = utcDay()
-      const guessed = guess(request)
-      if (by) await reserveForGuest(env, "requests", 1, by)
-      if (!(await reserve(env, "neurons", guessed, counters)))
-        throw by ? freePlan() : new ModelError("daily_limit")
-      /** Without a number from the service the guess stays. */
-      const settle = async (usage: Usage | undefined) => {
-        if (usage)
-          await change(env, day, "neurons", neurons(usage) - guessed, counters)
-      }
+      const settle = await meter(env, by, guess(request))
       try {
         const answer = await model.complete(request)
         await settle(answer.usage)
@@ -138,4 +151,63 @@ export function modelOf(env: Env, by: Counted | null | undefined): Model {
       }
     },
   }
+}
+
+/** The same for the model of the conversation: each step of a turn is one request. */
+export function chatModelOf(
+  env: Env,
+  by: Counted | null,
+  affinity: string
+): ChatModel {
+  const failed = (error: unknown) => {
+    const code = errorCode(error)
+    // Never the error itself as cause: it holds the request, paper included
+    return by && code === "daily_limit" ? freePlan() : new ModelError(code)
+  }
+  const middleware: LanguageModelMiddleware = {
+    specificationVersion: "v4",
+    async wrapStream({ doStream, params }) {
+      let pictures = 0
+      const words = JSON.stringify(
+        [params.prompt, params.tools],
+        (_, v: unknown) => {
+          if ((v as { type?: unknown })?.type !== "file") return v
+          pictures++
+          return null
+        }
+      )
+      const settle = await meter(
+        env,
+        by,
+        neurons({
+          input: words.length / 3 + 1_500 * pictures,
+          output: Math.min(params.maxOutputTokens ?? 1_000, 1_000),
+        })
+      )
+      const got = await Promise.resolve(doStream()).catch((error: unknown) => {
+        throw failed(error)
+      })
+      return {
+        ...got,
+        stream: got.stream.pipeThrough(
+          new TransformStream({
+            async transform(part, out) {
+              if (part.type === "finish") {
+                const input = part.usage.inputTokens.total
+                const output = part.usage.outputTokens.total
+                if (input !== undefined && output !== undefined)
+                  await settle({ input, output })
+              }
+              out.enqueue(
+                part.type === "error"
+                  ? { ...part, error: failed(part.error) }
+                  : part
+              )
+            },
+          })
+        ),
+      }
+    },
+  }
+  return wrapLanguageModel({ model: chatModelFor(env, affinity), middleware })
 }

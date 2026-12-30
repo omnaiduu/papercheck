@@ -38,25 +38,13 @@ export const fakeModel: Model = {
           answer: "not_sure",
         },
       chat: () => talk(r.prompt),
-      look: () => look(r),
+      look: () => ({ seen: "Practice mode cannot look closer at a paper." }),
       // Empty, so that the words written by code are used
       explain: () => ({ summary: "", suggestion: "" }),
     }[kind!]
     if (!answer) throw new Error(`The fake model has no answer for ${r.tag}.`)
     return { text: JSON.stringify(await answer()), finish: "stop" }
   },
-}
-
-/** The amounts of the sample receipts, in the order of the pictures. Other papers show none. */
-async function look({ images }: ModelRequest) {
-  const amounts = samples.receipts.amounts as Record<string, object[]>
-  const papers = await Promise.all(
-    images.map(async (image, i) => ({
-      paper: i + 1,
-      amounts: amounts[SAMPLES.get(await sha256(image.bytes)) ?? ""] ?? [],
-    }))
-  )
-  return { papers }
 }
 
 type Schema = z.core.JSONSchema.BaseSchema
@@ -154,7 +142,7 @@ const numbersOf = (words: Set<string>) =>
     .join()
 
 /** 1 when both use the same words, 0 when they share none or name different numbers. */
-function closeness(a: string, b: string) {
+export function closeness(a: string, b: string) {
   const [x, y] = [wordsOf(a), wordsOf(b)]
   if (numbersOf(x) !== numbersOf(y)) return 0
   return (2 * [...x].filter((w) => y.has(w)).length) / (x.size + y.size || 1)

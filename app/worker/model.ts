@@ -1,7 +1,15 @@
 /** The only place that talks to a model. */
 import { createAI } from "agents/models/ai-sdk"
-import { generateText, jsonSchema, NoObjectGeneratedError, Output } from "ai"
+import {
+  generateText,
+  jsonSchema,
+  NoObjectGeneratedError,
+  Output,
+  type LanguageModelMiddleware,
+  wrapLanguageModel,
+} from "ai"
 import { z } from "zod"
+import { fakeChatModel } from "./fake-chat"
 import { fakeModel } from "./fake-model"
 
 export type Image = { mime: string; bytes: Uint8Array }
@@ -49,6 +57,20 @@ let testModel: Model | null = null
 export function setModelForTests(model: Model | null) {
   testModel = model
 }
+type ChatModel = Parameters<typeof wrapLanguageModel>[0]["model"]
+export type { ChatModel, LanguageModelMiddleware }
+let testChatModel: ChatModel | null = null
+export function setChatModelForTests(model: ChatModel | null) {
+  testChatModel = model
+}
+/** The model of the conversation: it streams and calls tools. `affinity` keeps a conversation where its cache is. */
+export function chatModelFor(env: Env, affinity: string): ChatModel {
+  if (testChatModel) return testChatModel
+  return env.MODEL === "fake"
+    ? fakeChatModel
+    : cloudflareChatModel(env.AI, affinity)
+}
+
 export function modelFor(env: Env): Model {
   if (testModel) return testModel
   return env.MODEL === "fake" ? fakeModel : cloudflareModel(env.AI)
@@ -82,6 +104,21 @@ const base64 = ({ bytes }: Image) =>
   Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString(
     "base64"
   )
+
+/** The same model and the same gateway options, with its answer streamed as it comes. */
+export function cloudflareChatModel(ai: Ai, affinity: string): ChatModel {
+  const binding = {
+    run: (model: string, input: object, options: object) =>
+      (ai.run as unknown as Run).call(ai, model, input, options),
+  }
+  return createAI({ binding: binding as unknown as Ai, ...GATEWAY })(
+    MODEL_NAME,
+    {
+      chatTemplateKwargs: { enable_thinking: false },
+      sessionAffinity: affinity,
+    }
+  )
+}
 
 export function cloudflareModel(ai: Ai, timeoutMs = TIMEOUT_MS): Model {
   return {
@@ -167,7 +204,7 @@ export function cloudflareModel(ai: Ai, timeoutMs = TIMEOUT_MS): Model {
   }
 }
 
-function errorCode(error: unknown): ModelErrorCode {
+export function errorCode(error: unknown): ModelErrorCode {
   const { name = "", message = String(error) } = (error ?? {}) as Partial<Error>
   if (/\b(3036|4006)\b|daily free allocation|neurons/i.test(message))
     return "daily_limit"

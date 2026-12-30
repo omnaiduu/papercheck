@@ -24,7 +24,6 @@ import {
   MatchSet,
   Readings,
   Review,
-  ScalarField,
   Verdict,
   WorkflowDefinition,
 } from "../shared/shape"
@@ -89,15 +88,6 @@ export const TestFiles = z.array(
     document: z.string().nullable(),
   })
 )
-/** `ExtraAmount` of shared/helper-types.ts: printed amounts that are read although the rule does not use them. */
-export const ExtraAmounts = z.array(
-  z.object({
-    field: ScalarField,
-    label: z.string(),
-    kind: z.enum(["subtotal", "tax", "service", "discount", "total", "other"]),
-  })
-)
-
 const flag = () => integer({ mode: "boolean" })
 const verdict = () => text().$type<z.infer<typeof Verdict>>()
 const delivery = ["pending", "sent", "failed", "skipped_test"] as const
@@ -120,6 +110,8 @@ export const workflows = sqliteTable(
     public: flag().notNull().default(false),
     /** SHA-256 of the id in the cookie of the visitor who made it, null for the owner. */
     guest: text(),
+    /** The rule that a save card of the conversation shows, until the person answers. See worker/desk.ts. */
+    pending_save: text(),
   },
   (t) => [
     index("workflows_by_guest")
@@ -166,8 +158,10 @@ export const test_cases = sqliteTable(
     expected: verdict().notNull(),
     files: json(TestFiles, "test_cases.files").notNull(),
     created_at: text().notNull(),
-    /** The amounts that the rule helper named on this paper. */
-    extras: json(ExtraAmounts, "test_cases.extras").notNull().default([]),
+    /** What a conversation found on this paper, so that it is not asked again. See worker/judge.ts. */
+    seen: json(z.record(z.string(), z.unknown()), "test_cases.seen")
+      .notNull()
+      .default({}),
   },
   (t) => [index("tests_by_workflow").on(t.workflow_id, t.created_at)]
 )
@@ -226,8 +220,6 @@ export const runs = sqliteTable(
     /** The day that the rule took for "today", and where that was. Null on older runs: they used the UTC day. */
     today: text(),
     time_zone: text(),
-    /** Amounts to read that the rule does not use yet. Null on an ordinary run. */
-    also_read: json(ExtraAmounts, "runs.also_read"),
   },
   (t) => [
     uniqueIndex("runs_dedupe")
