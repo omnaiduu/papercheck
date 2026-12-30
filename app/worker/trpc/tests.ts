@@ -1,3 +1,4 @@
+import { nanoid } from "nanoid"
 import { z } from "zod"
 import {
   getWorkflow,
@@ -8,13 +9,13 @@ import {
   type TestRow,
 } from "../db"
 import { writer } from "../guests"
-import { amountsOf, examplesOf, KINDS, setKind, trySamples } from "../helper"
+import { amountsOf, examplesOf, KINDS, setKind } from "../helper"
 import { createTestRuns } from "../intake"
 import { dropPapers } from "../papers"
 import { browserZone } from "../settings"
 import { startRuns } from "../starter"
 import { deleteTest, setExpected } from "../writes"
-import { runnerOf } from "../run"
+import { runnerOf, type Refused } from "../run"
 import { Refusal, VERDICTS } from "../errors"
 import { editable, editableTest, ownOrPublic, visible } from "./access"
 import { anyone, Id, InWorkflow, router, type Ctx } from "./init"
@@ -74,16 +75,21 @@ export const tests = router({
       all.map((t) => t.id),
       by
     )
-    if (!("refused" in got)) return amountsOf(got)
-    const { status, code, message } = got.refused
-    throw new Refusal(status, code, message)
+    return amountsOf(unrefused(got))
   }),
   /** A new draft with three sample receipts that are read already. */
   trySamples: anyone.mutation(async ({ ctx: { c } }) => {
     const by = await writer(c)
-    return trySamples(c.env, by, browserZone(c))
+    const runner = runnerOf(`samples:${nanoid()}`)
+    return unrefused(await runner.trySamples(by, browserZone(c)))
   }),
 })
+/** What the Durable Object answered, or its refusal thrown here. */
+function unrefused<T extends object>(got: T): Exclude<T, Refused> {
+  if (!("refused" in got)) return got as Exclude<T, Refused>
+  const { status, code, message } = (got as Refused).refused
+  throw new Refusal(status, code, message)
+}
 async function runTests(
   c: Ctx["c"],
   workflowId: string,

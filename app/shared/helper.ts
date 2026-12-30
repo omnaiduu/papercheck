@@ -106,7 +106,10 @@ const kindFromWords = (field: ScalarField): AmountKind => {
 }
 
 /** Every printed amount that is known: the rule's own money fields and the extra ones. */
-export function amounts(def: WorkflowDefinition, examples: Example[]): Amount[] {
+export function amounts(
+  def: WorkflowDefinition,
+  examples: Example[]
+): Amount[] {
   const extras = new Map(
     examples.flatMap((x) => x.extras).map((e) => [e.field.name, e])
   )
@@ -128,6 +131,16 @@ const numberIn = (cell?: Cell) =>
   cell?.status === "found" && typeof cell.value === "number" ? cell.value : null
 const printed = (example: Example, name: string) =>
   numberIn(example.readings.cells[name]) !== null
+
+/**
+ * Only a good paper shows that a line may be left out. On a problem paper a missing line may be the problem:
+ * cut off, or torn.
+ */
+const notAlwaysPrinted = (examples: Example[]) => (a: Amount) =>
+  examples.some(
+    (x) =>
+      x.expected === "pass" && x.readings.cells[a.name]?.status === "missing"
+  )
 
 // ---------------------------------------------------------------- suggestions
 /** The amount or the item column on one side that a sum starts from. */
@@ -342,8 +355,7 @@ export function suggestChecks(
 ): Suggestion[] {
   const good = examples.filter((x) => x.expected === "pass")
   const passing = good.filter((x) => verdictOf(def, x) === "pass")
-  const missing = (a: Amount) =>
-    examples.some((x) => x.readings.cells[a.name]?.status === "missing")
+  const missing = notAlwaysPrinted(examples)
 
   const offers = candidates(def, examples).flatMap((c) => {
     const ends = [c.end, ...("field" in c.start ? [c.start.field] : [])]
@@ -443,7 +455,9 @@ function difference(
   }
   const end = numberIn(x.readings.cells[c.end.name])
   // Rounded, so that 0.1 + 0.2 is 0.3
-  return sum === null || end === null ? null : Math.round((sum - end) * 1e6) / 1e6
+  return sum === null || end === null
+    ? null
+    : Math.round((sum - end) * 1e6) / 1e6
 }
 
 /**
@@ -454,8 +468,7 @@ export function nearMisses(
   def: WorkflowDefinition,
   examples: Example[]
 ): NearMiss[] {
-  const missing = (a: Amount) =>
-    examples.some((x) => x.readings.cells[a.name]?.status === "missing")
+  const missing = notAlwaysPrinted(examples)
 
   const found = candidates(def, examples).flatMap((c) => {
     const ends = [c.end, ...("field" in c.start ? [c.start.field] : [])]
@@ -728,6 +741,11 @@ export function borrowedNumbers(
       })
     )
   )
+  // A label is words from a paper, so a number in it was read from there too
+  for (const n of typedNumbers(
+    examples.flatMap((x) => x.extras.map((e) => e.label))
+  ))
+    read.add(n)
   const said = typedNumbers(typed)
   return [...new Set(ruleNumbers(def.formula))].filter(
     (n) =>
