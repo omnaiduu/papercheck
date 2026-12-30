@@ -209,7 +209,7 @@ function Stored({
           <FileTextIcon />
         )}
       </AttachmentMedia>
-      <AttachmentContent className="basis-24">
+      <AttachmentContent>
         <AttachmentTitle title={test.name}>{test.name}</AttachmentTitle>
         <AttachmentDescription aria-live="polite">
           {reading
@@ -223,27 +223,6 @@ function Stored({
                   : "Read"}
         </AttachmentDescription>
       </AttachmentContent>
-      <ToggleGroup
-        type="single"
-        variant="outline"
-        size="sm"
-        aria-label={`Is ${test.name} fine?`}
-        disabled={locked}
-        value={test.expected === "not_sure" ? "" : test.expected}
-        // A second click on the chosen one would leave none chosen, which is not an answer
-        onValueChange={(v) => v && mark(v as "pass" | "problem")}
-        className="order-last mr-1.5 mb-1.5 ml-auto sm:order-none sm:mb-0"
-      >
-        {(["pass", "problem"] as const).map((v) => {
-          const { icon: Icon, text } = verdicts[v]
-          return (
-            <ToggleGroupItem key={v} value={v} className="gap-1 text-xs">
-              <Icon className={cn(text)} aria-hidden />
-              {v === "pass" ? "Fine" : "Has a problem"}
-            </ToggleGroupItem>
-          )
-        })}
-      </ToggleGroup>
       <AttachmentAction
         type="button"
         aria-label={`Remove ${test.name}`}
@@ -253,6 +232,27 @@ function Stored({
       >
         <XIcon />
       </AttachmentAction>
+      <ToggleGroup
+        type="single"
+        variant="outline"
+        size="sm"
+        aria-label={`Is ${test.name} fine?`}
+        disabled={locked}
+        value={test.expected === "not_sure" ? "" : test.expected}
+        // A second click on the chosen one would leave none chosen, which is not an answer
+        onValueChange={(v) => v && mark(v as "pass" | "problem")}
+        className="w-full basis-full px-1.5 pb-1.5"
+      >
+        {(["pass", "problem"] as const).map((v) => {
+          const { icon: Icon, text } = verdicts[v]
+          return (
+            <ToggleGroupItem key={v} value={v} className="flex-1 gap-1 text-xs">
+              <Icon className={cn(text)} aria-hidden />
+              {v === "pass" ? "Fine" : "Has a problem"}
+            </ToggleGroupItem>
+          )
+        })}
+      </ToggleGroup>
     </Attachment>
   )
 }

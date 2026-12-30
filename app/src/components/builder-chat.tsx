@@ -211,7 +211,8 @@ export function Chat({
           </p>
         )}
         <InputGroup
-          className="rounded-xl bg-card dark:bg-card"
+          // A button that waits must not fade the whole box with the papers in it
+          className="rounded-xl bg-card dark:bg-card has-disabled:[&:not(:has([popover]_:disabled))]:bg-card has-disabled:[&:not(:has([popover]_:disabled))]:opacity-100 dark:has-disabled:[&:not(:has([popover]_:disabled))]:bg-card"
           onDragOver={(e) => attach?.add && e.preventDefault()}
           onDrop={(e) => {
             if (!attach?.add) return

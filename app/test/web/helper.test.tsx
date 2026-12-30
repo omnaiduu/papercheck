@@ -147,6 +147,43 @@ describe("2. example papers", () => {
     expect(sentTo("tests.runAll")).toHaveLength(0)
     expect(screen.queryByRole("table", { name: "Your examples" })).toBeNull()
   })
+  it("keeps a mark when an older list of the papers arrives after it", async () => {
+    let last: unknown
+    server.events.on("response:mocked", async ({ request, response }) => {
+      if (request.url.includes("/tests.list"))
+        last = await response.clone().json()
+    })
+    await newRule()
+    choose(png("receipt-1.png"))
+    await screen.findByRole("radiogroup", { name: "Is receipt-1.png fine?" })
+    await waitFor(() => expect(last).toBeTruthy())
+    // The list that the second upload asks for is slow, and still says that nothing is marked
+    const old = last
+    let release = () => {}
+    const held = new Promise<void>((done) => (release = done))
+    let asked = false
+    server.use(
+      http.get(
+        "/api/trpc/tests.list",
+        async () => {
+          asked = true
+          await held
+          return HttpResponse.json(old as object)
+        },
+        { once: true }
+      )
+    )
+    choose(png("receipt-2.png"))
+    await waitFor(() => expect(asked).toBe(true))
+    await mark("receipt-1.png", "Fine")
+    release()
+    await screen.findByRole("radiogroup", { name: "Is receipt-2.png fine?" })
+    await new Promise((done) => setTimeout(done, 100))
+    const fine = within(
+      screen.getByRole("radiogroup", { name: "Is receipt-1.png fine?" })
+    ).getByRole("radio", { name: "Fine" })
+    expect(fine.getAttribute("aria-checked")).toBe("true")
+  })
   it("says in plain words why a file was not added", async () => {
     await newRule()
     choose(new File(["words"], "notes.txt", { type: "text/plain" }))
@@ -258,10 +295,11 @@ describe("4. suggestions", () => {
     await screen.findByRole("button", { name: "Undo last change" })
     expect(screen.queryByRole("button", { name: "Add" })).toBeNull()
   })
-  it("can be skipped", async () => {
+  it("can be skipped, and the keyboard stays with the examples", async () => {
     await samples()
     fireEvent.click(await find("Skip"))
     expect(screen.queryByText(/too high/)).toBeNull()
+    expect(document.activeElement?.textContent).toBe("Your example papers")
   })
 })
 
@@ -328,10 +366,17 @@ describe("6. changes in the chat", () => {
   })
 })
 
+/** The button waits while papers are being read. */
+const press = async (name: string) => {
+  const button = await find(name)
+  await waitFor(() => expect(button.hasAttribute("disabled")).toBe(false))
+  fireEvent.click(button)
+}
+
 describe("7. saving", () => {
   it("needs no last check for the samples", async () => {
     const router = await samples()
-    click("Looks right, save it")
+    await press("Looks right, save it")
     await waitFor(() =>
       expect(router.state.location.pathname).not.toMatch(/edit/)
     )
@@ -341,7 +386,7 @@ describe("7. saving", () => {
   it("reads own papers once more, as real papers, and then saves", async () => {
     await readOwnPapers()
     await results()
-    click("Looks right, save it")
+    await press("Looks right, save it")
     expect(
       await screen.findByText(
         "Right on your 3 examples. Other papers can still differ."
@@ -368,7 +413,7 @@ describe("7. saving", () => {
         },
       })
     )
-    click("Looks right, save it")
+    await press("Looks right, save it")
     await screen.findByText(/Your rule is not lost/)
     click("Save as a draft")
     expect(await screen.findByText("Saved. It is not on yet.")).toBeTruthy()

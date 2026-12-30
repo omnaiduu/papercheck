@@ -311,3 +311,14 @@ In the sample receipts MEMBER SAVE starts as "other", so that a person sees the 
 - **Copied numbers** (`borrowedNumbers`): a number in the draft that was read from an example and that the person never typed, in their messages or in the rule on screen, is refused. The second question to the model says why.
 - **The reply** gets `tried` (the draft on every example) and `loosened` (testIds marked "problem" that pass now and did not before). Both are only there with a draft and examples. They report; code does not remove the draft.
 - The summary counts toward the 12,000 characters of a visitor's chat. Calls of the model count in the limits as always.
+
+## Rule helper: the screen
+
+The page where a rule is written (`builder*.tsx`, `hooks/use-examples.ts`), for a new rule and for a draft of this person. A rule that is live or paused has no example papers there: saving it would stop its use.
+
+- **Start.** "Try with sample receipts" calls `tests.trySamples` and opens the draft with `?samples=true`. The page says that they are samples, already read.
+- **Example papers.** Up to 3, one page each, added with + in the chat box or dropped on it. Without a rule the page asks for the rule first. The first paper saves the rule as a draft, quietly, and the draft is brought up to date before anything is read. A paper is added with `expected: "not_sure"`, which here means "not said yet". No result is shown until each is "Fine" or "Has a problem". With several kinds of paper the person says which it is.
+- **The AI** is asked only when the person presses: "Find safer checks" (`tests.look`, then `tests.runAll` with `alsoRead`), a chat message (`withExamples: true` when there are examples), and the last check. A refusal or failure is shown and the rule stays.
+- **Suggestions** (`suggestChecks`, `nearMisses`, `tryBroken`) are cards with Add and Skip. A near miss asks what an amount is (`tests.setKind`): a sum that is too high has something taken off (`discount`), one that is too low something added (`service`).
+- **Every change** is tried on all examples: what was marked, the rule before and the rule now. A paper marked "problem" that passes now, and did not under any earlier rule of this page, is red and blocks "save": undo, or change the mark after a question. The website works this out itself with `loosened`; the reply's `tried` and `loosened` are not used.
+- **Saving** a rule with own examples first runs `tests.runAll` without `alsoRead`, then says "Right on your 3 examples. Other papers can still differ." and waits for a second press. When a paper is not as marked it can be saved anyway, unless a paper with a problem would pass: then only as a draft. When the check fails, only as a draft. Sample receipts need no last check.

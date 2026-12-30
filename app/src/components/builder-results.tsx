@@ -2,7 +2,7 @@
  * What the example papers say about the rule, all worked out here by code: every paper at every change,
  * the checks that would make the rule safer, and the sums that almost fit.
  */
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { ChevronDownIcon, PlusIcon, TriangleAlertIcon } from "lucide-react"
 import {
   nearMisses,
@@ -79,12 +79,18 @@ export function Results({
 }) {
   const [skipped, setSkipped] = useState<string[]>([])
   const [asked, setAsked] = useState<string | null>(null)
+  // A card or an alert goes away when it is answered: the keyboard stays in this part of the page
+  const title = useRef<HTMLHeadingElement>(null)
+  const then = (act: () => void) => {
+    title.current?.focus({ preventScroll: true })
+    act()
+  }
   const now = tryRule(definition, examples)
   const old = before && tryRule(before, examples)
   const nameOf = (testId: string) =>
     examples.find((x) => x.testId === testId)?.name ?? ""
   const names = (ids: string[]) => list(ids.map(nameOf))
-  const skip = (id: string) => setSkipped((s) => [...s, id])
+  const skip = (id: string) => then(() => setSkipped((s) => [...s, id]))
   // Not while the papers lack something: every answer would rest on half of them
   const suggestions = unread
     ? []
@@ -96,7 +102,12 @@ export function Results({
   return (
     <section aria-labelledby="examples-title" className="grid gap-4">
       <div>
-        <h3 id="examples-title" className="text-sm font-medium">
+        <h3
+          ref={title}
+          id="examples-title"
+          tabIndex={-1}
+          className="rounded-sm text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
           Your example papers
         </h3>
         <p className="mt-0.5 text-sm text-muted-foreground">
@@ -124,7 +135,7 @@ export function Results({
               passes it. It cannot be saved like this.
             </p>
             <div className="mt-2.5 flex flex-wrap gap-2">
-              <Button size="sm" onClick={onUndo}>
+              <Button size="sm" onClick={() => then(onUndo)}>
                 Undo the change
               </Button>
               <Button
@@ -198,7 +209,7 @@ export function Results({
                 <Miss
                   miss={miss}
                   examples={examples}
-                  answer={onSetKind}
+                  answer={(field, kind) => then(() => onSetKind(field, kind))}
                   skip={() => skip(miss.id)}
                   names={names}
                 />
@@ -211,7 +222,7 @@ export function Results({
                   broken={tryBroken(definition, s.definition, examples)}
                   names={names}
                   nameOf={nameOf}
-                  add={() => onAdd(s)}
+                  add={() => then(() => onAdd(s))}
                   skip={() => skip(s.id)}
                 />
               </li>
@@ -374,7 +385,7 @@ function Miss({
                 {Math.abs(difference).toLocaleString("en")} too{" "}
                 {off ? "high" : "low"}.{" "}
                 {candidates.length
-                  ? `Is one of these ${off ? "taken off" : "added on"} there?`
+                  ? `Is ${candidates.length > 1 ? "one of these" : "this"} ${off ? "taken off" : "added on"} there?`
                   : "If something explains that, say so in the chat."}
               </p>
               {candidates.length > 0 && (

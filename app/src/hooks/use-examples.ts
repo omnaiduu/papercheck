@@ -211,13 +211,13 @@ export function useExamples(workflow: Workflow | undefined) {
   const mark = async (testId: string, expected: Verdict) => {
     if (!id) return
     const key = testsQuery(id).queryKey
+    // A list that is on its way was asked for before this mark, and would take it off the screen
+    await client.cancelQueries({ queryKey: key })
     client.setQueryData(key, (all) =>
       all?.map((t) => (t.id === testId ? { ...t, expected } : t))
     )
-    await api.setExpected(testId, expected).catch(async (error: Error) => {
-      report(error)
-      await listAgain(id)
-    })
+    await api.setExpected(testId, expected).catch(report)
+    await listAgain(id)
   }
 
   const remove = async (testId: string) => {
