@@ -766,6 +766,19 @@ export function makeHandlers({
         test.runId = run.id
         return summary(run)
       },
+      // The rule helper has no screen yet, so the mock has no examples to give
+      examples: () => [],
+      look: () => [],
+      trySamples: () => {
+        closed()
+        return { workflowId: mockWorkflows[0]!.id }
+      },
+      setExpected: ({ id, expected }) => {
+        const test = tests.find((t) => t.id === id)
+        if (!test) throw missing()
+        closed()
+        test.expected = expected
+      },
       delete: ({ id }) => {
         closed()
         tests.splice(

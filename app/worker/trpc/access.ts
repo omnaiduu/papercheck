@@ -25,6 +25,13 @@ export async function editable(c: C, id: string): Promise<StoredWorkflow> {
   if (!mayEdit(c.get("viewer"), found.guest)) throw notYours()
   return found
 }
+/** For the rule helper, what another visitor made does not exist. The owner's public workflows stay visible. */
+export async function ownOrPublic(c: C, id: string): Promise<StoredWorkflow> {
+  const found = await visible(c, id)
+  if (found.guest && !mayEdit(c.get("viewer"), found.guest))
+    throw notFound("workflow")
+  return found
+}
 export async function editableRun(c: C, id: string): Promise<string> {
   const viewer = c.get("viewer")
   const access = await runAccess(c.env, viewer, id)

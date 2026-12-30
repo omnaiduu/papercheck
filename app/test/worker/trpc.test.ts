@@ -105,6 +105,13 @@ describe("the things of one person", () => {
     "tests.delete": { input: { id: testId }, answer: 404 },
     "tests.run": { input: { id: testId }, answer: 404 },
     "tests.runAll": { input: { workflowId }, answer: hidden },
+    "tests.setExpected": {
+      input: { id: testId, expected: "problem" },
+      answer: 404,
+    },
+    "tests.examples": { input: { workflowId }, answer: 404 },
+    "tests.look": { input: { workflowId }, answer: 404 },
+    "tests.trySamples": { input: undefined, answer: "their own" },
     "deliveries.retry": { input: { id: deliveryId }, answer: 404 },
     "settings.get": { input: undefined, answer: 401 },
     "settings.save": { input: { approvedSenders: [] }, answer: 401 },

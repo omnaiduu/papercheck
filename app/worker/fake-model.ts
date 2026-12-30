@@ -37,12 +37,25 @@ export const fakeModel: Model = {
           answer: "not_sure",
         },
       chat: () => talk(r.prompt),
+      look: () => look(r),
       // Empty, so that the words written by code are used
       explain: () => ({ summary: "", suggestion: "" }),
     }[kind!]
     if (!answer) throw new Error(`The fake model has no answer for ${r.tag}.`)
-    return { text: JSON.stringify(answer()), finish: "stop" }
+    return { text: JSON.stringify(await answer()), finish: "stop" }
   },
+}
+
+/** The amounts of the sample receipts, in the order of the pictures. Other papers show none. */
+async function look({ images }: ModelRequest) {
+  const amounts = samples.receipts.amounts as Record<string, object[]>
+  const papers = await Promise.all(
+    images.map(async (image, i) => ({
+      paper: i + 1,
+      amounts: amounts[SAMPLES.get(await sha256(image.bytes)) ?? ""] ?? [],
+    }))
+  )
+  return { papers }
 }
 
 const part = (schema: object | undefined, key: string) =>

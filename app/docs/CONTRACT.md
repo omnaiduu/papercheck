@@ -231,3 +231,23 @@ On the home page a visitor sees their own workflows first, then those to try, th
 - Test totals use the latest finished run of each test case.
 - Upload field names are literally `files[]`, `documents`, `mode`, `expected`, `name`.
 - A run is started by the Durable Object named after the run id. Database setup: `cf d1 migrations apply`, then `npm run seed` loads the demo workflows.
+
+## Rule helper: reading, examples and sample receipts
+
+Shapes are in `shared/helper-types.ts`. An example is a test case with its newest finished run.
+
+| tRPC call, input | Who | Answer |
+|---|---|---|
+| `tests.look` `{ workflowId }` | maker, owner | `ExtraAmount[]`, also stored with each test case |
+| `tests.runAll` `{ workflowId, alsoRead? }` | maker, owner | with `alsoRead` the named amounts are read too |
+| `tests.setExpected` `{ id, expected }` | maker, owner | nothing |
+| `tests.examples` `{ workflowId }` | any | `Example[]` of the test cases that `tests.list` shows; one without a finished run is left out |
+| `tests.trySamples` | any | `{ workflowId }` of a new draft with three sample receipts |
+
+For these calls a workflow of another visitor does not exist (404).
+
+**Extra amounts** (`runs.also_read`) are money fields that are read after the rule's own. They never change a verdict: the engine looks only at the formula, and the rule's numbers are parsed without regard to the extra ones. A run without them sends the request it sent before. Their fields are added to the model's request, so a reply that does not fit can lose the whole page, which gives "not sure". `runs.get` leaves them out. `tests.examples` shows only those named on a test paper that the viewer may see. After a `runAll` without `alsoRead` the newest readings hold only what the rule needs.
+
+**Naming** (`tests.look`) is one request (tag `look`) with the pictures of at most 3 examples of one page, made in a Durable Object. Making page images reads nothing and counts no pages. The request counts in the daily limits. The model answers `{ papers: [{ paper, amounts: [{ label, kind }] }] }`, never a value. A label is text from a paper: code keeps letters, digits, spaces and `. % ( ) -`, at most 40 characters, 6 amounts for a paper and 10 in all. The field name is made by code (`<paper>.also_<words>`) and is never one that the rule declares, unless the rule took up that amount. A label reaches a prompt only inside the description of its field. Naming again replaces the list, but keeps what the rule uses.
+
+**Sample receipts** (`public/samples/receipt-1.png` to `3`, invented; rule and known values in `seed/samples.json`): `tests.trySamples` copies them for this person, with a draft ("the total is at most 55,000"), three marked tests and finished runs made by code from the saved values. It asks the model nothing and counts no pages; it counts as one save. Everything goes after 24 hours like the rest.
