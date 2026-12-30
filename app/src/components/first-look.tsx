@@ -39,6 +39,11 @@ export function FirstLook({ workflows }: { workflows: WorkflowSummary[] }) {
           No login needed. This is a demo on a free plan. Papers are deleted
           after 24 hours.
         </p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Pass means that your rule held on what the AI read. The AI can misread
+          a paper, so look yourself before you pay or sign. It cannot tell if a
+          paper is real, already paid or sent before.
+        </p>
       </header>
       {first && <Example {...first} />}
     </>

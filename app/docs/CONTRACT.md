@@ -305,10 +305,13 @@ Shapes: `shared/chat-types.ts`. `worker/agent.ts` is the loop (`ToolLoopAgent`, 
 
 A field described as `the amount printed beside the words "X"` is called “X” in the sentences about the rule and in results ("is printed", "is not printed"). A discount taken off inside a difference is just “minus “X””. The description itself, which goes to the reader, stays as it is.
 
+**What the instructions ask of the AI** (no code can hold it to them): one question at a time about one thing; no check without a yes; no `save_rule` after an unclear yes to a question about a check; and, when another kind of paper could pass, a sign that is on every good paper. Such a sign is `present` together with `contains`: not there is a problem, not readable is not sure (`test/engine/kind-of-paper`).
+
 ## The conversation that makes a rule: the screen
 
 The page where a rule is made or changed (`builder*.tsx`, `hooks/use-papers.ts`) is one centred conversation. Shapes: `shared/chat-types.ts`. No side panel, no results table, no marking buttons, no undo button and no blocked save: what a person thinks of a paper, or wants back, is said in words.
 
+- **Limits.** The home page tells visitors that the AI can misread, and that the app cannot tell if a paper is real, paid or sent before.
 - **Start.** "Drop your papers here or describe the rule", a drop area, two kinds of invented papers (sample receipts: `tests.trySamples`; sample leave forms: two pictures of `public/samples`, added and sent at once) and two sentences to start from.
 - **The workflow.** A new conversation makes a draft with `NO_RULE` before its first message or paper.
 - **Papers.** Up to 5 and 8 pages, chosen or dropped anywhere on the page (never opened by the browser). One paper per file. They wait above the box, can be removed there, and go with the next message, with or without words. They are shown in that message; a click or Enter opens one large.

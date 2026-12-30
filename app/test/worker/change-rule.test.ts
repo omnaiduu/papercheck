@@ -378,3 +378,11 @@ describe("the examples in the instructions", () => {
     })
   })
 })
+
+describe("what the instructions ask for", () => {
+  it("one clear question, no save on an unclear yes, and no check without a yes", () => {
+    expect(AGENT).toContain("Never ask about a check and about saving together")
+    expect(AGENT).toContain("do not save yet: name the check and ask once more")
+    expect(AGENT).not.toContain("Here do not ask")
+  })
+})

@@ -632,3 +632,17 @@ How often these things happen in life is mostly unknown: the best number (about 
 **The owner's idea for a wrong kind of paper** (not built yet): the rule names what the paper must have, such as an ID with 7 digits or a certain word. Code decides, not one more guess of the model. Not there: problem. There but not readable: not sure.
 
 **Whose job is a limit?** A third agent sorted them. Not the app's: real or forged, paid or not, does the supplier exist, what the person never says. The app's, though hard: a covered total, "1,250", "page 1 of 3" with pages missing, bad photos, a wrong kind of paper, orders printed on a paper. Not built, but possible: noticing the same bill sent twice. "Never a wrong pass" is a goal, not a guarantee.
+
+## 30 December 2026 — The last changes to the chat, and what was dropped
+
+**The owner:** drop most ideas; the app is good enough as a demo. An agent looked for the smallest change, and only instructions, tests and one text were needed.
+
+**Built, not online:**
+
+- **Wrong kind of paper** (the owner's idea): the chat asks which one thing is on every good paper, such as a number that begins with "INV-". Not there: problem. Not readable: not sure. The engine could do this already, so there is no new code; tests now hold it.
+- **Clear questions:** one thing at a time, never a check and saving together, and it asks again after an unclear "yes, save it". It no longer adds a check of its own without asking; this takes back the default of the second test.
+- **A text on the home page** about what the app cannot know.
+
+**Dropped:** marks for checks "added by AI", "not sure" when a printed amount explains a gap, a check for "page 1 of 3", an operation for "7 digits", noticing repeated bills, "1,250".
+
+**Not known:** if real Qwen follows the new instructions. That waits for the short live check.
