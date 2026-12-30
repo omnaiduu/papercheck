@@ -171,9 +171,9 @@ function asRead(
     ...def,
     fields: def.fields.map((f) => {
       const read = named.get(f.name)
-      return read && f.type === read.type
-        ? { ...f, description: read.description }
-        : f
+      if (!read || (f.type !== "money" && f.type !== "number")) return f
+      // Also the type: a "-5,000" declared as a number could be taken away with "sub", which adds it
+      return { ...f, type: read.type, description: read.description }
     }),
   }
 }

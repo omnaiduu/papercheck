@@ -92,12 +92,17 @@ function amount(
   before: Set<string>
 ): ExtraAmount {
   // Field names are ASCII. A label in another script gets a name made from its letters
-  const slug =
-    label
-      .toLowerCase()
-      .match(/[a-z0-9]+/g)
-      ?.join("_") ??
-    `${kind}_${[...label].reduce((h, c) => (h * 31 + c.codePointAt(0)!) >>> 0, 0).toString(36)}`
+  const words = label
+    .toLowerCase()
+    .match(/[a-z0-9]+/g)
+    ?.join("_")
+  // "税 10%" and "割引 10%" leave the same ASCII words, so letters outside ASCII go into the name too
+  const rest = /[^\x20-\x7e]/.test(label)
+    ? [...label]
+        .reduce((h, c) => (h * 31 + c.codePointAt(0)!) >>> 0, 0)
+        .toString(36)
+    : null
+  const slug = [words ?? kind, rest].filter(Boolean).join("_")
   const taken = new Set(def.fields.map((f) => f.name))
   let name = `${document}.also_${slug}`
   for (let n = 2; taken.has(name) && !before.has(name); n++)
