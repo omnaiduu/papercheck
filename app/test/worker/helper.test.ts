@@ -140,9 +140,9 @@ describe("reading more than the rule needs", () => {
     await json(look(w.id))
     const [run] = await runAll(w.id, true)
     expect(run!.verdict).toBe("not_sure")
-    expect((await examples(w.id))[0]!.readings.cells["form.total"]!.status).toBe(
-      "ambiguous"
-    )
+    expect(
+      (await examples(w.id))[0]!.readings.cells["form.total"]!.status
+    ).toBe("ambiguous")
   })
 })
 
@@ -203,12 +203,17 @@ describe("naming the amounts", () => {
     expect(new Set(names).size).toBe(names.length)
     for (const e of extras)
       expect(
-        validateDefinition({ ...formDef(), fields: [e.field, ...formDef().fields] })
+        validateDefinition({
+          ...formDef(),
+          fields: [e.field, ...formDef().fields],
+        })
       ).toMatchObject({ ok: true })
   })
 
   it("never takes the name of a field of the rule", async () => {
-    setModelForTests(scripted({ look: () => named(["Total", "total"]) } as never))
+    setModelForTests(
+      scripted({ look: () => named(["Total", "total"]) } as never)
+    )
     const def = formDef()
     def.fields.push({
       name: "form.also_total",
@@ -320,7 +325,9 @@ describe("examples", () => {
     def.formula = {
       eq: [{ field: "form.total" }, { field: "form.also_subtotal" }],
     }
-    await json(asOwner(...mutate("workflows.update", { id: w.id, definition: def })))
+    await json(
+      asOwner(...mutate("workflows.update", { id: w.id, definition: def }))
+    )
     await runAll(w.id)
     expect((await examples(w.id))[0]!.extras).toEqual([subtotal])
     // Naming again keeps it, also when the model leaves it out as asked
@@ -334,13 +341,16 @@ describe("examples", () => {
 })
 
 describe("the sample receipts", () => {
-  const trySamples = () => json<{ workflowId: string }>(asOwner(...mutate("tests.trySamples")))
+  const trySamples = () =>
+    json<{ workflowId: string }>(asOwner(...mutate("tests.trySamples")))
 
   it("come already read, with no model call and no page counted", async () => {
     const model = scripted({})
     setModelForTests(model)
     const { workflowId } = await trySamples()
-    const w = await json<Workflow>(asOwner(query("workflows.get", { id: workflowId })))
+    const w = await json<Workflow>(
+      asOwner(query("workflows.get", { id: workflowId }))
+    )
     expect(w.status).toBe("draft")
     expect(w.definition.sentence).toBe(
       "A receipt passes when the total is at most 55,000."
@@ -366,16 +376,28 @@ describe("the sample receipts", () => {
       [53000, null, 5300, 58300, "problem"],
       [50000, -5000, 4500, 49500, "pass"],
     ])
-    expect(all[0]!.extras.map((e) => e.kind)).toEqual(["subtotal", "tax", "discount"])
+    expect(all[0]!.extras.map((e) => e.kind)).toEqual([
+      "subtotal",
+      "tax",
+      "discount",
+    ])
     expect(model.calls).toHaveLength(0)
     const used = await env.DB.prepare(
       "SELECT count(*) AS n FROM usage WHERE pages > 0"
     ).first<{ n: number }>()
     expect(used!.n).toBe(0)
-    const tests = await json<TestCase[]>(asOwner(query("tests.list", { workflowId })))
-    expect(tests.map((t) => t.lastRun?.verdict)).toEqual(["pass", "problem", "pass"])
+    const tests = await json<TestCase[]>(
+      asOwner(query("tests.list", { workflowId }))
+    )
+    expect(tests.map((t) => t.lastRun?.verdict)).toEqual([
+      "pass",
+      "problem",
+      "pass",
+    ])
     expect(
-      (await asOwner(`/api/files/${tests[0]!.files[0]!.id}/1`)).headers.get("Content-Type")
+      (await asOwner(`/api/files/${tests[0]!.files[0]!.id}/1`)).headers.get(
+        "Content-Type"
+      )
     ).toBe("image/png")
   })
 

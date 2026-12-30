@@ -94,14 +94,7 @@ export const ExtraAmounts = z.array(
   z.object({
     field: ScalarField,
     label: z.string(),
-    kind: z.enum([
-      "subtotal",
-      "tax",
-      "service",
-      "discount",
-      "total",
-      "other",
-    ]),
+    kind: z.enum(["subtotal", "tax", "service", "discount", "total", "other"]),
   })
 )
 

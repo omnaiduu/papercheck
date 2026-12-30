@@ -95,8 +95,7 @@ function read({ schema }: ModelRequest, file?: string) {
               )
             )
           ),
-          doubt:
-            name in paper ? "" : "Practice mode does not know this paper.",
+          doubt: name in paper ? "" : "Practice mode does not know this paper.",
           status: !(name in paper)
             ? "unreadable"
             : rowsOf(name).length

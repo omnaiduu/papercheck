@@ -26,12 +26,7 @@ import { invalid, Refusal } from "./errors"
 import { reserveForGuest, modelOf, type Counted } from "./limits"
 import { completeJson, listOf, object, oneOf, TEXT } from "./model"
 import { insertRows, listed, orm } from "./orm"
-import {
-  makePages,
-  readPageImage,
-  storeAsPage,
-  storePapers,
-} from "./papers"
+import { makePages, readPageImage, storeAsPage, storePapers } from "./papers"
 import { PdfError } from "./pdf"
 import { PAPER_IS_DATA } from "./prompts"
 import { mergePages } from "./reader"
@@ -95,7 +90,10 @@ function amount(
 ): ExtraAmount {
   // Field names are ASCII. A label in another script gets a name made from its letters
   const slug =
-    label.toLowerCase().match(/[a-z0-9]+/g)?.join("_") ??
+    label
+      .toLowerCase()
+      .match(/[a-z0-9]+/g)
+      ?.join("_") ??
     `${kind}_${[...label].reduce((h, c) => (h * 31 + c.codePointAt(0)!) >>> 0, 0).toString(36)}`
   const taken = new Set(def.fields.map((f) => f.name))
   let name = `${document}.also_${slug}`
@@ -138,7 +136,9 @@ async function pictureOf(env: Env, def: WorkflowDefinition, test: TestRow) {
   const only = def.documents.length === 1 ? def.documents[0]!.key : null
   const kind = def.documents.find((d) => d.key === (file.document ?? only))
   if (!kind)
-    throw invalid(`Say which kind of paper "${test.name}" is, and add it again.`)
+    throw invalid(
+      `Say which kind of paper "${test.name}" is, and add it again.`
+    )
   const row = await orm(env)
     .select({
       id: files.id,
@@ -221,7 +221,10 @@ export async function nameAmounts(
       return clean ? [amount(def, kind.key, clean, what, before)] : []
     })
     const extras = amountsOf({
-      extras: [...kept, ...amountsOf({ extras: found }).slice(0, MAX_PER_PAPER)],
+      extras: [
+        ...kept,
+        ...amountsOf({ extras: found }).slice(0, MAX_PER_PAPER),
+      ],
     }).filter((e) => {
       if (!names.has(e.field.name) && names.size >= MAX_AMOUNTS) return false
       names.add(e.field.name)
@@ -332,11 +335,9 @@ export async function trySamples(
     expected: test.expected as Verdict,
     id: nanoid(),
     runId: nanoid(),
-    extras: (
-      amounts as Record<string, { label: string; kind: string }[]>
-    )[test.file]!.map((a) =>
-      amount(def, document, a.label, a.kind as AmountKind, named)
-    ),
+    extras: (amounts as Record<string, { label: string; kind: string }[]>)[
+      test.file
+    ]!.map((a) => amount(def, document, a.label, a.kind as AmountKind, named)),
   }))
   // All three are read for every amount that one of them has, like `runAll` with `alsoRead`
   const also = amountsOf({ extras: examples.flatMap((e) => e.extras) })
