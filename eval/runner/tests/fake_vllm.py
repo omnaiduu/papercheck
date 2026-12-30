@@ -47,6 +47,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        if conf().get("chat"):
+            return self.chat(body)
         content = body["messages"][0]["content"]
         item = content[-1]["text"].split()[0]
         with open(os.path.join(DIR, "requests.jsonl"), "a") as f:
@@ -64,6 +66,30 @@ class Handler(BaseHTTPRequestHandler):
         answer = "{not json" if mode == "badjson" else json.dumps({"total": 1})
         self.send(200, {"choices": [{"message": {"content": answer}, "finish_reason": "stop"}],
                         "usage": {"prompt_tokens": 100, "completion_tokens": 5}})
+
+
+def chat(self, body):
+    """A conversation: call the first tool once, then answer in words (or in JSON if a schema is asked)."""
+    with open(os.path.join(DIR, "requests.jsonl"), "a") as f:
+        f.write(json.dumps({"id": "chat", "body": body}) + "\n")
+    c = conf()
+    time.sleep(c.get("delay", 0))
+    if c.get("status"):
+        return self.send(c["status"], {"error": {"message": "this model's maximum context length is 32768"}})
+    message, finish = {"role": "assistant", "content": "The total is 1.", "tool_calls": []}, "stop"
+    if body.get("tools") and body["messages"][-1]["role"] != "tool":
+        name = body["tools"][0]["function"]["name"]
+        message = {"role": "assistant", "content": None, "tool_calls": [
+            {"id": "call_1", "type": "function", "function": {"name": name, "arguments": '{"title": "Totals"}'}}]}
+        finish = "tool_calls"
+    elif body.get("response_format"):
+        message["content"] = '{"total": 1}'
+    self.send(200, {"id": "chatcmpl-fake", "object": "chat.completion", "created": 1, "model": body["model"],
+                    "choices": [{"index": 0, "message": message, "finish_reason": finish}],
+                    "usage": {"prompt_tokens": 100, "completion_tokens": 5, "total_tokens": 105}})
+
+
+Handler.chat = chat
 
 
 def serve(port, directory):

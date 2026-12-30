@@ -13,18 +13,25 @@ def _pack(name):
 
 
 def vllm_flags(cfg):
-    return ["--max-model-len", str(cfg["max_model_len"]),
+    flags = ["--max-model-len", str(cfg["max_model_len"]),
             "--max-num-seqs", str(cfg["concurrency"]),
             "--gpu-memory-utilization", str(cfg["gpu_memory"]),
             "--limit-mm-per-prompt", '{"image":%d,"video":0}' % cfg["max_images"],
             "--reasoning-parser", "qwen3"]
+    if cfg.get("live"):
+        flags += ["--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder",
+                  # without this a response_format would stop the model from calling tools (vLLM 0.35)
+                  "--tool-strict-level", "function",
+                  "--default-chat-template-kwargs", '{"enable_thinking": false}',
+                  "--enable-prefix-caching", "--kv-cache-dtype", cfg["live_kv_dtype"]]
+    return flags
 
 
 def render_direct(cfg, key_sha256):
     """The script holds only the key's hash, so Brev's stored copy of it opens nothing."""
     values = {
         "PC_RUN_ID": cfg["run_id"], "PC_ATTEMPT": cfg["attempt"], "PC_KEY_SHA256": key_sha256,
-        "PC_DOCKER_ENV": cfg.get("docker_env", ""),
+        "PC_DOCKER_ENV": cfg.get("docker_env", ""), "PC_LIVE": 1 if cfg.get("live") else 0,
         "PC_IMAGE": cfg["image"], "PC_MODEL": cfg["model"], "PC_PORT": cfg["port"],
         "PC_VLLM_PORT": cfg["vllm_port"],
         "PC_VLLM_FLAGS_B64": base64.b64encode(("\n".join(vllm_flags(cfg)) + "\n").encode()).decode(),

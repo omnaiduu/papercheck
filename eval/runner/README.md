@@ -13,8 +13,10 @@ ports; `VLLM_USE_DEEP_GEMM=0` is set. The disk size is passed with `create --std
 | --- | --- | --- |
 | `plan` | Balance, machines, price, estimate from your manifests, maximum. Changes nothing. | No |
 | `start` | Creates ONE machine, runs the session, deletes it. | **Yes** |
+| `live` | Creates ONE machine and serves conversations on 127.0.0.1 until a limit or `stop`, then deletes it. | **Yes** |
+| `stop` | Ends the run early and deletes the machine; works if the running process is gone. | Stops cost |
 | `watch` | Picks up a recorded run after a crash, finishes it, deletes the machine. | It is what stops the cost |
-| `status` | Local record and machine list. | No |
+| `status` | Local record, money used so far, and machine list. | No |
 | `delete` | Deletes and confirms. Works with no record. `--all` removes every machine in the org. | Stops cost |
 | `archive` | Puts a finished record away, so a new `start` is allowed. | No |
 
@@ -32,6 +34,60 @@ Images are uploaded in pieces under 1 MB, so the size of a request does not matt
 **After the port opens, `start` prints a hostname under ALLOW THIS HOST NOW.** Allow it in this session's
 network settings (or allow `*.apps.run.brev.nvidia.com` beforehand, if the settings accept a wildcard: not
 checked). The machine bills while waiting; after 15 minutes unreachable it is deleted.
+
+## Live mode (conversations)
+
+Never used on a real machine yet: everything here is tested against fakes.
+
+    python3 runner.py plan --live --type massedcompute_L40S --max-spend 2.50 --minutes 90   # rents nothing
+    mkdir -p state
+    nohup setsid python3 runner.py live --confirm-spend --max-spend 2.50 --minutes 90 \
+        --type massedcompute_L40S --port 8808 </dev/null >>state/live.log 2>&1 &
+    tail -n 40 state/live.log      # ALLOW this host, then wait for "READY: http://127.0.0.1:8808/v1"
+    python3 runner.py status       # money used so far
+    python3 runner.py stop         # delete the machine
+    python3 runner.py status       # must say machines: none
+    python3 runner.py archive
+
+`setsid` and `nohup` keep the run alive when the calling shell is closed or reaches its time limit; a plain
+`&` does not. Set the same `PC_BREV_*` variables as for `start`. If the process dies, run
+`nohup setsid python3 runner.py watch </dev/null >>state/live.log 2>&1 &`: it serves again on the same port
+within the same limits. The limits are `--max-spend`, `--minutes` (from creating the machine, at least 25,
+start-up included) and `PC_MAX_MINUTES` (240). Money and deletion rules are those of `start`.
+
+**The local address** takes `POST /v1/chat/completions` (also `stream: true`: the whole answer comes as a few
+chunks at the end), `tools`, `tool_choice`, `response_format` and pictures as `data:` URLs, with any API key.
+It also has `GET /v1/models` and `GET /health` (503 until ready). It listens on 127.0.0.1 only; requests
+must be `Content-Type: application/json` with a local `Host`. A program behind a proxy needs
+`NO_PROXY=127.0.0.1,localhost`. With the AI SDK:
+
+    createOpenAICompatible({ name: "runner", baseURL: "http://127.0.0.1:8808/v1", apiKey: "dummy",
+                             supportsStructuredOutputs: true })   // without it a schema is not sent
+
+**Server flags added for live** (vLLM 0.35.0): `--enable-auto-tool-choice --tool-call-parser qwen3_coder`
+([recipe](https://recipes.vllm.ai/Qwen/Qwen3.8-27B)), `--reasoning-parser qwen3`, `--tool-strict-level function`
+and `--default-chat-template-kwargs '{"enable_thinking": false}'`
+([tools](https://github.com/vllm-project/vllm/blob/v0.35.0/docs/features/tool_calling.md),
+[reasoning](https://github.com/vllm-project/vllm/blob/v0.35.0/docs/features/reasoning_outputs.md)),
+`--enable-prefix-caching --kv-cache-dtype fp8 --max-model-len 32768 --max-num-seqs 16` and 12 pictures a request.
+
+The strict level matters: in vLLM's source (`parser/abstract_parser.py`), without it a request with both
+`tools` and `response_format` under `tool_choice: auto` is constrained to the schema alone, so no tool can be
+called. With it the model may call a tool or answer in the schema. Arguments are only held to a tool's schema
+if the tool says `strict: true`. With `tool_choice` naming a tool or `required`, the schema is ignored.
+
+**What fits on 48 GB** (estimate, `pc/sizing.py`): weights 28.7 GiB, guessed 3 GiB other use, so about 280,000
+tokens of KV cache at FP8: **8 conversations of the full 32k at once, or 16 of about 17k**. Beyond that vLLM
+makes requests wait or recompute. All pictures of the whole history count against one request's 32k and 12
+pictures: a 1240x1750 page is about 2,100 tokens, but a large photo can be up to 16,000, so make pictures
+smaller before sending them.
+
+**Only assumed, not seen running:** that this image starts with these flags on an L40S; that FP8 KV cache and
+prefix caching work with this hybrid model on that card; the parser's handling of real tool calls; the
+memory figures.
+
+To run the AI SDK test: `npm i ai @ai-sdk/openai-compatible` in an empty folder, then
+`PC_AI_SDK_DIR=/that/folder python3 -m pytest tests/test_live.py -q`.
 
 ## Manifest (input)
 
@@ -142,5 +198,6 @@ pages of 1240x1750 keep about 8; 15 very large pages keep 2. All estimates.
 ## Tests
 
 Need the real `brev` binary (default `../../brev-research/bin/brev`) and shellcheck (`PC_SHELLCHECK`). The CLI
-talks only to a local fake; the test environment blocks every other address. `tools/gen_fixtures.go` made
+talks only to a local fake; the test environment blocks every other address. (`brev balance` is newer than
+tag v0.6.337: build the CLI from the main branch.) `tools/gen_fixtures.go` made
 `tests/fixtures/*.bin`.

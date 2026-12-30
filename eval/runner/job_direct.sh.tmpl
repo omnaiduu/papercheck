@@ -9,7 +9,7 @@ umask 077
 
 PC_WORK="${PC_WORK_BASE:-${HOME:-/var/tmp}/pc-job}/$PC_RUN_ID-$PC_ATTEMPT"
 export PC_WORK PC_RUN_ID PC_KEY_SHA256 PC_PORT PC_VLLM_PORT PC_GATEWAY_LIFE PC_CONCURRENCY PC_REQUEST_TIMEOUT
-export PC_IMAGE PC_MODEL PC_DOCKER_ENV PC_VLLM_FLAGS_B64 PC_MIN_DISK_GB PC_PULL_LIMIT PC_HEALTH_LIMIT PC_HEALTH_POLL
+export PC_IMAGE PC_MODEL PC_DOCKER_ENV PC_VLLM_FLAGS_B64 PC_MIN_DISK_GB PC_PULL_LIMIT PC_HEALTH_LIMIT PC_HEALTH_POLL PC_LIVE
 
 mkdir -p "$PC_WORK" || exit 1
 # Never twice: a lock against a second copy now, a marker against a later re-run.
@@ -69,6 +69,20 @@ until curl -fsS -m 10 --noproxy '*' "http://127.0.0.1:$PC_VLLM_PORT/health" >/de
   sleep "$PC_HEALTH_POLL"
 done
 stage serving
+# A live session has nobody counting errors: say so if the model server dies, and the machine is deleted.
+if [ "$PC_LIVE" = 1 ]; then
+  misses=0
+  while [ "$misses" -lt 3 ]; do
+    sleep "$PC_HEALTH_POLL"
+    if [ "$(timeout 30 "${DOCKER[@]}" inspect -f '{{.State.Running}}' pc-vllm 2>/dev/null)" = "true" ]; then
+      misses=0
+    else
+      misses=$((misses + 1))
+    fi
+  done
+  timeout 30 "${DOCKER[@]}" logs --tail 40 pc-vllm
+  fail "server container stopped"
+fi
 exec sleep 1000000
 PC_STAGES
 
