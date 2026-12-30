@@ -62,7 +62,6 @@ function paper(
 }
 
 const verdicts = (def: WorkflowDefinition, examples: Example[]) => tryRule(def, examples).map((t) => t.verdict)
-const TAKEN_OFF = validateDefinition(rule({ eq: [{ taken_off: { field: "receipt.total" } }, { const: 1 }] } as unknown as Expr)).ok
 
 // ---------------------------------------------------------------- the example of the plan
 const PLAN = [
@@ -78,19 +77,18 @@ describe("suggested checks", () => {
     const [first, ...rest] = suggestChecks(SIMPLE, examples)
     expect(rest).toEqual([])
     expect(first).toMatchObject({
-      sentence: "Subtotal plus tax equals the total",
+      sentence: "Subtotal plus tax equals the total. A receipt without subtotal or tax will be “not sure”",
       fits: ["one", "two", "four"],
       misfits: [],
     })
     const def = first!.definition
     expect(validateDefinition(def).ok).toBe(true)
     expect(def.fields.map((f) => f.name)).toEqual(["receipt.total", "receipt.subtotal", "receipt.tax"])
-    expect(def.sentence).toBe("The total is at most the limit. Subtotal plus tax equals the total.")
+    expect(def.sentence).toBe("The total is at most the limit. Subtotal plus tax equals the total. A receipt without subtotal or tax will be “not sure”.")
     expect(explain(def)).toEqual([
       "The papers pass when all of these are true.",
       "Total to pay is not more than 55,000.",
-      "If tax amount is there, then subtotal before tax plus tax amount is equal to total to pay.",
-      "If tax amount is missing, then subtotal before tax is equal to total to pay.",
+      "Subtotal before tax plus tax amount is equal to total to pay.",
       "If something that decides the answer cannot be read clearly, the answer is “not sure”.",
     ])
     expect(verdicts(def, examples)).toEqual(["pass", "problem", "pass"])
@@ -116,9 +114,7 @@ describe("suggested checks", () => {
     for (const [i, x] of [...PLAN, AGAIN].entries())
       examples[i]!.readings.cells = { ...x.readings.cells, "receipt.discount": cell("-") }
     const found = suggestChecks(SIMPLE, examples)
-    // The engine learns this operation in another change
-    if (!TAKEN_OFF) return expect(found).toEqual([])
-    expect(found[0]!.sentence).toBe("Subtotal plus tax, minus discount, equals the total (discount only when printed)")
+    expect(found[0]!.sentence).toBe("Subtotal plus tax, minus discount, equals the total (discount only when printed). A receipt without subtotal or tax will be “not sure”")
     expect(verdicts(found[0]!.definition, examples)).toEqual(["pass", "problem", "pass", "pass"])
   })
 
@@ -130,7 +126,7 @@ describe("suggested checks", () => {
       paper("d", "problem", { subtotal: 1_000, tax: 100, total: 9_999 }),
     ]
     const [s] = suggestChecks(SIMPLE, examples)
-    expect(s!.sentence).toBe("Subtotal plus tax equals the total (tax and subtotal only when printed)")
+    expect(s!.sentence).toBe("Subtotal plus tax equals the total (subtotal and tax only when printed)")
     expect(verdicts(s!.definition, examples)).toEqual(["pass", "pass", "pass", "problem"])
     // c has no subtotal, so it says nothing about the sum either way
     expect(s).toMatchObject({ fits: ["a", "b"], misfits: ["d"] })
@@ -143,8 +139,8 @@ describe("suggested checks", () => {
       paper("b", "pass", { subtotal: 40_000, tax: 4_000, service: "-", total: 44_000 }, extras),
     ]
     const found = suggestChecks(rule(atMost(200_000)), examples)
-    expect(found.map((s) => s.sentence)).toEqual(["Subtotal plus tax, plus service charge, equals the total (service charge only when printed)"])
-    expect(explain(found[0]!.definition)).toHaveLength(7)
+    expect(found.map((s) => s.sentence)).toEqual(["Subtotal plus tax, plus service charge, equals the total (service charge only when printed). A receipt without subtotal or tax will be “not sure”"])
+    expect(explain(found[0]!.definition)).toHaveLength(5)
   })
 
   it("offers nothing that the rule already checks, and nothing twice", () => {
@@ -156,7 +152,7 @@ describe("suggested checks", () => {
     const def = rule({ and: [atMost(55_000), { le: [{ sum: { table: "receipt.items", col: "amount" } }, { const: 55_000 }] }] }, fields)
     const found = suggestChecks(def, itemised)
     // "items plus tax make the total" follows from the two smaller sums
-    expect(found.map((s) => s.sentence)).toEqual(["The items add up to the subtotal", "Subtotal plus tax equals the total"])
+    expect(found.map((s) => s.sentence)).toEqual(["The items add up to the subtotal. A receipt without subtotal will be “not sure”", "Subtotal plus tax equals the total. A receipt without subtotal or tax will be “not sure”"])
     for (const s of found) {
       expect(suggestChecks(s.definition, itemised).map((x) => x.sentence)).not.toContain(s.sentence)
     }
@@ -194,9 +190,18 @@ describe("trying a rule", () => {
     const broken = tryBroken(SIMPLE, s!.definition, examples).filter((b) => b.testId === "two")
     expect(broken).toEqual([
       { testId: "two", what: "the subtotal 53,000 as the total", before: "pass", after: "problem" },
-      // Said honestly: with tax only counted when printed, a cut photo still gets through
-      { testId: "two", what: "the paper cut off under the subtotal: 53,000 read as the total, no tax", before: "pass", after: "pass" },
+      // Tax is on every example, so a paper without it is not believed
+      { testId: "two", what: "the paper cut off under the subtotal: 53,000 read as the total, no tax", before: "pass", after: "not_sure" },
     ])
+  })
+
+  it("lets a cut-off paper through only when some example has no tax", () => {
+    const examples = [...PLAN, AGAIN, paper("untaxed", "pass", { subtotal: 30_000, tax: "-", total: 30_000 })]
+    const [s] = suggestChecks(SIMPLE, examples)
+    // Said honestly: with tax only counted when printed, a cut photo still gets through
+    expect(tryBroken(SIMPLE, s!.definition, examples)).toContainEqual(
+      { testId: "two", what: "the paper cut off under the subtotal: 53,000 read as the total, no tax", before: "pass", after: "pass" }
+    )
   })
 
   it("leaves a forgotten last item to a rule that adds up", () => {
@@ -261,7 +266,7 @@ describe("on saved readings of real receipts", () => {
 
   it("offers subtotal plus tax, and not the item sum that makes good receipts not sure", () => {
     const found = suggestChecks(before, real)
-    expect(found.map((s) => s.sentence)).toEqual(["Subtotal plus tax equals the total"])
+    expect(found.map((s) => s.sentence)).toEqual(["Subtotal plus tax equals the total. A receipt without subtotal or tax will be “not sure”"])
     expect(found[0]!.fits).toEqual(real.map((x) => x.testId))
     expect(verdicts(found[0]!.definition, real)).toEqual(real.map(() => "pass"))
   })

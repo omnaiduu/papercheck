@@ -129,10 +129,6 @@ const printed = (example: Example, name: string) =>
   numberIn(example.readings.cells[name]) !== null
 
 // ---------------------------------------------------------------- suggestions
-/** A discount, whichever way its sign is printed. Until the engine knows this, validateDefinition refuses it and no discount is suggested. */
-const takenOff = (value: ValueExpr): ValueExpr =>
-  ({ taken_off: value }) as unknown as ValueExpr
-
 /** The amount or the item column on one side that a sum starts from. */
 type Start = { field: Amount } | { table: string; col: string }
 interface Candidate {
@@ -200,26 +196,35 @@ function equation(start: Start, terms: Amount[], end: Amount): Expr {
     ? { add: [from, ...plus.map((t) => ({ field: t.name }))] }
     : from
   for (const t of terms.filter((t) => t.kind === "discount"))
-    left = { sub: [left, takenOff({ field: t.name })] }
+    left = { sub: [left, { taken_off: { field: t.name } }] }
   return { eq: [left, { field: end.name }] }
 }
 
-/** An amount that is not on every paper counts only when printed: one "if" for each way they can be there. */
-function whenPrinted(c: Candidate, optionalSubtotal: boolean): Expr {
+/**
+ * An amount that is printed on every paper must be there, so that a paper cut off above it is "not sure".
+ * One that some papers lack counts only when printed: one "if" for each way they can be there.
+ */
+function sumCheck(c: Candidate, optional: (a: Amount) => boolean): Expr {
+  const sometimes = c.terms.filter(optional)
+  // The subtotal is an end of the sum, not a term, and can be left unprinted too
   const gate = [c.start, { field: c.end }].flatMap((s) =>
-    optionalSubtotal && "field" in s && s.field.kind === "subtotal"
+    "field" in s && s.field.kind === "subtotal" && optional(s.field)
       ? [{ present: { field: s.field.name } }]
       : []
   )
-  const parts = subsets(c.terms).map((there): Expr => {
+  const parts = subsets(sometimes).map((there): Expr => {
     const conditions: Expr[] = [
       ...gate,
-      ...c.terms.map((t): Expr => {
+      ...sometimes.map((t): Expr => {
         const ref = { field: t.name }
         return there.includes(t) ? { present: ref } : { missing: ref }
       }),
     ]
-    const sum = equation(c.start, there, c.end)
+    const sum = equation(
+      c.start,
+      c.terms.filter((t) => !optional(t) || there.includes(t)),
+      c.end
+    )
     if (!conditions.length) return sum
     const when = conditions.length > 1 ? { and: conditions } : conditions[0]!
     return { if: [when, sum] }
@@ -236,7 +241,7 @@ const WORDS: Partial<Record<AmountKind, string>> = {
 function inWords(
   def: WorkflowDefinition,
   c: Candidate,
-  sometimes: (a: Amount) => boolean,
+  optional: (a: Amount) => boolean,
   examples: Example[]
 ): string {
   const label = (a: Amount) =>
@@ -263,13 +268,18 @@ function inWords(
     const paper = def.documents.find((d) => d.key === documentOf(c.end.name))!
     text += ` on the ${lower(paper.label)}`
   }
-  const rarely = [
-    ...c.terms.filter(sometimes).map(term),
-    ...[c.end, "field" in c.start ? c.start.field : null].flatMap((a) =>
-      a?.kind === "subtotal" && sometimes(a) ? ["subtotal"] : []
-    ),
+  const added = [
+    ...("field" in c.start ? [c.start.field] : []),
+    ...(c.end.kind === "subtotal" ? [c.end] : []),
+    ...c.terms,
   ]
-  return rarely.length ? `${text} (${list(rarely)} only when printed)` : text
+  const name = (a: Amount) => (a.kind === "subtotal" ? "subtotal" : term(a))
+  const rarely = added.filter(optional).map(name)
+  if (rarely.length) text += ` (${list(rarely)} only when printed)`
+  const needed = added.filter((a) => !optional(a)).map(name)
+  if (!needed.length) return text
+  const paper = def.documents.find((d) => d.key === documentOf(c.end.name))!
+  return `${text}. A ${lower(paper.label)} without ${list(needed, "or")} will be “not sure”`
 }
 
 /** The sums the rule already has, as the names that each one ties together. Not those inside "or" or "not". */
@@ -333,10 +343,7 @@ export function suggestChecks(
 
   const offers = candidates(def, examples).flatMap((c) => {
     const ends = [c.end, ...("field" in c.start ? [c.start.field] : [])]
-    const check = whenPrinted(
-      c,
-      ends.some((a) => a.kind === "subtotal" && missing(a))
-    )
+    const check = sumCheck(c, missing)
     const said = inWords(def, c, missing, examples)
     const definition = withCheck(def, check, said, [...ends, ...c.terms])
     if (!definition) return []
