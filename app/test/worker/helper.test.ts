@@ -93,11 +93,10 @@ it("looking at a paper again keeps what the person said an amount is", async () 
   await addTest(w.id, "a", 1)
   await json(look(w.id))
   const field = "form.also_subtotal"
-  await json(
-    asOwner(
-      ...mutate("tests.setKind", { workflowId: w.id, field, kind: "discount" })
-    )
+  const set = await asOwner(
+    ...mutate("tests.setKind", { workflowId: w.id, field, kind: "discount" })
   )
+  expect(set.status).toBe(200)
   const again = await json<ExtraAmount[]>(look(w.id))
   expect(again.map((e) => e.kind)).toEqual(["discount", "tax"])
 })
