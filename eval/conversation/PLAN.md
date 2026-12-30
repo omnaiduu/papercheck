@@ -117,3 +117,16 @@ One run of each scenario, so a single paper moves a result. The simulated person
 help or hinder it in ways a real person would not. The baselines and the facts the person knows are ours. Most bad
 papers have drawn covers or are invented. Test groups are small: no rates. A rented copy of the model, not Cloudflare.
 These papers are then seen and cannot prove a later change.
+
+## Second run, same papers
+
+A fault of ours (a lost bracket, and an error that said nothing) blocked many proposed rules in the first run; the owner
+chose to reuse its papers and save credit instead of making new ones. **Limit: the papers and conversations were seen
+by those who made the fixes, so this run shows if the fixes work, not how the app does on new papers.**
+
+Run again, with both kinds of person: t-lastpage, t-discount, t-strict, t-rental, t-attack. Left out: t-total, t-item,
+t-twolines, t-number (the simple rule passed no bad paper there, or no rule can help). The same marks, over these five,
+beside the first run's numbers for the same five. Also counted: proposals refused; checks that the person said yes to,
+or that the AI said it added, that are not in the saved rule (must be 0; each place is printed and read by eye); whether
+the AI asked what the person checks by hand. The word match behind the last two can miss a case, so every conversation
+is read. Readings are kept in the same answer file: a page is asked again only when the fields of the rule differ.
