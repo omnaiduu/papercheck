@@ -23,6 +23,8 @@ export type ValueExpr =
   | { div: [ValueExpr, ValueExpr] }
   | { min: ValueExpr[] }
   | { max: ValueExpr[] }
+  /** The size of one amount, printed with a minus sign or without: a discount, a voucher, money back. */
+  | { taken_off: ValueExpr }
   | { sum: { table: string; col: string; where?: Expr } }
   | { count: { table: string; where?: Expr } }
   /** Column of the row(s) in another table that name the same item as the current row. Several rows: numbers are added. */

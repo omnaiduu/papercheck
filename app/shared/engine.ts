@@ -27,6 +27,7 @@ import {
   dayToIso,
   formatValue,
   fromExact,
+  isTrailingMinus,
   ONE,
   parseCell,
   round,
@@ -75,6 +76,8 @@ export interface Context {
   row: { table: string; index: number } | null
   /** Rows without a name that are counted to this item as well, in one of the cases being tried. */
   also?: Record<string, number[]>
+  /** Inside "taken_off", where the minus sign of an amount makes no difference. */
+  signless?: boolean
 }
 
 const single = (fact: Fact): Result => ({ truth: fact.truth, facts: [fact] })
@@ -217,7 +220,20 @@ interface Got {
   doubts: Fact[]
   refs: string[]
   item?: string
+  /** The signs of the amounts from the papers that went into the value. */
+  signs?: Signs
 }
+interface Signs {
+  plus: boolean
+  minus: boolean
+  /** An amount of money printed with a minus sign. */
+  owed: boolean
+}
+const signsOf = (parts: Got[]): Signs => ({
+  plus: parts.some((p) => p.signs?.plus),
+  minus: parts.some((p) => p.signs?.minus),
+  owed: parts.some((p) => p.signs?.owed),
+})
 const known = (value: Value, refs: string[] = [], item?: string): Got => ({
   value,
   doubts: [],
@@ -268,8 +284,20 @@ function fromCell(ctx: Context, place: Place): Got {
       ? typed(cell.value, type)
       : null
   if (!value) return unknown(cellDoubt(ctx, place))
-  if (value.kind === "number") value.unit = unitOf(cell?.source ?? "")
-  return known(value, [ref], item)
+  if (value.kind !== "number") return known(value, [ref], item)
+  const source = cell?.source ?? ""
+  if (value.money && !ctx.signless && isTrailingMinus(source))
+    return unknown(
+      doubt(
+        `could not be sure of ${subject(place.description)}, because “${source.trim()}” may be a minus or a plain price`,
+        [ref],
+        item
+      )
+    )
+  value.unit = unitOf(source)
+  const minus = value.n < 0n
+  const signs = { plus: value.n > 0n, minus, owed: minus && value.money }
+  return { ...known(value, [ref], item), signs }
 }
 
 type Units = (Unit | null | undefined)[]
@@ -310,7 +338,21 @@ export function valueOf(v: ValueExpr, ctx: Context): Got {
     return unknown(...doubtsOf(got, v.days, "date", ctx))
   }
   if ("add" in v) return calculate(v.add, ctx, (a, b) => a + b)
-  if ("sub" in v) return calculate(v.sub, ctx, (a, b) => a - b)
+  if ("sub" in v) {
+    const [from, cut] = v.sub
+    const got = valueOf(cut, ctx)
+    // Taking away "-5,000" adds it. A rule saved without "taken_off" must not pass for that
+    if (got.value && got.signs?.owed)
+      return unknown(
+        doubt(
+          `cannot tell whether to take away or add ${describe(cut, ctx)}, because it is printed with a minus sign`,
+          got.refs,
+          got.item
+        )
+      )
+    return calculate([from, cut], ctx, (a, b) => a - b)
+  }
+  if ("taken_off" in v) return takenOff(v.taken_off, ctx)
   if ("mul" in v)
     return calculate(v.mul, ctx, (a, b) => (a * b) / ONE, amountUnit)
   if ("min" in v) return calculate(v.min, ctx, (a, b) => (a < b ? a : b))
@@ -340,6 +382,27 @@ export function valueOf(v: ValueExpr, ctx: Context): Got {
   return unknown(doubt("the rule has a step that is not known"))
 }
 
+/** The size of what is printed, whichever way its sign is written. */
+function takenOff(v: ValueExpr, ctx: Context): Got {
+  const got = valueOf(v, { ...ctx, signless: true })
+  if (got.value?.kind !== "number")
+    return unknown(...doubtsOf([got], [v], "number", ctx))
+  if (got.signs?.plus && got.signs.minus)
+    return unknown(
+      doubt(
+        `cannot tell how much is taken off by ${describe(v, ctx)}, because some amounts have a minus sign and others do not`,
+        got.refs,
+        got.item
+      )
+    )
+  const { n } = got.value
+  return {
+    ...got,
+    value: { ...got.value, n: n < 0n ? -n : n },
+    signs: { plus: n !== 0n, minus: false, owed: false },
+  }
+}
+
 const describe = (v: ValueExpr, ctx: Context) =>
   describeValue(ctx.def, v, ctx.row?.table ?? null)
 
@@ -359,6 +422,7 @@ const combined = (
     ...new Set(parts.flatMap((p) => p.refs)),
   ]),
   item: parts.find((p) => p.item)?.item,
+  signs: signsOf(parts),
 })
 
 /** A date written in the rule arrives as text. */
@@ -425,7 +489,10 @@ function total(ctx: Context, table: string, where?: Expr, col?: string): Got {
   let n = 0n
   rowsOf(ctx, table).forEach((_, index) => {
     const inRow = { ...ctx, row: { table, index } }
-    const counts = where ? evalExpr(where, inRow) : null
+    // Which rows count is decided on the values as they are read
+    const counts = where
+      ? evalExpr(where, { ...inRow, signless: false })
+      : null
     if (counts?.truth === false) return
     if (counts?.truth === null) {
       doubts.push(...counts.facts.filter((f) => f.truth === null))
@@ -542,7 +609,8 @@ function matchedValue(
           item
         )
       )
-    return known({ ...first, n, unit: common.unit }, refs, item)
+    const value = { ...first, n, unit: common.unit }
+    return { ...known(value, refs, item), signs: signsOf(got) }
   }
   if (got.every((g) => compare("eq", first, g.value!) === true))
     return known(first, refs, item)

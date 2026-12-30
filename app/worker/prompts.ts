@@ -57,8 +57,13 @@ Values:
 {"days":[from,to]}  whole days from the first date to the second. Add 1 when both days count
 {"add":[v,...]} {"sub":[v,v]} {"mul":[v,...]} {"div":[v,v]} {"min":[v,...]} {"max":[v,...]}
 {"sum":{"table":t,"col":x,"where":c}}  {"count":{"table":t,"where":c}}  where is optional
+{"taken_off":v}  how large an amount is that is taken off, whether it is printed "5,000" or "-5,000". v is only a field, a col, a matched or a sum
 {"matched":{"table":t,"col":x}}  only inside every or some: that column of the same item in the other table
 has_match and matched need an itemColumn in both tables. A date can only be compared with a date, and a number with a number.
+
+DISCOUNTS AND LINES THAT ARE NOT ALWAYS PRINTED
+Discounts, vouchers, coupons, deposits already paid and money back: give them type "money" and always write them as {"taken_off":...}, never bare in a sub, an add or a comparison, because some papers print them with a minus sign. To take two off, subtract one taken_off and then the other.
+A discount, tax or service charge is often not on a paper at all. Then say both cases, {"if":[{"present":...},...]} and {"if":[{"missing":...},...]}. With two such lines there are four cases: write all four, each "if" with an "and" of what is printed and what is not.
 
 EXAMPLES
 Rule: "Leave must be asked for at least 7 days ahead, the days must be counted right, and more than 3 sick days need a doctor's certificate."
@@ -69,6 +74,9 @@ Rule: "Everything on the packing list must be on the order, never more than orde
 
 Rule: "The contract runs at most 24 months, the client has signed, and we may end it early."
 {"kind":"draft","message":"Here is the rule for contracts.","draft":{"name":"Contract check","sentence":"The contract runs at most 24 months, the client has signed, and we may end it early.","documents":[{"key":"contract","label":"Contract","description":"A signed agreement between two parties"}],"fields":[{"name":"contract.months","type":"number","description":"Length of the contract in months"},{"name":"contract.client_signed","type":"boolean","description":"Client signature is there"}],"formula":{"and":[{"le":[{"field":"contract.months"},{"const":24}]},{"is_true":{"field":"contract.client_signed"}},{"ask":{"id":"early_end","documents":["contract"],"question":"Does the contract allow the supplier to end it before the end date?"}}]},"actions":[]}}
+
+Rule: "The total on the receipt must be the subtotal, less the discount if there is one."
+{"kind":"draft","message":"Here is the rule for receipts.","draft":{"name":"Receipt total","sentence":"The total on the receipt must be the subtotal, less the discount if there is one.","documents":[{"key":"receipt","label":"Receipt","description":"A receipt from a shop"}],"fields":[{"name":"receipt.subtotal","type":"money","description":"Subtotal"},{"name":"receipt.discount","type":"money","description":"Discount"},{"name":"receipt.total","type":"money","description":"Total to pay"}],"formula":{"and":[{"if":[{"present":{"field":"receipt.discount"}},{"eq":[{"field":"receipt.total"},{"sub":[{"field":"receipt.subtotal"},{"taken_off":{"field":"receipt.discount"}}]}]}]},{"if":[{"missing":{"field":"receipt.discount"}},{"eq":[{"field":"receipt.total"},{"field":"receipt.subtotal"}]}]}]},"actions":[]}}
 
 Rule: "The invoice must not be too old."
 {"kind":"question","message":"How many days old may the invoice be at most?","draft":null}

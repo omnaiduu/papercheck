@@ -59,6 +59,13 @@ Three-valued: true, false, unknown. True = pass, false = problem, unknown = not 
 - A table called "Items billed" gives "every billed item". Any other name gives "for every row in …".
 - `allow` with `lt` or `gt`: the difference must be less than the allowed one, so the sentence says "less than" and not "up to".
 
+## Discounts and minus signs
+
+- `{ taken_off: value }` is the size of one amount from the papers, whichever way its sign is printed: "5,000", "-5,000", "(5,000)" and "5,000-" give the same answer. It holds only a field, a column, a matched column or the sum of a column; the validator refuses a calculation, whose size would depend on the signs. Rows (or matched rows) where some amounts have a minus sign and others do not are unknown.
+- A `sub` that takes away an amount of money read from the papers with a minus sign is unknown, also when it sits inside a sum or a calculation: it may mean add as well as take away. The price: an honest negative amount, such as an old balance below 0, cannot be subtracted and is "not sure". Fields of type `number` are not affected. Comparing and adding negative amounts is unchanged.
+- "5,000-" is a minus only for money, straight behind an amount with a separator and with at most $ € £ ¥ before it. It may still be a plain price written carelessly, so outside `taken_off` it is unknown. "500-", "5,000.-", "5,000,-", "5,000–", "5,000 -" and "Rs. 5,000-" are `ambiguous` everywhere.
+- A line that is not on every paper (discount, tax, service charge) is written with `present` and `missing`: `if` it is there, the sum with it; `if` it is missing, the sum without. Unreadable or unclear is unknown.
+
 ## Parsing printed text
 
 - Numbers: strip currency signs, letters around the number, spaces, and grouping (including Indian 1,00,000). "(50)" is -50. "18%" is 18.

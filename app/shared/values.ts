@@ -99,11 +99,23 @@ const isOdd = (digits: string) => /^\d+,\d{4,}$/.test(digits)
 /** "1,250.00" and "1,234,567" can be read in one way whatever the rest of the paper does. "12,50" cannot. */
 const isPlain = (digits: string) => (digits.match(/[., ]/g)?.length ?? 0) >= 2
 
+/**
+ * "5,000-" as some tills and accounts print an amount taken off. Only straight behind an amount with a
+ * separator: "500-", "5,000.-" and "Rs 5,000-" are ways to write a plain price. It may still be one,
+ * so the engine lets such a number decide nothing except inside "taken_off".
+ */
+export const isTrailingMinus = (source: string): boolean =>
+  /^\s*[$€£¥]?\s*\d+(?:[.,'’ ]\d+)+[-−]\s*$/.test(source)
+
 function parseNumber(
   source: string,
   type: FieldType,
   style?: NumberStyle
 ): number | null {
+  if (type === "money" && isTrailingMinus(source)) {
+    const size = parseNumber(source.replace(/[-−]\s*$/, ""), type, style)
+    return size === null || size === 0 ? size : -size
+  }
   const parts = numberParts(source)
   if (!parts) return null
   if (type === "money" && MONEY_SCALE.test(source.replace(/^.*\d/s, "")))

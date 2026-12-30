@@ -81,6 +81,9 @@ export const value = once((row, depth): fc.Arbitrary<ValueExpr> => {
     fc.constantFrom(...NUMBERS).map((field) => ({ field })),
   ]
   if (row) kinds.push(col.map((c) => ({ col: c })), col.map((c) => ({ matched: { table: other(row), col: c } })))
+  // taken_off holds only an amount from the papers
+  kinds.push(fc.constantFrom(...NUMBERS).map((field) => ({ taken_off: { field } })))
+  if (row) kinds.push(col.map((c) => ({ taken_off: { col: c } })))
   if (depth > 0) {
     const two = fc.tuple(value(row, depth - 1), value(row, depth - 1))
     const from = fc.constantFrom(...TABLES).chain((table) =>
@@ -89,7 +92,8 @@ export const value = once((row, depth): fc.Arbitrary<ValueExpr> => {
     kinds.push(
       two.map((add) => ({ add })), two.map((sub) => ({ sub })), two.map((mul) => ({ mul })), two.map((div) => ({ div })),
       two.map((min) => ({ min })), two.map((max) => ({ max })), fc.tuple(dates, dates).map((days) => ({ days })),
-      fc.tuple(from, col).map(([f, c]) => ({ sum: { ...f, col: c } })), from.map((count) => ({ count }))
+      fc.tuple(from, col).map(([f, c]) => ({ sum: { ...f, col: c } })), from.map((count) => ({ count })),
+      fc.tuple(from, col).map(([f, c]) => ({ taken_off: { sum: { ...f, col: c } } }))
     )
   }
   return fc.oneof(...kinds)

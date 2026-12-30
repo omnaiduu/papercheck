@@ -65,6 +65,8 @@ describe("calculations", () => {
     ["a sum in a product has brackets", { mul: [{ add: [f("asked"), c(1)] }, c(2)] }, `2 × (${asked} plus 1)`],
     ["a product in a sum", { add: [{ mul: [f("asked"), c(2)] }, c(1)] }, `2 × ${asked}, plus 1`],
     ["a product taken away", { sub: [c(9), { mul: [f("asked"), c(2)] }] }, `9 minus (2 × ${asked})`],
+    ["a discount taken off", { sub: [c(9), { taken_off: f("asked") }] }, `9 minus (${asked} without its sign)`],
+    ["the size of a smallest", { min: [{ taken_off: f("asked") }, c(1)] }, `the smallest of (${asked} without its sign) and 1`],
     ["a division keeps its order", { div: [c(9), f("asked")] }, `9 divided by ${asked}`],
   ])("%s", (_name, v, want) => expect(value(v)).toBe(want))
 })
