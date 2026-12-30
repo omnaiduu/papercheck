@@ -35,6 +35,7 @@
     "test/engine",
     "test/worker",
     "seed/samples.json",
+    "test/worker/refused-rules.json",
     "cloudflare.config.ts",
     ".cloudflare/types/index.d.ts"
   ]

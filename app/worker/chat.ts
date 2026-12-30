@@ -157,7 +157,7 @@ export function copiedNumbers(
 function signedDiscounts(def: WorkflowDefinition) {
   return bareDiscounts(def).map(
     (name) =>
-      `The field ${name} is a discount: give it type "money" and use it only inside {"taken_off":...}, or in "present" and "missing".`
+      `The field ${name} is a discount: give it type "money" and use it only inside {"taken_off":...}, or in "present" and "missing". Never {"sum":...} of discounts alone: write {"taken_off":{"sum":...}}.`
   )
 }
 

@@ -23,10 +23,13 @@ import type { ChatMessage, WorkflowDefinition } from "../shared/types"
 import { validateDefinition } from "../shared/validate"
 import { copiedNumbers, Draft, draftErrors, type Named } from "./chat"
 import { judge, type Desk, type DeskPaper, type Judged } from "./judge"
+import { asRule, asWritten, inWords, withCheck, withoutCheck } from "./checks"
 import { completeJson, jsonOf, mended, type Model } from "./model"
 import { AGENT, LOOK } from "./prompts"
 
 export const MAX_STEPS = 5
+/** Refused changes in a row in one turn. After them the turn is for words. */
+const MAX_REFUSED = 3
 /** Enough for one owner, and short enough for the model. */
 const MAX_NAMED = 100
 
@@ -61,6 +64,10 @@ export async function converse(
 ): Promise<ReadableStream<UIMessageChunk>> {
   const { desk, messages, current, guest, today } = turn
   let draft = current
+  /** Changes in a row that could not be used. Then the rule on screen is not the one that was talked about. */
+  let refused = 0
+  /** Asked for in this step and not decided yet. */
+  let changing = false
 
   const results = (judged: Judged[]) => judged.map((j) => j.result)
   const passing = (judged: Judged[]) =>
@@ -109,7 +116,7 @@ export async function converse(
       "errors" in output
         ? { errors: output.errors }
         : {
-            rule_in_words: output.explanation,
+            checks: inWords(output.definition),
             results: output.results.map((r) => ({
               paper: r.number,
               verdict: r.verdict,
@@ -121,10 +128,12 @@ export async function converse(
           },
   })
 
-  const propose = async (written: unknown): Promise<Tried | Refused> => {
-    const whole = asWritten(written)
-    if ("errors" in whole) return whole
-    const checked = validateDefinition(whole.definition)
+  /** Checks a rule and tries it. Only a good one takes the place of the present rule. */
+  const accept = async (
+    made: { written: unknown } | Refused
+  ): Promise<Tried | Refused> => {
+    if ("errors" in made) return made
+    const checked = validateDefinition(made.written)
     if (!checked.ok) return { errors: checked.errors }
     let def = checked.definition
     let note: string | undefined
@@ -143,15 +152,49 @@ export async function converse(
     draft = def
     return { ...(await tried(def, judged)), ...(note && { note }) }
   }
+  /** Makes a rule out of what the model wrote and the present rule. */
+  const change =
+    (
+      make: (parts: Record<string, unknown>) => { written: unknown } | Refused
+    ) =>
+    (input: unknown) =>
+      inTurn(async () => {
+        const read = asWritten(input)
+        const out = await accept("errors" in read ? read : make(read.written))
+        refused = "errors" in out ? refused + 1 : 0
+        changing = false
+        return out
+      })
+  /** For a tool that changes the present rule. */
+  const toPresent =
+    (edit: typeof withCheck) =>
+    (parts: Record<string, unknown>): { written: unknown } | Refused =>
+      draft
+        ? edit(draft, parts)
+        : { errors: ["There is no rule yet. Make one with propose_rule."] }
 
   const tools = {
     propose_rule: tool({
       description:
-        "Show the person a rule and try it on their papers. Give every part of the definition.",
+        "Make the first rule, or start again with another, and try it on the papers. Give every part of the definition. To change a rule that is there, use add_check or remove_check.",
       // One parameter for each part: written as one long object, the model often lost a bracket near its end.
       // Checked by validateDefinition, which says in words what is wrong
-      inputSchema: jsonSchema<Record<string, unknown>>(jsonOf(Draft) as object),
-      execute: (written) => inTurn(() => propose(written)),
+      inputSchema: written(Draft),
+      execute: change(asRule),
+      toModelOutput: forModel,
+    }),
+    add_check: tool({
+      description:
+        "Add ONE check to the present rule, or put it in place of another, and try the rule on the papers. The rest of the rule stays as it is.",
+      inputSchema: written(NewCheck),
+      execute: change(toPresent(withCheck)),
+      toModelOutput: forModel,
+    }),
+    remove_check: tool({
+      description:
+        "Take one check out of the present rule and try the rule on the papers.",
+      inputSchema: written(OldCheck),
+      execute: change(toPresent(withoutCheck)),
       toModelOutput: forModel,
     }),
     try_rule: tool({
@@ -267,15 +310,33 @@ export async function converse(
     stopWhen: [isStepCount(MAX_STEPS), answered],
     // The last step is for words, so that a turn never ends without them
     prepareStep: ({ stepNumber }) =>
-      stepNumber === MAX_STEPS - 1 ? { toolChoice: "none" } : {},
-    toolApproval: {
-      save_rule: () =>
-        draft
-          ? "user-approval"
-          : {
-              type: "denied",
-              reason: "There is no rule to save yet. Make one first.",
-            },
+      stepNumber === MAX_STEPS - 1 || refused >= MAX_REFUSED
+        ? { toolChoice: "none" }
+        : // At temperature 0 it writes the same broken thing again. These are its maker's settings
+          refused
+          ? { temperature: 0.7, topP: 0.8 }
+          : {},
+    // A call that is not JSON is read as any other text of the model, and the answer says what is wrong with it
+    repairToolCall: async ({ toolCall }) =>
+      CHANGES.includes(toolCall.toolName)
+        ? {
+            ...toolCall,
+            input: JSON.stringify(
+              mended(toolCall.input) ?? { definition: toolCall.input }
+            ),
+          }
+        : null,
+    toolApproval: ({ toolCall }) => {
+      if (CHANGES.includes(toolCall.toolName)) changing = true
+      if (toolCall.toolName !== "save_rule") return "not-applicable"
+      const reason = !draft
+        ? "There is no rule to save yet. Make one first."
+        : changing
+          ? "The rule is being changed. Look at the results first, then save."
+          : refused
+            ? "The last change was refused, so the rule is still the earlier one. Tell the person that, and ask if they want to save it without the change."
+            : null
+      return reason ? { type: "denied", reason } : "user-approval"
     },
     experimental_toolApprovalSecret: turn.secret,
     maxOutputTokens: 4096,
@@ -305,38 +366,49 @@ export async function converse(
           draft
         )
           await turn.hold(chunk.toolCallId, draft)
+        // Said by code: the model often went on as if its change were in
+        if (chunk.type === "finish" && refused) {
+          const id = "unchanged"
+          const delta = draft
+            ? "The rule has not changed: the last change could not be added."
+            : "There is no rule yet: what I wrote could not be used."
+          out.enqueue({ type: "text-start", id })
+          out.enqueue({ type: "text-delta", id, delta })
+          out.enqueue({ type: "text-end", id })
+        }
         out.enqueue(chunk)
       },
     })
   )
 }
 
-/** The parts of a rule as the model wrote them. A part can come as text, with a bracket too few or too many. */
-function asWritten(input: unknown): { definition: unknown } | Refused {
-  const whole = (input as { definition?: unknown } | null)?.definition ?? input
-  const definition = typeof whole === "string" ? mended(whole) : whole
-  const parts = ["documents", "fields", "formula", "actions"]
-  const broken = parts.filter((name) => {
-    const text = (definition as Record<string, unknown> | undefined)?.[name]
-    return typeof text === "string" && mended(text) === undefined
-  })
-  if (definition === undefined || broken.length)
-    return {
-      errors: [
-        `${broken.join(" and ") || "The definition"} is not JSON: a bracket or a quote is missing. Write it again, shorter, and count the brackets at its end.`,
-      ],
-    }
-  return {
-    definition: Object.fromEntries(
-      Object.entries(definition as object).map(([name, value]) => [
-        name,
-        parts.includes(name) && typeof value === "string"
-          ? mended(value)
-          : (value as unknown),
-      ])
-    ),
-  }
-}
+const CHANGES = ["propose_rule", "add_check", "remove_check"]
+/** What the model is told to write. Whether it did is for asWritten and validateDefinition, which answer in words. */
+const written = (schema: z.ZodType) =>
+  jsonSchema<Record<string, unknown>>(jsonOf(schema) as object)
+const RuleSentence = z.string().meta({
+  description: "The whole rule in the person's words, after this change",
+})
+const NewCheck = z.object({
+  sentence: RuleSentence,
+  fields: Draft.shape.fields.meta({
+    description:
+      "Only values that the rule does not have yet, or a table with its new columns. [] when there are none",
+  }),
+  check: Draft.shape.formula.meta({
+    type: "object",
+    additionalProperties: true,
+    description: "One condition that must hold on every good paper",
+  }),
+  instead_of: z
+    .int()
+    .optional()
+    .meta({ description: "Number of the check that this one replaces" }),
+})
+const OldCheck = z.object({
+  number: z.int().meta({ description: "Number of the check to take out" }),
+  sentence: RuleSentence,
+})
 
 const saveRule = (
   save: (
@@ -453,6 +525,7 @@ async function modelMessages(turn: Turn): Promise<ModelMessage[]> {
     })),
     ...(turn.leftOut && { papers_over_the_limit: turn.leftOut }),
     rule: current ?? null,
+    ...(current && { checks: inWords(current) }),
     results:
       judged?.map((j) => ({
         paper: j.paper.number,

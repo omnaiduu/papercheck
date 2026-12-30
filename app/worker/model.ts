@@ -283,8 +283,9 @@ export function parseJson(text: string): unknown {
 /**
  * JSON in which brackets at the end of something were lost or doubled, a slip the model makes in deep formulas.
  * Only brackets are put in or left out, never a word or a number. What comes out is checked like any other answer.
+ * Where a list may go on or its object may end, `close` chooses the second. checks.ts tries both ways.
  */
-export function mended(text: string): unknown {
+export function mended(text: string, close = false): unknown {
   const whole = parseJson(text)
   if (whole !== undefined) return whole
   const open: string[] = []
@@ -299,11 +300,15 @@ export function mended(text: string): unknown {
       continue
     }
     if (c === '"') quoted = true
-    // Another value where only a name can stand: the list before it was closed too early
+    // Another value where only a name can stand: the list before it was closed too early, or this object too late
     if (c === "," && open.at(-1) !== "]" && /^,\s*[[{]/.test(text.slice(i))) {
-      if (!out.trimEnd().endsWith("]")) return undefined
-      out = out.trimEnd().slice(0, -1)
-      open.push("]")
+      const wasList = out.trimEnd().endsWith("]")
+      if (open.includes("]") && (close || !wasList))
+        while (open.at(-1) !== "]") out += open.pop()
+      else if (wasList) {
+        out = out.trimEnd().slice(0, -1)
+        open.push("]")
+      } else return undefined
     }
     if (c === "{" || c === "[") open.push(c === "{" ? "}" : "]")
     if (c === "}" || c === "]") {

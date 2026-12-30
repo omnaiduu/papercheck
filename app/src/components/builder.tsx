@@ -73,7 +73,9 @@ function newestRule(messages: RuleChatMessage[]) {
   for (const message of messages.toReversed())
     for (const part of message.parts.toReversed())
       if (
-        part.type === "tool-propose_rule" &&
+        (part.type === "tool-propose_rule" ||
+          part.type === "tool-add_check" ||
+          part.type === "tool-remove_check") &&
         part.state === "output-available" &&
         !("errors" in part.output)
       )

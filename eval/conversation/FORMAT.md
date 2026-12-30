@@ -75,5 +75,5 @@ otherwise answer it as denied. No model call. After an approval the conversation
 }
 ```
 
-The scorer takes `saved`, else the definition of the newest tool output that has one (`propose_rule` or `try_rule`).
+The scorer takes `saved`, else the definition of the newest tool output that has one (`propose_rule`, `add_check`, `remove_check` or `try_rule`).
 It does not need the run's own readings: it reads the test papers itself (`eval.mjs read`).
