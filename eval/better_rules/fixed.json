@@ -1,0 +1,7 @@
+{
+ "app": "3c07544346d812e7b39be7ab2fc7804808b04db7",
+ "marks": {"HX_wrong_pass": ["at most", 1], "U_right": ["at least", 13], "U_wrong": ["at most", 1]},
+ "old_pages": ["C_V42", "C_V72", "C_R98", "C_R112", "C_R196", "C_R199", "B_V19", "B_R93", "B_R184"],
+ "question": "Is the whole receipt visible from its first item to the total to pay, with no line covered, folded over, blurred or cut off?",
+ "fields": {"receipt.subtotal": "Subtotal before tax", "receipt.tax": "Tax amount"}
+}
