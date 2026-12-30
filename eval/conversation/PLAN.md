@@ -130,3 +130,8 @@ beside the first run's numbers for the same five. Also counted: proposals refuse
 or that the AI said it added, that are not in the saved rule (must be 0; each place is printed and read by eye); whether
 the AI asked what the person checks by hand. The word match behind the last two can miss a case, so every conversation
 is read. Readings are kept in the same answer file: a page is asked again only when the fields of the rule differ.
+
+Changed in the app since the first run: the AI adds or removes one check at a time instead of writing the whole rule
+again, a refused change is told by code, and its instructions are shorter. **One default changed too:** when a rule adds up a list, the AI
+now puts in the check against the printed total without asking, says so, and offers to take it out. If the person with lazy answers
+does better on the forgotten page, that is because of this default, not because the advice became better.

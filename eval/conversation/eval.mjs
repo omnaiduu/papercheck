@@ -194,7 +194,7 @@ const short = (t) => t.replace(/\s+/g, " ").trim().slice(0, 240)
  * have (`lost`: matched by the exact formula, so each place is printed for a person to judge). The question about hands.
  */
 function countsOf(conv) {
-  const proposals = conv.messages.flatMap((m) => m.parts).filter((p) => p.type === "tool-propose_rule")
+  const proposals = conv.messages.flatMap((m) => m.parts).filter((p) => /^tool-(propose_rule|add_check|remove_check)$/.test(p.type))
   const refused = proposals.filter((p) => p.output?.errors || p.state === "output-error").length
   const saved = clauses(conv.saved?.formula)
   const lost = []
