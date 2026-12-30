@@ -1,6 +1,5 @@
 import { HttpResponse, delay, http } from "msw"
 import type {
-  ChatUIMessage,
   Counts,
   Delivery,
   RunDetail,
@@ -15,9 +14,9 @@ import type {
   Workflow,
 } from "@shared/types"
 import type { ExtraAmount } from "@shared/helper-types"
-import { replyResponse } from "@shared/chat-stream"
-import { textOf } from "@shared/chat-text"
+import { hasNoRule, type ChatRequest } from "@shared/chat-types"
 import { explain } from "@shared/explain"
+import { scriptedChat } from "./chat"
 import { mockWorkflows, type MockWorkflow } from "./data"
 import { drawPaper } from "./paper"
 import {
@@ -561,19 +560,21 @@ export function makeHandlers({
     },
     workflows: {
       list: () =>
-        flows.filter(visible).map((f) => ({
-          madeBy: f.madeBy,
-          canEdit: isOwner || f.madeBy === "visitor",
-          expiresAt: f.expiresAt,
-          id: f.id,
-          name: f.definition.name,
-          sentence: f.definition.sentence,
-          status: f.status,
-          version: f.version,
-          public: f.public,
-          updatedAt: f.updatedAt,
-          counts: count(of(f.id, "live")),
-        })),
+        flows
+          .filter((f) => visible(f) && !hasNoRule(f.definition))
+          .map((f) => ({
+            madeBy: f.madeBy,
+            canEdit: isOwner || f.madeBy === "visitor",
+            expiresAt: f.expiresAt,
+            id: f.id,
+            name: f.definition.name,
+            sentence: f.definition.sentence,
+            status: f.status,
+            version: f.version,
+            public: f.public,
+            updatedAt: f.updatedAt,
+            counts: count(of(f.id, "live")),
+          })),
       create: ({ definition }) => {
         const source =
           mockWorkflows.find((w) => w.definition.name === definition.name) ??
@@ -890,18 +891,29 @@ export function makeHandlers({
     ...mockCalls(calls),
     http.post("/api/chat", async ({ request }) =>
       inWords(async () => {
-        const sent = (await request.json()) as {
-          messages: ChatUIMessage[]
-          workflowId?: string
-        }
-        const messages = sent.messages.map((m) => ({
-          role: m.role === "user" ? ("user" as const) : ("assistant" as const),
-          content: textOf(m),
-        }))
-        const reply = await answerChat({ ...sent, messages })
-        return new HttpResponse(replyResponse(reply).body, {
-          headers: { "Content-Type": "text/event-stream" },
+        const sent = (await request.json()) as ChatRequest
+        const flow = mine(sent.workflowId)
+        const ruled = hasNoRule(flow.definition) ? undefined : flow
+        await delay(wait * 4)
+        const answer = scriptedChat(sent, {
+          papers: testsOf(flow.id).map((t) =>
+            Object.assign(t, { file: t.files[0]?.name ?? "" })
+          ),
+          reply: (words) =>
+            Promise.resolve(
+              answerChat({
+                messages: words.map((content) => ({ role: "user", content })),
+                workflowId: ruled?.id,
+              })
+            ),
+          save: (definition, name) =>
+            Object.assign(flow, {
+              definition: { ...definition, name },
+              explanation: explain(definition),
+              updatedAt: iso(Date.now()),
+            }),
         })
+        return new HttpResponse(answer.body, answer)
       })
     ),
     // ---------------------------------------------------------------- uploads

@@ -197,6 +197,8 @@ export interface TestCase {
   id: string
   name: string
   expected: Verdict
+  /** The pages of its files together. */
+  pages?: number
   files: { id: string; name: string; document: string | null }[]
   lastRun: RunSummary | null
 }

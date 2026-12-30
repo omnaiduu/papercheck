@@ -30,8 +30,6 @@ function Edit() {
   const { id } = Route.useParams()
   const { samples } = Route.useSearch()
   const { data: workflow } = useSuspenseQuery(workflowQuery(id))
-  // A draft is saved quietly while example papers are used, and that must not start the page again
-  const key =
-    workflow.status === "draft" ? id : `${id}-${workflow.version.toString()}`
-  return <Builder key={key} workflow={workflow} samples={samples} />
+  // Not by version: saving from the conversation changes it, and must not start the page again
+  return <Builder key={id} workflow={workflow} samples={samples} />
 }

@@ -85,44 +85,48 @@ describe("workflows", () => {
   })
 })
 
+/** Opens the details of the rule card. */
+async function details() {
+  const card = await screen.findByRole("region", { name: "The rule" })
+  fireEvent.click(within(card).getByRole("button", { name: "Details" }))
+  await screen.findByRole("dialog")
+}
+async function closeSheet() {
+  fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" })
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+}
+
 describe("writing a rule", () => {
-  it("offers approval only after the rule is understood, and saves what is shown", async () => {
-    let saved: WorkflowDefinition | undefined
+  it("offers to save only when asked, and saves what is shown", async () => {
     const router = await open("/workflows/new")
-    server.events.on("request:start", async ({ request }) => {
-      if (request.url.endsWith("/api/trpc/workflows.create"))
-        saved = (
-          (await request.clone().json()) as { definition: WorkflowDefinition }
-        ).definition
-    })
-    expect(
-      screen.queryByRole("button", { name: "Looks right, save it" })
-    ).toBeNull()
     type(
       "Your rule",
       "Everything on the purchase order must be on the delivery note."
     )
     click("Send")
     await screen.findByText(/One question/)
-    expect(
-      screen.queryByRole("button", { name: "Looks right, save it" })
-    ).toBeNull()
+    expect(screen.queryByRole("button", { name: "Save" })).toBeNull()
     type("Your answer", "Always a problem.")
     click("Send")
-    await screen.findByText(/^The same, but the purchase order lists/)
+    await details()
     type("Name", "Goods in")
-    click("Looks right, save it")
+    await closeSheet()
+    type("Your answer", "Save it")
+    click("Send")
+    fireEvent.click(await screen.findByRole("button", { name: "Save" }))
+    fireEvent.click(
+      await screen.findByRole("button", { name: "Open the workflow" })
+    )
     await waitFor(() =>
       expect(router.state.location.pathname).toMatch(/^\/workflows\/wf_/)
     )
-    expect(saved?.name).toBe("Goods in")
     expect(
       await screen.findByRole("heading", { level: 1, name: "Goods in" })
     ).toBeTruthy()
   })
   it("refuses a webhook that is not https", async () => {
     await open("/workflows/wf_rental/edit")
-    fireEvent.click(await screen.findByRole("button", { name: "More details" }))
+    await details()
     fireEvent.click(
       await screen.findByRole("button", { name: "Add an action" })
     )
@@ -167,8 +171,12 @@ describe("visitors", () => {
     await screen.findByText(/One question/)
     type("Your answer", "Always a problem.")
     click("Send")
+    await screen.findByRole("region", { name: "The rule" })
+    type("Your answer", "Save it")
+    click("Send")
+    fireEvent.click(await screen.findByRole("button", { name: "Save" }))
     fireEvent.click(
-      await screen.findByRole("button", { name: "Looks right, save it" })
+      await screen.findByRole("button", { name: "Open the workflow" })
     )
     await waitFor(() =>
       expect(router.state.location.pathname).toMatch(/^\/workflows\/wf_/)
@@ -285,7 +293,7 @@ describe("visitors", () => {
     await screen.findByText(/One question/)
     type("Your answer", "Yes.")
     click("Send")
-    fireEvent.click(await screen.findByRole("button", { name: "More details" }))
+    await details()
     expect(screen.queryByRole("switch")).toBeNull()
     fireEvent.click(
       await screen.findByRole("button", { name: "Start another workflow" })
@@ -751,7 +759,7 @@ describe("rounds of tests", () => {
 describe("an action that starts another workflow", () => {
   it("lets the owner choose one of the others", async () => {
     await open("/workflows/wf_rental/edit")
-    fireEvent.click(await screen.findByRole("button", { name: "More details" }))
+    await details()
     fireEvent.click(
       await screen.findByRole("button", { name: "Add an action" })
     )

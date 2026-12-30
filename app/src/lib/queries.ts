@@ -114,8 +114,6 @@ export const testsQuery = (id: string) =>
     }
   )
 /** The example papers of a rule with what was read from them. */
-export const examplesQuery = (id: string) =>
-  trpc.tests.examples.queryOptions({ workflowId: id })
 export const runsQuery = (id: string, filters: RunFilters) =>
   trpc.runs.list.infiniteQueryOptions(
     { workflowId: id, ...filters },
