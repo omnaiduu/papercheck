@@ -1030,15 +1030,15 @@
      "status": "found",
      "source": "44,000"
     },
-    "receipt.also_subtotal": {
+    "receipt.subtotal": {
      "status": "found",
      "source": "40,000"
     },
-    "receipt.also_tax_10": {
+    "receipt.tax": {
      "status": "found",
      "source": "4,000"
     },
-    "receipt.also_member_save": {
+    "receipt.member_save": {
      "status": "missing",
      "source": null
     }
@@ -1051,15 +1051,15 @@
      "status": "found",
      "source": "58,300"
     },
-    "receipt.also_subtotal": {
+    "receipt.subtotal": {
      "status": "found",
      "source": "53,000"
     },
-    "receipt.also_tax_10": {
+    "receipt.tax": {
      "status": "found",
      "source": "5,300"
     },
-    "receipt.also_member_save": {
+    "receipt.member_save": {
      "status": "missing",
      "source": null
     }
@@ -1072,15 +1072,15 @@
      "status": "found",
      "source": "49,500"
     },
-    "receipt.also_subtotal": {
+    "receipt.subtotal": {
      "status": "found",
      "source": "50,000"
     },
-    "receipt.also_tax_10": {
+    "receipt.tax": {
      "status": "found",
      "source": "4,500"
     },
-    "receipt.also_member_save": {
+    "receipt.member_save": {
      "status": "found",
      "source": "-5,000"
     }
@@ -1317,42 +1317,6 @@
     "file": "receipt-3.png",
     "expected": "pass"
    }
-  ],
-  "amounts": {
-   "receipt-1.png": [
-    {
-     "label": "SUBTOTAL",
-     "kind": "subtotal"
-    },
-    {
-     "label": "TAX 10%",
-     "kind": "tax"
-    }
-   ],
-   "receipt-2.png": [
-    {
-     "label": "SUBTOTAL",
-     "kind": "subtotal"
-    },
-    {
-     "label": "TAX 10%",
-     "kind": "tax"
-    }
-   ],
-   "receipt-3.png": [
-    {
-     "label": "SUBTOTAL",
-     "kind": "subtotal"
-    },
-    {
-     "label": "MEMBER SAVE",
-     "kind": "other"
-    },
-    {
-     "label": "TAX 10%",
-     "kind": "tax"
-    }
-   ]
-  }
+  ]
  }
 }

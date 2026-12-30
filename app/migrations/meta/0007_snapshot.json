@@ -1,7 +1,7 @@
 {
   "version": "6",
   "dialect": "sqlite",
-  "id": "7942b688-b5af-4002-bce2-bc19c0fe25fd",
+  "id": "45199672-06b0-4d03-8525-df3290ab5fc4",
   "prevId": "7555ca0e-02c7-4ebb-b41e-8742476ac448",
   "tables": {
     "day_use": {
@@ -831,13 +831,6 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
-        },
-        "also_read": {
-          "name": "also_read",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
         }
       },
       "indexes": {
@@ -1023,13 +1016,13 @@
           "notNull": true,
           "autoincrement": false
         },
-        "extras": {
-          "name": "extras",
+        "seen": {
+          "name": "seen",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false,
-          "default": "'[]'"
+          "default": "'{}'"
         }
       },
       "indexes": {
@@ -1234,6 +1227,13 @@
         },
         "guest": {
           "name": "guest",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "pending_save": {
+          "name": "pending_save",
           "type": "text",
           "primaryKey": false,
           "notNull": false,

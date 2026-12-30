@@ -12,7 +12,7 @@ import {
 } from "drizzle-orm"
 import { alias, type SQLiteColumn } from "drizzle-orm/sqlite-core"
 import { z } from "zod"
-import { fieldsUsed } from "../shared/derive"
+import { NO_RULE } from "../shared/chat-types"
 import { explain } from "../shared/explain"
 import {
   Action as ActionShape,
@@ -40,7 +40,6 @@ import { eachIn, isValue, listed, orm } from "./orm"
 import { r, runListed, runShown, t, testShown } from "./samples"
 import {
   deliveries,
-  ExtraAmounts,
   files,
   readable,
   readJson,
@@ -212,6 +211,7 @@ export function workflowFor(
 
 /** The column as it is stored, to be read row by row. */
 const asText = (column: SQLiteColumn) => sql<string>`${column}`
+const Seen = z.record(z.string(), z.unknown())
 const ListedShape = DefinitionShape.pick({
   name: true,
   sentence: true,
@@ -248,7 +248,11 @@ export async function listWorkflows(
     .groupBy(w.id)
     .orderBy(isNotNull(w.guest), desc(w.updated_at))
     .all()
-  return readable(rows, (w) => {
+  // A conversation that has no rule yet is not shown as a workflow
+  const made = rows.filter(
+    (w) => w.status !== "draft" || !w.definition.includes(NO_RULE.sentence)
+  )
+  return readable(made, (w) => {
     const def = readJson(ListedShape, w.definition, "workflows.definition")
     const { name, sentence } = seenBy(mayEdit(viewer, w.guest), def)
     const { total, pass, problem, not_sure, failed } = w
@@ -271,7 +275,12 @@ export async function workflowNames(env: Env, guest: string | null) {
   const rows = await orm(env)
     .select({ id: workflows.id, named: named(workflows.definition) })
     .from(workflows)
-    .where(isValue(workflows.guest, guest))
+    .where(
+      and(
+        isValue(workflows.guest, guest),
+        sql`instr(${workflows.definition}, ${NO_RULE.sentence}) = 0`
+      )
+    )
     .orderBy(desc(workflows.updated_at))
     .all()
   return readable(rows, ({ id, named }) => ({ id, name: readNamed(named)[0] }))
@@ -431,21 +440,6 @@ export async function getRun(env: Env, id: string): Promise<RunRow> {
 export const resultOf = (run: Pick<RunRow, "result">): RunResult =>
   run.result ?? { readings: null, matches: [], answers: [], evaluation: null }
 
-/** The amounts read for the rule helper are shown by `tests.examples` only, which knows whose labels they are. */
-function withoutExtras(run: RunRow): RunResult {
-  const result = resultOf(run)
-  const { readings } = result
-  if (!run.also_read || !readings) return result
-  const used = new Set(fieldsUsed(run.definition).map((f) => f.name))
-  const extra = new Set(
-    run.also_read.map((e) => e.field.name).filter((name) => !used.has(name))
-  )
-  const cells = Object.fromEntries(
-    Object.entries(readings.cells).filter(([name]) => !extra.has(name))
-  )
-  return { ...result, readings: { ...readings, cells } }
-}
-
 const fileRows = (env: Env, runId: string) =>
   orm(env)
     .select({
@@ -572,7 +566,7 @@ export async function runDetail(
       })),
     })),
     steps,
-    ...withoutExtras(run),
+    ...resultOf(run),
     deliveries: sent.map((d) => deliveryFor(all, d)),
     review: run.review,
     error: run.error,
@@ -582,7 +576,7 @@ export async function runDetail(
 }
 
 // ---------------------------------------------------------------- test cases
-export type TestRow = typeof test_cases.$inferSelect
+export type TestRow = typeof test_cases.$inferSelect & { pages?: number | null }
 export const testFiles = (t: TestRow): TestCase["files"] => t.files
 export async function getTest(env: Env, id: string): Promise<TestRow> {
   const test = await orm(env)
@@ -602,7 +596,11 @@ export async function testRows(
     .select({
       ...getTableColumns(t),
       files: asText(t.files),
-      extras: asText(t.extras),
+      seen: asText(t.seen),
+      pages: sql<
+        number | null
+      >`(SELECT sum(p.pages) FROM json_each(CASE WHEN json_valid(${t.files}) THEN ${t.files} ELSE '[]' END) x
+        JOIN ${files} p ON p.id = x.value ->> 'id')`,
     })
     .from(t)
     .where(and(eq(t.workflow_id, workflowId), testShown(viewer)))
@@ -611,7 +609,7 @@ export async function testRows(
   return readable(rows, (row) => ({
     ...row,
     files: readJson(TestFiles, row.files, "test_cases.files"),
-    extras: readJson(ExtraAmounts, row.extras, "test_cases.extras"),
+    seen: readJson(Seen, row.seen, "test_cases.seen"),
   }))
 }
 
@@ -644,6 +642,8 @@ export async function listTests(
     name: t.name,
     expected: t.expected,
     files: testFiles(t),
+    // Not there when the pages are not made yet
+    ...(t.pages !== null && { pages: t.pages }),
     lastRun: last.get(t.id) ?? null,
   }))
 }

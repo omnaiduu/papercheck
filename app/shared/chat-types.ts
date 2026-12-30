@@ -35,7 +35,7 @@ export type ChatTools = {
    */
   save_rule: { input: { name: string }; output: { workflowId: string; name: string } | Refused }
   /** Short answers to tap. A tap sends the words as a message. */
-  suggest_replies: { input: { replies: string[] }; output: { shown: number } }
+  suggest_replies: { input: { replies: string[] }; output: { replies: string[] } }
 }
 export type RuleChatMessage = UIMessage<never, never, ChatTools>
 

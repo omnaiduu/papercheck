@@ -13,7 +13,6 @@ import type {
   Readings,
   RunSource,
   StepKind,
-  TableField,
   TestCase,
   WorkflowDefinition,
 } from "../shared/types"
@@ -31,8 +30,8 @@ import {
   type StoredWorkflow,
 } from "./db"
 import { asRefusal, type Refusal } from "./errors"
-import { nameAmounts, trySamples } from "./helper"
-import type { ExtraAmount } from "../shared/helper-types"
+import { trySamples } from "./helper"
+import { serveTurn, type Turn } from "./desk"
 import {
   createRun,
   createTest,
@@ -53,10 +52,11 @@ import {
 import { PdfError } from "./pdf"
 import {
   answerAsk,
-  matchRows,
+  matchTables,
   mergePages,
   readPage,
   sortDocuments,
+  withStrangers,
 } from "./reader"
 import { reservePages } from "./settings"
 import { modelOf, type Counted } from "./limits"
@@ -256,18 +256,9 @@ export class RunRunner extends DurableObject<Env> {
     }
   }
 
-  /** The rule helper names the amounts on the example papers. Here, because only here may pictures be handled. */
-  async look(
-    workflowId: string,
-    testIds: string[],
-    by: Counted | null
-  ): Promise<{ extras: ExtraAmount[] } | Refused> {
-    try {
-      const workflow = await getWorkflow(this.env, workflowId)
-      return await nameAmounts(this.env, workflow, testIds, by)
-    } catch (error) {
-      return refusedFor(error)
-    }
+  /** One turn of the conversation that makes a rule. Here, because pictures and readings are too heavy for a request. */
+  converse(turn: Turn): Promise<Response> {
+    return serveTurn(this.env, turn)
   }
 
   /** The sample receipts for one person. Here, because copying and working them out is too heavy for a request. */
@@ -385,7 +376,6 @@ export class RunRunner extends DurableObject<Env> {
     const of = (document: string) =>
       sheets.filter((s) => s.file.document === document)
 
-    const also = run.also_read?.map((e) => e.field)
     const readings = await this.#step(run, "read", async () => {
       const known = def.documents.flatMap(({ key }) =>
         of(key).map((sheet, i) => ({ sheet, document: key, page: i + 1 }))
@@ -396,11 +386,10 @@ export class RunRunner extends DurableObject<Env> {
             document,
             page,
             image: await image(sheet),
-            also,
           })
         )
       )
-      return [mergePages(def, pages, also), plural(pages.length, "page")]
+      return [mergePages(def, pages), plural(pages.length, "page")]
     })
 
     const pairs = matchesNeeded(def)
@@ -691,61 +680,4 @@ async function inParallel<T, R>(
   if (errors.length)
     throw errors.find((e) => asRefusal(e)?.code === "daily_limit") ?? errors[0]
   return results
-}
-
-async function matchTables(
-  model: Model,
-  def: WorkflowDefinition,
-  readings: Readings,
-  { from, to }: { from: string; to: string }
-): Promise<MatchSet> {
-  const names = (table: string) => {
-    const column = def.fields.find(
-      (f): f is TableField => f.name === table && f.type === "table"
-    )?.itemColumn
-    return (readings.tables[table]?.rows ?? []).map((row) => {
-      const cell = column === undefined ? undefined : row[column]
-      return cell?.status === "found"
-        ? (cell.source ?? String(cell.value))
-        : null
-    })
-  }
-  const [mine, theirs] = [names(from), names(to)]
-  const shown = (list: (string | null)[]) =>
-    list.map((name) => name ?? "(cannot be read)")
-  const set = await matchRows(model, {
-    from,
-    to,
-    fromNames: shown(mine),
-    toNames: shown(theirs),
-  })
-  // A name nobody could read proves nothing, whatever the model says
-  const pairs = set.pairs.filter(
-    (p) => mine[p.from] !== null && p.to.every((i) => theirs[i] !== null)
-  )
-  return { ...set, pairs }
-}
-
-/** A paper nobody could recognise may be the one that seems to be missing, so it can never lead to a sure answer. */
-function withStrangers(
-  result: Evaluation,
-  readings: Readings,
-  files: RunFileRow[],
-  { documents }: WorkflowDefinition
-): Evaluation {
-  const stranger = files.find((f) => f.document === null)
-  if (
-    !stranger ||
-    (result.verdict === "problem" && !readings.missingDocuments.length)
-  )
-    return result
-  const text =
-    documents.length > 1
-      ? `It is not clear what kind of paper "${stranger.name}" is.`
-      : `"${stranger.name}" could not be recognised as "${documents[0].label}", the only kind of paper this workflow checks, so it was not read.`
-  return {
-    verdict: "not_sure",
-    reason: text,
-    findings: [{ verdict: "not_sure", text, refs: [] }, ...result.findings],
-  }
 }

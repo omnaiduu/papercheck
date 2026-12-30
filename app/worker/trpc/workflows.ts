@@ -1,6 +1,7 @@
 import { nanoid } from "nanoid"
 import { z } from "zod"
 import { analytics } from "../analytics"
+import { hasNoRule } from "../../shared/chat-types"
 import { sha256 } from "../auth"
 import { listWorkflows, mayEdit, workflowOwner } from "../db"
 import { invalid } from "../errors"
@@ -69,7 +70,9 @@ export const workflows = router({
       })
     )
     .mutation(async ({ ctx: { c }, input }) => {
-      const { id, guest } = await editable(c, input.id)
+      const { id, guest, definition } = await editable(c, input.id)
+      if (input.status === "live" && hasNoRule(definition))
+        throw invalid("There is no rule yet.")
       if (guest && input.public)
         throw notInDemo("Everyone can already see this workflow.")
       await setStatus(c.env, id, {
