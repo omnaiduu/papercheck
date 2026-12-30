@@ -1,6 +1,5 @@
 import type { inferRouterInputs, inferRouterOutputs } from "@trpc/server"
 import type {
-  ChatMessage,
   RunMode,
   RunSummary,
   TestCase,
@@ -51,13 +50,6 @@ export const api = {
     client.workflows.setStatus.mutate({ id, ...change }),
   createKey: (id: string) => client.workflows.createKey.mutate({ id }),
   giveAddress: (id: string) => client.workflows.giveAddress.mutate({ id }),
-  chat: (
-    messages: ChatMessage[],
-    workflowId?: string,
-    /** The rule on the screen, so that the next answer changes only what was asked. */
-    draft?: WorkflowDefinition
-  ) => client.chat.mutate({ messages, workflowId, draft }),
-
   startRun: (
     workflowId: string,
     files: PaperFile[],

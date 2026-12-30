@@ -270,3 +270,22 @@ Pure code for the browser and the Worker; the shapes of an example paper are in 
 - `fits` are papers where the sum was worked out and came out right; `misfits` are papers where the check alone does not pass.
 - `tryBroken`: wrong copies of the examples (the subtotal, the first item or another amount as the total; a photo cut off under the subtotal; the last item left out), only where the change is really wrong. The cut-off copy passes a sum whose tax counts only when printed.
 - `loosened`: papers marked "problem" that pass now and did not before. `borrowedNumbers`: numbers in the rule that equal a value read from an example and that the person never typed, in any way of writing them; 0, 1, 2 and 100 never count.
+
+## The AI SDK and `POST /api/chat`
+
+**The model** is still asked through `Model` (`worker/model.ts`); `MODEL=fake` and the tests replace it there. Behind it is the AI SDK with `createAI` from `agents/models/ai-sdk`.
+
+- The body that leaves is the one above: same prompt, pictures (encoded by us), schema, `temperature: 0`, thinking off, `max_tokens`.
+- The connector sends every call through the AI Gateway `default`, created on first use. Every call says `collectLog: false`, `skipCache: true`, one attempt. The SDK tries once (`maxRetries: 0`). **Papers are never logged**, and a test fails without the option.
+- The SDK's errors hold the whole request, so they never become the `cause` of a `ModelError`.
+- Each request's schema and check come from one Zod schema (`jsonOf`, `completeJson`).
+
+**`POST /api/chat`** (`worker/chat-route.ts`), for `useChat`. JSON `{ messages: UIMessage[], workflowId?, draft? }`, at most 1 MB. Same checks and limits as the tRPC call `chat`: both use `worker/talk.ts`.
+
+- Only roles `user` and `assistant`; any other is 422. Only `text` parts are read. Files, tools and data parts from outside are ignored.
+- At most 60 messages of 8,000 characters each.
+- Answer: a UI message stream with one text part (the reply's `message`) and one `data-reply` part (the `ChatReply`), made after the whole answer is there.
+- Refusals are `{ error: { code, message } }` with their status, in the same words as elsewhere.
+- `talk` has a place for `ExamplesSummary`, which only code on the server may give. Nothing gives it yet.
+
+The website uses this address. The tRPC call `chat` stays for now: tests that must not be edited use it.

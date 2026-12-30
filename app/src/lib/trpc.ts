@@ -28,11 +28,11 @@ export class ApiFailure extends TRPCClientError<AppRouter> {
 type Refused = {
   error?: { message?: string; code?: unknown; data?: { code?: string } }
 }
-/** The JSON of a good answer. Everything else becomes an `ApiFailure`. */
-export async function ask(
+/** A request with what every request of the website says. A refusal, or no answer, becomes an `ApiFailure`. */
+export async function send(
   address: RequestInfo | URL,
   init?: RequestInit
-): Promise<unknown> {
+): Promise<Response> {
   let response: Response
   const headers = new Headers(init?.headers)
   // A rule may use "today", and a visitor's today is the day where their browser is
@@ -48,8 +48,8 @@ export async function ask(
       "We could not reach the server. Check your connection and try again."
     )
   }
-  const body: unknown = await response.json().catch(() => null)
   if (!response.ok) {
+    const body: unknown = await response.json().catch(() => null)
     const known = (body as Refused | null)?.error
     const code = known?.data?.code ?? known?.code
     throw new ApiFailure(
@@ -58,6 +58,15 @@ export async function ask(
       known?.message ?? "Something went wrong on the server. Try again."
     )
   }
+  return response
+}
+/** The JSON of a good answer. */
+export async function ask(
+  address: RequestInfo | URL,
+  init?: RequestInit
+): Promise<unknown> {
+  const response = await send(address, init)
+  const body: unknown = await response.json().catch(() => null)
   if (body === null)
     throw new ApiFailure(
       response.status,

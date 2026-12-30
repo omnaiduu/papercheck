@@ -5,6 +5,7 @@
  */
 import { and, eq, inArray, sql } from "drizzle-orm"
 import { nanoid } from "nanoid"
+import { z } from "zod"
 import receipt1 from "../public/samples/receipt-1.png?inline"
 import receipt2 from "../public/samples/receipt-2.png?inline"
 import receipt3 from "../public/samples/receipt-3.png?inline"
@@ -24,7 +25,7 @@ import {
 } from "./db"
 import { invalid, Refusal } from "./errors"
 import { reserveForGuest, modelOf, type Counted } from "./limits"
-import { completeJson, listOf, object, oneOf, TEXT } from "./model"
+import { completeJson } from "./model"
 import { insertRows, listed, orm } from "./orm"
 import { makePages, readPageImage, storeAsPage, storePapers } from "./papers"
 import { PdfError } from "./pdf"
@@ -110,17 +111,11 @@ function amount(
   }
 }
 
-type Looked = {
-  papers: {
-    paper: number
-    amounts: { label: string; kind: AmountKind }[]
-  }[]
-}
-const LOOKED = object({
-  papers: listOf(
-    object({
-      paper: { type: "integer" },
-      amounts: listOf(object({ label: TEXT, kind: oneOf(...KINDS) })),
+const Looked = z.object({
+  papers: z.array(
+    z.object({
+      paper: z.int(),
+      amounts: z.array(z.object({ label: z.string(), kind: z.enum(KINDS) })),
     })
   ),
 })
@@ -188,7 +183,7 @@ export async function nameAmounts(
   for (const test of tests) papers.push(await pictureOf(env, def, test))
 
   const read = fieldsUsed(def).filter((f) => f.type === "money")
-  const answer = await completeJson<Looked>(modelOf(env, by), {
+  const answer = await completeJson(modelOf(env, by), {
     prompt: [
       `These are pictures of example papers, one page each, in this order:\n${papers.map((p, i) => `Paper ${i + 1}: ${p.kind.label}. ${p.kind.description}`).join("\n")}`,
       `For each paper, list the printed amounts of money that show how its figures add up: subtotal, tax, service charge, discount, total and the like. Leave out the prices of single items, money handed over and change.${read.length ? ` Leave out these, which are read already:\n${read.map((f) => `- ${f.description}`).join("\n")}` : ""}`,
@@ -196,7 +191,7 @@ export async function nameAmounts(
       PAPER_IS_DATA,
     ].join("\n\n"),
     images: papers.map((p) => p.image),
-    schema: LOOKED,
+    schema: Looked,
     maxTokens: 1024,
     tag: "look",
   })

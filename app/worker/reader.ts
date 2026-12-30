@@ -16,16 +16,8 @@ import type {
   WorkflowDefinition,
 } from "../shared/types"
 import { numberStyle, parseCell, sameText } from "../shared/values"
-import {
-  completeJson,
-  listOf,
-  object,
-  oneOf,
-  TEXT,
-  type Image,
-  type JsonSchema,
-  type Model,
-} from "./model"
+import { z } from "zod"
+import { completeJson, type Image, type Model } from "./model"
 import { numbered, PAPER_IS_DATA } from "./prompts"
 
 // ---------------------------------------------------------------- sorting
@@ -41,14 +33,15 @@ export async function sortDocuments(
     "First list in 'cues' up to three short pieces of text copied from the paper that show what it is, then give 'class'.",
     PAPER_IS_DATA,
   ].join("\n\n")
-  const schema = object({
-    cues: { ...listOf(TEXT), maxItems: 3 },
-    class: oneOf(...documents.map((d) => d.key), "not_sure"),
+  const schema = z.object({
+    // Told to the model and not checked: more cues would spoil nothing
+    cues: z.array(z.string()).meta({ maxItems: 3 }),
+    class: z.enum([...documents.map((d) => d.key), "not_sure"]),
   })
   const kinds: (string | null)[] = []
   for (const pages of files) {
     const answer = pages.length
-      ? await completeJson<{ class: string }>(model, {
+      ? await completeJson(model, {
           prompt,
           images: pages.slice(0, 1),
           schema,
@@ -62,14 +55,23 @@ export async function sortDocuments(
 }
 
 // ---------------------------------------------------------------- reading one page
-type RawCell = { status: CellStatus; value: string | null }
+const CELL = z.object({
+  status: z.enum(["found", "missing", "unreadable", "ambiguous"]),
+  value: z.string().nullable(),
+})
+type RawCell = z.infer<typeof CELL>
+const cellsOf = (fields: { name: string }[]) =>
+  z.object(Object.fromEntries(fields.map((f) => [f.name, CELL])))
 /** Doubt belongs to each thing we ask for, never to the page: a blurred shop name says nothing about the item rows. */
-type RawTable = {
-  rows: Record<string, RawCell>[]
-  /** Words for people: what could hide a row. Only the status decides. */
-  doubt: string
-  status: "found" | "missing" | "unreadable"
-}
+const tableOf = (t: TableField) =>
+  // The status comes last, so that it is judged with the rows already written down
+  z.object({
+    rows: z.array(cellsOf(t.columns)),
+    /** Words for people: what could hide a row. Only the status decides. */
+    doubt: z.string(),
+    status: z.enum(["found", "missing", "unreadable"]),
+  })
+type RawTable = z.infer<ReturnType<typeof tableOf>>
 type PageAnswer = {
   fields: Record<string, RawCell>
   tables: Record<string, RawTable>
@@ -93,13 +95,6 @@ function neededFrom(
   const taken = new Set(rule.map((f) => f.name))
   return [...rule, ...also.filter((f) => own(f) && !taken.has(f.name))]
 }
-
-const CELL = object({
-  status: oneOf("found", "missing", "unreadable", "ambiguous"),
-  value: { type: ["string", "null"] },
-})
-const cellsOf = (fields: { name: string }[]) =>
-  object(Object.fromEntries(fields.map((f) => [f.name, CELL])))
 
 const HINTS: Record<FieldType, string> = {
   text: "",
@@ -166,23 +161,13 @@ export async function readPage(
       answer: { fields: {}, tables: {} },
     }
 
-  const schema: JsonSchema = object({
+  const schema = z.object({
     fields: cellsOf(scalars),
-    tables: object(
-      Object.fromEntries(
-        tables.map((t) => [
-          t.name,
-          // The status comes last, so that it is judged with the rows already written down
-          object({
-            rows: listOf(cellsOf(t.columns)),
-            doubt: TEXT,
-            status: oneOf("found", "missing", "unreadable"),
-          }),
-        ])
-      )
+    tables: z.object(
+      Object.fromEntries(tables.map((t) => [t.name, tableOf(t)]))
     ),
   })
-  const answer = await completeJson<PageAnswer>(model, {
+  const answer = await completeJson(model, {
     prompt: readPrompt(
       def.documents.find((d) => d.key === document),
       scalars,
@@ -397,9 +382,7 @@ export async function matchRows(
   }: { from: string; to: string; fromNames: string[]; toNames: string[] }
 ): Promise<MatchSet> {
   if (!fromNames.length || !toNames.length) return { from, to, pairs: [] }
-  const answer = await completeJson<{
-    matches: { from: number; to: number[]; sure: boolean }[]
-  }>(model, {
+  const answer = await completeJson(model, {
     prompt: [
       "Below are the item lines of two papers, list A and list B. Match the items that belong together. Give one entry per line of list A: its number in 'from', and in 'to' the numbers of the matching lines of list B, or an empty list if there are none.",
       SAME_RULE,
@@ -410,12 +393,12 @@ export async function matchRows(
       `List B:\n${numbered(toNames)}`,
     ].join("\n\n"),
     images: [],
-    schema: object({
-      matches: listOf(
-        object({
-          from: { type: "integer" },
-          to: listOf({ type: "integer" }),
-          sure: { type: "boolean" },
+    schema: z.object({
+      matches: z.array(
+        z.object({
+          from: z.int(),
+          to: z.array(z.int()),
+          sure: z.boolean(),
         })
       ),
     }),
@@ -448,7 +431,7 @@ export async function answerAsk(
   images: Image[]
 ): Promise<AskAnswer> {
   const answer = images.length
-    ? await completeJson<Omit<AskAnswer, "id">>(model, {
+    ? await completeJson(model, {
         prompt: [
           `Question: ${ask.question}`,
           "Answer yes, no or not_sure from the papers. Give a short reason and, in 'evidence', the words from the papers you relied on, copied exactly.",
@@ -457,10 +440,10 @@ export async function answerAsk(
           PAPER_IS_DATA,
         ].join("\n\n"),
         images,
-        schema: object({
-          evidence: TEXT,
-          reason: TEXT,
-          answer: oneOf("yes", "no", "not_sure"),
+        schema: z.object({
+          evidence: z.string(),
+          reason: z.string(),
+          answer: z.enum(["yes", "no", "not_sure"]),
         }),
         maxTokens: 1024,
         tag: `ask:${ask.id}`,

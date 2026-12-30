@@ -3,7 +3,7 @@ import { initTRPC, type TRPCError } from "@trpc/server"
 import type { Context } from "hono"
 import { z } from "zod"
 import type { App } from "../auth"
-import { asRefusal, Refusal } from "../errors"
+import { asRefusal, badInput, Refusal } from "../errors"
 
 /** Who asks is in `c.get("viewer")`. It is not copied here, because `writer(c)` can change it. */
 export type Ctx = { c: Context<App> }
@@ -30,14 +30,8 @@ function refusalOf(error: TRPCError): {
   const { cause } = error
   const refusal = asRefusal(cause)
   if (refusal) return refusal
-  if (error.code === "BAD_REQUEST" && cause instanceof z.ZodError) {
-    const { path, message } = cause.issues[0]
-    return {
-      status: 422,
-      code: "invalid",
-      message: `${path.length ? `"${path.join(".")}": ` : ""}${message}.`,
-    }
-  }
+  if (error.code === "BAD_REQUEST" && cause instanceof z.ZodError)
+    return badInput(cause)
   switch (error.code) {
     case "NOT_FOUND":
       return {

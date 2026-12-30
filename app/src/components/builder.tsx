@@ -1,12 +1,14 @@
 import { useRef, useState } from "react"
+import { useChat } from "@ai-sdk/react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useBlocker, useNavigate } from "@tanstack/react-router"
 import { ChevronDownIcon } from "lucide-react"
 import { toast } from "sonner"
+import { textOf } from "@shared/chat-text"
 import { examples } from "@shared/explain"
 import type {
   Action,
-  ChatMessage,
+  ChatUIMessage,
   WorkedExample,
   Workflow,
   WorkflowDefinition,
@@ -36,6 +38,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Switch } from "@/components/ui/switch"
 import { useAction } from "@/hooks/use-action"
 import { api } from "@/lib/api"
+import { chatTransport } from "@/lib/chat"
 import { workflowQuery, workflowsQuery } from "@/lib/queries"
 import { cn } from "@/lib/utils"
 import { Chat } from "@/components/builder-chat"
@@ -74,7 +77,6 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
   const { owner } = useOwner()
   /** Visitors' workflows cannot send emails or call webhooks. */
   const demo = workflow ? workflow.madeBy === "visitor" : !owner
-  const [messages, setMessages] = useState<ChatMessage[]>([])
   const [understood, setUnderstood] = useState<Understood | null>(() =>
     workflow
       ? {
@@ -97,20 +99,10 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
     actions: actions ?? understood.definition.actions,
   }
 
-  const chat = useAction({
-    mutationFn: (all: ChatMessage[]) =>
-      api.chat(
-        all,
-        workflow?.id,
-        // A name that is being typed anew is empty for a moment, and no rule may be
-        (definition && {
-          ...definition,
-          name: definition.name || understood!.definition.name,
-        }) ??
-          undefined
-      ),
-    onSuccess: (reply) => {
-      setMessages((m) => [...m, { role: "assistant", content: reply.message }])
+  const { report } = useOwner()
+  const chat = useChat<ChatUIMessage>({
+    transport: chatTransport,
+    onData: ({ data: reply }) => {
       const draft = reply.draft
       if (!draft) return
       setActions(
@@ -133,12 +125,35 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
           block: "start",
         })
     },
+    onError: report,
   })
-  const say = (text: string) => {
-    const all = [...messages, { role: "user" as const, content: text }]
-    setMessages(all)
-    void chat.run(all)
+  const busy = chat.status === "submitted" || chat.status === "streaming"
+  const messages = chat.messages.map((m) => ({
+    role: m.role === "user" ? ("user" as const) : ("assistant" as const),
+    content: textOf(m),
+  }))
+  /** What goes with each question: the rule as it is on the screen now. */
+  const screen = () => ({
+    body: {
+      workflowId: workflow?.id,
+      // A name that is being typed anew is empty for a moment, and no rule may be
+      draft:
+        (definition && {
+          ...definition,
+          name: definition.name || understood!.definition.name,
+        }) ??
+        undefined,
+    },
+  })
+  // One question at a time, also for two clicks in the same tick: each is a paid call
+  const asking = useRef(false)
+  const once = async (ask: () => Promise<void>) => {
+    if (asking.current) return
+    asking.current = true
+    await ask().finally(() => (asking.current = false))
   }
+  const say = (text: string) =>
+    void once(() => chat.sendMessage({ text }, screen()))
 
   const save = useAction({
     mutationFn: async (definition: WorkflowDefinition) => {
@@ -189,11 +204,11 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
     <div className="grid flex-1 grid-cols-[minmax(0,1fr)] content-start lg:h-[calc(100svh-3.5rem)] lg:flex-none lg:grid-cols-[minmax(20rem,5fr)_minmax(0,7fr)] lg:grid-rows-[minmax(0,1fr)] lg:content-stretch">
       <Chat
         messages={messages}
-        busy={chat.isPending}
-        failed={chat.isError}
+        busy={busy}
+        failed={chat.status === "error"}
         editing={Boolean(workflow)}
         say={say}
-        retry={() => void chat.run(messages)}
+        retry={() => void once(() => chat.regenerate(screen()))}
       />
 
       <div
@@ -201,15 +216,15 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
         className="flex min-h-0 scroll-mt-14 flex-col border-t bg-card/40 lg:border-t-0 lg:border-l"
       >
         {!definition || !understood ? (
-          <Blank busy={chat.isPending} />
+          <Blank busy={busy} />
         ) : (
           <>
             <div
               className={cn(
                 "flex-1 px-4 py-6 sm:px-6 lg:overflow-y-auto lg:px-8",
-                chat.isPending && "opacity-60 transition-opacity"
+                busy && "opacity-60 transition-opacity"
               )}
-              aria-busy={chat.isPending}
+              aria-busy={busy}
             >
               <div
                 key={JSON.stringify(understood.definition.formula)}
@@ -313,10 +328,7 @@ export function Builder({ workflow }: { workflow?: Workflow }) {
                   size="lg"
                   className="max-sm:w-full"
                   disabled={
-                    !changed ||
-                    !definition.name ||
-                    save.isPending ||
-                    chat.isPending
+                    !changed || !definition.name || save.isPending || busy
                   }
                   onClick={() => void save.run(definition)}
                 >

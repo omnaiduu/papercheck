@@ -1,6 +1,7 @@
 import { Hono } from "hono"
 import { bodyLimit } from "hono/body-limit"
 import { countTry, readSession, sameOrigin, type App } from "./auth"
+import { serveChat } from "./chat-route"
 import { fileShown, getWorkflow, runAccess, runDetail, summaries } from "./db"
 import { email } from "./email"
 import { asRefusal, notFound, Refusal } from "./errors"
@@ -57,6 +58,7 @@ app.use("/api/*", sameOrigin, readSession)
 // What the website asks, without files. The rest here is for files and for other programs
 app.use(`${TRPC}/session.signIn`, atMost(4_000))
 app.all(`${TRPC}/*`, atMost(1_000_000), serveTrpc)
+app.post("/api/chat", atMost(1_000_000), serveChat)
 
 app.get("/api/health", (c) =>
   c.json({ ok: true, fake: c.env.MODEL === "fake" })
