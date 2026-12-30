@@ -327,3 +327,9 @@ The page where a rule is written (`builder*.tsx`, `hooks/use-examples.ts`), for 
 - **Suggestions** (`suggestChecks`, `nearMisses`, `tryBroken`) are cards with Add and Skip. A near miss asks what an amount is (`tests.setKind`): a sum that is too high has something taken off (`discount`), one that is too low something added (`service`).
 - **Every change** is tried on all examples: what was marked, the rule before and the rule now. A paper marked "problem" that passes now, and did not under any earlier rule of this page, is red and blocks "save": undo, or change the mark after a question. The website works this out itself with `loosened`; the reply's `tried` and `loosened` are not used.
 - **Saving** a rule with own examples first runs `tests.runAll` without `alsoRead`, then says "Right on your 3 examples. Other papers can still differ." and waits for a second press. When a paper is not as marked it can be saved anyway, unless a paper with a problem would pass: then only as a draft. When the check fails, only as a draft. Sample receipts need no last check.
+- **Looking.** A click or Enter on the small picture of a paper opens it large (`PaperViewer` in a dialog); Esc closes it.
+- **Narrow screens.** Once there are results, "See what the rule says" beside the papers goes down to them.
+- **Dropping.** A file dropped anywhere on this page is taken as an example paper and never opened by the browser.
+- **Sample receipts** count as samples only while every paper is one of them: with an own paper the last check runs, also after a reload.
+- **Elsewhere.** When the server refuses an answer about an amount (a paper was removed in another tab), the papers are asked for again.
+

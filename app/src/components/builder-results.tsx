@@ -106,7 +106,7 @@ export function Results({
           ref={title}
           id="examples-title"
           tabIndex={-1}
-          className="rounded-sm text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="scroll-mt-16 rounded-sm text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           Your example papers
         </h3>

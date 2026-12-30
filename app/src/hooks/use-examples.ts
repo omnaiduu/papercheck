@@ -222,6 +222,7 @@ export function useExamples(workflow: Workflow | undefined) {
 
   const remove = async (testId: string) => {
     if (!id) return
+    setProblem(null)
     await api.deleteTest(testId).then(() => listAgain(id), report)
   }
 
@@ -272,6 +273,20 @@ export function useExamples(workflow: Workflow | undefined) {
     }
   }
 
+  const telling = useRef(false)
+  /** The person says what an amount is. One at a time: a second press would say the same. */
+  const setKind = async (field: string, kind: AmountKind) => {
+    if (!id || telling.current) return
+    telling.current = true
+    await api.setKind(id, field, kind).catch(async (error: Error) => {
+      report(error)
+      // A paper may be gone, removed in another tab
+      await listAgain(id)
+    })
+    await readAgain()
+    telling.current = false
+  }
+
   return {
     id,
     tests,
@@ -302,10 +317,7 @@ export function useExamples(workflow: Workflow | undefined) {
       work("check", () => run(definition)),
     /** After a last check that did not agree, the amounts are gone and may be looked for again. */
     lookAgain: () => setLooked(false),
-    setKind: async (field: string, kind: AmountKind) => {
-      if (!id) return
-      await api.setKind(id, field, kind).then(readAgain, report)
-    },
+    setKind,
   }
 }
 export type Examples = ReturnType<typeof useExamples>

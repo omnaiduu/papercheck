@@ -1,5 +1,10 @@
 /** The example papers in the box where one writes: picture, name, how far it is, and the person's mark. */
-import { FileTextIcon, SearchCheckIcon, XIcon } from "lucide-react"
+import {
+  ArrowDownIcon,
+  FileTextIcon,
+  SearchCheckIcon,
+  XIcon,
+} from "lucide-react"
 import { useState } from "react"
 import type { DocumentKind, TestCase } from "@shared/types"
 import {
@@ -10,7 +15,14 @@ import {
   AttachmentMedia,
   AttachmentTitle,
 } from "@/components/ui/attachment"
+import { PaperViewer } from "@/components/result/paper-viewer"
 import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 import {
   Select,
   SelectContent,
@@ -33,6 +45,7 @@ export function Papers({
   /** Whether something still has to be read before there is anything to show. */
   unread,
   onFind,
+  onSee,
   onSayKind,
 }: {
   state: Examples
@@ -41,6 +54,8 @@ export function Papers({
   owner: boolean
   unread: boolean
   onFind: () => void
+  /** Goes to what the papers say about the rule, once there is something. */
+  onSee?: () => void
   onSayKind: (paper: Coming, document: string) => void
 }) {
   const { tests, coming, doing } = state
@@ -135,6 +150,20 @@ export function Papers({
         </p>
       )}
 
+      {onSee && (
+        <Button
+          type="button"
+          size="sm"
+          variant="secondary"
+          // Beside each other on a wide screen, so no way there is needed
+          className="lg:hidden"
+          onClick={onSee}
+        >
+          <ArrowDownIcon data-icon="inline-start" />
+          See what the rule says
+        </Button>
+      )}
+
       {tests.length > 0 && (unread || doing === "find") && (
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <Button
@@ -204,7 +233,7 @@ function Stored({
     >
       <AttachmentMedia variant={src && !broken ? "image" : "icon"}>
         {src && !broken ? (
-          <img src={src} alt="" onError={() => setBroken(true)} />
+          <Look test={test} src={src} onError={() => setBroken(true)} />
         ) : (
           <FileTextIcon />
         )}
@@ -254,5 +283,53 @@ function Stored({
         })}
       </ToggleGroup>
     </Attachment>
+  )
+}
+
+/** The small picture of a paper, which opens it large. */
+function Look({
+  test,
+  src,
+  onError,
+}: {
+  test: TestCase
+  src: string
+  onError: () => void
+}) {
+  const [page, file] = [test.id, test.files[0]?.name ?? test.name]
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <button
+          type="button"
+          aria-label={`Look at ${test.name}`}
+          className="size-full cursor-zoom-in rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        >
+          {/* Not draggable: dropped back on the page it would be added once more */}
+          <img
+            src={src}
+            alt=""
+            draggable={false}
+            onError={onError}
+            className="size-full object-cover"
+          />
+        </button>
+      </DialogTrigger>
+      <DialogContent
+        aria-describedby={undefined}
+        className="max-h-[95svh] grid-cols-[minmax(0,1fr)] overflow-y-auto sm:max-w-2xl"
+        // It is apart on the screen but not for React: a click would put the cursor into the chat box
+        onClick={(e) => e.stopPropagation()}
+      >
+        <DialogTitle className="truncate pr-8">{test.name}</DialogTitle>
+        <PaperViewer
+          pages={[{ key: page, url: src, file, document: null }]}
+          page={{ key: page, url: src, file, document: null }}
+          choose={() => {}}
+          labelOf={() => test.name}
+          look={null}
+        />
+      </DialogContent>
+    </Dialog>
   )
 }

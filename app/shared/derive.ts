@@ -293,8 +293,8 @@ export const isThere = (description: string, there: boolean) =>
   BESIDE.test(description)
     ? `${called(description)} is ${there ? "" : "not "}printed`
     : STATEMENT.test(description)
-    ? `it is ${there ? "" : "not "}shown ${subject(description)}`
-    : `${lower(description)} is ${there ? "there" : "missing"}`
+      ? `it is ${there ? "" : "not "}shown ${subject(description)}`
+      : `${lower(description)} is ${there ? "there" : "missing"}`
 
 // ---------------------------------------------------------------- wording: values
 /** Values in several words, which need a comma or brackets next to other words. */

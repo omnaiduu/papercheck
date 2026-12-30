@@ -1,7 +1,7 @@
 /** An amount that is known only by the words beside it is called by those words, not by its long description. */
 import { expect, it } from "vitest"
 import { explain } from "@shared/explain"
-import type { Field } from "@shared/types"
+import type { Expr, Field } from "@shared/types"
 import { def, f } from "./helpers"
 
 const beside = (name: string, label: string): Field => ({
@@ -18,7 +18,7 @@ const fields: Field[] = [
 
 it("says the label in quotes, and a discount as taken away", () => {
   const sum = { add: [f("sub"), f("tax")] }
-  const rule = {
+  const rule: Expr = {
     and: [
       {
         if: [
