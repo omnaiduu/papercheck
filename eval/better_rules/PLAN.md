@@ -40,6 +40,9 @@ Known before the run, with a reader that copies what is printed (`check` shows i
   behind the number ("800-", R149) and two equal rows in a row (R180) give "not sure".
 - D: 7 of the 12 are from one bakery.
 
+Also expected before the run: V22, V88 and V93 list lines without a price, so `elaborate` may say "not sure" on their
+clear photo. They stay in: real receipts look like that. The run is capped at $1.50.
+
 ## Marks, fixed before the run
 
 Per arm: wrong "pass" on H and X together at most 1 of 30; right on U at least 13 of 15; wrong verdict on U at
@@ -60,7 +63,7 @@ In `eval/better_rules`, with `W` a folder outside the repository that holds `pag
     node eval.mjs build $W                  # copies the O pictures from $W/../../field-doubt/pages
     cd ../runner
     export PC_BREV_BIN=/path/to/brev PC_BREV_HOME=/path/to/brev-home
-    A="--type massedcompute_L40S --max-spend 2.50 --manifest $W/run/gate.jsonl --images-root $W/pages --session $W/run/session.json"
+    A="--type massedcompute_L40S --max-spend 1.50 --manifest $W/run/gate.jsonl --images-root $W/pages --session $W/run/session.json"
     python3 runner.py plan $A               # free
     python3 runner.py start --confirm-spend $A    # SPENDS MONEY, after the owner's approval
     python3 runner.py status                # must say: none
