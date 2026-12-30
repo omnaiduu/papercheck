@@ -539,3 +539,13 @@ Suggested, not built: the model also returns the words printed beside a single v
 - **What it means for the owner's idea.** It supports it: nobody could have guessed which rule is too strict, but trying it on the person's own good papers shows it at once.
 
 **The plan for that idea** is in [`plans/2026-12-30-rule-helper.md`](plans/2026-12-30-rule-helper.md), with the libraries compared. Suggested by Claude, not decided: the Vercel AI SDK (preferred by the owner) for the server calls, not for the chat, and shadcn/ui for the screen. [Test details](../eval/results/better_rules/README.md).
+
+## 30 December 2026 — Live checks, and the rule helper is being built
+
+**A visitor's email works on the live site.** As a visitor we asked for an address and mailed a one-page PDF leave form to it. The result was there within a minute: "pass", 3 days asked and 8 left, 4.6 seconds. The mail was sent from our own domain, so a visitor's own mail provider is still untried.
+
+**Deletion after 24 hours:** nothing made by a visitor is older than that, and no file is left over. Two papers of 29 December are due at about noon UTC and will be looked at again.
+
+**Decided by the owner:** build the rule helper, use the Vercel AI SDK for the server and for the chat, offer three sample receipts that are already read, and leave visitors' drafts visible.
+
+**The first blog draft** is in [`blog/DRAFT.md`](blog/DRAFT.md), for the owner to read. Nothing is published.
