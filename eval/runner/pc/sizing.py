@@ -161,3 +161,20 @@ def decode_rate(curve, parallel):
 def seconds(counts, profile):
     return (counts["input_tokens"] / profile["est_prefill_tok_s"]
             + counts["output_tokens"] / decode_rate(profile["est_decode"], counts["parallel"]))
+
+
+# Live mode: what fits, from the model's config.json and file sizes. The overhead is a guess.
+WEIGHTS_GIB = 28.7  # Qwen/Qwen3.8-27B-FP8 files
+OVERHEAD_GIB = 3.0  # activations, vision encoder, CUDA: a guess
+STATE_GIB_PER_REQUEST = 0.07  # recurrent state of the 48 linear-attention layers
+KV_BYTES_PER_TOKEN = 16 * 4 * 256 * 2  # 16 full-attention layers x 4 KV heads x 256 x (key, value), 1 byte each
+
+
+def live_fit(gpu_gib, cfg):
+    """Estimated KV room in tokens, and how many conversations of the full context it holds at once."""
+    wide = 1 if cfg["live_kv_dtype"].startswith("fp8") else 2
+    free = (gpu_gib * cfg["gpu_memory"] - WEIGHTS_GIB - OVERHEAD_GIB
+            - cfg["concurrency"] * STATE_GIB_PER_REQUEST)
+    tokens = int(max(0, free) * 2 ** 30 // (KV_BYTES_PER_TOKEN * wide))
+    return {"kv_tokens": tokens, "full": min(cfg["concurrency"], tokens // cfg["max_model_len"]),
+            "each": min(cfg["max_model_len"], tokens // cfg["concurrency"])}

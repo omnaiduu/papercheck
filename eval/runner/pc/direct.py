@@ -85,6 +85,31 @@ def client_args(cfg, manifest, images_root):
                               max_tokens=cfg["max_tokens"])
 
 
+def upload_images(edge, body, uploaded, cfg):
+    """Send each image ahead in pieces and leave its hash in the request. None when done, else (kind, reply)."""
+    for message in body["messages"]:
+        content = message.get("content")
+        for part in content if isinstance(content, list) else []:
+            if not isinstance(part, dict) or part.get("type") != "image_url":
+                continue
+            data = (part.get("image_url") or {}).get("url")
+            if not isinstance(data, str) or not data.startswith("data:"):
+                continue
+            sha = hashlib.sha256(data.encode()).hexdigest()
+            part["image_url"]["url"] = "pc-blob:" + sha
+            if sha in uploaded:
+                continue
+            step = cfg["chunk_chars"]
+            pieces = [data[i:i + step] for i in range(0, len(data), step)]
+            for n, piece in enumerate(pieces):
+                kind, reply = edge.request("/blob", {"sha": sha, "part": n, "parts": len(pieces), "data": piece},
+                                           timeout=cfg["upload_timeout_s"])
+                if kind != OK:
+                    return kind, reply
+            uploaded.add(sha)
+    return None
+
+
 def run_items(edge, args, items, results_path, cfg, stop, say, tag=""):
     """Run every item that has no ok line yet. Returns "done", "aborted" or "stopped".
 
@@ -114,26 +139,6 @@ def run_items(edge, args, items, results_path, cfg, stop, say, tag=""):
                 errors_in_row += 1
             say("%s failed: %s" % (item["id"], error[:300]))
 
-    def upload(body):
-        """Send each image ahead in pieces and leave its hash in the request. None when done."""
-        for part in body["messages"][0]["content"]:
-            if part["type"] != "image_url":
-                continue
-            data = part["image_url"]["url"]
-            sha = hashlib.sha256(data.encode()).hexdigest()
-            part["image_url"]["url"] = "pc-blob:" + sha
-            if sha in uploaded:
-                continue
-            step = cfg["chunk_chars"]
-            pieces = [data[i:i + step] for i in range(0, len(data), step)]
-            for n, piece in enumerate(pieces):
-                kind, reply = edge.request("/blob", {"sha": sha, "part": n, "parts": len(pieces), "data": piece},
-                                           timeout=cfg["upload_timeout_s"])
-                if kind != OK:
-                    return kind, reply
-            uploaded.add(sha)
-        return None
-
     def send(job):
         """True if the job is now flying or finished; False to try again later."""
         item = job["item"]
@@ -142,7 +147,7 @@ def run_items(edge, args, items, results_path, cfg, stop, say, tag=""):
         except OSError as e:
             record(item, {}, "%s: %s" % (type(e).__name__, e), 0, job["started"])
             return True
-        kind, data = upload(body) or edge.request(
+        kind, data = upload_images(edge, body, uploaded, cfg) or edge.request(
             "/jobs", {"id": tag + item["id"], "attempt": job["number"], "body": body},
             timeout=cfg["upload_timeout_s"])
         if kind == OK:

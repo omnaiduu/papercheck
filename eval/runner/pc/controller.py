@@ -16,7 +16,7 @@ import tempfile
 import threading
 import time
 
-from . import client, direct, jobgen, sizing
+from . import client, direct, jobgen, proxy, sizing
 from .brev import Brev, BrevError, ListError
 from .transport import TransportError, open_transport
 
@@ -46,6 +46,9 @@ DEFAULTS = {
     # measured on run 261228-120602: 1,180 output tokens a request; setup (boot + pull + load) 17 minutes
     "kv_tokens": 400000, "est_out_per_request": 1180, "est_out_per_image": 0, "est_setup_min": 10.0,
     "est_approval_min": 0.0,
+    # live mode
+    "live_context": 32768, "live_max_images": 12, "live_concurrency": 16, "live_kv_dtype": "fp8",
+    "live_request_limit_s": 900.0,
 }
 
 # What differs between machine types. A type that is not listed here is refused: nothing is guessed
@@ -53,23 +56,23 @@ DEFAULTS = {
 # est_* are guesses used only to print estimates.
 TYPES = {
     # H100 decode curve: Spheron's measured FP8 table for H100 SXM, times 0.7 because this is likely PCIe.
-    "massedcompute_H100": {"listed_price": 3.756, "max_price": 4.10, "concurrency": 32, "gpu_memory": 0.92, "max_model_len": 16384,
+    "massedcompute_H100": {"gpu_gib": 79, "listed_price": 3.756, "max_price": 4.10, "concurrency": 32, "gpu_memory": 0.92, "max_model_len": 16384,
                            "kv_tokens": 400000, "est_boot_min": 7.0, "est_prefill_tok_s": 8000,
                            "est_decode": {1: 20, 4: 75, 8: 143, 16: 264, 32: 455}},
     # AWS RTX PRO 6000 96 GB. Flexible ports. Speed is assumed equal to the H100 figures (a guess).
-    "g7e.2xlarge": {"listed_price": 4.069, "max_price": 4.10, "concurrency": 32, "gpu_memory": 0.92,
+    "g7e.2xlarge": {"gpu_gib": 95, "listed_price": 4.069, "max_price": 4.10, "concurrency": 32, "gpu_memory": 0.92,
                     "max_model_len": 16384, "kv_tokens": 500000, "disk_gb": 200,
                     "docker_env": "VLLM_USE_DEEP_GEMM=0", "est_boot_min": 7.0, "est_prefill_tok_s": 8000,
                     "est_decode": {1: 20, 4: 75, 8: 143, 16: 264, 32: 455}},
     # L40S: same source; nothing was measured above 8 requests.
-    "massedcompute_L40S": {"listed_price": 1.176, "max_price": 1.40, "concurrency": 16, "gpu_memory": 0.92, "max_model_len": 16384,
+    "massedcompute_L40S": {"gpu_gib": 45, "listed_price": 1.176, "max_price": 1.40, "concurrency": 16, "gpu_memory": 0.92, "max_model_len": 16384,
                            "kv_tokens": 90000, "est_boot_min": 6.5, "est_prefill_tok_s": 2000,
                            "est_decode": {1: 26, 4: 95, 8: 181}},
     # L40: same memory and same provider as the L40S, not measured here. Speeds are half of the L40S figures (a guess).
-    "massedcompute_L40": {"listed_price": 1.068, "max_price": 1.25, "concurrency": 16, "gpu_memory": 0.92, "max_model_len": 16384,
+    "massedcompute_L40": {"gpu_gib": 45, "listed_price": 1.068, "max_price": 1.25, "concurrency": 16, "gpu_memory": 0.92, "max_model_len": 16384,
                           "kv_tokens": 90000, "est_boot_min": 6.5, "est_prefill_tok_s": 1000,
                           "est_decode": {1: 13, 4: 48, 8: 90}},
-    "l40s-48gb.1x": {"listed_price": 1.74, "max_price": 1.90, "concurrency": 16, "gpu_memory": 0.92, "max_model_len": 16384,
+    "l40s-48gb.1x": {"gpu_gib": 45, "listed_price": 1.74, "max_price": 1.90, "concurrency": 16, "gpu_memory": 0.92, "max_model_len": 16384,
                      "kv_tokens": 90000, "est_boot_min": 7.0, "est_prefill_tok_s": 2000,
                      "est_decode": {1: 26, 4: 95, 8: 181}},
 }
@@ -258,7 +261,7 @@ def delete_and_record(brev, cfg, state, delete_all=False):
     if state:
         remove_key(state)
     if rec:
-        state.update(phase="closed", deleted_at=time.time())
+        state.update(phase="closed", deleted_at=(rec["phase"] == "closed" and rec.get("deleted_at")) or time.time())
         try:
             os.remove(os.path.join(state.dir, "NOT_DELETED"))
         except FileNotFoundError:
@@ -459,7 +462,33 @@ def with_planned(stages):
             say("  (manifests that command writes are NOT in this estimate)")
 
 
-def plan(brev, instance_type=None, max_spend=None, stages=()):
+def live_settings(cfg, max_model_len=None, max_images=None):
+    """The server settings of a live session."""
+    cfg = dict(cfg, live=True, max_model_len=max_model_len or cfg["live_context"],
+               max_images=max_images or cfg["live_max_images"],
+               concurrency=min(cfg["concurrency"], cfg["live_concurrency"]))
+    if cfg["max_model_len"] < 1024 or cfg["max_images"] < 1:
+        raise Refused("the context or the images per request are too small")
+    return cfg
+
+
+def live_budget(cfg, price, max_spend=None, minutes=None):
+    run_s = budget(cfg, price, max_spend)
+    return run_s if minutes is None else min(run_s, minutes * 60)
+
+
+def say_live(cfg):
+    fit = sizing.live_fit(TYPES[cfg["instance_type"]]["gpu_gib"], cfg)
+    say("live server: context %d tokens a conversation, up to %d images a request, %d requests at once"
+        % (cfg["max_model_len"], cfg["max_images"], cfg["concurrency"]))
+    say("estimate of what fits: about %d KV tokens, so %d conversations of the full context at once, or %d of "
+        "about %d tokens each; more than that wait or restart, they do not fail"
+        % (fit["kv_tokens"], fit["full"], cfg["concurrency"], fit["each"]))
+    flags = jobgen.vllm_flags(cfg)
+    say("vLLM flags: %s" % " ".join(shlex.quote(f) for f in flags))
+
+
+def plan(brev, instance_type=None, max_spend=None, stages=(), live=None):
     """Prints cost figures. Changes nothing."""
     name = instance_type or DEFAULTS["instance_type"]
     check_type(name)
@@ -479,6 +508,10 @@ def plan(brev, instance_type=None, max_spend=None, stages=()):
         say("NOT AVAILABLE NOW: %s" % e)
         say("the figures below use the earlier listed price $%.3f per hour; start would refuse" % price)
     run_s = budget(cfg, price, max_spend)
+    if live is not None:
+        cfg = live_settings(cfg, live.get("max_model_len"), live.get("max_images"))
+        run_s = live_budget(cfg, price, max_spend, live.get("minutes"))
+        say_live(cfg)
     say("smallest --max-spend that start accepts: $%.2f"
         % (price * (cfg["min_runtime_s"] + cfg["delete_reserve_s"]) / 3600 + 0.01))
     if stages:
@@ -506,7 +539,10 @@ def plan(brev, instance_type=None, max_spend=None, stages=()):
         say("estimate: %.0f minutes, $%.2f (setup alone %.0f minutes, $%.2f)"
             % (total + 2, price * (total + 2) / 60, setup, price * setup / 60))
     if run_s < cfg["min_runtime_s"]:
-        say("with --max-spend $%.2f start would refuse this type" % max_spend)
+        if live is not None and live.get("minutes") is not None and live["minutes"] * 60 < cfg["min_runtime_s"]:
+            say("live would refuse --minutes below %.0f" % (cfg["min_runtime_s"] / 60))
+        else:
+            say("with --max-spend $%.2f start would refuse this type" % max_spend)
     else:
         say("watch starts deleting the machine after at most %.0f minutes" % (run_s / 60))
         say("MAXIMUM if deletion works: $%.2f (run limit plus %.0f minutes for deleting)"
@@ -529,6 +565,8 @@ def install_signals():
         ignore_signals()
         raise Stop("signal %d" % signum)
     for s in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
+        if s == signal.SIGHUP and signal.getsignal(s) == signal.SIG_IGN:
+            continue  # started with nohup: a closed terminal must not end the run
         signal.signal(s, handler)
 
 
@@ -540,27 +578,16 @@ def spawn_reaper(state):
     state.update(reaper_pid=p.pid)
 
 
-def start(brev, cfg, state, a):
+def preflight(brev, cfg, state, a):
+    """Every check made before spending. Returns (locks to hold until the run ends, price, run limit)."""
     if not a.confirm_spend or a.max_spend is None or not a.max_spend > 0:
-        raise Refused("start spends money. It needs --confirm-spend and --max-spend DOLLARS.")
-    only_one = global_lock()  # noqa: F841 (held until this process ends the run)
+        raise Refused("%s spends money. It needs --confirm-spend and --max-spend DOLLARS." % a.cmd)
+    only_one = global_lock()
     lock = controller_lock(state.dir)
     if state.load() is not None:
         raise Refused("a run is already recorded in %s. Use watch, delete, or (when the machine is "
                       "gone) archive." % state.path)
     check_type(cfg["instance_type"])
-    token, is_direct = "", a.transport == "direct"
-    if a.session and not is_direct:
-        raise Refused("--session works only in direct mode")
-    if a.gate_check and not a.session:
-        raise Refused("--gate-check needs --session")
-    if a.transport.startswith("hf:"):
-        if a.machine_token_file:
-            with open(a.machine_token_file) as f:
-                token = f.read().strip()
-        token = token or os.environ.get("PC_HF_MACHINE_TOKEN", "")
-        if not token:
-            raise Refused("need the machine's Hugging Face token: --machine-token-file or PC_HF_MACHINE_TOKEN")
     price = brev.price(cfg["instance_type"], cfg["disk_gb"])
     if price > cfg["max_price"]:
         raise Refused("live price $%.3f is above the allowed $%.2f" % (price, cfg["max_price"]))
@@ -574,7 +601,31 @@ def start(brev, cfg, state, a):
     rows = brev.list()
     if rows:
         raise Refused("machines already exist: %s. Nothing was started." % ", ".join(r["name"] for r in rows))
+    return (only_one, lock), price, run_s
 
+
+def new_run(run_id):
+    run_id = run_id or time.strftime("%y%m%d-%H%M%S", time.gmtime())
+    if not run_id.replace("-", "").isalnum():
+        raise Refused("--run-id may hold only letters, digits and hyphens")
+    attempt = secrets.token_hex(4)
+    return run_id, attempt, "%s%s-%s" % (PREFIX, run_id, attempt[:4])
+
+
+def start(brev, cfg, state, a):
+    locks, price, run_s = preflight(brev, cfg, state, a)
+    token, is_direct = "", a.transport == "direct"
+    if a.session and not is_direct:
+        raise Refused("--session works only in direct mode")
+    if a.gate_check and not a.session:
+        raise Refused("--gate-check needs --session")
+    if a.transport.startswith("hf:"):
+        if a.machine_token_file:
+            with open(a.machine_token_file) as f:
+                token = f.read().strip()
+        token = token or os.environ.get("PC_HF_MACHINE_TOKEN", "")
+        if not token:
+            raise Refused("need the machine's Hugging Face token: --machine-token-file or PC_HF_MACHINE_TOKEN")
     stages = []
     if is_direct:
         items = check_manifest(a.manifest, a.images_root, a.allow_missing)
@@ -607,11 +658,7 @@ def start(brev, cfg, state, a):
             if a.max_images < max_images:
                 raise Refused("an item has %d images but --max-images is %d" % (max_images, a.max_images))
             max_images = a.max_images
-    run_id = a.run_id or time.strftime("%y%m%d-%H%M%S", time.gmtime())
-    if not run_id.replace("-", "").isalnum():
-        raise Refused("--run-id may hold only letters, digits and hyphens")
-    attempt = secrets.token_hex(4)
-    name = "%s%s-%s" % (PREFIX, run_id, attempt[:4])
+    run_id, attempt, name = new_run(a.run_id)
 
     if not is_direct:
         transport = (check_private_store(a.transport, token) if a.transport.startswith("hf:")
@@ -622,6 +669,54 @@ def start(brev, cfg, state, a):
     job = dict(cfg, run_id=run_id, attempt=attempt, transport=a.transport, max_images=max_images,
                job_limit_s=max(run_s - cfg["boot_allowance_s"], run_s / 2),
                hf_endpoint=os.environ.get("PC_HF_ENDPOINT", ""))
+    record = {"name": name, "run_id": run_id, "attempt": attempt, "price": price, "max_spend": a.max_spend,
+              "max_runtime_s": run_s, "transport": a.transport, "ids": [i["id"] for i in items],
+              "gate_check": a.gate_check, "stages": stages, "max_images": max_images}
+    code = launch(brev, cfg, state, record, job, token, a.no_reaper)
+    if code is not None:
+        return code
+    if a.no_watch:
+        say("NOT WATCHING. Run `watch` now.")
+        return EXIT_OK
+    return watch(brev, cfg, state, locks[1])
+
+
+def live(brev, cfg, state, a):
+    """Rent the machine like start, then serve conversations on a local address until a limit or `stop`."""
+    locks, price, run_s = preflight(brev, cfg, state, a)
+    run_s = live_budget(cfg, price, a.max_spend, a.minutes)
+    if run_s < cfg["min_runtime_s"]:
+        raise Refused("--minutes must be at least %.0f: the start-up alone takes much of that"
+                      % (cfg["min_runtime_s"] / 60))
+    cfg = live_settings(cfg, a.max_model_len, a.max_images)
+    if cfg["max_model_len"] > cfg["kv_tokens"]:
+        raise Refused("max model length %d is more than %s holds (about %d tokens)"
+                      % (cfg["max_model_len"], cfg["instance_type"], cfg["kv_tokens"]))
+    try:
+        server = proxy.Proxy(a.port, cfg["model"], cfg)  # a taken port is found before any money is spent
+    except (OSError, OverflowError) as e:
+        raise Refused("cannot listen on 127.0.0.1:%d: %s" % (a.port, e)) from None
+    say_live(cfg)
+    run_id, attempt, name = new_run(a.run_id)
+    # the server's own limit on the machine comes after ours, so that it never stops serving first
+    job = dict(cfg, run_id=run_id, attempt=attempt, job_limit_s=run_s + 120)
+    record = {"name": name, "run_id": run_id, "attempt": attempt, "price": price, "max_spend": a.max_spend,
+              "max_runtime_s": run_s, "transport": "direct", "ids": [], "gate_check": None, "stages": [],
+              "max_images": cfg["max_images"], "mode": "live", "proxy_port": server.port}
+    code = launch(brev, cfg, state, record, job, "", a.no_reaper)
+    if code is not None:
+        server.close()
+        return code
+    return watch(brev, cfg, state, locks[1], server)
+
+
+def stop_path(state):
+    return os.path.join(state.dir, "STOP")
+
+
+def launch(brev, cfg, state, record, job, token, no_reaper):
+    """Record the run, create the machine. None when it exists and must now be watched, else an exit code."""
+    is_direct, name, run_s = record["transport"] == "direct", record["name"], record["max_runtime_s"]
     key = secrets.token_urlsafe(32)  # never printed, logged or put on a command line
     fd, script = tempfile.mkstemp(prefix="job-", suffix=".sh")  # may hold the HF token; removed below
     try:
@@ -629,18 +724,20 @@ def start(brev, cfg, state, a):
             f.write(jobgen.render_direct(job, hashlib.sha256(key.encode()).hexdigest()) if is_direct
                     else jobgen.render(job, token))
         brev.dry_run(name, cfg["instance_type"], script, cfg["disk_gb"])
-        state.create({"name": name, "run_id": run_id, "attempt": attempt, "type": cfg["instance_type"],
-                      "phase": "creating", "created_at": time.time(), "price": price,
-                      "max_spend": a.max_spend, "max_runtime_s": run_s, "transport": a.transport,
-                      "ids": [i["id"] for i in items], "workspace_id": None, "seen": False,
-                      "hb_seq": 0, "hb_at": None, "port": cfg["port"], "host": None, "endpoint": None,
-                      "reachable_at": None, "ready_at": None, "gate": None, "gate_check": a.gate_check,
-                      "stages": stages, "max_images": max_images, "max_model_len": cfg["max_model_len"]})
+        ensure_dir(state.dir)
+        try:
+            os.remove(stop_path(state))  # left over from an earlier run
+        except FileNotFoundError:
+            pass
+        state.create(dict(record, type=cfg["instance_type"], phase="creating", created_at=time.time(),
+                          workspace_id=None, seen=False, hb_seq=0, hb_at=None, port=cfg["port"], host=None,
+                          endpoint=None, reachable_at=None, ready_at=None, gate=None,
+                          max_model_len=cfg["max_model_len"]))
         if is_direct:
             write_key(state, key)
         install_signals()
         try:
-            if not a.no_reaper:
+            if not no_reaper:
                 spawn_reaper(state)
             say("creating %s (%s), at most %.0f minutes" % (name, cfg["instance_type"], run_s / 60))
             result = brev.create(name, cfg["instance_type"], script, cfg["disk_gb"])
@@ -665,10 +762,7 @@ def start(brev, cfg, state, a):
             return max(delete_and_record(brev, cfg, state), EXIT_RUN_FAILED)
     finally:
         os.remove(script)
-    if a.no_watch:
-        say("NOT WATCHING. Run `watch` now.")
-        return EXIT_OK
-    return watch(brev, cfg, state, lock)
+    return None
 
 
 def look_up(brev, cfg, state):
@@ -723,7 +817,17 @@ def machine_check(brev, cfg, state, rec, gone, elapsed):
         why = "the machine is being deleted"
     return why, 0, rows[0]
 
-def watch(brev, cfg, state, lock=None):
+def nap(state, seconds):
+    """Sleep, but wake at once for the `stop` command."""
+    end = time.time() + seconds
+    while not os.path.exists(stop_path(state)) and time.time() < end:
+        time.sleep(max(0, min(0.2, end - time.time())))
+
+
+STOPPED = "stopped by the stop command"
+
+
+def watch(brev, cfg, state, lock=None, server=None):
     lock = lock or controller_lock(state.dir)
     rec = state.load()
     if rec is None:
@@ -732,7 +836,7 @@ def watch(brev, cfg, state, lock=None):
         say("this run is closed; its machine was confirmed deleted")
         return report(state)
     if rec["transport"] == "direct":
-        return watch_direct(brev, cfg, state)
+        return watch_direct(brev, cfg, state, server)
     install_signals()
     why, status, transport = None, None, None
     try:
@@ -746,6 +850,9 @@ def watch(brev, cfg, state, lock=None):
             now = time.time()
             if rec["phase"] == "closed":
                 why = "deleted by another process"
+                break
+            if os.path.exists(stop_path(state)):
+                why = STOPPED
                 break
             try:
                 status = get_json(transport, base + "/status.json")
@@ -773,7 +880,7 @@ def watch(brev, cfg, state, lock=None):
                 why, gone, _ = machine_check(brev, cfg, state, rec, gone, elapsed)
             polls += 1
             if why is None:
-                time.sleep(cfg["poll_s"])
+                nap(state, cfg["poll_s"])
     except BaseException as e:
         why = "watch interrupted: %s: %s" % (type(e).__name__, e)
     ignore_signals()
@@ -793,14 +900,30 @@ def banner(host):
           % (bar, host, bar), flush=True)
 
 
-def watch_direct(brev, cfg, state):
-    """Open the port, wait to reach it, wait for the server, run the items here, delete."""
+def reopen_proxy(cfg, state, rec):
+    """After a crash: the same local address if it is still free, else another."""
+    try:
+        return proxy.Proxy(rec["proxy_port"], cfg["model"], cfg)
+    except OSError:
+        server = proxy.Proxy(0, cfg["model"], cfg)
+        state.update(proxy_port=server.port)
+        return server
+
+
+def watch_direct(brev, cfg, state, server=None):
+    """Open the port, wait to reach it, wait for the server; then run the items here (or, live, serve
+    requests from this computer), and delete."""
     install_signals()
     stop = threading.Event()
     why, job_state, worker, outcome = None, None, None, []
     rec = state.load()
     out = ensure_dir(os.path.join(state.dir, "out", rec["run_id"]))
+    live_run, serving = rec.get("mode") == "live", False
     try:
+        if live_run:
+            server = server or reopen_proxy(cfg, state, rec)
+            server.serve()
+            say("local address: %s (answers 503 until the server is ready)" % server.url)
         with open(key_path(state)) as f:
             key = f.read()
         jobs = load_jobs(cfg, rec, out)
@@ -812,6 +935,9 @@ def watch_direct(brev, cfg, state):
             elapsed = now - rec["created_at"]
             if rec["phase"] == "closed":
                 why = "deleted by another process"
+                break
+            if os.path.exists(stop_path(state)):
+                why = STOPPED
                 break
             if elapsed >= rec["max_runtime_s"] or elapsed / 3600 * rec["price"] >= rec["max_spend"]:
                 why = "time or cost limit reached"
@@ -858,6 +984,12 @@ def watch_direct(brev, cfg, state):
                     if data["stage"] == "failed" or data.get("reason"):
                         why = "job failed: %s" % data.get("reason")
                         say("end of the machine's log:\n%s" % data.get("log", "")[-2000:])
+                    elif data["ready"] and live_run:
+                        if not serving:
+                            serving = True
+                            server.open(edge)
+                            rec = state.update(ready_at=rec["ready_at"] or now)
+                            say("READY: %s (any API key)" % server.url)
                     elif data["ready"] and worker is None:
                         rec = state.update(ready_at=now)
                         worker = start_client(edge, cfg, state, jobs, stop, outcome)
@@ -875,7 +1007,8 @@ def watch_direct(brev, cfg, state):
                     contact = max(contact, edge.last_ok or 0)
                     if why is None and now - contact >= cfg["lost_s"]:
                         why = "lost contact with the machine (%s)" % text
-                    elif why is None and worker is None and now - rec["reachable_at"] >= cfg["ready_limit_s"]:
+                    elif (why is None and worker is None and not serving
+                            and now - rec["reachable_at"] >= cfg["ready_limit_s"]):
                         why = "the server was not ready in time"
             if worker is not None and not worker.is_alive() and why is None:
                 job_state = outcome[0] if outcome else "failed"
@@ -886,11 +1019,19 @@ def watch_direct(brev, cfg, state):
                     say(text)
                     shown = short
             if why is None:
-                time.sleep(cfg["poll_s"] if worker is None else min(cfg["poll_s"], 5))
+                nap(state, cfg["poll_s"] if worker is None and not serving else min(cfg["poll_s"], 5))
     except BaseException as e:
         why = "watch interrupted: %s: %s" % (type(e).__name__, e)
     ignore_signals()
     stop.set()
+    if live_run:
+        rec = state.load()
+        # ending at the limit or on request, after it served, is how a live run succeeds
+        if rec["ready_at"] and why in (STOPPED, "time or cost limit reached"):
+            job_state = "done"
+        if server is not None:
+            server.close()
+            state.update(answered=server.answered, failed=server.failed)
     say("stopping: %s" % why)
     state.update(outcome=why, job_state=job_state)
     code = delete_and_record(brev, cfg, state)
@@ -1156,11 +1297,52 @@ def write_summary(state, out):
     return data
 
 
+def money_used(rec):
+    """From the run's age and the price at start; Brev's bill may differ a little."""
+    seconds = max(0, (rec.get("deleted_at") or time.time()) - rec["created_at"])
+    return "money used: about $%.2f of at most $%.2f (%.0f minutes at $%.3f an hour)" % (
+        seconds / 3600 * rec["price"], rec["max_spend"], seconds / 60, rec["price"])
+
+
+def stop(brev, cfg, state):
+    """End the run early and delete its machine."""
+    rec = state.load()
+    if rec is None:
+        say("no run is recorded; nothing to stop. If a machine exists, run `delete`.")
+        return EXIT_OK
+    if rec["phase"] == "closed":
+        say("this run is already closed; %s" % money_used(rec))
+        return EXIT_OK
+    with open(stop_path(state), "w") as f:
+        f.write("stop\n")
+    end = time.time() + cfg["delete_timeout_s"]
+    say("asked the run to stop")
+    while True:
+        rec = state.load()
+        if rec["phase"] == "closed":
+            say("the machine is gone; %s" % money_used(rec))
+            return EXIT_OK
+        try:
+            lock = controller_lock(state.dir)
+        except Refused:
+            if time.time() < end and not os.path.exists(os.path.join(state.dir, "NOT_DELETED")):
+                time.sleep(0.2)
+                continue
+            say("the running process did not finish; deleting from here")
+        else:
+            lock.close()
+            say("no process is watching the run; deleting from here")
+        return delete_and_record(brev, cfg, state)
+
+
 def report(state):
     rec = state.load()
     out = ensure_dir(os.path.join(state.dir, "out", rec["run_id"]))
     complete = True
-    if rec.get("stages"):
+    if rec.get("mode") == "live":
+        say("live session: %d requests answered, %d failed; %s" % (
+            rec.get("answered", 0), rec.get("failed", 0), money_used(rec)))
+    elif rec.get("stages"):
         for row in write_summary(state, out)["manifests"]:
             complete = complete and row["ok"] == row["requests"]
             say("%s: %d ok, %d errors, %d not run of %d%s; results in %s" % (
@@ -1205,6 +1387,12 @@ def status(brev, state):
         rec = {k: v for k, v in rec.items() if k != "ids"}
         rec["stages"] = [{k: v for k, v in x.items() if k != "ids"} for x in rec.get("stages") or []]
     print(json.dumps(rec or {"run": None}, indent=1))
+    full = state.load()
+    if full:
+        print(money_used(full))
+        if full.get("mode") == "live" and full["phase"] != "closed":
+            print("live address: http://127.0.0.1:%d/v1 (%s)" % (
+                full["proxy_port"], "ready" if full.get("ready_at") else "not ready yet"))
     try:
         rows = brev.list()
     except BrevError as e:
