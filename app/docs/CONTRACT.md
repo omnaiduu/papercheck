@@ -270,18 +270,22 @@ Shapes: `shared/chat-types.ts`. `worker/agent.ts` is the loop (`ToolLoopAgent`, 
 
 | Tool | What the code does |
 |---|---|
-| `propose_rule({ definition })` | `validateDefinition`, invented addresses and workflows, discount guard, a visitor's emails and webhooks left out, then it is tried, and refused when it holds a number read from a paper that the person never typed. Errors go back to the AI, which corrects itself |
+| `propose_rule({ name, sentence, documents, fields, formula, actions })` | the first rule, or another one: `validateDefinition`, invented addresses and workflows, discount guard, a visitor's emails and webhooks left out, then it is tried, and refused when it holds a number read from a paper that the person never typed |
+| `add_check({ sentence, fields, check, instead_of? })` | code joins ONE condition to the present rule with "and" (`worker/checks.ts`), or puts it in place of check number `instead_of`. All else in the rule stays as it is. A field that is there keeps its type and description, a table gets new columns. Then checked and tried as above |
+| `remove_check({ number, sentence })` | takes one check out, never the last one |
 | `try_rule()` | the present rule on the papers |
 | `look_again({ paper, question })` | one request with the pictures of that paper |
 | `note_paper({ paper, is, why? })` | stored as the test's `expected` (`pass` or `problem`); `why` is not stored. Every later result names the papers called a problem that pass |
 | `save_rule({ name })` | waits for the person (`toolApproval`), see below |
 | `suggest_replies({ replies })` | at most 3 short answers to tap |
 
+**A change that cannot be used** (`worker/agent.ts`, `asWritten`). The rule on screen stays. The AI gets the errors in words, with the place where the text stops being JSON or the operation that has the wrong number of parts. The next step runs at temperature 0.7, because at 0 the same words come again. After 3 refusals in a row the turn has only words left. When a turn ends with a refused change, **code** adds "The rule has not changed: the last change could not be added." (or "There is no rule yet: ..."), whatever the AI said, and in that turn, or in the same step as a change, `save_rule` brings no card. Lost or doubled brackets are put right by code only when one meaning is left: not when an "or", a "not" or a list inside an "if" could have taken in a condition that stood beside it.
+
 **Trying** uses the reader, matching, questions and engine of a run. What was read, sorted, matched and answered is kept with the test paper (`test_cases.seen`), so a change that needs no new value asks nothing. With one kind of paper each paper is that kind; with several it is sorted, and papers whose kinds are all different are checked together as one set. A paper the model could not read is "not sure".
 
 **Saving.** `save_rule` sends an approval request signed by the AI SDK (`experimental_toolApprovalSecret`, derived from `OWNER_KEY`; it covers the tool, the call and its input). The server also keeps the definition the card showed (`workflows.pending_save`, one at a time). The click comes back as the tool part in `approval-responded`: the SDK verifies the signature, and only the kept rule is saved, checked as `workflows.update` checks it. Name and actions are those of `draft` sent with the click, which is what the card shows. The workflow is turned on (`live`), the papers get their kinds, and an old or repeated card says so. No model is asked in that turn. Without an approval nothing is saved, whatever a paper or the AI says.
 
-**The model.** At most 5 steps a turn, the last without tools; a turn also ends after words followed by quick replies. Thinking off, `temperature: 0`, no retries, `collectLog: false` on every call. The instructions (`AGENT` in `worker/prompts.ts`) never change between turns, and what changes (date, papers, rule, results) stands at the end of the last message, so that the start of each request can be cached. Pictures go only with the turn that brought them.
+**The model.** At most 5 steps a turn, the last without tools; a turn also ends after words followed by quick replies. Thinking off, `temperature: 0` (0.7 after a refusal), no retries, `collectLog: false` on every call. The instructions (`AGENT` in `worker/prompts.ts`) never change between turns, and what changes (date, papers, rule with its checks by number, results) stands at the end of the last message, so that the start of each request can be cached. Pictures go only with the turn that brought them.
 
 **Limits.** Every step and every reading is one request and is paid in neurons (`modelOf`, `chatModelOf`), for a visitor inside their limits. A page counts in `pages` once, when its paper comes into a conversation; reading it again does not.
 

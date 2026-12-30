@@ -159,7 +159,11 @@ function checkFormula(def: WorkflowDefinition): string[] {
   function several(op: string, arg: unknown, count?: number): unknown[] {
     if (Array.isArray(arg) && (count ? arg.length === count : arg.length > 0))
       return arg
-    fail(`"${op}" needs ${count ? `exactly ${count}` : "at least one"} inside.`)
+    // The model writes it so now and then. The words tell it how to put it right
+    const allow = Array.isArray(arg) && arg.some((x) => isObject(x) && x.allow)
+    fail(
+      `"${op}" needs ${count ? `exactly ${count}` : "at least one"} inside${Array.isArray(arg) && arg.length ? `, and has ${arg.length}: ${JSON.stringify(arg).slice(0, 300)}` : ""}.${allow ? ` "allow" stands beside "${op}", not in its list.` : ""}`
+    )
     return []
   }
 

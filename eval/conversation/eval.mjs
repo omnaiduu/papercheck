@@ -143,7 +143,7 @@ const textOf = (m) => m.parts.filter((p) => p.type === "text").map((p) => p.text
 function ruleOf(conv) {
   if (conv.saved) return conv.saved
   const outputs = conv.messages.flatMap((m) => m.parts)
-    .filter((p) => (p.type === "tool-propose_rule" || p.type === "tool-try_rule") && p.output?.definition)
+    .filter((p) => p.output?.definition)
   return outputs.at(-1)?.output.definition ?? null
 }
 /** Every number written in the formula. */

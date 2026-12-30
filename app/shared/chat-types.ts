@@ -25,6 +25,9 @@ export type Mark = "fine" | "problem"
 export type ChatTools = {
   /** The rule card (definition, explanation) and the results card (results). */
   propose_rule: { input: Record<string, unknown>; output: Tried | Refused }
+  /** One check joined to the present rule by code, or taken out of it. The same cards as propose_rule. */
+  add_check: { input: Record<string, unknown>; output: Tried | Refused }
+  remove_check: { input: Record<string, unknown>; output: Tried | Refused }
   /** The results card. */
   try_rule: { input: Record<string, never>; output: Tried | Refused }
   look_again: { input: { paper: number; question: string }; output: { paper: number; seen: string } | Refused }

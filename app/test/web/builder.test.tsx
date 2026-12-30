@@ -1,4 +1,5 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react"
+import { createUIMessageStream, createUIMessageStreamResponse } from "ai"
 import { HttpResponse, http } from "msw"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import type { Action, WorkflowDefinition } from "@shared/types"
@@ -58,6 +59,53 @@ describe("changing a rule", () => {
     expect(sent[0]!.draft).toBeUndefined()
     expect(sent[1]!.draft).toBeUndefined()
     expect(sent[2]!.draft).toMatchObject({ formula: expect.anything() })
+  })
+})
+
+describe("one check joined to the rule", () => {
+  it("shows the changed rule on a card, and sends it with the next message", async () => {
+    const definition: WorkflowDefinition = {
+      name: "Leave with a limit",
+      sentence: "At most 9 days.",
+      documents: [{ key: "form", label: "Form", description: "A form" }],
+      fields: [{ name: "form.days", type: "number", description: "Days" }],
+      formula: { le: [{ field: "form.days" }, { const: 9 }] },
+      actions: [],
+    }
+    const sent: { draft?: WorkflowDefinition }[] = []
+    await open("/workflows/wf_leave/edit", {}, [
+      http.post("/api/chat", async ({ request }) => {
+        sent.push((await request.json()) as (typeof sent)[number])
+        const stream = createUIMessageStream({
+          execute: ({ writer }) => {
+            const toolCallId = `c${sent.length}`
+            writer.write({
+              type: "tool-input-available",
+              toolCallId,
+              toolName: "add_check",
+              input: {},
+            })
+            writer.write({
+              type: "tool-output-available",
+              toolCallId,
+              output: {
+                definition,
+                explanation: ["Days is at most 9."],
+                results: [],
+                passing: [],
+              },
+            })
+          },
+        })
+        return createUIMessageStreamResponse({ stream })
+      }),
+    ])
+    await screen.findByRole("region", { name: "The rule" })
+    say("Your rule", "At most 9 days")
+    await screen.findByText(/Days is at most 9/)
+    say("Your answer", "Good")
+    await waitFor(() => expect(sent).toHaveLength(2))
+    expect(sent[1]!.draft).toEqual(definition)
   })
 })
 

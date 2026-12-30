@@ -469,6 +469,8 @@ function Turn({
 
 const DOING = {
   "tool-propose_rule": "Writing the rule",
+  "tool-add_check": "Adding a check",
+  "tool-remove_check": "Taking a check out",
   "tool-try_rule": "Trying the rule on your papers",
   "tool-look_again": "Looking at a paper again",
   "tool-join_papers": "Putting the pages together",
@@ -518,14 +520,13 @@ function Part({
         {tool.output.is === "fine" ? "is fine" : "has a problem"}
       </Doing>
     )
-  if (tool.type !== "tool-propose_rule" && tool.type !== "tool-try_rule")
-    return null
+  if (tool.type === "tool-join_papers") return null
   const { output, toolCallId } = tool
   if ("errors" in output) return <Doing>Checking the rule once more</Doing>
   const newest = toolCallId === cards.newest
   return (
     <>
-      {tool.type === "tool-propose_rule" && (
+      {tool.type !== "tool-try_rule" && (
         <RuleCard
           definition={(newest && cards.shown) || output.definition}
           explanation={output.explanation}
