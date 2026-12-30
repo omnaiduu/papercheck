@@ -220,7 +220,7 @@ describe("the cards", () => {
     say("Your answer", "Form 2 is wrong.")
     expect(await screen.findByText("Noted: paper 2 has a problem")).toBeTruthy()
     expect((await results()).textContent).toContain(
-      "You said this one has a problem, and it passes."
+      "Marked as a problem, and it passes."
     )
   })
 })

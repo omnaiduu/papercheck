@@ -40,7 +40,11 @@ import { useAction } from "@/hooks/use-action"
 import { usePapers } from "@/hooks/use-papers"
 import { api } from "@/lib/api"
 import { chatTransport } from "@/lib/chat"
-import { workflowQuery, workflowsQuery } from "@/lib/queries"
+import {
+  refreshWorkflow,
+  workflowQuery,
+  workflowsQuery,
+} from "@/lib/queries"
 
 const LEAVE = ["leave-signed.png", "leave-over-balance.png"]
 
@@ -229,6 +233,8 @@ export function Builder({
   const runThese = useAction({
     mutationFn: (id: string) => api.runTests(id),
     onSuccess: async (_, id) => {
+      // The list of this page does not know of the runs yet
+      await refreshWorkflow(client, id)
       await navigate({
         to: "/workflows/$id/tests",
         params: { id },

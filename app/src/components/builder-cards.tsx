@@ -250,7 +250,7 @@ export function ResultsCard({
                 </p>
                 {passing.includes(result.number) && (
                   <p className="text-xs/5 font-medium text-problem">
-                    You said this one has a problem, and it passes.
+                    Marked as a problem, and it passes.
                   </p>
                 )}
               </div>
