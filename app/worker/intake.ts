@@ -96,6 +96,7 @@ export async function createRun(
 ): Promise<string> {
   const { workflow, by } = run
   const def = workflow.definition
+  if (hasNoRule(def)) throw invalid("There is no rule yet.")
   // Nothing that a guest sends may set off an action of the owner
   const trial = Boolean(by && !workflow.guest)
   const mode = trial ? "test" : wished
