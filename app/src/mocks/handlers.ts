@@ -1,5 +1,6 @@
 import { HttpResponse, delay, http } from "msw"
 import type {
+  ChatUIMessage,
   Counts,
   Delivery,
   RunDetail,
@@ -13,6 +14,8 @@ import type {
   Verdict,
   Workflow,
 } from "@shared/types"
+import { replyResponse } from "@shared/chat-stream"
+import { textOf } from "@shared/chat-text"
 import { explain } from "@shared/explain"
 import { mockWorkflows, type MockWorkflow } from "./data"
 import { drawPaper } from "./paper"
@@ -478,6 +481,35 @@ export function makeHandlers({
     return run
   }
 
+  const answerChat: Mocks["chat"] = async ({ messages, workflowId }) => {
+    await delay(wait * 4)
+    const flow = workflowId ? flowOf(workflowId) : undefined
+    const source =
+      flow?.source ??
+      mockWorkflows.find((w) =>
+        messages.some((m) =>
+          m.content
+            .toLowerCase()
+            .includes(
+              w.definition.documents[0]!.label.toLowerCase().split(" ")[0]!
+            )
+        )
+      ) ??
+      mockWorkflows[3]!
+    if (!flow && messages.length === 1)
+      return {
+        message:
+          "I think I have most of it. One question: if a quantity on the delivery note is smaller than on the order, is that always a problem, or is a small difference fine?",
+        draft: null,
+        explanation: [],
+      }
+    return {
+      message:
+        "Here is what I understood. Check the examples. If they match what you expect, approve it.",
+      draft: flow?.definition ?? source.definition,
+      explanation: explain(source.definition),
+    }
+  }
   const calls: Mocks = {
     session: {
       get: session,
@@ -643,35 +675,7 @@ export function makeHandlers({
           : [],
       }),
     },
-    chat: async ({ messages, workflowId }) => {
-      await delay(wait * 4)
-      const flow = workflowId ? flowOf(workflowId) : undefined
-      const source =
-        flow?.source ??
-        mockWorkflows.find((w) =>
-          messages.some((m) =>
-            m.content
-              .toLowerCase()
-              .includes(
-                w.definition.documents[0]!.label.toLowerCase().split(" ")[0]!
-              )
-          )
-        ) ??
-        mockWorkflows[3]!
-      if (!flow && messages.length === 1)
-        return {
-          message:
-            "I think I have most of it. One question: if a quantity on the delivery note is smaller than on the order, is that always a problem, or is a small difference fine?",
-          draft: null,
-          explanation: [],
-        }
-      return {
-        message:
-          "Here is what I understood. Check the examples. If they match what you expect, approve it.",
-        draft: flow?.definition ?? source.definition,
-        explanation: explain(source.definition),
-      }
-    },
+    chat: answerChat,
     runs: {
       list: ({ workflowId, mode, verdict, review, cursor }) =>
         runs
@@ -795,6 +799,22 @@ export function makeHandlers({
     }),
     http.get("/api/health", () => HttpResponse.json({ ok: true, fake: true })),
     ...mockCalls(calls),
+    http.post("/api/chat", async ({ request }) =>
+      inWords(async () => {
+        const sent = (await request.json()) as {
+          messages: ChatUIMessage[]
+          workflowId?: string
+        }
+        const messages = sent.messages.map((m) => ({
+          role: m.role === "user" ? ("user" as const) : ("assistant" as const),
+          content: textOf(m),
+        }))
+        const reply = await answerChat({ ...sent, messages })
+        return new HttpResponse(replyResponse(reply).body, {
+          headers: { "Content-Type": "text/event-stream" },
+        })
+      })
+    ),
     // ---------------------------------------------------------------- uploads
     http.post("/api/workflows/:id/runs", async ({ params, request }) =>
       inWords(async () => {

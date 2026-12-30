@@ -3,6 +3,7 @@ import { HttpResponse, http } from "msw"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import type { RunDetail } from "@shared/types"
 import { api } from "@/lib/api"
+import { chatTransport } from "@/lib/chat"
 import { client } from "@/lib/trpc"
 import { mockCalls } from "@/mocks/trpc"
 import { open, server } from "./setup"
@@ -39,16 +40,22 @@ describe("the time zone", () => {
         seen.push(request.headers.get("X-Time-Zone"))
         return HttpResponse.json({})
       }),
-      ...mockCalls({
-        chat: () => ({ message: "What?", draft: null, explanation: [] }),
-      })
+      http.post("/api/chat", () => new HttpResponse("data: [DONE]\n\n"))
     )
     server.events.on("request:start", ({ request }) => {
-      if (request.url.includes("/api/trpc/chat"))
+      if (request.url.includes("/api/chat"))
         seen.push(request.headers.get("X-Time-Zone"))
     })
     await api.startRun("w", [], "test", null, "key")
-    await api.chat([{ role: "user", content: "A form" }])
+    await chatTransport.sendMessages({
+      trigger: "submit-message",
+      chatId: "chat",
+      messageId: undefined,
+      abortSignal: undefined,
+      messages: [
+        { id: "u", role: "user", parts: [{ type: "text", text: "A form" }] },
+      ],
+    })
     expect(seen).toEqual([HERE, HERE])
   })
   it("shows in a result as the day that was used, when the rule asks for today", async () => {

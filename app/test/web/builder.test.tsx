@@ -1,4 +1,5 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react"
+import { HttpResponse, http } from "msw"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 import { examples } from "@shared/explain"
 import type { Action, ChatReply, WorkflowDefinition } from "@shared/types"
@@ -48,10 +49,11 @@ describe("changing a rule", () => {
   it("works out the examples of a draft itself", async () => {
     let draft: WorkflowDefinition | null = null
     server.events.on("response:mocked", async ({ request, response }) => {
-      if (request.url.endsWith("/api/trpc/chat"))
-        draft = (
-          (await response.clone().json()) as { result: { data: ChatReply } }
-        ).result.data.draft
+      if (!request.url.endsWith("/api/chat")) return
+      for (const [, sent] of (await response.clone().text()).matchAll(
+        /^data: (\{.*"data-reply".*)$/gm
+      ))
+        draft = (JSON.parse(sent!) as { data: ChatReply }).data.draft
     })
     await open("/workflows/new")
     say("Your rule", "Everything on the order must be on the delivery note.")
@@ -66,7 +68,7 @@ describe("changing a rule", () => {
   it("tells the chat what is on the screen, also what was changed by hand", async () => {
     const sent: { draft?: WorkflowDefinition }[] = []
     server.events.on("request:start", async ({ request }) => {
-      if (request.url.endsWith("/api/trpc/chat"))
+      if (request.url.endsWith("/api/chat"))
         sent.push((await request.clone().json()) as (typeof sent)[number])
     })
     await open("/workflows/new")
@@ -84,5 +86,39 @@ describe("changing a rule", () => {
       name: "Goods in",
       formula: expect.anything(),
     })
+  })
+})
+
+describe("the chat when no answer comes", () => {
+  it("says why, keeps what was written, and tries again with the draft", async () => {
+    const sent: { messages: unknown[] }[] = []
+    let broken = true
+    server.events.on("request:start", async ({ request }) => {
+      if (request.url.endsWith("/api/chat"))
+        sent.push((await request.clone().json()) as (typeof sent)[number])
+    })
+    await open("/workflows/new", {}, [
+      http.post("/api/chat", () => {
+        if (!broken) return
+        broken = false
+        return HttpResponse.json(
+          {
+            error: {
+              code: "model_failed",
+              message: "The AI model is busy right now. Try again in a moment.",
+            },
+          },
+          { status: 502 }
+        )
+      }),
+    ])
+    say("Your rule", "Everything on the order must be on the delivery note.")
+    await screen.findByText("No answer came back.")
+    expect(screen.getByText(/The AI model is busy right now/)).toBeTruthy()
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }))
+    await screen.findByText(/One question/)
+    expect(sent).toHaveLength(2)
+    // The same words once, not twice
+    expect(sent[1]!.messages).toHaveLength(1)
   })
 })

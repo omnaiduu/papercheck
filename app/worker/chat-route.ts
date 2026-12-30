@@ -2,10 +2,10 @@
  * POST /api/chat, for `useChat`. The browser sends the talk as UI messages, of which only the text of the person
  * and of the app is read. The answer is one message: the words as text, and the whole reply as `data-reply`.
  */
-import { createUIMessageStream, createUIMessageStreamResponse } from "ai"
 import type { Context } from "hono"
 import { z } from "zod"
-import type { ChatUIMessage } from "../shared/types"
+import { replyResponse } from "../shared/chat-stream"
+import { textOf } from "../shared/chat-text"
 import type { App } from "./auth"
 import { badInput, Refusal } from "./errors"
 import { talk, Talk } from "./talk"
@@ -35,11 +35,7 @@ async function read(c: Context<App>) {
     return Talk.parse({
       messages: messages.map(({ role, parts }) => ({
         role,
-        content: parts
-          .map((p) =>
-            p.type === "text" && typeof p.text === "string" ? p.text : ""
-          )
-          .join(""),
+        content: textOf({ parts }),
       })),
       workflowId,
       draft,
@@ -52,24 +48,7 @@ async function read(c: Context<App>) {
 export async function serveChat(c: Context<App>): Promise<Response> {
   // The whole answer first: a refusal then has its status and its words, as everywhere else
   const reply = await talk(c, await read(c))
-  const stream = createUIMessageStream<ChatUIMessage>({
-    execute: ({ writer }) => {
-      writer.write({ type: "start" })
-      writer.write({ type: "text-start", id: "message" })
-      writer.write({
-        type: "text-delta",
-        id: "message",
-        delta: reply.message,
-      })
-      writer.write({ type: "text-end", id: "message" })
-      writer.write({ type: "data-reply", data: reply })
-      writer.write({ type: "finish" })
-    },
-  })
-  const answer = createUIMessageStreamResponse({
-    stream,
-    headers: { "Cache-Control": "no-store" },
-  })
+  const answer = replyResponse(reply)
   // Not `return answer`: that loses the cookies that were set on `c`
   return c.newResponse(answer.body, answer)
 }
