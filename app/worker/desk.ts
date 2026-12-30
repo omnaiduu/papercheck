@@ -25,7 +25,7 @@ import { PdfError } from "./pdf"
 import { files, test_cases, workflows } from "./schema"
 import { reservePages } from "./settings"
 import { checkRule } from "./trpc/rules"
-import { saveWorkflow, setExpected } from "./writes"
+import { saveWorkflow, setExpected, setStatus } from "./writes"
 
 /** Papers and pages of one conversation. */
 export const MOST_PAPERS = 5
@@ -225,17 +225,23 @@ async function answerCard(env: Env, turn: Turn, approval: Approval) {
     secret: await secretOf(env),
     onError: words,
     save: async (name) => {
-      // What the card showed, never what came with the request
+      // The rule is the one the card was made from, never one that came with the request. Name and actions may be
+      // changed by hand while the card waits: they come as the card shows them, and are checked as on any save
+      const { draft } = turn
       const definition = await checkRule(
         env,
         {
           ...held.definition,
-          name: name.trim().slice(0, 100) || held.definition.name,
+          name:
+            (draft?.name ?? name).trim().slice(0, 100) || held.definition.name,
+          actions: draft?.actions ?? held.definition.actions,
         },
         workflow
       )
       if (by) await reserveForGuest(env, "saves", 1, by)
       await saveWorkflow(env, workflowId, definition)
+      // The person said yes to the rule and wants to use it
+      await setStatus(env, workflowId, { status: "live" })
       await placeKinds(env, viewer, workflowId, definition)
       await orm(env)
         .update(workflows)

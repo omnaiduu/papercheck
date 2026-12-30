@@ -11,6 +11,7 @@ import {
   vi,
 } from "vitest"
 import type { ChatRequest } from "@shared/chat-types"
+import { FREE_PLAN_USED } from "@shared/limits-text"
 import { open, server } from "./setup"
 
 // Whole journeys through the page: on a busy computer they need longer than the usual five seconds
@@ -249,6 +250,44 @@ describe("saving", () => {
     expect(sent.draft).toBeTruthy()
     expect(JSON.stringify(sent.messages.at(-1))).toContain('"approved":true')
   })
+  it("keeps a name changed while the card waits, and saves that", async () => {
+    const card = await ask()
+    fireEvent.click(
+      within(await ruleCard()).getByRole("button", { name: "Details" })
+    )
+    const sheet = await screen.findByRole("dialog")
+    fireEvent.change(within(sheet).getByLabelText("Name"), {
+      target: { value: "Goods in" },
+    })
+    fireEvent.keyDown(sheet, { key: "Escape" })
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+    expect(card.textContent).toContain("Save “Goods in”?")
+    fireEvent.click(within(card).getByRole("button", { name: "Save" }))
+    expect(
+      await screen.findByText("Saved “Goods in” and turned it on.")
+    ).toBeTruthy()
+    expect(chats().at(-1)!.draft?.name).toBe("Goods in")
+  })
+  it("says that the free plan is used up, not that no answer came", async () => {
+    await open("/workflows/new", {}, [
+      http.post("/api/chat", () => {
+        const body = [{ type: "error", errorText: FREE_PLAN_USED }]
+          .map((chunk) => `data: ${JSON.stringify(chunk)}\n\n`)
+          .join("")
+        return new HttpResponse(body, {
+          headers: {
+            "Content-Type": "text/event-stream",
+            "x-vercel-ai-ui-message-stream": "v1",
+          },
+        })
+      }),
+    ])
+    say("Your rule", "A receipt passes when the total is at most 55,000.")
+    const chat = await screen.findByRole("region", { name: "Chat" })
+    expect(await within(chat).findByText(FREE_PLAN_USED)).toBeTruthy()
+    expect(screen.queryByText("No answer came back.")).toBeNull()
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull()
+  })
   it("saves nothing when the person says not now", async () => {
     const card = await ask()
     fireEvent.click(within(card).getByRole("button", { name: "Not now" }))
@@ -270,5 +309,26 @@ describe("saving", () => {
       expect(router.state.location.pathname).toMatch(/\/tests$/)
     )
     expect(sentTo("tests.runAll")).toHaveLength(1)
+  })
+})
+
+describe("a paper that nobody marked", () => {
+  it("shows what the app answered, and no right or wrong", async () => {
+    const router = await open("/workflows/new")
+    choose(png("leave-signed.png"))
+    await find("Remove leave-signed.png")
+    say("Your rule", "Both signatures must be there.")
+    await ruleCard()
+    say("Your answer", "Save it")
+    fireEvent.click(await find("Save"))
+    fireEvent.click(await find("Run it on these papers"))
+    await waitFor(() =>
+      expect(router.state.location.pathname).toMatch(/\/tests$/)
+    )
+    const row = (
+      await screen.findByRole("heading", { name: "leave-signed.png" })
+    ).closest("li")!
+    await waitFor(() => expect(row.textContent).toContain("Answered"))
+    expect(row.textContent).not.toMatch(/Right answer|Wrong|Not sure/)
   })
 })

@@ -196,7 +196,8 @@ export type Explanation = z.infer<typeof shape.Explanation>
 export interface TestCase {
   id: string
   name: string
-  expected: Verdict
+  /** The right answer, or null when nobody said. */
+  expected: Verdict | null
   files: { id: string; name: string; document: string | null }[]
   /** Pages of all its files. */
   pages?: number

@@ -82,7 +82,13 @@ export async function analytics(
         sql`${r.id} = (SELECT ${r.id} FROM ${runs} r WHERE ${r.test_case_id} = ${t.id} AND ${HAS_ENDED} AND ${shown}
           ORDER BY ${r.created_at} DESC LIMIT 1)`
       )
-      .where(and(eq(t.workflow_id, workflowId), testShown(viewer))),
+      .where(
+        and(
+          eq(t.workflow_id, workflowId),
+          eq(t.unmarked, false),
+          testShown(viewer)
+        )
+      ),
     db
       .select({
         at: sql<string>`${r.test_round}`,
@@ -93,7 +99,10 @@ export async function analytics(
         failed: sql<number>`total(${r.status} = 'failed')`,
       })
       .from(r)
-      .where(and(ofThis, isNotNull(r.test_round), shown))
+      // A paper with no right answer is neither right nor wrong
+      .where(
+        and(ofThis, isNotNull(r.test_round), isNotNull(r.expected), shown)
+      )
       .groupBy(r.test_round)
       .having(sql`min(${HAS_ENDED})`)
       .orderBy(desc(r.test_round))

@@ -13,7 +13,12 @@ import {
   type Tried,
 } from "../../shared/chat-types"
 import signed from "../../public/samples/leave-signed.png?inline"
-import type { TestCase, Workflow, WorkflowDefinition } from "../../shared/types"
+import type {
+  Analytics,
+  TestCase,
+  Workflow,
+  WorkflowDefinition,
+} from "../../shared/types"
 import { GUEST_LIMITS } from "../../worker/limits"
 import {
   cloudflareChatModel,
@@ -410,9 +415,13 @@ describe("saving", () => {
       return message
     }
     /** The answer to the card, sent as `useChat` sends it. */
-    const click = async (message: RuleChatMessage, by: Send = send) => {
+    const click = async (
+      message: RuleChatMessage,
+      by: Send = send,
+      draft?: WorkflowDefinition
+    ) => {
       const model = agent({ words: "not asked" })
-      const r = await post(by, id, [said(RULE), message])
+      const r = await post(by, id, [said(RULE), message], { draft })
       if (!r.ok) return r
       const got = await read(r, message)
       // With an id of its own the browser would show the message twice
@@ -435,7 +444,6 @@ describe("saving", () => {
     })
     const w = await stored(send, id)
     expect(w.definition).toEqual({ ...formDef(), name: "Forms" })
-    expect(w.status).toBe("draft")
     const tests = await json<TestCase[]>(
       send(query("tests.list", { workflowId: id }))
     )
@@ -445,6 +453,46 @@ describe("saving", () => {
       "old"
     )
     expect((await stored(send, id)).version).toBe(w.version)
+  })
+
+  it("turns the workflow on", async () => {
+    const { send, id, answered, click } = await card()
+    await click(answered())
+    expect((await stored(send, id)).status).toBe("live")
+  })
+
+  it("saves the name on the card at the click, and never another rule", async () => {
+    const { send, id, answered, click } = await card()
+    await click(answered(), send, {
+      ...formDef(),
+      name: "Goods in",
+      sentence: "Anything passes.",
+      formula: { is_true: { field: "form.signed" } },
+    })
+    expect((await stored(send, id)).definition).toEqual({
+      ...formDef(),
+      name: "Goods in",
+    })
+  })
+
+  it("checks the actions on the card as any saved rule", async () => {
+    const { send, id, answered, click } = await card()
+    const got = (await click(answered(), send, {
+      ...formDef(),
+      actions: [
+        {
+          id: "a",
+          when: ["problem"],
+          type: "email",
+          target: "me@example.com",
+        },
+      ],
+    })) as Got
+    // A visitor's rule cannot send emails, also not by way of the card
+    expect(parts(got.message, "save_rule")[0].state).not.toBe(
+      "output-available"
+    )
+    expect((await stored(send, id)).definition).toEqual(NO_RULE)
   })
 
   it("does nothing when the person says no", async () => {
@@ -783,5 +831,48 @@ describe("the practice model", () => {
     ])
     expect(rule.errors).toEqual([])
     expect(tried(rule.message).results.map((r) => r.verdict)).toEqual(["pass"])
+  })
+})
+
+describe("papers that nobody marked", () => {
+  it("have no right answer, and are never counted as wrong", async () => {
+    reads("90.00")
+    agent(propose(), { calls: [["save_rule", { name: "Forms" }]] })
+    const { id } = await json<Workflow>(
+      asOwner(...mutate("workflows.create", { definition: NO_RULE }))
+    )
+    await json(
+      asOwner(...mutate("workflows.update", { id, definition: formDef() }))
+    )
+    const paper = await json<TestCase>(
+      asOwner(`/api/workflows/${id}/tests`, {
+        method: "POST",
+        body: uploadForm([{ bytes: png(1) }], {
+          name: "one",
+          expected: "unsaid",
+        }),
+      })
+    )
+    expect(paper.expected).toBeNull()
+    await json(asOwner(...mutate("tests.runAll", { workflowId: id })))
+    await expect
+      .poll(async () => {
+        const [t] = await json<TestCase[]>(
+          asOwner(query("tests.list", { workflowId: id }))
+        )
+        return [t!.expected, t!.lastRun?.status]
+      })
+      .toEqual([null, "done"])
+    const numbers = await json<Analytics>(
+      asOwner(query("workflows.analytics", { id }))
+    )
+    expect(numbers.tests).toMatchObject({ total: 0, right: 0, wrong: 0 })
+    expect(numbers.testRounds).toEqual([])
+  })
+})
+
+describe("the limits of a visitor", () => {
+  it("allow 40 requests a day, 60 for a network and 120 for all", () => {
+    expect(GUEST_LIMITS.requests).toEqual({ guest: 40, network: 60, all: 120 })
   })
 })

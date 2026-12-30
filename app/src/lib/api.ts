@@ -77,12 +77,13 @@ export const api = {
   addTest: (
     workflowId: string,
     name: string,
-    expected: Verdict,
+    /** Null: nobody said what is right. */
+    expected: Verdict | null,
     files: PaperFile[]
   ) => {
     const form = papers(files)
     form.append("name", name)
-    form.append("expected", expected)
+    form.append("expected", expected ?? "unsaid")
     return post<TestCase>(`/api/workflows/${workflowId}/tests`, form)
   },
   deleteTest: (id: string) => client.tests.delete.mutate({ id }),

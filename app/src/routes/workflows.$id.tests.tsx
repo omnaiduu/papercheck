@@ -63,7 +63,7 @@ export const Route = createFileRoute("/workflows/$id/tests")({
   component: Tests,
 })
 
-type Outcome = "right" | "wrong" | "stopped" | "running" | "never"
+type Outcome = "right" | "wrong" | "answered" | "stopped" | "running" | "never"
 export function outcomeOf({
   lastRun,
   expected,
@@ -71,11 +71,18 @@ export function outcomeOf({
   if (!lastRun) return "never"
   if (unfinished(lastRun)) return "running"
   if (lastRun.status === "failed") return "stopped"
+  // Nobody said what is right, so it is neither right nor wrong
+  if (expected === null) return "answered"
   return lastRun.verdict === expected ? "right" : "wrong"
 }
 const looks = {
   right: { label: "Right", icon: CheckIcon, text: "text-pass" },
   wrong: { label: "Wrong", icon: XIcon, text: "text-problem" },
+  answered: {
+    label: "Answered",
+    icon: CheckIcon,
+    text: "text-muted-foreground",
+  },
   stopped: { label: "Stopped", icon: XIcon, text: "text-muted-foreground" },
   running: {
     label: "Running",
@@ -209,20 +216,23 @@ function Tests() {
                     </p>
                   </div>
                   <dl className="order-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground md:order-none">
-                    <div className="flex items-center gap-2">
-                      <dt>Right answer</dt>
-                      <dd>
-                        <VerdictBadge verdict={test.expected} />
-                      </dd>
-                    </div>
-                    {outcome === "wrong" && test.lastRun?.verdict && (
+                    {test.expected && (
                       <div className="flex items-center gap-2">
-                        <dt>Got</dt>
+                        <dt>Right answer</dt>
                         <dd>
-                          <VerdictBadge verdict={test.lastRun.verdict} />
+                          <VerdictBadge verdict={test.expected} />
                         </dd>
                       </div>
                     )}
+                    {(outcome === "wrong" || outcome === "answered") &&
+                      test.lastRun?.verdict && (
+                        <div className="flex items-center gap-2">
+                          <dt>{outcome === "wrong" ? "Got" : "Answer"}</dt>
+                          <dd>
+                            <VerdictBadge verdict={test.lastRun.verdict} />
+                          </dd>
+                        </div>
+                      )}
                   </dl>
                   <div className="text-right text-sm md:text-left">
                     <span

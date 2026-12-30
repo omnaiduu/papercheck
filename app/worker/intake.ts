@@ -258,13 +258,17 @@ export async function createTest(
   const name = form.get("name")
   if (typeof name !== "string" || !name.trim() || name.length > 200)
     throw invalid("Give the test a short name.")
-  const expected = choice(form.get("expected"), VERDICTS, "expected")
+  // "unsaid" for a paper of a conversation: there the person says in words what is right
+  const expected =
+    form.get("expected") === "unsaid"
+      ? null
+      : choice(form.get("expected"), VERDICTS, "expected")
   const papers = await checkPapers(definition, papersOf(form))
   if (by) await reserveForGuest(env, "tests", papers.length, by)
   const files = await storePapers(env, papers)
   // A paper that nobody marked is one of a conversation, which shows its pages at once and refuses what cannot be opened
   let pages: number | undefined
-  if (expected === "not_sure")
+  if (expected === null || expected === "not_sure")
     try {
       pages = 0
       for (const [i, file] of files.entries())
@@ -294,7 +298,8 @@ export async function createTest(
       id: test.id,
       workflow_id: workflowId,
       name: test.name,
-      expected,
+      expected: expected ?? "not_sure",
+      unmarked: expected === null,
       files,
       created_at: now(),
     })
@@ -335,7 +340,7 @@ export async function createTestRuns(
     workflow,
     mode: "test" as const,
     source: "website" as const,
-    expected: test.expected,
+    expected: test.unmarked ? null : test.expected,
     testCaseId: test.id,
     testRound,
     by,

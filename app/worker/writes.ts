@@ -139,7 +139,7 @@ export const saveReview = (
 export const setExpected = (env: Env, id: string, expected: Verdict) =>
   orm(env)
     .update(test_cases)
-    .set({ expected })
+    .set({ expected, unmarked: false })
     .where(eq(test_cases.id, id))
     .run()
 

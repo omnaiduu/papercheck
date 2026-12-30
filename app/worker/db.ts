@@ -642,7 +642,7 @@ export async function listTests(
   return tests.map((t) => ({
     id: t.id,
     name: t.name,
-    expected: t.expected,
+    expected: t.unmarked ? null : t.expected,
     files: testFiles(t),
     // Not there when the pages are not made yet
     ...(t.pages !== null && { pages: t.pages }),

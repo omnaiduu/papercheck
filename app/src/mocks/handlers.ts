@@ -789,7 +789,7 @@ export function makeHandlers({
             id: id("test"),
             workflowId: flow.id,
             name: sample.name,
-            expected: sample.expected,
+            expected: null,
             outcome: sample.expected,
             runId: null,
             lastRun: null,
@@ -855,6 +855,7 @@ export function makeHandlers({
           save: (definition, name) =>
             Object.assign(flow, {
               definition: { ...definition, name },
+              status: "live",
               explanation: explain(definition),
               updatedAt: iso(Date.now()),
             }),
@@ -884,13 +885,14 @@ export function makeHandlers({
         const documents = JSON.parse(String(form.get("documents"))) as (
           string | null
         )[]
-        const expected = form.get("expected") as Verdict
+        const said = form.get("expected") as Verdict | "unsaid"
+        const expected = said === "unsaid" ? null : said
         const test = {
           id: id("test"),
           workflowId: String(params.id),
           name: String(form.get("name")),
           expected,
-          outcome: expected,
+          outcome: expected ?? ("pass" as const),
           runId: null,
           lastRun: null,
           files: (form.getAll("files[]") as File[]).map((f, i) => ({

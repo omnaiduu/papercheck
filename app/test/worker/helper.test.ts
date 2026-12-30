@@ -38,9 +38,9 @@ describe("the sample receipts", () => {
       asOwner(query("tests.list", { workflowId }))
     )
     expect(tests.map((t) => [t.name, t.expected, t.pages])).toEqual([
-      ["Receipt 1", "pass", 1],
-      ["Receipt 2", "problem", 1],
-      ["Receipt 3", "pass", 1],
+      ["Receipt 1", null, 1],
+      ["Receipt 2", null, 1],
+      ["Receipt 3", null, 1],
     ])
     expect(tests.map((t) => t.lastRun?.verdict)).toEqual([
       "pass",

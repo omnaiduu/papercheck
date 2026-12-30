@@ -1,4 +1,5 @@
 /** What may be used in a day. Everything that could cost money or lock the owner out is decided by these numbers. */
+import { FREE_PLAN_USED } from "../shared/limits-text"
 import { wrapLanguageModel } from "ai"
 import { and, eq, inArray, sql } from "drizzle-orm"
 import { listed, orm } from "./orm"
@@ -22,7 +23,7 @@ export const GUEST_LIMITS = {
   /** Pages that are read. */
   pages: { guest: 8, network: 16, all: 24 },
   /** Requests to the AI model, for whatever they are. */
-  requests: { guest: 20, network: 40, all: 80 },
+  requests: { guest: 40, network: 60, all: 120 },
   /** Rules saved, keys and addresses made. */
   saves: { guest: 20, network: 40, all: 200 },
   /** Files kept as test papers. */
@@ -45,7 +46,7 @@ export const freePlan = () =>
   new Refusal(
     429,
     "daily_limit",
-    "The free plan is used up for now. Please try again tomorrow."
+    FREE_PLAN_USED
   )
 
 const utcDay = () => new Date().toISOString().slice(0, 10)

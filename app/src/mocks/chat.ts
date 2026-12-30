@@ -20,7 +20,7 @@ export interface MockPaper {
   id: string
   name: string
   file: string
-  expected: Verdict
+  expected: Verdict | null
 }
 
 /** What the script needs from the made-up server. */
@@ -131,11 +131,13 @@ function answered(
       say(writer, "Not saved. Say what you would change.")
       continue
     }
-    script.save(sent.draft, part.input.name)
+    // The name as the card showed it
+    const name = sent.draft.name
+    script.save(sent.draft, name)
     writer.write({
       type: "tool-output-available",
       toolCallId: part.toolCallId,
-      output: { workflowId: sent.workflowId, name: part.input.name },
+      output: { workflowId: sent.workflowId, name },
     })
   }
 }

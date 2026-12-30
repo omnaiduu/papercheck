@@ -6,7 +6,7 @@ import receipt3 from "../public/samples/receipt-3.png?inline"
 import samples from "../seed/samples.json"
 import { dayIn } from "../shared/day"
 import { evaluate } from "../shared/engine"
-import type { Verdict, WorkflowDefinition } from "../shared/types"
+import type { WorkflowDefinition } from "../shared/types"
 import { readKey } from "./judge"
 import { reserveForGuest, type Counted } from "./limits"
 import { insertRows, orm } from "./orm"
@@ -44,7 +44,6 @@ export async function trySamples(
   const document = def.documents[0]!.key
   const examples = tests.map((test) => ({
     ...test,
-    expected: test.expected as Verdict,
     id: nanoid(),
     runId: nanoid(),
   }))
@@ -103,7 +102,9 @@ export async function trySamples(
         id: e.id,
         workflow_id: workflowId,
         name: e.name,
-        expected: e.expected,
+        // No marks: the person says in the chat what is right
+        expected: "not_sure" as const,
+        unmarked: true,
         files: [stored[i]!],
         seen: done[i]!.seen,
         created_at: at(i),
@@ -121,7 +122,7 @@ export async function trySamples(
         status: "done" as const,
         verdict: done[i]!.evaluation.verdict,
         reason: done[i]!.evaluation.reason,
-        expected: e.expected,
+        expected: null,
         test_case_id: e.id,
         result: {
           readings: done[i]!.readings,

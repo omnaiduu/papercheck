@@ -81,7 +81,7 @@ export function usePapers(workflow: Workflow | undefined) {
       const test = await api.addTest(
         of,
         file.name,
-        "not_sure",
+        null,
         (pdf ? [file] : images).map((image) => ({ file: image, document }))
       )
       setPictures((all) => ({

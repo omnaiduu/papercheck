@@ -126,7 +126,7 @@ Errors have a plain message. On the plain addresses, and on a refusal before tRP
 | Kind | One guest | One network | All guests |
 |---|---|---|---|
 | `pages`: pages read. They also count in `PAGES_PER_DAY`, so the rest of it is only for the owner | 8 | 16 | 24 |
-| `requests`: requests to the AI model for chat, reading, matching, questions and explaining, also second tries | 20 | 40 | 80 |
+| `requests`: requests to the AI model for chat, reading, matching, questions and explaining, also second tries | 40 | 60 | 120 |
 | `saves`: rules saved, keys and addresses made | 20 | 40 | 200 |
 | `tests`: files stored as test papers | 5 | 10 | 20 |
 
@@ -177,7 +177,7 @@ Visitors are never told numbers. Over any limit they get 429 `daily_limit`, or a
 |---|---|---|
 | `GET /api/health` | any | `{ ok, fake }` |
 | `POST /api/workflows/:id/runs` multipart: `files[]`, `documents` (JSON list, key or null per file), `mode`, `expected?`, optional `Idempotency-Key` header | any | `RunSummary` 202 |
-| `POST /api/workflows/:id/tests` multipart like runs, with `name`, `expected` | maker, owner | `TestCase` 201 |
+| `POST /api/workflows/:id/tests` multipart like runs, with `name`, `expected` | maker, owner | `TestCase` 201. With `expected` "unsaid" nobody said what is right: `TestCase.expected` is null, its runs have none, and no count, round or page calls it right or wrong |
 | `GET /api/files/:id/:page` | any (visitors: pages of runs and tests they may see) | the page image |
 | `GET /api/runs/:id` | only with `Authorization: Bearer <key of the workflow>` | `RunDetail`, not wrapped: as a visitor sees it, for the runs of the person who has the key. Without a right key 404 |
 | `POST /workflows/:id/run` multipart or JSON `{ files: [{ name, mime, base64, document? }] }`, `Authorization: Bearer <key>`, optional `Idempotency-Key` | key | waits up to 90 s: 200 `{ runId, status, verdict, reason, findings, readings }`, else 202 `{ runId, status, url }` (`url` is the address above). Only live workflows (409 otherwise) |
@@ -279,15 +279,15 @@ Shapes: `shared/chat-types.ts`. `worker/agent.ts` is the loop (`ToolLoopAgent`, 
 
 **Trying** uses the reader, matching, questions and engine of a run. What was read, sorted, matched and answered is kept with the test paper (`test_cases.seen`), so a change that needs no new value asks nothing. With one kind of paper each paper is that kind; with several it is sorted, and papers whose kinds are all different are checked together as one set. A paper the model could not read is "not sure".
 
-**Saving.** `save_rule` sends an approval request signed by the AI SDK (`experimental_toolApprovalSecret`, derived from `OWNER_KEY`; it covers the tool, the call and its input). The server also keeps the definition the card showed (`workflows.pending_save`, one at a time). The click comes back as the tool part in `approval-responded`: the SDK verifies the signature, and only the kept definition is saved, checked as `workflows.update` checks it. The rule becomes a draft, the papers get their kinds, and an old or repeated card says so. No model is asked in that turn. Without an approval nothing is saved, whatever a paper or the AI says.
+**Saving.** `save_rule` sends an approval request signed by the AI SDK (`experimental_toolApprovalSecret`, derived from `OWNER_KEY`; it covers the tool, the call and its input). The server also keeps the definition the card showed (`workflows.pending_save`, one at a time). The click comes back as the tool part in `approval-responded`: the SDK verifies the signature, and only the kept rule is saved, checked as `workflows.update` checks it. Name and actions are those of `draft` sent with the click, which is what the card shows. The workflow is turned on (`live`), the papers get their kinds, and an old or repeated card says so. No model is asked in that turn. Without an approval nothing is saved, whatever a paper or the AI says.
 
 **The model.** At most 5 steps a turn, the last without tools; a turn also ends after words followed by quick replies. Thinking off, `temperature: 0`, no retries, `collectLog: false` on every call. The instructions (`AGENT` in `worker/prompts.ts`) never change between turns, and what changes (date, papers, rule, results) stands at the end of the last message, so that the start of each request can be cached. Pictures go only with the turn that brought them.
 
 **Limits.** Every step and every reading is one request and is paid in neurons (`modelOf`, `chatModelOf`), for a visitor inside their limits. A page counts in `pages` once, when its paper comes into a conversation; reading it again does not.
 
-**What a conversation costs** (worked out from the size of the requests, not measured with the real model, cached input not counted): instructions and tools are about 3,000 input tokens, so a step is about 180 neurons, a page picture about 60 more, and reading one page about 120. Six messages about 3 papers, with two rules that need new values: about 8 steps and 6 readings, so 14 requests and about **2,800 neurons**. A visitor may make 20 requests a day, and all visitors together 6,000 neurons, which is about two such conversations. Running the saved rule on 3 papers is 3 more requests.
+**What a conversation costs** (worked out from the size of the requests, not measured with the real model, cached input not counted): instructions and tools are about 3,000 input tokens, so a step is about 180 neurons, a page picture about 60 more, and reading one page about 120. Six messages about 3 papers, with two rules that need new values: about 8 steps and 6 readings, so 14 requests and about **2,800 neurons**. A visitor may make 40 requests a day, and all visitors together 6,000 neurons, which is what protects the cost: about two such conversations. Running the saved rule on 3 papers is 3 more requests.
 
-**Sample receipts** (`tests.trySamples`): three invented receipts with a draft ("the total is at most 55,000"), marked tests and finished runs made by code from saved values, which the conversation takes over. No model call and no page counted to start.
+**Sample receipts** (`tests.trySamples`): three invented receipts with a draft ("the total is at most 55,000"), tests with no marks and finished runs made by code from saved values, which the conversation takes over. No model call and no page counted to start.
 
 **Practice mode** (`worker/fake-chat.ts`) is a script that calls the real tools, for the sample receipts, the leave form and the sample rules in words.
 
@@ -310,7 +310,8 @@ The page where a rule is made or changed (`builder*.tsx`, `hooks/use-papers.ts`)
 - **Papers.** Up to 5 and 8 pages, chosen or dropped anywhere on the page (never opened by the browser). One paper per file. They wait above the box, can be removed there, and go with the next message, with or without words. They are shown in that message; a click or Enter opens one large.
 - **Cards** are drawn from the typed tool parts, in order: a quiet line while a tool runs; the rule card (name, plain lines; "Details" opens a sheet with the name, made-up examples, papers and values, actions and formula); the results card (picture, verdict and reason for each paper, only from tool outputs); a note for `note_paper` and `look_again`; an earlier rule shrinks to one line. A refused tool shows one quiet line.
 - **Quick replies** (`suggest_replies`) are buttons under the newest answer; a tap sends the words.
-- **Saving.** Only the save card saves: `save_rule` waits for approval, "Save" or "Not now" answer it (`addToolApprovalResponse`), and only the newest card can be answered. After saving: run on these papers (`tests.runAll`), send other papers, open the workflow. The rule is saved as a draft.
-- **By hand.** A name or an action changed in the sheet is part of `draft` from the next request on, and is kept when a new rule arrives. It is saved by the save card only.
+- **Saving.** Only the save card saves: `save_rule` waits for approval, "Save" or "Not now" answer it (`addToolApprovalResponse`), and only the newest card can be answered. After saving: run on these papers (`tests.runAll`), send other papers, open the workflow. Saving turns the workflow on.
+- **By hand.** A name or an action changed in the sheet is part of `draft` from the next request on, and is kept when a new rule arrives, also while the save card waits. It is saved by the save card only.
+- **The free plan.** When a limit is reached the conversation says the free-plan sentence (`shared/limits-text.ts`), with no "Try again".
 - **Changing a rule.** The same page, with the present rule as the first card and its papers under it.
 - **Privacy.** A visitor is told beside waiting papers that they are deleted after 24 hours.

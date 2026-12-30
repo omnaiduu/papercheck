@@ -7,7 +7,9 @@ import {
   ReceiptTextIcon,
   UploadIcon,
 } from "lucide-react"
+import type { Action } from "@shared/types"
 import type { ChatTools, RuleChatMessage, Tried } from "@shared/chat-types"
+import { FREE_PLAN_USED } from "@shared/limits-text"
 import { ComingChip, PaperChip } from "@/components/builder-papers"
 import {
   Doing,
@@ -333,6 +335,8 @@ export interface Cards {
   /** What the person changed by hand in the newest rule. */
   shown: Tried["definition"] | null
   save: (part: SavePart, last: boolean) => SaveState
+  /** The name and the actions that the card shows: what is saved at the click. */
+  saving: (part: SavePart) => { name: string; actions?: Action[] }
 }
 type ToolPart = Extract<
   RuleChatMessage["parts"][number],
@@ -358,7 +362,8 @@ export function Thread({
   busy: boolean
   /** Until the first words come back. */
   waiting: string | null
-  failed: boolean
+  /** The words of what went wrong, or null. */
+  failed: string | null
   retry: () => void
 }) {
   const last = messages.at(-1)
@@ -389,7 +394,10 @@ export function Thread({
             ))}
             {waiting && <Doing busy>{waiting}</Doing>}
             {replies.length > 0 && <Replies replies={replies} say={say} />}
-            {failed && !busy && (
+            {failed === FREE_PLAN_USED && !busy && (
+              <p className="text-sm text-problem">{failed}</p>
+            )}
+            {failed && failed !== FREE_PLAN_USED && !busy && (
               <p className="flex items-center gap-3 text-sm text-problem">
                 No answer came back.
                 <Button size="sm" variant="outline" onClick={retry}>
@@ -484,10 +492,16 @@ function Part({
   if (tool.type === "tool-suggest_replies") return null
   if (tool.type === "tool-save_rule")
     return tool.state === "input-streaming" ? null : (
-      <SaveCard name={tool.input?.name ?? ""} state={cards.save(tool, last)} />
+      <SaveCard {...cards.saving(tool)} state={cards.save(tool, last)} />
     )
   if (tool.state === "output-error")
-    return <Doing problem>That did not work.</Doing>
+    return (
+      <Doing problem>
+        {tool.errorText === FREE_PLAN_USED
+          ? FREE_PLAN_USED
+          : "That did not work."}
+      </Doing>
+    )
   if (tool.state !== "output-available") {
     // A turn that stopped half way is not still at work
     return last ? <Doing busy>{DOING[tool.type]}</Doing> : null

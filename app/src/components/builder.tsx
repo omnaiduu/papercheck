@@ -10,6 +10,7 @@ import {
   type RuleChatMessage,
   type Tried,
 } from "@shared/chat-types"
+import { FREE_PLAN_USED } from "@shared/limits-text"
 import type { Action, Workflow, WorkflowDefinition } from "@shared/types"
 import { useOwner } from "@/components/owner"
 import {
@@ -40,11 +41,7 @@ import { useAction } from "@/hooks/use-action"
 import { usePapers } from "@/hooks/use-papers"
 import { api } from "@/lib/api"
 import { chatTransport } from "@/lib/chat"
-import {
-  refreshWorkflow,
-  workflowQuery,
-  workflowsQuery,
-} from "@/lib/queries"
+import { refreshWorkflow, workflowQuery, workflowsQuery } from "@/lib/queries"
 
 const LEAVE = ["leave-signed.png", "leave-over-balance.png"]
 
@@ -137,7 +134,10 @@ export function Builder({
       })
       void client.invalidateQueries({ queryKey: workflowsQuery.queryKey })
     },
-    onError: report,
+    // The free plan sentence is in the conversation already
+    onError: (error) => {
+      if (error.message !== FREE_PLAN_USED) report(error)
+    },
   })
   const busy = chat.status === "submitted" || chat.status === "streaming"
   const newest = newestRule(chat.messages)
@@ -242,6 +242,14 @@ export function Builder({
       })
     },
   })
+  /** A name typed by hand wins over the one that the AI gave the card. */
+  const saving = (part: SavePart) => ({
+    name:
+      part.state === "output-available" && !("errors" in part.output)
+        ? part.output.name
+        : name?.trim() || part.input?.name || "",
+    actions: draft?.actions,
+  })
   const saveState = (part: SavePart, isLast: boolean): SaveState => {
     if (part.state === "output-denied") return { is: "not_saved" }
     if (part.state === "output-error")
@@ -272,7 +280,12 @@ export function Builder({
               void chat.addToolApprovalResponse({
                 id,
                 approved,
-                options: { body: request(papers.id!) },
+                options: {
+                  body: {
+                    ...request(papers.id!),
+                    draft: draft && { ...draft, ...saving(part) },
+                  },
+                },
               })
           : undefined,
     }
@@ -303,6 +316,7 @@ export function Builder({
     edit,
     shown: draft ?? null,
     save: saveState,
+    saving,
   }
   const started = chat.messages.length > 0
   const sentIds = new Set(Object.values(sentWith).flat())
@@ -377,7 +391,7 @@ export function Builder({
           say={say}
           busy={busy}
           waiting={waiting}
-          failed={chat.status === "error"}
+          failed={chat.status === "error" ? chat.error!.message : null}
           retry={retry}
         />
       )}

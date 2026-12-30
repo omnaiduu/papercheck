@@ -268,7 +268,17 @@ export type SaveState =
   | { is: "saved"; run?: () => void; send: () => void; open: () => void }
   | { is: "not_saved"; why?: string[] }
 
-export function SaveCard({ name, state }: { name: string; state: SaveState }) {
+export function SaveCard({
+  name,
+  actions = [],
+  state,
+}: {
+  name: string
+  /** What happens after an answer. Saved with the rule, so the card says it. */
+  actions?: Action[]
+  state: SaveState
+}) {
+  const then = actions.map((a) => a.name || a.target).join(", ")
   return (
     <div role="group" aria-label="Save this rule" className={card}>
       {state.is === "saved" ? (
@@ -278,7 +288,7 @@ export function SaveCard({ name, state }: { name: string; state: SaveState }) {
             className="flex items-center gap-2 text-sm font-medium"
           >
             <CheckIcon className="size-4 text-pass" aria-hidden />
-            Saved “{name}”.
+            Saved “{name}” and turned it on.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {state.run && (
@@ -307,8 +317,13 @@ export function SaveCard({ name, state }: { name: string; state: SaveState }) {
         <>
           <p className="text-sm font-medium">Save “{name}”?</p>
           <p className="mt-0.5 text-xs/5 text-muted-foreground">
-            Nothing is saved until you press Save.
+            Nothing is saved until you press Save. Then it is turned on.
           </p>
+          {then && (
+            <p className="mt-0.5 text-xs/5 text-muted-foreground">
+              After an answer: {then}
+            </p>
+          )}
           <div className="mt-3 flex gap-2">
             {state.is === "saving" ? (
               <Button size="sm" disabled>

@@ -159,6 +159,8 @@ export const test_cases = sqliteTable(
     files: json(TestFiles, "test_cases.files").notNull(),
     created_at: text().notNull(),
     /** What a conversation found on this paper, so that it is not asked again. See worker/judge.ts. */
+    /** Nobody said what is right: `expected` then says nothing, and no run of it is right or wrong. */
+    unmarked: integer({ mode: "boolean" }).notNull().default(false),
     seen: json(z.record(z.string(), z.unknown()), "test_cases.seen")
       .notNull()
       .default({}),
