@@ -313,6 +313,10 @@ In the sample receipts MEMBER SAVE starts as "other", so that a person sees the 
 - **The reply** gets `tried` (the draft on every example) and `loosened` (testIds marked "problem" that pass now and did not before). Both are only there with a draft and examples. They report; code does not remove the draft.
 - The summary counts toward the 12,000 characters of a visitor's chat. Calls of the model count in the limits as always.
 
+## Rule helper: how a read amount is called
+
+A field described as `the amount printed beside the words "X"` is called “X” in the sentences about the rule and in results ("is printed", "is not printed"). A discount taken off inside a difference is just “minus “X””. The description itself, which goes to the reader, stays as it is.
+
 ## Rule helper: the screen
 
 The page where a rule is written (`builder*.tsx`, `hooks/use-examples.ts`), for a new rule and for a draft of this person. A rule that is live or paused has no example papers there: saving it would stop its use.
@@ -323,3 +327,9 @@ The page where a rule is written (`builder*.tsx`, `hooks/use-examples.ts`), for 
 - **Suggestions** (`suggestChecks`, `nearMisses`, `tryBroken`) are cards with Add and Skip. A near miss asks what an amount is (`tests.setKind`): a sum that is too high has something taken off (`discount`), one that is too low something added (`service`).
 - **Every change** is tried on all examples: what was marked, the rule before and the rule now. A paper marked "problem" that passes now, and did not under any earlier rule of this page, is red and blocks "save": undo, or change the mark after a question. The website works this out itself with `loosened`; the reply's `tried` and `loosened` are not used.
 - **Saving** a rule with own examples first runs `tests.runAll` without `alsoRead`, then says "Right on your 3 examples. Other papers can still differ." and waits for a second press. When a paper is not as marked it can be saved anyway, unless a paper with a problem would pass: then only as a draft. When the check fails, only as a draft. Sample receipts need no last check.
+- **Looking.** A click or Enter on the small picture of a paper opens it large (`PaperViewer` in a dialog); Esc closes it.
+- **Narrow screens.** Once there are results, "See what the rule says" beside the papers goes down to them.
+- **Dropping.** A file dropped anywhere on this page is taken as an example paper and never opened by the browser.
+- **Sample receipts** count as samples only while every paper is one of them: with an own paper the last check runs, also after a reload.
+- **Elsewhere.** When the server refuses an answer about an amount (a paper was removed in another tab), the papers are asked for again.
+

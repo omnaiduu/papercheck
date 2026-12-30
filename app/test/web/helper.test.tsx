@@ -420,3 +420,101 @@ describe("7. saving", () => {
     expect(sentTo("workflows.setStatus")).toHaveLength(0)
   })
 })
+
+describe("8. an impatient visitor", () => {
+  const rule = () => screen.getByLabelText("Your rule")
+
+  it("can look at an example paper large, and close it with Esc", async () => {
+    await samples()
+    const look = await find("Look at Receipt 1")
+    look.focus()
+    fireEvent.click(look) // Enter on a button is a click
+    const dialog = await screen.findByRole("dialog", { name: "Receipt 1" })
+    expect(within(dialog).getByRole("img", { name: /^Receipt 1/ })).toBeTruthy()
+    fireEvent.keyDown(dialog, { key: "Escape" })
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+  })
+  it("has a way from the papers down to what they say", async () => {
+    await samples()
+    const seen = vi.spyOn(Element.prototype, "scrollIntoView")
+    fireEvent.click(await find("See what the rule says"))
+    const title = screen.getByRole("heading", { name: "Your example papers" })
+    expect(seen.mock.contexts).toContain(title)
+    expect(document.activeElement).toBe(title)
+    seen.mockRestore()
+  })
+  it("still has own papers checked after the sample draft is opened again", async () => {
+    const router = await samples()
+    const { id } = router.state.matches.at(-1)!.params as { id: string }
+    click("Remove Receipt 1")
+    await waitFor(() => expect(screen.queryByText("Receipt 1")).toBeNull())
+    choose(png("mine.png"))
+    await mark("mine.png", "Fine")
+    // As after a reload: the page no longer knows that a paper was added
+    await router.navigate({ to: "/", ignoreBlocker: true })
+    await router.navigate({
+      to: "/workflows/$id/edit",
+      params: { id },
+      search: { samples: true },
+    })
+    await screen.findByRole("radiogroup", { name: "Is mine.png fine?" })
+    expect(screen.queryByText("Sample, already read")).toBeNull()
+    await press("Looks right, save it")
+    await waitFor(() => expect(sentTo("tests.runAll")).toHaveLength(1))
+  })
+  it("may drop a file anywhere on the page without leaving it", async () => {
+    await newRule()
+    const file = png("receipt-1.png")
+    const dataTransfer = { files: [file], types: ["Files"] }
+    const results = screen.getByText("How it would answer")
+    // false: the browser was stopped from opening the file
+    expect(fireEvent.dragOver(results, { dataTransfer })).toBe(false)
+    expect(fireEvent.drop(results, { dataTransfer })).toBe(false)
+    await screen.findByRole("radiogroup", { name: "Is receipt-1.png fine?" })
+  })
+  it("is told to write the rule first when a file is dropped too early", async () => {
+    await open("/workflows/new")
+    const dataTransfer = { files: [png("a.png")], types: ["Files"] }
+    expect(fireEvent.drop(rule(), { dataTransfer })).toBe(false)
+    expect(await screen.findByText(/Write your rule first/)).toBeTruthy()
+    // Text that is dragged into the box stays the browser's business
+    expect(
+      fireEvent.drop(rule(), { dataTransfer: { files: [], types: ["text"] } })
+    ).toBe(true)
+  })
+  it("sees the papers as they are when one was removed somewhere else", async () => {
+    await samples(
+      mockCalls({
+        tests: {
+          setKind: () => {
+            throw new MockError(404, "not_found", "This amount does not exist.")
+          },
+        },
+      })
+    )
+    const before = sentTo("tests.list").length
+    const read = sentTo("tests.examples").length
+    fireEvent.click(await find("MEMBER SAVE is taken off"))
+    await waitFor(() => {
+      expect(sentTo("tests.list").length).toBeGreaterThan(before)
+      expect(sentTo("tests.examples").length).toBeGreaterThan(read)
+    })
+  })
+  it("asks the server once when an answer is pressed twice", async () => {
+    await samples()
+    const button = await find("MEMBER SAVE is taken off")
+    fireEvent.click(button)
+    fireEvent.click(button)
+    await find("Add")
+    expect(sentTo("tests.setKind")).toHaveLength(1)
+  })
+  it("is not told any longer that a paper was left out, once one is removed", async () => {
+    await newRule()
+    choose(...[1, 2, 3, 4].map((n) => png(`receipt-${n}.png`)))
+    await screen.findByRole("radiogroup", { name: "Is receipt-3.png fine?" })
+    click("Remove receipt-2.png")
+    await waitFor(() =>
+      expect(screen.queryByText(/Only three example papers/)).toBeNull()
+    )
+  })
+})

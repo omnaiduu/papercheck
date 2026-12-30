@@ -74,6 +74,27 @@ export function Chat({
     setText("")
     say(clean)
   }
+  // A file dropped anywhere on the page, or the browser would open it and leave
+  const dropped = useRef<(files: File[]) => void>(() => {})
+  useEffect(() => {
+    dropped.current = (files) => {
+      if (attach?.add) attach.add(files)
+      else if (attach) setNoRule(true)
+    }
+  })
+  useEffect(() => {
+    const take = (e: DragEvent) => {
+      if (!e.dataTransfer?.types.includes("Files")) return
+      e.preventDefault()
+      if (e.type === "drop") dropped.current([...e.dataTransfer.files])
+    }
+    window.addEventListener("dragover", take)
+    window.addEventListener("drop", take)
+    return () => {
+      window.removeEventListener("dragover", take)
+      window.removeEventListener("drop", take)
+    }
+  }, [])
   const count = messages.length
   useEffect(() => {
     if (count === 0) box.current?.focus({ preventScroll: true })
@@ -213,12 +234,6 @@ export function Chat({
         <InputGroup
           // A button that waits must not fade the whole box with the papers in it
           className="rounded-xl bg-card dark:bg-card has-disabled:[&:not(:has([popover]_:disabled))]:bg-card has-disabled:[&:not(:has([popover]_:disabled))]:opacity-100 dark:has-disabled:[&:not(:has([popover]_:disabled))]:bg-card"
-          onDragOver={(e) => attach?.add && e.preventDefault()}
-          onDrop={(e) => {
-            if (!attach?.add) return
-            e.preventDefault()
-            attach.add([...e.dataTransfer.files])
-          }}
         >
           {attach?.papers && (
             <InputGroupAddon

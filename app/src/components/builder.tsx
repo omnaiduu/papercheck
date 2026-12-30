@@ -164,7 +164,11 @@ export function Builder({
   /** The rule looks at something that was not read on these papers. */
   const newToRead =
     definition !== null && shown.some((x) => !covers(definition, x))
-  const sampleOnly = samples && !helper.added
+  // Also after a reload, when the page no longer knows that a paper was added: own papers have file names
+  const sampleOnly =
+    samples &&
+    !helper.added &&
+    tests.every((t) => /^Receipt [123]$/.test(t.name))
   const unread =
     helper.ready &&
     definition !== null &&
@@ -210,6 +214,12 @@ export function Builder({
         behavior: "smooth",
         block: "start",
       })
+  }
+  /** On a narrow screen the results are far below the papers. */
+  const toResults = () => {
+    const title = document.getElementById("examples-title")
+    title?.focus({ preventScroll: true })
+    title?.scrollIntoView({ behavior: "smooth", block: "start" })
   }
   const find = async () => {
     if (!sendable) return
@@ -397,6 +407,7 @@ export function Builder({
                     owner={owner}
                     unread={unread}
                     onFind={() => void find()}
+                    onSee={shown.length ? toResults : undefined}
                     onSayKind={(paper, document) =>
                       sendable && helper.sayKind(paper, document, sendable)
                     }
