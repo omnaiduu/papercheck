@@ -99,16 +99,5 @@ export const api = {
   trySamples: () => client.tests.trySamples.mutate(),
   /** The person says what a named amount is. */
   setKind: (workflowId: string, field: string, kind: AmountKind) =>
-    // STAND-IN cast until the server has this call: then `client.tests.setKind.mutate(...)`
-    (
-      client.tests as unknown as {
-        setKind: {
-          mutate: (input: {
-            workflowId: string
-            field: string
-            kind: AmountKind
-          }) => Promise<void>
-        }
-      }
-    ).setKind.mutate({ workflowId, field, kind }),
+    client.tests.setKind.mutate({ workflowId, field, kind }),
 }

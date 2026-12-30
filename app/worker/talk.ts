@@ -9,10 +9,11 @@ import { explain } from "../shared/explain"
 import type { ChatReply, WorkflowDefinition } from "../shared/types"
 import { validateDefinition } from "../shared/validate"
 import type { App } from "./auth"
-import { chat, type ExamplesSummary } from "./chat"
+import { chat } from "./chat"
 import { now, workflowNames } from "./db"
 import { Refusal } from "./errors"
 import { writer } from "./guests"
+import { examplesOf, summarizeExamples } from "./helper"
 import { GUEST_CHAT_CHARS, GUEST_RULE_CHARS, modelOf } from "./limits"
 import { browserZone, ownZone } from "./settings"
 import { editable } from "./trpc/access"
@@ -33,28 +34,41 @@ export const Talk = z.object({
   workflowId: z.string().optional(),
   /** What the person sees now: the last draft with their own changes. Not saved yet. */
   draft: SentRule.optional(),
+  /** Tell the model of the example papers of this workflow. The server reads them itself. */
+  withExamples: z.literal(true).optional(),
 })
 
 export async function talk(
   c: Context<App>,
-  { messages, workflowId, draft }: z.output<typeof Talk>,
-  /** For a later step, made here on the server. Never part of what is sent in. */
-  examples?: ExamplesSummary
+  { messages, workflowId, draft, withExamples }: z.output<typeof Talk>
 ): Promise<ChatReply> {
+  // Only who may change the workflow gets here, so the examples are never another visitor's
   const stored = workflowId ? await editable(c, workflowId) : undefined
   const by = await writer(c)
-  if (
-    by &&
-    (messages.reduce((n, m) => n + m.content.length, 0) > GUEST_CHAT_CHARS ||
-      (JSON.stringify(draft) ?? "").length > GUEST_RULE_CHARS)
-  )
-    throw new Refusal(
-      413,
-      "too_large",
-      "This chat is too long for the demo. Start again with a shorter rule."
+  const length = messages.reduce((n, m) => n + m.content.length, 0)
+  const fits = (more = 0) => {
+    if (
+      by &&
+      (length + more > GUEST_CHAT_CHARS ||
+        (JSON.stringify(draft) ?? "").length > GUEST_RULE_CHARS)
     )
+      throw new Refusal(
+        413,
+        "too_large",
+        "This chat is too long for the demo. Start again with a shorter rule."
+      )
+  }
+  // Before the draft is read at all
+  fits()
   const shown = validateDefinition(draft)
   const current = shown.ok ? shown.definition : stored?.definition
+  const found =
+    withExamples && stored
+      ? await examplesOf(c.env, c.get("viewer"), stored.id)
+      : []
+  const examples =
+    current && found.length ? summarizeExamples(current, found) : undefined
+  fits(examples?.summary.length)
   const guest = stored ? stored.guest : (by?.guest ?? null)
   const others = (await workflowNames(c.env, guest)).filter(
     (w) => w.id !== workflowId

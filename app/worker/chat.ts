@@ -1,6 +1,13 @@
 /** Turns a person's sentence into a workflow, or asks one question. Code checks every draft and writes the explanation. */
 import { z } from "zod"
 import { explain } from "../shared/explain"
+import {
+  borrowedNumbers,
+  loosened,
+  ruleNumbers,
+  tryRule,
+} from "../shared/helper"
+import type { Example } from "../shared/helper-types"
 import * as shape from "../shared/shape"
 import type {
   ChatMessage,
@@ -10,7 +17,7 @@ import type {
 import { validateDefinition } from "../shared/validate"
 import { addressPattern, wholePhrase } from "./db"
 import { jsonOf, parseJson, type Model } from "./model"
-import { CHAT, writeTalk } from "./prompts"
+import { CHAT, EXAMPLES_GUIDE, writeTalk } from "./prompts"
 
 type Named = { id: string; name: string }
 /** Enough for one owner, and short enough for the model. */
@@ -20,6 +27,7 @@ type Talk = {
   messages: ChatMessage[]
   current?: WorkflowDefinition
   workflows: Named[]
+  examples?: Example[]
 }
 type Checked = { reply: ChatReply } | { errors: string[] }
 
@@ -44,9 +52,12 @@ const Answer = z.object({
 })
 const SCHEMA = jsonOf(Answer)
 
-/** For a later step: what code on the server found by trying the rule on the person's example papers. Never from the browser. */
+/** The person's example papers, made on the server (`summarizeExamples`). Never from the browser. */
 export interface ExamplesSummary {
+  /** What the model is told. */
   summary: string
+  /** What code checks the draft with. */
+  examples: Example[]
 }
 
 const say = (message: string): ChatReply => ({
@@ -65,7 +76,6 @@ export async function chat(
   workflows: Named[] = [],
   /** YYYY-MM-DD where the person is. */
   today = new Date().toISOString().slice(0, 10),
-  /** Not given by anyone yet. */
   examples?: ExamplesSummary
 ): Promise<ChatReply> {
   const prompt = [
@@ -74,7 +84,7 @@ export async function chat(
     `WORKFLOWS THAT EXIST, as JSON:\n${JSON.stringify(workflows.slice(0, MAX_NAMED).map(({ id, name }) => ({ id, name })))}`,
     current &&
       `The person is changing this workflow. Keep everything they did not ask to change and give the whole definition:\n${JSON.stringify(current)}`,
-    examples?.summary,
+    examples && `${EXAMPLES_GUIDE}\n\n${examples.summary}`,
     `${writeTalk(messages)}\n\nAnswer the last message with the JSON only.`,
   ]
     .filter(Boolean)
@@ -91,7 +101,12 @@ export async function chat(
     })
     const checked: Checked =
       finish === "stop"
-        ? check(parseJson(text), { messages, current, workflows })
+        ? check(parseJson(text), {
+            messages,
+            current,
+            workflows,
+            examples: examples?.examples,
+          })
         : {
             errors: [
               "The answer was too long and was cut off. Make it shorter.",
@@ -122,16 +137,63 @@ function check(answer: unknown, talk: Talk): Checked {
 
   const result = validateDefinition(draft)
   if (!result.ok) return { errors: result.errors }
-  const { definition } = result
-  const errors = inventedTargets(definition, talk)
+  const { examples, current } = talk
+  const definition = examples
+    ? asRead(result.definition, examples)
+    : result.definition
+  const errors = [
+    ...inventedTargets(definition, talk),
+    ...(examples ? copiedNumbers(definition, examples, talk) : []),
+  ]
   if (errors.length) return { errors }
   return {
     reply: {
       message: words || "Here is the rule. Please check it.",
       draft: definition,
       explanation: explain(definition),
+      ...(examples && {
+        tried: tryRule(definition, examples),
+        loosened: current ? loosened(current, definition, examples) : [],
+      }),
     },
   }
+}
+
+/** A named amount is described as it was when the examples were read, so that real papers are read the same way. */
+function asRead(
+  def: WorkflowDefinition,
+  examples: Example[]
+): WorkflowDefinition {
+  const named = new Map(
+    examples.flatMap((x) => x.extras).map((e) => [e.field.name, e.field])
+  )
+  return {
+    ...def,
+    fields: def.fields.map((f) => {
+      const read = named.get(f.name)
+      return read && f.type === read.type
+        ? { ...f, description: read.description }
+        : f
+    }),
+  }
+}
+
+/** A limit taken from an example would fit that paper and no other. The person has to say it. */
+function copiedNumbers(
+  def: WorkflowDefinition,
+  examples: Example[],
+  { messages, current }: Talk
+) {
+  const typed = [
+    ...messages.filter((m) => m.role === "user").map((m) => m.content),
+    // The rule on screen is the person's own already
+    current?.sentence ?? "",
+    ruleNumbers(current?.formula).join("; "),
+  ]
+  return borrowedNumbers(def, examples, typed).map(
+    (n) =>
+      `The number ${n} was read from an example paper, and the person never typed it. Do not put it in the rule: compare amounts of the paper with each other, or ask the person for the limit.`
+  )
 }
 
 function cannot(what: string) {

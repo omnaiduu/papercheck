@@ -47,7 +47,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { VerdictBadge } from "@/components/verdict"
-import { list, lower } from "@shared/derive"
+import { list } from "@shared/derive"
 import { cn } from "@/lib/utils"
 
 const MARKED = { pass: "Fine", problem: "Problem", not_sure: "Not said" }
@@ -106,8 +106,8 @@ export function Results({
 
       {unread && (
         <p role="status" className="text-sm text-unsure">
-          The rule now reads something new. Press “Find safer checks” to read
-          it on your papers.
+          The rule now reads something new. Press “Find safer checks” to read it
+          on your papers.
         </p>
       )}
 
@@ -120,8 +120,8 @@ export function Results({
           <TriangleAlertIcon className="text-problem" />
           <AlertDescription className="text-foreground">
             <p>
-              {nameOf(testId)} is marked “Has a problem”, but the rule now passes
-              it. It cannot be saved like this.
+              {nameOf(testId)} is marked “Has a problem”, but the rule now
+              passes it. It cannot be saved like this.
             </p>
             <div className="mt-2.5 flex flex-wrap gap-2">
               <Button size="sm" onClick={onUndo}>
@@ -340,7 +340,7 @@ function Offer({
   )
 }
 
-/** A sum that fits some papers, and on another is off by exactly one printed amount. */
+/** A sum that fits some papers, and on a fine one does not come out. */
 function Miss({
   miss,
   examples,
@@ -356,43 +356,52 @@ function Miss({
 }) {
   return (
     <Item variant="outline">
-      {miss.misses.map(({ testId, difference, candidates }) => {
-        const paper = examples.find((x) => x.testId === testId)
-        // A sum that is too high has something to take off, one that is too low something to add
-        const off = difference > 0
-        return (
-          <ItemContent key={testId} className="min-w-0 basis-full">
-            <p className="text-sm text-pretty">
-              {miss.sentence} on {names(miss.fits)}, but on {paper?.name} the
-              sum is {Math.abs(difference).toLocaleString("en")}{" "}
-              {off ? "more" : "less"} than the total. Is one of these{" "}
-              {off ? "taken off" : "added on"} there?
-            </p>
-            <div className="mt-1.5 flex flex-wrap gap-2">
-              {candidates.map((field) => {
-                const label =
-                  paper?.extras.find((e) => e.field.name === field)?.label ??
-                  lower(field.split(".")[1]!.replaceAll("_", " "))
-                return (
-                  <Button
-                    key={field}
-                    size="sm"
-                    variant="outline"
-                    onClick={() =>
-                      answer(field, off ? "discount" : "service")
-                    }
-                  >
-                    {label} is {off ? "taken off" : "added on"}
-                  </Button>
-                )
-              })}
+      <ItemContent className="min-w-0 basis-full gap-2">
+        <h4 className="text-sm leading-snug font-medium text-pretty">
+          {miss.sentence}?
+        </h4>
+        <p className="text-sm text-muted-foreground">
+          It adds up on {names(miss.fits)}.
+        </p>
+        {miss.misses.map(({ testId, difference, candidates }) => {
+          const paper = examples.find((x) => x.testId === testId)
+          // A sum that is too high has something to take off, one that is too low something to add
+          const off = difference > 0
+          return (
+            <div key={testId}>
+              <p className="text-sm text-pretty">
+                On {paper?.name} it comes out{" "}
+                {Math.abs(difference).toLocaleString("en")} too{" "}
+                {off ? "high" : "low"}.{" "}
+                {candidates.length
+                  ? `Is one of these ${off ? "taken off" : "added on"} there?`
+                  : "If something explains that, say so in the chat."}
+              </p>
+              {candidates.length > 0 && (
+                <div className="mt-1.5 flex flex-wrap gap-2">
+                  {candidates.map((field) => (
+                    <Button
+                      key={field}
+                      size="sm"
+                      variant="outline"
+                      className="h-auto min-h-7 py-1 whitespace-normal"
+                      onClick={() =>
+                        answer(field, off ? "discount" : "service")
+                      }
+                    >
+                      {paper?.extras.find((e) => e.field.name === field)?.label}{" "}
+                      is {off ? "taken off" : "added on"}
+                    </Button>
+                  ))}
+                </div>
+              )}
             </div>
-          </ItemContent>
-        )
-      })}
+          )
+        })}
+      </ItemContent>
       <ItemActions className="ml-auto">
         <Button size="sm" variant="ghost" onClick={skip}>
-          No, skip
+          Skip
         </Button>
       </ItemActions>
     </Item>

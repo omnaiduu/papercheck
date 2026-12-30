@@ -193,8 +193,7 @@ function Stored({
   remove: () => void
 }) {
   const [broken, setBroken] = useState(false)
-  const src =
-    picture ?? (test.files[0] && `/api/files/${test.files[0].id}/1`)
+  const src = picture ?? (test.files[0] && `/api/files/${test.files[0].id}/1`)
   const reading = test.lastRun !== null && unfinished(test.lastRun)
   const failed = test.lastRun?.status === "failed"
   return (

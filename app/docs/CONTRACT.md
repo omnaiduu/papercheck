@@ -286,6 +286,28 @@ Pure code for the browser and the Worker; the shapes of an example paper are in 
 - At most 60 messages of 8,000 characters each.
 - Answer: a UI message stream with one text part (the reply's `message`) and one `data-reply` part (the `ChatReply`), made after the whole answer is there.
 - Refusals are `{ error: { code, message } }` with their status, in the same words as elsewhere.
-- `talk` has a place for `ExamplesSummary`, which only code on the server may give. Nothing gives it yet.
+- `withExamples: true` (with a `workflowId`) lets the chat learn from the example papers, see below. The server makes the summary itself; nothing of it is taken from the browser.
 
 The website uses this address. The tRPC call `chat` stays for now: tests that must not be edited use it.
+
+## Rule helper: near misses and what an amount is
+
+A check that would make a paper marked "pass" fail is never offered. `nearMisses(def, examples)` in `shared/helper.ts` gives at most 2 sums to ask about instead: `{ id, sentence, fits, misses: [{ testId, difference, candidates }] }`.
+
+- `misses` are papers marked "pass" where every amount of the sum is read and it does not come out. `difference` is the sum minus the printed end. `candidates` are the extra amounts of that paper, not in the sum and not a total, whose size is the difference. It may be empty.
+- A sum is asked about only when it comes out on at least 2 papers, one of them marked "pass" at least, and there are 2 good papers for it counting the misses that have a candidate. So one good paper, a problem paper with a right sum and a good paper with a candidate are enough.
+- Nothing is asked about amounts that the rule ties already or that an offered sum ties.
+
+`tests.setKind({ workflowId, field, kind })`, for the maker and the owner: sets the kind of a named amount on every example that has it. No model call. 404 for a workflow of another visitor or a name no example has, 403 for a visitor on the owner's public workflow. Naming again (`tests.look`) replaces the kinds with the model's.
+
+In the sample receipts MEMBER SAVE starts as "other", so that a person sees the question: subtotal plus tax is 5,000 too high on receipt 3.
+
+## Rule helper: the chat learns from examples
+
+`POST /api/chat` (and the tRPC call `chat`) with `withExamples: true` and a `workflowId`. Without a saved workflow, or without an example that has a finished run, the chat is as before. Only who may change the workflow can ask, so another visitor's examples never get in.
+
+- **Told to the model** (`summarizeExamples`, `worker/helper.ts`): for at most 3 examples, `Example 1` and so on, the person's mark, the verdict of the draft on screen, and each amount that was read: field name, cleaned label, kind, status and number. One line of JSON, marked as data. No file name, no test name, no item name, no printed text.
+- The draft may use a named amount as a field of its own. Code gives it the description it was read with. Discounts use `taken_off`; a line that is not on every paper gets `present` and `missing`.
+- **Copied numbers** (`borrowedNumbers`): a number in the draft that was read from an example and that the person never typed, in their messages or in the rule on screen, is refused. The second question to the model says why.
+- **The reply** gets `tried` (the draft on every example) and `loosened` (testIds marked "problem" that pass now and did not before). Both are only there with a draft and examples. They report; code does not remove the draft.
+- The summary counts toward the 12,000 characters of a visitor's chat. Calls of the model count in the limits as always.

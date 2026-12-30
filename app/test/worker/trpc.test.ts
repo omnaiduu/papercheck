@@ -111,6 +111,10 @@ describe("the things of one person", () => {
     },
     "tests.examples": { input: { workflowId }, answer: 404 },
     "tests.look": { input: { workflowId }, answer: 404 },
+    "tests.setKind": {
+      input: { workflowId, field: "form.also_fee", kind: "tax" },
+      answer: 404,
+    },
     "tests.trySamples": { input: undefined, answer: "their own" },
     "deliveries.retry": { input: { id: deliveryId }, answer: 404 },
     "settings.get": { input: undefined, answer: 401 },

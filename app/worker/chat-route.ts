@@ -20,6 +20,7 @@ const Sent = z.object({
   ),
   workflowId: z.string().optional(),
   draft: z.unknown().optional(),
+  withExamples: z.unknown().optional(),
 })
 
 async function read(c: Context<App>) {
@@ -30,7 +31,7 @@ async function read(c: Context<App>) {
     throw new Refusal(400, "bad_request", "This request is not valid JSON.")
   })
   try {
-    const { messages, workflowId, draft } = Sent.parse(json)
+    const { messages, workflowId, draft, withExamples } = Sent.parse(json)
     // Files, tools and data that a browser puts in are left where they are
     return Talk.parse({
       messages: messages.map(({ role, parts }) => ({
@@ -39,6 +40,7 @@ async function read(c: Context<App>) {
       })),
       workflowId,
       draft,
+      withExamples,
     })
   } catch (error) {
     throw error instanceof z.ZodError ? badInput(error) : error

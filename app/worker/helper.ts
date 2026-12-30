@@ -13,9 +13,11 @@ import samples from "../seed/samples.json"
 import { dayIn } from "../shared/day"
 import { documentOf, fieldsUsed } from "../shared/derive"
 import { evaluate } from "../shared/engine"
+import { amounts } from "../shared/helper"
 import type { AmountKind, Example, ExtraAmount } from "../shared/helper-types"
 import type { Verdict, WorkflowDefinition } from "../shared/types"
 import type { Viewer } from "./auth"
+import type { ExamplesSummary } from "./chat"
 import {
   testFiles,
   testRows,
@@ -23,7 +25,7 @@ import {
   type StoredWorkflow,
   type TestRow,
 } from "./db"
-import { invalid, Refusal } from "./errors"
+import { invalid, notFound, Refusal } from "./errors"
 import { reserveForGuest, modelOf, type Counted } from "./limits"
 import { completeJson } from "./model"
 import { insertRows, listed, orm } from "./orm"
@@ -51,7 +53,7 @@ const MAX_PER_PAPER = 6
 const MAX_AMOUNTS = 10
 const MAX_LABEL = 40
 
-const KINDS: AmountKind[] = [
+export const KINDS: AmountKind[] = [
   "subtotal",
   "tax",
   "service",
@@ -213,7 +215,11 @@ export async function nameAmounts(
       answer.papers.find((p) => p.paper === i + 1)?.amounts ?? []
     ).flatMap(({ label, kind: what }) => {
       const clean = cleanLabel(label)
-      return clean ? [amount(def, kind.key, clean, what, before)] : []
+      if (!clean) return []
+      const one = amount(def, kind.key, clean, what, before)
+      // What the person said it is stands, also when the paper is looked at again
+      const said = test.extras.find((e) => e.field.name === one.field.name)
+      return [{ ...one, kind: said?.kind ?? one.kind }]
     })
     const extras = amountsOf({
       extras: [
@@ -233,6 +239,69 @@ export async function nameAmounts(
       .run()
   }
   return { extras: all }
+}
+
+/** What a named amount is, as the person says. No model: only the stored names change. */
+export async function setKind(
+  env: Env,
+  viewer: Viewer,
+  workflowId: string,
+  field: string,
+  kind: AmountKind
+): Promise<void> {
+  const named = (await testRows(env, viewer, workflowId)).filter((test) =>
+    test.extras.some((e) => e.field.name === field)
+  )
+  if (!named.length) throw notFound("amount")
+  for (const test of named)
+    await orm(env)
+      .update(test_cases)
+      .set({
+        extras: test.extras.map((e) =>
+          e.field.name === field ? { ...e, kind } : e
+        ),
+      })
+      .where(eq(test_cases.id, test.id))
+      .run()
+}
+
+// ---------------------------------------------------------------- for the rule chat
+/**
+ * What the chat is told of the examples: marks, verdicts and amounts, on one line of JSON. No file name and no
+ * item name, and of a label only what cleaning leaves.
+ */
+export function summarizeExamples(
+  def: WorkflowDefinition,
+  all: Example[]
+): ExamplesSummary {
+  const examples = all.slice(0, MAX_EXAMPLES)
+  const known = amounts(def, examples)
+  const told = examples.map((x, i) => ({
+    example: `Example ${i + 1}`,
+    mark: x.expected,
+    now: evaluate(def, x).verdict,
+    amounts: known.flatMap(({ name, kind, extra }) => {
+      const cell = x.readings.cells[name]
+      if (!cell) return []
+      const label =
+        x.extras.find((e) => e.field.name === name)?.label ??
+        (extra ?? def.fields.find((f) => f.name === name))!.description
+      const value = cell.status === "found" ? cell.value : null
+      return [
+        {
+          field: name,
+          label: cleanLabel(label),
+          kind,
+          status: cell.status,
+          value: typeof value === "number" ? value : null,
+        },
+      ]
+    }),
+  }))
+  return {
+    summary: `EXAMPLE PAPERS, as JSON:\n${JSON.stringify(told)}`,
+    examples,
+  }
 }
 
 // ---------------------------------------------------------------- the examples

@@ -527,7 +527,14 @@ export function makeHandlers({
     test.runId = run.id
     test.asked = [
       ...flow.definition.fields.map((f) => f.name),
-      ...(extra ? (test.extras ?? []).map((e) => e.field.name) : []),
+      // Every amount that was named on any of the papers, as the server does
+      ...(extra
+        ? new Set(
+            testsOf(flow.id).flatMap((t) =>
+              (t.extras ?? []).map((e) => e.field.name)
+            )
+          )
+        : []),
     ]
     return summary(run)
   }
@@ -789,9 +796,9 @@ export function makeHandlers({
               testId: t.id,
               name: t.name,
               expected: t.expected,
-              extras: (t.extras ?? []).filter((e) =>
-                t.asked!.includes(e.field.name)
-              ),
+              extras: testsOf(workflowId)
+                .flatMap((other) => other.extras ?? [])
+                .filter((e) => t.asked!.includes(e.field.name)),
               readings: receiptReadings(t.files[0]?.name ?? "", t.asked),
               matches: [],
               answers: [],
@@ -802,8 +809,16 @@ export function makeHandlers({
       look: ({ workflowId }) => {
         mine(workflowId)
         const all = testsOf(workflowId)
-        for (const t of all) t.extras = extrasOf(t.files[0]?.name ?? "")
+        // What the person corrected stays
+        for (const t of all) t.extras ??= extrasOf(t.files[0]?.name ?? "")
         return all.flatMap((t) => t.extras!)
+      },
+      setKind: ({ workflowId, field, kind }) => {
+        mine(workflowId)
+        for (const t of testsOf(workflowId))
+          t.extras = t.extras?.map((e) =>
+            e.field.name === field ? { ...e, kind } : e
+          )
       },
       trySamples: () => {
         const flow: Stored = {
@@ -831,13 +846,11 @@ export function makeHandlers({
             runId: null,
             lastRun: null,
             extras: extrasOf(sample.file),
-            files: [
-              { id: id("f"), name: sample.file, document: "receipt" },
-            ],
+            files: [{ id: id("f"), name: sample.file, document: "receipt" }],
           }
           tests.push(test)
-          runTest(flow, test, true)
         }
+        for (const test of testsOf(flow.id)) runTest(flow, test, true)
         return { workflowId: flow.id }
       },
       setExpected: ({ id, expected }) => {

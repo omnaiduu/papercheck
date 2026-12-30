@@ -3,7 +3,8 @@ import type { Example, ExtraAmount } from "@shared/helper-types"
 import type { Cell, Verdict, WorkflowDefinition } from "@shared/types"
 import seed from "../../seed/samples.json"
 
-export const receiptRule = seed.receipts.definition as WorkflowDefinition
+export const receiptRule = seed.receipts
+  .definition as unknown as WorkflowDefinition
 export const receiptTests = seed.receipts.tests as {
   name: string
   file: string
@@ -23,7 +24,10 @@ const amounts = seed.receipts.amounts as Record<
 export const extrasOf = (file: string): ExtraAmount[] =>
   (amounts[file] ?? []).map(({ label, kind }) => ({
     field: {
-      name: `receipt.also_${label.toLowerCase().match(/[a-z0-9]+/g)!.join("_")}`,
+      name: `receipt.also_${label
+        .toLowerCase()
+        .match(/[a-z0-9]+/g)!
+        .join("_")}`,
       type: "money",
       description: `the amount printed beside the words "${label}"`,
     },

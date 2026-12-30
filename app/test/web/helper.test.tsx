@@ -1,21 +1,24 @@
 /** The rule helper on the page where a rule is written. The numbers are the points of its screen. */
 import { fireEvent, screen, waitFor, within } from "@testing-library/react"
 import { HttpResponse, http } from "msw"
-import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest"
+import {
+  afterAll,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest"
 import { replyResponse } from "@shared/chat-stream"
 import { explain } from "@shared/explain"
-import type { NearMiss } from "@shared/helper"
 import type { WorkflowDefinition } from "@shared/types"
 import { receiptRule } from "@/mocks/receipts"
-import { mockCalls, MockError, type Mocks } from "@/mocks/trpc"
+import { mockCalls, MockError } from "@/mocks/trpc"
 import { open, server } from "./setup"
 
-const near = vi.hoisted(() => ({ list: [] as NearMiss[] }))
-vi.mock("@shared/helper", async (original) => ({
-  ...(await original<typeof import("@shared/helper")>()),
-  nearMisses: () => near.list,
-}))
-
+// Whole journeys through the page: on a busy computer they need longer than the usual five seconds
+vi.setConfig({ testTimeout: 30_000 })
 beforeAll(() => server.listen({ onUnhandledFrame: "error" }))
 afterAll(() => server.close())
 
@@ -24,7 +27,6 @@ let calls: { name: string; body: unknown }[] = []
 const sentTo = (name: string) => calls.filter((c) => c.name === name)
 beforeEach(() => {
   calls = []
-  near.list = []
   // jsdom can neither open a picture nor give it an address
   vi.stubGlobal("createImageBitmap", async () => ({
     width: 10,
@@ -108,7 +110,9 @@ describe("1. a new rule", () => {
     // Nothing was sent to the AI to show them
     expect(sentTo("tests.look")).toHaveLength(0)
     expect(sentTo("tests.runAll")).toHaveLength(0)
-    expect(screen.queryByRole("button", { name: "Find safer checks" })).toBeNull()
+    expect(
+      screen.queryByRole("button", { name: "Find safer checks" })
+    ).toBeNull()
   })
 })
 
@@ -127,13 +131,15 @@ describe("2. example papers", () => {
     expect(sentTo("workflows.setStatus")).toHaveLength(0)
     expect(router.state.location.pathname).toBe("/workflows/new")
     expect(screen.getAllByText("Not read yet")).toHaveLength(2)
-    expect((await find("Find safer checks")).hasAttribute("disabled")).toBe(true)
+    expect((await find("Find safer checks")).hasAttribute("disabled")).toBe(
+      true
+    )
     await mark("receipt-1.png", "Fine")
     await mark("receipt-2.png", "Has a problem")
     await waitFor(async () =>
-      expect(
-        (await find("Find safer checks")).hasAttribute("disabled")
-      ).toBe(false)
+      expect((await find("Find safer checks")).hasAttribute("disabled")).toBe(
+        false
+      )
     )
     expect(sentTo("tests.setExpected")).toHaveLength(2)
     // Nothing is read by itself
@@ -155,13 +161,11 @@ describe("2. example papers", () => {
     expect(await screen.findByText(/Only three example papers/)).toBeTruthy()
     await screen.findByRole("radiogroup", { name: "Is receipt-3.png fine?" })
     expect(screen.queryByText("receipt-4.png")).toBeNull()
-    expect(
-      (await find("Add example papers")).hasAttribute("disabled")
-    ).toBe(true)
-    click("Remove receipt-2.png")
-    await waitFor(() =>
-      expect(screen.queryByText("receipt-2.png")).toBeNull()
+    expect((await find("Add example papers")).hasAttribute("disabled")).toBe(
+      true
     )
+    click("Remove receipt-2.png")
+    await waitFor(() => expect(screen.queryByText("receipt-2.png")).toBeNull())
     expect(sentTo("tests.delete")).toHaveLength(1)
   })
 })
@@ -186,7 +190,9 @@ describe("3. find safer checks", () => {
       expect.objectContaining({ alsoRead: true }),
     ])
     expect(screen.getAllByText("Read")).toHaveLength(3)
-    expect(screen.queryByRole("button", { name: "Find safer checks" })).toBeNull()
+    expect(
+      screen.queryByRole("button", { name: "Find safer checks" })
+    ).toBeNull()
   })
   it("keeps the rule when the free plan is used up", async () => {
     await readOwnPapers(
@@ -202,20 +208,46 @@ describe("3. find safer checks", () => {
         },
       })
     )
-    expect(
-      (await screen.findByRole("alert")).textContent
-    ).toContain("The free plan is used up for now.")
+    expect((await screen.findByRole("alert")).textContent).toContain(
+      "The free plan is used up for now."
+    )
     expect(sentTo("tests.runAll")).toHaveLength(0)
     expect(screen.getByText("How it would answer")).toBeTruthy()
   })
 })
 
+/** In the samples MEMBER SAVE is not yet known to be a discount. */
+const sumCard = async () =>
+  (
+    await screen.findByRole("heading", {
+      name: /^Subtotal.*plus tax.*only when printed/,
+    })
+  ).closest("li")!
+const answer = async () => {
+  fireEvent.click(await find("MEMBER SAVE is taken off"))
+  await find("Add")
+}
+
 describe("4. suggestions", () => {
+  it("asks about a sum that is off on a fine paper, and tells the server the answer", async () => {
+    await samples()
+    expect(
+      await screen.findByText(/On Receipt 3 it comes out 5,000 too high/)
+    ).toBeTruthy()
+    // Not offered as a check while it would fail a fine paper
+    expect(screen.queryByRole("button", { name: "Add" })).toBeNull()
+    await answer()
+    expect(sentTo("tests.setKind").map((c) => c.body)).toEqual([
+      expect.objectContaining({
+        field: "receipt.also_member_save",
+        kind: "discount",
+      }),
+    ])
+  })
   it("says what a check rests on and what it would stop, and adds it", async () => {
     await samples()
-    const card = (
-      await screen.findByRole("heading", { name: /^Subtotal plus tax/ })
-    ).closest("li")!
+    await answer()
+    const card = await sumCard()
     expect(card.textContent).toContain(
       "Adds up on Receipt 1, Receipt 2 and Receipt 3."
     )
@@ -224,79 +256,14 @@ describe("4. suggestions", () => {
     )
     fireEvent.click(within(card).getByRole("button", { name: "Add" }))
     await screen.findByRole("button", { name: "Undo last change" })
-    expect(
-      screen.queryByRole("heading", { name: /^Subtotal plus tax/ })
-    ).toBeNull()
+    expect(screen.queryByRole("button", { name: "Add" })).toBeNull()
   })
   it("can be skipped", async () => {
     await samples()
     fireEvent.click(await find("Skip"))
-    expect(
-      screen.queryByRole("heading", { name: /^Subtotal plus tax/ })
-    ).toBeNull()
-  })
-  it("asks about a near miss and tells the server the answer", async () => {
-    server.use()
-    const kinds: unknown[] = []
-    await open("/workflows/new", {}, [
-      // STAND-IN until tests.setKind is on the server
-      ...mockCalls({
-        tests: {
-          setKind: (input: unknown) => {
-            kinds.push(input)
-            near.list = []
-          },
-        },
-      } as unknown as Partial<Mocks>),
-    ])
-    near.list = []
-    fireEvent.click(await find("Try with sample receipts"))
-    await results()
-    const { testIds } = await threeIds()
-    near.list = [
-      {
-        id: "n1",
-        sentence: "Subtotal plus tax equals the total",
-        fits: [testIds[0]!, testIds[1]!],
-        misses: [
-          {
-            testId: testIds[2]!,
-            difference: 5000,
-            candidates: ["receipt.also_member_save"],
-          },
-        ],
-      },
-    ]
-    // The list is read again after any change
-    click("Skip")
-    expect(
-      await screen.findByText(
-        /on Receipt 3 the sum is 5,000 more than the total/
-      )
-    ).toBeTruthy()
-    click("MEMBER SAVE is taken off")
-    await waitFor(() =>
-      expect(kinds).toEqual([
-        expect.objectContaining({
-          field: "receipt.also_member_save",
-          kind: "discount",
-        }),
-      ])
-    )
+    expect(screen.queryByText(/too high/)).toBeNull()
   })
 })
-
-/** The ids of the examples, as the server gave them. */
-async function threeIds() {
-  let testIds: string[] = []
-  await waitFor(async () => {
-    testIds = within(await results())
-      .getAllByRole("rowheader")
-      .map((cell) => cell.closest("tr")!.dataset.test!)
-    expect(testIds).toHaveLength(3)
-  })
-  return { testIds }
-}
 
 describe("5. every example at every change", () => {
   const loosen = async () => {
@@ -312,9 +279,9 @@ describe("5. every example at every change", () => {
     expect(marked.textContent).toContain("ProblemProblemPass")
     expect(marked.dataset.loosened).toBe("true")
     expect(screen.getByRole("columnheader", { name: "Before" })).toBeTruthy()
-    expect(
-      (await find("Looks right, save it")).hasAttribute("disabled")
-    ).toBe(true)
+    expect((await find("Looks right, save it")).hasAttribute("disabled")).toBe(
+      true
+    )
   })
   it("lets the person undo the change", async () => {
     await loosen()
@@ -322,9 +289,9 @@ describe("5. every example at every change", () => {
     await waitFor(() =>
       expect(screen.queryByText(/the rule now passes it/)).toBeNull()
     )
-    expect(
-      (await find("Looks right, save it")).hasAttribute("disabled")
-    ).toBe(false)
+    expect((await find("Looks right, save it")).hasAttribute("disabled")).toBe(
+      false
+    )
   })
   it("or change the mark, after asking", async () => {
     await loosen()
@@ -356,9 +323,7 @@ describe("6. changes in the chat", () => {
     expect((await row("Receipt 1")).textContent).toContain("Pass")
     click("Undo last change")
     await waitFor(() =>
-      expect(
-        screen.queryByRole("columnheader", { name: "Before" })
-      ).toBeNull()
+      expect(screen.queryByRole("columnheader", { name: "Before" })).toBeNull()
     )
   })
 })

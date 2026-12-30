@@ -61,7 +61,7 @@ interface Draft {
 }
 /** What a change of rule is. A new name or a new email address is none. */
 const ruleOf = (d: WorkflowDefinition) =>
-  JSON.stringify([d.documents, d.fields, d.formula, d.asks, d.matches])
+  JSON.stringify([d.documents, d.fields, d.formula])
 /** A new rule on the screen, with the one before it kept. */
 const changed = (
   now: Draft,
@@ -73,10 +73,7 @@ const changed = (
   past:
     now.understood &&
     ruleOf(now.understood.definition) !== ruleOf(understood.definition)
-      ? [
-          ...now.past,
-          { understood: now.understood, actions: now.actions },
-        ]
+      ? [...now.past, { understood: now.understood, actions: now.actions }]
       : now.past,
 })
 /** What the last check of the own papers found. */
@@ -124,8 +121,7 @@ export function Builder({
   /** Visitors' workflows cannot send emails or call webhooks. */
   const demo = workflow ? workflow.madeBy === "visitor" : !owner
   /** Example papers are for new rules and drafts: a rule in use would stop being used. */
-  const helps =
-    !workflow || (workflow.status === "draft" && workflow.canEdit)
+  const helps = !workflow || (workflow.status === "draft" && workflow.canEdit)
   const [draft, setDraft] = useState<Draft>(() => ({
     understood: workflow
       ? {
@@ -381,7 +377,8 @@ export function Builder({
     !definition?.name || save.isPending || busy || helper.doing !== null
   const unmarked = withPapers && !marked
   const blocked = nowPassing.length > 0
-  const asDraft = withPapers && (unmarked || checkFailed || result?.wrong.length)
+  const asDraft =
+    withPapers && (unmarked || checkFailed || result?.wrong.length)
 
   return (
     <div className="grid flex-1 grid-cols-[minmax(0,1fr)] content-start lg:h-[calc(100svh-3.5rem)] lg:flex-none lg:grid-cols-[minmax(20rem,5fr)_minmax(0,7fr)] lg:grid-rows-[minmax(0,1fr)] lg:content-stretch">

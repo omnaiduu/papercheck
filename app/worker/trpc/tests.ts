@@ -8,7 +8,7 @@ import {
   type TestRow,
 } from "../db"
 import { writer } from "../guests"
-import { amountsOf, examplesOf, trySamples } from "../helper"
+import { amountsOf, examplesOf, KINDS, setKind, trySamples } from "../helper"
 import { createTestRuns } from "../intake"
 import { dropPapers } from "../papers"
 import { browserZone } from "../settings"
@@ -53,6 +53,16 @@ export const tests = router({
     const { id } = await ownOrPublic(c, input.workflowId)
     return examplesOf(c.env, c.get("viewer"), id)
   }),
+  /** The person corrects what a named amount is. */
+  setKind: anyone
+    .input(
+      InWorkflow.extend({ field: z.string().max(200), kind: z.enum(KINDS) })
+    )
+    .mutation(async ({ ctx: { c }, input }) => {
+      await ownOrPublic(c, input.workflowId)
+      const { id } = await editable(c, input.workflowId)
+      await setKind(c.env, c.get("viewer"), id, input.field, input.kind)
+    }),
   /** Names the amounts on the example papers. One request to the AI model, with their pictures. */
   look: anyone.input(InWorkflow).mutation(async ({ ctx: { c }, input }) => {
     await ownOrPublic(c, input.workflowId)

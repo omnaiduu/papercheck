@@ -187,11 +187,7 @@ export function useExamples(workflow: Workflow | undefined) {
         if (definition.documents.length > 1)
           change(paper.key, { state: "kind", file: page })
         else
-          await upload(
-            ready,
-            definition.documents[0]?.key ?? null,
-            definition
-          )
+          await upload(ready, definition.documents[0]?.key ?? null, definition)
       } catch (error) {
         change(paper.key, { state: "error", error: (error as Error).message })
       }
