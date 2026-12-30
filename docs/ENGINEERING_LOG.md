@@ -628,3 +628,7 @@ The owner asked if our tests show what happens in life, and if we should stop. O
 **Suggested, not decided:** check the kind of paper also in one-kind workflows; mark the AI's checks with a remove button; ask again after an unclear yes; "not sure" instead of "problem" when items do not add up and the paper prints an amount that the rule does not use. No code for discounts only.
 
 How often these things happen in life is mostly unknown: the best number (about 1 in 10 files is not a bill) comes from a company that sells such software.
+
+**The owner's idea for a wrong kind of paper** (not built yet): the rule names what the paper must have, such as an ID with 7 digits or a certain word. Code decides, not one more guess of the model. Not there: problem. There but not readable: not sure.
+
+**Whose job is a limit?** A third agent sorted them. Not the app's: real or forged, paid or not, does the supplier exist, what the person never says. The app's, though hard: a covered total, "1,250", "page 1 of 3" with pages missing, bad photos, a wrong kind of paper, orders printed on a paper. Not built, but possible: noticing the same bill sent twice. "Never a wrong pass" is a goal, not a guarantee.
