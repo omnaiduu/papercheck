@@ -233,6 +233,12 @@ export function asksNeeded(def: Def): Ask[] {
 }
 
 // ---------------------------------------------------------------- wording: names
+/** An amount that is only known by the words printed beside it is called by those words. */
+const BESIDE = /^the amount printed beside the words "(.*)"$/
+export const called = (description: string) => {
+  const label = BESIDE.exec(description)?.[1]
+  return label === undefined ? lower(description) : `“${label}”`
+}
 /** For the middle of a sentence: "Leave form" becomes "leave form", "HR form" stays. */
 export const lower = (text: string) => {
   const t = text.trim().replace(/\.$/, "")
@@ -275,16 +281,18 @@ export const placeOf = (def: Def, table: string, from: Row) =>
 /** A description that is itself a statement, such as "Manager signature is there". */
 const STATEMENT = / (is|are|was|were) (\S+)$/
 export const subject = (description: string) =>
-  STATEMENT.test(description)
+  !BESIDE.test(description) && STATEMENT.test(description)
     ? `whether ${lower(description)}`
-    : lower(description)
+    : called(description)
 export const yesNo = (description: string, yes: boolean) => {
   const d = lower(description)
   if (!STATEMENT.test(d)) return `${d} is “${yes ? "yes" : "no"}”`
   return yes ? d : d.replace(STATEMENT, " $1 not $2")
 }
 export const isThere = (description: string, there: boolean) =>
-  STATEMENT.test(description)
+  BESIDE.test(description)
+    ? `${called(description)} is ${there ? "" : "not "}printed`
+    : STATEMENT.test(description)
     ? `it is ${there ? "" : "not "}shown ${subject(description)}`
     : `${lower(description)} is ${there ? "there" : "missing"}`
 
@@ -317,12 +325,23 @@ export function describeValue(def: Def, v: ValueExpr, row: Row): string {
     return formatValue(v.const, typeof v.const === "string" ? "date" : "number")
   }
   if ("field" in v || "col" in v)
-    return lower(declared(def, v, row)?.description ?? "a value")
+    return called(declared(def, v, row)?.description ?? "a value")
   if ("today" in v) return "today"
   if ("days" in v)
     return `the number of days from ${say(v.days[0])} to ${say(v.days[1])}`
   if ("add" in v) return v.add.map(part).join(" plus ")
-  if ("sub" in v) return v.sub.map(part).join(" minus ")
+  if ("sub" in v)
+    return v.sub
+      .map((x, i) => {
+        // "a minus “MEMBER SAVE”" is read as taking it off, so the sign needs no words
+        const off = i > 0 && "taken_off" in x ? x.taken_off : null
+        const ref = off && ("field" in off || "col" in off) ? off : null
+        const description = ref && declared(def, ref, row)?.description
+        return description && BESIDE.test(description)
+          ? called(description)
+          : part(x, i)
+      })
+      .join(" minus ")
   if ("mul" in v) {
     // "2 × rent", also when the rule says rent times 2: the order changes nothing
     const fixed = v.mul.filter((x) => "const" in x)

@@ -313,6 +313,10 @@ In the sample receipts MEMBER SAVE starts as "other", so that a person sees the 
 - **The reply** gets `tried` (the draft on every example) and `loosened` (testIds marked "problem" that pass now and did not before). Both are only there with a draft and examples. They report; code does not remove the draft.
 - The summary counts toward the 12,000 characters of a visitor's chat. Calls of the model count in the limits as always.
 
+## Rule helper: how a read amount is called
+
+A field described as `the amount printed beside the words "X"` is called “X” in the sentences about the rule and in results ("is printed", "is not printed"). A discount taken off inside a difference is just “minus “X””. The description itself, which goes to the reader, stays as it is.
+
 ## Rule helper: the screen
 
 The page where a rule is written (`builder*.tsx`, `hooks/use-examples.ts`), for a new rule and for a draft of this person. A rule that is live or paused has no example papers there: saving it would stop its use.

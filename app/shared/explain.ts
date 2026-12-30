@@ -1,6 +1,7 @@
 /** Says in plain sentences what a formula checks, and makes up small example papers for it. */
 import {
   asksNeeded,
+  called,
   comparison,
   declared,
   describeCondition,
@@ -551,7 +552,7 @@ function statements(
   for (const f of fieldsUsed(def)) {
     if (f.type !== "table") {
       const { status, value } = cells[f.name]!
-      let text = `${lower(f.description)} is ${formatValue(value, f.type)}`
+      let text = `${called(f.description)} is ${formatValue(value, f.type)}`
       if (status === "missing") text = isThere(f.description, false)
       else if (status !== "found") text = cannotRead(f.description)
       else if (typeof value === "boolean") text = yesNo(f.description, value)
