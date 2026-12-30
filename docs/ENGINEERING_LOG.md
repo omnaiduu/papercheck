@@ -608,3 +608,23 @@ Built the same day by coding agents in separate copies of the code, then joined.
 **Suggested by Claude, not decided:** (1) code, not instructions, stops checks that the person did not ask for: a new check first comes as a question. (2) The reader reports amounts such as a discount that the rule does not use, and the answer is then "not sure".
 
 **Deletion after 24 hours works on the live site.** The two visitor workflows and runs of 29 December are gone, with their files, and nothing is left over. The test email of this morning went with its workflow, which was from 29 December.
+
+## 30 December 2026 — What is realistic, and what is a real bug
+
+The owner asked if our tests show what happens in life, and if we should stop. One agent researched, a second attacked its answer. Nothing was built.
+
+**Both agree:** stop the big test rounds. Ship as a demo where a person decides, not as a tool that approves payments. One workflow for one kind of paper is the normal use, and fixes must be general.
+
+**Real gaps found:**
+
+- A workflow with one kind of paper never checks the kind. A quote sent by mistake could pass as a bill.
+- Two good receipts with the discount under the list were called "problem". The first agent blamed the test; the critic showed that such receipts are normal.
+- Checks that the AI brings in are not marked as its own.
+- "Yes, save it" as the answer to a question about signatures was taken as "save", and the check was left out.
+- The same bill sent twice is not noticed.
+
+**Limits to state openly:** a covered total can still pass, and "1,250" can mean 1.25.
+
+**Suggested, not decided:** check the kind of paper also in one-kind workflows; mark the AI's checks with a remove button; ask again after an unclear yes; "not sure" instead of "problem" when items do not add up and the paper prints an amount that the rule does not use. No code for discounts only.
+
+How often these things happen in life is mostly unknown: the best number (about 1 in 10 files is not a bill) comes from a company that sells such software.
