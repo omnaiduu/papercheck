@@ -24,6 +24,7 @@ import {
   MatchSet,
   Readings,
   Review,
+  ScalarField,
   Verdict,
   WorkflowDefinition,
 } from "../shared/shape"
@@ -86,6 +87,14 @@ export const TestFiles = z.array(
     id: z.string(),
     name: z.string(),
     document: z.string().nullable(),
+  })
+)
+/** `ExtraAmount` of shared/helper-types.ts: printed amounts that are read although the rule does not use them. */
+export const ExtraAmounts = z.array(
+  z.object({
+    field: ScalarField,
+    label: z.string(),
+    kind: z.enum(["subtotal", "tax", "service", "discount", "total", "other"]),
   })
 )
 
@@ -157,6 +166,8 @@ export const test_cases = sqliteTable(
     expected: verdict().notNull(),
     files: json(TestFiles, "test_cases.files").notNull(),
     created_at: text().notNull(),
+    /** The amounts that the rule helper named on this paper. */
+    extras: json(ExtraAmounts, "test_cases.extras").notNull().default([]),
   },
   (t) => [index("tests_by_workflow").on(t.workflow_id, t.created_at)]
 )
@@ -215,6 +226,8 @@ export const runs = sqliteTable(
     /** The day that the rule took for "today", and where that was. Null on older runs: they used the UTC day. */
     today: text(),
     time_zone: text(),
+    /** Amounts to read that the rule does not use yet. Null on an ordinary run. */
+    also_read: json(ExtraAmounts, "runs.also_read"),
   },
   (t) => [
     uniqueIndex("runs_dedupe")

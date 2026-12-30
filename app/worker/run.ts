@@ -31,6 +31,8 @@ import {
   type StoredWorkflow,
 } from "./db"
 import { asRefusal, type Refusal } from "./errors"
+import { nameAmounts } from "./helper"
+import type { ExtraAmount } from "../shared/helper-types"
 import {
   createRun,
   createTest,
@@ -254,6 +256,20 @@ export class RunRunner extends DurableObject<Env> {
     }
   }
 
+  /** The rule helper names the amounts on the example papers. Here, because only here may pictures be handled. */
+  async look(
+    workflowId: string,
+    testIds: string[],
+    by: Counted | null
+  ): Promise<{ extras: ExtraAmount[] } | Refused> {
+    try {
+      const workflow = await getWorkflow(this.env, workflowId)
+      return await nameAmounts(this.env, workflow, testIds, by)
+    } catch (error) {
+      return refusedFor(error)
+    }
+  }
+
   // -------------------------------------------------------------- the answer to an email whose papers were refused
   async sendAnswer(answer: Answer): Promise<void> {
     this.ctx.storage.kv.put("answer", answer)
@@ -357,16 +373,22 @@ export class RunRunner extends DurableObject<Env> {
     const of = (document: string) =>
       sheets.filter((s) => s.file.document === document)
 
+    const also = run.also_read?.map((e) => e.field)
     const readings = await this.#step(run, "read", async () => {
       const known = def.documents.flatMap(({ key }) =>
         of(key).map((sheet, i) => ({ sheet, document: key, page: i + 1 }))
       )
       const pages = await inParallel(known, ({ sheet, document, page }) =>
         this.#once(`page:${sheet.file.id}:${sheet.page}`, async () =>
-          readPage(model, def, { document, page, image: await image(sheet) })
+          readPage(model, def, {
+            document,
+            page,
+            image: await image(sheet),
+            also,
+          })
         )
       )
-      return [mergePages(def, pages), plural(pages.length, "page")]
+      return [mergePages(def, pages, also), plural(pages.length, "page")]
     })
 
     const pairs = matchesNeeded(def)

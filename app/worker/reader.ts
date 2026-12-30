@@ -82,8 +82,17 @@ export interface PageReading {
 }
 
 const isTable = (f: Field): f is TableField => f.type === "table"
-const neededFrom = (def: WorkflowDefinition, document: string) =>
-  fieldsUsed(def).filter((f) => documentOf(f.name) === document)
+/** What the rule needs of this paper, and after it the other amounts that were asked for. */
+function neededFrom(
+  def: WorkflowDefinition,
+  document: string,
+  also: ScalarField[] = []
+): Field[] {
+  const own = (f: Field) => documentOf(f.name) === document
+  const rule = fieldsUsed(def).filter(own)
+  const taken = new Set(rule.map((f) => f.name))
+  return [...rule, ...also.filter((f) => own(f) && !taken.has(f.name))]
+}
 
 const CELL = object({
   status: oneOf("found", "missing", "unreadable", "ambiguous"),
@@ -133,9 +142,20 @@ function readPrompt(
 export async function readPage(
   model: Model,
   def: WorkflowDefinition,
-  { document, page, image }: { document: string; page: number; image: Image }
+  {
+    document,
+    page,
+    image,
+    also,
+  }: {
+    document: string
+    page: number
+    image: Image
+    /** Amounts to read although the rule does not use them. */
+    also?: ScalarField[]
+  }
 ): Promise<PageReading> {
-  const needed = neededFrom(def, document)
+  const needed = neededFrom(def, document, also)
   const tables = needed.filter(isTable)
   const scalars = needed.filter((f): f is ScalarField => !isTable(f))
   // A paper used only for questions has nothing to read
@@ -209,7 +229,8 @@ function upToDate(reading: PageReading): PageReading {
 
 export function mergePages(
   def: WorkflowDefinition,
-  saved: PageReading[]
+  saved: PageReading[],
+  also: ScalarField[] = []
 ): Readings {
   const pages = saved.map(upToDate)
   const readings: Readings = { cells: {}, tables: {}, missingDocuments: [] }
@@ -218,9 +239,18 @@ export function mergePages(
       .filter((p) => p.document === key)
       .sort((a, b) => a.page - b.page)
     if (!own.length) readings.missingDocuments.push(key)
-    const needed = neededFrom(def, key)
-    const style = numberStyle(own.flatMap((p) => numbersOn(p, needed)))
-    const parse = (type: FieldType, raw: RawCell, page: number): Cell => ({
+    const needed = neededFrom(def, key, also)
+    const rule = neededFrom(def, key)
+    const styleFrom = (fields: Field[]) =>
+      numberStyle(own.flatMap((p) => numbersOn(p, fields)))
+    // The rule's values are parsed as if nothing else had been read, so an extra amount never changes a verdict
+    const [ruleStyle, anyStyle] = [styleFrom(rule), styleFrom(needed)]
+    const parse = (
+      type: FieldType,
+      raw: RawCell,
+      page: number,
+      style = ruleStyle
+    ): Cell => ({
       ...parseCell(
         type,
         raw.status,
@@ -229,13 +259,14 @@ export function mergePages(
       ),
       page,
     })
-    for (const f of needed) {
+    for (const [i, f] of needed.entries()) {
+      const style = i < rule.length ? ruleStyle : anyStyle
       if (isTable(f)) readings.tables[f.name] = mergeTable(f, own, parse)
       else
         readings.cells[f.name] = mergeCells(
           f.type,
           own.map((p) =>
-            parse(f.type, p.answer?.fields[f.name] ?? UNREADABLE, p.page)
+            parse(f.type, p.answer?.fields[f.name] ?? UNREADABLE, p.page, style)
           )
         )
     }

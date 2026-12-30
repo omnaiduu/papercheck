@@ -12,6 +12,7 @@ import {
 } from "drizzle-orm"
 import { alias, type SQLiteColumn } from "drizzle-orm/sqlite-core"
 import { z } from "zod"
+import { fieldsUsed } from "../shared/derive"
 import { explain } from "../shared/explain"
 import {
   Action as ActionShape,
@@ -39,6 +40,7 @@ import { eachIn, isValue, listed, orm } from "./orm"
 import { r, runListed, runShown, t, testShown } from "./samples"
 import {
   deliveries,
+  ExtraAmounts,
   files,
   readable,
   readJson,
@@ -429,6 +431,21 @@ export async function getRun(env: Env, id: string): Promise<RunRow> {
 export const resultOf = (run: Pick<RunRow, "result">): RunResult =>
   run.result ?? { readings: null, matches: [], answers: [], evaluation: null }
 
+/** The amounts read for the rule helper are shown by `tests.examples` only, which knows whose labels they are. */
+function withoutExtras(run: RunRow): RunResult {
+  const result = resultOf(run)
+  const { readings } = result
+  if (!run.also_read || !readings) return result
+  const used = new Set(fieldsUsed(run.definition).map((f) => f.name))
+  const extra = new Set(
+    run.also_read.map((e) => e.field.name).filter((name) => !used.has(name))
+  )
+  const cells = Object.fromEntries(
+    Object.entries(readings.cells).filter(([name]) => !extra.has(name))
+  )
+  return { ...result, readings: { ...readings, cells } }
+}
+
 const fileRows = (env: Env, runId: string) =>
   orm(env)
     .select({
@@ -555,7 +572,7 @@ export async function runDetail(
       })),
     })),
     steps,
-    ...resultOf(run),
+    ...withoutExtras(run),
     deliveries: sent.map((d) => deliveryFor(all, d)),
     review: run.review,
     error: run.error,
@@ -582,7 +599,11 @@ export async function testRows(
   workflowId: string
 ): Promise<TestRow[]> {
   const rows = await orm(env)
-    .select({ ...getTableColumns(t), files: asText(t.files) })
+    .select({
+      ...getTableColumns(t),
+      files: asText(t.files),
+      extras: asText(t.extras),
+    })
     .from(t)
     .where(and(eq(t.workflow_id, workflowId), testShown(viewer)))
     .orderBy(t.created_at, sql`rowid`)
@@ -590,6 +611,7 @@ export async function testRows(
   return readable(rows, (row) => ({
     ...row,
     files: readJson(TestFiles, row.files, "test_cases.files"),
+    extras: readJson(ExtraAmounts, row.extras, "test_cases.extras"),
   }))
 }
 

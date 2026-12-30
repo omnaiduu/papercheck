@@ -1,7 +1,12 @@
 /** What the website changes. Here and not beside the routes, so that the routes can move without the queries. */
 import { and, eq, inArray, or, sql } from "drizzle-orm"
 import { nanoid } from "nanoid"
-import type { Explanation, Review, WorkflowDefinition } from "../shared/types"
+import type {
+  Explanation,
+  Review,
+  Verdict,
+  WorkflowDefinition,
+} from "../shared/types"
 import { now, type RunResult } from "./db"
 import { notFound } from "./errors"
 import { emailToken } from "./guests"
@@ -129,6 +134,13 @@ export const saveReview = (
     .update(runs)
     .set({ review, result, needs_review: false })
     .where(eq(runs.id, runId))
+    .run()
+
+export const setExpected = (env: Env, id: string, expected: Verdict) =>
+  orm(env)
+    .update(test_cases)
+    .set({ expected })
+    .where(eq(test_cases.id, id))
     .run()
 
 export const deleteTest = (env: Env, id: string) =>

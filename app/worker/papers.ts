@@ -135,6 +135,14 @@ export async function storePapers(
   return stored.map(({ id, name, document }) => ({ id, name, document }))
 }
 
+/** For a paper that is its own only page image, so nothing has to be drawn. */
+export async function storeAsPage(env: Env, id: string, image: Image) {
+  await env.FILES.put(pageKey(id, 1), image.bytes, {
+    httpMetadata: { contentType: image.mime },
+  })
+  await orm(env).update(files).set({ pages: 1 }).where(eq(files.id, id)).run()
+}
+
 /** No run and no test uses the file with this id. */
 export const unused = (id: SQLiteColumn) =>
   sql`NOT EXISTS (SELECT 1 FROM ${run_files} WHERE ${run_files.file_id} = ${id})
