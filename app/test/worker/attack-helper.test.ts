@@ -140,6 +140,53 @@ it("a named amount that the model declares as a number is money, as it was read"
   })
 })
 
+describe("a draft with a bare discount", () => {
+  const draft = (formula: object) => ({
+    kind: "draft",
+    message: "Here.",
+    draft: {
+      name: "Receipts",
+      sentence: "The discount is at most 1,000.",
+      documents: [
+        { key: "receipt", label: "Receipt", description: "A receipt" },
+      ],
+      fields: [
+        { name: "receipt.discount", type: "money", description: "Discount" },
+      ],
+      formula,
+      actions: [],
+    },
+  })
+  const D = { field: "receipt.discount" }
+  const BARE = draft({ le: [D, { const: 1000 }] })
+  const WRAPPED = draft({ le: [{ taken_off: D }, { const: 1000 }] })
+  const ask = () =>
+    json<ChatReply>(
+      asOwner(
+        ...mutate("chat", {
+          messages: [
+            { role: "user", content: "The discount is at most 1,000." },
+          ],
+        })
+      )
+    )
+
+  it("is sent back to the model with the reason", async () => {
+    const model = scripted({ chat: (_, n) => (n ? WRAPPED : BARE) })
+    setModelForTests(model)
+    const data = await ask()
+    expect(data.draft!.formula).toEqual(WRAPPED.draft.formula)
+    expect(model.calls[1]!.prompt).toContain("receipt.discount is a discount")
+  })
+
+  it("is given up when the second is bare too", async () => {
+    setModelForTests(scripted({ chat: () => BARE }))
+    const data = await ask()
+    expect(data.draft).toBeNull()
+    expect(data.message).toContain("I could not turn that into a rule")
+  })
+})
+
 describe("odd bodies of /api/chat", () => {
   it.each([
     ["not an object", null],

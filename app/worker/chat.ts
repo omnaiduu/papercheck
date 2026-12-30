@@ -1,5 +1,6 @@
 /** Turns a person's sentence into a workflow, or asks one question. Code checks every draft and writes the explanation. */
 import { z } from "zod"
+import { bareDiscounts } from "../shared/discount-guard"
 import { explain } from "../shared/explain"
 import {
   borrowedNumbers,
@@ -143,6 +144,7 @@ function check(answer: unknown, talk: Talk): Checked {
     : result.definition
   const errors = [
     ...inventedTargets(definition, talk),
+    ...signedDiscounts(definition, examples),
     ...(examples ? copiedNumbers(definition, examples, talk) : []),
   ]
   if (errors.length) return { errors }
@@ -193,6 +195,20 @@ function copiedNumbers(
   return borrowedNumbers(def, examples, typed).map(
     (n) =>
       `The number ${n} was read from an example paper, and the person never typed it. Do not put it in the rule: compare amounts of the paper with each other, or ask the person for the limit.`
+  )
+}
+
+/** So that no new rule adds a discount back because it is printed with a minus. */
+function signedDiscounts(def: WorkflowDefinition, examples: Example[] = []) {
+  const named = examples
+    .flatMap((x) => x.extras)
+    .filter((e) => e.kind === "discount")
+  return bareDiscounts(
+    def,
+    named.map((e) => e.field.name)
+  ).map(
+    (name) =>
+      `The field ${name} is a discount: give it type "money" and use it only inside {"taken_off":...}, or in "present" and "missing".`
   )
 }
 

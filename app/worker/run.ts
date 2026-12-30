@@ -31,7 +31,7 @@ import {
   type StoredWorkflow,
 } from "./db"
 import { asRefusal, type Refusal } from "./errors"
-import { nameAmounts } from "./helper"
+import { nameAmounts, trySamples } from "./helper"
 import type { ExtraAmount } from "../shared/helper-types"
 import {
   createRun,
@@ -265,6 +265,18 @@ export class RunRunner extends DurableObject<Env> {
     try {
       const workflow = await getWorkflow(this.env, workflowId)
       return await nameAmounts(this.env, workflow, testIds, by)
+    } catch (error) {
+      return refusedFor(error)
+    }
+  }
+
+  /** The sample receipts for one person. Here, because copying and working them out is too heavy for a request. */
+  async trySamples(
+    by: Counted | null,
+    zone: string | null
+  ): Promise<{ workflowId: string } | Refused> {
+    try {
+      return await trySamples(this.env, by, zone)
     } catch (error) {
       return refusedFor(error)
     }
