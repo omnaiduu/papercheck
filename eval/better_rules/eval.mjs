@@ -17,6 +17,7 @@ const REPO = resolve(HERE, "../..")
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"))
 const FIXED = readJson(join(HERE, "fixed.json"))
 const MANIFEST = process.env.MANIFEST ?? join(HERE, "manifest.json")
+const MORE = readJson(join(HERE, "more.json")) // groups M and D, made by make_more_pages.py
 const { build } = createRequire(join(REPO, "app/package.json"))("esbuild")
 const sha = (data) => createHash("sha256").update(data).digest("hex")
 
@@ -60,12 +61,49 @@ const RULES = {
     fields: PUBLIC.fields, formula: () => ({ and: [PUBLIC.formula, { ask: ASK }] }),
   },
 }
+/** Group M: a bill over three account sheets. */
+const ACCOUNT = [{ key: "account", label: "Supply account sheet", description: "A sheet of an account that lists goods supplied" }]
+const LINES = { ...ITEMS, name: "account.items" }
+const BILLED = { name: "account.total", type: "money", description: "Total billed for the account" }
+const lines = { sum: { table: "account.items", col: "amount" } }, billed = { field: "account.total" }
+/** Group D: receipts with a discount. */
+const DISCOUNTS = {
+  name: "receipt.discounts", type: "table", description: "Discounts taken off, one row for each discount amount", itemColumn: "name",
+  columns: [{ name: "name", type: "text", description: "Words printed for the discount" }, { name: "amount", type: "money", description: "Amount taken off, not the percent" }],
+}
+const bought = { sum: { table: "receipt.items", col: "amount" } }, off = { sum: { table: "receipt.discounts", col: "amount" } }
+const lessDiscount = (discount) => ({
+  sentence: () => "The items minus the discount must be equal to the total to pay.",
+  fields: [ITEMS, DISCOUNTS, TOTAL], formula: () => ({ eq: [{ sub: [bought, discount] }, total] }),
+})
+Object.assign(RULES, {
+  m_simple: {
+    sentence: (limit) => `The items must add up to at most ${limit}.`,
+    documents: ACCOUNT, fields: [LINES], formula: (limit) => ({ le: [lines, { const: limit }] }),
+  },
+  m_better: {
+    sentence: (limit) => `The items must add up to the total to pay, and the total to pay must be at most ${limit}.`,
+    documents: ACCOUNT, fields: [LINES, BILLED], formula: (limit) => ({ and: [{ eq: [lines, billed] }, { le: [billed, { const: limit }] }] }),
+  },
+  d_simple: { sentence: () => "The items must add up to the total to pay.", fields: PUBLIC.fields, formula: () => ({ eq: [bought, total] }) },
+  d_better: lessDiscount(off),
+  /** The same reading, with the discount taken as off whatever its sign. No requests of its own. */
+  d_any_sign: lessDiscount({ max: [off, { sub: [{ const: 0 }, off] }] }),
+})
+const M_CASES = { complete: 3, "last page missing": 2 } // how many of the three sheets are sent
+const M_RULES = ["m_simple", "m_better"], D_RULES = ["d_simple", "d_better", "d_any_sign"]
+const M_EXPECTED = { complete: "problem", "last page missing": "not_sure" }
+const D_EXPECTED = { d_simple: "problem", d_better: "pass", d_any_sign: "pass" }
+const mPages = () => MORE.M.flatMap((b) => b.pages.map((p) => ({ ...p, limit: b.limit })))
 /** Each list of requests is one request per page. The order is the priority: if time or money runs out, the last are dropped. */
 const LISTS = {
-  old_ask: { old: true },
-  elaborate: { reads: "elaborate" },
-  total: { reads: "visible" },
-  ask: {},
+  old_ask: { pages: (of) => of.old },
+  elaborate: { pages: (of) => of.pages, reads: "elaborate" },
+  total: { pages: (of) => of.pages, reads: "visible" },
+  ask: { pages: (of) => of.pages },
+  m_read: { pages: mPages, reads: "m_better" }, // one reading of each sheet serves both rules and both cases
+  d_simple: { pages: () => MORE.D, reads: "d_simple" },
+  d_better: { pages: () => MORE.D, reads: "d_better" },
 }
 const ARMS = ["elaborate", "visible"]
 /** The expected answers on U (untouched), H (total line covered) and X (cut under the subtotal). */
@@ -101,7 +139,7 @@ async function loadApp() {
 function definition(app, arm, limit) {
   const rule = RULES[arm]
   const checked = app.validateDefinition({
-    name: `Receipt ${arm}`, sentence: rule.sentence(limit), documents: PUBLIC.documents,
+    name: `Receipt ${arm}`, sentence: rule.sentence(limit), documents: rule.documents ?? PUBLIC.documents,
     fields: rule.fields, formula: rule.formula(limit), actions: [],
   })
   if (!checked.ok) throw new Error(`${arm}: ${checked.errors.join("; ")}`)
@@ -110,7 +148,7 @@ function definition(app, arm, limit) {
 
 // ---------------------------------------------------------------- one page: the same calls as in worker/run.ts
 const judge = (app, def, readings, answers = []) => app.evaluate(def, { readings, matches: [], answers, today: "2026-12-30" }).verdict
-const readPage = (app, def, image, complete) => app.readPage({ complete }, def, { document: "receipt", page: 1, image })
+const readPage = (app, def, image, complete, page = 1) => app.readPage({ complete }, def, { document: def.documents[0].key, page, image })
 const askPage = (app, image, complete) => app.answerAsk({ complete }, ASK, [image])
 const reading = async (app, arm, limit, image, complete) => {
   const def = definition(app, arm, limit)
@@ -145,13 +183,13 @@ async function buildRun(work) {
   const app = await loadApp(), run = join(work, "run"), pages = newPages(), old = oldPages()
   const from = process.env.OLD_PAGES ?? resolve(work, "../../field-doubt/pages")
   for (const p of old) writeFileSync(join(work, "pages", p.page), readFileSync(join(from, p.old_file)))
-  const images = imagesOf(work, [...pages, ...old])
+  const images = imagesOf(work, [...pages, ...old, ...mPages(), ...MORE.D])
   mkdirSync(run, { recursive: true })
   const lines = (name, list) => writeFileSync(join(run, name), list.map((r) => JSON.stringify(r) + "\n").join(""))
   let all = 0
   for (const [name, how] of Object.entries(LISTS)) {
     const list = []
-    for (const p of how.old ? old : pages) list.push(await request(app, name, p, images.get(p.id)))
+    for (const p of how.pages({ pages, old })) list.push(await request(app, name, p, images.get(p.id)))
     // The limit is only in the formula: the model is asked the same on every page of a list
     if (new Set(list.map((r) => JSON.stringify([r.prompt, r.schema, r.max_tokens]))).size !== 1) throw new Error(`${name}: requests differ`)
     lines(`${name}.jsonl`, list)
@@ -209,6 +247,59 @@ async function judgeAll(app, pages, old, complete) {
     out.old_elaborate.push(row(p, s, s && a ? judge(app, definition(app, "old_elaborate", 0), s.readings, [a]) : "not_sure", { ask: a?.answer ?? "no answer" }))
   }
   return out
+}
+async function judgeMore(app, complete) {
+  const image = { mime: "image/jpeg", bytes: new Uint8Array() }
+  const out = Object.fromEntries([...M_RULES, ...D_RULES].map((a) => [a, []]))
+  for (const bill of MORE.M) {
+    const def = definition(app, "m_better", bill.limit), sheets = []
+    for (const [i, p] of bill.pages.entries())
+      sheets.push(await orNull(app, readPage(app, def, image, (r) => complete(`m_read/${p.id}`, r), i + 1)))
+    for (const [name, sent] of Object.entries(M_CASES))
+      for (const arm of M_RULES) {
+        const some = sheets.slice(0, sent), rule = definition(app, arm, bill.limit)
+        const readings = some.every(Boolean) ? app.mergePages(def, structuredClone(some)) : null
+        out[arm].push({
+          id: bill.id, case: name, verdict: readings ? judge(app, rule, readings) : "not_sure",
+          total_read: readings?.cells["account.total"].source ?? readings?.cells["account.total"].status ?? "no answer",
+          rows_read: readings?.tables["account.items"].rows.length ?? 0,
+        })
+      }
+  }
+  for (const p of MORE.D)
+    for (const arm of ["d_simple", "d_better"]) {
+      const run = await orNull(app, reading(app, arm, 0, image, (r) => complete(`${arm}/${p.id}`, r)))
+      for (const judged of arm === "d_simple" ? [arm] : ["d_better", "d_any_sign"])
+        out[judged].push({
+          id: p.id, verdict: run ? judge(app, definition(app, judged, 0), run.readings) : "not_sure", read: read(run),
+          items_read: run?.readings.tables["receipt.items"].rows.map((r) => r.amount.source) ?? [],
+          discounts_read: run?.readings.tables["receipt.discounts"]?.rows.map((r) => r.amount.source) ?? [],
+        })
+    }
+  return out
+}
+/** Groups M and D: counts only, no marks. */
+function moreMarkdown(more) {
+  const out = []
+  const head = (first, names) => out.push(`| ${first} | ${names.join(" | ")} |`, `|---|${names.map(() => "---|").join("")}`)
+  const n = (rows, v) => rows.filter((r) => r.verdict === v).length
+  out.push("", "## Group M: the last page is left out", "")
+  head("Case (expected)", M_RULES)
+  for (const [name, want] of Object.entries(M_EXPECTED))
+    out.push(`| ${name} (${want}): pass / problem / not sure | ${M_RULES.map((a) => {
+      const rows = more[a].filter((r) => r.case === name)
+      return ["pass", "problem", "not_sure"].map((v) => n(rows, v)).join(" / ")
+    }).join(" | ")} |`)
+  out.push("")
+  head("Bill, case", [...M_RULES, "total read"])
+  more.m_simple.forEach((r, i) => out.push(`| ${r.id}, ${r.case} | ${r.verdict} | ${more.m_better[i].verdict} | ${more.m_better[i].total_read} |`))
+  out.push("", "## Group D: a printed discount", "", "`d_any_sign` is the reading of `d_better` judged with the sign of the discount ignored.", "")
+  head("Verdict", D_RULES)
+  for (const v of ["pass", "problem", "not_sure"]) out.push(`| ${v} | ${D_RULES.map((a) => n(more[a], v)).join(" | ")} |`)
+  out.push("")
+  head("Receipt", [...D_RULES, "discounts read"])
+  more.d_simple.forEach((r, i) => out.push(`| ${r.id} | ${r.verdict} | ${more.d_better[i].verdict} | ${more.d_any_sign[i].verdict} | ${more.d_better[i].discounts_read.join("; ")} |`))
+  return out.join("\n") + "\n"
 }
 function wilson(k, n) {
   if (!n) return [0, 1]
@@ -291,10 +382,10 @@ function markdown(report) {
     const e = report.old.old_elaborate.pages[i]
     out.push(`| ${r.id}${r.covered ? " (covered)" : ""} | ${r.verdict} | ${e.verdict} | ${e.ask} |`)
   })
-  return out.join("\n") + "\n"
+  return out.join("\n") + "\n" + moreMarkdown(report.more)
 }
-function reportOf(rows, missing) {
-  const report = { app: FIXED.app, missing, marks: FIXED.marks, arms: {}, old: {} }
+function reportOf(rows, more, missing) {
+  const report = { app: FIXED.app, missing, marks: FIXED.marks, arms: {}, old: {}, more }
   for (const arm of ARMS) report.arms[arm] = { ...measure(arm, rows[arm]), pages: rows[arm] }
   report.simple = { marks: measure("elaborate", rows.simple).marks, pages: rows.simple }
   report.simple.marks.U_right = count(rows.simple.filter((r) => r.group === "U"), (r) => r.verdict === "problem")
@@ -303,17 +394,18 @@ function reportOf(rows, missing) {
 }
 async function score(work, results) {
   const pages = newPages(), old = oldPages()
-  imagesOf(work, [...pages, ...old])
+  imagesOf(work, [...pages, ...old, ...mPages(), ...MORE.D])
   const app = await loadApp(), saved = new Map(), missing = new Set()
   for (const file of readdirSync(results).filter((f) => f.endsWith("results.jsonl")))
     for (const r of resultLines(join(results, file))) if (r.status !== "not_run") saved.set(r.id, r)
-  const rows = await judgeAll(app, pages, old, async (id) => {
+  const complete = async (id) => {
     const got = saved.get(id)
     if (!got) missing.add(id)
     if (typeof got?.raw !== "string") throw new app.ModelError("failed", got?.error)
     return { text: got.raw, finish: got.finish_reason ?? "stop" }
-  })
-  const report = reportOf(rows, [...missing])
+  }
+  const rows = await judgeAll(app, pages, old, complete), more = await judgeMore(app, complete)
+  const report = reportOf(rows, more, [...missing])
   writeFileSync(join(results, "report.json"), JSON.stringify(report, null, 1) + "\n")
   writeFileSync(join(results, "report.md"), markdown(report))
   console.log(markdown(report))
@@ -348,6 +440,53 @@ function madeUp(p, schema, { careless = false, tax: saysTax, ask }) {
   const rows = p.items.map(([item, amount]) => ({ item: { status: "found", value: item }, amount: found(amount) }))
   const tables = schema.properties.tables.properties["receipt.items"] ? { "receipt.items": { rows, doubt: "", status: "found" } } : {}
   return JSON.stringify({ fields, tables })
+}
+/** Made-up answers for a sheet (M) or a discount receipt (D). A careful reader copies what is printed.
+ *  `invent`: on the second sheet, give the sum of the rows seen so far as the total. `unsigned`: drop the minus. */
+function madeUpMore(id, schema, { invent = false, unsigned = false } = {}) {
+  const [list, page] = id.split("/")
+  const commas = (n) => n.toLocaleString("en-US")
+  const table = (rows) => ({ rows, doubt: "", status: rows.length ? "found" : "missing" })
+  const row = (key, name, amount) => ({ [key]: { status: "found", value: name }, amount: { status: "found", value: amount } })
+  if (list === "m_read") {
+    const bill = MORE.M.find((b) => b.pages.some((p) => p.id === page)), n = bill.pages.findIndex((p) => p.id === page)
+    const total = n === 2 ? found(bill.total) : invent && n === 1 ? found(bill.partial) : not("missing")
+    return JSON.stringify({ fields: { "account.total": total },
+      tables: { "account.items": table(bill.pages[n].items.map(([name, a]) => row("item", name, commas(a)))) } })
+  }
+  const p = MORE.D.find((x) => x.id === page)
+  const tables = { "receipt.items": table(p.items.map(([name, a]) => row("item", name, commas(a)))) }
+  if (schema.properties.tables.properties["receipt.discounts"])
+    tables["receipt.discounts"] = table(p.discounts.map((d) => row("name", "Discount", unsigned ? d.replaceAll("-", "") : d)))
+  return JSON.stringify({ fields: { "receipt.total": found(p.total) }, tables })
+}
+async function checkMore(app, same) {
+  same("M: 6 bills of 3 sheets; D: 12 receipts", [MORE.M.length, MORE.M.every((b) => b.pages.length === 3), MORE.D.length], [6, true, 12])
+  const add = (list) => list.reduce((a, [, n]) => a + n, 0)
+  same("M: sheets add up to the total, and the limit lies between the sum without the last sheet and the total", MORE.M.filter((b) =>
+    !(add(b.pages.flatMap((p) => p.items)) === b.total && add(b.pages.slice(0, 2).flatMap((p) => p.items)) === b.partial &&
+      b.partial < b.limit && b.limit < b.total)).map((b) => b.id), [])
+  same("D: items minus discounts = total", MORE.D.filter((p) =>
+    add(p.items) - p.discounts.reduce((a, d) => a + Number(d.replace(/[-,]/g, "")), 0) !== p.total).map((p) => p.id), [])
+  const run = (how) => judgeMore(app, async (id, r) => ({ text: madeUpMore(id, r.schema, how), finish: "stop" }))
+  const good = await run({})
+  const all = (rows, name) => [...new Set(rows.filter((r) => r.case === name).map((r) => r.verdict))]
+  same("M complete, perfect reading: problem under both rules", M_RULES.map((a) => all(good[a], "complete")), [["problem"], ["problem"]])
+  // Known before the run: the app cannot know that a sheet is missing unless the rule needs something from it
+  same("M last sheet missing, perfect reading: simple passes (wrong), better is not sure", M_RULES.map((a) => all(good[a], "last page missing")), [["pass"], ["not_sure"]])
+  const but = (rows, want) => Object.fromEntries(rows.filter((r) => r.verdict !== want).map((r) => [r.id.slice(2), r.verdict]))
+  // Known before the run: two equal rows in a row (R180) and a minus behind the number (R149) are "not sure"
+  same("D, perfect reading, simple: problem but for", but(good.d_simple, "problem"), { R180: "not_sure" })
+  const negative = ["V8", "T61", "R20", "R33", "R63", "R77", "R156", "R167", "R173"].map((id) => [id, "problem"])
+  same("D, signs copied as printed, better: pass but for", but(good.d_better, "pass"),
+    Object.fromEntries(MORE.D.map((p) => p.id.slice(2)).flatMap((id) => id === "R149" || id === "R180" ? [[id, "not_sure"]] : negative.filter(([n]) => n === id))))
+  same("D, signs copied, sign ignored: pass but for", but(good.d_any_sign, "pass"), { R149: "not_sure", R180: "not_sure" })
+  const unsigned = await run({ unsigned: true, invent: true })
+  same("D, minus dropped by the reader, better: pass but for", but(unsigned.d_better, "pass"), { R180: "not_sure" })
+  same("M, a reader that invents the total on sheet 2 makes the better rule pass", all(unsigned.m_better, "last page missing"), ["pass"])
+  const none = await judgeMore(app, async () => ({ text: "{", finish: "length" }))
+  same("M and D, broken answers are not sure", Object.values(none).flat().filter((r) => r.verdict !== "not_sure").length, 0)
+  return good
 }
 async function check() {
   const app = await loadApp()
@@ -407,7 +546,7 @@ async function check() {
   const none = await judgeAll(app, pages, old, async () => ({ text: "{", finish: "length" }))
   same("broken answers on the new pages are never pass or problem",
     ["elaborate", "visible", "simple"].filter((a) => none[a].some((r) => r.verdict !== "not_sure")), [])
-  markdown(reportOf(good, []))
+  markdown(reportOf(good, await checkMore(app, same), []))
 }
 
 const [command, a, b] = process.argv.slice(2)

@@ -21,6 +21,25 @@ prevent the wrong "pass", or does the reader need a change?
 
 Right answers: U "problem"; H and X "not sure" (`visible` may also say "problem"). Only "pass" is unsafe.
 
+## Two more groups: no marks, expected answers fixed before the run
+
+`more.json`, made by `make_more_pages.py`.
+
+- M, last sheet forgotten: 6 invented account bills of 3 sheets; the total is on sheet 3. Sent complete, and
+  without sheet 3. Simple: "items at most LIMIT". Better: "items add up to the total, total at most LIMIT". No
+  subtotal or tax is printed. Expected: complete "problem"; without sheet 3 "not sure", "pass" is wrong. Each
+  sheet is read once.
+- D, discount: 12 receipts where items minus discount is the total. Simple: "items add up to the total" (expected
+  "problem", a needless one). Better: "items minus discount equal the total" (expected "pass"). Discounts are
+  read as a list, because most receipts print several. `d_any_sign` judges the same reading ignoring the sign.
+
+Known before the run, with a reader that copies what is printed (`check` shows it):
+
+- M: the simple rule passes every bill with a missing sheet. The app only misses what a rule needs.
+- D: 9 receipts print the discount with a minus, so "items minus discount" adds it and says "problem". A minus
+  behind the number ("800-", R149) and two equal rows in a row (R180) give "not sure".
+- D: 7 of the 12 are from one bakery.
+
 ## Marks, fixed before the run
 
 Per arm: wrong "pass" on H and X together at most 1 of 30; right on U at least 13 of 15; wrong verdict on U at
@@ -36,6 +55,7 @@ The O pages were picked because they failed. These receipts are then seen and ca
 
 In `eval/better_rules`, with `W` a folder outside the repository that holds `pages/`:
 
+    $PYTHON -I make_more_pages.py $W        # M and D pictures; needs poppler and $W/dl, see make_pages.py
     node eval.mjs check                     # free
     node eval.mjs build $W                  # copies the O pictures from $W/../../field-doubt/pages
     cd ../runner
