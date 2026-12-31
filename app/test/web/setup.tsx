@@ -1,5 +1,5 @@
 // @ts-expect-error The types of Node are left out of the website on purpose.
-import { File } from "node:buffer"
+import { Blob, File } from "node:buffer"
 import { QueryClientProvider } from "@tanstack/react-query"
 import { RouterProvider, createMemoryHistory } from "@tanstack/react-router"
 import { cleanup, configure, render } from "@testing-library/react"
@@ -33,6 +33,8 @@ vi.stubGlobal(
 const form = await new Response(new URLSearchParams()).formData()
 vi.stubGlobal("FormData", form.constructor)
 vi.stubGlobal("File", File)
+// Of the same make as File: since Node 24 a File does not take the blob of jsdom, and holds "[object Blob]"
+vi.stubGlobal("Blob", Blob)
 vi.stubGlobal("scrollTo", () => {})
 Element.prototype.scrollIntoView = () => {}
 Element.prototype.hasPointerCapture = () => false

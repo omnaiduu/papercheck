@@ -42,6 +42,7 @@ import { usePapers } from "@/hooks/use-papers"
 import { api } from "@/lib/api"
 import { chatTransport } from "@/lib/chat"
 import { refreshWorkflow, workflowQuery, workflowsQuery } from "@/lib/queries"
+import { loadPaper } from "@/lib/samples"
 
 const LEAVE = ["leave-signed.png", "leave-over-balance.png"]
 
@@ -215,12 +216,7 @@ export function Builder({
   })
   /** Two invented leave forms, added like the person's own papers and sent at once. */
   const leave = async () => {
-    const files = await Promise.all(
-      LEAVE.map(async (file) => {
-        const answer = await fetch(`/samples/${file}`)
-        return new File([await answer.blob()], file, { type: "image/png" })
-      })
-    )
+    const files = await Promise.all(LEAVE.map(loadPaper))
     const ids = await add(files)
     if (ids.length) say("", ids)
   }
