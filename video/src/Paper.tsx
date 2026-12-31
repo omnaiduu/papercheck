@@ -69,7 +69,7 @@ const Rule: React.FC<{ y: number; h?: number; color?: string }> = ({ y, h = 2, c
   <div style={{ position: "absolute", left: 64, right: 64, top: y, height: h, background: color }} />
 );
 
-const GRAIN = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='0.09'/></svg>")`;
+export const GRAIN = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='0.09'/></svg>")`;
 
 const BLOB = "M55 70C70 30 120 44 150 26c34-20 70 6 108 4 46-2 92 22 88 62-3 30-34 34-42 58-10 30-52 46-86 36-30-9-44 22-86 18-40-4-42-34-68-44-30-12-20-60-9-90Z";
 

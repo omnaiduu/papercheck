@@ -684,3 +684,9 @@ Asked by the owner, in the background, free. The owner's idea works on papers th
 ## 31 December 2026 — Cleanup of the repository
 
 Removed what nothing used: the old reply stream of the chat (`shared/chat-stream.ts`), two helper functions of the earlier rule helper (`tryRule`, `loosened`) with their two tests, an unused screen component (`ui/item.tsx`), three unused types, two developer-tool packages, and documents that were overtaken (the first blog draft, the writer's notes, the plan for the rule helper, the trial code of the type research). All of it is in the git history. The handoff was shortened and the READMEs corrected.
+
+## 31 December 2026 — Four short films in the post
+
+The owner liked the lead film and asked for more like it. One agent chose the ideas and edited the text, another made the films, each checked frame by frame: the ten desks, the doubt that shrinks from the page to the value, the total under the fold, and the check that code joins to the rule. 10 to 14 seconds, silent, under 1 MB each, storyboards within the tested facts. The text now says how the chat works, why this model, why one check at a time and what comes next, at the same length. It also corrects one thing: on the folded receipt 53,000 is printed on two other lines, so we do not know which one the model copied.
+
+The receipt photo of the fold film is not in the repository. `video/render.sh clips` makes the four.
