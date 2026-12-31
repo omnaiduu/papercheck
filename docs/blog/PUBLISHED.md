@@ -8,7 +8,7 @@ I had built an app that could catch a bad bill and could not approve a cake. Thi
 
 [Try the live demo](https://papercheck.omnaidu.com) · [Code on GitHub](https://github.com/omnaiduu/papercheck)
 
-*The film above is an animation with invented papers, 53 seconds, no sound.*
+*The film is an animation with invented papers, 53 seconds, no sound.*
 
 :::callout{tone="result" title="In short"}
 - **What I built:** papercheck. You write a rule in plain English, send a PDF or a photo, and get Pass, Problem or Not sure.
@@ -75,9 +75,13 @@ It had a price. With a covered item row, 3 of 40 pages passed, and with a covere
 
 ## The fold hid the total. The model answered anyway
 
-On one of those pages a fold covers the total, and just above it sits "sub total 53,000". The model answered that the total is 53,000 and marked it as found.
+On one of those pages a fold covers the total, and just above it sits "sub total 53,000". The model replied:
 
-This was not a one-off. Six of the pages with a covered total also had a subtotal printed, and on all six the model took another line. On the 14 pages without a subtotal it never did. On the folded page the number was even right, but only because subtotal and total happened to be equal.
+```json
+{ "receipt.total": { "status": "found", "value": "53,000" } }
+```
+
+This was not a one-off. Six of the pages with a covered total also had a subtotal printed, and on all six the model took another line. On the 14 pages without a subtotal it never did. All six amounts were even right, but only because subtotal and total happened to be equal. Later we tried 15 new receipts where tax makes the two differ, 30 pages with the total covered or cut off. There the model did not make this mistake once. We do not know why.
 
 :::figure{src="/files/uploads/341c255a-papercheck-fold.webp" alt="A receipt with a fold drawn over the grand total. The AI answered 53,000, which is the subtotal."}
 The fold is drawn by us. The AI did not say that the total was hidden. Receipt: CORD, CC BY 4.0, edited.
@@ -101,15 +105,15 @@ With the whole-receipt question, the model said on 14 of 15 that the receipt was
 
 ## So I let people talk their rule out
 
-A person cannot guess which check is too strict, or write a good rule in one sentence. So my next idea was to let them drop a few papers into a chat, where the AI asks and suggests checks. The rule is tried on their papers, and nothing is saved until they click.
+A person cannot guess which check is too strict, or write a good rule in one sentence. So my next idea was to let them drop a few papers into a chat, where the AI asks and suggests checks. Behind it is a small agent built on the Vercel AI SDK. It gets at most five steps a turn and a few tools: add one check, try the rule on the papers, look at a page again. Code runs the rule each time, and nothing is saved until the person clicks.
 
 The AI's advice was good, but it often lost one bracket in a long formula, and my app refused the change with an error that explained nothing. So a person could say yes to a check and save a rule without it.
 
 I had the error passed back to the AI. An adviser agent added a better idea: the AI writes only the new check, and code joins it to the rule. On the same scenarios, refused changes went from 16 of 29 to 0 of 17.
 
-It still missed our marks. Of 12 bad papers, the simple rule passed 6. After the chat it passed 5 when the person waved advice away, and 4 when they took it. (An AI played both people, on papers we had already seen.) The AI also slipped in a check that nobody had asked for, and two good receipts became "Not sure".
+The results were still below our marks. Of 12 bad papers, the simple rule passed 6. After the chat it passed 5 when the person waved advice away, and 4 when they took it. (An AI played both people, on papers we had already seen.) The AI also slipped in a check that nobody had asked for, and two good receipts became "Not sure".
 
-By now the reading was mostly fine. The rule was missing something that the person had not said, or had refused. When asked "what else do you check by hand?", one person said both signatures must be there, and an unsigned agreement was caught. Another said "nothing else".
+Most of what was left was not a reading problem. The rule was missing something that the person had not said, or had refused. When asked "what else do you check by hand?", one person said both signatures must be there, and an unsigned agreement was caught. Another said "nothing else".
 
 ## A quote walked in as a bill
 
@@ -143,11 +147,23 @@ I stopped adding features and drew one line: if the answer is not on the paper, 
 
 So papercheck is a demo where a person makes the last decision, and it should not approve payments. [Try it](https://papercheck.omnaidu.com), there is no login. It runs on a free plan, so if the chat is used up for the day, open one of the ready samples. What visitors make is deleted after 24 hours. Other visitors can see the rules you save (not your papers), so do not write anything private in them.
 
+## What I would tell a friend
+
+**Let the model read and let code decide.** On our orders, the same model went from 13 wrong passes to none.
+
+**Put the doubt on the value.** An app that doubts the whole page helps nobody.
+
+**Try every rule on good papers too.** Our strictest rules looked perfect until we asked how many honest receipts they let through.
+
+And next? I would have the model also return the words printed beside a number, such as "SUB TOTAL", so that code can notice when it is the wrong line. We have not tried that yet.
+
 ## Setup and method
 
 | | |
 | --- | --- |
 | Model | Qwen 3.8 27B, thinking off. Workers AI on Cloudflare in the app, vLLM on rented GPUs (Brev, Modal) for most tests |
+| Why this model | Open weights, reads images, and several companies host it. In our bigger test it matched 99% of item names and read 91% of the values, under our mark of 95% |
+| Cost and time | Roughly 140 to 230 of Cloudflare's "neurons" a page, and 10,000 a day are free. About 3 seconds for a form on the live site. The rented GPUs for all tests came to about \$9 |
 | Orders | 50 sets from a public computer-made dataset, 14 delivery notes edited |
 | Receipts | Real photos from [CORD](https://github.com/clovaai/cord) (CC BY 4.0). Covers drawn by us |
 | Other papers | Invented by us: forms, bills, quotes |
