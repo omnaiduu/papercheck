@@ -12,6 +12,9 @@ export default defineConfig(({ mode }) => ({
       notFoundHandling: "single-page-application",
       runWorkerFirst: ["/api/*", "/workflows/*/run"],
     },
+    /** The first address stays: it was shared. */
+    workersDev: true,
+    domains: mode === "production" ? ["papercheck.omnaidu.com"] : [],
     /** Deletes what visitors made after 24 hours. */
     triggers: [triggers.scheduled({ schedule: "*/15 * * * *" })],
     env: {
