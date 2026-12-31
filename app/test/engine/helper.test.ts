@@ -1,6 +1,6 @@
-/** A rule tried on marked papers, and numbers that a rule may not take from them. */
+/** Numbers that a rule may not take from the papers. */
 import { describe, expect, it } from "vitest"
-import { borrowedNumbers, loosened, tryRule } from "@shared/helper"
+import { borrowedNumbers } from "@shared/helper"
 import type { Example } from "@shared/helper-types"
 import type { Cell, Expr, Verdict, WorkflowDefinition } from "@shared/types"
 
@@ -22,26 +22,6 @@ const paper = (testId: string, expected: Verdict, amounts: Record<string, number
     tables: {},
     missingDocuments: [],
   },
-})
-
-const PLAN = [
-  paper("one", "pass", { total: 44_000 }),
-  paper("two", "problem", { total: 58_300 }),
-]
-
-describe("trying a rule", () => {
-  it("says for every paper whether the answer is the one the person marked", () => {
-    expect(tryRule(SIMPLE, PLAN)).toEqual([
-      { testId: "one", verdict: "pass", expected: "pass", agrees: true },
-      { testId: "two", verdict: "problem", expected: "problem", agrees: true },
-    ])
-  })
-
-  it("finds the bad papers that a changed rule lets through", () => {
-    expect(loosened(SIMPLE, rule(atMost(60_000)), PLAN)).toEqual(["two"])
-    expect(loosened(SIMPLE, rule(atMost(50_000)), PLAN)).toEqual([])
-    expect(loosened(rule(atMost(60_000)), rule(atMost(70_000)), PLAN)).toEqual([])
-  })
 })
 
 describe("borrowed numbers", () => {

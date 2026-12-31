@@ -1,44 +1,6 @@
-/**
- * Code only, no network, so the browser and the Worker run the same thing. It decides nothing by
- * itself: every answer comes from the engine.
- */
-import { evaluate } from "./engine"
+/** Numbers that a rule may not take from the person's papers. Code only, no network. */
 import type { Example } from "./helper-types"
-import type { Cell, Verdict, WorkflowDefinition } from "./types"
-
-export interface Tried {
-  testId: string
-  verdict: Verdict
-  expected: Verdict
-  agrees: boolean
-}
-
-const verdictOf = (def: WorkflowDefinition, example: Example): Verdict =>
-  evaluate(def, example).verdict
-
-export const tryRule = (
-  def: WorkflowDefinition,
-  examples: Example[]
-): Tried[] =>
-  examples.map((example) => {
-    const verdict = verdictOf(def, example)
-    const { testId, expected } = example
-    return { testId, verdict, expected, agrees: verdict === expected }
-  })
-
-export const loosened = (
-  before: WorkflowDefinition,
-  after: WorkflowDefinition,
-  examples: Example[]
-): string[] =>
-  examples
-    .filter(
-      (x) =>
-        x.expected === "problem" &&
-        verdictOf(after, x) === "pass" &&
-        verdictOf(before, x) !== "pass"
-    )
-    .map((x) => x.testId)
+import type { Cell, WorkflowDefinition } from "./types"
 
 // ---------------------------------------------------------------- borrowed numbers
 const numberIn = (cell?: Cell) =>

@@ -162,7 +162,7 @@ Visitors are never told numbers. Over any limit they get 429 `daily_limit`, or a
 | `workflows.createKey` `{ id }` | any | `{ key }` shown once; only its hash is stored. Each person has their own |
 | `workflows.giveAddress` `{ id }` | visitor | `Workflow` with their `emailAddress`; asking again gives the same one |
 | `workflows.analytics` `{ id, days? }` | any | `Analytics`; 30 days if not said |
-| `chat` `{ messages, workflowId?, draft? }` | any (`workflowId`: maker, owner) | `ChatReply`. `draft` is the rule on the screen, not saved yet; the model changes that one. When it is missing or not valid, the stored rule is used. The browser works out the examples with `examples(def)`: they take more CPU time than a request may |
+| `chat` `{ messages, workflowId?, draft? }` | any (`workflowId`: maker, owner) | The older one-shot way to a rule; the website now uses `POST /api/chat`. `ChatReply`. `draft` is the rule on the screen, not saved yet; the model changes that one. When it is missing or not valid, the stored rule is used. The browser works out the examples with `examples(def)`: they take more CPU time than a request may |
 | `runs.list` `{ workflowId?, mode?, verdict?, review?, guests?, cursor? }` | any | `RunSummary[]`, 50 a page; `cursor` is `createdAt` of the last one |
 | `runs.get` `{ id }` | any | `RunDetail` |
 | `runs.explain` `{ id }` | sender, owner | `Explanation`, stored |
@@ -298,9 +298,9 @@ Shapes: `shared/chat-types.ts`. `worker/agent.ts` is the loop (`ToolLoopAgent`, 
 
 **`scripts/try-chat.mjs`** holds whole conversations with the same loop in Node against any OpenAI-compatible address, with a simulated person (`eval/conversation/FORMAT.md`).
 
-## A rule tried on marked papers (`shared/helper.ts`)
+## Numbers taken from papers (`shared/helper.ts`)
 
-`tryRule(def, examples)`, `loosened(before, after, examples)` (papers marked "problem" that pass now and did not before) and `borrowedNumbers(def, examples, typed)`: numbers in the rule that equal a value read from a paper and that the person never typed, in any way of writing them; 0, 1, 2 and 100 never count.
+`borrowedNumbers(def, examples, typed)`: numbers in the rule that equal a value read from a paper and that the person never typed, in any way of writing them; 0, 1, 2 and 100 never count.
 
 ## How an amount named by its printed words is called
 
