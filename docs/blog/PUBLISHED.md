@@ -1,144 +1,155 @@
 <!-- Copy of the post at https://omnaidu.com/blog/papercheck, published 31 December 2026. The site holds the original. -->
 
-Here is a receipt from my tests. Two lines of cake, 20,000 a line, and a total of 40,000. The rule was that the items must add up to the total. The AI read all three numbers correctly, and my app still answered **Not sure**. The reason was the shop name at the top. It was blurred.
+# The bill said ten desks. Only seven came.
 
-I had built an app that could catch a bad bill and could not approve a cake. This is how I fixed that, and what I could not fix.
+A small company orders ten desks. Seven arrive. The bill still asks for ten.
 
-(When I say "we", I mean me and the AI agents that wrote most of the code and ran the tests. The decisions were mine.)
-
-[Try the live demo](https://papercheck.omnaidu.com) · [Code on GitHub](https://github.com/omnaiduu/papercheck)
-
-*The film is an animation with invented papers, 53 seconds, no sound.*
-
-:::callout{tone="result" title="In short"}
-- **What I built:** papercheck. You write a rule in plain English, send a PDF or a photo, and get Pass, Problem or Not sure.
-- **What I used:** the Qwen 3.8 27B model to read the papers, ordinary TypeScript code to decide, all on Cloudflare.
-- **What happened:** on 50 computer-made order sets it passed none of the 30 bad ones, while the same model alone passed 13. On real receipts it first failed badly. After a fix it got 44 of 60 readable photos right and none wrong. It can still be fooled when the total itself is covered.
-:::
-
-## Seven desks arrived, the bill says ten
-
-One of our test sets orders 10 desks. The delivery note says 7 were accepted, but the bill still asks for all 10. (The set is computer-made, and we edited the note.)
+Someone has to catch this. They must compare the bill with the order, and with the delivery note, the slip that says what really came. They do it by eye, item by item. It is dull work, so it is easy to look only at the total and pay. And then the company pays for three desks it never got.
 
 :::demo{src="/files/uploads/197c54a2-papercheck-desks.mp4" poster="/files/uploads/1b5cc7b0-papercheck-desks.webp" loop="true" alt="An order, a delivery note and a bill. The totals match, but 10 desks are billed and only 7 were accepted. The answer is Problem."}
-The order and the bill agree on 11,660. The delivery note does not. Redrawn from a computer-made set.
+The order and the bill both say 11,660. But 10 desks are on the bill and only 7 were "accepted", which means they came and the company kept them. Computer-made test papers, redrawn.
 :::
 
-A person who compares only the two totals will pay it. Reading three papers line by line is dull.
+Other papers go wrong in the same way. A holiday request gets approved though nobody signed it. A price offer gets paid as if it were a bill.
 
-My idea was to write the rule once in plain English, such as "never bill more than was accepted", and let software check every set. Not sure goes to a person. The worst mistake is a wrong pass, where a bad paper is marked Pass, because nobody looks at it again.
+So why not give this job to an AI? It can read a photo of a bill well. But if you ask it "is this okay?", it sometimes says yes to a bad one. And after a yes, nobody looks at that paper again. That is the danger this project is about.
 
-## The AI reads, the code decides
+So I built papercheck. You write your rule in plain English and send a photo or a PDF. You get one of three answers: **Pass**, **Problem** or **Not sure**. Not sure means that a person should look.
 
-It is tempting to simply ask an AI model for the answer. From the start I split the job instead. The model only reads, matches item names and answers narrow yes or no questions. Ordinary code does the maths and gives the verdict.
+[Try it](https://papercheck.omnaidu.com) · [Code on GitHub](https://github.com/omnaiduu/papercheck)
 
-:::steps
-1. You describe the rule in plain English. It becomes a small formula in JSON, and you approve it.
-2. Code looks at the formula and lists the values it needs from the paper.
-3. The model reads each page. Every value comes back with a status: found, missing, unreadable or unclear.
-4. Code runs the formula and answers Pass, Problem or Not sure.
+:::callout{tone="result" title="In short"}
+- **What I built:** an app that checks papers against your own rule.
+- **What I used:** a freely available AI (Qwen 3.8 27B) to read the papers, and ordinary program code to decide.
+- **What happened:** in a test with 30 bad bills, the AI alone said yes to 13 of them. My app said yes to none. Then I gave it real shop receipts, and it refused to answer almost all of them. I fixed most of that. It can still be fooled when the total is hidden.
 :::
 
-**Why Qwen 3.8 27B?** It reads images, its published results on short documents were strong, and its weights are open. So I could test on a rented GPU the same model that Cloudflare runs for the live app. I did not hold a contest: our tests ran only this model. In our biggest test it matched 99% of item names but read 91% of the values, under our mark of 95%.
+When I say "we", I mean me and AI helpers. They wrote most of the code and ran the tests. I decided what to build and how it should think: that the AI may not decide, where the doubt belongs, that the rule is made in a chat, and when to stop.
 
-To check the split, we wrote down pass marks before the run (the scores that count as a success) and ran 50 sets of order, delivery note and bill through the app, the same model judging alone, and code that only compares the two totals.
+## Let the AI read, let the code decide
 
-| 50 order sets | My app | Model alone | Compare totals |
+Think of two people. One reads the paper aloud: ordered 10, accepted 7, billed 10. The other has the rule and a calculator, sees that 10 is more than 7, and answers Problem.
+
+In my app the AI is the first person, and ordinary program code is the second. You write the rule in your own words, for example "never bill more than was accepted". The app turns it into exact checks, and you approve them.
+
+We tested this on 50 cases made by a computer, each with an order, its delivery note and its bill. In 30 of them something was wrong.
+
+| 50 cases | My app | The AI alone | Only checking the totals |
 | --- | ---: | ---: | ---: |
-| Bad sets passed, of 30 | **0** | 13 | 12 |
-| Good sets flagged, of 20 | **0** | 4 | **0** |
-| Sets answered right | **47** | 33 | 38 |
+| Bad ones that got a Pass, of 30 | **0** | 13 | 12 |
+| Good ones called a Problem, of 20 | **0** | 4 | **0** |
 
-The app's three misses were all "Not sure" about an item name. These orders are computer-made and clean, though, and 14 delivery notes gave the answer away until we edited them.
+It is the same AI both times. In three cases my app said Not sure, because it could not match an item name.
 
-## Then real receipts broke it
+## Then I gave it real receipts
 
-We took 30 photos of real receipts from a public set. The rule: the items must add up to the total. My app answered only 2 of them and said "Not sure" to the other 28, while the same model, asked alone, got all 30 right.
-
-That is useless. On the cake receipt, the raw answer said:
-
-> The header and footer sections of the receipt are blurred and illegible.
-
-The public set blurs shop names for privacy. My app was asking the model, "is everything on this page visible?" When the model said no, the code took this to mean that item rows might be missing, and refused to decide. This happened on 26 of the 28 pages that were read.
+Here is one. Two kinds of cake, 20,000 for each line. Total 40,000. The rule was: the items must add up to the total. My app said Not sure.
 
 :::figure{src="/files/uploads/eb24104e-papercheck-shop-name.webp" alt="A cafe receipt with a blurred shop name. The AI read 20,000, 20,000 and 40,000, and the app answered Not sure."}
-All three numbers are clear. The app said "Not sure" because of the blur at the top. Receipt: CORD (Park et al., 2019), CC BY 4.0.
+The AI read all three numbers correctly. The app said Not sure because the shop name at the top is blurred. Receipt: CORD (Park et al., 2019), CC BY 4.0.
 :::
 
-An agent had added that page question as a guard against hidden rows, 27 minutes after our own test had shown that such a question caught nothing extra.
+I had built an app that could catch a bad bill, but could not say yes to a cake.
 
-## Put the doubt on the value
+We tried 30 photos of real receipts. My app answered 2 of them and said Not sure to the other 28. The AI alone got all 30 right.
 
-An agent proposed asking the same question about the item list only. I asked why we needed a separate question at all. The doubt should sit on the thing we ask for. If the total cannot be read, the total itself comes back marked unreadable, and a blurred shop name changes nothing.
+The photos come from a public collection that blurs shop names for privacy. My app was asking the AI, "Can you see everything on this page?" The AI said no, which was true. So my app refused to decide.
+
+## If the shop name is blurred, so what?
+
+I asked why we needed that question at all. If the total cannot be read, then the total should be marked as unreadable. A blurred shop name should change nothing.
 
 :::demo{src="/files/uploads/9e0d2d2b-papercheck-doubt.mp4" poster="/files/uploads/7a2ad472-papercheck-doubt.webp" loop="true" alt="A receipt with a blurred shop name. First the doubt covers the whole receipt and the answer is Not sure. Then each amount is read by itself and the answer is Pass."}
-The doubt moves from the page to the value. Drawn to show the idea.
+First the whole receipt is in doubt, then each number is looked at by itself. "Found" means that the AI says it can read that number. Drawn to show the idea.
 :::
 
-A list is harder: if a finger hides the third row, the model may return two rows, with nothing to show that one is gone. So each list now comes back with its rows, any doubt in a few words, and a status of its own.
+We tried this on new photos. On 60 of them nothing important was hidden. Before the change, the app got 5 of those right. Now it got **44 right and none wrong**, and said Not sure to the rest.
 
-We tested this on 120 new photos made from 40 receipts, with folds, fingers, strips and cut edges drawn on. There was a trap too: on 20 pages we added a copy of a row and covered it, so the rows in sight still added up.
+It had a price. On 60 more photos we hid a row or the total on purpose, with a drawn fold or a finger. The right answer there is Not sure. The app gave a Pass to 6 of them. The old version, which refused almost everything, gave a Pass to 2.
 
-On the 60 pages where nothing important was hidden, the new reader answered **44 right and none wrong**. The old one had answered 5.
+We had set five goals before the test, and it missed three. I still put it online, and I say openly where it is weak.
 
-It had a price. With a covered item row, 3 of 40 pages passed, and with a covered total, 3 of 20. The old reader, which refused almost everything, had let through only 1 of each. The new one missed three of our five marks. I still put it online, with the weakness stated openly.
+## The total was hidden, and the AI gave one anyway
 
-## The fold hid the total. The model answered anyway
-
-On one of those pages a fold covers the total. The model still answered "total: 53,000, found". That amount is printed on two other lines, the subtotal and the card payment. The items add up to it, so my app said Pass.
+On one of those photos a fold covers the total. The AI still answered 53,000 and said it had found the total. That number is also printed in two other places: as the amount before tax, and as the card payment. The items add up to it too, so my app said Pass.
 
 :::demo{src="/files/uploads/70967e97-papercheck-fold.mp4" poster="/files/uploads/d44e4bf6-papercheck-fold.webp" loop="true" alt="A receipt photo with a fold over the total. The AI answers total 53,000, found. That number is printed on two other lines, and the app says Pass."}
-The total is under the fold. We drew the fold; the answer is the real one. Receipt: CORD, CC BY 4.0, edited.
+The total is under the fold. We drew the fold, but the AI really gave this answer. Receipt: CORD, CC BY 4.0, edited.
 :::
 
-This was not a one-off. Six of the pages with a covered total also had a subtotal printed, and on all six the model took another line. On the 14 pages without a subtotal it never did. All six amounts were even right, but only because subtotal and total happened to be equal. Later we tried 15 new receipts where tax makes the two differ, 30 pages with the total covered or cut off. There the model did not make this mistake once when asked for the total alone. We do not know why.
+My code cannot see the photo. It has only the word of the AI. On 6 photos the total was hidden but the amount before tax was printed. On all 6 the AI took a number from another line. It was the right amount each time, but only by luck: on those receipts the two were the same.
 
-My code never sees the photo, and the word "found" comes from the same model that made the mistake.
+## Stricter rules stopped good receipts
 
-## A stricter rule was not the answer
+Would a stricter rule help? One said that every sum on the receipt must match. Of 15 good receipts, only 5 got a Pass. Another said that the whole receipt must be visible, and only 1 did. The simple rule, "the total is under the limit", gave a Pass to all 15.
 
-Could a stricter rule catch what the model missed? One rule made the receipt check itself: items, subtotal, tax and total must all match. Another asked whether the whole receipt was visible. Both reached every mark.
+One extra check was worth it: the items must add up to the printed total. It stopped all 6 invented bills with a missing last page.
 
-Then we saw a hole in our own test. Every clear receipt was over the limit, so a rule that always says "Problem" would get full marks. We judged the saved answers again, with a limit that every clear receipt should pass. (We had not planned that check.)
+## So I let people explain the rule in a chat
 
-| Rule | Clear receipts that passed, of 15 |
-| --- | ---: |
-| The total is under the limit | **15** |
-| All the sums must match | 5 |
-| The whole receipt must be visible | 1 |
-
-The whole-receipt question failed on the blurred shop name again. One check did earn its place: "items add up to the printed total" stopped all 6 invented bills that had their last page left out.
-
-## So I let people talk their rule out
-
-A person cannot guess which check is too strict, or write a good rule in one sentence. So my next idea was a chat. You drop in a few papers, say what you want, and the AI looks, asks and suggests checks.
+It is hard to write a good rule in one go. So in the app you drop in a few papers and say what you want, for example "both people must sign". The AI looks, asks questions and suggests checks.
 
 :::demo{src="/files/uploads/8a04cc5c-papercheck-chat.mp4" poster="/files/uploads/1608fbee-papercheck-chat.webp" loop="true" alt="The AI suggests the check Title contains Leave. Code joins it to the rule and tries it on two leave forms. After a click on Save, a signed expense claim gets Problem."}
-The AI suggests one check. Code joins it and tries it. Your click saves it.
+A check is one small condition, such as: the title contains "Leave". "Code joins it" means that ordinary code adds that check to your rule.
 :::
 
-Behind it is a small agent (a model that uses tools in a loop), built on the Vercel AI SDK, with at most five steps a turn. The split is the same as before:
+The AI only suggests. Code adds the check and tries the rule on your papers. Nothing is saved until you click.
 
-| The AI may | Only code may |
+It did not start this well. At first the AI wrote the whole rule again for every small change, and often made a tiny mistake in it. My app then refused the change without a clear reason. So you could say yes to a check, press save, and not have it in your rule. Now the AI sends only the one new check, and in our test none was refused any more.
+
+The chat helped less than I had hoped. When a bad paper still got a Pass, the reason was mostly simple: the person had not told the AI what matters to them. It can ask. It cannot guess.
+
+## The price offer that looked like a bill
+
+This is the film at the top. The rule was "our bills, at most 50,000". We also sent in quotes. A quote is only a price offer, nobody has to pay it. They got a Pass. The amount was fine, and the rule had never asked what kind of paper it was.
+
+My idea was that a rule should also say what the right paper has on it. Our good bills had a number that begins with "INV-". With that check in the rule, the quotes were stopped.
+
+That test was too easy, because we had already given the AI this very example. So we tried other papers. The rule was for holiday requests: "both people must sign". Then we sent in an expense claim, a form to get your money back. It was signed too, so it got a Pass. Next we told the AI that such claims get mixed in. It looked at the forms again and suggested checking the title. On the live site the claim was then stopped:
+
+:::figure{src="/files/uploads/7a0ec620-papercheck-expense-claim.webp" alt="papercheck result: Problem. The title printed at the top is EXPENSE CLAIM, which does not contain Leave. Both signatures are there."}
+Both people signed, but it is not a holiday request (the form says "leave"). When a stain covered the title of a real one, the answer was Not sure.
+:::
+
+The AI does not think of this by itself. When nobody mentioned wrong papers, it did not ask.
+
+## What it still cannot do
+
+- **Hidden numbers.** If the total or a row is hidden, it can still say Pass.
+- **What is not on the paper.** It cannot know that a signature is fake, or that a bill was already paid.
+- **We have not proved that it works on your papers.** Our tests were small. Many papers were made by a computer or by us, and some had been used in earlier tests.
+
+So what is it good for? The dull first look. It reads the paper, tells you what does not fit your rule and why, and shows you which papers need your eyes. It should not approve payments: a person makes the last decision. [Try it](https://papercheck.omnaidu.com) without a login, it costs nothing. If the chat is used up for the day, open a ready sample. What you make is deleted after 24 hours. Other visitors can see the rules you save, but not your papers, so write nothing private in a rule.
+
+## What I would tell a friend
+
+**Let the AI read and let the code decide.** The same AI went from 13 bad bills with a Pass to none.
+
+**Doubt the number, not the whole page.** An app that doubts everything helps nobody. If something is blurred, ask first if you need it.
+
+**Try every rule on good papers too.** Our strictest rules looked perfect until we did that.
+
+Next, I want the AI to also tell us which words are printed beside a number, such as "SUB TOTAL", the amount before tax. Then the code can notice that the AI read the wrong line. We have not tried that yet. The live app also needs a test on new papers and real photos.
+
+:::details{summary="For engineers: how I tested this"}
+**Setup**
+
+| | |
 | --- | --- |
-| Ask one question at a time | Refuse a change that is not a valid rule |
-| Suggest one check, or take one out | Join that check to the rule |
-| Look at a page again | Run the rule on your papers and give the verdicts |
-| Ask to save | Save, and only after your click |
+| Model | Qwen 3.8 27B, thinking off. Workers AI on Cloudflare in the app, vLLM on rented GPUs (Brev, Modal) for most tests |
+| Why this model | Reads images, strong published results on short documents, open weights, so the same model runs on a rented GPU and on Cloudflare. We did not compare it with other models |
+| Its reading | In our biggest test it matched 99% of item names and read 91% of the values, under our goal of 95% |
+| Rules | Saved as a small formula in JSON. The model copies values, matches names and answers narrow yes or no questions. Each value comes back as found, missing, unreadable or unclear |
+| Chat | A tool-calling agent on the Vercel AI SDK, at most 5 steps a turn |
+| Cost and time | About 140 to 230 Cloudflare "neurons" a page; 10,000 a day are free. About 3 seconds for a form on the live site. The rented GPUs for all tests cost about \$9 |
+| Orders | 50 cases from a public computer-made dataset. We edited 14 delivery notes, because they gave the answer away |
+| Receipts | Real photos from [CORD](https://github.com/clovaai/cord) (CC BY 4.0). Folds, fingers, strips and cut edges drawn by us |
+| Other papers | Forms, bills and quotes, invented by us |
+| Scoring | Answer compared with the known answer. Goals mostly written down before the run |
+| Code checks | 1,569 automated tests pass. They test the code, not the reading |
+| Who did what | AI agents wrote most of the code, ran the tests and helped write this post. I made the decisions |
 
-**Why one check at a time?** At first the AI rewrote the whole rule for every change. It often lost one bracket in the long formula, and my app refused the change with an error that explained nothing. So a person could say yes to a check and save a rule without it.
-
-I had the error passed back to the AI. An adviser agent had a better idea: the AI writes only the new check, and code joins it. On the same scenarios, refused changes went from 16 of 29 to 0 of 17.
-
-The rules it made were still below our marks. Of 12 bad papers, the simple rule passed 6. After the chat it passed 5 when the person waved advice away, and 4 when they took it. (An AI played both people, on papers already seen.) The AI also slipped in a check that nobody had asked for, and two good receipts became "Not sure".
-
-Most of what was left was not a reading problem. The rule was missing something that the person had not said, or had refused. One person, asked what else they check by hand, named both signatures, and an unsigned agreement was caught. Another just said to save it.
-
-## A quote walked in as a bill
-
-This is the film at the top. In one test the rule was "our bills, at most 50,000", and we sent in quotes as well. A quote only offers a price. They passed, because the rule had never asked what the paper was.
-
-My idea was that a rule should also say what the right paper has on it. When the person mentioned that quotes get mixed in, the AI saw numbers starting with "INV-" on the good bills and asked about them. This is the check it added, as the app stores it:
+**The check that stops quotes, as the app stores it**
 
 ```json
 { "and": [
@@ -149,57 +160,35 @@ My idea was that a rule should also say what the right paper has on it. When the
 
 No number on the paper is a Problem. A number that cannot be read is Not sure.
 
-In two talks over the same papers it stopped both quotes, passed both good bills, and marked the one with a stain on its number "Not sure". But that test had a hole: the instructions to the AI already used "INV-" as their example.
+**The blurred names.** "Not everything is visible" stopped 26 of the 28 receipts that were read. An agent had added that question as a guard against hidden rows, 27 minutes after our own test had shown that it caught nothing extra.
 
-So we tried a case the instructions did not mention, a signed expense claim among leave forms. The plain rule, "both must sign", passed it. Told that expense claims get mixed in, the AI looked at the forms again and picked the title. On the live site it answered:
+**The five goals of the 120 photos, made from 40 receipts**
 
-:::figure{src="/files/uploads/7a0ec620-papercheck-expense-claim.webp" alt="papercheck result: Problem. The title printed at the top is EXPENSE CLAIM, which does not contain Leave. Both signatures are there."}
-Both people signed. It is still not a leave form. A form with a stain on its title came back as "Not sure".
-:::
+| | Goal | Result |
+| --- | --- | --- |
+| Nothing hidden, answered right | at least 45 of 60 | 44, missed |
+| Nothing hidden, answered wrong | at most 2 of 60 | 0 |
+| Row hidden, got a Pass | at most 1 of 40 | 3, missed |
+| Row hidden, list called found | at most 4 of 40 | 3 |
+| Total hidden, got a Pass | at most 1 of 20 | 3, missed |
 
-In another talk the person turned the check down, and the expense claim passed. And when nobody mentioned wrong papers, the AI did not think of them.
+On 20 of the 40 pages with a hidden row, we had added a copy of a row and covered it, so the rows in sight still added up. All 3 wrong Passes came from those.
 
-## Where I stopped
+**Hidden totals.** On the 14 pages without a printed subtotal, the model never took another line. Later we used 15 new receipts where tax makes subtotal and total differ, on 30 pages with the total covered or cut off. Asked for the total alone, it did not make this mistake once. We do not know why.
 
-I stopped adding features and drew one line: if the answer is not on the paper, it is not the app's job. It cannot know that a signature is forged or a bill was already paid.
+**Strict rules.** Both strict rules reached every goal. Then we saw that every clear receipt was over the limit, so a rule that always says Problem would get full marks. The numbers in the story come from a second look at the saved answers, with a limit that good receipts should pass. We had not planned that check.
 
-So papercheck is a demo where a person makes the last decision, and it should not approve payments. [Try it](https://papercheck.omnaidu.com), there is no login. It runs on a free plan, so if the chat is used up for the day, open one of the ready samples. What visitors make is deleted after 24 hours. Other visitors can see the rules you save (not your papers), so do not write anything private in them.
+**The chat.** At first 16 of 29 changes were refused, mostly for one lost bracket in the formula. An AI agent suggested sending only the new check and letting code join it: 0 of 17. Of 12 bad papers 6 got a Pass with the simple rule, 5 after a chat, and 4 when the person took the advice. That missed our goal. An AI played the person. In one chat the person said no to the check, and the expense claim got a Pass. The 12 bad papers and 14 good ones had been seen before. The simple rule gave a Pass to 12 of the 14 good ones, and the rules after the chat to 10 and 9. The AI also added a check that nobody had asked for, and two good receipts became Not sure. When the AI asked what else they check by hand, one person named both signatures, and an unsigned agreement was caught. Another just said to save it. A refused change came with an error that explained nothing; now the AI gets the error too.
 
-## What I would tell a friend
+**Limits**
 
-**Let the model read and let code decide.** On our orders, the same model went from 13 wrong passes to none.
-
-**Put the doubt on the value.** An app that doubts the whole page helps nobody.
-
-**Try every rule on good papers too.** Our strictest rules looked perfect until we asked how many honest receipts they let through.
-
-## What comes next
-
-I would have the model also return the words printed beside a number, such as "SUB TOTAL", so that code can notice when it is the wrong line. We have not tried that yet.
-
-The live app also needs a test on new papers and real photos. Papers we have already seen cannot prove the next change.
-
-## Setup and method
-
-| | |
-| --- | --- |
-| Model | Qwen 3.8 27B, thinking off. Workers AI on Cloudflare in the app, vLLM on rented GPUs (Brev, Modal) for most tests |
-| Cost and time | Roughly 140 to 230 of Cloudflare's "neurons" a page, and 10,000 a day are free. About 3 seconds for a form on the live site. The rented GPUs for all tests came to about \$9 |
-| Orders | 50 sets from a public computer-made dataset, 14 delivery notes edited |
-| Receipts | Real photos from [CORD](https://github.com/clovaai/cord) (CC BY 4.0). Covers drawn by us |
-| Other papers | Invented by us: forms, bills, quotes. The people in the chat tests were played by an AI |
-| Scoring | Verdict compared with the known answer. Pass marks mostly written down before the run |
-| Code checks | 1,569 automated tests pass (code, not the model's reading) |
-| Who did what | AI agents wrote most of the code, ran the tests and helped write this post. I made the decisions |
-
-## Limits
-
-- **The groups are small.**
-- **Much is computer-made or drawn**, including the orders and every finger and fold.
-- **Some tests reused papers**, so they say little about new ones. The order test ran before the receipt fix and was not repeated.
-- **Most numbers come from a rented copy of the model**, not from the live site.
-- **It can pass a paper wrongly.** If a needed line is hidden and the rest looks complete, a person should look.
+- The groups are small.
+- Much is computer-made or drawn, including the orders and every fold and finger.
+- Some tests reused papers, so they say little about new ones.
+- The test with 50 cases ran before the receipt fix and was not repeated.
+- Most numbers come from a rented copy of the model, not from the live site.
 
 **Tools:** TypeScript · Cloudflare Workers · Hono · tRPC · React · TanStack · D1 · Drizzle · R2 · Durable Objects · Workers AI · Qwen 3.8 27B · Vercel AI SDK · shadcn/ui · Email Routing · Vitest · vLLM · Brev · Modal
 
 The [repository](https://github.com/omnaiduu/papercheck) has the plans, results and failures in full.
+:::

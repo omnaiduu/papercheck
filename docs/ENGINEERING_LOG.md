@@ -690,3 +690,7 @@ Removed what nothing used: the old reply stream of the chat (`shared/chat-stream
 The owner liked the lead film and asked for more like it. One agent chose the ideas and edited the text, another made the films, each checked frame by frame: the ten desks, the doubt that shrinks from the page to the value, the total under the fold, and the check that code joins to the rule. 10 to 14 seconds, silent, under 1 MB each, storyboards within the tested facts. The text now says how the chat works, why this model, why one check at a time and what comes next, at the same length. It also corrects one thing: on the folded receipt 53,000 is printed on two other lines, so we do not know which one the model copied.
 
 The receipt photo of the fold film is not in the repository. `video/render.sh clips` makes the four.
+
+## 31 December 2026 — The post in plain words
+
+The owner read it and said that it never explains the real problem and uses too many of our own words, such as "order sets". Rewritten: it starts with the problem (ten desks ordered, seven came, ten billed), says why an AI alone is a danger, and only then what was built. The test details moved to a part "For engineers". A fresh agent, playing a shop owner who knows nothing about it, read only the article: it understood the problem and the app at once, and named about a dozen words that were still hard and one part where it would stop. All changed before publishing. New title: "The bill said ten desks. Only seven came."
