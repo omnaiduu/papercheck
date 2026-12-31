@@ -1,4 +1,4 @@
-# Draft for the owner. Nothing is published.
+# First draft, not used. The published post: PUBLISHED.md
 
 **Title options**
 

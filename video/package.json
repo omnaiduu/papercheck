@@ -1,0 +1,22 @@
+{
+  "name": "papercheck-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "bash render.sh"
+  },
+  "dependencies": {
+    "@fontsource/geist-mono": "^6.0.2",
+    "@fontsource/geist-sans": "^6.0.2",
+    "@remotion/cli": "^4.0.553",
+    "@remotion/fonts": "^4.0.553",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.553"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
+}
