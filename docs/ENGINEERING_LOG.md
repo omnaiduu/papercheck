@@ -658,3 +658,11 @@ Brev had no machine that the last $0.48 could start, so the owner offered Modal.
 **Fixed after it, tests first, not tried with the real model:** an empty part in the reading request that made the model write blanks without end now and then (5 of 389 readings), and wrong amounts in the AI's words, because it was never given the values.
 
 **Two ideas follow from it, not decided:** nothing more in the instructions, since the model does not always follow them; and trying both fixes in the short check on Cloudflare.
+
+## 31 December 2026 — Short check with the real Qwen on Cloudflare
+
+Asked by the owner, in the background, free. The owner's idea works on papers that the instructions do not mention: told that expense forms get mixed in, Qwen took "Leave Request" in the title as the sign. A signed expense claim, which the plain rule passed, became "problem", and a covered title "not sure". It also asked again after an unclear "yes, save it", twice of two. Not told, it does not think of other papers. [Details](../eval/results/conversation/README.md).
+
+**Seen:** Cloudflare was full once and the talk stopped with an error that a visitor can answer with "Try again". Over this address the library gives no token count for the chat; the app then keeps its own guess, so the daily limit still counts.
+
+**Not tried:** the new version inside the Worker. Next, with the owner's yes: migration 0007, deploy, one talk as a visitor.

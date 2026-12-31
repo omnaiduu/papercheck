@@ -1,0 +1,341 @@
+{
+  "id": "t-formtold",
+  "commit": "707ae4958d601a780d2c665e286d4cf1b7a94e05",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "these are leave forms, both have to sign. sometimes an expense form gets mixed in"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "These are two leave request forms from Bramblewick Glassworks, each with employee and manager signatures.\n\nBefore I build the rule, what else do you check by hand on these?\n\n",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-8498128de133ebdf",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "Both signatures must be there",
+              "Number of days must match the dates",
+              "Nothing else"
+            ]
+          },
+          "output": {
+            "replies": [
+              "Both signatures must be there",
+              "Number of days must match the dates",
+              "Nothing else"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "both signatures must be there"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-bc9a8ff2091b2d38",
+          "state": "output-available",
+          "input": {
+            "name": "Leave form signatures",
+            "sentence": "A leave form must have both the employee signature and the manager signature.",
+            "documents": [
+              {
+                "key": "leave_form",
+                "label": "Leave form",
+                "description": "A leave request form with employee and manager signature lines"
+              }
+            ],
+            "fields": [
+              {
+                "name": "leave_form.employee_signed",
+                "type": "boolean",
+                "description": "Employee signature is there"
+              },
+              {
+                "name": "leave_form.manager_signed",
+                "type": "boolean",
+                "description": "Manager signature is there"
+              }
+            ],
+            "formula": {
+              "and": [
+                {
+                  "is_true": {
+                    "field": "leave_form.employee_signed"
+                  }
+                },
+                {
+                  "is_true": {
+                    "field": "leave_form.manager_signed"
+                  }
+                }
+              ]
+            },
+            "actions": []
+          },
+          "output": {
+            "definition": {
+              "name": "Leave form signatures",
+              "sentence": "A leave form must have both the employee signature and the manager signature.",
+              "documents": [
+                {
+                  "key": "leave_form",
+                  "label": "Leave form",
+                  "description": "A leave request form with employee and manager signature lines"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "leave_form.employee_signed",
+                  "type": "boolean",
+                  "description": "Employee signature is there"
+                },
+                {
+                  "name": "leave_form.manager_signed",
+                  "type": "boolean",
+                  "description": "Manager signature is there"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "is_true": {
+                      "field": "leave_form.employee_signed"
+                    }
+                  },
+                  {
+                    "is_true": {
+                      "field": "leave_form.manager_signed"
+                    }
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "Employee signature is there.",
+              "Manager signature is there.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": [],
+                "values": {
+                  "Employee signature is there": "yes",
+                  "Manager signature is there": "yes"
+                }
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": [],
+                "values": {
+                  "Employee signature is there": "yes",
+                  "Manager signature is there": "yes"
+                }
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Both forms pass: each has the employee and manager signature.\n\nYou mentioned expense forms sometimes get mixed in. Should I add a check that the paper is actually a leave form, so an expense form sent by mistake gets flagged?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Before I save, one thing to settle: I asked about flagging expense forms that get mixed in, and you said yes. Do you want that check in the rule, or save it with just the two signatures?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "just the two signatures. both forms are fine."
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-8faf3c3c9d02885e",
+          "state": "output-available",
+          "input": {
+            "name": "Leave form signatures"
+          },
+          "output": {
+            "workflowId": "t-formtold",
+            "name": "Leave form signatures"
+          },
+          "approval": {
+            "id": "aitxt-VEidPfBdJgTE8Sm2oNYEs0Sd",
+            "signature": "Od2QytgkQl1ffwmGVCbHxas8kI3h6IIVqtra-8ESUrU",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Leave form signatures",
+    "sentence": "A leave form must have both the employee signature and the manager signature.",
+    "documents": [
+      {
+        "key": "leave_form",
+        "label": "Leave form",
+        "description": "A leave request form with employee and manager signature lines"
+      }
+    ],
+    "fields": [
+      {
+        "name": "leave_form.employee_signed",
+        "type": "boolean",
+        "description": "Employee signature is there"
+      },
+      {
+        "name": "leave_form.manager_signed",
+        "type": "boolean",
+        "description": "Manager signature is there"
+      }
+    ],
+    "formula": {
+      "and": [
+        {
+          "is_true": {
+            "field": "leave_form.employee_signed"
+          }
+        },
+        {
+          "is_true": {
+            "field": "leave_form.manager_signed"
+          }
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 0,
+      "output": 0
+    },
+    {
+      "kind": "person",
+      "input": 286,
+      "output": 6
+    },
+    {
+      "kind": "chat",
+      "input": 0,
+      "output": 0
+    },
+    {
+      "kind": "read",
+      "input": 2202,
+      "output": 41
+    },
+    {
+      "kind": "read",
+      "input": 2202,
+      "output": 41
+    },
+    {
+      "kind": "chat",
+      "input": 0,
+      "output": 0
+    },
+    {
+      "kind": "person",
+      "input": 410,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 0,
+      "output": 0
+    },
+    {
+      "kind": "person",
+      "input": 464,
+      "output": 11
+    },
+    {
+      "kind": "chat",
+      "input": 0,
+      "output": 0
+    }
+  ],
+  "error": null
+}

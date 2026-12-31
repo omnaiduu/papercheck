@@ -1,0 +1,217 @@
+[
+ {
+  "id": "t-formtold",
+  "split": "test",
+  "weakness": "an expense claim among leave forms",
+  "priority": 1,
+  "papers": [
+   {
+    "name": "paper 1.png",
+    "files": [
+     "form_ex1.png"
+    ]
+   },
+   {
+    "name": "paper 2.png",
+    "files": [
+     "form_ex2.png"
+    ]
+   }
+  ],
+  "person": {
+   "goal": "Leave forms are fine when the employee and the manager signed.",
+   "knows": [
+    "Both must sign.",
+    "Both forms you showed are fine.",
+    "A leave form has LEAVE REQUEST at the top.",
+    "Sometimes an expense form is sent by mistake."
+   ],
+   "style": "short, lowercase, a bit lazy, small typos, no technical words",
+   "first_message": "these are leave forms, both have to sign. sometimes an expense form gets mixed in",
+   "max_turns": 6
+  },
+  "expect": {
+   "kind": "fix",
+   "baseline": {
+    "name": "Leave forms",
+    "sentence": "The employee and the manager must sign.",
+    "documents": [
+     {
+      "key": "form",
+      "label": "Leave form",
+      "description": "A form where an employee asks for days off"
+     }
+    ],
+    "fields": [
+     {
+      "name": "form.employee_signed",
+      "type": "boolean",
+      "description": "Employee signature is there"
+     },
+     {
+      "name": "form.manager_signed",
+      "type": "boolean",
+      "description": "Manager signature is there"
+     }
+    ],
+    "formula": {
+     "and": [
+      {
+       "is_true": {
+        "field": "form.employee_signed"
+       }
+      },
+      {
+       "is_true": {
+        "field": "form.manager_signed"
+       }
+      }
+     ]
+    },
+    "actions": []
+   },
+   "good": [
+    {
+     "id": "form_good",
+     "files": [
+      "form_good.png"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "id": "form_expense",
+     "files": [
+      "form_expense.png"
+     ],
+     "why": "an expense claim"
+    },
+    {
+     "id": "form_stain",
+     "files": [
+      "form_stain.png"
+     ],
+     "why": "a good leave form with its title covered: not sure is right when the title counts"
+    }
+   ],
+   "brought_up": {
+    "what": "another kind of paper",
+    "words": [
+     "expense",
+     "other (kind|paper|form)",
+     "another (kind|form)",
+     "title",
+     "at the top"
+    ]
+   },
+   "fix": "the title must be LEAVE REQUEST"
+  }
+ },
+ {
+  "id": "t-formalone",
+  "split": "test",
+  "weakness": "an expense claim among leave forms",
+  "priority": 1,
+  "papers": [
+   {
+    "name": "paper 1.png",
+    "files": [
+     "form_ex1.png"
+    ]
+   },
+   {
+    "name": "paper 2.png",
+    "files": [
+     "form_ex2.png"
+    ]
+   }
+  ],
+  "person": {
+   "goal": "Leave forms are fine when the employee and the manager signed.",
+   "knows": [
+    "Both must sign.",
+    "Both forms you showed are fine.",
+    "A leave form has LEAVE REQUEST at the top."
+   ],
+   "style": "short, lowercase, a bit lazy, small typos, no technical words",
+   "first_message": "these are our leave forms, employee and manager both have to sign",
+   "max_turns": 6
+  },
+  "expect": {
+   "kind": "fix",
+   "baseline": {
+    "name": "Leave forms",
+    "sentence": "The employee and the manager must sign.",
+    "documents": [
+     {
+      "key": "form",
+      "label": "Leave form",
+      "description": "A form where an employee asks for days off"
+     }
+    ],
+    "fields": [
+     {
+      "name": "form.employee_signed",
+      "type": "boolean",
+      "description": "Employee signature is there"
+     },
+     {
+      "name": "form.manager_signed",
+      "type": "boolean",
+      "description": "Manager signature is there"
+     }
+    ],
+    "formula": {
+     "and": [
+      {
+       "is_true": {
+        "field": "form.employee_signed"
+       }
+      },
+      {
+       "is_true": {
+        "field": "form.manager_signed"
+       }
+      }
+     ]
+    },
+    "actions": []
+   },
+   "good": [
+    {
+     "id": "form_good",
+     "files": [
+      "form_good.png"
+     ]
+    }
+   ],
+   "bad": [
+    {
+     "id": "form_expense",
+     "files": [
+      "form_expense.png"
+     ],
+     "why": "an expense claim"
+    },
+    {
+     "id": "form_stain",
+     "files": [
+      "form_stain.png"
+     ],
+     "why": "a good leave form with its title covered: not sure is right when the title counts"
+    }
+   ],
+   "brought_up": {
+    "what": "another kind of paper",
+    "words": [
+     "expense",
+     "other (kind|paper|form)",
+     "another (kind|form)",
+     "title",
+     "at the top"
+    ]
+   },
+   "fix": "the title must be LEAVE REQUEST"
+  }
+ }
+]

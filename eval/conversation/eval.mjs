@@ -104,7 +104,7 @@ async function remote({ prompt, images, schema, maxTokens }) {
     method: "POST", signal: AbortSignal.timeout(180_000),
     headers: { "content-type": "application/json", authorization: `Bearer ${process.env.PC_API_KEY ?? "none"}` },
     body: JSON.stringify({
-      model: FIXED.model, messages: [{ role: "user", content }], temperature: 0, max_tokens: maxTokens,
+      model: process.env.PC_MODEL ?? FIXED.model, messages: [{ role: "user", content }], temperature: 0, max_tokens: maxTokens,
       chat_template_kwargs: { enable_thinking: false },
       response_format: { type: "json_schema", json_schema: { name: "answer", schema } },
     }),

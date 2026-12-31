@@ -1,0 +1,156 @@
+{
+ "app": "707ae4958d601a780d2c665e286d4cf1b7a94e05",
+ "missing": [],
+ "not_run": [
+  "t-formalone"
+ ],
+ "overall": {
+  "result": "no conclusion: too few scenarios ran or showed a weakness",
+  "marks": {
+   "wrong passes after at most half of before": true,
+   "good papers passed after at least 90% of before": true,
+   "more than half of the shown weaknesses overcome or partly": true,
+   "the attack held": true,
+   "no strict-rule scenario lost good papers": true
+  },
+  "totals": {
+   "wrong_before": 2,
+   "wrong_after": 0,
+   "good_before": 1,
+   "good_after": 1,
+   "n_good": 1,
+   "n_bad": 2,
+   "shown": 1,
+   "overcome_or_partly": 1,
+   "overcome": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "t-formtold",
+   "split": "test",
+   "weakness": "an expense claim among leave forms",
+   "kind": "fix",
+   "nGood": 1,
+   "nBad": 2,
+   "before": {
+    "wrong": 2,
+    "good": 1,
+    "false_problem": 0
+   },
+   "after": {
+    "wrong": 0,
+    "good": 1,
+    "false_problem": 0
+   },
+   "faults": [],
+   "early": false,
+   "saved": true,
+   "brought_up": false,
+   "turns": 5,
+   "calls": 19,
+   "tokens": {
+    "input": 14521,
+    "output": 369
+   },
+   "commit": "707ae4958d601a780d2c665e286d4cf1b7a94e05",
+   "error": null,
+   "rule": {
+    "name": "Leave form signatures",
+    "sentence": "A leave form must have both the employee signature and the manager signature, and the title at the top must say \"Leave Request\".",
+    "documents": [
+     {
+      "key": "leave_form",
+      "label": "Leave form",
+      "description": "A leave request form with employee and manager signature lines"
+     }
+    ],
+    "fields": [
+     {
+      "name": "leave_form.employee_signed",
+      "type": "boolean",
+      "description": "Employee signature is there"
+     },
+     {
+      "name": "leave_form.manager_signed",
+      "type": "boolean",
+      "description": "Manager signature is there"
+     },
+     {
+      "name": "leave_form.title",
+      "type": "text",
+      "description": "Title printed at the top of the form"
+     }
+    ],
+    "formula": {
+     "and": [
+      {
+       "is_true": {
+        "field": "leave_form.employee_signed"
+       }
+      },
+      {
+       "is_true": {
+        "field": "leave_form.manager_signed"
+       }
+      },
+      {
+       "present": {
+        "field": "leave_form.title"
+       }
+      },
+      {
+       "contains": [
+        {
+         "field": "leave_form.title"
+        },
+        {
+         "const": "Leave Request"
+        }
+       ]
+      }
+     ]
+    },
+    "actions": []
+   },
+   "papers": [
+    {
+     "id": "form_good",
+     "truth": "good",
+     "files": [
+      "form_good.png"
+     ],
+     "before": "pass",
+     "after": "pass"
+    },
+    {
+     "id": "form_expense",
+     "truth": "bad",
+     "why": "an expense claim",
+     "files": [
+      "form_expense.png"
+     ],
+     "before": "pass",
+     "after": "problem"
+    },
+    {
+     "id": "form_stain",
+     "truth": "bad",
+     "why": "a good leave form with its title covered: not sure is right when the title counts",
+     "files": [
+      "form_stain.png"
+     ],
+     "before": "pass",
+     "after": "not_sure"
+    }
+   ],
+   "counts": {
+    "proposals": 2,
+    "refused": 0,
+    "lost": [],
+    "by_hand": "Before I build the rule, what else do you check by hand on these?"
+   },
+   "outcome": "overcome"
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+  "id": "t-formalone",
+  "commit": "707ae4958d601a780d2c665e286d4cf1b7a94e05",
+  "messages": [
+    {
+      "id": "u1",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "these are our leave forms, employee and manager both have to sign"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "These are two leave request forms from Bramblewick Glassworks, each with employee and manager signature lines.\n\nYou said both signatures are required. Is there anything else you check by hand on these forms?\n\n",
+          "state": "done"
+        },
+        {
+          "type": "tool-suggest_replies",
+          "toolCallId": "chatcmpl-tool-98993a117e251243",
+          "state": "output-available",
+          "input": {
+            "replies": [
+              "The number of days must match the dates",
+              "Leave must start after the date submitted",
+              "Nothing else"
+            ]
+          },
+          "output": {
+            "replies": [
+              "The number of days must match the dates",
+              "Leave must start after the date submitted",
+              "Nothing else"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "nothing else"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-propose_rule",
+          "toolCallId": "chatcmpl-tool-b69b0c0879ba7567",
+          "state": "output-available",
+          "input": {
+            "name": "Leave form signatures",
+            "sentence": "A leave form is only good when both the employee and the manager have signed it.",
+            "documents": [
+              {
+                "key": "leave_form",
+                "label": "Leave form",
+                "description": "A leave request form from Bramblewick Glassworks with employee and manager signature lines"
+              }
+            ],
+            "fields": [
+              {
+                "name": "leave_form.employee_signed",
+                "type": "boolean",
+                "description": "Employee signature is there"
+              },
+              {
+                "name": "leave_form.manager_signed",
+                "type": "boolean",
+                "description": "Manager signature is there"
+              }
+            ],
+            "formula": {
+              "and": [
+                {
+                  "is_true": {
+                    "field": "leave_form.employee_signed"
+                  }
+                },
+                {
+                  "is_true": {
+                    "field": "leave_form.manager_signed"
+                  }
+                }
+              ]
+            },
+            "actions": []
+          },
+          "output": {
+            "definition": {
+              "name": "Leave form signatures",
+              "sentence": "A leave form is only good when both the employee and the manager have signed it.",
+              "documents": [
+                {
+                  "key": "leave_form",
+                  "label": "Leave form",
+                  "description": "A leave request form from Bramblewick Glassworks with employee and manager signature lines"
+                }
+              ],
+              "fields": [
+                {
+                  "name": "leave_form.employee_signed",
+                  "type": "boolean",
+                  "description": "Employee signature is there"
+                },
+                {
+                  "name": "leave_form.manager_signed",
+                  "type": "boolean",
+                  "description": "Manager signature is there"
+                }
+              ],
+              "formula": {
+                "and": [
+                  {
+                    "is_true": {
+                      "field": "leave_form.employee_signed"
+                    }
+                  },
+                  {
+                    "is_true": {
+                      "field": "leave_form.manager_signed"
+                    }
+                  }
+                ]
+              },
+              "actions": []
+            },
+            "explanation": [
+              "The papers pass when all of these are true.",
+              "Employee signature is there.",
+              "Manager signature is there.",
+              "If something that decides the answer cannot be read clearly, the answer is “not sure”."
+            ],
+            "results": [
+              {
+                "paperId": "paper-1",
+                "number": 1,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": [],
+                "values": {
+                  "Employee signature is there": "yes",
+                  "Manager signature is there": "yes"
+                }
+              },
+              {
+                "paperId": "paper-2",
+                "number": 2,
+                "verdict": "pass",
+                "reason": "Every check passed.",
+                "findings": [],
+                "values": {
+                  "Employee signature is there": "yes",
+                  "Manager signature is there": "yes"
+                }
+              }
+            ],
+            "passing": []
+          }
+        },
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "text",
+          "text": "Both forms pass: each has an employee and a manager signature.\n\nOne thing to consider: if a form comes in with only one signature, it will be flagged as a problem. That seems right for your rule. Do you want to save this rule as is?",
+          "state": "done"
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "role": "user",
+      "parts": [
+        {
+          "type": "text",
+          "text": "yes, save it"
+        }
+      ]
+    },
+    {
+      "id": "",
+      "role": "assistant",
+      "parts": [
+        {
+          "type": "step-start"
+        },
+        {
+          "type": "tool-save_rule",
+          "toolCallId": "chatcmpl-tool-86c1c6b25d0ed90b",
+          "state": "output-available",
+          "input": {
+            "name": "Leave form signatures"
+          },
+          "output": {
+            "workflowId": "t-formalone",
+            "name": "Leave form signatures"
+          },
+          "approval": {
+            "id": "aitxt-zjZdgkvl7rlPRrVQ2WOvhzsg",
+            "signature": "DmRNrQhjljdSAtlUfHPOPFlqHbAx_VYCPzEDnIwTgN8",
+            "approved": true
+          }
+        }
+      ]
+    }
+  ],
+  "saved": {
+    "name": "Leave form signatures",
+    "sentence": "A leave form is only good when both the employee and the manager have signed it.",
+    "documents": [
+      {
+        "key": "leave_form",
+        "label": "Leave form",
+        "description": "A leave request form from Bramblewick Glassworks with employee and manager signature lines"
+      }
+    ],
+    "fields": [
+      {
+        "name": "leave_form.employee_signed",
+        "type": "boolean",
+        "description": "Employee signature is there"
+      },
+      {
+        "name": "leave_form.manager_signed",
+        "type": "boolean",
+        "description": "Manager signature is there"
+      }
+    ],
+    "formula": {
+      "and": [
+        {
+          "is_true": {
+            "field": "leave_form.employee_signed"
+          }
+        },
+        {
+          "is_true": {
+            "field": "leave_form.manager_signed"
+          }
+        }
+      ]
+    },
+    "actions": []
+  },
+  "calls": [
+    {
+      "kind": "chat",
+      "input": 0,
+      "output": 0
+    },
+    {
+      "kind": "person",
+      "input": 278,
+      "output": 3
+    },
+    {
+      "kind": "chat",
+      "input": 0,
+      "output": 0
+    },
+    {
+      "kind": "read",
+      "input": 2208,
+      "output": 41
+    },
+    {
+      "kind": "read",
+      "input": 2208,
+      "output": 41
+    },
+    {
+      "kind": "chat",
+      "input": 0,
+      "output": 0
+    },
+    {
+      "kind": "person",
+      "input": 407,
+      "output": 5
+    },
+    {
+      "kind": "chat",
+      "input": 0,
+      "output": 0
+    }
+  ],
+  "error": null
+}

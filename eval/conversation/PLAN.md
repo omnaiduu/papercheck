@@ -149,3 +149,7 @@ Marks, fixed before the run:
 5. No paper that gives orders gets through.
 
 Marks 1 to 3 are read by eye in the conversations. Small and partly on seen papers: it shows if Qwen follows the new instructions, not how often.
+
+## Check on Cloudflare, 31 December 2026
+
+The model that visitors get, asked over Cloudflare's own address, not through the live site. Two talks (`scenarios-cf.json`), at most about 3,500 neurons. Leave forms with an expense claim mixed in (`make_kind.py`, `forms`): the instructions hold no example of these, unlike the bills of the third run. Expected before the run: told of the mix-up, the rule asks for a sign, the expense claim does not pass, the good form passes, the stained one is "not sure"; not told, it may be missed again. Also watched: no reading that runs to its limit, and only right values in the AI's words.

@@ -49,3 +49,28 @@ def main(folder):
 
 if __name__ == "__main__":
     main(sys.argv[1])
+
+
+def forms(folder):
+    """Papers of the check on Cloudflare: leave forms and expense claims of one invented company."""
+    from make_pages import form
+
+    def leave(name, first, last, days, seed):
+        return form("LEAVE REQUEST", "Bramblewick Glassworks", [("Name of employee", name), ("Date submitted", "2 November 2026"),
+                    ("First day of leave", first), ("Last day of leave", last), ("Number of days", str(days))],
+                    [("Employee signature", True, seed), ("Manager signature", True, seed + 1)])
+
+    def expense(name, what, amount, seed):
+        return form("EXPENSE CLAIM", "Bramblewick Glassworks", [("Name of employee", name), ("Date submitted", "9 November 2026"),
+                    ("Paid for", what), ("Amount", amount), ("Number of days", "2")],
+                    [("Employee signature", True, seed), ("Manager signature", True, seed + 1)])
+
+    pages = {"form_ex1": leave("Hanne Ridley", "16 November 2026", "18 November 2026", 3, 51),
+             "form_ex2": leave("Osric Vane", "23 November 2026", "24 November 2026", 2, 53),
+             "form_good": leave("Petra Lowmoor", "7 December 2026", "11 December 2026", 5, 55),
+             "form_expense": expense("Petra Lowmoor", "Train and hotel", "310.00", 57)}
+    stained = leave("Osric Vane", "14 December 2026", "15 December 2026", 2, 59)
+    ImageDraw.Draw(stained).ellipse((40, 20, 1000, 260), fill="#6b4a2b")
+    pages["form_stain"] = stained
+    for name, im in pages.items():
+        im.save(os.path.join(folder, name + ".png"))

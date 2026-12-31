@@ -94,3 +94,21 @@ Without the sign, both quotes passed, in both talks. No change was refused. An u
 - **Wrong amounts in words.** The AI said "the first is 12,400" of a receipt of 41,000. The verdict was right, because code decides from what was read. The AI had never been given the values, so it named its own. Now it gets them.
 
 Small, partly on seen papers, invented bills, a simulated person.
+
+# Check on Cloudflare, 31 December 2026
+
+The same Qwen that visitors get, asked over Cloudflare's own address, not through the live site. Leave forms with an expense claim mixed in; the instructions hold no example of these. Three talks, 12 readings for the test, free. `cloudflare-lazy/`, `cloudflare-agrees/`.
+
+| Paper | Rule: both must sign | Rule with the sign that Qwen found (title says "Leave Request") |
+|---|---|---|
+| Good leave form | pass | pass |
+| Signed expense claim | **pass, wrong** | **problem** |
+| Leave form with its title covered | pass | not sure |
+
+- **Told that expense forms get mixed in:** Qwen offered the check in both talks and found the sign by looking again at the form.
+- **Not told:** it did not think of it, as before.
+- **"Yes, save it" after a question about a check:** it asked again, in both talks where it happened. In the first the person then said no.
+- **The fixes:** no reading ran to its limit (18 readings), and no wrong value in the AI's words. Too few to say that the blanks are gone.
+- **One talk stopped** with "Capacity temporarily exceeded" from Cloudflare. A visitor sees "The AI model is busy right now. Try again in a moment."
+
+Not tried: the Worker itself, its processing time, answers streamed through the Durable Object, the AI Gateway. That needs the new version online or a preview.
