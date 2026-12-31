@@ -1,6 +1,8 @@
 # Papercheck app
 
-You describe a rule in plain English. The app turns it into a formula and shows what it understood, with worked examples. After you approve it, you send papers (PDF, JPG, PNG or WebP) and get **pass**, **problem** or **not sure**, with the reason.
+Online: https://papercheck.omnaidu.com
+
+You make a rule in a chat, in plain English, with a few papers if you like. The AI asks and suggests, and code tries the rule on your papers. Nothing is saved until you click. Then you send papers (PDF, JPG, PNG or WebP) and get **pass**, **problem** or **not sure**, with the reason.
 
 The model reads values from the papers, matches item names and answers narrow yes/no questions. Code does the maths and decides.
 
@@ -22,7 +24,7 @@ The owner signs in with `OWNER_KEY` for settings, email replies, webhooks and pr
 You need Node.js 22 or newer. No Cloudflare account is needed.
 
 ```bash
-npm install
+npm ci
 cp .dev.vars.example .dev.vars      # then choose your own OWNER_KEY
 npm run dev                         # http://localhost:5173, keep it running
 ```
@@ -39,18 +41,17 @@ Local runs do **not** use the real model. Saved answers stand in for it, and the
 ## Test
 
 ```bash
-npm test
-npm run typecheck
-npm run lint
+npm run check      # build, types, lint and all tests
+npm test           # the tests only
 ```
 
 `test/engine` covers the rules, `test/worker` the server and `test/web` the website. All of them run without the network.
 
 ## Deploy
 
-Done on 29 December 2026, with email. Later versions may bring new files in `migrations/`: apply them (step 3) before you deploy.
+The app is online at https://papercheck.omnaidu.com, with email. That address and `papers.omnaidu.com` are set in `cloudflare.config.ts`: for your own copy, change `domains` and `EMAIL_DOMAIN` first. Later versions may bring new files in `migrations/`: apply them (step 3) before you deploy.
 
-1. In `cloudflare.config.ts`, set `PAGES_PER_DAY` and, for email, `EMAIL_DOMAIN`. Values in `.dev.vars` do not override these two.
+1. In `cloudflare.config.ts`, set `domains`, `PAGES_PER_DAY` and, for email, `EMAIL_DOMAIN`. Values in `.dev.vars` do not override these.
 2. Put `OWNER_KEY=...` in a file outside the repository and run `npm run deploy -- --secrets-file <file>`.
 3. Create the tables: `npx cf d1 migrations apply <database id>`.
 4. Load the demo: `npm run seed -- --url <address of the app> --key <OWNER_KEY>`.

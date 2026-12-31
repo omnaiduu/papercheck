@@ -1,6 +1,4 @@
 /** The one source of truth for every shape shared by the engine, the Worker and the website. Those that are also checked are written in shape.ts. */
-import type { Tried } from "./helper"
-import type { UIMessage } from "ai"
 import type { z } from "zod"
 import type * as shape from "./shape"
 
@@ -255,13 +253,7 @@ export interface ChatReply {
   /** Set only when the rule is clear, uses known operations and passed validation. */
   draft: WorkflowDefinition | null
   explanation: string[]
-  /** With examples: the draft tried on each of them. */
-  tried?: Tried[]
-  /** With examples: testIds marked "problem" that pass now and did not before. */
-  loosened?: string[]
 }
-/** A message of `useChat`. An answer of the app has its words as a text part and the whole ChatReply as `data-reply`. */
-export type ChatUIMessage = UIMessage<never, { reply: ChatReply }>
 export interface Session {
   owner: boolean
   /** Pages the app may still read today. Null for visitors, who are not told numbers. */
@@ -282,7 +274,4 @@ export interface EmailLog {
   emails: EmailNote[]
   /** For the owner: emails that got no answer because nobody proved who sent them, or the sender is not approved. */
   refused: { reason: string; count: number; lastAt: string }[]
-}
-export interface ApiError {
-  error: { code: string; message: string }
 }

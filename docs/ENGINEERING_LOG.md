@@ -472,7 +472,7 @@ A researching agent tried tRPC, Drizzle and other tools on a copy of the app and
 
 ## 29 December 2026 — The whole test story in one place
 
-The owner asked for every test, failure and conclusion to be written down for the blog: [`blog/TEST_STORY.md`](blog/TEST_STORY.md), with [notes for the writer](blog/HOW_TO_WRITE_IT.md). Going back to the raw answers corrected and added a few things:
+The owner asked for every test, failure and conclusion to be written down for the blog: [`blog/TEST_STORY.md`](blog/TEST_STORY.md), with notes for the writer (`blog/HOW_TO_WRITE_IT.md`, since removed). Going back to the raw answers corrected and added a few things:
 
 - We looked at all 16 clear receipts that got no answer. Nothing that mattered was hidden on any of them. Eight doubts came from the dataset's blur above the items and six from a cover drawn elsewhere, twice even below the total. The last two are one receipt whose item name is printed on two lines and was read as two items. It was not a missed price, as first thought.
 - The old reader's caution was partly luck. With the total covered it also took a number from another line, on 5 of 20 pages, and four of those were stopped only by the blurred shop name.
@@ -538,7 +538,7 @@ Suggested, not built: the model also returns the words printed beside a single v
 - **Our marks had a blind spot.** Every clear receipt was over the limit, so a rule that always says "problem" got full marks. We noticed after the run and judged the same answers again with a limit they should pass.
 - **What it means for the owner's idea.** It supports it: nobody could have guessed which rule is too strict, but trying it on the person's own good papers shows it at once.
 
-**The plan for that idea** is in [`plans/2026-12-30-rule-helper.md`](plans/2026-12-30-rule-helper.md), with the libraries compared. Suggested by Claude, not decided: the Vercel AI SDK (preferred by the owner) for the server calls, not for the chat, and shadcn/ui for the screen. [Test details](../eval/results/better_rules/README.md).
+**The plan for that idea** is in `plans/2026-12-30-rule-helper.md` (since removed), with the libraries compared. Suggested by Claude, not decided: the Vercel AI SDK (preferred by the owner) for the server calls, not for the chat, and shadcn/ui for the screen. [Test details](../eval/results/better_rules/README.md).
 
 ## 30 December 2026 — Live checks, and the rule helper is being built
 
@@ -548,7 +548,7 @@ Suggested, not built: the model also returns the words printed beside a single v
 
 **Decided by the owner:** build the rule helper, use the Vercel AI SDK for the server and for the chat, offer three sample receipts that are already read, and leave visitors' drafts visible.
 
-**The first blog draft** is in [`blog/DRAFT.md`](blog/DRAFT.md), for the owner to read. Nothing is published.
+**The first blog draft** is in `blog/DRAFT.md` (since removed), for the owner to read. Nothing is published.
 
 ## 30 December 2026 — The rule helper is built, not online yet
 
@@ -680,3 +680,7 @@ Asked by the owner, in the background, free. The owner's idea works on papers th
 **The post.** The fact checker found two claims that said too much, work of the agents told as the owner's, and limits that were left out. All corrected before it was published. The figures use two receipts of CORD (CC BY 4.0). The film is in `video/`.
 
 **The film did not play for the owner.** Two faults in the website omnaidu.com, not in the film: it answered every request for a part of a video with the whole file marked as a part, which Safari can refuse; and after a pause the big play button did nothing. Both fixed there and checked in Chromium (play, scroll away, play again, end, replay) and by asking for parts of the file. Not tried on a real iPhone. The film is now in the ordinary colour range too. The test before had only looked at the first seconds in Chromium.
+
+## 31 December 2026 — Cleanup of the repository
+
+Removed what nothing used: the old reply stream of the chat (`shared/chat-stream.ts`), two helper functions of the earlier rule helper (`tryRule`, `loosened`) with their two tests, an unused screen component (`ui/item.tsx`), three unused types, two developer-tool packages, and documents that were overtaken (the first blog draft, the writer's notes, the plan for the rule helper, the trial code of the type research). All of it is in the git history. The handoff was shortened and the READMEs corrected.
