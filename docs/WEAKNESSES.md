@@ -24,7 +24,7 @@ One page to look things up. Numbers: [`eval/results/field_doubt`](../eval/result
 
 Weakness 1 did not show up on 15 new receipts with tax: 0 of 30 wrong passes with the simple rule. It was seen where subtotal and total are the same amount. We do not know for sure why. Details: [`eval/results/better_rules`](../eval/results/better_rules/README.md).
 
-**Also found:** a forgotten page is not noticed by itself, and a discount printed "-5,000" is added instead of taken off (a flaw in the app; fixed in the code, not online yet).
+**Also found:** a forgotten page is not noticed by itself, and a discount printed "-5,000" is added instead of taken off (a flaw in the app; fixed, online since 31 December).
 
 ## Does making the rule in a conversation help? Tested twice on 30 December
 

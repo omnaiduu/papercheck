@@ -66,4 +66,4 @@ A covered total, a wrong kind of paper, a missing page that the paper itself sho
 
 1. ~~A small test: does real Qwen follow the new instructions?~~ Done, on Modal: partly. [Result](../eval/results/conversation/README.md)
 2. ~~A short check with Qwen on Cloudflare.~~ Done on 31 December, it went well.
-3. Online, with the owner's yes, and one talk there as a visitor.
+3. ~~Online, and one talk there as a visitor.~~ Done on 31 December.

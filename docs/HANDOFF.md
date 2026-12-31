@@ -1,17 +1,17 @@
 # Handoff
 
-For the next person or agent. Last updated 30 December 2026.
+For the next person or agent. Last updated 31 December 2026.
 
 ## Where things stand
 
 - **Goal:** an app that checks papers against rules written in plain English. First example: an order, a delivery note and a bill.
-- **Online**, last updated on 29 December at about 11:30 UTC: the app in [`app/`](../app/README.md), at https://papercheck.cloudcreatr2879.workers.dev, with four sample workflows and real Qwen on Cloudflare. Visitors use it without a login, and what they make is deleted after 24 hours.
+- **Online**, last updated on 31 December: the app in [`app/`](../app/README.md), at https://papercheck.omnaidu.com (https://papercheck.cloudcreatr2879.workers.dev still works), with four sample workflows and real Qwen on Cloudflare. Visitors use it without a login, and what they make is deleted after 24 hours.
 - **In that update:** the last five review bugs, tRPC, Drizzle, one Zod description of a workflow, clearer screens, tools for coding agents (`npm run check`, the GitHub check, [`AGENTS.md`](../AGENTS.md)), and a doubt for each value and list instead of the whole page. 1,369 automated tests pass.
 - **Real email works** for the owner, tried with one real photo.
 - **Not proven:** accuracy on new papers and real photos. The new receipts reader missed three of five marks. Online, one visitor's path was tried with real Qwen, from typed rule to result; a visitor's email and the deletion after 24 hours were checked on 30 December and work.
 - **Weakest where a needed line is hidden** and the rest looks complete: [`WEAKNESSES.md`](WEAKNESSES.md).
 - **Better-rule test done, 30 December** ($0.49, machine deleted): stricter rules made good receipts fail; "items add up to the printed total" stopped every bill with a forgotten page. [Result](../eval/results/better_rules/README.md).
-- **Making a rule in a conversation** (agent with tools, Vercel AI SDK), the discount fix and the new chat screen: built, **not online**. Tested twice with real Qwen ([result](../eval/results/conversation/README.md)). The second time no rule was refused and no agreed check was lost, but the marks were missed again. Since then: clearer questions and a sign for the right kind of paper. A third small test on Modal ($0.49): the sign works when the person mentions wrong papers, the AI does not think of it by itself. Two faults found there are fixed: blanks without end in some readings, and wrong amounts in the AI's words. A short check with Qwen on Cloudflare (31 December) went well, also with papers that the instructions do not mention. Not tried yet: the new version inside the Worker. Everything else was dropped by the owner.
+- **Making a rule in a conversation** (agent with tools, Vercel AI SDK), the discount fix and the new chat screen: built and **online** since 31 December. Tested twice with real Qwen ([result](../eval/results/conversation/README.md)). The second time no rule was refused and no agreed check was lost, but the marks were missed again. Since then: clearer questions and a sign for the right kind of paper. A third small test on Modal ($0.49): the sign works when the person mentions wrong papers, the AI does not think of it by itself. Two faults found there are fixed: blanks without end in some readings, and wrong amounts in the AI's words. A short check with Qwen on Cloudflare (31 December) went well, also with papers that the instructions do not mention. Tried on the live site as a visitor: rule made, saved, three papers right. Everything else was dropped by the owner.
 - **Why we stop adding features, and what is in and out of scope:** [`SCOPE.md`](SCOPE.md).
 - **Branches:** `main` is the default branch.
 - **Known gap:** when part of a table is hidden and held a second claim on a row, an "at least one row" rule can still be sure.
@@ -84,7 +84,7 @@ The app was built around these. Automated tests cover the code with saved answer
 4. Blog draft for the owner to read. All tests, failures and causes are in [`blog/TEST_STORY.md`](blog/TEST_STORY.md); how to write it is in [`blog/HOW_TO_WRITE_IT.md`](blog/HOW_TO_WRITE_IT.md). Nothing is published without the owner's yes.
 5. Test the whole app on **new** papers and real photos. The current test papers have been seen, so they can't prove a fix.
 
-The owner's idea, built and not online: while writing a rule, a person adds example papers; the app suggests safer checks, tries the rule on them and improves it with the person's corrections. The plan, with the choice of libraries, is in [`plans/2026-12-30-rule-helper.md`](plans/2026-12-30-rule-helper.md).
+The owner's idea, first form, later replaced by the conversation: while writing a rule, a person adds example papers; the app suggests safer checks, tries the rule on them and improves it with the person's corrections. The plan, with the choice of libraries, is in [`plans/2026-12-30-rule-helper.md`](plans/2026-12-30-rule-helper.md).
 
 Suggested by Claude, not decided: the model also returns the words printed beside a value, such as "SUB TOTAL", so that code can check them.
 

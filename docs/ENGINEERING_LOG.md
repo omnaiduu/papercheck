@@ -666,3 +666,15 @@ Asked by the owner, in the background, free. The owner's idea works on papers th
 **Seen:** Cloudflare was full once and the talk stopped with an error that a visitor can answer with "Try again". Over this address the library gives no token count for the chat; the app then keeps its own guess, so the daily limit still counts.
 
 **Not tried:** the new version inside the Worker. Next, with the owner's yes: migration 0007, deploy, one talk as a visitor.
+
+## 31 December 2026 — Online with the chat, the check on GitHub, and the post
+
+**The owner said to go ahead without asking:** put the demo at a subdomain, write the post for omnaidu.com from scratch with separate agents for writing, editing and fact checking, and make a short film with Remotion.
+
+**Why the check on GitHub failed (13 pushes in a row on `main`).** One test out of 1,571, only under Node 24, which GitHub uses; here it is Node 22. The test's stand-in for a browser mixed two kinds of `Blob`, so a sample picture became the text "[object Blob]". Real browsers were never affected. Fixed in the test setup, and the page now loads the samples with the helper that also notices a missing file. The check is green.
+
+**Online:** https://papercheck.omnaidu.com. The first address still works. Migration 0007 added three columns.
+
+**Tried there as a visitor, with real Qwen:** two leave forms and "sometimes an expense claim gets mixed in". The AI put "Title contains Leave" and both signatures into the rule, and saved it after a click. Then: a good form passed, a signed expense claim was a "problem", a form with a stained title "not sure", each read in about 3 seconds. Answers appear while they are written. In the first of three tries an error message came up after about 25 seconds; its text was not caught, and the next two tries went through.
+
+**The post.** The fact checker found two claims that said too much, work of the agents told as the owner's, and limits that were left out. All corrected before it was published. The figures use two receipts of CORD (CC BY 4.0). The film is in `video/`.
