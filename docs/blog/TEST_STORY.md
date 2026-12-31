@@ -1,6 +1,6 @@
 # The story of our tests
 
-Written on 29 December 2026 for whoever writes the blog. It covers every test in order, what failed, how we found out why, and what we changed. Numbers come from the files named in each part. Where we guess, it says so. How to write the post: [`HOW_TO_WRITE_IT.md`](HOW_TO_WRITE_IT.md).
+Written on 29 December 2026 for whoever writes the blog. It covers every test in order, what failed, how we found out why, and what we changed. Numbers come from the files named in each part. Where we guess, it says so.
 
 **The app in one line.** You write a rule in plain English and send a paper. An AI model (Qwen3.8-27B) reads it. Ordinary code checks the rule and answers **pass**, **problem** or **not sure**.
 

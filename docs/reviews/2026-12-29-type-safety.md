@@ -1,6 +1,6 @@
 # Making wrong code fail early: tRPC, Drizzle, one Zod shape and more, 29 December 2026
 
-Written by a researching agent. The owner decided on tRPC, Drizzle and the one Zod shape before this. The other tools are advice, waiting for the owner. Trial code is in [`rework-prototype`](rework-prototype).
+Written by a researching agent. The owner decided on tRPC, Drizzle and the one Zod shape before this. The other tools are advice, waiting for the owner. The trial code (`rework-prototype`) was removed later and is in the git history.
 
 **How I tested:** in a scratch copy of the app, taken before commit cdc09d2. Nothing was committed or deployed, and no AI was called. "Ran" means I saw the output. The starting point was 952 passing tests.
 
