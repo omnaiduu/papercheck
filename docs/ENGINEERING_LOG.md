@@ -694,3 +694,9 @@ The receipt photo of the fold film is not in the repository. `video/render.sh cl
 ## 31 December 2026 — The post in plain words
 
 The owner read it and said that it never explains the real problem and uses too many of our own words, such as "order sets". Rewritten: it starts with the problem (ten desks ordered, seven came, ten billed), says why an AI alone is a danger, and only then what was built. The test details moved to a part "For engineers". A fresh agent, playing a shop owner who knows nothing about it, read only the article: it understood the problem and the app at once, and named about a dozen words that were still hard and one part where it would stop. All changed before publishing. New title: "The bill said ten desks. Only seven came."
+
+## 1 January 2027 — The post checked once more
+
+A second fact check of the plain text found nine problems, now corrected. The worst: it said that bad papers still passed mostly because the person had not told the AI what matters. In truth the AI had missed a check in 4 of 9 cases, the person had refused it in 2 and not mentioned it in 3. And "deleted after 24 hours" left out that text read from papers can stay in database backups for up to 30 days, and that the owner can see visitors' papers. A second reader (a student, then a recruiter) began to skim at the test numbers, so most of them moved to the part for engineers.
+
+The demo was tried on a phone-sized screen: a sample run and the first answer of the chat (8 seconds), no errors.
