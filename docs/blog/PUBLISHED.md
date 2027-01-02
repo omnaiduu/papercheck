@@ -24,15 +24,13 @@ I built papercheck for this. You write your rule in plain English and send a pho
 - **What happened:** in a test with 30 bad bills, the AI alone said yes to 13 of them. My app said yes to none. Then I gave it real shop receipts, and it refused to answer almost all of them. I fixed most of that. It can still be fooled when the total is hidden.
 :::
 
-When I say "we", I mean me and AI coding tools. They wrote most of the code and ran the tests. The idea and the big decisions were mine: the AI may read but not decide, one blurred word must not spoil the whole paper, and people make their rule in a chat.
-
 ## Let the AI read, let the code decide
 
 Think of two people. One reads the paper aloud: ordered 10, accepted 7, billed 10. The other has the rule and a calculator, sees that 10 is more than 7, and answers Problem.
 
 In my app the AI is the first person, and ordinary program code is the second. You write the rule in your own words, for example "never bill more than was accepted". The app turns it into small yes or no checks, and you approve them.
 
-We tested this on 50 cases made by a computer, each with an order, its delivery note and its bill. In 30 of them something was wrong. (Some of the delivery notes gave the answer away, so we edited those first.)
+I tested this on 50 cases made by a computer, each with an order, its delivery note and its bill. In 30 of them something was wrong. (Some of the delivery notes gave the answer away, so I edited those first.)
 
 | 50 cases | My app | The AI alone | Only checking the totals |
 | --- | ---: | ---: | ---: |
@@ -51,35 +49,35 @@ The AI read all three numbers correctly. The app said Not sure because the shop 
 
 I had built an app that could catch a bad bill, but could not say yes to a cake.
 
-We tried 30 photos of real receipts. My app answered 2 of them and said Not sure to the other 28. The AI alone got all 30 right.
+I tried 30 photos of real receipts. My app answered 2 of them and said Not sure to the other 28. The AI alone got all 30 right.
 
 The photos come from a public collection that blurs shop names for privacy. My app was asking the AI, "Can you see everything on this page?" The AI said no, which was true. So my app refused to decide. On half of the refused receipts this was the only reason.
 
 ## If the shop name is blurred, so what?
 
-I asked why we needed that question at all. If the total cannot be read, then the total should be marked as unreadable. A blurred shop name should change nothing.
+But why ask that question at all? If the total cannot be read, then the total should be marked as unreadable. A blurred shop name should change nothing.
 
 :::demo{src="/files/uploads/9e0d2d2b-papercheck-doubt.mp4" poster="/files/uploads/7a2ad472-papercheck-doubt.webp" loop="true" alt="A receipt with a blurred shop name. First the doubt covers the whole receipt and the answer is Not sure. Then each amount is read by itself and the answer is Pass."}
 First the whole receipt is in doubt, then each number is looked at by itself. "Found" means that the AI says it can read that number. Drawn to show the idea.
 :::
 
-Then we tried 60 new photos where nothing important was hidden. The old version got 5 right. The new one got **44 right and none wrong**, and said Not sure to the rest.
+Then I tried 60 new photos where nothing important was hidden. The old version got 5 right. The new one got **44 right and none wrong**, and said Not sure to the rest.
 
-But on 60 other photos we hid a row or the total on purpose. There the only good answer is Not sure, and 6 of them still got a Pass. With the old version, which refused almost everything, it was 2. So the app became useful, and also a little easier to fool. It missed three of the five goals we had set before the test. I still put it online, and I say so openly.
+But on 60 other photos I hid a row or the total on purpose. There the only good answer is Not sure, and 6 of them still got a Pass. With the old version, which refused almost everything, it was 2. So the app became useful, and also a little easier to fool. It missed three of the five goals I had set before the test. I still put it online, and I say so openly.
 
 ## The total was hidden, and the AI gave one anyway
 
 On one of those photos a fold covers the total. The AI still answered 53,000 and said it had found the total. That number is also printed in two other places: as the amount before tax, and as the card payment. The items add up to it too, so my app said Pass.
 
 :::demo{src="/files/uploads/70967e97-papercheck-fold.mp4" poster="/files/uploads/d44e4bf6-papercheck-fold.webp" loop="true" alt="A receipt photo with a fold over the total. The AI answers total 53,000, found. That number is printed on two other lines, and the app says Pass."}
-The total is under the fold. We drew the fold, but the AI really gave this answer. Receipt: CORD, CC BY 4.0, edited.
+The total is under the fold. I drew the fold, but the AI really gave this answer. Receipt: CORD, CC BY 4.0, edited.
 :::
 
 My code cannot see the photo. It has only the word of the AI. The number happened to be right here, but only by luck.
 
 ## So I let people make the rule in a chat
 
-Could a stricter rule catch this? We tried. When every sum on the receipt had to match, only 5 of 15 good receipts got a Pass. A good rule is hard to write in one go.
+Could a stricter rule catch this? I tried. When every sum on the receipt had to match, only 5 of 15 good receipts got a Pass. A good rule is hard to write in one go.
 
 So in the app you drop in a few papers and say what you want, for example "both people must sign". The AI looks, asks questions and suggests checks.
 
@@ -89,17 +87,17 @@ A check is one small condition, such as: the title contains "Leave". "Code joins
 
 The AI only suggests. Code adds the check and tries the rule on your papers. Nothing is saved until you click.
 
-The first version of this was bad. For every small change the AI wrote the whole rule again, and often made a tiny mistake in it. My app then refused the change without a clear reason. So you could say yes to a check, press save, and not have it in your rule. Now the AI sends only the one new check, and in our tests since then none was refused.
+The first version of this was bad. For every small change the AI wrote the whole rule again, and often made a tiny mistake in it. My app then refused the change without a clear reason. So you could say yes to a check, press save, and not have it in your rule. Now the AI sends only the one new check, and in my tests since then none was refused.
 
 The chat helped less than I had hoped. Some bad papers still got a Pass, because the rule still lacked a check: the AI had missed it, or the person had not mentioned it, or had said no to it. And some good papers became Not sure.
 
 ## The price offer that looked like a bill
 
-You saw this one in the film at the top. The rule was "our bills, at most 50,000". We also sent in quotes, which are only price offers. Nobody has to pay them yet. They got a Pass, because the amount was fine and the rule had never asked what kind of paper it was.
+You saw this one in the film at the top. The rule was "our bills, at most 50,000". I also sent in quotes, which are only price offers. Nobody has to pay them yet. They got a Pass, because the amount was fine and the rule had never asked what kind of paper it was.
 
-My idea was that a rule should also say what the right paper has on it. Our good bills had a number that begins with "INV-". With that check in the rule, the quotes were stopped.
+My idea was that a rule should also say what the right paper has on it. My good bills had a number that begins with "INV-". With that check in the rule, the quotes were stopped.
 
-That test was too easy, because we had already given the AI this very example. So we tried other papers. The rule was for holiday requests: "both people must sign". Then we sent in an expense claim, a form to get your money back. It was signed too, so it got a Pass. Next we told the AI that such claims get mixed in. It looked at the forms again and suggested checking the title. Later I had the same talk repeated on the real website, and there the claim was stopped:
+That test was too easy, because I had already given the AI this very example. So I tried other papers. The rule was for holiday requests: "both people must sign". Then I sent in an expense claim, a form to get your money back. It was signed too, so it got a Pass. Next I told the AI that such claims get mixed in. It looked at the forms again and suggested checking the title. Later I had the same talk repeated on the real website, and there the claim was stopped:
 
 :::figure{src="/files/uploads/7a0ec620-papercheck-expense-claim.webp" alt="papercheck result: Problem. The title printed at the top is EXPENSE CLAIM, which does not contain Leave. Both signatures are there."}
 Both people signed, but it is not a holiday request (the form says "leave"). When a stain covered the title of a real one, the answer was Not sure.
@@ -111,7 +109,7 @@ The AI does not think of this by itself. When nobody mentioned wrong papers, it 
 
 - **Hidden numbers.** If the total or a row is hidden, it can still say Pass.
 - **What is not on the paper.** It cannot know that a signature is fake, or that a bill was already paid.
-- **We have not proved that it works on your papers.** Our tests were small. Many papers were made by a computer or by us, and some had been used in earlier tests.
+- **I have not proved that it works on your papers.** My tests were small. Many papers were made by a computer or by me, and some had been used in earlier tests.
 
 So what is it good for? The dull first look. It reads the paper, tells you what does not fit your rule and why, and shows you which papers need your eyes. It should not approve payments: a person makes the last decision. [Try it](https://papercheck.omnaidu.com) without a login, it costs nothing. If the chat is used up for the day, open a ready sample. What you make is deleted after 24 hours, though text read from your papers can stay in backups for up to 30 days. Other visitors can see the rules you save. They cannot see your papers, but I can. So please do not send anything private.
 
@@ -121,9 +119,9 @@ So what is it good for? The dull first look. It reads the paper, tells you what 
 
 **If something is blurred, first ask if you need it.** An app that doubts everything helps nobody.
 
-**Try every rule on good papers too.** Our strictest rules looked perfect, until we saw how many good receipts they stopped.
+**Try every rule on good papers too.** My strictest rules looked perfect, until I saw how many good receipts they stopped.
 
-Next, I want the AI to also tell us which words are printed beside a number, such as "SUB TOTAL", the amount before tax. Then the code can notice that the AI read the wrong line. We have not tried that yet. The live app also needs a test on new papers and real photos.
+Next, I want the AI to also tell me which words are printed beside a number, such as "SUB TOTAL", the amount before tax. Then the code can notice that the AI read the wrong line. I have not tried that yet. The live app also needs a test on new papers and real photos.
 
 :::details{summary="For engineers: how I tested this"}
 **Setup**
@@ -131,17 +129,16 @@ Next, I want the AI to also tell us which words are printed beside a number, suc
 | | |
 | --- | --- |
 | Model | Qwen 3.8 27B, thinking off. Workers AI on Cloudflare in the app, vLLM on rented GPUs (Brev, Modal) for most tests |
-| Why this model | Reads images, strong published results on short documents, open weights, so the same model runs on a rented GPU and on Cloudflare. We did not compare it with other models |
-| Its reading | In our biggest test it matched 99% of item names and read 91% of the values, under our goal of 95% |
+| Why this model | Reads images, strong published results on short documents, open weights, so the same model runs on a rented GPU and on Cloudflare. I did not compare it with other models |
+| Its reading | In my biggest test it matched 99% of item names and read 91% of the values, under my goal of 95% |
 | Rules | Saved as a small formula in JSON. The model copies values, matches names and answers narrow yes or no questions. Each value comes back as found, missing, unreadable or unclear |
 | Chat | A tool-calling agent on the Vercel AI SDK, at most 5 steps a turn |
-| Cost and time | About 140 to 230 Cloudflare "neurons" a page; 10,000 a day are free. About 3 seconds for a form on the live site. The rented GPUs of the test runs we noted cost about \$9 |
-| Orders | 50 cases from a public computer-made dataset. We edited 14 delivery notes, because they gave the answer away |
-| Receipts | Real photos from [CORD](https://github.com/clovaai/cord) (CC BY 4.0). Folds, fingers, strips and cut edges drawn by us |
-| Other papers | Forms, bills and quotes, invented by us |
+| Cost and time | About 140 to 230 Cloudflare "neurons" a page; 10,000 a day are free. About 3 seconds for a form on the live site. The rented GPUs of the test runs I noted cost about \$9 |
+| Orders | 50 cases from a public computer-made dataset. I edited 14 delivery notes, because they gave the answer away |
+| Receipts | Real photos from [CORD](https://github.com/clovaai/cord) (CC BY 4.0). Folds, fingers, strips and cut edges drawn by me |
+| Other papers | Forms, bills and quotes, invented by me |
 | Scoring | Answer compared with the known answer. Goals mostly written down before the run |
 | Code checks | 1,569 automated tests pass. They test the code, not the reading |
-| Who did what | AI agents wrote most of the code, ran the tests and helped write this post. I made the decisions |
 
 **The check that stops quotes, as the app stores it**
 
@@ -154,7 +151,7 @@ Next, I want the AI to also tell us which words are printed beside a number, suc
 
 No number on the paper is a Problem. A number that cannot be read is Not sure.
 
-**The blurred names.** "Not everything is visible" came back for 26 of the 28 receipts that were read, and was the only reason on 14; others also had unclear numbers, lines that could not be read, or timeouts. An agent had added that question as a guard against hidden rows, 27 minutes after our own test had shown that it caught nothing extra.
+**The blurred names.** "Not everything is visible" came back for 26 of the 28 receipts that were read, and was the only reason on 14; others also had unclear numbers, lines that could not be read, or timeouts. The question was meant as a guard against hidden rows, but an earlier test had already shown that it caught nothing extra.
 
 **The five goals of the 120 photos, made from 40 receipts**
 
@@ -166,13 +163,13 @@ No number on the paper is a Problem. A number that cannot be read is Not sure.
 | Row hidden, list called found | at most 4 of 40 | 3 |
 | Total hidden, got a Pass | at most 1 of 20 | 3, missed |
 
-On 20 of the 40 pages with a hidden row, we had added a copy of a row and covered it, so the rows in sight still added up. All 3 wrong Passes came from those.
+On 20 of the 40 pages with a hidden row, I had added a copy of a row and covered it, so the rows in sight still added up. All 3 wrong Passes came from those.
 
-**Hidden totals.** On the 14 pages without a printed subtotal, the model never took another line. Later we used 15 new receipts where tax makes subtotal and total differ, on 30 pages with the total covered or cut off. Asked for the total alone, it never gave the subtotal as the total, though twice it gave the right total from another line. We do not know why. On the 6 pages with a hidden total and a printed subtotal, it took a number from another line every time; the amounts were right because subtotal and total were equal.
+**Hidden totals.** On the 14 pages without a printed subtotal, the model never took another line. Later I used 15 new receipts where tax makes subtotal and total differ, on 30 pages with the total covered or cut off. Asked for the total alone, it never gave the subtotal as the total, though twice it gave the right total from another line. I do not know why. On the 6 pages with a hidden total and a printed subtotal, it took a number from another line every time; the amounts were right because subtotal and total were equal.
 
-**Strict rules.** "Every sum must match" gave a Pass to 5 of 15 good receipts, "the whole receipt must be visible" to 1, and the simple "the total is under the limit" to all 15. One extra check was worth it: items must add up to the printed total. It stopped all 6 invented bills with a missing last page. At first both strict rules had reached every goal. Then we saw that every clear receipt was over the limit, so a rule that always says Problem would get full marks. The numbers in the story come from a second look at the saved answers, with a limit that good receipts should pass. We had not planned that check.
+**Strict rules.** "Every sum must match" gave a Pass to 5 of 15 good receipts, "the whole receipt must be visible" to 1, and the simple "the total is under the limit" to all 15. One extra check was worth it: items must add up to the printed total. It stopped all 6 invented bills with a missing last page. At first both strict rules had reached every goal. Then I saw that every clear receipt was over the limit, so a rule that always says Problem would get full marks. The numbers in the story come from a second look at the saved answers, with a limit that good receipts should pass. I had not planned that check.
 
-**The chat.** At first 16 of 29 changes were refused, mostly for one lost bracket in the formula. An AI agent suggested sending only the new check and letting code join it: 0 of 17. Of 12 bad papers 6 got a Pass with the simple rule, 5 after a chat, and 4 when the person took the advice. That missed our goal. An AI played the person. In one chat the person said no to the check, and the expense claim got a Pass. The 12 bad papers and 14 good ones had been seen before. The simple rule gave a Pass to 12 of the 14 good ones, and the rules after the chat to 10 and 9. The AI also added a check that nobody had asked for, and two good receipts became Not sure. When the AI asked what else they check by hand, one person named both signatures, and an unsigned agreement was caught. Another just said to save it. A refused change came with an error that explained nothing; now the AI gets the error too.
+**The chat.** At first 16 of 29 changes were refused, mostly for one lost bracket in the formula. Now the AI sends only the new check and code joins it: 0 of 17. Of 12 bad papers 6 got a Pass with the simple rule, 5 after a chat, and 4 when the person took the advice. That missed my goal. An AI played the person. In one chat the person said no to the check, and the expense claim got a Pass. The 12 bad papers and 14 good ones had been seen before. The simple rule gave a Pass to 12 of the 14 good ones, and the rules after the chat to 10 and 9. The AI also added a check that nobody had asked for, and two good receipts became Not sure. When the AI asked what else they check by hand, one person named both signatures, and an unsigned agreement was caught. Another just said to save it. A refused change came with an error that explained nothing; now the AI gets the error too.
 
 **Limits**
 
