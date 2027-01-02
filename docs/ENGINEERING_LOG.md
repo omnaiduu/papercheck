@@ -700,3 +700,7 @@ The owner read it and said that it never explains the real problem and uses too 
 A second fact check of the plain text found nine problems, now corrected. The worst: it said that bad papers still passed mostly because the person had not told the AI what matters. In truth the AI had missed a check in 4 of 9 cases, the person had refused it in 2 and not mentioned it in 3. And "deleted after 24 hours" left out that text read from papers can stay in database backups for up to 30 days, and that the owner can see visitors' papers. A second reader (a student, then a recruiter) began to skim at the test numbers, so most of them moved to the part for engineers.
 
 The demo was tried on a phone-sized screen: a sample run and the first answer of the chat (8 seconds), no errors.
+
+## 2 January 2027 — The post: real use, and why it fails
+
+At the owner's wish the post now says what the app can do in general, whom it fits in real life and whom not, where it is bad and why, what is probably rare, what is not its job, and where it passed and failed. The technical part is open at the end. A fact check found ten spots that were too strong or unclear; all changed. It says plainly that no company has used it and that it was not tested on real company papers.

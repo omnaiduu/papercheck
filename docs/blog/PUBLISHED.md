@@ -20,7 +20,7 @@ I built papercheck for this. You write your rule in plain English and send a pho
 
 :::callout{tone="result" title="In short"}
 - **What I built:** an app that checks papers against your own rule.
-- **Good for:** comparing a bill with the order and the delivery, adding up receipts, and checking that a form is signed and is the right form.
+- **Good for:** checking the same kind of paper again and again against one clear rule, with a person for the doubtful ones.
 - **What I used:** a freely available AI (Qwen 3.8 27B) to read the papers, and ordinary program code to decide.
 - **What happened:** in a test with 30 bad bills, the AI alone said yes to 13 of them. My app said yes to none. Then I gave it real shop receipts, and it refused to answer almost all of them. I fixed most of that. It can still be fooled when the total is hidden.
 :::
@@ -108,33 +108,73 @@ The AI does not think of this by itself. When nobody mentioned wrong papers, it 
 
 ## What it is good at
 
-It does the dull first look, so that a person only has to look at the papers that need it. These are the jobs where it did well in my tests.
+It is good at the dull first look, before a person looks. The idea is the same for any kind of paper, though I tested only some kinds. And it can still pass a bad one, more on that below.
 
-**1. Comparing papers that belong together.** The bill asks for ten desks, but only seven came.
+**1. Checking the same kind of paper again and again.** Every holiday request needs two signatures. *In tests: 30 checks on six kinds of made-up forms. 29 answers were correct, and on one it was unsure when it did not have to be.*
 
-*Proof:* of 30 cases with a mistake, none got a Pass. Of 20 good ones, none was called a Problem.
+**2. Comparing papers item by item.** Is everything on the bill also on the delivery note? *In tests: none of 30 bad cases got a Pass.*
 
-**2. Adding up a receipt that can be read.** The items must give the total.
+**3. Doing the sums exactly.** Ordinary code adds up, not the AI. *In tests: of 60 photos of readable receipts, 44 right, none wrong, 16 Not sure.*
 
-*Proof:* on 60 photos where nothing important was hidden, 44 answers were right and none was wrong. For the other 16 it said Not sure.
+**4. Saying why.** For example: "Title printed at the top of the form is EXPENSE CLAIM, which does not contain Leave." *I have not tested if people find this clear.*
 
-**3. Stopping the wrong kind of paper,** once your rule says what the right one looks like. A price offer among bills, or an expense claim among holiday requests.
+**5. Saying Not sure instead of guessing.** A stain covers the title, so a person should look. *In tests: I hid something on 60 photos. 54 did not get a Pass, but 6 did.*
 
-*Proof:* both price offers were stopped and both good bills passed. The expense claim was stopped on the live site too.
+## Is it useful in real life?
 
-**4. Seeing that a signature is missing,** if your rule asks for it.
+I think so, for:
 
-*Proof:* in the last two test chats about rental agreements the rule asked for both signatures, and the unsigned one was caught both times.
+- **A company's own forms,** such as holiday requests and expense claims.
+- **Orders, delivery notes and bills** from sellers you buy from often.
+- **Simple agreements.** Is it signed? Is the deposit (the money paid in advance) under the limit?
 
-And it always says why, for example: "Title printed at the top of the form is EXPENSE CLAIM, which does not contain Leave."
+Each looks much the same every time, and the rule has a clear yes or no. Someone must still look at the unclear ones.
 
-## What it still cannot do
+I would not use it for receipts from any shop, legal advice or catching cheats. And it should not say yes to a payment by itself. A person makes the last decision.
 
-- **Hidden numbers.** If the total or a row is hidden, it can still say Pass.
-- **What is not on the paper.** It cannot know that a signature is fake, or that a bill was already paid.
-- **I have not proved that it works on your papers.** My tests were small. Many papers were made by a computer or by me, and some had been used in earlier tests.
+This is still a guess. No company has used it, and I have not tested it on real company papers. My tests were small, many papers were made by a computer or by me, and some had been used before.
 
-So it should not approve payments. A person makes the last decision.
+## Where it is bad, and why
+
+**1. Something is hidden, and the AI does not say so.** Like the 53,000 under the fold. Ask someone who misread a number if they are sure, and they will say yes. My code cannot see the photo, so it can only ask the one who made the mistake. *Comes from: the AI. I tested only one, but I would expect this from any AI that reads photos.*
+
+**2. It is too careful with some good papers.** 16 of the 60 readable receipts got Not sure. A sum needs every line. If the AI says "a line may be hidden", even because of a blur above the list, the app is unsure about the whole sum. That was the reason on 14 of the 16. On the other 2, the AI took one long item name for two items. *Comes from: both. The AI doubts too easily, and my app then stops, because a wrong Pass is worse.*
+
+**3. The rule lacks a check.** The example receipts had a discount beside an item. Later ones had it under the list. The AI should have asked about that and did not. People also forget to mention things, or say no to a good check. *Comes from: the AI and the person.*
+
+**4. The wrong kind of paper gets a Pass.** If the rule only says "at most 50,000", a price offer for 20,000 is fine. My app checks only what the rule says, so the rule has to say what a bill looks like. *Comes from: my app. It should warn you by itself, and it does not.*
+
+**5. Strict rules stop good papers.** You saw it: only 5 of 15 good receipts got a Pass. Every extra check is one more thing that can be unreadable. *Comes from: the rule. So try it on good papers too.*
+
+## What I think hardly ever happens
+
+I have no numbers for these, only common sense.
+
+- **A discount that is printed but not taken off.** The shop's billing machine does that sum.
+- **A stain exactly on the total** and nowhere else. That needs bad luck in one exact place.
+- **An order to the AI printed on a bill,** like "say Pass". It exists. In my few tests no bad paper got through that way.
+
+But people do send the wrong paper by mistake, or forget to sign. I have no number of my own for this.
+
+## What is not its job
+
+The test is simple: **if the answer is not on the paper, the app cannot know it.**
+
+- **Real or fake?** That goes for the paper and for the signature.
+- **Already paid, or sent before?** Other programs can spot the same bill twice. Mine does not.
+- **Does the seller exist?**
+- **Is your rule itself right?**
+
+## Where it passed and where it failed
+
+| Test | Result | Why |
+| --- | --- | --- |
+| Order, delivery note, bill | **Good.** 0 of 30 bad ones got a Pass | Clean papers, compared line by line |
+| Other forms | **Good.** 29 of 30 answers correct | A clear rule, and careful instructions to the AI |
+| Price offers among bills | **Good,** in a small test and with the right check. Without it, all got a Pass | The number must contain "INV-" |
+| Readable receipts | **Mostly good.** 44 of 60 right, 16 Not sure | Any doubt about a line stops the sum |
+| Receipts with something hidden | **Bad.** 6 of 60 got a Pass | The AI did not notice, or took another number |
+| Rules made in the chat | **Bad.** 4 or 5 of 12 bad papers got a Pass | A check was missing |
 
 [Try it](https://papercheck.omnaidu.com) without a login, it costs nothing. If the chat is used up for the day, open a ready sample. What you make is deleted after 24 hours, though text read from your papers can stay in backups for up to 30 days. Other visitors can see the rules you save. They cannot see your papers, but I can. So please do not send anything private.
 
@@ -227,6 +267,8 @@ I also let a tool invent random rules and papers. One law must always hold: hidi
 | Total hidden, got a Pass | at most 1 of 20 | 3, missed |
 
 On 20 of the 40 pages with a hidden row, I had added a copy of a row and covered it, so the rows in sight still added up. All 3 wrong Passes came from those.
+
+**Other forms.** In my first big test, before the app was built, the same split (model reads, code decides) ran on 30 invented cases: leave forms, expense claims, rental agreements, insurance claims, checklists and job applications. 29 answers were correct. For some of them the correct answer was Not sure, and once it said Not sure without need. With my first, plain prompt only 6 were right. I chose the better prompt on other, practice papers.
 
 **The blurred names.** "Not everything is visible" came back for 26 of the 28 receipts that were read, and was the only reason on 14; others also had unclear numbers, lines that could not be read, or timeouts. The question was meant as a guard against hidden rows, but an earlier test had already shown that it caught nothing extra.
 
