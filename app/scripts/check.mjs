@@ -12,7 +12,9 @@ const run = (command) =>
     child.on("close", (code) => {
       const seconds = ((Date.now() - start) / 1000).toFixed(1)
       process.stdout.write(Buffer.concat(output))
-      console.log(`\n${code === 0 ? "passed" : "FAILED"}: ${command} (${seconds} s)\n`)
+      console.log(
+        `\n${code === 0 ? "passed" : "FAILED"}: ${command} (${seconds} s)\n`
+      )
       done(code === 0)
     })
   })
@@ -20,7 +22,9 @@ const run = (command) =>
 // The build comes first: it writes the types of the bindings, which the type check and the lint read
 let passed = await run("cf build")
 if (passed) {
-  passed = (await Promise.all(["tsc -b", "oxlint", "eslint ."].map(run))).every(Boolean)
+  passed = (await Promise.all(["tsc -b", "oxlint", "eslint ."].map(run))).every(
+    Boolean
+  )
   // The tests run alone, because they use every processor themselves
   passed = (await run("vitest run --testTimeout=30000")) && passed
 }

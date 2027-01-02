@@ -5,31 +5,97 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0c0c0e" />
-    <meta name="description" content="Write a rule in plain English, send papers, and see whether they pass." />
+    <meta
+      name="description"
+      content="Write a rule in plain English, send papers, and see whether they pass."
+    />
     <title>Papercheck</title>
     <script>
       // Set the theme before the first paint. Dark unless the person chose otherwise.
       try {
         var t = localStorage.getItem("theme")
-        if (t === "light" || (t === "system" && !matchMedia("(prefers-color-scheme: dark)").matches))
+        if (
+          t === "light" ||
+          (t === "system" &&
+            !matchMedia("(prefers-color-scheme: dark)").matches)
+        )
           document.documentElement.className = "light"
       } catch (e) {}
     </script>
     <style>
-      html { background: #fbfbfc; --s-line: #e3e5e8; --s-side: #f5f6f7; --s-block: #eceef1; }
-      html.dark { background: #0c0c0e; --s-line: rgb(255 255 255 / 8%); --s-side: #0f0f12; --s-block: #1b1b1f; }
-      body { margin: 0; }
-      .shell { display: flex; min-height: 100svh; }
-      .shell i { display: block; border-radius: 8px; background: var(--s-block); animation: shell 1.6s ease-in-out infinite; }
-      .shell aside { box-sizing: border-box; width: 16rem; flex: none; padding: 20px 16px; background: var(--s-side); border-right: 1px solid var(--s-line); }
-      .shell aside i { height: 14px; margin-bottom: 20px; }
-      .shell .bar { height: 56px; border-bottom: 1px solid var(--s-line); }
-      .shell .body { flex: 1; min-width: 0; }
-      .shell .in { max-width: 1120px; margin: 0 auto; padding: 32px; }
-      .shell .row { height: 92px; margin-top: 12px; border-radius: 12px; }
-      @keyframes shell { 50% { opacity: 0.5; } }
-      @media (max-width: 767px) { .shell aside { display: none; } .shell .in { padding: 24px 16px; } }
-      @media (prefers-reduced-motion: reduce) { .shell i { animation: none; } }
+      html {
+        background: #fbfbfc;
+        --s-line: #e3e5e8;
+        --s-side: #f5f6f7;
+        --s-block: #eceef1;
+      }
+      html.dark {
+        background: #0c0c0e;
+        --s-line: rgb(255 255 255 / 8%);
+        --s-side: #0f0f12;
+        --s-block: #1b1b1f;
+      }
+      body {
+        margin: 0;
+      }
+      .shell {
+        display: flex;
+        min-height: 100svh;
+      }
+      .shell i {
+        display: block;
+        border-radius: 8px;
+        background: var(--s-block);
+        animation: shell 1.6s ease-in-out infinite;
+      }
+      .shell aside {
+        box-sizing: border-box;
+        width: 16rem;
+        flex: none;
+        padding: 20px 16px;
+        background: var(--s-side);
+        border-right: 1px solid var(--s-line);
+      }
+      .shell aside i {
+        height: 14px;
+        margin-bottom: 20px;
+      }
+      .shell .bar {
+        height: 56px;
+        border-bottom: 1px solid var(--s-line);
+      }
+      .shell .body {
+        flex: 1;
+        min-width: 0;
+      }
+      .shell .in {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 32px;
+      }
+      .shell .row {
+        height: 92px;
+        margin-top: 12px;
+        border-radius: 12px;
+      }
+      @keyframes shell {
+        50% {
+          opacity: 0.5;
+        }
+      }
+      @media (max-width: 767px) {
+        .shell aside {
+          display: none;
+        }
+        .shell .in {
+          padding: 24px 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .shell i {
+          animation: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -38,13 +104,17 @@
       <div class="shell" role="status" aria-label="Loading Papercheck">
         <aside aria-hidden="true">
           <i style="width: 60%; height: 22px; margin-bottom: 36px"></i>
-          <i style="width: 72%"></i><i style="width: 58%"></i><i style="width: 80%; margin-top: 44px"></i><i style="width: 66%"></i><i style="width: 74%"></i>
+          <i style="width: 72%"></i><i style="width: 58%"></i
+          ><i style="width: 80%; margin-top: 44px"></i><i style="width: 66%"></i
+          ><i style="width: 74%"></i>
         </aside>
         <div class="body" aria-hidden="true">
           <div class="bar"></div>
           <div class="in">
             <i style="width: 180px; height: 28px"></i>
-            <i style="width: min(340px, 80%); height: 14px; margin: 14px 0 32px"></i>
+            <i
+              style="width: min(340px, 80%); height: 14px; margin: 14px 0 32px"
+            ></i>
             <i class="row"></i><i class="row"></i><i class="row"></i>
           </div>
         </div>

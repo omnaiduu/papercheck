@@ -6,9 +6,9 @@ A small company orders ten desks. Seven arrive. The bill still asks for ten.
 
 Someone has to catch this. They must compare the bill with the order, and with the delivery note, the slip that says what really came. They do it by eye, item by item. It is dull work, so it is easy to look only at the total and pay. And then the company pays for three desks it never got.
 
-:::demo{src="/files/uploads/197c54a2-papercheck-desks.mp4" poster="/files/uploads/1b5cc7b0-papercheck-desks.webp" loop="true" alt="An order, a delivery note and a bill. The totals match, but 10 desks are billed and only 7 were accepted. The answer is Problem."}
-The order and the bill both say 11,660. But 10 desks are on the bill and only 7 were "accepted", which means they came and the company kept them. Computer-made test papers, redrawn.
-:::
+[![An order, a delivery note and a bill. The totals match, but 10 desks are billed and only 7 were accepted. The answer is Problem.](https://omnaidu.com/files/uploads/1b5cc7b0-papercheck-desks.webp)](https://omnaidu.com/files/uploads/197c54a2-papercheck-desks.mp4)
+
+*Film: The order and the bill both say 11,660. But 10 desks are on the bill and only 7 were "accepted", which means they came and the company kept them. Computer-made test papers, redrawn.*
 
 Other papers go wrong in the same way. A holiday request gets approved though nobody signed it. A price offer gets paid as if it were a bill.
 
@@ -18,12 +18,12 @@ I built papercheck for this. You write your rule in plain English and send a pho
 
 [Try it](https://papercheck.omnaidu.com) · [Code on GitHub](https://github.com/omnaiduu/papercheck)
 
-:::callout{tone="result" title="In short"}
+**In short**
+
 - **What I built:** an app that checks papers against your own rule.
 - **Good for:** checking the same kind of paper again and again against one clear rule, with a person for the doubtful ones.
 - **What I used:** a freely available AI (Qwen 3.8 27B) to read the papers, and ordinary program code to decide.
 - **What happened:** in a test with 30 bad bills, the AI alone said yes to 13 of them. My app said yes to none. Then I gave it real shop receipts, and it refused to answer almost all of them. I fixed most of that. It can still be fooled when the total is hidden.
-:::
 
 ## Let the AI read, let the code decide
 
@@ -44,9 +44,9 @@ It is the same AI both times. In three cases my app said Not sure, because it co
 
 Here is one. Two kinds of cake, 20,000 for each line. Total 40,000. The rule was: the items must add up to the total. My app said Not sure.
 
-:::figure{src="/files/uploads/eb24104e-papercheck-shop-name.webp" alt="A cafe receipt with a blurred shop name. The AI read 20,000, 20,000 and 40,000, and the app answered Not sure."}
-The AI read all three numbers correctly. The app said Not sure because the shop name at the top is blurred. Receipt: CORD (Park et al., 2019), CC BY 4.0.
-:::
+![A cafe receipt with a blurred shop name. The AI read 20,000, 20,000 and 40,000, and the app answered Not sure.](https://omnaidu.com/files/uploads/eb24104e-papercheck-shop-name.webp)
+
+*The AI read all three numbers correctly. The app said Not sure because the shop name at the top is blurred. Receipt: CORD (Park et al., 2019), CC BY 4.0.*
 
 I had built an app that could catch a bad bill, but could not say yes to a cake.
 
@@ -58,9 +58,9 @@ The photos come from a public collection that blurs shop names for privacy. My a
 
 But why ask that question at all? If the total cannot be read, then the total should be marked as unreadable. A blurred shop name should change nothing.
 
-:::demo{src="/files/uploads/9e0d2d2b-papercheck-doubt.mp4" poster="/files/uploads/7a2ad472-papercheck-doubt.webp" loop="true" alt="A receipt with a blurred shop name. First the doubt covers the whole receipt and the answer is Not sure. Then each amount is read by itself and the answer is Pass."}
-First the whole receipt is in doubt, then each number is looked at by itself. "Found" means that the AI says it can read that number. Drawn to show the idea.
-:::
+[![A receipt with a blurred shop name. First the doubt covers the whole receipt and the answer is Not sure. Then each amount is read by itself and the answer is Pass.](https://omnaidu.com/files/uploads/7a2ad472-papercheck-doubt.webp)](https://omnaidu.com/files/uploads/9e0d2d2b-papercheck-doubt.mp4)
+
+*Film: First the whole receipt is in doubt, then each number is looked at by itself. "Found" means that the AI says it can read that number. Drawn to show the idea.*
 
 Then I tried 60 new photos where nothing important was hidden. The old version got 5 right. The new one got **44 right and none wrong**, and said Not sure to the rest.
 
@@ -70,9 +70,9 @@ But on 60 other photos I hid a row or the total on purpose. There the only good 
 
 On one of those photos a fold covers the total. The AI still answered 53,000 and said it had found the total. That number is also printed in two other places: as the amount before tax, and as the card payment. The items add up to it too, so my app said Pass.
 
-:::demo{src="/files/uploads/70967e97-papercheck-fold.mp4" poster="/files/uploads/d44e4bf6-papercheck-fold.webp" loop="true" alt="A receipt photo with a fold over the total. The AI answers total 53,000, found. That number is printed on two other lines, and the app says Pass."}
-The total is under the fold. I drew the fold, but the AI really gave this answer. Receipt: CORD, CC BY 4.0, edited.
-:::
+[![A receipt photo with a fold over the total. The AI answers total 53,000, found. That number is printed on two other lines, and the app says Pass.](https://omnaidu.com/files/uploads/d44e4bf6-papercheck-fold.webp)](https://omnaidu.com/files/uploads/70967e97-papercheck-fold.mp4)
+
+*Film: The total is under the fold. I drew the fold, but the AI really gave this answer. Receipt: CORD, CC BY 4.0, edited.*
 
 My code cannot see the photo. It has only the word of the AI. The number happened to be right here, but only by luck.
 
@@ -82,9 +82,9 @@ Could a stricter rule catch this? I tried. When every sum on the receipt had to 
 
 So in the app you drop in a few papers and say what you want, for example "both people must sign". The AI looks, asks questions and suggests checks.
 
-:::demo{src="/files/uploads/8a04cc5c-papercheck-chat.mp4" poster="/files/uploads/1608fbee-papercheck-chat.webp" loop="true" alt="The AI suggests the check Title contains Leave. Code joins it to the rule and tries it on two leave forms. After a click on Save, a signed expense claim gets Problem."}
-A check is one small condition, such as: the title contains "Leave". "Code joins it" means that ordinary code adds that check to your rule.
-:::
+[![The AI suggests the check Title contains Leave. Code joins it to the rule and tries it on two leave forms. After a click on Save, a signed expense claim gets Problem.](https://omnaidu.com/files/uploads/1608fbee-papercheck-chat.webp)](https://omnaidu.com/files/uploads/8a04cc5c-papercheck-chat.mp4)
+
+*Film: A check is one small condition, such as: the title contains "Leave". "Code joins it" means that ordinary code adds that check to your rule.*
 
 The AI only suggests. Code adds the check and tries the rule on your papers. Nothing is saved until you click.
 
@@ -100,9 +100,9 @@ My idea was that a rule should also say what the right paper has on it. My good 
 
 That test was too easy, because I had already given the AI this very example. So I tried other papers. The rule was for holiday requests: "both people must sign". Then I sent in an expense claim, a form to get your money back. It was signed too, so it got a Pass. Next I told the AI that such claims get mixed in. It looked at the forms again and suggested checking the title. Later I had the same talk repeated on the real website, and there the claim was stopped:
 
-:::figure{src="/files/uploads/7a0ec620-papercheck-expense-claim.webp" alt="papercheck result: Problem. The title printed at the top is EXPENSE CLAIM, which does not contain Leave. Both signatures are there."}
-Both people signed, but it is not a holiday request (the form says "leave"). When a stain covered the title of a real one, the answer was Not sure.
-:::
+![papercheck result: Problem. The title printed at the top is EXPENSE CLAIM, which does not contain Leave. Both signatures are there.](https://omnaidu.com/files/uploads/7a0ec620-papercheck-expense-claim.webp)
+
+*Both people signed, but it is not a holiday request (the form says "leave"). When a stain covered the title of a real one, the answer was Not sure.*
 
 The AI does not think of this by itself. When nobody mentioned wrong papers, it did not ask.
 
@@ -190,13 +190,11 @@ The model turns pixels into values. TypeScript turns values into an answer. The 
 
 ### **One check, step by step**
 
-:::steps
 1. **The rule is a small formula in JSON.** The AI in the chat writes it, a validator checks it, and you approve it in plain words.
 2. **Code works out what to read.** From the formula it knows which values, tables and papers it needs, and asks for nothing else.
 3. **The model reads each page.** It gets the picture and a JSON schema. Every value comes back with the printed text and one of four labels: found, missing, unreadable or ambiguous.
 4. **The model matches names.** The same desk can have a slightly different name on the order and on the bill. If it is unsure, it has to say so.
 5. **Code runs the formula** with exact decimal numbers, and writes the reason.
-:::
 
 Each step is saved, so a check that breaks off continues where it stopped. If a step fails three times, the check fails with a message. It never turns into a Pass.
 

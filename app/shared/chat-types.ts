@@ -3,11 +3,19 @@ import type { UIMessage } from "ai"
 import type { Verdict, WorkflowDefinition } from "./types"
 
 /** What code found on one paper. */
-export interface PaperResult { paperId: string; number: number; verdict: Verdict; reason: string; findings: string[]
+export interface PaperResult {
+  paperId: string
+  number: number
+  verdict: Verdict
+  reason: string
+  findings: string[]
   /** The single values as printed, by their description. So that the AI names no amounts of its own. */
-  values: Record<string, string> }
+  values: Record<string, string>
+}
 /** A tool that would not do it. The AI gets the reasons and corrects itself. */
-export interface Refused { errors: string[] }
+export interface Refused {
+  errors: string[]
+}
 /** A rule and what it answers on the papers. */
 export interface Tried {
   definition: WorkflowDefinition
@@ -30,17 +38,32 @@ export type ChatTools = {
   remove_check: { input: Record<string, unknown>; output: Tried | Refused }
   /** The results card. */
   try_rule: { input: Record<string, never>; output: Tried | Refused }
-  look_again: { input: { paper: number; question: string }; output: { paper: number; seen: string } | Refused }
+  look_again: {
+    input: { paper: number; question: string }
+    output: { paper: number; seen: string } | Refused
+  }
   /** Pages of one document that came as separate papers. The papers are numbered anew. */
-  join_papers: { input: { papers: number[] }; output: { paper: number; now: number } | Refused }
-  note_paper: { input: { paper: number; is: Mark; why?: string }; output: { paper: number; is: Mark; now: Verdict | null } | Refused }
+  join_papers: {
+    input: { papers: number[] }
+    output: { paper: number; now: number } | Refused
+  }
+  note_paper: {
+    input: { paper: number; is: Mark; why?: string }
+    output: { paper: number; is: Mark; now: Verdict | null } | Refused
+  }
   /**
    * The save card. It waits in "approval-requested": answer with `addToolApprovalResponse` and send with
    * `sendAutomaticallyWhen: lastAssistantMessageIsCompleteWithApprovalResponses`. The server saves what the card showed.
    */
-  save_rule: { input: { name: string }; output: { workflowId: string; name: string } | Refused }
+  save_rule: {
+    input: { name: string }
+    output: { workflowId: string; name: string } | Refused
+  }
   /** Short answers to tap. A tap sends the words as a message. */
-  suggest_replies: { input: { replies: string[] }; output: { replies: string[] } }
+  suggest_replies: {
+    input: { replies: string[] }
+    output: { replies: string[] }
+  }
 }
 export type RuleChatMessage = UIMessage<never, never, ChatTools>
 
@@ -48,7 +71,12 @@ export type RuleChatMessage = UIMessage<never, never, ChatTools>
  * The body of a request, with `body` of the transport holding all but `messages`. `workflowId` is always there: see
  * NO_RULE. `draft` is the definition of the newest rule card. `newPapers` are test paper ids added since the last turn.
  */
-export interface ChatRequest { messages: RuleChatMessage[]; workflowId: string; draft?: WorkflowDefinition; newPapers?: string[] }
+export interface ChatRequest {
+  messages: RuleChatMessage[]
+  workflowId: string
+  draft?: WorkflowDefinition
+  newPapers?: string[]
+}
 
 /**
  * Papers are kept as test papers of a workflow, so a conversation begins by making one with `workflows.create` and
@@ -59,8 +87,15 @@ export const NO_RULE: WorkflowDefinition = {
   name: "New rule",
   sentence: "No rule yet.",
   documents: [{ key: "paper", label: "Paper", description: "Any paper" }],
-  fields: [{ name: "paper.anything", type: "boolean", description: "Anything is written on it" }],
+  fields: [
+    {
+      name: "paper.anything",
+      type: "boolean",
+      description: "Anything is written on it",
+    },
+  ],
   formula: { is_true: { field: "paper.anything" } },
   actions: [],
 }
-export const hasNoRule = (def: { sentence: string }) => def.sentence === NO_RULE.sentence
+export const hasNoRule = (def: { sentence: string }) =>
+  def.sentence === NO_RULE.sentence

@@ -502,7 +502,7 @@ Suggested, not built: the model also returns the words printed beside a single v
 
 **`main` is the default branch.** The owner switched it. Before, people opening the repository saw an old branch from before the app was built.
 
-**The weak spots on one page.** The owner was losing track of them, so they now have their own page: [`WEAKNESSES.md`](WEAKNESSES.md). It uses the saved answers of 29 December, with no new model calls:
+**The weak spots on one page.** They now have their own page: [`WEAKNESSES.md`](WEAKNESSES.md). It uses the saved answers of 29 December, with no new model calls:
 
 - The total is hidden and a subtotal is printed: the model gave a number from another line on 6 of 6 pages, and on 0 of 14 without a subtotal.
 - An item is hidden: missed on 3 of 40 pages.
@@ -669,7 +669,7 @@ Asked by the owner, in the background, free. The owner's idea works on papers th
 
 ## 31 December 2026 — Online with the chat, the check on GitHub, and the post
 
-**The owner said to go ahead without asking:** put the demo at a subdomain, write the post for omnaidu.com from scratch with separate agents for writing, editing and fact checking, and make a short film with Remotion.
+**Decided by the owner:** put the demo at a subdomain, write the post for omnaidu.com from scratch with separate agents for writing, editing and fact checking, and make a short film with Remotion.
 
 **Why the check on GitHub failed (13 pushes in a row on `main`).** One test out of 1,571, only under Node 24, which GitHub uses; here it is Node 22. The test's stand-in for a browser mixed two kinds of `Blob`, so a sample picture became the text "[object Blob]". Real browsers were never affected. Fixed in the test setup, and the page now loads the samples with the helper that also notices a missing file. The check is green.
 
@@ -697,10 +697,12 @@ The owner read it and said that it never explains the real problem and uses too 
 
 ## 1 January 2027 — The post checked once more
 
-A second fact check of the plain text found nine problems, now corrected. The worst: it said that bad papers still passed mostly because the person had not told the AI what matters. In truth the AI had missed a check in 4 of 9 cases, the person had refused it in 2 and not mentioned it in 3. And "deleted after 24 hours" left out that text read from papers can stay in database backups for up to 30 days, and that the owner can see visitors' papers. A second reader (a student, then a recruiter) began to skim at the test numbers, so most of them moved to the part for engineers.
+A second fact check of the plain text found nine problems, now corrected. The worst: it said that bad papers still passed mostly because the person had not told the AI what matters. In truth the AI had missed a check in 4 of 9 cases, the person had refused it in 2 and not mentioned it in 3. And "deleted after 24 hours" left out that text read from papers can stay in database backups for up to 30 days, and that the owner can see visitors' papers. A second reader began to skim at the test numbers, so most of them moved to the part for engineers.
 
 The demo was tried on a phone-sized screen: a sample run and the first answer of the chat (8 seconds), no errors.
 
 ## 2 January 2027 — The post: real use, and why it fails
 
 At the owner's wish the post now says what the app can do in general, whom it fits in real life and whom not, where it is bad and why, what is probably rare, what is not its job, and where it passed and failed. The technical part is open at the end. A fact check found ten spots that were too strong or unclear; all changed. It says plainly that no company has used it and that it was not tested on real company papers.
+
+**The repository made ready for visitors.** A fresh clone was run step by step as its documents say: everything worked. A scan of all files and the whole history found no key, password or private data. Changed: how to run it in the README, a result behind each claim, one page for the sources and licences of the test data, the copy of the post readable on GitHub, and one format for the main code. Left as it is: 10 warnings of `npm audit`, all in tools for development and not in the app, and about 125 MB of test papers.

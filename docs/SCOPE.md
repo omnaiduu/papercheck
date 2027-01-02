@@ -1,19 +1,19 @@
 # What we stopped, what we do, and why
 
-Decided on 30 December 2026. "Owner" is Om. Three agents researched and attacked each other's answers; the owner chose.
+Decided on 30 December 2026, after three rounds of research and criticism. Points marked *(owner)* came from the owner of the project.
 
 ## Why we stop adding features
 
 - **The tests have done their work.** The reading is known, with its weak spots. More rounds on the same papers would only move numbers.
 - **What still fails is mostly not reading.** In the last test all 9 wrong passes came from a rule that did not hold the needed check, because the person did not say it, said no, or the examples did not show it.
 - **Every extra check costs good papers.** Stricter rules made good receipts "not sure".
-- **Its purpose is a demo** that helps the owner find a job. A working app with an honest story does more than one more score.
+- **It is a demo.** A working app with an honest story does more than one more score.
 
 So: ship it as a demo where a person makes the last decision, not as a tool that approves payments.
 
 ## How people really use it
 
-- One workflow for one kind of paper, such as one company's own bills. Other papers get their own workflow. *(Owner)*
+- One workflow for one kind of paper, such as one company's own bills. Other papers get their own workflow. *(owner)*
 - Best fits: a company's own forms; order, delivery note and bill from regular suppliers; simple agreements.
 - Wrong papers still arrive by mistake. The only number we found, about 1 file in 10, comes from a company that sells such software.
 

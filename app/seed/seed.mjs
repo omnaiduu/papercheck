@@ -34,7 +34,9 @@ async function api(method, path, body) {
 
 // The calls of the website (tRPC). Only the upload of a test paper is a plain request
 const query = async (name, input) => {
-  const sent = input ? `?input=${encodeURIComponent(JSON.stringify(input))}` : ""
+  const sent = input
+    ? `?input=${encodeURIComponent(JSON.stringify(input))}`
+    : ""
   return (await api("GET", `/api/trpc/${name}${sent}`)).result.data
 }
 const mutate = async (name, input) =>

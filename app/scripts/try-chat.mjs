@@ -166,7 +166,7 @@ ${told.knows.map((k) => `- ${k}`).join("\n")}
 How you write: ${told.style}
 Answer the assistant's last message only. At most 20 words. Do not suggest checks, fields or improvements yourself.
 If you are asked something that is not in what you know, say "you decide" or "not sure".
-${args.agrees ? 'If the assistant recommends a check and gives a reason, say yes to it.\n' : ""}When the rule does what you want, say "yes, save it". If there is nothing left to say, answer only DONE.`,
+${args.agrees ? "If the assistant recommends a check and gives a reason, say yes to it.\n" : ""}When the rule does what you want, say "yes, save it". If there is nothing left to say, answer only DONE.`,
       },
       { role: "user", content: transcript },
     ],

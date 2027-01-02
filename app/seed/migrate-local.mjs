@@ -18,7 +18,9 @@ const sql = async (text) => {
 await sql("CREATE TABLE IF NOT EXISTS local_migrations (name TEXT PRIMARY KEY)")
 const done = JSON.stringify(await sql("SELECT name FROM local_migrations"))
 const folder = new URL("../migrations/", import.meta.url)
-for (const name of (await readdir(folder)).filter((n) => n.endsWith(".sql")).sort()) {
+for (const name of (await readdir(folder))
+  .filter((n) => n.endsWith(".sql"))
+  .sort()) {
   if (done.includes(name)) continue
   await sql(await readFile(new URL(name, folder), "utf8"))
   await sql(`INSERT INTO local_migrations VALUES ('${name}')`)

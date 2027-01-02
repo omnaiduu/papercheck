@@ -490,9 +490,7 @@ function total(ctx: Context, table: string, where?: Expr, col?: string): Got {
   rowsOf(ctx, table).forEach((_, index) => {
     const inRow = { ...ctx, row: { table, index } }
     // Which rows count is decided on the values as they are read
-    const counts = where
-      ? evalExpr(where, { ...inRow, signless: false })
-      : null
+    const counts = where ? evalExpr(where, { ...inRow, signless: false }) : null
     if (counts?.truth === false) return
     if (counts?.truth === null) {
       doubts.push(...counts.facts.filter((f) => f.truth === null))

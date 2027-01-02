@@ -272,7 +272,8 @@ function Incomplete({ run, table }: { run: RunDetail; table: TableField }) {
   return (
     <p className="mb-2.5 flex gap-2 text-sm text-unsure">
       <EyeOffIcon className="mt-0.5 size-4 shrink-0" aria-hidden />
-      {table.description}: some rows may be missing or read twice. {reading.note}
+      {table.description}: some rows may be missing or read twice.{" "}
+      {reading.note}
     </p>
   )
 }
