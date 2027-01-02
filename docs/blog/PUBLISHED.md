@@ -1,6 +1,6 @@
 <!-- Copy of the post at https://omnaidu.com/blog/papercheck, published 31 December 2026. The site holds the original. -->
 
-# The bill said ten desks. Only seven came.
+# An AI approved 13 of 30 wrong bills. In my app, it only reads.
 
 A small company orders ten desks. Seven arrive. The bill still asks for ten.
 
