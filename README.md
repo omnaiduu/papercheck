@@ -10,17 +10,18 @@ Write a rule in plain English. Send a paper. Get **Pass**, **Problem** or **Not 
 - **The rule is made in a chat.** Drop in a few papers and say what matters. The AI asks and suggests, code tries the rule on your papers, and nothing is saved until you click.
 - **Doubt has its own answer.** A needed value that is hidden or cannot be read should give "Not sure", and a person looks.
 
-## What we measured
+## What it is good at, with proof
 
-| Test | Result |
+| Job | In the tests |
 |---|---|
-| 50 computer-made order sets, 30 of them bad | The app let through 0. The same model alone let through 13 |
-| 60 receipt photos with nothing important hidden | 44 right, 0 wrong, 16 "not sure" |
-| 60 receipt photos with a line or the total covered | 6 still passed |
+| Comparing a bill with the order and the delivery note | 30 cases with a mistake: none got a Pass. The same AI alone passed 13. 20 good cases: none called a Problem |
+| Adding up a readable receipt | 60 photos: 44 right, none wrong, 16 "Not sure" |
+| Stopping the wrong kind of paper, when the rule says what the right one has on it | Price offers among bills and an expense claim among leave forms were stopped |
+| **Still weak:** a row or the total is hidden | 60 photos: 6 still got a Pass |
 
 The groups are small, many papers are computer-made, and some marks were missed. It is a demo where a person makes the last decision, not a tool that approves payments. [What is in and out of scope](docs/SCOPE.md), [where it is weak](docs/WEAKNESSES.md).
 
-**Built with** TypeScript on Cloudflare Workers (Hono, tRPC, D1, R2, Durable Objects, Workers AI), React, TanStack, shadcn/ui and the Vercel AI SDK. AI agents wrote most of the code; the owner made the decisions.
+**Built with** TypeScript on Cloudflare Workers (Hono, tRPC, D1, R2, Durable Objects, Workers AI), React, TanStack, shadcn/ui and the Vercel AI SDK.
 
 ## Where to look
 
